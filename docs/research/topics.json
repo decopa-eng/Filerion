@@ -1,5 +1,5 @@
 {
-  "revision": 19,
+  "revision": 20,
   "topics": [
     {
       "id": "R-01",
@@ -343,7 +343,8 @@
         "SRC-231",
         "SRC-232",
         "SRC-233",
-        "SRC-243"
+        "SRC-243",
+        "SRC-279"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -462,7 +463,7 @@
       "id": "R-11",
       "title": "Preview, editor and metadata",
       "scope": "Image/PDF/SVG/EPUB/Office, Media3/codecs, text encoding, binary and SQLite/WAL, EXIF, parser isolation, untrusted content and large input",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-004",
         "SRC-068",
@@ -476,17 +477,24 @@
         "SRC-175",
         "SRC-176",
         "SRC-206",
-        "SRC-235"
+        "SRC-235",
+        "SRC-269",
+        "SRC-270",
+        "SRC-271",
+        "SRC-272",
+        "SRC-273",
+        "SRC-285"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-11.md",
+      "closure_record": "docs/research/closures/R-11.md"
     },
     {
       "id": "R-12",
       "title": "APK, root and developer tools",
       "scope": "Package visibility, signatures/splits, user-mediated install, Git libraries, ADB/Shizuku official boundaries, root separation, no bypass of OS policy",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-018",
         "SRC-040",
@@ -494,11 +502,23 @@
         "SRC-051",
         "SRC-080",
         "SRC-115",
-        "SRC-116"
+        "SRC-116",
+        "SRC-274",
+        "SRC-275",
+        "SRC-276",
+        "SRC-277",
+        "SRC-278",
+        "SRC-279",
+        "SRC-280",
+        "SRC-281",
+        "SRC-282",
+        "SRC-283",
+        "SRC-284"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-12.md",
+      "closure_record": "docs/research/closures/R-12.md"
     },
     {
       "id": "R-13",
@@ -601,7 +621,9 @@
         "SRC-220",
         "SRC-222",
         "SRC-242",
-        "SRC-252"
+        "SRC-252",
+        "SRC-269",
+        "SRC-270"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -675,7 +697,13 @@
         "SRC-263",
         "SRC-264",
         "SRC-265",
-        "SRC-268"
+        "SRC-268",
+        "SRC-271",
+        "SRC-274",
+        "SRC-275",
+        "SRC-280",
+        "SRC-281",
+        "SRC-285"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -740,7 +768,10 @@
         "SRC-263",
         "SRC-265",
         "SRC-266",
-        "SRC-267"
+        "SRC-267",
+        "SRC-282",
+        "SRC-283",
+        "SRC-284"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -847,7 +878,8 @@
         "SRC-166",
         "SRC-177",
         "SRC-253",
-        "SRC-260"
+        "SRC-260",
+        "SRC-276"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

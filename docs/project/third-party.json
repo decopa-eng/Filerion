@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "components": [
     {
       "id": "DEP-001",
@@ -233,6 +233,38 @@
         "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
       },
       "reuse_constraint": "Exact stable Android-compatible artifact, streaming capabilities, advisories, transitive license, key lifecycle and resource tests required before adoption."
+    },
+    {
+      "id": "DEP-013",
+      "name": "JGit",
+      "upstream": "https://github.com/eclipse-jgit/jgit",
+      "source": "SRC-283",
+      "revision": "66ebc617e2fc3a1646d7da3f6b535b8a2f13838b",
+      "license_claim": "Eclipse Distribution License v1.0 root notice; file-level and dependency review pending",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-283",
+        "path": "LICENSE",
+        "blob_sha": "1b85c64665f461a1ac948345c5f8034b751eda93"
+      },
+      "reuse_constraint": "Exact stable release, Android support, security, license obligations, dependencies and resource tests required; no shell fallback."
+    },
+    {
+      "id": "DEP-014",
+      "name": "libgit2",
+      "upstream": "https://github.com/libgit2/libgit2",
+      "source": "SRC-284",
+      "revision": "7d179f79d6aeb2bbde6177151aec5dbf4636a130",
+      "license_claim": "GPL v2 root text with linking exception; separate bundled notices and exact-file terms require review",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-284",
+        "path": "COPYING",
+        "blob_sha": "b2c74ad730d6e71af52dd0f2a45c58275aad428f"
+      },
+      "reuse_constraint": "Exact stable release, Android support, security, license obligations, dependencies and resource tests required; no shell fallback."
     }
   ],
   "adoption_required_fields": [

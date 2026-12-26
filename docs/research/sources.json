@@ -1,5 +1,5 @@
 {
-  "revision": 19,
+  "revision": 20,
   "sources": [
     {
       "id": "SRC-001",
@@ -5150,6 +5150,315 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Host cryptography 46.0.4 only, disposable keys; no Tink, Android Keystore, streaming format, KDF, nonce lifecycle proof or production encryption."
+    },
+    {
+      "id": "SRC-269",
+      "url": "https://developer.android.com/media/media3/exoplayer/supported-formats?authuser=86",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Container, sample codec/profile and actual device decoder/HDR capabilities differ; software extensions separate.",
+      "topics": [
+        "R-11",
+        "R-15"
+      ],
+      "features": [
+        "FLR-29",
+        "FLR-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-270",
+      "url": "https://developer.android.com/reference/android/graphics/ImageDecoder?authuser=7",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Target downsampling and allocation limits documented; exact API availability and animated decode bounds require tests.",
+      "topics": [
+        "R-11",
+        "R-15"
+      ],
+      "features": [
+        "FLR-28"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-271",
+      "url": "https://www.sqlite.org/security.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Untrusted DB may invoke application functions through schema; trusted_schema, defensive config and limits are layered defenses.",
+      "topics": [
+        "R-11",
+        "R-16"
+      ],
+      "features": [
+        "FLR-33",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-272",
+      "url": "https://sqlite.org/pragma.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "trusted_schema per connection; query_only does not establish universal sandbox or protect against parser defects.",
+      "topics": [
+        "R-11"
+      ],
+      "features": [
+        "FLR-33"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-273",
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CodingErrorAction.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Malformed/unmappable input can be reported, replaced or ignored; editor must not silently overwrite lossy decoding.",
+      "topics": [
+        "R-11"
+      ],
+      "features": [
+        "FLR-31"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-274",
+      "url": "https://developer.android.com/reference/android/content/pm/SigningInfo.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Signing lineage and multiple current signers require distinct handling; certificate metadata is not complete trust or malware assessment.",
+      "topics": [
+        "R-12",
+        "R-16"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-275",
+      "url": "https://developer.android.com/tools/apksigner?authuser=19",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Signature verification tool tests supported platform versions; modifying APK after signing invalidates integrity.",
+      "topics": [
+        "R-12",
+        "R-16"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-276",
+      "url": "https://developer.android.com/tools/bundletool?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "APK sets generated from app bundles can include configuration-specific splits; AAB not installable APK.",
+      "topics": [
+        "R-12",
+        "R-21"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-277",
+      "url": "https://developer.android.com/guide/app-bundle?refresh=1",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Required missing splits can fail install; extracted package set is not complete app data backup.",
+      "topics": [
+        "R-12"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-278",
+      "url": "https://shizuku.rikka.app/guide/setup/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Shizuku startup depends on OS, root/debug mode and OEM; non-root service may require restart after reboot, no universal filesystem authority.",
+      "topics": [
+        "R-12"
+      ],
+      "features": [
+        "FLR-39",
+        "CORE-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-279",
+      "url": "https://developer.android.com/blog/posts/introducing-fast-and-reliable-wireless-debugging-with-android-debug-bridge-adb-wi-fi-2-0?authuser=86",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Official ADB wireless debugging pairing and revised connectivity; explicit authorization not general remote access.",
+      "topics": [
+        "R-12",
+        "R-07"
+      ],
+      "features": [
+        "FLR-39",
+        "CORE-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-280",
+      "url": "https://git-scm.com/docs/git/2.53.0",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Untrusted local .git config and hooks can cause arbitrary commands; ownership check alone does not establish trust.",
+      "topics": [
+        "R-12",
+        "R-16"
+      ],
+      "features": [
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-281",
+      "url": "https://git-scm.com/docs/gitsecurityboundary",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Upstream security boundary guidance distinguishes copied repository metadata from sanitized transport clone; do not execute untrusted repo helpers.",
+      "topics": [
+        "R-12",
+        "R-16"
+      ],
+      "features": [
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-282",
+      "url": "https://projects.eclipse.org/projects/technology.jgit",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Pure Java Git candidate; Android compatibility and exact dependency graph not established.",
+      "topics": [
+        "R-12",
+        "R-17"
+      ],
+      "features": [
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation/search excerpt; no runtime or exact artifact verification."
+    },
+    {
+      "id": "SRC-283",
+      "url": "https://github.com/eclipse-jgit/jgit/blob/66ebc617e2fc3a1646d7da3f6b535b8a2f13838b/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Eclipse Distribution License v1.0 root notice; file-level and dependency review pending",
+      "topics": [
+        "R-12",
+        "R-17"
+      ],
+      "features": [
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": "66ebc617e2fc3a1646d7da3f6b535b8a2f13838b",
+      "blob_sha": "1b85c64665f461a1ac948345c5f8034b751eda93",
+      "limitation": "Pinned default-branch root text, not stable artifact or complete license clearance."
+    },
+    {
+      "id": "SRC-284",
+      "url": "https://github.com/libgit2/libgit2/blob/7d179f79d6aeb2bbde6177151aec5dbf4636a130/COPYING",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "GPL v2 root text with linking exception; separate bundled notices and exact-file terms require review",
+      "topics": [
+        "R-12",
+        "R-17"
+      ],
+      "features": [
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": "7d179f79d6aeb2bbde6177151aec5dbf4636a130",
+      "blob_sha": "b2c74ad730d6e71af52dd0f2a45c58275aad428f",
+      "limitation": "Pinned default-branch root text, not stable artifact or complete license clearance."
+    },
+    {
+      "id": "SRC-285",
+      "url": "docs/research/experiments/READONLY-DB-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_filesystem_probe",
+      "evidence_level": "E3",
+      "finding": "SQLite 3.46.1 readonly view invoked harmless registered function; trusted_schema OFF rejected invocation, ordinary read allowed, write blocked and file digest unchanged; twice identical.",
+      "topics": [
+        "R-11",
+        "R-16"
+      ],
+      "features": [
+        "FLR-33",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Host synthetic SQLite only, no Android driver or malicious input, not a sandbox certification."
     }
   ]
 }

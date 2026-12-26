@@ -66,3 +66,6 @@
 
 ## LOG-020 — 2026-12-26
 - Verified parent a16565458e0034e7c642abd530e288c70b03e9ee. Added SRC-248..268, FIND-108..113 and DEP-012 Tink Java candidate (no adoption); old archived monorepo excluded. R-09/R-16 bounded research accepted (11/20), vault and security contracts. Executed host AESGCM probe twice: four positive checks, eight InvalidTag cases, two expected freshness/replay counterexamples per run. No Android Keystore, streaming, KDF, real restore, production security scan, build, full checkout Python validation or independent certification. Check candidate script blob and structural references before publication. Both replans preserved.
+
+## LOG-021 — 2026-12-26
+- Verified parent 62e8247bb81700b01ce0ada475d7391ca5895e5e. Added SRC-269..285, FIND-114..119, DEP-013/014 research candidates; R-11/R-12 bounded discovery accepted (13/20). Executed host SQLite read-only schema probe twice; identical output, source hash unchanged. No Android runtime, root, APK install, Git parser test, selected library, full checkout validator or production acceptance. Candidate cross-references and executed script blob checked before publication; mandatory replans retained.

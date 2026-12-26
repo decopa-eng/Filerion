@@ -24,3 +24,6 @@ See [R-10 closure](closures/R-10.md) and [host search/accounting probe](experime
 
 ## R-14 second pass
 See [R-14 closure](closures/R-14.md), [contrast probe](experiments/PALETTE-CONTRAST.md) and [cross-cutting gap pass](CROSS-CUTTING-CONTRACTS.md). Research acceptance only. R-11 metadata and FLR-16 streaming, settings and contract findings remain open.
+
+## R-11/R-12 discovery exits
+SRC-269..285, FIND-114..119, [preview/developer matrix](PREVIEW-DEVELOPER-MATRIX.md), [SQLite probe](experiments/READONLY-DB-PROBE.md). Research accepted only; R-11/R-12 implementation and exact dependencies remain open.

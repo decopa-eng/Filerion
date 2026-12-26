@@ -1,5 +1,5 @@
 {
-  "revision": 20,
+  "revision": 21,
   "findings": [
     {
       "id": "FIND-001",
@@ -1415,6 +1415,91 @@
         "SRC-257",
         "SRC-264",
         "SRC-104"
+      ]
+    },
+    {
+      "id": "FIND-114",
+      "description": "A read-only SQLite connection can still invoke application callbacks through an untrusted schema.",
+      "severity": "high",
+      "feature": "FLR-33",
+      "research": "R-11",
+      "status": "open",
+      "resolution": "Use isolated staged read-only snapshot, disable trusted schema and unsafe extension/functions, restrict statements, time, size and result counts; verify actual Android driver support; do not open unknown DB with privileged callbacks.",
+      "evidence": [
+        "SRC-271",
+        "SRC-272",
+        "SRC-285"
+      ]
+    },
+    {
+      "id": "FIND-115",
+      "description": "Codec/container names and image dimensions do not establish device decode capability or bounded memory.",
+      "severity": "high",
+      "feature": "FLR-29",
+      "research": "R-11",
+      "status": "open",
+      "resolution": "Probe device decoder and representation, bound pixel/frame/sample/seek resources, fail explicit on unsupported streams; compare software extensions only after license and resource review.",
+      "evidence": [
+        "SRC-269",
+        "SRC-270",
+        "SRC-105"
+      ]
+    },
+    {
+      "id": "FIND-116",
+      "description": "Text decoding replacement can silently destroy original bytes during save.",
+      "severity": "high",
+      "feature": "FLR-31",
+      "research": "R-11",
+      "status": "open",
+      "resolution": "Preserve BOM, encoding and EOL; report malformed/unmappable bytes, require explicit conversion and SafeCore staged save with exact version check; read-only binary fallback.",
+      "evidence": [
+        "SRC-273",
+        "SRC-091"
+      ]
+    },
+    {
+      "id": "FIND-117",
+      "description": "APK signer lineage, current signer set and required split set are not a single package label.",
+      "severity": "high",
+      "feature": "FLR-35",
+      "research": "R-12",
+      "status": "open",
+      "resolution": "Distinguish metadata from verified signature and publisher trust; inspect compatible split set and system-mediated session outcome; export is not app-data backup.",
+      "evidence": [
+        "SRC-274",
+        "SRC-275",
+        "SRC-276",
+        "SRC-277",
+        "SRC-115"
+      ]
+    },
+    {
+      "id": "FIND-118",
+      "description": "Untrusted repository configuration may execute helpers, filters or hooks even during ostensibly read-only Git commands.",
+      "severity": "high",
+      "feature": "FLR-40",
+      "research": "R-12",
+      "status": "open",
+      "resolution": "Read-only isolated repository parser first, no automatic hooks, helpers, submodule fetch, external diff/filter or arbitrary shell; explicit trusted scope and mutation confirmation; test exact library behavior.",
+      "evidence": [
+        "SRC-280",
+        "SRC-281",
+        "SRC-282"
+      ]
+    },
+    {
+      "id": "FIND-119",
+      "description": "Debug/root bridge availability is not persistent authority across reboot or revocation.",
+      "severity": "high",
+      "feature": "FLR-39",
+      "research": "R-12",
+      "status": "open",
+      "resolution": "Separate privileged optional provider from normal explorer, explicit per-session user authorization and capability checks; no privilege escalation, device access or unsupported policy bypass.",
+      "evidence": [
+        "SRC-278",
+        "SRC-279",
+        "SRC-034"
       ]
     }
   ]

@@ -50,6 +50,10 @@
 | [Vault contract](research/VAULT-SECURITY-CONTRACT.md) | Key lifecycle, recovery, freshness and privacy |
 | [Security verification matrix](research/SECURITY-VERIFICATION-MATRIX.md) | MASVS categories, test and supply-chain obligations |
 | [Host AEAD probe](research/experiments/VAULT-AEAD-PROBE.md) | Synthetic authentication and replay observations |
+| [R-11 research closure](research/closures/R-11.md) | Preview and editing discovery |
+| [R-12 research closure](research/closures/R-12.md) | APK, root and Git discovery |
+| [Preview/developer matrix](research/PREVIEW-DEVELOPER-MATRIX.md) | Ten feature classes and mandatory evidence |
+| [Read-only database probe](research/experiments/READONLY-DB-PROBE.md) | Host schema callback counterexample |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
