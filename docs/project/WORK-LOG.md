@@ -111,3 +111,6 @@
 
 ## LOG-035 — 2026-12-26
 - Parent 5c9ba7760d8bb10c525186263033fb6ba562dde8. RUN-014 planning CI success. Authored isolated TC-A build fixture and limited public workflow, explicit decimal SDK DSL and KGP/Compose compiler pins, Gradle checksum verification and SDK observed fingerprint, no production code or dependency admission. First-use dependency checksums observations only; actual build pending. Both replans preserved.
+
+## LOG-036 — 2026-12-26
+- Parent 6945c80427f0e2fdcdf409c0e5d8ec1e4fe7bcf7. RUN-015 planning CI success on exact parent (13+24 negative mutations, 251 REQ/TST). Android build run 51984217753 still in progress at record creation. FLR-01 scope gap review adds REQ/TST-252..263 (12 feature slices); 263 requirements/tests, zero product tests executed, all 139 finding links retained. Existing IDs, priorities, gate and toolchain pins unchanged. Candidate validation 24 negative cases. Remaining feature scope refinement and build result open.

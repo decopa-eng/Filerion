@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4148,6 +4148,186 @@
         "Confirm Java17 SDK compile and D8 minimum API29 smoke; retain evidence separately from product acceptance."
       ],
       "expected": "Exact 37.0 package selected; other package versions do not authorize a pass; observed compile/DEX result recorded without claiming AGP or product acceptance.",
+      "evidence": []
+    },
+    {
+      "id": "TST-252",
+      "req_ids": [
+        "REQ-252"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped fixture: sibling folders, percent and Unicode characters, revoked URI and ambiguous display names.",
+      "steps": [
+        "Open valid address, traverse ancestor, then submit malformed/denied/stale address."
+      ],
+      "expected": "Valid address resolves to exact authorized object; invalid or ambiguous address gives explicit result; no grant expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-253",
+      "req_ids": [
+        "REQ-253"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two folders with same display name in distinct profiles; restart and change grant.",
+      "steps": [
+        "Save different view layouts, reopen and revoke one profile."
+      ],
+      "expected": "Each authorized folder restores its own preference; no cross-profile leak or stale reattachment.",
+      "evidence": []
+    },
+    {
+      "id": "TST-254",
+      "req_ids": [
+        "REQ-254"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Names file1,file2,file10,file01, Turkish I/i/İ/ı, composed/decomposed Unicode, equal display labels.",
+      "steps": [
+        "Sort ascending/descending, refresh pages and restore selection."
+      ],
+      "expected": "file2 precedes file10 in natural ascending order; equal keys deterministic; no object merge or lost selection.",
+      "evidence": []
+    },
+    {
+      "id": "TST-255",
+      "req_ids": [
+        "REQ-255"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Paged list with known order and a changed anchor during refresh.",
+      "steps": [
+        "Select range, change order, invalidate anchor."
+      ],
+      "expected": "Selection contains exactly visible/qualified range or explicit incomplete scope; stale anchor does not select unintended items.",
+      "evidence": []
+    },
+    {
+      "id": "TST-256",
+      "req_ids": [
+        "REQ-256"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Partially loaded directory with selected IDs and denied child.",
+      "steps": [
+        "Invert in visible scope and attempt whole-folder inverse before and after completion."
+      ],
+      "expected": "Visible scope clearly labeled; whole-folder operation blocked or explicitly limited until complete authorized inventory.",
+      "evidence": []
+    },
+    {
+      "id": "TST-257",
+      "req_ids": [
+        "REQ-257"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Same extension/different MIME and extensionless file; provider reports unknown.",
+      "steps": [
+        "Select by extension and MIME separately, inspect result and change scope."
+      ],
+      "expected": "Result matches chosen basis, unknown remains explicit; no content execution or grant expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-258",
+      "req_ids": [
+        "REQ-258"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two source and destination objects, stale cut intent, denied destination, focus change.",
+      "steps": [
+        "Cut, cancel, retry stale clipboard and paste after destination switch."
+      ],
+      "expected": "No source change on cut/cancel/denial; exact destination confirmed; incomplete move preserves source.",
+      "evidence": []
+    },
+    {
+      "id": "TST-259",
+      "req_ids": [
+        "REQ-259"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Empty folder, existing same-name sentinel, unsupported template and revoked grant.",
+      "steps": [
+        "Preview template, create new file, simulate collision and cancel."
+      ],
+      "expected": "New staged file only after qualified scope; sentinel unchanged on collision or cancellation; no executing template code.",
+      "evidence": []
+    },
+    {
+      "id": "TST-260",
+      "req_ids": [
+        "REQ-260"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Shortcut to renamed, moved and revoked folder; distinct same-name replacement.",
+      "steps": [
+        "Open shortcut before/after changes, attempt reconnect."
+      ],
+      "expected": "Correct qualified identity opens; unknown/denied reference remains unavailable until explicit resolution.",
+      "evidence": []
+    },
+    {
+      "id": "TST-261",
+      "req_ids": [
+        "REQ-261"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Writable provider, locally protected folder and queued mutation before policy change.",
+      "steps": [
+        "Try rename, delete, batch and paste via different entry points."
+      ],
+      "expected": "No mutation while protected; clear reason shown; no UI/queue bypass; ordinary authorized reads remain scoped.",
+      "evidence": []
+    },
+    {
+      "id": "TST-262",
+      "req_ids": [
+        "REQ-262"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Sparse file, nonseekable URI, partial directory and unknown timestamps.",
+      "steps": [
+        "Open properties, request bounded aggregate and cancel."
+      ],
+      "expected": "Unsupported fields explicitly unknown; totals labeled partial; no false allocated size or unsupported timestamp conversion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-263",
+      "req_ids": [
+        "REQ-263"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Read-only document, unsupported MIME, no handler and expired grant.",
+      "steps": [
+        "Open with chosen handler, cancel chooser and attempt out-of-scope access."
+      ],
+      "expected": "No raw private path exposed; no unauthorized write or persisted access; missing handler and expired grant explicitly reported.",
       "evidence": []
     }
   ]
