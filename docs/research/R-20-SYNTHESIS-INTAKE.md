@@ -46,3 +46,6 @@ Exact-checkout Python/Node validation succeeded; see [planning CI](../quality/PL
 
 ## RUN-002 / RUN-003 follow-up
 TC-A partial preflight failed solely on missing installed SDK37; five official Maven POM coordinates, JDK21, Build Tools36 and Gradle distribution/wrapper checksums verified as scoped in [RUN-002](experiments/TOOLCHAIN-PREFLIGHT.md). RUN-003 exact planning checkout passed. 353 sources, 138 findings, 131 open, 18 critical. Next isolate SDK package availability/license state and trusted dependency/build feasibility; no product build or adoption. All 250 tests not_run.
+
+## SDK blocker corrected
+RUN-009/012 pass: exact SDK37.0 rev2 present, Java17/D8 smoke passed. 361 sources, 139 findings (8 resolved planning, 131 open, 18 critical), 251 REQ/TST. Full AGP/Kotlin/Compose/lint/R8 and trusted dependency graph remain required. No product tests.

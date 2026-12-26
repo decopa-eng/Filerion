@@ -105,3 +105,6 @@
 
 ## LOG-033 — 2026-12-26
 - Parent c5ccbc9dac532b53dbef01abc077b85efe12b472. RUN-009 corrected preflight success; SDK37.0 present. RUN-010 exact package listed and XML identity passed but metadata check rejected, no install. RUN-011 planning CI passed. Corrected metadata reconciliation, retained exact package/revision and jar validation; added disposable Java17/D8 smoke, not APK or AGP build. Run pending, no gate changes.
+
+## LOG-034 — 2026-12-26
+- Parent 058f8a78ee24384108be2ab416325536f6752ff0. RUN-012 SDK success: exact decimal package, metadata, revision and observed jar hash; direct Java17/D8 API29 smoke passed, 740-byte DEX. RUN-013 sixth planning quality pass. Indexed SRC-354..SRC-361; FIND-139 resolved_planning, REQ/TST-251 appended without ID reuse. Earlier SDK missing inference corrected; 361 sources, 139 findings, 131 open, 18 critical, 251 TST not_run. No new license acceptance, product APK, AGP/Kotlin/Compose/R8 build, dependency adoption or gate changes. Candidate validation and readback required.

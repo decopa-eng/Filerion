@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -5091,7 +5091,15 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -5180,7 +5188,15 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -5888,7 +5904,8 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-351"
+          "SRC-351",
+          "SRC-355"
         ],
         "status": "context_not_qualification"
       }
@@ -5924,7 +5941,15 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -5980,7 +6005,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -6027,7 +6059,8 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-351"
+          "SRC-351",
+          "SRC-355"
         ],
         "status": "context_not_qualification"
       }
@@ -6083,7 +6116,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -6119,7 +6159,15 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -6313,7 +6361,15 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -6453,7 +6509,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -8050,7 +8113,11 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -8340,7 +8407,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -8578,7 +8652,8 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-351"
+          "SRC-351",
+          "SRC-355"
         ],
         "status": "context_not_qualification"
       }
@@ -9297,7 +9372,11 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -10622,7 +10701,11 @@
           "SRC-350",
           "SRC-351",
           "SRC-352",
-          "SRC-353"
+          "SRC-353",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -11332,7 +11415,8 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-351"
+          "SRC-351",
+          "SRC-355"
         ],
         "status": "context_not_qualification"
       }
@@ -11385,7 +11469,8 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-351"
+          "SRC-351",
+          "SRC-355"
         ],
         "status": "context_not_qualification"
       }
@@ -11560,7 +11645,10 @@
         "SRC-336",
         "SRC-131",
         "SRC-134",
-        "SRC-352"
+        "SRC-352",
+        "SRC-357",
+        "SRC-358",
+        "SRC-361"
       ],
       "finding_ids": [
         "FIND-135"
@@ -11600,7 +11688,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -11625,7 +11720,10 @@
         "SRC-343",
         "SRC-010",
         "SRC-131",
-        "SRC-352"
+        "SRC-352",
+        "SRC-357",
+        "SRC-358",
+        "SRC-361"
       ],
       "finding_ids": [
         "FIND-136"
@@ -11665,7 +11763,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -11689,7 +11794,10 @@
         "SRC-347",
         "SRC-348",
         "SRC-260",
-        "SRC-352"
+        "SRC-352",
+        "SRC-357",
+        "SRC-358",
+        "SRC-361"
       ],
       "finding_ids": [
         "FIND-137"
@@ -11729,7 +11837,14 @@
           "SRC-347",
           "SRC-348",
           "SRC-349",
-          "SRC-352"
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }
@@ -11768,6 +11883,74 @@
           "SRC-305",
           "SRC-336",
           "SRC-349"
+        ],
+        "status": "context_not_qualification"
+      }
+    },
+    {
+      "id": "REQ-251",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-02",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "planning_regression",
+      "behavior": "Use exact decimal SDK package and verify installed/list/package XML/revision/major-minor metadata; record preview metadata and real jar/compile/DEX evidence. RUN-009 and RUN-012 passed corrected preflight and SDK smoke. No aliases, downgrade or new license acceptance. Retain regression fixture and verify full AGP resolution separately.",
+      "research": [
+        "R-21"
+      ],
+      "source_refs": [
+        "SRC-354",
+        "SRC-357",
+        "SRC-358",
+        "SRC-360"
+      ],
+      "finding_ids": [
+        "FIND-139"
+      ],
+      "test_ids": [
+        "TST-251"
+      ],
+      "precondition": "SDK manager output includes android-37.0, android-37.1 and legacy/beta alternatives; platform metadata uses decimal API and may have empty codename.",
+      "failure_policy": "Reject wrong package, wrong API/revision or unverified build; do not infer absence from bare path or bypass package manager.",
+      "provenance": {
+        "direct_finding_evidence": "recorded_in_finding",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-260",
+          "SRC-276",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361"
         ],
         "status": "context_not_qualification"
       }

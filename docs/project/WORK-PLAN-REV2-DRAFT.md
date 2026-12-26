@@ -70,3 +70,6 @@ P0 exact trusted Android build tuple, full Python validator, provider identity/c
 Exact-checkout evidence [RUN-001](../quality/PLANNING-CI.md) closes FIND-062/087 planning only. [TC-A preflight](../research/experiments/TOOLCHAIN-PREFLIGHT.md) is a preliminary artifact/environment check, not a build or dependency acceptance.
 
 RUN-003 repeats exact planning checkout success. TC-A still blocked by missing SDK37 and unverified full dependency/build graph; no silent target/compile SDK downgrade, no final pin or phase acceptance.
+
+## SDK37.0 correction
+RUN-009/012 supersede earlier SDK absence inference; exact installed package and direct Java/D8 smoke passed. 251 REQ/TST (112 feature slices, 139 finding controls), FIND-139 resolved_planning; all TST not_run. Full Android plugin compile/lint/R8 and dependency provenance still block acceptance. No silent downgrade or Foundation start.

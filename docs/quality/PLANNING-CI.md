@@ -17,3 +17,6 @@ Reproduce: `python3 -B scripts/validate_project.py`, `python3 -B scripts/test_va
 ## RUN-003 — second exact checkout
 
 [Run 51981702385](https://github.com/decopa-eng/Filerion/actions/runs/51981702385), job 160719437848, exact checkout 9d1a0ec5c1ee482b22238317a06264daf3f31474. All 8 steps successful, clean tracked diff. Ubuntu 24.04.5, Python3.12.3, Node22.23.5, Git2.56.1, Linux7.0.0-1020-azure. 351 sources, 138 findings, 14 WP, 21 topics, 14 dependency candidates, 2 ADRs. Baseline plus 13 Python and 24 Node rejected mutations; 250 REQ/TST, 56 areas, 25 modules, 18 critical protocols, 141 context-only. Zero product tests passed. SRC-353; no independent audit or product acceptance. Subsequent record-only commits require their own validation.
+
+## RUN-013 — sixth exact planning checkout
+[Run 51983464107](https://github.com/decopa-eng/Filerion/actions/runs/51983464107), job 160725051937, 058f8a78ee24384108be2ab416325536f6752ff0. 353 sources, 138 findings at this tested commit, Python13 + Node24 rejected mutations, 250 REQ/TST, zero product tests. Success; record-only follow-up must be validated separately.

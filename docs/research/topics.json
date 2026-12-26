@@ -1,5 +1,5 @@
 {
-  "revision": 26,
+  "revision": 27,
   "topics": [
     {
       "id": "R-01",
@@ -755,7 +755,11 @@
         "SRC-350",
         "SRC-351",
         "SRC-352",
-        "SRC-353"
+        "SRC-353",
+        "SRC-357",
+        "SRC-358",
+        "SRC-359",
+        "SRC-361"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -845,7 +849,8 @@
         "SRC-346",
         "SRC-347",
         "SRC-348",
-        "SRC-351"
+        "SRC-351",
+        "SRC-355"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -931,7 +936,15 @@
         "SRC-350",
         "SRC-351",
         "SRC-352",
-        "SRC-353"
+        "SRC-353",
+        "SRC-354",
+        "SRC-355",
+        "SRC-356",
+        "SRC-357",
+        "SRC-358",
+        "SRC-359",
+        "SRC-360",
+        "SRC-361"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [
@@ -1017,7 +1030,14 @@
         "SRC-347",
         "SRC-348",
         "SRC-349",
-        "SRC-352"
+        "SRC-352",
+        "SRC-354",
+        "SRC-355",
+        "SRC-356",
+        "SRC-357",
+        "SRC-358",
+        "SRC-360",
+        "SRC-361"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

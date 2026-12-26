@@ -1,5 +1,5 @@
 {
-  "revision": 26,
+  "revision": 27,
   "sources": [
     {
       "id": "SRC-001",
@@ -6752,6 +6752,154 @@
       "checked": "2026-12-26",
       "revision": "9d1a0ec5c1ee482b22238317a06264daf3f31474",
       "limitation": "Planning registries only; zero product tests passed, no independent audit."
+    },
+    {
+      "id": "SRC-354",
+      "url": "https://github.com/actions/runner-images/issues/13859",
+      "type": "issue-report",
+      "status": "reviewed_report",
+      "evidence_level": "E1",
+      "finding": "Closed report directly read: API37 platform package uses decimal name android-37.0; old bare path can falsely indicate absence.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Historical external report; confirmed separately on own runner, no workaround copied."
+    },
+    {
+      "id": "SRC-355",
+      "url": "https://developer.android.com/tools/sdkmanager",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Official SDK manager lists package identifiers, channels and licenses; check exact installed package and preexisting accepted license state.",
+      "topics": [
+        "R-21",
+        "R-17",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation, not proof of installed packages or license acceptance."
+    },
+    {
+      "id": "SRC-356",
+      "url": "https://developer.android.com/reference/tools/gradle-api/9.4/com/android/build/api/dsl/CompileSdkSpec",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "CompileSdkSpec supports explicit released major/minor API level; use exact package identity and validate AGP resolution.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "9.4 reference, exact TC-A AGP9.3.1 DSL behavior untested."
+    },
+    {
+      "id": "SRC-357",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51983183141",
+      "type": "internal-experiment",
+      "status": "executed_preflight",
+      "evidence_level": "E3",
+      "finding": "Corrected decimal SDK path preflight success: SDK37.0, Build Tools36, JDK21 present; five Maven POMs and verified Gradle9.5.1 ZIP/Wrapper.",
+      "topics": [
+        "R-21",
+        "R-20",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "c5ccbc9dac532b53dbef01abc077b85efe12b472",
+      "limitation": "Presence and metadata only; no full Android plugin build or trusted transitive graph."
+    },
+    {
+      "id": "SRC-358",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51983464119",
+      "type": "internal-experiment",
+      "status": "executed_sdk_smoke",
+      "evidence_level": "E3",
+      "finding": "SDK manager and package.xml identify platform 37.0 revision2; metadata API37.0, preview 0, empty beta/codename, extension22, base SDK true; Java17 compile and D8 min API29 succeed, 740-byte synthetic DEX.",
+      "topics": [
+        "R-21",
+        "R-20",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "058f8a78ee24384108be2ab416325536f6752ff0",
+      "limitation": "Observed runner jar hash, not independently trusted distribution digest; no APK, Kotlin/Compose, AGP, R8, runtime or product acceptance."
+    },
+    {
+      "id": "SRC-359",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51983464107",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Sixth planning-quality run succeeded on exact checkout: 13 Python and 24 Node negative mutations rejected; zero product tests.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "058f8a78ee24384108be2ab416325536f6752ff0",
+      "limitation": "Planning-only qualification; no independent audit."
+    },
+    {
+      "id": "SRC-360",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51983183116",
+      "type": "internal-experiment",
+      "status": "executed_negative_probe",
+      "evidence_level": "E3",
+      "finding": "Exact 37.0 package already listed installed at rev2; older metadata check rejected decimal API and empty codename. Corrected in subsequent RUN-012.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "c5ccbc9dac532b53dbef01abc077b85efe12b472",
+      "limitation": "Failure was probe metadata assumption, not absence or unusable Android SDK."
+    },
+    {
+      "id": "SRC-361",
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Checksum/signature verification covers artifacts including transitive and plugin dependencies; bootstrapped checksums require independent review, not automatic trust.",
+      "topics": [
+        "R-21",
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Current Gradle documentation; exact trial configuration and dependency graph not yet tested."
     }
   ]
 }

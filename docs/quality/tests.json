@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4132,6 +4132,22 @@
         "Retain raw timing and matching reference digest, no native rewrite or buffer tuning based on this fixture; measure Android release build, allocation, throughput and JNI boundary before optimization."
       ],
       "expected": "Verify control: Retain raw timing and matching reference digest, no native rewrite or buffer tuning based on this fixture; measure Android release build, allocation, throughput and JNI boundary before optimization. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-251",
+      "req_ids": [
+        "REQ-251"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Synthetic decimal package listing plus exact hosted SDK metadata; wrong minor/beta and stale revision negative controls.",
+      "steps": [
+        "Check exact installed and available package identity and revision; compare package.xml and source.properties.",
+        "Confirm Java17 SDK compile and D8 minimum API29 smoke; retain evidence separately from product acceptance."
+      ],
+      "expected": "Exact 37.0 package selected; other package versions do not authorize a pass; observed compile/DEX result recorded without claiming AGP or product acceptance.",
       "evidence": []
     }
   ]
