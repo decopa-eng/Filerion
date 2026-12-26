@@ -32,3 +32,6 @@ Test cases (proposed, not run): own profile vs cross-profile deny/allow content 
 
 ## Pass 3 — scheduler and LAN policy follow-up
 SRC-060..063: review API 36 job quotas even with FGS, OS/target-specific FGS rules and API 37 LAN policy versus user-mediated NSD discovery. Play eligibility is not permission grant. SRC-063 supplements SRC-016, not independent evidence. OEM and physical test matrix remains open; FIND-040.
+
+## Pass 4 — platform discovery exit
+See [R-01 closure](closures/R-01.md) and [provider matrix](ANDROID-PROVIDER-CAPABILITY-MATRIX.md). SRC-199..208, FIND-088..093; current NSD grant/network lifecycle, USB disconnect, provider descriptor modes, OS memory termination and profile policy. Research scope accepted only; actual compatibility and distribution remain open.

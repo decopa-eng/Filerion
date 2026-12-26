@@ -1,5 +1,5 @@
 {
-  "revision": 15,
+  "revision": 16,
   "findings": [
     {
       "id": "FIND-001",
@@ -1039,6 +1039,88 @@
       "status": "open",
       "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement.",
       "evidence": []
+    },
+    {
+      "id": "FIND-088",
+      "description": "Selected NSD service grant does not authorize every address or future network connection.",
+      "severity": "high",
+      "feature": "FLR-12",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Bind service identity, current network and authorized addresses; refresh callback and check grant, reauthenticate peer independently; never expand picker scope into broad scanning.",
+      "evidence": [
+        "SRC-016",
+        "SRC-199"
+      ]
+    },
+    {
+      "id": "FIND-089",
+      "description": "USB grant and mounted path are not persistent volume identity or access.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Invalidate mount/USB session and queued mutation on detach, reauthorize and reconcile object identity on reconnect, do not assume path/UUID alone sufficient.",
+      "evidence": [
+        "SRC-202",
+        "SRC-203",
+        "SRC-204"
+      ]
+    },
+    {
+      "id": "FIND-090",
+      "description": "ContentResolver null or FileNotFoundException may indicate provider crash or unsupported mode rather than absence.",
+      "severity": "high",
+      "feature": "CORE-12",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Separate unavailable/unsupported/unknown from confirmed absence; no destructive create/replace on ambiguous lookup.",
+      "evidence": [
+        "SRC-205",
+        "SRC-206"
+      ]
+    },
+    {
+      "id": "FIND-091",
+      "description": "Provider descriptor can be nonseekable and write mode need not truncate existing content.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Require explicit stream/seek/truncate capabilities and fresh staging; verify exact output length and digest; no in-place destructive overwrite without proved semantics.",
+      "evidence": [
+        "SRC-205",
+        "SRC-206",
+        "SRC-123"
+      ]
+    },
+    {
+      "id": "FIND-092",
+      "description": "OS memory enforcement or user stop can terminate work without cleanup callback.",
+      "severity": "high",
+      "feature": "FLR-04",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Persist checkpoints and distinguish user stop from resumable system interruption; no auto destructive replay, bound buffers and record exit cause when available.",
+      "evidence": [
+        "SRC-038",
+        "SRC-060",
+        "SRC-201"
+      ]
+    },
+    {
+      "id": "FIND-093",
+      "description": "Provider advertised root/search/child flags do not establish full visibility or online availability.",
+      "severity": "high",
+      "feature": "CORE-14",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Record scope, capability freshness and evidence; unavailable is distinct from empty, never infer completeness from provider flags.",
+      "evidence": [
+        "SRC-207",
+        "SRC-020",
+        "SRC-017"
+      ]
     }
   ]
 }

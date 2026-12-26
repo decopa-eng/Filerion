@@ -51,3 +51,6 @@
 
 ## LOG-015 — 2026-12-26
 - Verified parent 99e688b659afc22fe0c0b6adfca34e46e1f28a8a. Added SRC-191..198, FIND-085..087; three pinned license texts, five manual leads. R-03 research closure accepted after self-review (3/20). Reconstructed and checked controlled parent registry projection; executed exact original validator and hardened Python validator, regression baseline plus 13 rejected mutations. Full checkout blocked by DNS; stand-in record paths separately verified at upstream. RUN-001 records limitations; FIND-062/087 remain open. Candidate readback and structural checks required; no device, app build, adoption or independent audit. Both replans remain pending.
+
+## LOG-016 — 2026-12-26
+- Verified parent 9e32cc24117f1300d6407966efd9c50118f4ee1d. Added SRC-199..208, FIND-088..093 and refreshed four prior source descriptions (no duplicate source IDs). R-01 research accepted after same-agent review, 4/20; eight-class provider capability/lifecycle matrix and OS/OEM test obligations recorded. R-04/R-05 remain open, no actual device, build, full-checkout Python execution, library adoption or product acceptance. Structural cross-reference and candidate readback checks before publication. Both replans remain pending.

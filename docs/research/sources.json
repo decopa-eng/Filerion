@@ -1,12 +1,12 @@
 {
-  "revision": 14,
+  "revision": 15,
   "sources": [
     {
       "id": "SRC-001",
       "url": "https://developer.android.com/training/data-storage/shared/documents-files",
       "type": "primary-platform",
       "status": "initial_read",
-      "finding": "SAF uses user-selected documents and directories; Android 11+ imposes tree selection restrictions.",
+      "finding": "SAF uses user-selected documents and directories; Android 11+ imposes tree selection restrictions. Persisted URI grants do not retain access after associated document move/delete; virtual exports require alternate MIME representation.",
       "topics": [
         "R-01",
         "R-04"
@@ -225,7 +225,7 @@
       "type": "primary-platform",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "API 37 target-specific behavior changes; review all-app changes separately.",
+      "finding": "API 37 target-specific behavior changes; review all-app changes separately. API 37 native dynamic code loading restrictions, large-screen opt-out removal and sensitive-screen content capture policy require review.",
       "topics": [
         "R-01",
         "R-21"
@@ -265,7 +265,7 @@
       "type": "primary-platform",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "Selected media access may expose only a subset; do not infer complete storage coverage.",
+      "finding": "Selected media access may expose only a subset; do not infer complete storage coverage. Refresh on resume; permission can change from full to partial and selected URI access may expire.",
       "topics": [
         "R-01",
         "R-10"
@@ -674,7 +674,7 @@
       "type": "primary-documentation",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "UIDT requires user initiation and notification; appropriate for long remote transfer, not uninterrupted guarantee.",
+      "finding": "UIDT requires user initiation and notification; appropriate for long remote transfer, not uninterrupted guarantee. Persist state even if onStopJob is not invoked; distinguish user Task Manager stop from system rescheduling.",
       "topics": [
         "R-01",
         "R-05"
@@ -3801,6 +3801,211 @@
       "revision": "8c7410122f23cd2f6e4681e5b5a3891a264b9b0a",
       "blob_sha": "8c27c67fd0a12a1e18db983f19450abed435e689",
       "limitation": "Pinned default-branch root license only, not release or full code reuse clearance."
+    },
+    {
+      "id": "SRC-199",
+      "url": "https://developer.android.com/reference/android/net/nsd/NsdManager",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "API 37 selected-service grants are associated with resolved host addresses and network; refresh via service callback on network/address change and check grant.",
+      "topics": [
+        "R-01",
+        "R-07"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-12",
+        "CORE-06",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-200",
+      "url": "https://developer.android.com/work/guide",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Managed profiles have isolated data and policy-dependent intent resolution; grantUriPermission alone applies within same profile.",
+      "topics": [
+        "R-01",
+        "R-16"
+      ],
+      "features": [
+        "FLR-18",
+        "CORE-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-201",
+      "url": "https://developer.android.com/about/versions/17/behavior-changes-all",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Device-RAM-based memory limits can terminate processes regardless of target; capture exit reason and recover without relying on callbacks.",
+      "topics": [
+        "R-01",
+        "R-15",
+        "R-16"
+      ],
+      "features": [
+        "FLR-04",
+        "CORE-07",
+        "CORE-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-202",
+      "url": "https://developer.android.com/develop/connectivity/usb/host",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "USB host availability is hardware-dependent; raw device access requires explicit permission and interface handling, not equivalent to mounted filesystem access.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "CORE-06",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-203",
+      "url": "https://developer.android.com/reference/android/hardware/usb/UsbManager",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "USB requestPermission grant expires on disconnect; reconnect cannot inherit prior authorization.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "CORE-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-204",
+      "url": "https://developer.android.com/reference/android/os/storage/StorageVolume",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Volume directory may be null when unmounted, UUID may be absent, mount path grants no additional access; scope by current mount and capability.",
+      "topics": [
+        "R-01",
+        "R-04",
+        "R-10"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-23",
+        "CORE-03",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-205",
+      "url": "https://developer.android.com/reference/android/content/ContentResolver.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Read/write descriptor can be pipe/socket, null after provider crash; FileNotFoundException can mean invalid mode, not only absent object.",
+      "topics": [
+        "R-01",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "CORE-03",
+        "CORE-12"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-206",
+      "url": "https://developer.android.com/reference/android/content/ContentProvider.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Provider w mode may not truncate; typed open may convert data, remote proxy file descriptor may provide on-demand access.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-11"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-30",
+        "CORE-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-207",
+      "url": "https://developer.android.com/reference/android/provider/DocumentsContract.Root",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Root-level search, locality, offline and child-test flags are distinct; advertised capabilities do not guarantee availability or complete enumeration.",
+      "topics": [
+        "R-04",
+        "R-10"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-06",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-208",
+      "url": "https://developer.android.com/guide/app-compatibility/test-debug",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Compatibility framework supports targeted change testing; distinguish device OS changes from target-gated changes; overrides do not replace actual release tests.",
+      "topics": [
+        "R-01",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
     }
   ]
 }

@@ -32,6 +32,8 @@
 | [R-03 research closure](research/closures/R-03.md) | Desktop and adjacent-tool discovery acceptance |
 | [Validator RUN-001](quality/VALIDATOR-REGRESSION-001.md) | Actual Python projection run and 13 negative tests, exact-checkout residual |
 | [Validator regression script](../scripts/test_validate_project.py) | Disposable planning-input mutation tests |
+| [R-01 research closure](research/closures/R-01.md) | Platform research acceptance and mandatory OS/target tests |
+| [Android provider capability matrix](research/ANDROID-PROVIDER-CAPABILITY-MATRIX.md) | Eight provider classes, permission and failure boundaries |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -1,11 +1,11 @@
 {
-  "revision": 14,
+  "revision": 15,
   "topics": [
     {
       "id": "R-01",
       "title": "Android platform and OS boundaries",
       "scope": "SAF, MediaStore, all-files access, Android/data/obb, URI grants, intents, work profiles, Android version/SDK and distribution policy, background jobs, LAN permission, 16 KiB, OEM restrictions",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-001",
         "SRC-002",
@@ -38,11 +38,20 @@
         "SRC-140",
         "SRC-168",
         "SRC-169",
-        "SRC-180"
+        "SRC-180",
+        "SRC-199",
+        "SRC-200",
+        "SRC-201",
+        "SRC-202",
+        "SRC-203",
+        "SRC-204",
+        "SRC-205",
+        "SRC-208"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-01-ANDROID-PLATFORM.md"
+      "review_record": "docs/research/closures/R-01.md",
+      "closure_record": "docs/research/closures/R-01.md"
     },
     {
       "id": "R-02",
@@ -166,7 +175,13 @@
         "SRC-170",
         "SRC-171",
         "SRC-172",
-        "SRC-180"
+        "SRC-180",
+        "SRC-202",
+        "SRC-203",
+        "SRC-204",
+        "SRC-205",
+        "SRC-206",
+        "SRC-207"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -215,7 +230,9 @@
         "SRC-139",
         "SRC-140",
         "SRC-141",
-        "SRC-193"
+        "SRC-193",
+        "SRC-205",
+        "SRC-206"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -280,7 +297,8 @@
         "SRC-158",
         "SRC-159",
         "SRC-173",
-        "SRC-174"
+        "SRC-174",
+        "SRC-199"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -352,7 +370,9 @@
         "SRC-169",
         "SRC-170",
         "SRC-171",
-        "SRC-172"
+        "SRC-172",
+        "SRC-204",
+        "SRC-207"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -375,7 +395,8 @@
         "SRC-173",
         "SRC-174",
         "SRC-175",
-        "SRC-176"
+        "SRC-176",
+        "SRC-206"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -489,7 +510,8 @@
         "SRC-111",
         "SRC-112",
         "SRC-124",
-        "SRC-193"
+        "SRC-193",
+        "SRC-201"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -537,7 +559,10 @@
         "SRC-176",
         "SRC-178",
         "SRC-183",
-        "SRC-190"
+        "SRC-190",
+        "SRC-200",
+        "SRC-201",
+        "SRC-208"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
