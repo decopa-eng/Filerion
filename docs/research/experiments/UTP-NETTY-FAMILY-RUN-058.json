@@ -1,0 +1,209 @@
+{
+  "run": "RUN-058",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/51999712349",
+  "head": "b20ffff4d7619c302677adb3aade5b77520782f5",
+  "job": 160776817473,
+  "conclusion": "success",
+  "synthetic_cases_passed": 6,
+  "candidate_count": 12,
+  "pom_confirmed": 12,
+  "osv_matched": 0,
+  "candidates": [
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-buffer",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 2188,
+        "coordinate": "io.netty:netty-buffer:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.1.137.Final/netty-buffer-4.1.137.Final.pom",
+        "sha256_observed": "5ea302272928331a37743c30f166bfbbe6c1f27e268d2c8b3e73c1e06702abf3",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 6081,
+        "coordinate": "io.netty:netty-codec:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec/4.1.137.Final/netty-codec-4.1.137.Final.pom",
+        "sha256_observed": "6d389cab868344dfe7299f5aa24f82fc0a2cac0e43fd207dd178b334c27601d8",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec-http",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 4972,
+        "coordinate": "io.netty:netty-codec-http:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.1.137.Final/netty-codec-http-4.1.137.Final.pom",
+        "sha256_observed": "8b20d9e9a4b59ef8b58136e6a6d936299168960e46d66a00f2d60123f6307447",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec-http2",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 6537,
+        "coordinate": "io.netty:netty-codec-http2:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.1.137.Final/netty-codec-http2-4.1.137.Final.pom",
+        "sha256_observed": "02d3f7e352077e3663bd188bf53a944a1434e410ea582e5731edac4f96a70d58",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec-socks",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 3145,
+        "coordinate": "io.netty:netty-codec-socks:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.1.137.Final/netty-codec-socks-4.1.137.Final.pom",
+        "sha256_observed": "cdf7b6e497dce98fe6c3a0fee65e7db9697fbe5d6095e789caaa26c800e7f823",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-common",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 10340,
+        "coordinate": "io.netty:netty-common:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.1.137.Final/netty-common-4.1.137.Final.pom",
+        "sha256_observed": "143b18644fb2e533b661f97113d58e1810dc5aff8549f867f85643f267e964cc",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-handler",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 5400,
+        "coordinate": "io.netty:netty-handler:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.1.137.Final/netty-handler-4.1.137.Final.pom",
+        "sha256_observed": "4af68c10b23bdc576ec83615b3004a5433c3dfffece5891886e06bdc84bcae48",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-handler-proxy",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 4158,
+        "coordinate": "io.netty:netty-handler-proxy:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.1.137.Final/netty-handler-proxy-4.1.137.Final.pom",
+        "sha256_observed": "09c22131eae983bff6f67f2b926ae326faa330d1b29049dc792ce4ded49255aa",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-parent",
+      "group": "io.netty",
+      "kind": "metadata_parent",
+      "pom_observed": {
+        "bytes": 107290,
+        "coordinate": "io.netty:netty-parent:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom",
+        "sha256_observed": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-resolver",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 2195,
+        "coordinate": "io.netty:netty-resolver:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.1.137.Final/netty-resolver-4.1.137.Final.pom",
+        "sha256_observed": "c53455466bbfcae8b8694020adffe9bcf3c80522c488a35a518e0a8971c1f2aa",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-transport",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 2919,
+        "coordinate": "io.netty:netty-transport:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.1.137.Final/netty-transport-4.1.137.Final.pom",
+        "sha256_observed": "d78debcdc4e5de346f8ea6ccae493c6fc0a95608b902b0a20d0f5860d864cc1c",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-transport-native-unix-common",
+      "group": "io.netty",
+      "kind": "binary_candidate",
+      "pom_observed": {
+        "bytes": 33706,
+        "coordinate": "io.netty:netty-transport-native-unix-common:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.1.137.Final/netty-transport-native-unix-common-4.1.137.Final.pom",
+        "sha256_observed": "7c0b866bf08c1a00c7b9dba7810344f8aaa24e548af34f2292681e0a4cbcabf9",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    }
+  ],
+  "limitations": [
+    "Metadata and OSV screening only; no binary compatibility or runtime qualification.",
+    "Parent POM not a selected binary module. No proof of complete UTP graph, independent trust, license or adoption."
+  ]
+}

@@ -15,6 +15,7 @@ from probe_patch_candidates import pom
 from probe_dependency_advisories import collect
 from probe_jvm_class_sources import observe, trace_env, self_test
 from probe_residual_scope import summarize, self_test as scope_self_test
+from probe_utp_graph import summarize as summarize_utp, self_test as utp_self_test
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -44,12 +45,14 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
     if trace:
         self_test()
+    if utp_graph:
+        utp_self_test()
     watched = set()
     if residual_scope:
         scope_self_test()
@@ -113,6 +116,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         env.pop("FILERION_LINT_COMPONENTS", None)
         if lint_full:
             env["FILERION_LINT_COMPONENTS"] = "1"
+        env.pop("FILERION_UTP_GRAPH", None)
+        if utp_graph:
+            env["FILERION_UTP_GRAPH"] = "1"
         dist = work / "gradle.zip"
         fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
         verify_sha(dist, p["gradle_bin_sha256_expected"])
@@ -125,6 +131,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         observed_resolutions = []
         residual_rows = []
         lint_components = []
+        utp_graph_rows = []
         def execute(args):
             stage_env = env
             if trace:
@@ -143,13 +150,16 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                     if line.startswith("GUAVA_RESOLUTION "):
                         row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
                         observed_resolutions.append({"stage_started": str(len(stages)), **row})
+                    if utp_graph and line.startswith("UTP_GRAPH "):
+                        row = json.loads(line.removeprefix("UTP_GRAPH "))
+                        utp_graph_rows.append({"stage_started": str(len(stages)), **row})
                     if lint_full and line.startswith("LINT_COMPONENTS "):
                         row = json.loads(line.removeprefix("LINT_COMPONENTS "))
                         lint_components.append({"stage_started": str(len(stages)), **row})
                     if residual_scope and line.startswith("RESIDUAL_RESOLUTION "):
                         row = json.loads(line.removeprefix("RESIDUAL_RESOLUTION "))
                         residual_rows.append({"stage_started": str(len(stages)), **row})
-                if len(observed_resolutions) > 2000 or len(residual_rows) > 2000:
+                if max(len(observed_resolutions), len(residual_rows), len(utp_graph_rows)) > 2000:
                     raise ValueError("Resolution observation budget exceeded")
             return lines
         # Bootstrap checksums are observations, not independent trust.
@@ -274,14 +284,24 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             if not all(outcome[k] for k in ("lint_exact_versions", "lint_no_watched_residuals",
                                             "utp_watched_selections_unchanged")) or outcome["candidate_advisories"]:
                 raise SystemExit("Expanded Lint trial acceptance failed; retain blocker")
+        if utp_graph:
+            baseline_utp = json.loads((ROOT / "docs/research/experiments/LINT-FULL-RUN-054.json").read_text())
+            utp = summarize_utp(utp_graph_rows, baseline_utp["resolution_rows"], watched)
+            selected_utp = set(utp["selected_coordinates"])
+            utp["selected_advisories"] = scan(selected_utp)
+            utp["selected_not_in_metadata_inventory"] = sorted(selected_utp - coords)
+            for row in utp_graph_rows:
+                print("UTP_STAGE_GRAPH " + json.dumps(row), flush=True)
+            print("UTP_GRAPH_SCOPE " + json.dumps(utp), flush=True)
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"]),
-         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"]),
-         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"]),
-         lint_full=sys.argv[1:] == ["--lint-full"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
+         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
+         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"]),
+         utp_graph=sys.argv[1:] == ["--utp-graph"])

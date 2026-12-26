@@ -7,6 +7,7 @@ on:
       - 'scripts/probe_patched_build.py'
       - 'scripts/probe_jvm_class_sources.py'
       - 'scripts/probe_residual_scope.py'
+      - 'scripts/probe_utp_graph.py'
       - 'docs/research/experiments/guava-resolution-observer.init.gradle'
       - '.github/workflows/patched-build-trial.yml'
   workflow_dispatch:
@@ -39,7 +40,7 @@ jobs:
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
       - name: Run isolated constrained classpath build and class-source observation
-        run: python3 -B scripts/probe_patched_build.py --lint-full
+        run: python3 -B scripts/probe_patched_build.py --utp-graph
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

@@ -34,6 +34,16 @@ class GuavaResolutionObserver implements DependencyResolutionListener {
             }.collect { c -> c.id.group + ":" + c.id.module + ":" + c.id.version }.sort()
             println("LINT_COMPONENTS " + JsonOutput.toJson([event: event, selected: versions]))
         }
+        if (d.path.startsWith(":unified-test-platform-") && System.getenv("FILERION_UTP_GRAPH") == "1") {
+            def modules = components.findAll { it.id instanceof ModuleComponentIdentifier }
+                .collect { c -> c.id.group + ":" + c.id.module + ":" + c.id.version }.sort()
+            def unresolved = graph.allDependencies.findAll {
+                it instanceof org.gradle.api.artifacts.result.UnresolvedDependencyResult
+            }.size()
+            if (modules.size() > 2000 || unresolved > 0) throw new GradleException("Incomplete UTP graph")
+            println("UTP_GRAPH " + JsonOutput.toJson([event: event, configuration: d.path,
+                selected: modules, non_module_count: components.size() - modules.size()]))
+        }
         if (selected.isEmpty() && residual.isEmpty()) return
         def edges = graph.allDependencies
         if (edges.size() > 50000) throw new GradleException("Observation edge budget exceeded")
