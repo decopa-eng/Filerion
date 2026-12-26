@@ -1,4 +1,9 @@
-# Project state — 2026-12-26
+# Project state — 2026-12-27
+
+## CURRENT — supersedes historical entries below
+R-20/WP-02 accepted at bounded planning scope; canonical rev 2.0. 20/20 discovery topics accepted; all 21 research packages closed at planning scope. 426 sources, 143 findings (135 open, 18 critical), 455 planned tests, zero product passes, 14 optional candidates none adopted. WP-03 pending exact new checkout CI; next FND-01 original Android shell and FND-02 executable contracts. WP-13/G9 mandatory before WP-04. No global research blocker for separable downstream checks; no production acceptance, license clearance, trust or device proof. [Decision](docs/project/RESEARCH-REPLAN-DECISION.md) and [Foundation execution](docs/project/FOUNDATION-EXECUTION.md). FIL-DIR-005 prioritizes working software.
+
+## Historical records (not current blockers)
 
 Status: bounded discovery accepted; feasibility and research synthesis started, no application code or release. Owner-approved FIL-BRAND-001 unchanged. FIL-DIR-004: free standard GitHub-hosted runners first; verified free fallback only if insufficient, no paid services or automatic billing. FIL-DIR-001 requires indexed records and research-first; FIL-DIR-002 authorizes autonomous development, license-compliant open-source reuse and best-fit current stable languages. All 40 feature areas and 16 shared areas remain proposed until synthesis. Plan rev 1.2 adds owner-directed WP-13/G9 (FIL-DIR-003) after accepted WP-03 Foundation; mandatory post-research rev 2.0+ and post-Foundation rev 3.0+ remain pending.
 

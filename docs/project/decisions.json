@@ -1,10 +1,10 @@
 {
-  "revision": 2,
+  "revision": 3,
   "decisions": [
     {
       "id": "ADR-001",
       "title": "Kotlin-first with evidence-gated native candidates",
-      "status": "provisional",
+      "status": "accepted_bounded_baseline",
       "directive": "FIL-DIR-002",
       "research": [
         "R-21",
@@ -28,11 +28,14 @@
         "SRC-346",
         "SRC-347",
         "SRC-348",
-        "SRC-349"
+        "SRC-349",
+        "SRC-419",
+        "SRC-423",
+        "SRC-425"
       ],
       "document": "TECHNOLOGY-STRATEGY.md",
       "finalize_at": "R-20",
-      "limitation": "Discovery accepted only. Exact Android toolchain artifacts and build/spike qualification pending WP-02/R-20; no production freeze."
+      "limitation": "Kotlin-first and existing TC-A experimental tuple selected for Foundation evaluation; no production dependency admission. Compatibility, trust, license and actual runtime evidence remain gated."
     },
     {
       "id": "ADR-002",
@@ -47,6 +50,24 @@
       ],
       "document": "OPEN-SOURCE-POLICY.md",
       "limitation": "Original project license and candidate-specific clearance open"
+    },
+    {
+      "id": "ADR-003",
+      "title": "Bounded research closure and delivery-first Foundation",
+      "status": "accepted_policy",
+      "directive": "FIL-DIR-005",
+      "research": [
+        "R-20",
+        "R-21"
+      ],
+      "sources": [
+        "SRC-419",
+        "SRC-423",
+        "SRC-425",
+        "SRC-426"
+      ],
+      "document": "RESEARCH-REPLAN-DECISION.md",
+      "limitation": "Planning decision only; no product, release or dependency acceptance."
     }
   ]
 }

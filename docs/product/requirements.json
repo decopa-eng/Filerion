@@ -1,6 +1,6 @@
 {
-  "revision": 47,
-  "status": "draft_not_accepted",
+  "revision": 48,
+  "status": "accepted_planning_baseline",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
     {

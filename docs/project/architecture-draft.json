@@ -1,6 +1,6 @@
 {
-  "revision": 2,
-  "status": "draft_not_accepted",
+  "revision": 3,
+  "status": "accepted_logical_baseline",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "modules": [
     {

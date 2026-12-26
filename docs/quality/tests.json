@@ -1,6 +1,6 @@
 {
-  "revision": 18,
-  "status": "draft_not_executed",
+  "revision": 19,
+  "status": "planned_not_executed",
   "tests": [
     {
       "id": "TST-001",

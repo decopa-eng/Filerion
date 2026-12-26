@@ -252,3 +252,6 @@
 
 ## LOG-082 — 2026-12-27
 - Parent 56a3650475cab37c4c46fef8eec28d8a360e86f4. RUN-090 license ancestry success: all 21 chains, 30 unique pinned POMs, 5 direct/16 ancestor declarations, 17 Apache-2.0/3 Bouncy Castle/1 JDOM custom declared families, eight fixtures. RUN-091 planning CI 8/8 and 15/24/8 checks. SRC-425/426 indexed and 455 provenance records regenerated. Prepared 21 pinned binary JAR text lead scan and 12 exact-version sources JAR requests for previous missing filename leads, eight fixtures. Source hashes first observations only; no extraction, execution, legal clearance, independent trust, device runtime or adoption. Both replans preserved. Actual CI pending.
+
+## LOG-083 — 2026-12-27
+- Parent c9b13bf72b02a9385b0d61f2cf1ceac220889b4a. Owner correction FIL-DIR-005: stop unproductive research/unrealistic targets. Reviewed SRC-419/423/425/426 and 455 pairs/143 findings. Accepted bounded R-20/WP-02 synthesis and rev 2.0; open risks/tests retained at affected gates. Updated validator for explicit planning state and negative transition cases. WP-03 pending exact CI, next original Android shell and contracts. WP-13 unchanged; no adoption or product passes. No repeated experiment.

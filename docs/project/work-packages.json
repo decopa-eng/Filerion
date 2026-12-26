@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "packages": [
     {
       "id": "WP-00",
@@ -20,11 +20,12 @@
     {
       "id": "WP-02",
       "title": "Feasibility spikes & research synthesis",
-      "exit": "Synthetic proof-of-concepts for high-risk claims; R-20; revised plan, feature IDs, dependency DAG, risks and budget; evidence-based technical acceptance; unresolved owner decisions escalated",
-      "status": "in_progress",
+      "exit": "Bounded research synthesis and rev 2.0 execution baseline; evidence-linked phase-specific risk disposition; no product qualification implied.",
+      "status": "accepted",
       "depends_on": [
         "WP-01"
-      ]
+      ],
+      "acceptance_record": "docs/project/RESEARCH-REPLAN-DECISION.md"
     },
     {
       "id": "WP-03",

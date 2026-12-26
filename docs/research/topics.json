@@ -1,5 +1,5 @@
 {
-  "revision": 56,
+  "revision": 57,
   "topics": [
     {
       "id": "R-01",
@@ -971,7 +971,7 @@
       "id": "R-20",
       "title": "Research synthesis and replan",
       "scope": "Trace every prior feature and new finding, deduplicate, score user value/risk/cost/feasibility, prototype hard unknowns, revise scope/dependencies/budgets, technical decision packet, unresolved owner decisions and gate before product coding",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-137",
         "SRC-141",
@@ -1083,7 +1083,8 @@
         "R-19",
         "R-21"
       ],
-      "review_record": "docs/research/R-20-SYNTHESIS-INTAKE.md"
+      "review_record": "docs/research/R-20-SYNTHESIS-INTAKE.md",
+      "closure_record": "docs/research/closures/R-20.md"
     },
     {
       "id": "R-21",

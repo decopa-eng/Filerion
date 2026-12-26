@@ -157,3 +157,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [License parent RUN-090 success](research/experiments/CANDIDATE-LICENSE-PARENTS-RUN-090.json) — 21 complete literal POM chains and 30 pinned POMs.
 - [Candidate text lead screen](research/experiments/CANDIDATE-LICENSE-TEXT-SCREEN.md) — actual bounded archive text candidate observations.
+
+- [Current rev 2.0 bounded replan decision](project/RESEARCH-REPLAN-DECISION.md)
+- [Foundation execution](project/FOUNDATION-EXECUTION.md)
+- [R-20 planning closure](research/closures/R-20.md)

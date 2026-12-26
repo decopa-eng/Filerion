@@ -1,4 +1,4 @@
-# Master work plan — rev 1.2 (2026-12-26)
+# Master work plan — rev 2.0 (2026-12-27)
 
 Objective: deliver an original premium Android advanced file manager with safety and privacy, measured efficiency and predictable failure behavior. Do not optimize feature count at the expense of usefulness. Canonical tasks: [work-packages.json](work-packages.json). Scope baseline: [features](../product/features.json). Research: [protocol](../research/PROTOCOL.md), [topics](../research/topics.json).
 
@@ -50,3 +50,6 @@ Use public evidence and existing authorized tools; FIL-DIR-004 prioritizes free 
 
 ## Discovery handoff (2026-12-26)
 WP-01 accepted for bounded discovery only; R-20/WP-02 started using [synthesis intake](../research/R-20-SYNTHESIS-INTAKE.md). Rev 1.2 retained until full rev 2.0+ synthesis and feasibility review; WP-03 and WP-13 pending. Core Android build feasibility remains open and blocks WP-02 acceptance. No production coding authorized by discovery acceptance.
+
+## Rev 2.0 — bounded research synthesis accepted (FIL-DIR-005)
+Previous discovery handoff and global research blockers above are historical. [Decision](RESEARCH-REPLAN-DECISION.md) supersedes them with phase-specific risk disposition. R-20/WP-02 accepted at planning scope; WP-03 pending exact checkout validation. Adopt the area/phase/priority table in [historical rev 2 draft](WORK-PLAN-REV2-DRAFT.md) and machine registries as execution baseline, not product acceptance or first-release promise. Follow [Foundation execution](FOUNDATION-EXECUTION.md). Mandatory WP-13 unchanged. No unqualified dependency, destructive capability or release.
