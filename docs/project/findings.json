@@ -1,5 +1,5 @@
 {
-  "revision": 33,
+  "revision": 34,
   "findings": [
     {
       "id": "FIND-001",
@@ -1889,14 +1889,16 @@
       "feature": "CORE-16",
       "research": "R-16",
       "status": "open",
-      "resolution": "Retrieve complete current advisory records and affected/fixed ranges; classify exact plugin/buildscript/tool/runtime graph paths and actual binary scope, determine applicable reachability without treating missing runtime match as safety. Prefer patched compatible official toolchain or removal/isolation of affected dependencies; do not blindly force transitive versions or accept vulnerable artifacts. Repeat strict build, lint, native checks and advisory scan on reviewed graph; unresolved exposure blocks production toolchain admission. RUN-023 retrieved all 52 advisory records and 93 affected-coordinate pairs with fixed events. Query exact same-line candidate versions separately; severity labels are upstream, not assessed product severity. No automatic transitive override. RUN-025 graph selects six matched coordinates; prioritize these while keeping other 15 unresolved in other build/metadata scopes. RUN-026 metadata screening partial failure, no candidate adoption.",
+      "resolution": "Retrieve complete current advisory records and affected/fixed ranges; classify exact plugin/buildscript/tool/runtime graph paths and actual binary scope, determine applicable reachability without treating missing runtime match as safety. Prefer patched compatible official toolchain or removal/isolation of affected dependencies; do not blindly force transitive versions or accept vulnerable artifacts. Repeat strict build, lint, native checks and advisory scan on reviewed graph; unresolved exposure blocks production toolchain admission. RUN-023 retrieved all 52 advisory records and 93 affected-coordinate pairs with fixed events. Query exact same-line candidate versions separately; severity labels are upstream, not assessed product severity. No automatic transitive override. RUN-025 graph selects six matched coordinates; prioritize these while keeping other 15 unresolved in other build/metadata scopes. RUN-026 metadata screening partial failure, no candidate adoption. RUN-028 all 13 exact candidate metadata screens passed. Evaluate only selected classpath modules plus aligned BC sibling in a disposable strict-constraint trial, then rescan full observed metadata and graph; do not add unused Netty/HttpClient or adopt unsupported plugin overrides.",
       "evidence": [
         "SRC-372",
         "SRC-368",
         "SRC-369",
         "SRC-374",
         "SRC-376",
-        "SRC-377"
+        "SRC-377",
+        "SRC-378",
+        "SRC-379"
       ]
     }
   ]

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Research-only classpath constraint trial; never modifies the canonical fixture."""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from probe_android_build import apk_inventory, FIXTURE
+from probe_toolchain import fetch, verify_sha
+from probe_sdk import properties, license_fingerprint
+from probe_patch_candidates import pom
+from probe_dependency_advisories import collect
+
+ROOT = Path(__file__).resolve().parents[1]
+PATCHES = {
+    "com.google.guava:guava": "33.7.2-jre",
+    "org.apache.commons:commons-lang3": "3.18.0",
+    "org.bitbucket.b_c:jose4j": "0.9.6",
+    "org.bouncycastle:bcpkix-jdk18on": "1.85",
+    "org.bouncycastle:bcprov-jdk18on": "1.85",
+    "org.bouncycastle:bcutil-jdk18on": "1.85",
+    "org.jdom:jdom2": "2.0.6.1",
+}
+
+def scan(coords):
+    keys = sorted(set(coords))
+    queries = [{"package": {"name": k.rsplit(":", 1)[0], "ecosystem": "Maven"},
+                "version": k.rsplit(":", 1)[1]} for k in keys]
+    matches = collect(queries)
+    return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
+
+def main():
+    if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
+        os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
+        raise SystemExit("Designated disposable public runner only")
+    profiles = json.loads((ROOT / "docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
+    p = profiles["candidate_profiles"][0]
+    if (p["id"], p["gradle"], p["agp"], p["kotlin"]) != ("TC-A", "9.5.1", "9.3.1", "2.4.20"):
+        raise ValueError("Review changed profile")
+    sdk = Path(os.environ["ANDROID_HOME"])
+    jar = sdk / "platforms/android-37.0/android.jar"
+    if properties(jar.parent / "source.properties").get("Pkg.Revision") != "2" or hashlib.sha256(jar.read_bytes()).hexdigest() != profiles["observed_sdk_smoke"]["android_jar_sha256_observed"]:
+        raise ValueError("Unexpected SDK")
+    license_before = license_fingerprint(sdk)
+    baseline = json.loads((ROOT / "docs/research/experiments/ANDROID-BUILD-RUN-018-INVENTORY.json").read_text())
+    graph = json.loads((ROOT / "docs/research/experiments/BUILDSCRIPT-GRAPH-RUN-025.json").read_text())
+    if not set(PATCHES) <= {x.rsplit(":", 1)[0] for x in graph["components"] if x.count(":") == 2}:
+        raise ValueError("Constraint would introduce a previously absent module")
+    desired = {k + ":" + v for k, v in PATCHES.items()}
+    with tempfile.TemporaryDirectory(prefix="filerion-patch-trial-") as temp:
+        work = Path(temp)
+        for i, (key, version) in enumerate(PATCHES.items()):
+            directory = work / ("pom-" + str(i))
+            directory.mkdir()
+            group, artifact = key.split(":")
+            print("PATCH_PREFLIGHT " + json.dumps(pom("https://repo.maven.apache.org/maven2", group, artifact, version, directory)), flush=True)
+        if scan(desired):
+            raise SystemExit("Candidate advisory match; do not execute trial")
+        proj = work / "project"
+        shutil.copytree(FIXTURE, proj)
+        build = proj / "build.gradle.kts"
+        original = build.read_text()
+        anchor = '        classpath("com.android.tools.build:gradle:9.3.1")'
+        if original.count(anchor) != 1:
+            raise ValueError("Fixture changed")
+        constraints = "        constraints {\n" + "".join(
+            f'            add("classpath", "{key}:{version}") {{ version {{ strictly("{version}") }} }}\n'
+            for key, version in PATCHES.items()) + "        }\n"
+        build.write_text(original.replace(anchor, constraints + anchor))
+        java = os.environ["JAVA_HOME_21_X64"]
+        env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
+               "GRADLE_USER_HOME": str(work / "gradle-home")}
+        dist = work / "gradle.zip"
+        fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
+        verify_sha(dist, p["gradle_bin_sha256_expected"])
+        subprocess.run(["unzip", "-q", str(dist), "-d", str(work)], check=True, timeout=60)
+        cmd = [str(work / "gradle-9.5.1/bin/gradle"), "--no-daemon", "--console=plain", "--stacktrace", "--project-dir", str(proj)]
+        def execute(args):
+            run = subprocess.run(cmd + args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, text=True, timeout=480)
+            print(run.stdout, flush=True)
+            print(json.dumps({"args": args, "exit": run.returncode}), flush=True)
+            if run.returncode:
+                raise SystemExit("Research task failed")
+            return run.stdout.splitlines()
+        # Bootstrap checksums are observations, not independent trust.
+        lines = execute(["--write-verification-metadata", "sha256", "reportProbeVersions"])
+        selected = {x.removeprefix("SPIKE_BUILD_COMPONENT ") for x in lines if x.startswith("SPIKE_BUILD_COMPONENT ")}
+        runtime = {x.removeprefix("SPIKE_RUNTIME ") for x in lines if x.startswith("SPIKE_RUNTIME ")}
+        if not desired <= selected or any(x.rsplit(":", 1)[0] in PATCHES and x not in desired for x in selected):
+            raise SystemExit("Requested constraints were not actually selected")
+        if runtime != set(baseline["runtime_resolution"]):
+            raise SystemExit("Unexpected application runtime graph change")
+        execute(["--write-verification-metadata", "sha256", "assembleDebug", "lintDebug", "assembleRelease"])
+        releases = list((proj / "build/outputs/apk/release").glob("*.apk"))
+        if len(releases) != 1:
+            raise ValueError("Expected one release APK")
+        first = apk_inventory(releases[0])
+        subprocess.run([str(sdk / "build-tools/36.0.0/zipalign"), "-c", "-P", "16", "4", str(releases[0])], check=True, timeout=60)
+        if not all(x["load_alignment_16k"] for x in first["libraries"]):
+            raise ValueError("Native alignment failure")
+        metadata = proj / "gradle/verification-metadata.xml"
+        first_meta = hashlib.sha256(metadata.read_bytes()).hexdigest()
+        tree = ET.parse(metadata)
+        coords = set()
+        for c in tree.iter():
+            if c.tag.rsplit("}", 1)[-1] != "component":
+                continue
+            coordinate = ":".join(c.get(k) for k in ("group", "name", "version"))
+            coords.add(coordinate)
+            print("PATCH_INVENTORY " + json.dumps({"coordinate": coordinate,
+                "artifacts": [{"name": a.get("name"), "sha256": [s.get("value") for s in a if s.tag.rsplit("}", 1)[-1] == "sha256"]}
+                              for a in c if a.tag.rsplit("}", 1)[-1] == "artifact"]}), flush=True)
+        # Scan every observed Maven coordinate, not just requested patches.
+        matches = scan(coords)
+        for k, advisories in matches.items():
+            print("PATCH_OSV_MATCH " + json.dumps({"coordinate": k, "selected_buildscript": k in selected,
+                 "runtime_resolution": k in runtime, "advisories": advisories}), flush=True)
+        execute(["--offline", "--dependency-verification", "strict", "--no-build-cache", "clean", "assembleRelease"])
+        second = apk_inventory(releases[0])
+        unchanged = hashlib.sha256(metadata.read_bytes()).hexdigest() == first_meta
+        mapping = proj / "build/outputs/mapping/release/mapping.txt"
+        result = {"patches_selected": len(desired), "selected_components": len(selected), "runtime_unchanged": True,
+                  "observed_coordinates": len(coords), "osv_matched_coordinates": len(matches),
+                  "selected_osv_matches": sum(k in selected for k in matches),
+                  "runtime_osv_matches": sum(k in runtime for k in matches),
+                  "first_release": first["sha256"], "replay_release": second["sha256"],
+                  "byte_identical": first["sha256"] == second["sha256"], "metadata_unchanged": unchanged,
+                  "native_count": len(first["libraries"]), "r8_mapping": mapping.is_file(),
+                  "product_build": "not_run", "runtime": "not_run", "dependency_adoption": False}
+        print("PATCH_TRIAL " + json.dumps(result), flush=True)
+        if not result["byte_identical"] or not unchanged or not mapping.is_file() or license_fingerprint(sdk) != license_before:
+            raise SystemExit("Replay or environment integrity failed")
+        if result["selected_osv_matches"] or result["runtime_osv_matches"]:
+            raise SystemExit("Selected graph has advisory matches; retain blocker")
+
+if __name__ == "__main__":
+    main()

@@ -91,6 +91,7 @@
 | [Patch candidates](research/experiments/DEPENDENCY-PATCH-CANDIDATES.json) | Exact unverified research candidates |
 | [Buildscript graph](research/experiments/BUILDSCRIPT-GRAPH-RUN-025.json) | Selected dependency graph and six advisory-matched paths |
 | [Patch screen first run](research/experiments/PATCH-SCREEN-RUN-026.json) | Partial failure, 10/13 POMs confirmed |
+| [Successful candidate screen](research/experiments/PATCH-SCREEN-RUN-028.json) | 13 exact candidates, metadata only |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -1,5 +1,5 @@
 {
-  "revision": 32,
+  "revision": 33,
   "sources": [
     {
       "id": "SRC-001",
@@ -7206,6 +7206,44 @@
       "checked": "2026-12-26",
       "revision": "2ec4d08a63e34c4e7894876fd3c599f794bc72e8",
       "limitation": "No actual dependency compatibility, artifact admission or vulnerability absence claim."
+    },
+    {
+      "id": "SRC-378",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51988681463",
+      "type": "internal-experiment",
+      "status": "executed_candidate_screen",
+      "evidence_level": "E3",
+      "finding": "Corrected POM parser fixtures 6/6, all 13 candidate POM identities confirmed and no OSV match returned for these exact coordinates.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "c42b94d2923bd91eaa14a980e333d831b5b943e5",
+      "limitation": "Metadata and advisory query only; no compatibility or independent binary trust."
+    },
+    {
+      "id": "SRC-379",
+      "url": "https://docs.gradle.org/current/userguide/dependency_constraints.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Dependency constraints express version requirements without adding unused dependencies; strict constraints participate in conflict resolution.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Research use on isolated buildscript classpath; plugin vendor support and actual compatibility not yet established."
     }
   ]
 }

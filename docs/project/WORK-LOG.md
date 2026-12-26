@@ -132,3 +132,6 @@
 
 ## LOG-042 — 2026-12-26
 - Parent 2ec4d08a63e34c4e7894876fd3c599f794bc72e8. SRC-376/377. RUN-025 observed 112-node/312-edge selected buildscript graph, 6 matching coordinates with paths, 15 outside graph unresolved, repeat APK hash and strict replay passed. RUN-026 partial failure 10/13 POMs, zero OSV matches, three namespace parser rejections; retain original evidence, correct parser locally in candidate probe and add six fixtures. RUN-027 planning CI success. No override/adoption or gate changes.
+
+## LOG-043 — 2026-12-26
+- Parent c42b94d2923bd91eaa14a980e333d831b5b943e5. RUN-028 13/13 exact POMs, six parser regressions and zero OSV matches; RUN-029 planning CI success. SRC-378/379. Seven selected module constraint trial in disposable copy, includes coordinated BC bcutil; no unused dependency addition, forced versions or canonical fixture change. Strict replay, runtime graph and full observed metadata scan gates; results pending. No adoption, product tests or replan changes.
