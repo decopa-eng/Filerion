@@ -11,6 +11,8 @@
 | [Feature register](product/features.json) | FLR-01..40, CORE-01..16 proposed scope |
 | [Research protocol](research/PROTOCOL.md) | Search breadth, evidence, acceptance |
 | [Research topics](research/topics.json) | R-01..21 backlog; R-20 synthesis last |
+| [R-01 Android platform](research/R-01-ANDROID-PLATFORM.md) | First evidence pass, limitations and tests |
+| [R-02 competitor discovery](research/R-02-COMPETITORS.md) | First matrix, pinned candidates and gaps |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -1,23 +1,52 @@
 {
-  "revision": 2,
+  "revision": 3,
   "topics": [
     {
       "id": "R-01",
       "title": "Android platform and OS boundaries",
       "scope": "SAF, MediaStore, all-files access, Android/data/obb, URI grants, intents, work profiles, Android version/SDK and distribution policy, background jobs, LAN permission, 16 KiB, OEM restrictions",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-014",
+        "SRC-015",
+        "SRC-016",
+        "SRC-017",
+        "SRC-018",
+        "SRC-019",
+        "SRC-020",
+        "SRC-021",
+        "SRC-022",
+        "SRC-023"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-01-ANDROID-PLATFORM.md"
     },
     {
       "id": "R-02",
       "title": "Android file managers and UX",
       "scope": "Material Files, Amaze, Fossify, Ghost Commander, MiXplorer, Solid Explorer, X-plore, Total Commander, FX, CX, Files by Google, Samsung My Files, File Manager+, Root Explorer, ZArchiver, MT Manager; distinguish open vs closed and observed vs claimed",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-003",
+        "SRC-004",
+        "SRC-005",
+        "SRC-024",
+        "SRC-025",
+        "SRC-026",
+        "SRC-027",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030",
+        "SRC-031",
+        "SRC-032",
+        "SRC-033"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-02-COMPETITORS.md"
     },
     {
       "id": "R-03",

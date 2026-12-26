@@ -1,14 +1,14 @@
 {
-  "revision": 1,
+  "revision": 2,
   "components": [
     {
       "id": "DEP-001",
       "name": "Material Files",
       "upstream": "https://github.com/zhanghai/MaterialFiles",
       "source": "SRC-003",
-      "license_claim": "GPL-3.0-or-later (upstream description, not exact-file audited)",
+      "license_claim": "GPL-3.0 family (repository metadata and upstream notice; exact file expression pending)",
       "status": "research_candidate",
-      "revision": null,
+      "revision": "93c333960aa897836ba3f215a19d0cb0de494db1",
       "adopted": false
     },
     {
@@ -16,9 +16,39 @@
       "name": "Amaze File Manager",
       "upstream": "https://github.com/TeamAmaze/AmazeFileManager",
       "source": "SRC-004",
-      "license_claim": "GPL-3.0-or-later (upstream description, not exact-file audited)",
+      "license_claim": "GPL-3.0 family (repository metadata and upstream notice; exact file expression pending)",
       "status": "research_candidate",
-      "revision": null,
+      "revision": "650d932e4de28b4472e94bcb9aac936b5703c999",
+      "adopted": false
+    },
+    {
+      "id": "DEP-003",
+      "name": "Fossify File Manager",
+      "upstream": "https://github.com/FossifyOrg/File-Manager",
+      "source": "SRC-033",
+      "revision": "80b4f729c806a988db91a154e4dd7707f848e6c0",
+      "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
+      "status": "research_candidate",
+      "adopted": false
+    },
+    {
+      "id": "DEP-004",
+      "name": "Twig",
+      "upstream": "https://github.com/dev2ex/twig",
+      "source": "SRC-028",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
+      "status": "research_candidate",
+      "adopted": false
+    },
+    {
+      "id": "DEP-005",
+      "name": "Round Sync",
+      "upstream": "https://github.com/NextPlayerCloud/Round-Sync",
+      "source": "SRC-029",
+      "revision": "7281da71feb68f104fc94993a5187d43ea45f33f",
+      "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
+      "status": "research_candidate",
       "adopted": false
     }
   ],

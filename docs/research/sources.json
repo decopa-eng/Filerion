@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "sources": [
     {
       "id": "SRC-001",
@@ -197,6 +197,393 @@
       "features": [],
       "checked": "2026-12-26",
       "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-014",
+      "url": "https://developer.android.com/training/data-storage/manage-all-files",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Special all-files access covers shared storage and eligible removable roots, not unrestricted other-app private directories.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-015",
+      "url": "https://developer.android.com/about/versions/17/behavior-changes-17",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "API 37 target-specific behavior changes; review all-app changes separately.",
+      "topics": [
+        "R-01",
+        "R-21"
+      ],
+      "features": [
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-016",
+      "url": "https://developer.android.com/privacy-and-security/local-network-permission",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "API 37 target apps require local-network access permission for raw sockets and discovery, inbound and outbound; system-mediated exceptions must be reviewed.",
+      "topics": [
+        "R-01",
+        "R-07"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-12",
+        "FLR-14",
+        "FLR-15",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-017",
+      "url": "https://developer.android.com/about/versions/14/changes/partial-photo-video-access",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Selected media access may expose only a subset; do not infer complete storage coverage.",
+      "topics": [
+        "R-01",
+        "R-10"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-18",
+        "FLR-23",
+        "FLR-28"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-018",
+      "url": "https://developer.android.com/training/package-visibility",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Package visibility filtered for API 30+ targets; use scoped queries and policy review for broad visibility.",
+      "topics": [
+        "R-01",
+        "R-12"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-019",
+      "url": "https://support.google.com/googleplay/android-developer/answer/10467955",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "All-files access subject to Play core-functionality eligibility and declaration; not approval of FILERION.",
+      "topics": [
+        "R-01",
+        "R-17"
+      ],
+      "features": [
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-020",
+      "url": "https://developer.android.com/reference/android/provider/DocumentsContract.Document",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Provider flags declare individual supported operations; verify real behavior, not universal guarantees.",
+      "topics": [
+        "R-01",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-021",
+      "url": "https://developer.android.com/training/data-storage/shared/media",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Media ownership and user-mediated modification/trash/delete rules differ; EXIF location may be redacted.",
+      "topics": [
+        "R-01",
+        "R-10"
+      ],
+      "features": [
+        "FLR-05",
+        "FLR-28"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-022",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/data-transfer-options",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Choose task mechanism by trigger, transfer kind and OS; UIDT is not a universal local-copy scheduler.",
+      "topics": [
+        "R-01",
+        "R-05",
+        "R-15"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-023",
+      "url": "https://developer.android.com/blog/posts/android-17-is-here",
+      "type": "primary-platform",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Android 17 release announced 2026-06-16; API 37 confirmed by behavior docs, final SDK tuple still pending.",
+      "topics": [
+        "R-01",
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-024",
+      "url": "https://f-droid.org/en/categories/file-manager/",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Discovery catalog includes specialist file managers beyond baseline.",
+      "topics": [
+        "R-02",
+        "R-18"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-025",
+      "url": "https://f-droid.org/packages/org.fossify.filemanager/",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Fossify advertises lightweight file management and analysis.",
+      "topics": [
+        "R-02",
+        "R-10"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-23"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-026",
+      "url": "https://sourceforge.net/projects/ghostcommander/",
+      "type": "upstream",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Ghost Commander describes dual panels, ZIP and network plugins; exact source revision/license not inspected.",
+      "topics": [
+        "R-02",
+        "R-07"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-10",
+        "FLR-11"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-027",
+      "url": "https://f-droid.org/en/packages/com.twig.app/",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Twig describes cross-source comparison/sync, restic browsing, advanced Git and multiple providers.",
+      "topics": [
+        "R-02",
+        "R-03",
+        "R-18"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-11",
+        "FLR-36",
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-028",
+      "url": "https://github.com/dev2ex/twig",
+      "type": "upstream",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Upstream describes typed path navigation, cross-source picker, restic and multiple protocols; runtime not tested.",
+      "topics": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-18"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-11",
+        "FLR-36",
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-029",
+      "url": "https://github.com/NextPlayerCloud/Round-Sync",
+      "type": "upstream",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "rclone-backed cloud manager and task integration; compare native binary and resource costs.",
+      "topics": [
+        "R-02",
+        "R-08",
+        "R-13"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37",
+        "FLR-38"
+      ],
+      "checked": "2026-12-26",
+      "revision": "7281da71feb68f104fc94993a5187d43ea45f33f",
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-030",
+      "url": "https://www.mixplorer.com/",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor advertises dual panels, tabs, archives and customizable actions; observable claims only.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-10",
+        "FLR-13"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-031",
+      "url": "https://play.google.com/store/apps/details?id=com.ghisler.android.TotalCommander",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor lists configurable commands, directory history, group selection and APK backup.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-08",
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-032",
+      "url": "https://play.google.com/store/apps/details?id=com.lonelycatgames.Xplore",
+      "type": "catalog-or-vendor",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor lists hierarchical tree view, app manager and PC access.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-033",
+      "url": "https://github.com/FossifyOrg/File-Manager",
+      "type": "upstream",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "GitHub repository metadata identifies GPL-3.0 family; exact-file review pending.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [
+        "FLR-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": "80b4f729c806a988db91a154e4dd7707f848e6c0",
+      "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
     }
   ]
 }

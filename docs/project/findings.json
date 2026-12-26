@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "findings": [
     {
       "id": "FIND-001",
@@ -174,6 +174,59 @@
       "research": "R-20",
       "status": "resolved_planning",
       "resolution": "FIL-DIR-003; WP-13/G9 inserted as mandatory post-Foundation gate, downstream DAG and validator updated; actual Foundation and gate acceptance remain pending."
+    },
+    {
+      "id": "FIND-021",
+      "description": "Partial photo/video permission can cause deceptively incomplete search and storage analysis.",
+      "severity": "high",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Expose scope, unknown coverage and reauthorization; test partial, revoke and empty states. SRC-017.",
+      "feature": "FLR-23"
+    },
+    {
+      "id": "FIND-022",
+      "description": "LAN permission for target API 37 applies to discovery, outbound and inbound sockets; INTERNET alone is insufficient.",
+      "severity": "high",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Permission-gated provider and server sessions, graceful denial/revoke, system-mediated discovery review. SRC-016.",
+      "feature": "FLR-12"
+    },
+    {
+      "id": "FIND-023",
+      "description": "Application visibility and installation permissions must not be conflated; inventory may be incomplete.",
+      "severity": "medium",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Separate capability/status and store policy; test filtered and full authorized visibility. SRC-018.",
+      "feature": "FLR-35"
+    },
+    {
+      "id": "FIND-024",
+      "description": "Existing feature baseline misses explicit restic snapshot browsing, cross-source file picker and cross-source diff as distinct candidates.",
+      "severity": "medium",
+      "research": "R-02",
+      "status": "open",
+      "resolution": "Compare Twig and backup tools; assess read-only restore, provider boundaries, security and licensing. SRC-027/028.",
+      "feature": "FLR-36"
+    },
+    {
+      "id": "FIND-025",
+      "description": "GPL-family candidate metadata is not an exact-file license compatibility verdict; original project license remains open.",
+      "severity": "high",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Five pinned candidates; inspect license notices, dependencies, code paths and combined-work obligations before adoption.",
+      "feature": "FLR-01"
+    },
+    {
+      "id": "FIND-026",
+      "description": "Prior project state counted 19 findings after FIND-020 was added.",
+      "severity": "low",
+      "research": "R-20",
+      "status": "resolved_planning",
+      "resolution": "Correct state counts from actual registers; add validator check for declared totals."
     }
   ]
 }

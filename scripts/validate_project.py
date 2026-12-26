@@ -69,6 +69,9 @@ def main():
             fields = json.loads((ROOT / FILES["dep"][0]).read_text(encoding="utf-8"))["adoption_required_fields"]
             require(all(row.get(k) is not None and row.get(k) != "" for k in fields), f"Incomplete adoption: {row['id']}")
     require(set(data["r"]["R-20"]["depends_on"]) == data["r"].keys() - {"R-20"}, "R-20 must follow every discovery topic")
+    state = (ROOT / "PROJECT-STATE.md").read_text(encoding="utf-8")
+    require(f"{len(data['src'])} sources" in state, "Stale source count in PROJECT-STATE")
+    require(f"{len(data['find'])} findings" in state, "Stale finding count in PROJECT-STATE")
     print("Planning registries valid:", {name: len(rows) for name, rows in data.items()})
 
 if __name__ == "__main__":
