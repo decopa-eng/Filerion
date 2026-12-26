@@ -90,3 +90,5 @@ RUN-063 Netty trial failed before selection (unknown configuration); lazy exact-
 FLR-26..31 refinement: REQ/TST-364..387, 387 proposed requirements/tests, all not_run. RUN-066 planning CI passed on parent; RUN-065 lazy Netty experiment in progress at observation. No adoption or WP-02 acceptance.
 
 RUN-065 scoped Netty trial passed; six selected UTP matches remain. 405 sources, 387 planned tests. Guava pair scoped trial pending; no adoption or WP-02 acceptance.
+
+FLR-32..37 refinement: REQ/TST-388..411, 411 proposed requirements/tests, all not_run. RUN-069 planning CI passed on parent; RUN-068 Guava trial in progress at observation. No adoption or WP-02 acceptance.

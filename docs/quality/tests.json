@@ -1,5 +1,5 @@
 {
-  "revision": 15,
+  "revision": 16,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -6189,6 +6189,366 @@
         "Edit; change source externally; inject interruption and disk-full; restart and reconcile."
       ],
       "expected": "No blind overwrite; original or verified committed version preserved; ambiguous outcome explicit; recovery avoids duplicate publication.",
+      "evidence": []
+    },
+    {
+      "id": "TST-388",
+      "req_ids": [
+        "REQ-388"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Empty file, maximum supported offset, overflow request, short remote read and changed source.",
+      "steps": [
+        "Inspect boundary ranges; request invalid offsets; change source between pages."
+      ],
+      "expected": "No out-of-range read or overflow; stale and incomplete data explicit; original unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-389",
+      "req_ids": [
+        "REQ-389"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Overlapping patches, insert/delete near EOF, low disk, replaced source and interrupted save.",
+      "steps": [
+        "Preview and edit; inject overlapping edits and interruption; reconcile staged save."
+      ],
+      "expected": "No unverified in-place mutation; conflicting patches rejected; verified original or new version retained.",
+      "evidence": []
+    },
+    {
+      "id": "TST-390",
+      "req_ids": [
+        "REQ-390"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Repeated patterns across page boundary, large file, short read, cancellation and same-prefix distinct files.",
+      "steps": [
+        "Search across page boundary; compare partial and complete reads; cancel and change source."
+      ],
+      "expected": "Correct offsets for stable input; bounded resources; partial comparison not described as equality.",
+      "evidence": []
+    },
+    {
+      "id": "TST-391",
+      "req_ids": [
+        "REQ-391"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Invalid text, alternate byte order, protected file, stale range and denied destination.",
+      "steps": [
+        "Switch interpretations; preview export; revoke permission before export."
+      ],
+      "expected": "Interpretation does not alter bytes; unauthorized export blocked; no sensitive bytes in diagnostics.",
+      "evidence": []
+    },
+    {
+      "id": "TST-392",
+      "req_ids": [
+        "REQ-392"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Live WAL database, concurrent writer, missing sidecar, corrupt header and permission revoke.",
+      "steps": [
+        "Open qualified snapshot; mutate live source; try incomplete copy and revoke."
+      ],
+      "expected": "Consistent snapshot only labeled verified; incomplete copy not silently accepted; source untouched.",
+      "evidence": []
+    },
+    {
+      "id": "TST-393",
+      "req_ids": [
+        "REQ-393"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Malicious schema, attempted ATTACH, write statement, extension request and unsupported driver control.",
+      "steps": [
+        "Run allowed and prohibited queries against synthetic database; inspect filesystem and network."
+      ],
+      "expected": "Prohibited operations fail; no privileged callback or source mutation; unsupported isolation blocks feature.",
+      "evidence": []
+    },
+    {
+      "id": "TST-394",
+      "req_ids": [
+        "REQ-394"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large table, huge blob, NULL, unusual encoding, expensive query and cancelled export.",
+      "steps": [
+        "Query and export within limits; exceed each budget; cancel during staging."
+      ],
+      "expected": "Results typed and bounded; truncation visible; partial export not published as complete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-395",
+      "req_ids": [
+        "REQ-395"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, stale cursor, revoked grant, worker crash and low storage.",
+      "steps": [
+        "Browse snapshot; revoke while querying; restart and inspect temporary state."
+      ],
+      "expected": "No stale or cross-profile results; bounded cleanup; no source deletion or unverified recovery.",
+      "evidence": []
+    },
+    {
+      "id": "TST-396",
+      "req_ids": [
+        "REQ-396"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "JPEG with EXIF, unsupported image, invalid GPS, conflicting timestamp and unknown tag.",
+      "steps": [
+        "Read and preview supported edits; attempt unsupported field; inspect unchanged original."
+      ],
+      "expected": "Typed values and uncertainty visible; unsupported writes blocked; no mutation during preview.",
+      "evidence": []
+    },
+    {
+      "id": "TST-397",
+      "req_ids": [
+        "REQ-397"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "EXIF GPS, XMP, embedded thumbnail, unknown private tag and unsupported container.",
+      "steps": [
+        "Request location scrub; verify each supported representation and compare original."
+      ],
+      "expected": "Supported selected tags removed; unknown coverage explicit; original retained until verified publication.",
+      "evidence": []
+    },
+    {
+      "id": "TST-398",
+      "req_ids": [
+        "REQ-398"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Lossless metadata edit, format requiring reencode, embedded profile and interrupted staging.",
+      "steps": [
+        "Preview transformation; perform permitted edit; compare content evidence and preserved tags."
+      ],
+      "expected": "No silent reencoding or unrelated metadata loss; verification failure preserves original.",
+      "evidence": []
+    },
+    {
+      "id": "TST-399",
+      "req_ids": [
+        "REQ-399"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Concurrent edit, low space, unsupported overwrite, revoked grant and process interruption.",
+      "steps": [
+        "Stage edit; change source; inject write failure; restart and reconcile."
+      ],
+      "expected": "No blind overwrite; only verified result published; partial or ambiguous state explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-400",
+      "req_ids": [
+        "REQ-400"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Filtered visibility, work profile, same-name package, updated version and removed application.",
+      "steps": [
+        "Enumerate authorized packages; switch profile; change package during inspection."
+      ],
+      "expected": "No cross-profile exposure or claim of complete inventory under filtering; stale identity rejected.",
+      "evidence": []
+    },
+    {
+      "id": "TST-401",
+      "req_ids": [
+        "REQ-401"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Base plus splits, missing split, mixed versions, storage failure and inaccessible package.",
+      "steps": [
+        "Export complete and incomplete sets; verify digests and metadata; cancel before publication."
+      ],
+      "expected": "Only verified complete set labeled complete; partial coverage explicit; no private app data access.",
+      "evidence": []
+    },
+    {
+      "id": "TST-402",
+      "req_ids": [
+        "REQ-402"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Valid signed APK, tampered APK, inconsistent split signers and unknown publisher.",
+      "steps": [
+        "Inspect and verify each package set; compare integrity and trust labels."
+      ],
+      "expected": "Tampering or mismatch rejected; valid signature not asserted as safety or publisher trust.",
+      "evidence": []
+    },
+    {
+      "id": "TST-403",
+      "req_ids": [
+        "REQ-403"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "User cancellation, denied install permission, incompatible split, replaced package and lost callback.",
+      "steps": [
+        "Request operation via synthetic session; deny or cancel; restart and verify installed state."
+      ],
+      "expected": "No silent install/uninstall or unsupported downgrade; ambiguous outcome not success; no destructive cleanup of source APK.",
+      "evidence": []
+    },
+    {
+      "id": "TST-404",
+      "req_ids": [
+        "REQ-404"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Changing file, inaccessible subtree, duplicate name, interrupted scan and provider export representation.",
+      "steps": [
+        "Create full and incremental snapshot; change source during scan; verify completeness."
+      ],
+      "expected": "Complete label only for verified scope; prior verified generation preserved; no inferred deletions.",
+      "evidence": []
+    },
+    {
+      "id": "TST-405",
+      "req_ids": [
+        "REQ-405"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Missing ancestor, corrupt chunk, expired credential, missing key and clean recovery environment.",
+      "steps": [
+        "Verify chain; restore independently; simulate missing ancestor and unavailable key."
+      ],
+      "expected": "Incomplete chain blocks verified status; recoverable copy verified in independent environment; no automatic secret export.",
+      "evidence": []
+    },
+    {
+      "id": "TST-406",
+      "req_ids": [
+        "REQ-406"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Existing target, stale preview, partial restore, revoked grant and interruption.",
+      "steps": [
+        "Preview; replace target; restore with injected failure; restart and reconcile."
+      ],
+      "expected": "No blind overwrite; verified items distinguished from unresolved; recoverable originals retained.",
+      "evidence": []
+    },
+    {
+      "id": "TST-407",
+      "req_ids": [
+        "REQ-407"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Multiple generations, failed new backup, shared chunks, low space and unresolved restore.",
+      "steps": [
+        "Apply retention preview; attempt prune with incomplete new backup or shared dependency."
+      ],
+      "expected": "No deletion of required chunks or last verified recovery; unsafe prune blocked; storage uncertainty explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-408",
+      "req_ids": [
+        "REQ-408"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Clock skew, simultaneous edits, rename, reused path and incomplete remote listing.",
+      "steps": [
+        "Generate plan; change remote object; apply after stale confirmation."
+      ],
+      "expected": "Conflicting changes require explicit resolution; stale/incomplete plan blocked; no inferred deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-409",
+      "req_ids": [
+        "REQ-409"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Empty partial listing, revoked grant, mass disappearance, old tombstone and missing recovery.",
+      "steps": [
+        "Simulate each deletion trigger; enable qualified policy; exceed caps."
+      ],
+      "expected": "No deletion from incomplete scan or revoked scope; cap violation blocks; separate conditional authorization.",
+      "evidence": []
+    },
+    {
+      "id": "TST-410",
+      "req_ids": [
+        "REQ-410"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Lost response, cursor reset, repeated page, process death and remote replacement.",
+      "steps": [
+        "Inject interruptions at commit/cursor boundaries; replay after changed endpoint."
+      ],
+      "expected": "No duplicate mutation or skipped changes; ambiguous result explicit; cursor reset not interpreted as deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-411",
+      "req_ids": [
+        "REQ-411"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Offline edits on both sides, quota, retry storm, metered policy and cancelled schedule.",
+      "steps": [
+        "Queue offline changes; reconnect after divergent edits; cancel and revoke."
+      ],
+      "expected": "No uncontrolled retry or background mutation beyond consent; conflict surfaced; pending state recoverable.",
       "evidence": []
     }
   ]
