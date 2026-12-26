@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "sources": [
     {
       "id": "SRC-001",
@@ -3048,6 +3048,257 @@
       ],
       "revision": null,
       "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-160",
+      "url": "https://github.com/srikanth-lingala/zip4j/blob/5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Zip4j v2.12.0 pinned root Apache-2.0 text matches previous root blob.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "limitation": "Pinned release source file, not binary artifact or transitive audit."
+    },
+    {
+      "id": "SRC-161",
+      "url": "https://github.com/srikanth-lingala/zip4j/blob/5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a/pom.xml",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Pinned v2.12.0 POM declares 2.12.0; release tag resolves to this commit, no binary hash verified.",
+      "topics": [
+        "R-06",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a",
+      "blob_sha": "f4e82d229befd36b901cb4283ac9a8dd85ca58c5",
+      "limitation": "Pinned release source file, not binary artifact or transitive audit."
+    },
+    {
+      "id": "SRC-162",
+      "url": "https://central.sonatype.com/artifact/net.lingala.zip4j/zip4j/versions",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Maven Central page identifies 2.12.0 package coordinate; versions table incomplete in search excerpt; binary not downloaded.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-163",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-149242",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Tracker identifies fix 3603dd72453666f153a9e3c762daa99a65c18611; verified ancestor of v2.12.0.",
+      "topics": [
+        "R-06",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-164",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-149247",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Tracker identifies fix 5cec9bf0ca4ed90e9cf00bb7a06373945da6a4a1; verified ancestor of v2.12.0.",
+      "topics": [
+        "R-06",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-165",
+      "url": "https://developer.android.com/reference/androidx/room3/Fts5?authuser=1",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "FTS5 depends on SQLite driver; bundled driver documented support, migration triggers need reconciliation.",
+      "topics": [
+        "R-10",
+        "R-21"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-166",
+      "url": "https://developer.android.com/jetpack/androidx/releases/sqlite?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Framework and bundled SQLite alternatives; exact stable version and ABI/license review deferred.",
+      "topics": [
+        "R-10",
+        "R-21",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-167",
+      "url": "https://www.sqlite.org/copyright.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Core SQLite public-domain dedication; separately review wrapper, extensions and exact shipped artifacts.",
+      "topics": [
+        "R-10",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-168",
+      "url": "https://developer.android.com/training/data-storage/app-specific?authuser=002",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "App-specific cache may be evicted by OS; do not use as durable transfer state.",
+      "topics": [
+        "R-10",
+        "R-01"
+      ],
+      "features": [
+        "FLR-26",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-169",
+      "url": "https://developer.android.com/reference/android/os/storage/StorageManager?authuser=325",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Cache quotas/volume capabilities vary; user-mediated system management is not unrestricted private-cache access.",
+      "topics": [
+        "R-10",
+        "R-01"
+      ],
+      "features": [
+        "FLR-23",
+        "FLR-26",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-170",
+      "url": "https://developer.android.com/reference/android/system/StructStat",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Local stat exposes device/inode, size, link count and allocation fields; provider applicability conditional.",
+      "topics": [
+        "R-10",
+        "R-04"
+      ],
+      "features": [
+        "FLR-23",
+        "FLR-24"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-171",
+      "url": "https://www.man7.org/linux/man-pages/man7/inode.7.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Allocated blocks can differ from logical size; hard links share inode identity; reclaimable bytes remain conditional.",
+      "topics": [
+        "R-10",
+        "R-04"
+      ],
+      "features": [
+        "FLR-23",
+        "FLR-24"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public documentation/search excerpt; no Android execution or exact artifact clearance."
+    },
+    {
+      "id": "SRC-172",
+      "url": "docs/research/experiments/SEARCH-ACCOUNTING-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_filesystem_probe",
+      "evidence_level": "E3",
+      "finding": "Ten literal/locale query cases, two exact identity cases, one scope purge and hardlink/sparse accounting checks; twice identical.",
+      "topics": [
+        "R-10",
+        "R-04",
+        "R-16"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-23",
+        "FLR-24",
+        "FLR-26",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Synthetic Linux/SQLite 3.46.1; no Android locale/permission/cache or free-space measurement; not production implementation."
     }
   ]
 }

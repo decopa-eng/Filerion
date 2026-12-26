@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "components": [
     {
       "id": "DEP-001",
@@ -99,7 +99,28 @@
         "SRC-142",
         "SRC-143"
       ],
-      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved.",
+      "release_candidate": {
+        "version": "2.12.0",
+        "tag": "v2.12.0",
+        "revision": "5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a",
+        "coordinate": "net.lingala.zip4j:zip4j:2.12.0",
+        "sources": [
+          "SRC-160",
+          "SRC-161",
+          "SRC-162",
+          "SRC-163",
+          "SRC-164",
+          "SRC-154"
+        ],
+        "verified_patch_ancestors": [
+          "f74c57ab7a612707732f2be6498337c3f54f6e0d",
+          "3603dd72453666f153a9e3c762daa99a65c18611",
+          "5cec9bf0ca4ed90e9cf00bb7a06373945da6a4a1"
+        ],
+        "binary_verified": false,
+        "adoption_blocked": true
+      }
     },
     {
       "id": "DEP-007",

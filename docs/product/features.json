@@ -1,5 +1,5 @@
 {
-  "revision": "V3-baseline-normalized",
+  "revision": null,
   "status": "proposed",
   "date": "2026-12-26",
   "features": [
@@ -8,7 +8,17 @@
       "name": "File Explorer",
       "scope": "CRUD, breadcrumb/address bar, tree, history, per-folder layout, natural sort, range/inverse/type selection, clipboard, templates, shortcuts, protected/read-only folders, properties, open-with; Android share intents.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -16,7 +26,21 @@
       "name": "Storage Providers",
       "scope": "Local, removable SD/USB, SAF, MediaStore, URI identities, capabilities, unmount/revoke handling, volume identity; no unauthorized access.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-11",
+        "R-12",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-18",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -24,7 +48,19 @@
       "name": "SafeTransfer",
       "scope": "Streamed copy/move, staging, conditional commit, hash verification levels, source change detection, crash recovery, conflict preview, capacity/path/name checks.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -32,7 +68,17 @@
       "name": "Task Manager",
       "scope": "Persistent queues, bounded concurrency, pause/resume only when supported, cancel, notification controls, scheduling and recovery.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-08",
+        "R-09",
+        "R-14",
+        "R-15"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -40,7 +86,15 @@
       "name": "Recovery",
       "scope": "Trash where supported, undo only when proven, safe overwrite, version retention, quarantine, restore preview, retention quotas.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-10",
+        "R-13",
+        "R-14"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -48,7 +102,19 @@
       "name": "SmartSearch",
       "scope": "Name/content/metadata search, filters, regex limits, incremental FTS, scoped indexing, saved queries, offline first, optional OCR feasibility.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-08",
+        "R-10",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -56,7 +122,16 @@
       "name": "Workspace",
       "scope": "Tabs, dual panes, saved workspaces, landscape, drag/drop, keyboard/mouse, DeX/large screen; selection and navigation restoration.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-13",
+        "R-14",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -64,7 +139,13 @@
       "name": "Batch Operations",
       "scope": "Regex rename, extension changes, dry run, collision detection, timestamps where supported, bulk selection, cancellation.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-11",
+        "R-14"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -72,7 +153,9 @@
       "name": "Collections",
       "scope": "Favorites, labels, pinned folders, categories, recent/history, privacy controls and export.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -80,7 +163,20 @@
       "name": "Archive Manager",
       "scope": "ZIP/ZIP64, TAR, 7z, RAR5 read/extract candidates; separate compression streams GZIP/BZIP2/XZ/Zstd/LZ4; ISO/CAB candidates; encrypted/multipart support conditional; traversal/bomb/links/quotas.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-06",
+        "R-07",
+        "R-10",
+        "R-11",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -88,7 +184,24 @@
       "name": "Network Explorer",
       "scope": "SMB2/3, SFTP, FTPS, HTTPS WebDAV; FTP optional explicit opt-in, SMB1 excluded from initial proposal; SCP/NFS feasibility; reconnect, IPv4/6, VPN, bandwidth limits.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -96,7 +209,11 @@
       "name": "Network Discovery",
       "scope": "mDNS/DNS-SD, authorized LAN scope, Android version permission matrix, discovery off by default, diagnostics.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-07",
+        "R-17"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -104,7 +221,17 @@
       "name": "Cloud Manager",
       "scope": "Drive, OneDrive, Dropbox, Nextcloud, S3; OAuth PKCE where supported, quotas, direct connections, offline pinning, conflict/version semantics.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-13",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -112,7 +239,13 @@
       "name": "Wireless Transfer",
       "scope": "Peer and browser transfers, QR pairing, expiry, explicit network consent and encryption feasibility.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-03",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -120,7 +253,14 @@
       "name": "File Server",
       "scope": "Authenticated HTTPS/WebDAV server, explicit activation, interface binding, session expiry, least privilege; no public exposure by default.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -136,7 +276,13 @@
       "name": "Secure Vault",
       "scope": "AEAD, unique nonces, versioned authenticated chunks and metadata, Keystore wrapping, independent recovery key, lock and restore verification.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -144,7 +290,18 @@
       "name": "Identity & Permissions",
       "scope": "Central permission broker, URI grants, app lock, biometrics, work profile boundaries, revocation and least privilege.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-10",
+        "R-14",
+        "R-16",
+        "R-17",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -152,7 +309,16 @@
       "name": "Integrity Inspector",
       "scope": "SHA-256/512, legacy MD5/SHA1 for compatibility only, checksum manifests, file signatures, binary/text/directory diff, split/merge.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-12",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -160,7 +326,13 @@
       "name": "Privacy Manager",
       "scope": "Sensitive log redaction, clipboard/screenshot policies, private history, backup exclusions, clear cache, explicit export and analytics off.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -168,7 +340,14 @@
       "name": "Credential Manager",
       "scope": "Secret storage, OAuth token lifecycle, SSH keys and host verification, TLS validation, sanitized profile export.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -176,7 +355,17 @@
       "name": "Operation Journal",
       "scope": "Durable journal, operation IDs, state machine, idempotent recovery, bounded history, redacted diagnostic export.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -184,7 +373,16 @@
       "name": "Storage Analyzer",
       "scope": "Storage usage and unknown/inaccessible categories, logical vs allocated sizes, directory breakdown, large/old files; no double-count.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -192,7 +390,12 @@
       "name": "Duplicate Finder",
       "scope": "Size filter then optional partial hash and full content verification; revalidate before deletion, hardlink awareness.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -200,7 +403,13 @@
       "name": "Similarity Engine",
       "scope": "Perceptual similarity separate from duplicates, review only, optional on-device models.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-10",
+        "R-15",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -208,7 +417,14 @@
       "name": "Smart Cleaner",
       "scope": "Preview, quarantine where supported, user approval, exclusions, no other-app cache claims or automatic deletion.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -216,7 +432,15 @@
       "name": "Cache Manager",
       "scope": "Bounded memory/disk caches, sensitive thumbnails excluded, eviction, low-space behavior.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -224,7 +448,12 @@
       "name": "Image Viewer",
       "scope": "Image/GIF/SVG preview, EXIF orientation, decompression bounds, no active SVG scripts or remote references.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-10",
+        "R-11",
+        "R-15"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -232,7 +461,15 @@
       "name": "Media Player",
       "scope": "File-centric audio/video, subtitles, external player fallback, codec/license feasibility, remote streams.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-15",
+        "R-17"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -240,7 +477,10 @@
       "name": "Document Viewer",
       "scope": "PDF, EPUB, TXT/Markdown/HTML passive preview, CSV/JSON; Office fidelity and package size feasibility.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-11",
+        "R-16"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -248,7 +488,13 @@
       "name": "Text & Code Editor",
       "scope": "Syntax, encodings including Turkish, CRLF/LF, undo, find/replace, formatters, bounded memory and safe save.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-12"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -256,7 +502,12 @@
       "name": "Binary Inspector",
       "scope": "HEX inspect/edit, bounded reads and transactional save, binary diff via shared inspector.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-14"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -264,7 +515,14 @@
       "name": "Database Viewer",
       "scope": "Read-only SQLite default, WAL-aware snapshots, bounded query/export, no arbitrary destructive SQL by default.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-05",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-13"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -280,7 +538,15 @@
       "name": "APK Manager",
       "scope": "Installed apps within visibility rules, APK/split export, signature verification, user-approved install/uninstall; no silent install guarantee.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-10",
+        "R-11",
+        "R-12",
+        "R-16",
+        "R-17"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -288,7 +554,19 @@
       "name": "Backup Engine",
       "scope": "Incremental backups, manifests, versions, restore drills, encryption optional, documented format.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-11",
+        "R-13",
+        "R-16",
+        "R-18",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -296,7 +574,16 @@
       "name": "Sync Engine",
       "scope": "One/two-way sync, tombstones, conflict detection, dry run, mass deletion limits, clock skew and offline divergence.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-10",
+        "R-13"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -304,7 +591,11 @@
       "name": "Automation Engine",
       "scope": "Scoped rules, preview, quotas, loop protection, auditable automation, no downloaded arbitrary code execution.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-08",
+        "R-13"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -312,7 +603,15 @@
       "name": "Root Explorer",
       "scope": "Isolated optional root adapter, explicit authorization, default read-only, no exploit; Shizuku/ADB separate feasibility.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-12",
+        "R-16",
+        "R-18"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
     {
@@ -320,7 +619,15 @@
       "name": "Git Explorer",
       "scope": "Repository browse/status/diff, safe basic local operations; no full Git client commitment; license and resource checks.",
       "status": "proposed",
-      "research": [],
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-18",
+        "R-21"
+      ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     }
   ],
@@ -328,82 +635,139 @@
     {
       "id": "CORE-01",
       "name": "Design System",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-14",
+        "R-16",
+        "R-21"
+      ]
     },
     {
       "id": "CORE-02",
       "name": "Navigation",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-14"
+      ]
     },
     {
       "id": "CORE-03",
       "name": "Storage Contracts",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-04",
       "name": "Operation Contracts",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-16"
+      ]
     },
     {
       "id": "CORE-05",
       "name": "Security Policy",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-09",
+        "R-16"
+      ]
     },
     {
       "id": "CORE-06",
       "name": "Permission Manager",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-07",
       "name": "Resource Manager",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-15",
+        "R-21"
+      ]
     },
     {
       "id": "CORE-08",
       "name": "Task Scheduler",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-01",
+        "R-05",
+        "R-15"
+      ]
     },
     {
       "id": "CORE-09",
       "name": "Database Infrastructure",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-05",
+        "R-10",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-21"
+      ]
     },
     {
       "id": "CORE-10",
       "name": "Settings & Preferences",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-11",
       "name": "Logging & Diagnostics",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-09",
+        "R-16"
+      ]
     },
     {
       "id": "CORE-12",
       "name": "Error Management",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-13",
       "name": "Localization",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-14",
       "name": "Capability Registry",
-      "status": "proposed"
+      "status": "proposed",
+      "research": []
     },
     {
       "id": "CORE-15",
       "name": "Migration Framework",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-18"
+      ]
     },
     {
       "id": "CORE-16",
       "name": "Testing Infrastructure",
-      "status": "proposed"
+      "status": "proposed",
+      "research": [
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-21"
+      ]
     }
   ],
   "crossCutting": [

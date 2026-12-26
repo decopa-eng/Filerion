@@ -24,6 +24,8 @@
 | [SafeCore policy model](research/experiments/SAFECORE-EVIDENCE-MODEL.md) | Reproducer, model results and limitations |
 | [SafeCore host filesystem probe](research/experiments/SAFECORE-FS-PROBE.md) | Process exit, no-replace and identity counterexamples |
 | [R-17 dependency shortlist](research/R-17-DEPENDENCY-SHORTLIST.md) | Pinned archive/network candidates, advisory evidence and blockers |
+| [R-10 research closure](research/closures/R-10.md) | Accepted discovery, mandatory implementation evidence remains open |
+| [Search/accounting probe](research/experiments/SEARCH-ACCOUNTING-PROBE.md) | Host-only locale, scope and allocation observations |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

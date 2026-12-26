@@ -18,3 +18,6 @@ PackageInstaller sessions support split sets but enforce compatible package/vers
 Adaptive layout by window class/posture/font scale; preserve selection on resize, explicit pane identity, keyboard navigation and screen reader semantics. Automated checks supplement actual assistive-service tests. Measure release-like builds with cold/warm startup, scroll, indexing, copy, archive/preview and background workloads, compilation/profile state, physical device tier, thermal/battery/storage conditions, raw samples and percentiles. Baseline Profiles candidate, not guaranteed speedup; no numeric production target claimed. Compare Compose and alternatives during R-21. Brand unchanged.
 
 Next: second passes, complete candidate/version/license matrices and unresolved test plans; R-20 only after discovery exits. No production code, imported dependency or Android runtime result.
+
+## R-10 second pass and discovery exit
+See [R-10 closure](closures/R-10.md) and [host search/accounting probe](experiments/SEARCH-ACCOUNTING-PROBE.md). Research accepted only for R-10; all other topics in this initial record remain open. No Android implementation or artifact approval.

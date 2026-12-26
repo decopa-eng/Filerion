@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "topics": [
     {
       "id": "R-01",
@@ -35,7 +35,9 @@
         "SRC-117",
         "SRC-124",
         "SRC-129",
-        "SRC-140"
+        "SRC-140",
+        "SRC-168",
+        "SRC-169"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -150,7 +152,10 @@
         "SRC-138",
         "SRC-139",
         "SRC-140",
-        "SRC-141"
+        "SRC-141",
+        "SRC-170",
+        "SRC-171",
+        "SRC-172"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -227,7 +232,12 @@
         "SRC-154",
         "SRC-155",
         "SRC-156",
-        "SRC-157"
+        "SRC-157",
+        "SRC-160",
+        "SRC-161",
+        "SRC-162",
+        "SRC-163",
+        "SRC-164"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -309,7 +319,7 @@
       "id": "R-10",
       "title": "Search, indexing, cleaning and analysis",
       "scope": "SQLite FTS, scoped incremental indexes, Turkish/Unicode, stale index, content extraction, exact duplicate vs near similarity, hardlink and allocated-size accounting, cache/retention",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-004",
         "SRC-017",
@@ -318,11 +328,20 @@
         "SRC-098",
         "SRC-101",
         "SRC-102",
-        "SRC-103"
+        "SRC-103",
+        "SRC-165",
+        "SRC-166",
+        "SRC-167",
+        "SRC-168",
+        "SRC-169",
+        "SRC-170",
+        "SRC-171",
+        "SRC-172"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-10.md",
+      "closure_record": "docs/research/closures/R-10.md"
     },
     {
       "id": "R-11",
@@ -471,7 +490,10 @@
         "SRC-156",
         "SRC-157",
         "SRC-158",
-        "SRC-159"
+        "SRC-159",
+        "SRC-163",
+        "SRC-164",
+        "SRC-172"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -516,7 +538,12 @@
         "SRC-156",
         "SRC-157",
         "SRC-158",
-        "SRC-159"
+        "SRC-159",
+        "SRC-160",
+        "SRC-161",
+        "SRC-162",
+        "SRC-166",
+        "SRC-167"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -617,7 +644,10 @@
         "SRC-145",
         "SRC-148",
         "SRC-150",
-        "SRC-152"
+        "SRC-152",
+        "SRC-161",
+        "SRC-165",
+        "SRC-166"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

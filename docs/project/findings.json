@@ -1,5 +1,5 @@
 {
-  "revision": 12,
+  "revision": 13,
   "findings": [
     {
       "id": "FIND-001",
@@ -854,6 +854,64 @@
       "evidence": [
         "SRC-158",
         "SRC-159"
+      ]
+    },
+    {
+      "id": "FIND-075",
+      "description": "Path totals, distinct objects, allocated blocks and actual reclaimable space are different quantities.",
+      "severity": "high",
+      "feature": "FLR-23",
+      "research": "R-10",
+      "status": "open",
+      "resolution": "Report typed metrics and uncertainty; deduplicate supported identity, detect aliases, avoid promising reclaimed bytes on sparse/reflink/remote storage.",
+      "evidence": [
+        "SRC-170",
+        "SRC-171",
+        "SRC-172"
+      ]
+    },
+    {
+      "id": "FIND-076",
+      "description": "Search normalization and user query syntax must not alter object identity or broaden authorization.",
+      "severity": "high",
+      "feature": "FLR-06",
+      "research": "R-10",
+      "status": "open",
+      "resolution": "Use separate literal and advanced query modes, parameter binding, scope filter and bounded search; test locale and revocation, purge sensitive derivative data.",
+      "evidence": [
+        "SRC-101",
+        "SRC-165",
+        "SRC-172"
+      ]
+    },
+    {
+      "id": "FIND-077",
+      "description": "Recreatable cache may be evicted without notice and must not contain sole durable operation state.",
+      "severity": "high",
+      "feature": "FLR-27",
+      "research": "R-10",
+      "status": "open",
+      "resolution": "Separate bounded evictable cache from protected journals; handle low space and OS eviction; never silently delete other apps' data.",
+      "evidence": [
+        "SRC-168",
+        "SRC-169"
+      ]
+    },
+    {
+      "id": "FIND-078",
+      "description": "Source-tag patch ancestry does not establish binary provenance or complete remediation.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Require signed/checksummed resolved binary, full advisory coverage and isolated regression before adoption; maintain distinct snapshot and release evidence.",
+      "evidence": [
+        "SRC-160",
+        "SRC-161",
+        "SRC-162",
+        "SRC-163",
+        "SRC-164",
+        "SRC-154"
       ]
     }
   ]
