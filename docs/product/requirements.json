@@ -1,5 +1,5 @@
 {
-  "revision": 24,
+  "revision": 25,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -16398,6 +16398,482 @@
         "status": "context_not_qualification"
       },
       "title": "Offline cache and typed export"
+    },
+    {
+      "id": "REQ-316",
+      "area": "FLR-14",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind single-use short-lived pairing to explicit session, peer identity, authorized direction and approved transfer scope; reject mismatched, expired or replayed pairing without extending scope.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-07",
+        "R-09",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-316"
+      ],
+      "precondition": "Synthetic peers, expired QR payload, duplicate redemption, mismatched identity and simultaneous redemption.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-062",
+          "SRC-079",
+          "SRC-231",
+          "SRC-232",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Pairing identity and replay boundary"
+    },
+    {
+      "id": "REQ-317",
+      "area": "FLR-14",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Expose browser transfer only after explicit activation and verified secure transport appropriate to the client; reject invalid trust and never silently fall back to plaintext for private content.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-07",
+        "R-09",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-317"
+      ],
+      "precondition": "Synthetic browser client, invalid certificate, plaintext request, unrelated origin and private file.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-062",
+          "SRC-079",
+          "SRC-231",
+          "SRC-232",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Browser transfer transport security"
+    },
+    {
+      "id": "REQ-318",
+      "area": "FLR-14",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Preview immutable transfer manifest and target scope on both endpoints; validate names, identity, size/capacity and conflict policy; receive into private staging and publish through conditional SafeCore operation.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-07",
+        "R-09",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-318"
+      ],
+      "precondition": "Synthetic sender, changed manifest, conflicting destination, insufficient capacity and interrupted transfer.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-062",
+          "SRC-079",
+          "SRC-231",
+          "SRC-232",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Transfer manifest and receiver approval"
+    },
+    {
+      "id": "REQ-319",
+      "area": "FLR-14",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Limit concurrent transfers, sessions, outstanding bytes and idle lifetime; stop authorization on user cancellation, background policy or network change and reconcile incomplete staging.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-07",
+        "R-09",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-319"
+      ],
+      "precondition": "Slow clients, saturated queue, cancellation during commit, network switch and expired session.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-062",
+          "SRC-079",
+          "SRC-231",
+          "SRC-232",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Session termination and resource budget"
+    },
+    {
+      "id": "REQ-320",
+      "area": "FLR-15",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Start file server only through explicit user action and approved network/interface; require renewed authorization when interface or scope changes; default off after process restart.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-320"
+      ],
+      "precondition": "Synthetic interfaces, VPN switch, permission loss, process restart and concurrent start requests.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-043",
+          "SRC-062",
+          "SRC-079",
+          "SRC-229",
+          "SRC-256",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Listener lifecycle and interface isolation"
+    },
+    {
+      "id": "REQ-321",
+      "area": "FLR-15",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Authorize each WebDAV/HTTPS request by exact session, method, provider identity and permitted root; validate encoded and canonical paths, aliases and ancestor changes; deny ambiguous traversal.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-321"
+      ],
+      "precondition": "Authorized root, encoded traversal, symlink alias, changed ancestor, read-only grant and unauthorized mutation method.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-043",
+          "SRC-062",
+          "SRC-079",
+          "SRC-229",
+          "SRC-256",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Per-request method and path authorization"
+    },
+    {
+      "id": "REQ-322",
+      "area": "FLR-15",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use bounded request body/header/depth, concurrent connections, idle deadlines and authentication attempts; require valid scoped session and protect credentials in transit and logs.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-322"
+      ],
+      "precondition": "Slow client, excessive headers/body, deep PROPFIND, repeated invalid authentication and expired token.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-043",
+          "SRC-062",
+          "SRC-079",
+          "SRC-229",
+          "SRC-256",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Authenticated request resource limits"
+    },
+    {
+      "id": "REQ-323",
+      "area": "FLR-15",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Route allowed server writes, moves and deletes through SafeCore with current target conditions and conflict handling; verify before publication, invalidate sessions on stop and reconcile in-flight work.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-05",
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-323"
+      ],
+      "precondition": "Concurrent clients, stale version, partial upload, target replacement and stop during commit.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-016",
+          "SRC-043",
+          "SRC-062",
+          "SRC-079",
+          "SRC-229",
+          "SRC-256",
+          "SRC-298"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Conditional server mutation and shutdown"
+    },
+    {
+      "id": "REQ-324",
+      "area": "FLR-16",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Permit seeking only with verified provider range capability, object identity and version; validate offset, response range and length; reject stale or mismatched responses without mixing versions.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-324"
+      ],
+      "precondition": "Synthetic range provider, invalid Content-Range, ignored range, changed object version and nonseekable stream.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-097",
+          "SRC-173",
+          "SRC-174",
+          "SRC-235",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Versioned range and seek semantics"
+    },
+    {
+      "id": "REQ-325",
+      "area": "FLR-16",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound read-ahead, concurrent fetches, buffered bytes, cache size and retries; prioritize current seek generation and cancel stale requests on seek or player close.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-325"
+      ],
+      "precondition": "Slow remote stream, rapid seeks, offline transition, low storage and cancellation.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-097",
+          "SRC-173",
+          "SRC-174",
+          "SRC-235",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded playback resource control"
+    },
+    {
+      "id": "REQ-326",
+      "area": "FLR-16",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind stream cache to profile, provider, object/version and current authorization; use minimal scoped handoff to external player only with explicit consent; never export raw credentials or unrelated paths.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-326"
+      ],
+      "precondition": "Two profiles, revoked grant, object update, external player without permission and cached old bytes.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-097",
+          "SRC-173",
+          "SRC-174",
+          "SRC-235",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Scoped cache and external handoff"
+    },
+    {
+      "id": "REQ-327",
+      "area": "FLR-16",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Treat DLNA/UPnP and other remote playback paths as separate capability candidates; require explicit discovery/connection consent, verified endpoint policy and documented transport limits; do not imply universal secure playback.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-327"
+      ],
+      "precondition": "Synthetic media renderer, unsupported protocol, insecure redirect, expired discovery and unapproved network.",
+      "failure_policy": "Fail closed on unauthorized scope, unverified peer, stale session or object, ambiguous commit or unsupported capability; preserve originals and report explicit partial/blocked outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-097",
+          "SRC-173",
+          "SRC-174",
+          "SRC-235",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Optional streaming protocol admission"
     }
   ]
 }

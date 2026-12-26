@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -5109,6 +5109,186 @@
         "Pin and export supported representations; go offline; modify remotely; revoke and reconnect; inspect cached visibility."
       ],
       "expected": "Correct representation and version explicit; unsupported export blocked; revoked/cross-profile data inaccessible; no inferred checksum or silent stale overwrite.",
+      "evidence": []
+    },
+    {
+      "id": "TST-316",
+      "req_ids": [
+        "REQ-316"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic peers, expired QR payload, duplicate redemption, mismatched identity and simultaneous redemption.",
+      "steps": [
+        "Create pairing for one peer; redeem concurrently; replay after expiration and change peer identity."
+      ],
+      "expected": "Only one authorized redemption succeeds; invalid pairing never creates a session; no credential or token disclosure.",
+      "evidence": []
+    },
+    {
+      "id": "TST-317",
+      "req_ids": [
+        "REQ-317"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic browser client, invalid certificate, plaintext request, unrelated origin and private file.",
+      "steps": [
+        "Attempt transfer with each transport/origin variant; inspect whether content is transmitted before authorization."
+      ],
+      "expected": "Unverified transport or origin denied; supported secure session only; no automatic certificate bypass or plaintext fallback.",
+      "evidence": []
+    },
+    {
+      "id": "TST-318",
+      "req_ids": [
+        "REQ-318"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic sender, changed manifest, conflicting destination, insufficient capacity and interrupted transfer.",
+      "steps": [
+        "Approve manifest; change sender selection or destination; interrupt and retry; compare published bytes."
+      ],
+      "expected": "Changed intent requires new confirmation; existing target preserved; partial transfer not published as complete; integrity and approved scope verified.",
+      "evidence": []
+    },
+    {
+      "id": "TST-319",
+      "req_ids": [
+        "REQ-319"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Slow clients, saturated queue, cancellation during commit, network switch and expired session.",
+      "steps": [
+        "Start multiple transfers; exceed budget; switch network and cancel; restart and inspect journal."
+      ],
+      "expected": "Bounded resources; no new requests after stop or revoke; in-flight outcome explicit; no unauthorized resume or orphaned published output.",
+      "evidence": []
+    },
+    {
+      "id": "TST-320",
+      "req_ids": [
+        "REQ-320"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic interfaces, VPN switch, permission loss, process restart and concurrent start requests.",
+      "steps": [
+        "Activate on approved interface; inspect listening addresses; switch network and restart without user action."
+      ],
+      "expected": "Listener limited to approved interface; closed on loss or switch; no automatic public exposure or restart.",
+      "evidence": []
+    },
+    {
+      "id": "TST-321",
+      "req_ids": [
+        "REQ-321"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Authorized root, encoded traversal, symlink alias, changed ancestor, read-only grant and unauthorized mutation method.",
+      "steps": [
+        "Send valid requests and traversal/alias/method variants against synthetic fixture; change grant mid-session."
+      ],
+      "expected": "Only explicitly authorized methods and objects accessible; no root escape, grant bypass or raw adapter mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-322",
+      "req_ids": [
+        "REQ-322"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Slow client, excessive headers/body, deep PROPFIND, repeated invalid authentication and expired token.",
+      "steps": [
+        "Submit oversized and slow requests plus invalid credentials; check resources and valid client's progress."
+      ],
+      "expected": "Limits enforced with explicit rejection; no unauthorized data returned; valid requests remain bounded; no secrets in diagnostics.",
+      "evidence": []
+    },
+    {
+      "id": "TST-323",
+      "req_ids": [
+        "REQ-323"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Concurrent clients, stale version, partial upload, target replacement and stop during commit.",
+      "steps": [
+        "Attempt stale update; interrupt upload; stop server during verified commit; restart and reconcile journal."
+      ],
+      "expected": "No blind overwrite or deletion; unverified output remains private; stopped sessions invalid; only committed results reported.",
+      "evidence": []
+    },
+    {
+      "id": "TST-324",
+      "req_ids": [
+        "REQ-324"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic range provider, invalid Content-Range, ignored range, changed object version and nonseekable stream.",
+      "steps": [
+        "Seek forward/backward; inject ignored or invalid range and version change; inspect bytes delivered."
+      ],
+      "expected": "Only correct range/version delivered; unsupported seek explicit; fallback bounded and requires restart rather than mixed bytes.",
+      "evidence": []
+    },
+    {
+      "id": "TST-325",
+      "req_ids": [
+        "REQ-325"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Slow remote stream, rapid seeks, offline transition, low storage and cancellation.",
+      "steps": [
+        "Issue repeated seeks; throttle provider; fill cache; close player during fetch."
+      ],
+      "expected": "Resource limits respected; old generation cannot feed player; no runaway retries or leaked connections; incomplete playback explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-326",
+      "req_ids": [
+        "REQ-326"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, revoked grant, object update, external player without permission and cached old bytes.",
+      "steps": [
+        "Play and cache; switch profile; revoke; attempt external handoff and inspect URI grants and diagnostics."
+      ],
+      "expected": "No cross-profile or revoked cache access; handoff limited to approved item and duration; no credential leakage; stale data invalidated.",
+      "evidence": []
+    },
+    {
+      "id": "TST-327",
+      "req_ids": [
+        "REQ-327"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic media renderer, unsupported protocol, insecure redirect, expired discovery and unapproved network.",
+      "steps": [
+        "Try discovery and playback without consent; approve one renderer; redirect or change network; inspect active sessions."
+      ],
+      "expected": "Unsupported or unqualified protocol remains disabled; no silent redirect or scope expansion; stop session when authorization changes.",
       "evidence": []
     }
   ]
