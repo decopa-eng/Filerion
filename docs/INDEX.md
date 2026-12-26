@@ -151,3 +151,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Candidate origin and license leads](research/experiments/CANDIDATE-ORIGIN-LICENSE-SCREEN.md) — bounded 21-candidate fresh retrieval, hash and license leads.
 
 - [Candidate origin RUN-086 partial failure](research/experiments/CANDIDATE-ORIGIN-RUN-086-FAILURE.json) — 14 complete file observations and parser limit rejection.
+
+- [Candidate origin RUN-088 success](research/experiments/CANDIDATE-ORIGIN-RUN-088.json) — 43 exact matching observations.
+- [Candidate license ancestry](research/experiments/CANDIDATE-LICENSE-PARENT-SCREEN.md) — hash-pinned bounded parent POM chain and filename lead classification.

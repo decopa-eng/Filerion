@@ -246,3 +246,6 @@
 
 ## LOG-080 — 2026-12-27
 - Parent 394188a7ad4bc482b940b8f7d30cd57af93a7e02. RUN-086 six fixtures passed, 14/43 complete matching file observations, next POM license field budget rejection; inferred next coordinate JDOM, exact field not logged. RUN-087 planning CI 8/8. SRC-421/422 indexed, 455 provenance records regenerated. Fix long parsed license fields with explicit omitted-content marker, SHA-256 and byte/character counts under existing bounded input; one new fixture. No license claim or hash check bypass. Actual retry pending; both replans preserved.
+
+## LOG-081 — 2026-12-27
+- Parent e5665634394c41b1bf4b80ff3039f33e9edd3bff. RUN-088 exact origin screen passed: 43/43 files, 21 candidates, 21752174 bytes, seven fixtures. 12 JARs lack name leads and 16 POMs lack direct declarations; LICENSE.class binary lead not text. RUN-089 planning CI 8/8, 15/24/8. SRC-423/424 indexed, 455 provenance records regenerated. Prepared hash-pinned literal POM parent chains and binary/text-name/unknown lead classification, eight fixtures, bounded retrieval and explicit unresolved states. No legal clearance, independent trust, device runtime, adoption or gate transition. Both replans preserved. Actual CI pending.

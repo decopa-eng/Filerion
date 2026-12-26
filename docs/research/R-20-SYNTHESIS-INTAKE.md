@@ -114,3 +114,5 @@ RUN-083 planning CI passed; 418 sources, 455 planned tests. Exact listener candi
 RUN-084 listener trial passed, zero observed matches in 455 coordinates; RUN-085 planning CI passed. 420 sources, 455 planned tests. Candidate origin/license leads experiment pending; no WP-02 acceptance.
 
 RUN-086 partial origin screen failed after 14 complete observations; RUN-087 planning CI passed. 422 sources, 455 planned tests. Bounded long-field representation retry pending; no WP-02 acceptance.
+
+RUN-088 same-origin candidate consistency passed; RUN-089 planning CI passed. 424 sources, 455 planned tests. Parent POM and filename classification trial pending; no WP-02 acceptance.
