@@ -11,6 +11,10 @@ Brand name, tagline, Trust Blue palette (A), and the metallic hexagonal folder/F
 - [Brand identity and decision record](docs/brand/BRAND-IDENTITY.md)
 - [Machine-readable brand palette](assets/branding/palette.json)
 
-The original branding board is intended for `assets/branding/filerion-trust-blue-brand-board.png`. Its upload status and integrity metadata are recorded in the brand identity document. Do not substitute another design without owner approval.
+## Approved branding board
+
+![FILERION — Trust Blue Premium](assets/branding/filerion-trust-blue-brand-board.png)
+
+[Original PNG](assets/branding/filerion-trust-blue-brand-board.png) — integrity metadata is recorded in the brand identity document. Do not substitute another design without owner approval.
 
 Feature scope, technical architecture, supported Android versions, distribution and licensing are not yet decided. Branding approval is not feature implementation or release approval.

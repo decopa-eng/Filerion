@@ -37,11 +37,11 @@ Dark, light and AMOLED-black variants are represented in the visual direction; t
 ## Accepted visual reference
 
 - Original filename: `a_highly_polished_cinematic_brand_logo_poster_for.png`
-- Intended repository path: `assets/branding/filerion-trust-blue-brand-board.png`
+- Repository path: [`assets/branding/filerion-trust-blue-brand-board.png`](../../assets/branding/filerion-trust-blue-brand-board.png)
 - Format: PNG; 1536 × 1024 pixels; 1,769,899 bytes
 - SHA-256: `3fd06b4804003a0cf6bd5d76a92be0f114d7064f90121a462819014fed69f0a5`
 - Git blob SHA-1: `77f03707096041ce01515e2bbc2374c47208d438`
-- Status at initial documentation commit: original PNG available in the design conversation; binary transfer to the repository is pending. Do not substitute earlier versions or a redrawn SVG and call it the original. Verify the hash after upload.
+- Status: original PNG archived in the repository. The source SHA-256 and uploaded Git blob SHA-1 match the recorded integrity values. Do not substitute earlier versions or a redrawn SVG and call it the original.
 
 ## Remaining decisions and production work
 
