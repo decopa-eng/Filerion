@@ -10,3 +10,5 @@ Bound the files, individual logs, unique sources and hashing work; fail on rotat
 
 ## RUN-038 observed result
 [Full record](JVM-CLASS-SOURCE-RUN-038.json). 9 fixtures, 8 JVM logs, 174526 class-load events; exact advisory-matched Guava 33.4.0-jre loaded 491 events in groups 2/3. No specific task or vulnerable method attributed. Other residuals not proven absent. Same strict replay APK digest as RUN-031. FIND-143 remains open; prioritize separate configuration/worker/tool scope and supported mitigation.
+
+RUN-040 planning CI passed. Follow-up [Guava scope isolation](GUAVA-SCOPE-ISOLATION.md) configured, execution pending.

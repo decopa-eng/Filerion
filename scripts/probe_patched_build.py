@@ -33,7 +33,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False):
+def main(trace=False, isolate_guava=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -81,7 +81,11 @@ def main(trace=False):
         verify_sha(dist, p["gradle_bin_sha256_expected"])
         subprocess.run(["unzip", "-q", str(dist), "-d", str(work)], check=True, timeout=60)
         cmd = [str(work / "gradle-9.5.1/bin/gradle"), "--no-daemon", "--console=plain", "--stacktrace", "--project-dir", str(proj)]
+        if isolate_guava:
+            cmd += ["--no-configuration-cache", "--init-script", str(ROOT /
+                "docs/research/experiments/guava-resolution-observer.init.gradle")]
         stages = []
+        observed_resolutions = []
         def execute(args):
             stage_env = env
             if trace:
@@ -94,7 +98,15 @@ def main(trace=False):
             print(json.dumps({"args": args, "exit": run.returncode}), flush=True)
             if run.returncode:
                 raise SystemExit("Research task failed")
-            return run.stdout.splitlines()
+            lines = run.stdout.splitlines()
+            if isolate_guava:
+                for line in lines:
+                    if line.startswith("GUAVA_RESOLUTION "):
+                        row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
+                        observed_resolutions.append({"stage_started": str(len(stages)), **row})
+                if len(observed_resolutions) > 2000:
+                    raise ValueError("Resolution observation budget exceeded")
+            return lines
         # Bootstrap checksums are observations, not independent trust.
         lines = execute(["--write-verification-metadata", "sha256", "reportProbeVersions"])
         selected = {x.removeprefix("SPIKE_BUILD_COMPONENT ") for x in lines if x.startswith("SPIKE_BUILD_COMPONENT ")}
@@ -103,7 +115,11 @@ def main(trace=False):
             raise SystemExit("Requested constraints were not actually selected")
         if runtime != set(baseline["runtime_resolution"]):
             raise SystemExit("Unexpected application runtime graph change")
-        execute(["--write-verification-metadata", "sha256", "assembleDebug", "lintDebug", "assembleRelease"])
+        if isolate_guava:
+            for task in ("assembleDebug", "lintDebug", "assembleRelease"):
+                execute(["--write-verification-metadata", "sha256", task])
+        else:
+            execute(["--write-verification-metadata", "sha256", "assembleDebug", "lintDebug", "assembleRelease"])
         releases = list((proj / "build/outputs/apk/release").glob("*.apk"))
         if len(releases) != 1:
             raise ValueError("Expected one release APK")
@@ -147,12 +163,27 @@ def main(trace=False):
             origin = json.loads((ROOT / "docs/research/experiments/RESIDUAL-ORIGIN-RUN-034.json").read_text())
             if origin["run"] != "RUN-034" or origin["observations"]["origin_consistency_matches"] != 37:
                 raise ValueError("review changed origin evidence")
-            observe(work, sdk, Path(java), origin["artifact_results"], stages)
+            scope = observe(work, sdk, Path(java), origin["artifact_results"], stages)
+            if isolate_guava:
+                if not observed_resolutions or not any(
+                        "com.google.guava:guava:33.7.2-jre" in r["selected"] for r in observed_resolutions):
+                    raise ValueError("Resolution observer did not see known selected classpath")
+                for row in observed_resolutions:
+                    print("GUAVA_STAGE_RESOLUTION " + json.dumps(row), flush=True)
+                print("GUAVA_SCOPE " + json.dumps({
+                    "invocation_groups": dict(zip(stages, ("graph", "debug", "lint", "release", "offline_release"))),
+                    "resolution_rows": len(observed_resolutions),
+                    "old_guava_rows": sum("com.google.guava:guava:33.4.0-jre" in r["selected"]
+                                          for r in observed_resolutions),
+                    "exact_residual_coordinates": scope["exact_residual_coordinates"],
+                    "coverage": "observed_resolved_graphs_and_inherited_HotSpot_logs",
+                    "negative_reachability_proven": False, "dependency_adoption": False
+                }), flush=True)
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=sys.argv[1:] == ["--trace"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] == ["--isolate-guava"])
