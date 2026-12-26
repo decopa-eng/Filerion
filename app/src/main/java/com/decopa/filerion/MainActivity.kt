@@ -40,6 +40,8 @@ class MainActivity : Activity() {
     private val epoch = RequestEpoch()
     private val worker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
         ArrayBlockingQueue<Runnable>(1))
+    private val cancellationWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
+        ArrayBlockingQueue<Runnable>(1))
     private var tree: Uri? = null
     private var result: DirectoryResult? = null
     private var loading = false
@@ -88,9 +90,13 @@ class MainActivity : Activity() {
         worker.purge()
         loading = false
         if (previous != null) {
-            // Android cancellation can contact a remote provider. The bounded
-            // query worker is never replaced by an unbounded pool.
-            previous.cancel()
+            // Remote cancellation must not block the UI. If a provider stalls,
+            // cancellation remains best effort; epoch invalidation is authoritative.
+            try {
+                cancellationWorker.execute { previous.cancel() }
+            } catch (_: RejectedExecutionException) {
+                // No extra worker or unbounded queue is created.
+            }
         }
     }
 
@@ -199,6 +205,7 @@ class MainActivity : Activity() {
         active = false
         cancelQuery()
         worker.shutdownNow()
+        cancellationWorker.shutdown()
         removeBackCallback?.invoke()
         removeBackCallback = null
         super.onDestroy()
