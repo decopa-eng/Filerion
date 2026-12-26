@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "status": "draft_not_resolution",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "mappings": [
@@ -496,8 +496,8 @@
       "requirement": "REQ-174",
       "test": "TST-174",
       "severity": "high",
-      "source_status": "open",
-      "disposition": "open_pending_evidence"
+      "source_status": "resolved_planning",
+      "disposition": "planning_regression"
     },
     {
       "finding": "FIND-063",
@@ -696,8 +696,8 @@
       "requirement": "REQ-199",
       "test": "TST-199",
       "severity": "high",
-      "source_status": "open",
-      "disposition": "open_pending_evidence"
+      "source_status": "resolved_planning",
+      "disposition": "planning_regression"
     },
     {
       "finding": "FIND-088",

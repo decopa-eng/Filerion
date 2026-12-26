@@ -1,5 +1,5 @@
 {
-  "revision": 25,
+  "revision": 26,
   "findings": [
     {
       "id": "FIND-001",
@@ -674,9 +674,11 @@
       "severity": "high",
       "feature": null,
       "research": "R-16",
-      "status": "open",
-      "resolution": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations.",
-      "evidence": []
+      "status": "resolved_planning",
+      "resolution": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim.",
+      "evidence": [
+        "SRC-350"
+      ]
     },
     {
       "id": "FIND-063",
@@ -1036,9 +1038,11 @@
       "severity": "high",
       "feature": null,
       "research": "R-16",
-      "status": "open",
-      "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement.",
-      "evidence": []
+      "status": "resolved_planning",
+      "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim.",
+      "evidence": [
+        "SRC-350"
+      ]
     },
     {
       "id": "FIND-088",

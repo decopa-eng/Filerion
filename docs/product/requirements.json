@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -5087,7 +5087,9 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-349"
+          "SRC-349",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -5172,7 +5174,9 @@
           "SRC-346",
           "SRC-347",
           "SRC-348",
-          "SRC-349"
+          "SRC-349",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -5879,7 +5883,8 @@
           "SRC-345",
           "SRC-346",
           "SRC-347",
-          "SRC-348"
+          "SRC-348",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -5911,7 +5916,9 @@
         "context_refs": [
           "SRC-338",
           "SRC-340",
-          "SRC-349"
+          "SRC-349",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -6012,7 +6019,8 @@
           "SRC-345",
           "SRC-346",
           "SRC-347",
-          "SRC-348"
+          "SRC-348",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -6099,7 +6107,9 @@
         "context_refs": [
           "SRC-338",
           "SRC-340",
-          "SRC-349"
+          "SRC-349",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -6289,7 +6299,9 @@
         "context_refs": [
           "SRC-338",
           "SRC-340",
-          "SRC-349"
+          "SRC-349",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -7988,12 +8000,14 @@
       "phase": "WP-02",
       "component": "quality",
       "status": "proposed",
-      "kind": "risk_regression",
+      "kind": "planning_regression",
       "behavior": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations.",
       "research": [
         "R-16"
       ],
-      "source_refs": [],
+      "source_refs": [
+        "SRC-350"
+      ],
       "finding_ids": [
         "FIND-062"
       ],
@@ -8003,7 +8017,7 @@
       "precondition": "Research and synthesis gate enforcement lacked cross-register status checks.",
       "failure_policy": "Do not enable affected behavior on missing evidence; fail closed, report limitations.",
       "provenance": {
-        "direct_finding_evidence": "none_recorded",
+        "direct_finding_evidence": "recorded_in_finding",
         "context_kind": "area_and_topic",
         "context_refs": [
           "SRC-108",
@@ -8018,7 +8032,9 @@
           "SRC-264",
           "SRC-265",
           "SRC-295",
-          "SRC-341"
+          "SRC-341",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -8544,7 +8560,8 @@
           "SRC-345",
           "SRC-346",
           "SRC-347",
-          "SRC-348"
+          "SRC-348",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -9226,12 +9243,14 @@
       "phase": "WP-02",
       "component": "quality",
       "status": "proposed",
-      "kind": "risk_regression",
+      "kind": "planning_regression",
       "behavior": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement.",
       "research": [
         "R-16"
       ],
-      "source_refs": [],
+      "source_refs": [
+        "SRC-350"
+      ],
       "finding_ids": [
         "FIND-087"
       ],
@@ -9241,7 +9260,7 @@
       "precondition": "Planning validator did not verify feature research links, nested dependency provenance, review path confinement or status vocabulary.",
       "failure_policy": "Do not enable affected behavior on missing evidence; fail closed, report limitations.",
       "provenance": {
-        "direct_finding_evidence": "none_recorded",
+        "direct_finding_evidence": "recorded_in_finding",
         "context_kind": "area_and_topic",
         "context_refs": [
           "SRC-108",
@@ -9256,7 +9275,9 @@
           "SRC-264",
           "SRC-265",
           "SRC-295",
-          "SRC-341"
+          "SRC-341",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -10577,7 +10598,9 @@
           "SRC-264",
           "SRC-265",
           "SRC-295",
-          "SRC-341"
+          "SRC-341",
+          "SRC-350",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -11286,7 +11309,8 @@
           "SRC-345",
           "SRC-346",
           "SRC-347",
-          "SRC-348"
+          "SRC-348",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }
@@ -11338,7 +11362,8 @@
           "SRC-345",
           "SRC-346",
           "SRC-347",
-          "SRC-348"
+          "SRC-348",
+          "SRC-351"
         ],
         "status": "context_not_qualification"
       }

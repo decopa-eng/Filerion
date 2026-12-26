@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -2772,12 +2772,12 @@
       ],
       "phase": "WP-02",
       "status": "not_run",
-      "kind": "risk_regression",
+      "kind": "planning_regression",
       "fixture": "Research and synthesis gate enforcement lacked cross-register status checks.",
       "steps": [
         "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations."
       ],
-      "expected": "Verify control: Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations. Unverified condition remains blocked.",
+      "expected": "Verify the planning correction and retained negative mutation coverage on the exact checkout; no runtime acceptance inferred. Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations.",
       "evidence": []
     },
     {
@@ -3189,12 +3189,12 @@
       ],
       "phase": "WP-02",
       "status": "not_run",
-      "kind": "risk_regression",
+      "kind": "planning_regression",
       "fixture": "Planning validator did not verify feature research links, nested dependency provenance, review path confinement or status vocabulary.",
       "steps": [
         "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement."
       ],
-      "expected": "Verify control: Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement. Unverified condition remains blocked.",
+      "expected": "Verify the planning correction and retained negative mutation coverage on the exact checkout; no runtime acceptance inferred. Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement.",
       "evidence": []
     },
     {

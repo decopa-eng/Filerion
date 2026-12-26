@@ -90,3 +90,6 @@
 
 ## LOG-028 — 2026-12-26
 - Parent 734cfacea389f1bdc7b90b18ec6168c1ecb72d4a. Local Git DNS still fails. Public repo confirmed, GitHub standard public runner free per official billing docs; configured restricted main-only planning CI, no external actions or credentials, paid service, artifacts, cache or settings change. Fixed two Python prerequisite regression cases that previously skipped after discovery acceptance. Remote execution not yet observed; no app build or gate change. Candidate readback before publication.
+
+## LOG-029 — 2026-12-26
+- RUN-001 success on exact parent 746ce43172fa73696d6c6652f855c03d9f8c503f: Python 13 and Node 24 negative mutations rejected; 8/8 steps, clean tracked diff. Same revised Python script hashes tested on two local projections (13 each); not exact checkout. SRC-350/351 indexed. FIND-062/087 resolved_planning; all 250 TST still not_run, 131 open findings including 18 critical. Candidate updated provenance and verified JS draft/24 negative mutations in memory. Added isolated TC-A public runner preflight, no actual preflight run observed yet. No SDK install, app build, dependency adoption, paid service, release, gate bypass or independent audit.

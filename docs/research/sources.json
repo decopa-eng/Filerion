@@ -1,5 +1,5 @@
 {
-  "revision": 24,
+  "revision": 25,
   "sources": [
     {
       "id": "SRC-001",
@@ -6678,6 +6678,43 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Linux OpenJDK21.0.12.1, kotlinc-jvm1.9.0; tiny in-memory standard JVM digest workload, no ART/Gradle/SDK, I/O, device, PSS, native comparison or production code."
+    },
+    {
+      "id": "SRC-350",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51980961740",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Pinned commit 746ce43172fa73696d6c6652f855c03d9f8c503f checked out by standard Ubuntu hosted runner; canonical Python validator passed, 13 Python and 24 Node negative mutations rejected, unchanged tracked files.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "746ce43172fa73696d6c6652f855c03d9f8c503f",
+      "limitation": "Planning registries only, no product TST, Android toolchain/build or independent security audit."
+    },
+    {
+      "id": "SRC-351",
+      "url": "https://docs.github.com/en/actions/concepts/billing-and-usage",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Standard GitHub-hosted runners are free for public repositories; FILERION confirmed public via repository metadata; no larger runner, cache or artifact upload selected.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Recheck billing and visibility on future changes; no blanket authorization for paid infrastructure."
     }
   ]
 }

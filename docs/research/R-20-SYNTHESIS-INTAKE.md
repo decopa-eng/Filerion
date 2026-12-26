@@ -40,3 +40,6 @@ Produce stable REQ/TST IDs, status and traceability for all 56 areas and 138 fin
 
 ## Synthesis draft
 [Rev 2.0 draft](../project/WORK-PLAN-REV2-DRAFT.md), [requirements](../product/requirements.json), [tests](../quality/tests.json), [finding map](../project/finding-traceability.json), [architecture](../project/architecture-draft.json). 250 draft requirements/tests (112 feature slices plus 138 risk controls), all tests not_run. Review granularity, exact fixtures, cross-phase ownership and build evidence before acceptance.
+
+## RUN-001 and artifact preflight handoff
+Exact-checkout Python/Node validation succeeded; see [planning CI](../quality/PLANNING-CI.md). Current registers: 351 sources, 138 findings (131 open, 18 critical open, 7 resolved planning). Earlier figures above are the discovery baseline. TC-A [preflight](experiments/TOOLCHAIN-PREFLIGHT.md) configured, execution not observed yet; actual Android build and dependency qualification remain required. All 250 TST records not_run. No change to either replan gate.
