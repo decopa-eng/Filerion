@@ -1,5 +1,5 @@
 {
-  "revision": 37,
+  "revision": 38,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -20818,6 +20818,494 @@
         "status": "context_not_qualification"
       },
       "title": "Offline divergence and bounded scheduling"
+    },
+    {
+      "id": "REQ-412",
+      "area": "FLR-38",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Accept only versioned declarative triggers, predicates and supported actions with explicit provider roots, grants and budgets; preview exact possible effects before activation; prohibit arbitrary shell, scripts, downloaded code and unqualified actions.",
+      "research": [
+        "R-02",
+        "R-08",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-412"
+      ],
+      "precondition": "Malformed rule, unknown action, outside-root destination, recursive trigger and unsupported provider capability.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-029",
+          "SRC-287",
+          "SRC-288",
+          "SRC-295"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Declarative rule admission and scoped preview"
+    },
+    {
+      "id": "REQ-413",
+      "area": "FLR-38",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Persist unique run identity, rule generation and explicit timezone, DST and missed-run policy; bound retries and scheduling; do not automatically replay destructive actions after restart or duplicate trigger.",
+      "research": [
+        "R-02",
+        "R-08",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-413"
+      ],
+      "precondition": "DST gap/fold, duplicate trigger, reboot, missed window, changed rule and revoked grant.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-029",
+          "SRC-287",
+          "SRC-288",
+          "SRC-295"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Schedule identity and missed-run semantics"
+    },
+    {
+      "id": "REQ-414",
+      "area": "FLR-38",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound trigger depth, action count, concurrent runs, time and bytes; propagate causal run lineage and suppress feedback loops; pause on quota breach or unexpected mass mutation.",
+      "research": [
+        "R-02",
+        "R-08",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-414"
+      ],
+      "precondition": "Rules triggering one another, repeated file changes, queue saturation, mass-delete preview and slow provider.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-029",
+          "SRC-287",
+          "SRC-288",
+          "SRC-295"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Automation quotas and causal loop prevention"
+    },
+    {
+      "id": "REQ-415",
+      "area": "FLR-38",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Revalidate rule generation, current grants and target identity at execution and commit; route mutations through SafeCore; record per-effect outcomes and reconcile ambiguous commits without repeating destructive work.",
+      "research": [
+        "R-02",
+        "R-08",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-415"
+      ],
+      "precondition": "Rule disabled mid-run, target replacement, lost acknowledgement, cancellation and revoked access.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-029",
+          "SRC-287",
+          "SRC-288",
+          "SRC-295"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Revocation and auditable effect reconciliation"
+    },
+    {
+      "id": "REQ-416",
+      "area": "FLR-39",
+      "priority": "DEFER",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Keep optional privileged provider disabled and outside ordinary provider fallback; admit only after explicit owner authorization, documented platform mechanism, isolated contract and synthetic security tests; never seek privilege escalation or bypass device policy.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-416"
+      ],
+      "precondition": "Normal provider denial, absent privilege service, unsupported OS, adapter disabled and synthetic capability mock.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-049",
+          "SRC-080",
+          "SRC-116",
+          "SRC-138",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Privilege adapter qualification and isolation"
+    },
+    {
+      "id": "REQ-417",
+      "area": "FLR-39",
+      "priority": "DEFER",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require separate explicit session consent with bounded scope, duration and operation capabilities; read-only by default; never reuse a privileged grant across profiles, reboot or authorization generation.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-417"
+      ],
+      "precondition": "Expired session, synthetic privilege-service restart, profile switch, changed target and write attempt.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-049",
+          "SRC-080",
+          "SRC-116",
+          "SRC-138",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Session authorization and read-only defaults"
+    },
+    {
+      "id": "REQ-418",
+      "area": "FLR-39",
+      "priority": "DEFER",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use typed operations with canonical object identity and explicit permitted roots; reject ambiguous aliases, changed ancestors and unsafe special files; forbid arbitrary command construction, shell interpolation and global remount operations.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-418"
+      ],
+      "precondition": "Synthetic symlink escape, path traversal, changed ancestor, device node, command-like filename and protected partition.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-049",
+          "SRC-080",
+          "SRC-116",
+          "SRC-138",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Constrained privileged path and operation boundary"
+    },
+    {
+      "id": "REQ-419",
+      "area": "FLR-39",
+      "priority": "DEFER",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Keep privileged mutations unavailable unless separately approved and qualified for exact provider semantics, target scope and recovery; preserve verified original and reconcile ambiguous results without claiming universal rollback.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-419"
+      ],
+      "precondition": "Mock unsupported write, unavailable recovery, changed permissions, interrupted publication and revoked session.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-049",
+          "SRC-080",
+          "SRC-116",
+          "SRC-138",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Privileged mutation qualification and recovery"
+    },
+    {
+      "id": "REQ-420",
+      "area": "FLR-40",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Discover repositories only within explicitly authorized scope and bounded traversal; treat repository configuration, worktree links, alternates and submodules as untrusted references requiring separate qualification.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-420"
+      ],
+      "precondition": "Nested repositories, external gitdir, object alternates, symlink escape, malformed config and inaccessible worktree.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-027",
+          "SRC-028",
+          "SRC-054",
+          "SRC-280",
+          "SRC-281",
+          "SRC-282",
+          "SRC-283",
+          "SRC-284"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded repository discovery and trust"
+    },
+    {
+      "id": "REQ-421",
+      "area": "FLR-40",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Provide qualified read-only status, history and diff with bounded object inflation, pack parsing and output; disable hooks, credential helpers, external diff/filter, shell and network by default.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-421"
+      ],
+      "precondition": "Malformed pack, large diff, configured external helper, hook fixture, submodule and cancellation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-027",
+          "SRC-028",
+          "SRC-054",
+          "SRC-280",
+          "SRC-281",
+          "SRC-282",
+          "SRC-283",
+          "SRC-284"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Passive repository inspection and parsing"
+    },
+    {
+      "id": "REQ-422",
+      "area": "FLR-40",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Admit only separately qualified local Git operations after preview of exact repository, worktree, ref, index and affected paths; detect concurrent changes and preserve uncommitted work; exclude destructive reset and clean from implicit actions.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-422"
+      ],
+      "precondition": "Dirty worktree, changed index, ref race, ignored file, cancellation and unsupported operation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-027",
+          "SRC-028",
+          "SRC-054",
+          "SRC-280",
+          "SRC-281",
+          "SRC-282",
+          "SRC-283",
+          "SRC-284"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Explicit local Git mutation contract"
+    },
+    {
+      "id": "REQ-423",
+      "area": "FLR-40",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Validate supported object format and repository consistency without equating object hashes with publisher trust; keep remote operations, credentials and signature verification separate candidates with explicit consent and capability proof.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-07",
+        "R-12",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-423"
+      ],
+      "precondition": "SHA-1/SHA-256 format fixtures, corrupt object, unsigned commit, configured remote and missing signature verifier.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, unqualified capability, resource exhaustion or ambiguous effect; preserve originals and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-027",
+          "SRC-028",
+          "SRC-054",
+          "SRC-280",
+          "SRC-281",
+          "SRC-282",
+          "SRC-283",
+          "SRC-284"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Git object integrity and optional remote boundary"
     }
   ]
 }

@@ -98,3 +98,5 @@ RUN-068 failed exact graph guard despite four observed matches; RUN-065 remains 
 RUN-071 throttled before metadata observation; bounded same-origin retry prepared. RUN-072 planning CI passed. 409 sources, 411 planned tests, no adoption or WP-02 acceptance.
 
 RUN-073 metadata success, RUN-074 planning CI success. 411 sources, 411 planned tests. Actual candidate incoming-edge evidence pending; strict guard remains, no adoption or WP-02 acceptance.
+
+FLR-38..40 refinement: REQ/TST-412..423, 423 proposed requirements/tests, all not_run. RUN-076 planning CI passed on parent; RUN-075 Guava edge evidence trial in progress at observation. No adoption, privileged device operation or WP-02 acceptance.

@@ -1,5 +1,5 @@
 {
-  "revision": 16,
+  "revision": 17,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -6549,6 +6549,186 @@
         "Queue offline changes; reconnect after divergent edits; cancel and revoke."
       ],
       "expected": "No uncontrolled retry or background mutation beyond consent; conflict surfaced; pending state recoverable.",
+      "evidence": []
+    },
+    {
+      "id": "TST-412",
+      "req_ids": [
+        "REQ-412"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Malformed rule, unknown action, outside-root destination, recursive trigger and unsupported provider capability.",
+      "steps": [
+        "Import and preview valid/invalid rules; attempt activation without scope grant or with executable content."
+      ],
+      "expected": "Only supported scoped rule admitted; no mutation during preview; unknown or executable action rejected.",
+      "evidence": []
+    },
+    {
+      "id": "TST-413",
+      "req_ids": [
+        "REQ-413"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "DST gap/fold, duplicate trigger, reboot, missed window, changed rule and revoked grant.",
+      "steps": [
+        "Simulate scheduled events and restarts; change scope before execution; inject duplicate callback."
+      ],
+      "expected": "At most one authorized execution per intent; stale and missed runs handled per explicit policy; no destructive replay.",
+      "evidence": []
+    },
+    {
+      "id": "TST-414",
+      "req_ids": [
+        "REQ-414"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Rules triggering one another, repeated file changes, queue saturation, mass-delete preview and slow provider.",
+      "steps": [
+        "Execute synthetic event chains; exceed each budget; inspect paused state and journal."
+      ],
+      "expected": "Feedback loops terminate; quotas enforced; no authorization expansion or unbounded work; explicit review required to resume.",
+      "evidence": []
+    },
+    {
+      "id": "TST-415",
+      "req_ids": [
+        "REQ-415"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Rule disabled mid-run, target replacement, lost acknowledgement, cancellation and revoked access.",
+      "steps": [
+        "Start scoped task; disable or revoke before commit; interrupt commit and restart."
+      ],
+      "expected": "New effects blocked after revocation; committed and unresolved outcomes distinct; no blind retry or misleading rollback claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-416",
+      "req_ids": [
+        "REQ-416"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Normal provider denial, absent privilege service, unsupported OS, adapter disabled and synthetic capability mock.",
+      "steps": [
+        "Attempt ordinary file access and provider fallback with each state; inspect routing and grants."
+      ],
+      "expected": "No implicit privileged fallback; unsupported or unauthorized adapter remains disabled; no real device privilege operation in synthetic tests.",
+      "evidence": []
+    },
+    {
+      "id": "TST-417",
+      "req_ids": [
+        "REQ-417"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Expired session, synthetic privilege-service restart, profile switch, changed target and write attempt.",
+      "steps": [
+        "Open read-only mock session; attempt mutation; expire/revoke and restart mock service."
+      ],
+      "expected": "Read-only boundary enforced; expired or changed session cannot access further objects; explicit new consent required.",
+      "evidence": []
+    },
+    {
+      "id": "TST-418",
+      "req_ids": [
+        "REQ-418"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic symlink escape, path traversal, changed ancestor, device node, command-like filename and protected partition.",
+      "steps": [
+        "Resolve and preview mock operations; attempt escape, special-file mutation and unsupported command."
+      ],
+      "expected": "Scope escape and unsupported operations blocked; filenames treated as data; no arbitrary execution or physical device mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-419",
+      "req_ids": [
+        "REQ-419"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mock unsupported write, unavailable recovery, changed permissions, interrupted publication and revoked session.",
+      "steps": [
+        "Attempt mutation with missing qualification; exercise separately modeled authorized staging and failure boundaries."
+      ],
+      "expected": "Unqualified mutation blocked; recoverable original preserved in modeled cases; actual device qualification remains not_run.",
+      "evidence": []
+    },
+    {
+      "id": "TST-420",
+      "req_ids": [
+        "REQ-420"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Nested repositories, external gitdir, object alternates, symlink escape, malformed config and inaccessible worktree.",
+      "steps": [
+        "Inspect repository fixtures; attempt traversal into external references and unapproved worktrees."
+      ],
+      "expected": "No unauthorized read or implicit trust; unsupported external references reported; bounded traversal and cancellation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-421",
+      "req_ids": [
+        "REQ-421"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Malformed pack, large diff, configured external helper, hook fixture, submodule and cancellation.",
+      "steps": [
+        "Inspect status/history/diff; inject malicious config and oversized objects; monitor process and network."
+      ],
+      "expected": "No helper/hook execution or implicit network; resource limits enforced; partial or unsupported results explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-422",
+      "req_ids": [
+        "REQ-422"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Dirty worktree, changed index, ref race, ignored file, cancellation and unsupported operation.",
+      "steps": [
+        "Preview qualified operation; change ref/index before confirmation; attempt unqualified reset/clean."
+      ],
+      "expected": "Stale or destructive unqualified operation blocked; unrelated and uncommitted files preserved; actual outcomes verified.",
+      "evidence": []
+    },
+    {
+      "id": "TST-423",
+      "req_ids": [
+        "REQ-423"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "SHA-1/SHA-256 format fixtures, corrupt object, unsigned commit, configured remote and missing signature verifier.",
+      "steps": [
+        "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+      ],
+      "expected": "Integrity and authenticity labels distinct; corrupt or unsupported objects rejected; no automatic fetch, credentials or signature trust claim.",
       "evidence": []
     }
   ]

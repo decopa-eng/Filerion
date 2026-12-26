@@ -93,3 +93,5 @@ REQ/TST-340..363 refine Privacy Manager, Credential Manager, Operation Journal, 
 REQ/TST-364..387 refine Smart Cleaner, Cache Manager, Image Viewer, Media Player, Document Viewer and Text & Code Editor (four slices each). 387 draft requirements/tests, all not_run; 244 feature slices and 143 finding controls. Earlier totals historical; no gate acceptance.
 
 REQ/TST-388..411 refine Binary Inspector, Database Viewer, Metadata Editor, APK Manager, Backup Engine and Sync Engine (four slices each). 411 draft requirements/tests, all not_run; 268 feature slices and 143 finding controls. Earlier totals historical; no gate acceptance.
+
+REQ/TST-412..423 refine Automation Engine, Root Explorer and Git Explorer (four slices each). 423 draft requirements/tests, all not_run; 280 feature slices and 143 finding controls. Root remains optional and gated by separate authorization/qualification, Git remote operations not admitted. Earlier totals historical; no gate acceptance.
