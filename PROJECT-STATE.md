@@ -30,3 +30,5 @@ RUN-016 successful isolated APK build, RUN-017 ninth planning CI pass. Added FIN
 RUN-018 isolated Android build and same-run strict offline replay successful, four native ELF/ZIP static alignment checks passed. 469 components/778 artifacts indexed; independent trust and runtime remain open. RUN-019 tenth planning CI passed. OSV advisory lead scan configured, not yet observed. 134 findings open, 18 critical, all 266 TST not_run.
 
 RUN-020 OSV scan completed 469/469, 21 matches / 52 IDs, no exact release runtime resolution matches; 20 binary observations and one metadata-only. FIND-143 open, REQ/TST-267 appended, 135 open including 18 critical; 8 resolved planning; all 267 TST not_run. RUN-021 eleventh planning CI success. Full advisory details, graph reachability, patched toolchain, licenses and runtime remain open. No admission or gate changes.
+
+RUN-022 twelfth planning CI passed. Full OSV detail retrieval and buildscript graph observation configured; results pending. No change in dependency admission or WP-02 gate.

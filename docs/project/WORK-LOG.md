@@ -123,3 +123,6 @@
 
 ## LOG-039 — 2026-12-26
 - Parent f178305f6fef161689de9f09e8ff00b6b55b5ea3. RUN-020 OSV 469 queries and 4 parser fixtures passed, 21 matched coordinates/52 distinct IDs, 20 binary observations and 1 metadata-only, 0 exact reported release runtime matches; saved complete results. SRC-372/373, FIND-143 open, REQ/TST-267 not_run. RUN-021 planning CI success. No exploitability/severity or patched-version inference; exact graph and full advisory review block toolchain admission. Both mandatory replans unchanged.
+
+## LOG-040 — 2026-12-26
+- Parent 87c6789f498427a956f248f51f13a5b1849a612d, planning CI run 51987117504 successful (12th). Added bounded public OSV full-record retrieval and per-coordinate fixed-range extraction; no automatic range comparison, suppression or dependency changes. Added exact buildscript component and edge reporting to research fixture. Both hosted experiments pending; no production code, credentials, paid service or gate transition.

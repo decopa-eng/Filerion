@@ -51,6 +51,12 @@ tasks.register("reportProbeVersions") {
         for (a in artifacts.filter { it.moduleVersion.id.group == "org.jetbrains.kotlin" && it.name in setOf("kotlin-gradle-plugin", "compose-compiler-gradle-plugin") || it.moduleVersion.id.group == "com.android.tools.build" && it.name == "gradle" }) {
             println("SPIKE_PLUGIN " + a.moduleVersion.id)
         }
+        val buildGraph = buildscript.configurations.getByName("classpath").incoming.resolutionResult
+        for (c in buildGraph.allComponents.sortedBy { it.id.displayName }) println("SPIKE_BUILD_COMPONENT " + c.id.displayName)
+        for (edge in buildGraph.allDependencies) {
+            if (edge is org.gradle.api.artifacts.result.ResolvedDependencyResult) println("SPIKE_BUILD_EDGE " + edge.from.id.displayName + " -> " + edge.selected.id.displayName)
+            else if (edge is org.gradle.api.artifacts.result.UnresolvedDependencyResult) throw GradleException("Unresolved build dependency: " + edge.requested.displayName)
+        }
         val runtime = configurations.getByName("releaseRuntimeClasspath").incoming.resolutionResult.allComponents
         for (c in runtime.sortedBy { it.id.displayName }) println("SPIKE_RUNTIME " + c.id.displayName)
     }
