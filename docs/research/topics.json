@@ -1,5 +1,5 @@
 {
-  "revision": 18,
+  "revision": 19,
   "topics": [
     {
       "id": "R-01",
@@ -389,7 +389,7 @@
       "id": "R-09",
       "title": "Crypto and privacy",
       "scope": "OWASP MASVS/MASTG, Android Keystore, AEAD chunk format, nonce/key lifecycle, recovery and export, metadata, backups, logs, screenshots, clipboard, threat models, no custom crypto primitives",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-006",
         "SRC-035",
@@ -407,11 +407,24 @@
         "SRC-179",
         "SRC-232",
         "SRC-238",
-        "SRC-246"
+        "SRC-246",
+        "SRC-248",
+        "SRC-249",
+        "SRC-250",
+        "SRC-251",
+        "SRC-252",
+        "SRC-253",
+        "SRC-254",
+        "SRC-255",
+        "SRC-258",
+        "SRC-266",
+        "SRC-267",
+        "SRC-268"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-09-R-16-SECURITY-RECOVERY.md"
+      "review_record": "docs/research/closures/R-09.md",
+      "closure_record": "docs/research/closures/R-09.md"
     },
     {
       "id": "R-10",
@@ -587,7 +600,8 @@
         "SRC-201",
         "SRC-220",
         "SRC-222",
-        "SRC-242"
+        "SRC-242",
+        "SRC-252"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -597,7 +611,7 @@
       "id": "R-16",
       "title": "Security engineering and tests",
       "scope": "MASVS/MASTG, dependency scanning, SBOM, fuzzing, property tests, synthetic fault injection, device matrix, parser isolation, reproducible build, signing/update keys, CI least privilege",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-006",
         "SRC-034",
@@ -645,11 +659,28 @@
         "SRC-230",
         "SRC-232",
         "SRC-233",
-        "SRC-246"
+        "SRC-246",
+        "SRC-248",
+        "SRC-249",
+        "SRC-250",
+        "SRC-254",
+        "SRC-255",
+        "SRC-256",
+        "SRC-257",
+        "SRC-258",
+        "SRC-259",
+        "SRC-260",
+        "SRC-261",
+        "SRC-262",
+        "SRC-263",
+        "SRC-264",
+        "SRC-265",
+        "SRC-268"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-09-R-16-SECURITY-RECOVERY.md"
+      "review_record": "docs/research/closures/R-16.md",
+      "closure_record": "docs/research/closures/R-16.md"
     },
     {
       "id": "R-17",
@@ -703,7 +734,13 @@
         "SRC-223",
         "SRC-224",
         "SRC-225",
-        "SRC-236"
+        "SRC-236",
+        "SRC-260",
+        "SRC-262",
+        "SRC-263",
+        "SRC-265",
+        "SRC-266",
+        "SRC-267"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -808,7 +845,9 @@
         "SRC-161",
         "SRC-165",
         "SRC-166",
-        "SRC-177"
+        "SRC-177",
+        "SRC-253",
+        "SRC-260"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

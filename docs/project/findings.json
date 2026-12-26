@@ -1,5 +1,5 @@
 {
-  "revision": 19,
+  "revision": 20,
   "findings": [
     {
       "id": "FIND-001",
@@ -1330,6 +1330,91 @@
         "SRC-240",
         "SRC-242",
         "SRC-246"
+      ]
+    },
+    {
+      "id": "FIND-108",
+      "description": "Authenticated ciphertext can be valid yet stale; AEAD alone cannot establish freshness or detect whole-object rollback.",
+      "severity": "critical",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Bind stable vault/object/version context and authenticated manifest; distinguish freshness from authenticity, define trusted state anchor and explicit rollback uncertainty on offline restore; do not promise rollback immunity.",
+      "evidence": [
+        "SRC-248",
+        "SRC-249",
+        "SRC-251",
+        "SRC-268"
+      ]
+    },
+    {
+      "id": "FIND-109",
+      "description": "Streaming encryption has final-segment and counter/key usage limits; a valid prefix is not a complete authenticated export.",
+      "severity": "high",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Use maintained reviewed streaming primitive with checked limits; distinguish authentication errors from EOF, stage full export and validate completion before publishing; no custom crypto implementation.",
+      "evidence": [
+        "SRC-249",
+        "SRC-250"
+      ]
+    },
+    {
+      "id": "FIND-110",
+      "description": "Recovery passphrase cost and untrusted KDF parameters can exhaust mobile resources.",
+      "severity": "high",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Prefer high-entropy recovery secret or measured Argon2id profile; bounded validated parameters, salt, version and resource policy; no silent weaker fallback or hidden master key.",
+      "evidence": [
+        "SRC-252"
+      ]
+    },
+    {
+      "id": "FIND-111",
+      "description": "Screen and clipboard controls reduce exposure but do not prevent all observation or downstream copying.",
+      "severity": "high",
+      "feature": "FLR-20",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Hide sensitive previews, prevent default clipboard secret export, scope sharing and redact diagnostics; test OEM screens, background snapshots and clipboard; state limitations.",
+      "evidence": [
+        "SRC-254",
+        "SRC-255",
+        "SRC-259"
+      ]
+    },
+    {
+      "id": "FIND-112",
+      "description": "Artifact provenance and integrity verification do not establish absence of exploitable vulnerabilities or trustworthy bootstrap.",
+      "severity": "high",
+      "feature": "CORE-16",
+      "research": "R-16",
+      "status": "open",
+      "resolution": "Pin full revisions, verify resolved hashes/signatures via independently trusted evidence, scan SBOM and actual artifact graph, isolate release signing and untrusted CI; no certification claim.",
+      "evidence": [
+        "SRC-260",
+        "SRC-261",
+        "SRC-262",
+        "SRC-263",
+        "SRC-265"
+      ]
+    },
+    {
+      "id": "FIND-113",
+      "description": "Exported Android components and parsing workers are separate trust boundaries.",
+      "severity": "high",
+      "feature": "CORE-05",
+      "research": "R-16",
+      "status": "open",
+      "resolution": "Default nonexported; explicit scoped grants and caller checks for intended shares/providers/server; isolate untrusted parsing, limit descriptors and resources, test negative intents and URI scope.",
+      "evidence": [
+        "SRC-256",
+        "SRC-257",
+        "SRC-264",
+        "SRC-104"
       ]
     }
   ]

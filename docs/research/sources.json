@@ -1,5 +1,5 @@
 {
-  "revision": 18,
+  "revision": 19,
   "sources": [
     {
       "id": "SRC-001",
@@ -4759,6 +4759,397 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Synthetic local database only; no actual network, token reset, multiple writers, remote mutations, power-loss or Android test."
+    },
+    {
+      "id": "SRC-248",
+      "url": "https://developers.google.com/tink/streaming-aead",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Segmented authenticated encryption candidate; associated data authentic but not confidential, reencrypt entire stream when modifying.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-249",
+      "url": "https://developers.google.com/tink/streaming-aead/aes_gcm_hkdf_streaming",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Final-segment authentication and distinguishing EOF from decryption failure are essential; do not independently implement the wire format.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-250",
+      "url": "https://developers.google.com/tink/issues/streaming-aead-overflow",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Documented segment-counter overflow risk; enforce exact supported library and stream/key limits; advisory applicability pending.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-251",
+      "url": "https://developers.google.com/tink/aead",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AEAD authenticates context without hiding it; per-key usage limits differ by primitive.",
+      "topics": [
+        "R-09"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-252",
+      "url": "https://www.rfc-editor.org/rfc/rfc9106.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Argon2id recovery-passphrase candidate, 64 MiB reference for memory-constrained environments; parameters require device measurement and bounded untrusted input.",
+      "topics": [
+        "R-09",
+        "R-15"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-253",
+      "url": "https://developer.android.com/reference/androidx/security/crypto/EncryptedFile",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Deprecated API, restored ciphertext and missing key can diverge; do not select deprecated wrapper for new design.",
+      "topics": [
+        "R-09",
+        "R-21"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-254",
+      "url": "https://developer.android.com/privacy-and-security/risks/secure-clipboard-handling",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Sensitive clipboard flag obscures previews but is not confidentiality or reliable revocation.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-20",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-255",
+      "url": "https://developer.android.com/security/fraud-prevention/activities",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "FLAG_SECURE reduces screenshot/display exposure but platform/OEM limitations remain; not complete protection.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-256",
+      "url": "https://developer.android.com/privacy-and-security/risks/android-exported",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Declare component exposure explicitly; reject unintended external access.",
+      "topics": [
+        "R-16"
+      ],
+      "features": [
+        "CORE-05",
+        "CORE-06",
+        "FLR-15"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-257",
+      "url": "https://developer.android.com/privacy-and-security/risks/access-control-to-exported-components",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Enforce permissions and endpoint-specific authorization for intended exported components.",
+      "topics": [
+        "R-16"
+      ],
+      "features": [
+        "CORE-05",
+        "CORE-06",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-258",
+      "url": "https://mas.owasp.org/MASVS/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Eight control categories guide threat-specific assessment; mapping is not compliance proof.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "CORE-05",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-259",
+      "url": "https://mas.owasp.org/MASTG/tests/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Atomic test catalog including Android background screenshot test MASTG-TEST-0289; pin current test revisions at qualification.",
+      "topics": [
+        "R-16"
+      ],
+      "features": [
+        "CORE-16",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-260",
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Dependency checksum/signature verification needs trusted bootstrap, distinct from vulnerability review.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-261",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Least privilege token and full-SHA action pinning; privileged workflows must not execute untrusted code.",
+      "topics": [
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-262",
+      "url": "https://slsa.dev/spec/v1.2/tracks",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Source and build provenance tracks are separate; no level claim without measured requirements.",
+      "topics": [
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-263",
+      "url": "https://developer.android.com/studio/publish/app-signing",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Release signing, upload keys and signing lineage distinct; key upgrades depend on OS/distribution; continuity test needed.",
+      "topics": [
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "CORE-15",
+        "CORE-16",
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-264",
+      "url": "https://google.github.io/oss-fuzz/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Coverage-guided fuzzing and sanitizers are candidate approaches; no service enrollment or production fuzz results.",
+      "topics": [
+        "R-16"
+      ],
+      "features": [
+        "CORE-16",
+        "FLR-10",
+        "FLR-30"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-265",
+      "url": "https://www.cyclonedx.org/capabilities/sbom/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Machine-readable dependency relationships support SBOM and risk tracking; SBOM alone not assurance.",
+      "topics": [
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no exact dependency artifact, implementation, or certification."
+    },
+    {
+      "id": "SRC-266",
+      "url": "https://github.com/tink-crypto/tink-java/blob/b9a8ac3e46aef202b332a4f68911e0ab56fa48b6/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root text, active repository per GitHub metadata.",
+      "topics": [
+        "R-09",
+        "R-17"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": "b9a8ac3e46aef202b332a4f68911e0ab56fa48b6",
+      "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "limitation": "Root license only; no exact stable release, per-file or transitive review."
+    },
+    {
+      "id": "SRC-267",
+      "url": "https://github.com/tink-crypto/tink/blob/1f4cd38874ec0be85f5aa55ba86d95d18c3fd965/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root text, archived repository per GitHub metadata; not candidate for new integration.",
+      "topics": [
+        "R-09",
+        "R-17"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": "1f4cd38874ec0be85f5aa55ba86d95d18c3fd965",
+      "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "limitation": "Root license only; no exact stable release, per-file or transitive review."
+    },
+    {
+      "id": "SRC-268",
+      "url": "docs/research/experiments/VAULT-AEAD-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "Host cryptography AESGCM: four positive checks, eight authentication failures and two replay/freshness counterexamples, repeated twice.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Host cryptography 46.0.4 only, disposable keys; no Tink, Android Keystore, streaming format, KDF, nonce lifecycle proof or production encryption."
     }
   ]
 }

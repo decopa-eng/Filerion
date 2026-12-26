@@ -1,0 +1,15 @@
+# Secure Vault and privacy contract — discovery proposal
+
+No vault format or dependency admitted. R-09, FIND-004/032/059/063/108..111. Threats: stolen locked/unlocked device, untrusted files and providers, copied ciphertext, backup or key loss, stale restore, malicious peer, leaked metadata, compromised app/OS. No promise against a fully compromised OS, root, camera observation, coercion or forgotten sole recovery secret.
+
+| Boundary | Proposed contract | Required proof |
+|---|---|---|
+| Key hierarchy | Random vault/data key material, device-bound wrapping through Android Keystore and separate opt-in portable recovery wrapping; no hidden backdoor | Actual key security level and auth lifecycle, lock/reset/uninstall, rotation and recovery before source removal |
+| Large objects | Maintained streaming AEAD candidate (Tink Java); exact supported key type, limits, versioned format and authenticated context | Cross-object substitution, truncated/reordered segments, wrong key/context, complete final authentication, crash/restore and resource bounds |
+| Freshness | Authenticate manifest, vault/object IDs and expected version; freshness needs trusted state beyond authenticated bytes | Old snapshot replay, rollback and interrupted migration; clearly report if offline recovery cannot establish newest state |
+| Recovery | High-entropy secret or measured passphrase KDF candidate (Argon2id); validate parameters before allocation; recovery format/version and portable backup | Correct/wrong secret, lost device key, reset, migration, corrupted backup, independent staged restore; no reset destroys existing data |
+| Plaintext | No default unencrypted cache, index, thumbnail or external temp file; scoped explicit export, minimum memory residency | Low memory/process stop, sharing revocation, temp cleanup, logs, memory limitations |
+| Privacy | Encrypt sensitive metadata where possible; AAD is visible; length/timing leaks and screen/clipboard limitations disclosed | Filename/metadata and backups, account/profile isolation, snapshots, cast and clipboard, external apps |
+| Backup | Exclude device wrapping material, secrets, plaintext derivatives and operation journals from ordinary OS cloud/D2D backup; explicit portable authenticated recovery | Actual device and OEM restore, schema compatibility, no destructive replay, retain previous backup until verification |
+
+Alternatives: direct Keystore/JCA suitable lead for small-key wrapping; maintained high-level streaming library for large content; deprecated AndroidX EncryptedFile not chosen; no homemade cipher/stream primitive. Tink Java DEP-012 active source lead, old monorepo archived, no artifact selection. AES-256-GCM and Argon2id remain candidates, not frozen. App lock is not encrypted storage. Offline rollback detection may be impossible if all trusted state is restored together; distinguish integrity, authenticity, freshness, confidentiality and durability. No guaranteed deletion from flash or external recipients. Threat model and acceptance at WP-02/03/08/11, review actual Foundation at WP-13.

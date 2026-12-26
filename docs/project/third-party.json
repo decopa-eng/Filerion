@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "components": [
     {
       "id": "DEP-001",
@@ -217,6 +217,22 @@
         "SRC-152"
       ],
       "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-012",
+      "name": "Tink Java",
+      "upstream": "https://github.com/tink-crypto/tink-java",
+      "source": "SRC-266",
+      "revision": "b9a8ac3e46aef202b332a4f68911e0ab56fa48b6",
+      "license_claim": "Apache-2.0 root text",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-266",
+        "path": "LICENSE",
+        "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      "reuse_constraint": "Exact stable Android-compatible artifact, streaming capabilities, advisories, transitive license, key lifecycle and resource tests required before adoption."
     }
   ],
   "adoption_required_fields": [

@@ -14,3 +14,6 @@ OS backup is a separate privacy boundary: explicitly classify cloud and device-t
 
 ## Evidence and next steps
 Host-only SQLite WAL experiment [record](experiments/SQLITE-WAL-BACKUP.md) confirms raw main-file copy can omit committed data; supported snapshot API preserved the synthetic row. This supports FIND-053, not a universal Android snapshot guarantee. R-09/R-16 next: compare exact-version crypto candidates, file format/recovery threat model, MASVS/MASTG test mapping, supply-chain and release risks; keep unknowns open. R-05 next: provider fault-injection state machine. No topic acceptance or feature freeze.
+
+## Pass 3 — R-09/R-16 bounded research exits
+SRC-248..268, FIND-108..113; [vault contract](VAULT-SECURITY-CONTRACT.md), [security matrix](SECURITY-VERIFICATION-MATRIX.md), [host AEAD experiment](experiments/VAULT-AEAD-PROBE.md). R-09 and R-16 research accepted only; exact dependencies, runtime and independent verification remain open.

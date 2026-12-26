@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "status": "proposed",
   "date": "2026-12-26",
   "features": [
@@ -305,8 +305,11 @@
         "R-02",
         "R-09",
         "R-13",
+        "R-15",
         "R-16",
-        "R-18"
+        "R-17",
+        "R-18",
+        "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -375,6 +378,7 @@
         "R-09",
         "R-13",
         "R-16",
+        "R-17",
         "R-18"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -842,6 +846,7 @@
         "R-09",
         "R-13",
         "R-16",
+        "R-17",
         "R-18"
       ]
     },
@@ -851,10 +856,12 @@
       "status": "proposed",
       "research": [
         "R-01",
+        "R-09",
         "R-13",
         "R-14",
         "R-15",
         "R-16",
+        "R-17",
         "R-21"
       ]
     }
