@@ -104,3 +104,5 @@ FLR-38..40 refinement: REQ/TST-412..423, 423 proposed requirements/tests, all no
 RUN-075 candidate edge evidence verified but strict comparator failed; RUN-077 planning CI passed. 413 sources, 423 planned tests. Netty-only baseline edge observation pending, no adoption or WP-02 acceptance.
 
 RUN-078 baseline edge success; RUN-079 planning CI success. 415 sources, 423 planned tests. Exact evidence-bound candidate trial pending; no WP-02 acceptance.
+
+CORE-01..16 refinement: REQ/TST-424..455, 455 proposed requirements/tests, all not_run. Foundation contracts and evidence checks expanded. RUN-081 exact planning CI passed on parent; RUN-080 exact Guava trial in progress at observation. No adoption or WP-02 acceptance.

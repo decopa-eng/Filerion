@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -6729,6 +6729,486 @@
         "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
       ],
       "expected": "Integrity and authenticity labels distinct; corrupt or unsupported objects rejected; no automatic fetch, credentials or signature trust claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-424",
+      "req_ids": [
+        "REQ-424"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Approved brand palette, light/dark themes, disabled/error/focus/selected states and missing token.",
+      "steps": [
+        "Enumerate required token pairs; validate contrast under defined WCAG criteria and render missing-token fixture."
+      ],
+      "expected": "No missing token or unqualified contrast pair accepted; approved identity retained; state not conveyed solely by color.",
+      "evidence": []
+    },
+    {
+      "id": "TST-425",
+      "req_ids": [
+        "REQ-425"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Compact and expanded windows, large font, RTL, keyboard focus and screen-reader fixture.",
+      "steps": [
+        "Exercise resize and font scaling; traverse focus order; compare action semantics."
+      ],
+      "expected": "No inaccessible/clipped essential actions; focus and semantics stable; real Android accessibility evidence separately required.",
+      "evidence": []
+    },
+    {
+      "id": "TST-426",
+      "req_ids": [
+        "REQ-426"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Unknown route, malformed URI, oversized arguments, stale grant and foreign profile.",
+      "steps": [
+        "Deserialize each route and attempt navigation under current grants."
+      ],
+      "expected": "Malformed/unauthorized routes rejected without side effects; valid route opens only approved scope.",
+      "evidence": []
+    },
+    {
+      "id": "TST-427",
+      "req_ids": [
+        "REQ-427"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Interrupted process, removed provider, duplicate callback, changed profile and missing object.",
+      "steps": [
+        "Persist navigation; recreate process; invalidate one grant; replay callback."
+      ],
+      "expected": "Valid state restored; stale destination becomes unavailable; no automatic external access or duplicated mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-428",
+      "req_ids": [
+        "REQ-428"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic local, document-tree and remote adapters with repeated pages, short reads and unknown identities.",
+      "steps": [
+        "Run common contract scenarios against each adapter and negative implementation."
+      ],
+      "expected": "Typed outcomes consistent; unsupported guarantees explicit; nonconformant adapter not admitted.",
+      "evidence": []
+    },
+    {
+      "id": "TST-429",
+      "req_ids": [
+        "REQ-429"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Renamed object, path reuse, provider alias, cloud-native export and cross-profile ID collision.",
+      "steps": [
+        "Round-trip contract values; rename and replace object; compare distinct representations."
+      ],
+      "expected": "Identity remains scoped; stale replacement not substituted; export representation distinct from original.",
+      "evidence": []
+    },
+    {
+      "id": "TST-430",
+      "req_ids": [
+        "REQ-430"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Duplicate intent, changed target, missing checksum, denied grant and lost acknowledgement.",
+      "steps": [
+        "Validate intents; replay duplicate and stale request; inject missing evidence."
+      ],
+      "expected": "No duplicate or unauthorized effect; ambiguous outcome explicit; destructive source removal blocked without required evidence.",
+      "evidence": []
+    },
+    {
+      "id": "TST-431",
+      "req_ids": [
+        "REQ-431"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Interrupted staged copy, corrupt transition, unknown version and cancelled in-flight commit.",
+      "steps": [
+        "Exercise legal/illegal transitions and restart from each modeled checkpoint."
+      ],
+      "expected": "Only legal transitions accepted; committed and uncertain distinct; no unsafe retry or automatic destructive recovery.",
+      "evidence": []
+    },
+    {
+      "id": "TST-432",
+      "req_ids": [
+        "REQ-432"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Forbidden dependency edge, direct adapter call fixture, allowed SafeCore request and test-only mock.",
+      "steps": [
+        "Check compile graph and contract wiring; attempt forbidden mutation through nonauthority path."
+      ],
+      "expected": "Forbidden edges and calls fail validation; only qualified authority path can request mutation; no production effect in fixtures.",
+      "evidence": []
+    },
+    {
+      "id": "TST-433",
+      "req_ids": [
+        "REQ-433"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Missing rule, unsupported capability, stale approval, untrusted export and revoked session.",
+      "steps": [
+        "Evaluate allow/deny cases and attempt caller-supplied policy override."
+      ],
+      "expected": "Only valid scoped decision allows operation; unknown/invalid denies; decision evidence redacted and auditable.",
+      "evidence": []
+    },
+    {
+      "id": "TST-434",
+      "req_ids": [
+        "REQ-434"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Persistable and transient grant, read-only grant, expired authorization, same-name foreign object.",
+      "steps": [
+        "Issue synthetic grants; compare operations; expire and switch profiles."
+      ],
+      "expected": "No capability widening or cross-profile reuse; expiry and denial distinct; platform tests remain separately required.",
+      "evidence": []
+    },
+    {
+      "id": "TST-435",
+      "req_ids": [
+        "REQ-435"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Delayed event, in-flight task, cached preview, queued commit and duplicate revocation.",
+      "steps": [
+        "Revoke; deliver notifications out of order; attempt old-generation access and commit."
+      ],
+      "expected": "Stale authority rejected independently of notification timing; no new unauthorized effects; already committed outcome reconciled.",
+      "evidence": []
+    },
+    {
+      "id": "TST-436",
+      "req_ids": [
+        "REQ-436"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two competing tasks, oversized request, cancellation, leaked reservation and low memory.",
+      "steps": [
+        "Reserve and release budgets concurrently; exceed cap; inject failed task."
+      ],
+      "expected": "Aggregate limits enforced; reservations returned on terminal paths; no unbounded queue or starvation of required work.",
+      "evidence": []
+    },
+    {
+      "id": "TST-437",
+      "req_ids": [
+        "REQ-437"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Fixed synthetic workload, missing metadata, thermal throttling, cancellation and low storage.",
+      "steps": [
+        "Validate measurement record; simulate pressure; compare host and device evidence labels."
+      ],
+      "expected": "Incomplete or incomparable measurements rejected for acceptance; no inferred device speedup; degraded mode bounded.",
+      "evidence": []
+    },
+    {
+      "id": "TST-438",
+      "req_ids": [
+        "REQ-438"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Duplicate enqueue, expired grant, reboot, time change and quota exhaustion.",
+      "steps": [
+        "Enqueue and replay tasks; invalidate grant; simulate stop and restart."
+      ],
+      "expected": "No duplicate destructive intent; unavailable scheduling explicit; stale work blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-439",
+      "req_ids": [
+        "REQ-439"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Cancellation before and during commit, lost callback, invalid checkpoint and unavailable network.",
+      "steps": [
+        "Inject stop at modeled boundaries; resume only after validation; exhaust retry budget."
+      ],
+      "expected": "No blind replay; terminal and unresolved states distinct; resource release and retry bounds verified.",
+      "evidence": []
+    },
+    {
+      "id": "TST-440",
+      "req_ids": [
+        "REQ-440"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Duplicate operation ID, invalid reference, transaction interruption and stale provider cursor.",
+      "steps": [
+        "Run schema fixtures; inject transaction failure; reopen and check invariants."
+      ],
+      "expected": "Invalid record rejected; atomic local transition or explicit failure; no remote durability inference.",
+      "evidence": []
+    },
+    {
+      "id": "TST-441",
+      "req_ids": [
+        "REQ-441"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Corrupt page, unsupported schema, disk full, failed migration and recoverable snapshot.",
+      "steps": [
+        "Attempt open/migrate; inject failure; verify restore path and source preservation."
+      ],
+      "expected": "Unqualified migration blocked; prior recoverable data preserved; corruption explicit, no silent reset.",
+      "evidence": []
+    },
+    {
+      "id": "TST-442",
+      "req_ids": [
+        "REQ-442"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Invalid enum, out-of-range budget, missing fields, embedded token and foreign profile.",
+      "steps": [
+        "Load/export/import settings; inject prohibited fields; inspect resulting policy state."
+      ],
+      "expected": "Only validated preferences applied; secret and authority fields excluded; no privilege or destructive policy activation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-443",
+      "req_ids": [
+        "REQ-443"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Parallel updates, interrupted write, stale observer and corrupt persisted file.",
+      "steps": [
+        "Update simultaneously; kill modeled persistence step; restore and read generation."
+      ],
+      "expected": "No partial configuration applied; stale write rejected or resolved explicitly; safe defaults do not activate optional network or destructive actions.",
+      "evidence": []
+    },
+    {
+      "id": "TST-444",
+      "req_ids": [
+        "REQ-444"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Nested error, URI credential, private path, vault fixture, high-rate event and unknown field.",
+      "steps": [
+        "Generate diagnostics; inspect stored and exported values; exceed rate/size limit."
+      ],
+      "expected": "Secrets and prohibited data absent; unknown fields dropped; bounded retention; recovery evidence not silently altered.",
+      "evidence": []
+    },
+    {
+      "id": "TST-445",
+      "req_ids": [
+        "REQ-445"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Unapproved export, missing build identity, partial log, revoked profile and failed collection.",
+      "steps": [
+        "Preview export; cancel; revoke; verify labels and archive contents."
+      ],
+      "expected": "No export without approval; partial evidence identified; no sensitive data or fabricated pass.",
+      "evidence": []
+    },
+    {
+      "id": "TST-446",
+      "req_ids": [
+        "REQ-446"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Provider denial, not-found, timeout, quota, conflict, lost acknowledgement and unknown error.",
+      "steps": [
+        "Map synthetic adapter errors and execute retry decision logic."
+      ],
+      "expected": "Distinct failure semantics; ambiguous mutation requires reconciliation; no unbounded retry or unsafe deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-447",
+      "req_ids": [
+        "REQ-447"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Nested credential-bearing exception, partial transfer, cancellation and missing localization.",
+      "steps": [
+        "Present each case in both supported locales; inspect accessibility semantics and logs."
+      ],
+      "expected": "Correct action and outcome shown; no raw secret; missing translation safely handled; no misleading success.",
+      "evidence": []
+    },
+    {
+      "id": "TST-448",
+      "req_ids": [
+        "REQ-448"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Missing key, placeholder mismatch, Turkish case rules, large number and pseudo-locale expansion.",
+      "steps": [
+        "Validate resource schema and render formatting fixtures; compare stable raw filename identity."
+      ],
+      "expected": "No placeholder mismatch or missing required key admitted; typed formatting correct; raw identity preserved.",
+      "evidence": []
+    },
+    {
+      "id": "TST-449",
+      "req_ids": [
+        "REQ-449"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "RTL override, mixed-script confusable name, hidden extension and equivalent Unicode display.",
+      "steps": [
+        "Render fixture names and accessibility labels; select matching visible rows."
+      ],
+      "expected": "No misleading implicit extension or direction; raw identity retained; ambiguous display clarified without renaming source.",
+      "evidence": []
+    },
+    {
+      "id": "TST-450",
+      "req_ids": [
+        "REQ-450"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Provider update, revoked grant, stale probe, unsupported write and conditional read.",
+      "steps": [
+        "Register capabilities; change version and grants; request operations."
+      ],
+      "expected": "Stale or unknown capability never admits mutation; evidence level and limits explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-451",
+      "req_ids": [
+        "REQ-451"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Read-only fallback, weak overwrite semantics, unqualified protocol, unavailable adapter and privilege mock.",
+      "steps": [
+        "Request operations after primary capability failure; evaluate allowed and unsafe alternatives."
+      ],
+      "expected": "No unqualified downgrade or scope expansion; safe fallback clearly labeled; original and recovery state retained.",
+      "evidence": []
+    },
+    {
+      "id": "TST-452",
+      "req_ids": [
+        "REQ-452"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Skipped version, future schema, low disk, unavailable key and malformed manifest.",
+      "steps": [
+        "Generate migration plan; attempt invalid transitions; verify preflight."
+      ],
+      "expected": "Only qualified transition admitted; unknown/future versions preserved; irreversible steps blocked without verified recovery.",
+      "evidence": []
+    },
+    {
+      "id": "TST-453",
+      "req_ids": [
+        "REQ-453"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Failed migration, interruption after publication, mismatched signer and unsupported downgrade.",
+      "steps": [
+        "Inject modeled failure; reopen; verify original/new states and update identity."
+      ],
+      "expected": "No unverified state published or destructive downgrade; recoverable prior evidence retained; actual Android update tests remain not_run.",
+      "evidence": []
+    },
+    {
+      "id": "TST-454",
+      "req_ids": [
+        "REQ-454"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Wrong commit, missing digest, fabricated pass, skipped step and host result offered as device result.",
+      "steps": [
+        "Validate evidence records against gate rules and attempt unsupported promotions."
+      ],
+      "expected": "Invalid or incomplete evidence rejected; no false runtime or independent acceptance; traceability exact.",
+      "evidence": []
+    },
+    {
+      "id": "TST-455",
+      "req_ids": [
+        "REQ-455"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Gate bypass, missing license, new advisory, unsupported native alignment, forbidden runner and unresolved critical control.",
+      "steps": [
+        "Evaluate proposed acceptance with missing prerequisites; verify negative gate cases."
+      ],
+      "expected": "Gate remains blocked on missing proof; no dependency adoption or paid infrastructure activation; exact blockers reported.",
       "evidence": []
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "revision": 40,
+  "revision": 41,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -21358,6 +21358,1490 @@
         "status": "context_not_qualification"
       },
       "title": "Git object integrity and optional remote boundary"
+    },
+    {
+      "id": "REQ-424",
+      "area": "CORE-01",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Expose versioned semantic tokens independent of screen implementation; preserve owner-approved brand palette and require foreground/background contrast evidence for every supported state and theme.",
+      "research": [
+        "R-14",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-424"
+      ],
+      "precondition": "Approved brand palette, light/dark themes, disabled/error/focus/selected states and missing token.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-106",
+          "SRC-108",
+          "SRC-134",
+          "SRC-135",
+          "SRC-181",
+          "SRC-184",
+          "SRC-186",
+          "SRC-187",
+          "SRC-188",
+          "SRC-189",
+          "SRC-190"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Semantic tokens and theme contract"
+    },
+    {
+      "id": "REQ-425",
+      "area": "CORE-01",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Specify measurable touch-target, focus order, text scaling and window-size acceptance for shared controls; keep semantic action identity stable across layout changes.",
+      "research": [
+        "R-14",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-425"
+      ],
+      "precondition": "Compact and expanded windows, large font, RTL, keyboard focus and screen-reader fixture.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-106",
+          "SRC-108",
+          "SRC-134",
+          "SRC-135",
+          "SRC-181",
+          "SRC-184",
+          "SRC-186",
+          "SRC-187",
+          "SRC-188",
+          "SRC-189",
+          "SRC-190"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Adaptive layout and accessibility evidence"
+    },
+    {
+      "id": "REQ-426",
+      "area": "CORE-02",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "navigation",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use typed versioned routes with bounded arguments and explicit identity/authorization; treat external intents, deep links and saved routes as untrusted data.",
+      "research": [
+        "R-14"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-426"
+      ],
+      "precondition": "Unknown route, malformed URI, oversized arguments, stale grant and foreign profile.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-107",
+          "SRC-184",
+          "SRC-185"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Route schema and untrusted input validation"
+    },
+    {
+      "id": "REQ-427",
+      "area": "CORE-02",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "navigation",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Restore navigation history and active pane only against current profile and object/grant generations; avoid duplicate navigation and side effects on repeated lifecycle callbacks.",
+      "research": [
+        "R-14"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-427"
+      ],
+      "precondition": "Interrupted process, removed provider, duplicate callback, changed profile and missing object.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-107",
+          "SRC-184",
+          "SRC-185"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Restoration and lifecycle reconciliation"
+    },
+    {
+      "id": "REQ-428",
+      "area": "CORE-03",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define versioned provider conformance fixtures for identity, listing completeness, bounded streams and capability evidence; reject adapters that conflate denied, unavailable and absent.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-428"
+      ],
+      "precondition": "Synthetic local, document-tree and remote adapters with repeated pages, short reads and unknown identities.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-001",
+          "SRC-020",
+          "SRC-086",
+          "SRC-097",
+          "SRC-173",
+          "SRC-180",
+          "SRC-204",
+          "SRC-205",
+          "SRC-206",
+          "SRC-209",
+          "SRC-213",
+          "SRC-327"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Provider contract conformance"
+    },
+    {
+      "id": "REQ-429",
+      "area": "CORE-03",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require opaque scoped object identity, generation, display name and byte representation as distinct fields; never derive mutation identity from normalized UI text.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-429"
+      ],
+      "precondition": "Renamed object, path reuse, provider alias, cloud-native export and cross-profile ID collision.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-001",
+          "SRC-020",
+          "SRC-086",
+          "SRC-097",
+          "SRC-173",
+          "SRC-180",
+          "SRC-204",
+          "SRC-205",
+          "SRC-206",
+          "SRC-209",
+          "SRC-213",
+          "SRC-327"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Stable identity and representation separation"
+    },
+    {
+      "id": "REQ-430",
+      "area": "CORE-04",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define bounded versioned operation intent, idempotency key, authority generation, target preconditions and required evidence; separate planned, attempted and committed effects.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-16",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-430"
+      ],
+      "precondition": "Duplicate intent, changed target, missing checksum, denied grant and lost acknowledgement.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-127",
+          "SRC-137"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Immutable operation intent and evidence"
+    },
+    {
+      "id": "REQ-431",
+      "area": "CORE-04",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define legal transition and terminal outcome contracts independent of adapter; reject illegal or unsupported serialized state; preserve unresolved checkpoints for reconciliation.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-16",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-431"
+      ],
+      "precondition": "Interrupted staged copy, corrupt transition, unknown version and cancelled in-flight commit.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-127",
+          "SRC-137"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Operation state machine compatibility"
+    },
+    {
+      "id": "REQ-432",
+      "area": "CORE-05",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Enforce that UI, preview, plugin and network components cannot invoke raw destructive adapter operations; use typed policy-mediated ports and static dependency rules.",
+      "research": [
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-432"
+      ],
+      "precondition": "Forbidden dependency edge, direct adapter call fixture, allowed SafeCore request and test-only mock.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-118",
+          "SRC-125",
+          "SRC-126",
+          "SRC-228",
+          "SRC-230",
+          "SRC-246",
+          "SRC-256",
+          "SRC-257",
+          "SRC-258",
+          "SRC-271",
+          "SRC-285"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Exclusive mutation authority and negative wiring"
+    },
+    {
+      "id": "REQ-433",
+      "area": "CORE-05",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Represent explicit policy decisions with bounded reason code, scope and generation; unknown or invalid rules deny sensitive operations without leaking secrets.",
+      "research": [
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-433"
+      ],
+      "precondition": "Missing rule, unsupported capability, stale approval, untrusted export and revoked session.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-118",
+          "SRC-125",
+          "SRC-126",
+          "SRC-228",
+          "SRC-230",
+          "SRC-246",
+          "SRC-256",
+          "SRC-257",
+          "SRC-258",
+          "SRC-271",
+          "SRC-285"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Policy decision provenance and fail-closed defaults"
+    },
+    {
+      "id": "REQ-434",
+      "area": "CORE-06",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Model grants by profile, source, object/root scope, operation, expiry and generation; distinguish platform authorization from application consent.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-434"
+      ],
+      "precondition": "Persistable and transient grant, read-only grant, expired authorization, same-name foreign object.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-001",
+          "SRC-020",
+          "SRC-180",
+          "SRC-199",
+          "SRC-200",
+          "SRC-202",
+          "SRC-203",
+          "SRC-256",
+          "SRC-257",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Grant capability and expiry model"
+    },
+    {
+      "id": "REQ-435",
+      "area": "CORE-06",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Publish revocation generation to queues, caches, active readers and mutation preflight; bound notification work and reject stale state even if callback delayed.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-12",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-435"
+      ],
+      "precondition": "Delayed event, in-flight task, cached preview, queued commit and duplicate revocation.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-001",
+          "SRC-020",
+          "SRC-180",
+          "SRC-199",
+          "SRC-200",
+          "SRC-202",
+          "SRC-203",
+          "SRC-256",
+          "SRC-257",
+          "SRC-278",
+          "SRC-279"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Revocation propagation contract"
+    },
+    {
+      "id": "REQ-436",
+      "area": "CORE-07",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Assign explicit per-operation and shared limits for memory, queued bytes, file descriptors, threads and concurrency; reject or backpressure when admission would exceed budget.",
+      "research": [
+        "R-01",
+        "R-15",
+        "R-16",
+        "R-19",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-436"
+      ],
+      "precondition": "Two competing tasks, oversized request, cancellation, leaked reservation and low memory.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-109",
+          "SRC-110",
+          "SRC-201",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291",
+          "SRC-292",
+          "SRC-302",
+          "SRC-304",
+          "SRC-305",
+          "SRC-310",
+          "SRC-311",
+          "SRC-314",
+          "SRC-315",
+          "SRC-336",
+          "SRC-349"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Hierarchical resource budgets"
+    },
+    {
+      "id": "REQ-437",
+      "area": "CORE-07",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Version workload, device/build, units, warm/cold state and thermal context; define measured acceptance budgets before performance claims; expose degraded behavior under pressure.",
+      "research": [
+        "R-01",
+        "R-15",
+        "R-16",
+        "R-19",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-437"
+      ],
+      "precondition": "Fixed synthetic workload, missing metadata, thermal throttling, cancellation and low storage.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-109",
+          "SRC-110",
+          "SRC-201",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291",
+          "SRC-292",
+          "SRC-302",
+          "SRC-304",
+          "SRC-305",
+          "SRC-310",
+          "SRC-311",
+          "SRC-314",
+          "SRC-315",
+          "SRC-336",
+          "SRC-349"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Benchmark contract and degraded modes"
+    },
+    {
+      "id": "REQ-438",
+      "area": "CORE-08",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "tasks",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind work to unique intent, generation, profile, current authorization and scheduling class; deduplicate retry/recreation and avoid claiming exact OS scheduling.",
+      "research": [
+        "R-01",
+        "R-05",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-438"
+      ],
+      "precondition": "Duplicate enqueue, expired grant, reboot, time change and quota exhaustion.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-124",
+          "SRC-201",
+          "SRC-287",
+          "SRC-288",
+          "SRC-292"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Scheduler identity and deduplication"
+    },
+    {
+      "id": "REQ-439",
+      "area": "CORE-08",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "tasks",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Distinguish cooperative stop, OS interruption, checkpointed resume and unresolved commit; bound retries and use actual endpoint state before restart.",
+      "research": [
+        "R-01",
+        "R-05",
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-439"
+      ],
+      "precondition": "Cancellation before and during commit, lost callback, invalid checkpoint and unavailable network.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-124",
+          "SRC-201",
+          "SRC-287",
+          "SRC-288",
+          "SRC-292"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cancellation and resumable work contracts"
+    },
+    {
+      "id": "REQ-440",
+      "area": "CORE-09",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Version database schema and enforce referential integrity, uniqueness, typed bounds and atomic local transitions; classify journal transaction separately from remote durability.",
+      "research": [
+        "R-05",
+        "R-08",
+        "R-10",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-440"
+      ],
+      "precondition": "Duplicate operation ID, invalid reference, transaction interruption and stale provider cursor.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-122",
+          "SRC-165",
+          "SRC-166",
+          "SRC-167",
+          "SRC-247",
+          "SRC-340"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Schema transaction and invariant enforcement"
+    },
+    {
+      "id": "REQ-441",
+      "area": "CORE-09",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Stage migration with verified recoverable prior state and bounded repair; quarantine corrupt or newer schema instead of destructive reset.",
+      "research": [
+        "R-05",
+        "R-08",
+        "R-10",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-441"
+      ],
+      "precondition": "Corrupt page, unsupported schema, disk full, failed migration and recoverable snapshot.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-122",
+          "SRC-165",
+          "SRC-166",
+          "SRC-167",
+          "SRC-247",
+          "SRC-340"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Database corruption and migration recovery"
+    },
+    {
+      "id": "REQ-442",
+      "area": "CORE-10",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define versioned settings schema with defaults, range validation and explicit scope; separate ordinary preferences from secrets, authorization and irreversible policies.",
+      "research": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-442"
+      ],
+      "precondition": "Invalid enum, out-of-range budget, missing fields, embedded token and foreign profile.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-177",
+          "SRC-178",
+          "SRC-179"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Typed settings and policy separation"
+    },
+    {
+      "id": "REQ-443",
+      "area": "CORE-10",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Persist settings generation atomically; notify dependent modules using immutable snapshots and reject stale concurrent edits; keep safe defaults on interrupted write.",
+      "research": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-443"
+      ],
+      "precondition": "Parallel updates, interrupted write, stale observer and corrupt persisted file.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-177",
+          "SRC-178",
+          "SRC-179"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Atomic settings updates and observation"
+    },
+    {
+      "id": "REQ-444",
+      "area": "CORE-11",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "diagnostics",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define allowlisted typed diagnostic events, size/rate bounds and redaction at source before persistence; separate operational recovery records from user-exported diagnostics.",
+      "research": [
+        "R-09",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-444"
+      ],
+      "precondition": "Nested error, URI credential, private path, vault fixture, high-rate event and unknown field.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-121"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Diagnostic schema and redaction conformance"
+    },
+    {
+      "id": "REQ-445",
+      "area": "CORE-11",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "diagnostics",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require explicit diagnostic export preview with build ID, scope, timestamp and sanitized event counts; preserve failure evidence without claiming device or independent qualification.",
+      "research": [
+        "R-09",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-445"
+      ],
+      "precondition": "Unapproved export, missing build identity, partial log, revoked profile and failed collection.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-121"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Export consent and incident evidence"
+    },
+    {
+      "id": "REQ-446",
+      "area": "CORE-12",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Define stable typed error codes with retryability, user-action requirement, partial effect and evidence scope; unknown and ambiguous errors never imply absence or automatic retry.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-446"
+      ],
+      "precondition": "Provider denial, not-found, timeout, quota, conflict, lost acknowledgement and unknown error.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-086",
+          "SRC-097",
+          "SRC-174",
+          "SRC-177",
+          "SRC-178",
+          "SRC-205"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Error taxonomy and retry policy"
+    },
+    {
+      "id": "REQ-447",
+      "area": "CORE-12",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Map stable codes to localized actionable messages and diagnostic IDs without raw secret-bearing exceptions; preserve partial outcomes and distinguish cancellation from failure.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-11",
+        "R-13",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-447"
+      ],
+      "precondition": "Nested credential-bearing exception, partial transfer, cancellation and missing localization.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-086",
+          "SRC-097",
+          "SRC-174",
+          "SRC-177",
+          "SRC-178",
+          "SRC-205"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Accessible actionable error presentation"
+    },
+    {
+      "id": "REQ-448",
+      "area": "CORE-13",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Version resource keys and require Turkish/English parity, plural/number/date formatting, placeholders and pseudo-locale coverage; avoid translating stable IDs or altering filenames.",
+      "research": [
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-448"
+      ],
+      "precondition": "Missing key, placeholder mismatch, Turkish case rules, large number and pseudo-locale expansion.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-181",
+          "SRC-182",
+          "SRC-183",
+          "SRC-187",
+          "SRC-214"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Localization completeness and typed formatting"
+    },
+    {
+      "id": "REQ-449",
+      "area": "CORE-13",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Isolate untrusted filename direction from surrounding UI, expose ambiguous extensions and distinguish raw names from normalized display; keep user actions bound to raw identity.",
+      "research": [
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-449"
+      ],
+      "precondition": "RTL override, mixed-script confusable name, hidden extension and equivalent Unicode display.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-181",
+          "SRC-182",
+          "SRC-183",
+          "SRC-187",
+          "SRC-214"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bidirectional and confusable-name display"
+    },
+    {
+      "id": "REQ-450",
+      "area": "CORE-14",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Represent capability by provider/version/scope, tested operation, evidence level and freshness; distinguish supported, unsupported, unknown and conditional; expire on version or grant change.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-10"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-450"
+      ],
+      "precondition": "Provider update, revoked grant, stale probe, unsupported write and conditional read.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-020",
+          "SRC-180",
+          "SRC-199",
+          "SRC-202",
+          "SRC-204",
+          "SRC-207",
+          "SRC-211",
+          "SRC-212"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Capability registry evidence lifecycle"
+    },
+    {
+      "id": "REQ-451",
+      "area": "CORE-14",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Allow fallback only to independently qualified equivalent semantics and current authorization; reject silent protocol downgrade, weaker atomicity and privilege expansion.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-10"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-451"
+      ],
+      "precondition": "Read-only fallback, weak overwrite semantics, unqualified protocol, unavailable adapter and privilege mock.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-020",
+          "SRC-180",
+          "SRC-199",
+          "SRC-202",
+          "SRC-204",
+          "SRC-207",
+          "SRC-211",
+          "SRC-212"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Negative capability and fallback isolation"
+    },
+    {
+      "id": "REQ-452",
+      "area": "CORE-15",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Register ordered format/schema migrations with supported source/target versions, integrity checks and required free space; preview irreversible changes and verify independent recoverability.",
+      "research": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-452"
+      ],
+      "precondition": "Skipped version, future schema, low disk, unavailable key and malformed manifest.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-263",
+          "SRC-321",
+          "SRC-322",
+          "SRC-323",
+          "SRC-324",
+          "SRC-325",
+          "SRC-326"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Versioned migration planning and preflight"
+    },
+    {
+      "id": "REQ-453",
+      "area": "CORE-15",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Stage migration, verify readback and reconcile process interruption without assuming downgrade compatibility; tie update evidence to exact signed artifact and version.",
+      "research": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-453"
+      ],
+      "precondition": "Failed migration, interruption after publication, mismatched signer and unsupported downgrade.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-263",
+          "SRC-321",
+          "SRC-322",
+          "SRC-323",
+          "SRC-324",
+          "SRC-325",
+          "SRC-326"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Interrupted migration and update evidence"
+    },
+    {
+      "id": "REQ-454",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind test result to exact requirement/test ID, source revision, artifact digest, environment, fixture and executed steps; distinguish planned, simulated, host, emulator and physical evidence.",
+      "research": [
+        "R-01",
+        "R-09",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-454"
+      ],
+      "precondition": "Wrong commit, missing digest, fabricated pass, skipped step and host result offered as device result.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-108",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-183",
+          "SRC-208",
+          "SRC-258",
+          "SRC-259",
+          "SRC-260",
+          "SRC-261",
+          "SRC-262",
+          "SRC-263",
+          "SRC-264",
+          "SRC-265",
+          "SRC-276",
+          "SRC-289",
+          "SRC-291",
+          "SRC-295",
+          "SRC-317",
+          "SRC-318",
+          "SRC-319",
+          "SRC-320",
+          "SRC-321",
+          "SRC-322",
+          "SRC-323",
+          "SRC-324",
+          "SRC-325",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-350",
+          "SRC-351",
+          "SRC-352",
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367",
+          "SRC-368",
+          "SRC-369",
+          "SRC-370",
+          "SRC-371",
+          "SRC-372",
+          "SRC-373",
+          "SRC-374",
+          "SRC-375",
+          "SRC-376",
+          "SRC-377",
+          "SRC-378",
+          "SRC-379",
+          "SRC-380",
+          "SRC-381",
+          "SRC-382",
+          "SRC-383",
+          "SRC-384",
+          "SRC-385",
+          "SRC-386",
+          "SRC-387",
+          "SRC-388",
+          "SRC-389",
+          "SRC-390",
+          "SRC-391",
+          "SRC-392",
+          "SRC-393",
+          "SRC-394",
+          "SRC-395",
+          "SRC-396",
+          "SRC-397",
+          "SRC-398",
+          "SRC-399",
+          "SRC-400",
+          "SRC-401",
+          "SRC-402",
+          "SRC-403",
+          "SRC-404",
+          "SRC-405",
+          "SRC-406",
+          "SRC-407",
+          "SRC-408",
+          "SRC-409",
+          "SRC-410",
+          "SRC-411",
+          "SRC-412",
+          "SRC-413",
+          "SRC-414",
+          "SRC-415"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Artifact and test evidence identity"
+    },
+    {
+      "id": "REQ-455",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require explicit gate prerequisites, verified dependency provenance/license/SBOM/native checks and actual quality evidence before admission; preserve unresolved critical findings and enforce free-runner policy.",
+      "research": [
+        "R-01",
+        "R-09",
+        "R-12",
+        "R-13",
+        "R-14",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-455"
+      ],
+      "precondition": "Gate bypass, missing license, new advisory, unsupported native alignment, forbidden runner and unresolved critical control.",
+      "failure_policy": "Fail closed on invalid contract, unauthorized scope, stale evidence or unsupported capability; preserve recoverable state and report explicit blocked or unresolved outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-108",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-183",
+          "SRC-208",
+          "SRC-258",
+          "SRC-259",
+          "SRC-260",
+          "SRC-261",
+          "SRC-262",
+          "SRC-263",
+          "SRC-264",
+          "SRC-265",
+          "SRC-276",
+          "SRC-289",
+          "SRC-291",
+          "SRC-295",
+          "SRC-317",
+          "SRC-318",
+          "SRC-319",
+          "SRC-320",
+          "SRC-321",
+          "SRC-322",
+          "SRC-323",
+          "SRC-324",
+          "SRC-325",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-350",
+          "SRC-351",
+          "SRC-352",
+          "SRC-353",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-360",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367",
+          "SRC-368",
+          "SRC-369",
+          "SRC-370",
+          "SRC-371",
+          "SRC-372",
+          "SRC-373",
+          "SRC-374",
+          "SRC-375",
+          "SRC-376",
+          "SRC-377",
+          "SRC-378",
+          "SRC-379",
+          "SRC-380",
+          "SRC-381",
+          "SRC-382",
+          "SRC-383",
+          "SRC-384",
+          "SRC-385",
+          "SRC-386",
+          "SRC-387",
+          "SRC-388",
+          "SRC-389",
+          "SRC-390",
+          "SRC-391",
+          "SRC-392",
+          "SRC-393",
+          "SRC-394",
+          "SRC-395",
+          "SRC-396",
+          "SRC-397",
+          "SRC-398",
+          "SRC-399",
+          "SRC-400",
+          "SRC-401",
+          "SRC-402",
+          "SRC-403",
+          "SRC-404",
+          "SRC-405",
+          "SRC-406",
+          "SRC-407",
+          "SRC-408",
+          "SRC-409",
+          "SRC-410",
+          "SRC-411",
+          "SRC-412",
+          "SRC-413",
+          "SRC-414",
+          "SRC-415"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Gate and supply-chain negative qualification"
     }
   ]
 }

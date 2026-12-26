@@ -95,3 +95,5 @@ REQ/TST-364..387 refine Smart Cleaner, Cache Manager, Image Viewer, Media Player
 REQ/TST-388..411 refine Binary Inspector, Database Viewer, Metadata Editor, APK Manager, Backup Engine and Sync Engine (four slices each). 411 draft requirements/tests, all not_run; 268 feature slices and 143 finding controls. Earlier totals historical; no gate acceptance.
 
 REQ/TST-412..423 refine Automation Engine, Root Explorer and Git Explorer (four slices each). 423 draft requirements/tests, all not_run; 280 feature slices and 143 finding controls. Root remains optional and gated by separate authorization/qualification, Git remote operations not admitted. Earlier totals historical; no gate acceptance.
+
+REQ/TST-424..455 refine all 16 CORE areas (two additional slices each), Foundation contract conformance, authority/wiring, bounded resources, typed persistence and evidence controls. 455 draft requirements/tests, all not_run; 312 feature slices, 143 finding controls. All CORE areas now have four slices each; count alone does not prove completeness. Earlier totals historical; both replans and gates remain pending.
