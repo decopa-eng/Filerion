@@ -20,4 +20,7 @@
     <string name="file_size">File · %1$s</string>
     <string name="unknown_size">Size unavailable</string>
     <string name="unknown_name">Unnamed entry</string>
+    <string name="parent_folder">Parent folder</string>
+    <string name="selected_root">Selected folder</string>
+    <string name="navigation_blocked">This folder cannot be entered from the current listing.</string>
 </resources>

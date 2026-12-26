@@ -20,4 +20,7 @@
     <string name="file_size">Dosya · %1$s</string>
     <string name="unknown_size">Boyut bilinmiyor</string>
     <string name="unknown_name">Adsız öğe</string>
+    <string name="parent_folder">Üst klasör</string>
+    <string name="selected_root">Seçilen klasör</string>
+    <string name="navigation_blocked">Bu klasöre mevcut listeden girilemiyor.</string>
 </resources>

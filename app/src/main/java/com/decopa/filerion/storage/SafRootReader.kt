@@ -12,9 +12,10 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ListingFailure
+import java.io.FileNotFoundException
 
 /**
- * Read-only root listing for a tree URI returned by the system picker.
+ * Read-only directory listing inside a tree URI returned by the system picker.
  * No persistence of grants, recursive traversal, mutation, path guessing or broad permissions.
  * Call off the main thread. Provider data and Android URI grants remain authoritative.
  */
@@ -31,7 +32,8 @@ class SafRootReader(private val context: Context) {
         context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
             Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
 
-    fun list(tree: Uri, cancellation: CancellationSignal = CancellationSignal()): DirectoryResult {
+    fun list(tree: Uri, cancellation: CancellationSignal = CancellationSignal(),
+             documentId: String? = null, parentId: String? = null): DirectoryResult {
         fun failure(reason: ListingFailure) = DirectoryResult.Failure(reason)
         try {
             if (tree.scheme != "content" || !DocumentsContract.isTreeUri(tree)) {
@@ -41,7 +43,26 @@ class SafRootReader(private val context: Context) {
             if (!hasRead(tree)) return failure(ListingFailure.DENIED)
             val root = DocumentsContract.getTreeDocumentId(tree)
             if (root.isBlank() || root.length > 4096) return failure(ListingFailure.INVALID_PROVIDER_DATA)
-            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, root)
+            val target = documentId ?: root
+            if (target.isBlank() || target.length > 4096 ||
+                (documentId != null && target == root) ||
+                (parentId != null && (parentId.isBlank() || parentId.length > 4096 || parentId == target))) {
+                return failure(ListingFailure.INVALID_PROVIDER_DATA)
+            }
+            val resolver = context.contentResolver
+            val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
+            val targetUri = DocumentsContract.buildDocumentUriUsingTree(tree, target)
+            fun withinScope(): Boolean {
+                if (!hasRead(tree)) return false
+                if (target == root) return true
+                if (!hasRead(targetUri) || !DocumentsContract.isChildDocument(resolver, rootUri, targetUri)) return false
+                val parent = parentId ?: root
+                return parent == root || DocumentsContract.isChildDocument(resolver,
+                    DocumentsContract.buildDocumentUriUsingTree(tree, parent), targetUri)
+            }
+            if (!withinScope()) return failure(ListingFailure.DENIED)
+            if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, target)
             val cursor = context.contentResolver.query(children, columns, null, null, null, cancellation)
                 ?: return failure(ListingFailure.UNAVAILABLE)
             val result = cursor.use { c ->
@@ -54,7 +75,7 @@ class SafRootReader(private val context: Context) {
                     while (!cancellation.isCanceled && c.moveToNext()) {
                         val itemId = c.getString(id) ?: throw IllegalArgumentException("Missing identity")
                         val label = c.getString(name) ?: throw IllegalArgumentException("Missing display name")
-                        if (itemId == root) throw IllegalArgumentException("Root returned as child")
+                        if (itemId == root || itemId == target || itemId == parentId) throw IllegalArgumentException("Ancestor returned as child")
                         yield(DirectoryEntry(itemId, label,
                             if (mime < 0 || c.isNull(mime)) null else c.getString(mime),
                             if (size < 0 || c.isNull(size)) null else c.getLong(size).takeIf { it >= 0 },
@@ -75,7 +96,8 @@ class SafRootReader(private val context: Context) {
                 listing
             }
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
-            if (!hasRead(tree)) return failure(ListingFailure.DENIED)
+            if (!withinScope()) return failure(ListingFailure.DENIED)
+            if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             return result
         } catch (_: OperationCanceledException) {
             return failure(ListingFailure.CANCELLED)
@@ -83,6 +105,8 @@ class SafRootReader(private val context: Context) {
             return failure(ListingFailure.DENIED)
         } catch (_: IllegalArgumentException) {
             return failure(ListingFailure.INVALID_PROVIDER_DATA)
+        } catch (_: FileNotFoundException) {
+            return failure(ListingFailure.UNAVAILABLE)
         } catch (_: RuntimeException) {
             return failure(ListingFailure.UNAVAILABLE)
         }

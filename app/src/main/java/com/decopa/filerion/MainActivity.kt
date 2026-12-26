@@ -22,6 +22,7 @@ import android.widget.TextView
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
+import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -43,6 +44,7 @@ class MainActivity : Activity() {
     private val cancellationWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
         ArrayBlockingQueue<Runnable>(1))
     private var tree: Uri? = null
+    private var trail = FolderTrail.root()
     private var result: DirectoryResult? = null
     private var loading = false
     private var pickerOpen = false
@@ -105,6 +107,7 @@ class MainActivity : Activity() {
         if (pickerOpen) return
         cancelQuery()
         tree = null
+        trail = FolderTrail.root()
         result = null
         message = null
         pickerOpen = true
@@ -128,6 +131,7 @@ class MainActivity : Activity() {
         if (requestCode != PICK_TREE) return
         pickerOpen = false
         tree = null
+        trail = FolderTrail.root()
         result = null
         if (resultCode == RESULT_OK) {
             val uri = data?.data
@@ -147,6 +151,7 @@ class MainActivity : Activity() {
     private fun load() {
         val selected = tree ?: return
         if (!active || loading || pickerOpen) return
+        val selectedTrail = trail
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -157,9 +162,9 @@ class MainActivity : Activity() {
         val reader = SafRootReader(applicationContext)
         try {
             task = worker.submit {
-                val listing = reader.list(selected, cancellation)
+                val listing = reader.list(selected, cancellation, selectedTrail.currentId, selectedTrail.parentId)
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tree != selected) return@runOnUiThread
+                    if (!active || !epoch.isCurrent(token) || tree != selected || trail !== selectedTrail) return@runOnUiThread
                     loading = false
                     signal = null
                     task = null
@@ -174,9 +179,33 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun enterFolder(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || result !== snapshot || tree == null) return
+        val next = trail.enter(entry, snapshot)
+        if (next == null) {
+            message = R.string.navigation_blocked
+            render()
+            return
+        }
+        cancelQuery()
+        trail = next
+        load()
+    }
+
+    private fun goBack() {
+        val parent = trail.up()
+        if (parent == null) closeTree() else {
+            cancelQuery()
+            trail = parent
+            result = null
+            if (active) load() else render()
+        }
+    }
+
     private fun closeTree() {
         cancelQuery()
         tree = null
+        trail = FolderTrail.root()
         result = null
         message = null
         render()
@@ -185,7 +214,7 @@ class MainActivity : Activity() {
     @SuppressLint("GestureBackNavigation")
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (Build.VERSION.SDK_INT < 33 && tree != null) closeTree()
+        if (Build.VERSION.SDK_INT < 33 && tree != null) goBack()
         else super.onBackPressed()
     }
 
@@ -194,7 +223,7 @@ class MainActivity : Activity() {
         removeBackCallback = null
         if (Build.VERSION.SDK_INT >= 33 && tree != null) {
             val dispatcher = onBackInvokedDispatcher
-            val callback = android.window.OnBackInvokedCallback { closeTree() }
+            val callback = android.window.OnBackInvokedCallback { goBack() }
             dispatcher.registerOnBackInvokedCallback(
                 android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
             removeBackCallback = { dispatcher.unregisterOnBackInvokedCallback(callback) }
@@ -254,6 +283,14 @@ class MainActivity : Activity() {
             actions.addView(button(R.string.close_folder) { closeTree() },
                 LinearLayout.LayoutParams(0, -2, 1f))
             column.addView(actions)
+            if (trail.depth > 0) {
+                column.addView(button(R.string.parent_folder) { goBack() })
+            }
+            val name = trail.currentName?.let(DisplayLabel::safe)?.ifBlank { null }
+            column.addView(text(name ?: getString(R.string.selected_root), 18f, foregroundColor, true).apply {
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+            })
         }
         val listing = result
         val status = when {
@@ -273,7 +310,9 @@ class MainActivity : Activity() {
             column.addView(ListView(this).apply {
                 adapter = EntryAdapter(listing.entries)
                 dividerHeight = dp(1)
-                isClickable = false
+                setOnItemClickListener { _, _, position, _ ->
+                    listing.entries.getOrNull(position)?.let { enterFolder(it, listing) }
+                }
             }, LinearLayout.LayoutParams(-1, 0, 1f))
         }
         setContentView(column)
@@ -286,7 +325,7 @@ class MainActivity : Activity() {
         override fun getItem(position: Int) = entries[position]
         override fun getItemId(position: Int) = position.toLong()
         override fun areAllItemsEnabled() = false
-        override fun isEnabled(position: Int) = false
+        override fun isEnabled(position: Int) = entries[position].isDirectory
         override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
             val row = convertView as? LinearLayout ?: LinearLayout(this@MainActivity).apply {
                 orientation = LinearLayout.VERTICAL
