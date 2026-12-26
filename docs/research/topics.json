@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 10,
   "topics": [
     {
       "id": "R-01",
@@ -34,7 +34,8 @@
         "SRC-063",
         "SRC-117",
         "SRC-124",
-        "SRC-129"
+        "SRC-129",
+        "SRC-140"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -145,7 +146,11 @@
         "SRC-127",
         "SRC-128",
         "SRC-129",
-        "SRC-137"
+        "SRC-137",
+        "SRC-138",
+        "SRC-139",
+        "SRC-140",
+        "SRC-141"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -189,7 +194,11 @@
         "SRC-127",
         "SRC-128",
         "SRC-129",
-        "SRC-137"
+        "SRC-137",
+        "SRC-138",
+        "SRC-139",
+        "SRC-140",
+        "SRC-141"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -435,7 +444,9 @@
         "SRC-123",
         "SRC-125",
         "SRC-126",
-        "SRC-137"
+        "SRC-137",
+        "SRC-138",
+        "SRC-141"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

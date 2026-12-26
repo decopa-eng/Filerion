@@ -36,3 +36,6 @@
 
 ## LOG-010 — 2026-12-26
 - Verified parent 2614a69c438317c4cafb49d9c2ba22b70d983d90. Added SRC-127..137, FIND-064..067, toolchain candidate matrix and provider safety pass 3. Executed original V8 policy model: {"guard_cases":288,"boolean_allowed":1,"boolean_denied":255,"mutants_detected":8,"recovery_cases":448}; no real I/O, Node runtime, Android test or benchmark. Recorded conditional source deletion, target retention and lost acknowledgement risk. AGP 9.4 documentary baseline only; AGP 9.5/10 stable exact artifact unverified. Source/feature/topic references checked; Python validator not executed. No adopted dependency, accepted research topic or production code. Next: actual provider fault harness and version/license evidence.
+
+## LOG-011 — 2026-12-26
+- Verified parent e3493f3ac24d8492164a2ebbc08b35348720a986. Added SRC-138..141, FIND-068..070, strengthened evidence links, and recorded pinned AOSP API 34 dispatch and Linux manuals. Executed final host filesystem probe twice (14 cases/run, identical output). No real ENOSPC/EIO, power-loss test, Android or production implementation. Container git checkout unavailable (DNS); full Python registry validator remains unexecuted; Code Mode cross-reference checks performed. No research acceptance or dependency adoption. Next: provider-specific tests and candidate/license evidence.

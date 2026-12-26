@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 10,
   "sources": [
     {
       "id": "SRC-001",
@@ -2619,6 +2619,88 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Model only; provider truth, atomic conditional deletion, target retention, concurrency and device behavior not established. Source in same commit."
+    },
+    {
+      "id": "SRC-138",
+      "url": "https://man7.org/linux/man-pages/man2/openat2.2.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Constrained resolution can reject escape and link traversal during open; this is not conditional unlink or an Android availability guarantee.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-16"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-39"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Linux manual; no openat2 call tested or Android support claimed."
+    },
+    {
+      "id": "SRC-139",
+      "url": "https://man.archlinux.org/man/unlinkat.2.en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "unlinkat resolves a name relative to directory fd; it does not accept an expected inode or content version.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": "Linux man-pages 6.18",
+      "limitation": "Documented contract, not a proof about all filesystem drivers."
+    },
+    {
+      "id": "SRC-140",
+      "url": "https://android.googlesource.com/platform/prebuilts/fullsdk/sources/%2B/88c7ff1cd72d6305ec59f97aadc2198cc2dc3592/android-34/android/provider/DocumentsProvider.java",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "API 34 framework dispatch calls deleteDocument(documentId) after permission check; removeDocument takes parent identity; no content-version precondition in inspected dispatch.",
+      "topics": [
+        "R-01",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": "88c7ff1cd72d6305ec59f97aadc2198cc2dc3592",
+      "limitation": "Pinned Android 34 source lines 1197-1260; not all versions or provider implementations; no source adoption or license clearance."
+    },
+    {
+      "id": "SRC-141",
+      "url": "docs/research/experiments/SAFECORE-FS-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_filesystem_probe",
+      "evidence_level": "E3",
+      "finding": "Real Linux overlayfs operations with synthetic fixtures: ten copy-only scenarios and four identity/alias/mutation observations; repeat outputs identical.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-16"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-22"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Process exit, not power failure; ENOSPC/EIO injected in userspace; no Android, concurrent stress, general durable move or real disk-full test."
     }
   ]
 }

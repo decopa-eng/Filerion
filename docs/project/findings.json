@@ -1,5 +1,5 @@
 {
-  "revision": 10,
+  "revision": 11,
   "findings": [
     {
       "id": "FIND-001",
@@ -302,7 +302,8 @@
       "status": "open",
       "resolution": "Typed found, confirmed absent, denied, unavailable, conflict and unknown states; destructive operations fail closed.",
       "evidence": [
-        "SRC-083"
+        "SRC-083",
+        "SRC-141"
       ]
     },
     {
@@ -703,7 +704,8 @@
         "SRC-127",
         "SRC-128",
         "SRC-129",
-        "SRC-137"
+        "SRC-137",
+        "SRC-141"
       ]
     },
     {
@@ -716,7 +718,8 @@
       "resolution": "Distinguish flush, file persistence, directory publication and provider acknowledgement; no universal SAF fsync assumption.",
       "evidence": [
         "SRC-127",
-        "SRC-128"
+        "SRC-128",
+        "SRC-141"
       ]
     },
     {
@@ -748,6 +751,47 @@
         "SRC-134",
         "SRC-135",
         "SRC-136"
+      ]
+    },
+    {
+      "id": "FIND-068",
+      "description": "A path and open descriptor can refer to different objects after rename/replacement.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Never treat open-handle validation as path-delete authorization; require provider-specific exact-version mutation or preserve source. Test deterministic interleavings and constrained path resolution.",
+      "evidence": [
+        "SRC-138",
+        "SRC-139",
+        "SRC-140",
+        "SRC-141"
+      ]
+    },
+    {
+      "id": "FIND-069",
+      "description": "Distinct paths can alias one inode; hardlink publication does not freeze contents.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Separate name, parent, object identity and content version; detect supported alias identities and do not count hardlinks twice for reclaimable bytes. Stage aliases must not be mutable after publication.",
+      "evidence": [
+        "SRC-139",
+        "SRC-141"
+      ]
+    },
+    {
+      "id": "FIND-070",
+      "description": "Process exit tests and userspace error injection do not establish power-loss persistence.",
+      "severity": "high",
+      "feature": "FLR-22",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Maintain separate evidence labels for process interruption, true storage errors, device reboot and power-loss testing; never promote host success to device acceptance.",
+      "evidence": [
+        "SRC-127",
+        "SRC-141"
       ]
     }
   ]

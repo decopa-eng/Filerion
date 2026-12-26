@@ -22,6 +22,7 @@
 | [Host SQLite WAL backup probe](research/experiments/SQLITE-WAL-BACKUP.md) | Reproducible snapshot experiment |
 | [R-21 toolchain compatibility](research/R-21-TOOLCHAIN-COMPATIBILITY.md) | Documented candidate tuple and unresolved artifact checks |
 | [SafeCore policy model](research/experiments/SAFECORE-EVIDENCE-MODEL.md) | Reproducer, model results and limitations |
+| [SafeCore host filesystem probe](research/experiments/SAFECORE-FS-PROBE.md) | Process exit, no-replace and identity counterexamples |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
