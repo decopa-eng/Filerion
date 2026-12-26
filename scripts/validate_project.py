@@ -54,12 +54,23 @@ def main():
     for key, row in packages.items():
         if row["status"] in {"accepted", "in_progress"}:
             require(all(packages[dep]["status"] == "accepted" for dep in row["depends_on"]), f"Unaccepted prerequisite: {key}")
+    feature_data = json.loads((ROOT / "docs/product/features.json").read_text(encoding="utf-8"))
+    features = {row["id"] for row in feature_data["features"] + feature_data["core"]}
     for row in data["src"].values():
         require(set(row["topics"]) <= data["r"].keys(), row["id"])
+        require(set(row["features"]) <= features, f"Unknown source feature: {row['id']}")
+        for topic in row["topics"]:
+            require(row["id"] in data["r"][topic]["evidence"], f"Missing reciprocal evidence: {row['id']} / {topic}")
     for row in data["r"].values():
         require(set(row["evidence"]) <= data["src"].keys(), row["id"])
+        for source in row["evidence"]:
+            require(row["id"] in data["src"][source]["topics"], f"Missing reciprocal topic: {row['id']} / {source}")
+        if row.get("review_record"):
+            require((ROOT / row["review_record"]).is_file(), f"Missing review record: {row['id']}")
     for row in data["find"].values():
         require(row["research"] in data["r"], row["id"])
+        require(row.get("feature") is None or row["feature"] in features, f"Unknown finding feature: {row['id']}")
+        require(set(row.get("evidence", [])) <= data["src"].keys(), f"Unknown finding evidence: {row['id']}")
     for row in data["adr"].values():
         require(set(row["sources"]) <= data["src"].keys(), row["id"])
         require(set(row["research"]) <= data["r"].keys(), row["id"])

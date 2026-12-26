@@ -13,6 +13,7 @@
 | [Research topics](research/topics.json) | R-01..21 backlog; R-20 synthesis last |
 | [R-01 Android platform](research/R-01-ANDROID-PLATFORM.md) | First evidence pass, limitations and tests |
 | [R-02 competitor discovery](research/R-02-COMPETITORS.md) | First matrix, pinned candidates and gaps |
+| [R-06/R-07/R-08 archive and remote contracts](research/R-06-R-08-ARCHIVE-REMOTE.md) | Initial archive, remote and security evidence |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

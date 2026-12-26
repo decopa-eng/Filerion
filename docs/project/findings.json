@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "findings": [
     {
       "id": "FIND-001",
@@ -396,6 +396,109 @@
       "evidence": [
         "SRC-077",
         "SRC-078"
+      ]
+    },
+    {
+      "id": "FIND-042",
+      "description": "Document rename can invalidate the old provider identity.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI.",
+      "evidence": [
+        "SRC-086"
+      ]
+    },
+    {
+      "id": "FIND-043",
+      "description": "Nonatomic move failure can leave ambiguous source and target state.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome.",
+      "evidence": [
+        "SRC-087",
+        "SRC-088"
+      ]
+    },
+    {
+      "id": "FIND-044",
+      "description": "Archive extraction can escape destination or overwrite existing objects through names and links.",
+      "severity": "critical",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Private staging; reject unsafe paths, links and special objects by default; no overwrite before validated commit.",
+      "evidence": [
+        "SRC-089",
+        "SRC-092",
+        "SRC-100"
+      ]
+    },
+    {
+      "id": "FIND-045",
+      "description": "Compression ratio alone does not bound decompression resource consumption.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Enforce actual output bytes, total entries, depth, memory, time, disk headroom and cancellation; bounded seekable staging.",
+      "evidence": [
+        "SRC-090",
+        "SRC-091"
+      ]
+    },
+    {
+      "id": "FIND-046",
+      "description": "Embedded OAuth and inappropriate credential storage expose account access.",
+      "severity": "high",
+      "feature": "FLR-21",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "External authorization agent, PKCE, scoped tokens, account isolation and revocation; exact provider flows to be verified.",
+      "evidence": [
+        "SRC-093"
+      ]
+    },
+    {
+      "id": "FIND-047",
+      "description": "Remote ETag and composite checksum are not universal full-file content digests.",
+      "severity": "high",
+      "feature": "FLR-19",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status.",
+      "evidence": [
+        "SRC-094",
+        "SRC-095",
+        "SRC-096"
+      ]
+    },
+    {
+      "id": "FIND-048",
+      "description": "Remote mutation retry and stale change-feed cursor can cause divergence.",
+      "severity": "high",
+      "feature": "FLR-37",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Use supported conditional mutation; reconcile ambiguous outcomes; persist cursor atomically with applied changes.",
+      "evidence": [
+        "SRC-097",
+        "SRC-098"
+      ]
+    },
+    {
+      "id": "FIND-049",
+      "description": "Android trust configuration alone does not establish security for each network protocol library.",
+      "severity": "high",
+      "feature": "FLR-11",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Protocol-specific host verification and downgrade rules; reject invalid identity; no global trust-all.",
+      "evidence": [
+        "SRC-099"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "sources": [
     {
       "id": "SRC-001",
@@ -1605,6 +1605,297 @@
       "revision": "650d932e4de28b4472e94bcb9aac936b5703c999",
       "blob_sha": "cb1e87c6e58092918e8136ac1a1ff8423663fa64",
       "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
+    },
+    {
+      "id": "SRC-086",
+      "url": "https://developer.android.com/reference/android/provider/DocumentsContract?authuser=482",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Rename can return a new document URI and invalidate the old one.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-087",
+      "url": "https://developer.android.com/reference/java/nio/file/Files?authuser=557",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Copy is not atomic; I/O failure can leave incomplete output.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-088",
+      "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Files.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Nonatomic move failure can leave undefined file state; JVM reference is not proof of Android provider behavior.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-21"
+      ],
+      "features": [
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-089",
+      "url": "https://developer.android.com/privacy-and-security/risks/zip-path-traversal?authuser=23",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Extraction can overwrite outside destination; private staging and protection against link traversal are required.",
+      "topics": [
+        "R-06",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-090",
+      "url": "https://commons.apache.org/proper/commons-compress/examples",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Archive and compressor streams differ; SevenZFile requires random access; reject unsupported entries.",
+      "topics": [
+        "R-06",
+        "R-15"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-091",
+      "url": "https://commons.apache.org/proper/commons-compress/apidocs/org/apache/commons/compress/utils/InputStreamStatistics.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Version 1.28.0 API documents compressed and expanded byte statistics; ratio checks are not a complete resource budget.",
+      "topics": [
+        "R-06",
+        "R-15",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-092",
+      "url": "https://github.com/libarchive/libarchive/wiki/Examples",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Native extraction API can create links and special objects; candidate only, security options and exact version require review.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-21"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-093",
+      "url": "https://www.rfc-editor.org/info/rfc8252/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Native OAuth uses external user agent and PKCE; no embedded authentication browser.",
+      "topics": [
+        "R-08",
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-094",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_Object.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "ETag is not universally MD5; multipart and encryption change semantics.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-095",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity-upload.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Distinguish full-object and composite checksums and algorithm compatibility.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-096",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Multipart session, completion and checksum handling require explicit lifecycle.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-097",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "If-Match uses strong comparison; supported preconditions prevent lost updates but not universal transaction guarantees.",
+      "topics": [
+        "R-07",
+        "R-08",
+        "R-05",
+        "R-13"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-098",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-changes",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Paginate changes and persist next start token only after durable processing; feed is not a backup.",
+      "topics": [
+        "R-08",
+        "R-10",
+        "R-13"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-06",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-099",
+      "url": "https://developer.android.com/privacy-and-security/security-config?authuser=131",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Configure trust anchors and cleartext policy; do not assume platform policy protects every native protocol stack.",
+      "topics": [
+        "R-07",
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-100",
+      "url": "https://developer.android.com/privacy-and-security/risks/path-traversal?authuser=795198429",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "User or remote paths are untrusted; operation scope and destination boundary require validation.",
+      "topics": [
+        "R-04",
+        "R-06",
+        "R-16"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
     }
   ]
 }
