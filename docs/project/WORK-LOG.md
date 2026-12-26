@@ -81,3 +81,6 @@
 
 ## LOG-025 — 2026-12-26
 - Verified parent f9bc23aa30643300891807b381ae4759d6a4837c. Added SRC-338..349, FIND-136..138, exact release metadata and published checksum leads; Java/Kotlin host fixture compiled, 96 digest checks/60 measured samples, no ranking. R-21 bounded research accepted per documented exit, WP-01 20/20 discovery acceptance; WP-02/R-20 started with intake, rev 1.2 retained. Exact Android artifact and build feasibility still blocked; TC-A/B/C are proposals only, ADR-001 provisional. No adoption, Android build, paid runner, full-checkout Python validation, release or independent audit. Candidate readback and executed script blob check before publication; both replans retained.
+
+## LOG-026 — 2026-12-26
+- Parent 818d0d88d4b8049cc6de82cff134c44fb37bc50b. First two drafts rejected by test-ID reference assertion; fixed TST ID field mistakenly set to REQ ID. Regenerated and checked reference categories before publication. Draft rev 2.0: 250 requirements/tests, 138 finding links, 18 critical fault specs, 56 areas, 25 logical components. All tests not_run, no finding status changed, no app code. Atomic fixture refinement, actual toolchain and full-checkout validation open. Canonical rev 1.2 and both replans retained.

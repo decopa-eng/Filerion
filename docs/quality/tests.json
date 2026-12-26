@@ -1,0 +1,3756 @@
+{
+  "revision": 1,
+  "status": "draft_not_executed",
+  "tests": [
+    {
+      "id": "TST-001",
+      "req_ids": [
+        "REQ-001"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable."
+      ],
+      "expected": "Observe: Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-002",
+      "req_ids": [
+        "REQ-002"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
+      ],
+      "expected": "Observe: Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-003",
+      "req_ids": [
+        "REQ-003"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Enumerate local/SAF/MediaStore with typed identity and bounded paging; expose partial/denied."
+      ],
+      "expected": "Observe: Enumerate local/SAF/MediaStore with typed identity and bounded paging; expose partial/denied. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-004",
+      "req_ids": [
+        "REQ-004"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Invalidate session on detach/revoke; require current identity/grant on reconnect."
+      ],
+      "expected": "Observe: Invalidate session on detach/revoke; require current identity/grant on reconnect. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-005",
+      "req_ids": [
+        "REQ-005"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Stage bounded copy, verify representation/length/content; protect existing destination."
+      ],
+      "expected": "Observe: Stage bounded copy, verify representation/length/content; protect existing destination. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-006",
+      "req_ids": [
+        "REQ-006"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Move only with conditional exact source version and retained durable verified target; otherwise preserve source."
+      ],
+      "expected": "Observe: Move only with conditional exact source version and retained durable verified target; otherwise preserve source. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-007",
+      "req_ids": [
+        "REQ-007"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Persist bounded queue and progress; user stop pauses."
+      ],
+      "expected": "Observe: Persist bounded queue and progress; user stop pauses. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-008",
+      "req_ids": [
+        "REQ-008"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Resume only confirmed offset/current version/grant; otherwise unsupported."
+      ],
+      "expected": "Observe: Resume only confirmed offset/current version/grant; otherwise unsupported. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-009",
+      "req_ids": [
+        "REQ-009"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Expose trash/undo only when supported; no forensic recovery promise."
+      ],
+      "expected": "Observe: Expose trash/undo only when supported; no forensic recovery promise. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-010",
+      "req_ids": [
+        "REQ-010"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Preview restore and retention, verify staged result, retain old target."
+      ],
+      "expected": "Observe: Preview restore and retention, verify staged result, retain old target. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-011",
+      "req_ids": [
+        "REQ-011"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Literal scoped name/metadata search, raw identity independent of locale."
+      ],
+      "expected": "Observe: Literal scoped name/metadata search, raw identity independent of locale. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-012",
+      "req_ids": [
+        "REQ-012"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bound content/FTS/regex; revoke or version reset invalidates derivatives; OCR optional."
+      ],
+      "expected": "Observe: Bound content/FTS/regex; revoke or version reset invalidates derivatives; OCR optional. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-013",
+      "req_ids": [
+        "REQ-013"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Restore tabs/dual pane by stable identity; destination fixed despite focus change."
+      ],
+      "expected": "Observe: Restore tabs/dual pane by stable identity; destination fixed despite focus change. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-014",
+      "req_ids": [
+        "REQ-014"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Adaptive panes, keyboard and drag/drop; denied target visibly blocked."
+      ],
+      "expected": "Observe: Adaptive panes, keyboard and drag/drop; denied target visibly blocked. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-015",
+      "req_ids": [
+        "REQ-015"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Preview target-specific batch rename collisions and revalidate stale plans."
+      ],
+      "expected": "Observe: Preview target-specific batch rename collisions and revalidate stale plans. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-016",
+      "req_ids": [
+        "REQ-016"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Per-object SafeCore outcomes; skip/cancel never mutate skipped object."
+      ],
+      "expected": "Observe: Per-object SafeCore outcomes; skip/cancel never mutate skipped object. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-017",
+      "req_ids": [
+        "REQ-017"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Scoped favorites/labels; mark unavailable references."
+      ],
+      "expected": "Observe: Scoped favorites/labels; mark unavailable references. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-018",
+      "req_ids": [
+        "REQ-018"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Explicit nonsecret export and private history; revoke hides derivatives."
+      ],
+      "expected": "Observe: Explicit nonsecret export and private history; revoke hides derivatives. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-019",
+      "req_ids": [
+        "REQ-019"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bounded isolated archive list/extract; reject unsafe names, links, collisions."
+      ],
+      "expected": "Observe: Bounded isolated archive list/extract; reject unsafe names, links, collisions. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-020",
+      "req_ids": [
+        "REQ-020"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Per-format/codec/encryption/seek capability; failed staging preserves archive/target."
+      ],
+      "expected": "Observe: Per-format/codec/encryption/seek capability; failed staging preserves archive/target. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-021",
+      "req_ids": [
+        "REQ-021"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Verify SMB2/3, SFTP and HTTPS WebDAV peers and negotiated security; no silent downgrade."
+      ],
+      "expected": "Observe: Verify SMB2/3, SFTP and HTTPS WebDAV peers and negotiated security; no silent downgrade. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-022",
+      "req_ids": [
+        "REQ-022"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bound remote listing/transfer, reconcile partial response/version; FTPS conditional."
+      ],
+      "expected": "Observe: Bound remote listing/transfer, reconcile partial response/version; FTPS conditional. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-023",
+      "req_ids": [
+        "REQ-023"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Discovery only on explicit current LAN grant; revoke stops."
+      ],
+      "expected": "Observe: Discovery only on explicit current LAN grant; revoke stops. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-024",
+      "req_ids": [
+        "REQ-024"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Minimize advertisement; discovery not authentication."
+      ],
+      "expected": "Observe: Minimize advertisement; discovery not authentication. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-025",
+      "req_ids": [
+        "REQ-025"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Provider-scoped OAuth/identity and explicit export representation."
+      ],
+      "expected": "Observe: Provider-scoped OAuth/identity and explicit export representation. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-026",
+      "req_ids": [
+        "REQ-026"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Confirmed upload range and atomic cursor/local changes; incomplete scan blocks deletion."
+      ],
+      "expected": "Observe: Confirmed upload range and atomic cursor/local changes; incomplete scan blocks deletion. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-027",
+      "req_ids": [
+        "REQ-027"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Verify peer with short-lived scoped pairing; reject replay/expiry."
+      ],
+      "expected": "Observe: Verify peer with short-lived scoped pairing; reject replay/expiry. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-028",
+      "req_ids": [
+        "REQ-028"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Stop session on user request/network change; no out-of-scope access."
+      ],
+      "expected": "Observe: Stop session on user request/network change; no out-of-scope access. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-029",
+      "req_ids": [
+        "REQ-029"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Authenticated HTTPS/WebDAV listener explicitly activated on approved interface."
+      ],
+      "expected": "Observe: Authenticated HTTPS/WebDAV listener explicitly activated on approved interface. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-030",
+      "req_ids": [
+        "REQ-030"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Authorize each path/method; reject traversal, stop and revoke on close."
+      ],
+      "expected": "Observe: Authorize each path/method; reject traversal, stop and revoke on close. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-031",
+      "req_ids": [
+        "REQ-031"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned remote seek/range with bounded buffer; invalid range fails/restarts."
+      ],
+      "expected": "Observe: Versioned remote seek/range with bounded buffer; invalid range fails/restarts. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-032",
+      "req_ids": [
+        "REQ-032"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Revoke stops stream and invalidates cache; no insecure redirect."
+      ],
+      "expected": "Observe: Revoke stops stream and invalidates cache; no insecure redirect. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-033",
+      "req_ids": [
+        "REQ-033"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Reviewed AEAD and independent portable recovery; wrong key/tamper no plaintext publication."
+      ],
+      "expected": "Observe: Reviewed AEAD and independent portable recovery; wrong key/tamper no plaintext publication. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-034",
+      "req_ids": [
+        "REQ-034"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Separate freshness and final authentication; no plaintext cache or irreversible removal before verified recovery."
+      ],
+      "expected": "Observe: Separate freshness and final authentication; no plaintext cache or irreversible removal before verified recovery. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-035",
+      "req_ids": [
+        "REQ-035"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Broker least privilege/profile grants; deny locked/revoked scope."
+      ],
+      "expected": "Observe: Broker least privilege/profile grants; deny locked/revoked scope. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-036",
+      "req_ids": [
+        "REQ-036"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "App lock distinct from encryption; expired authorization blocks without destruction."
+      ],
+      "expected": "Observe: App lock distinct from encryption; expired authorization blocks without destruction. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-037",
+      "req_ids": [
+        "REQ-037"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
+      ],
+      "expected": "Observe: Bound SHA-256/512; label legacy/provider digest scope; unknown not verified. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-038",
+      "req_ids": [
+        "REQ-038"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Compare explicit content basis/version; split/merge staged and verified."
+      ],
+      "expected": "Observe: Compare explicit content basis/version; split/merge staged and verified. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-039",
+      "req_ids": [
+        "REQ-039"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Exclude secrets/vault derivatives/live journal from ordinary backup/logs."
+      ],
+      "expected": "Observe: Exclude secrets/vault derivatives/live journal from ordinary backup/logs. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-040",
+      "req_ids": [
+        "REQ-040"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Restrict sensitive previews/clipboard, disclose OS limits; explicit redacted export, no hidden telemetry."
+      ],
+      "expected": "Observe: Restrict sensitive previews/clipboard, disclose OS limits; explicit redacted export, no hidden telemetry. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-041",
+      "req_ids": [
+        "REQ-041"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Scoped protected credentials; no tokens/keys/session URLs in logs or exports."
+      ],
+      "expected": "Observe: Scoped protected credentials; no tokens/keys/session URLs in logs or exports. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-042",
+      "req_ids": [
+        "REQ-042"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Verified TLS/SSH/OAuth lifecycle; account change/revoke invalidates session."
+      ],
+      "expected": "Observe: Verified TLS/SSH/OAuth lifecycle; account change/revoke invalidates session. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-043",
+      "req_ids": [
+        "REQ-043"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Durable operation ID, intent, checkpoint and per-object outcome."
+      ],
+      "expected": "Observe: Durable operation ID, intent, checkpoint and per-object outcome. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-044",
+      "req_ids": [
+        "REQ-044"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
+      ],
+      "expected": "Observe: Journal separate from endpoint durability; uncertain reconciled, no blind replay. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-045",
+      "req_ids": [
+        "REQ-045"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Report logical/allocated/free separately and label unknown coverage."
+      ],
+      "expected": "Observe: Report logical/allocated/free separately and label unknown coverage. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-046",
+      "req_ids": [
+        "REQ-046"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Deduplicate supported aliases; no reclaimable byte guarantee."
+      ],
+      "expected": "Observe: Deduplicate supported aliases; no reclaimable byte guarantee. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-047",
+      "req_ids": [
+        "REQ-047"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Exact duplicate verification, hardlinks not separate reclaimable objects."
+      ],
+      "expected": "Observe: Exact duplicate verification, hardlinks not separate reclaimable objects. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-048",
+      "req_ids": [
+        "REQ-048"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Revalidate current identity/content/consent before deletion."
+      ],
+      "expected": "Observe: Revalidate current identity/content/consent before deletion. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-049",
+      "req_ids": [
+        "REQ-049"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Similarity review-only and distinct from duplicates."
+      ],
+      "expected": "Observe: Similarity review-only and distinct from duplicates. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-050",
+      "req_ids": [
+        "REQ-050"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Optional model consent/hash/scope/budget; purge on revoke; no destructive authority."
+      ],
+      "expected": "Observe: Optional model consent/hash/scope/budget; purge on revoke; no destructive authority. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-051",
+      "req_ids": [
+        "REQ-051"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Preview scoped cleanup/exclusions with uncertain space."
+      ],
+      "expected": "Observe: Preview scoped cleanup/exclusions with uncertain space. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-052",
+      "req_ids": [
+        "REQ-052"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Explicit SafeCore delete or supported quarantine/trash; no automatic or other-app cleaning."
+      ],
+      "expected": "Observe: Explicit SafeCore delete or supported quarantine/trash; no automatic or other-app cleaning. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-053",
+      "req_ids": [
+        "REQ-053"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bound memory/disk cache; durable state outside eviction."
+      ],
+      "expected": "Observe: Bound memory/disk cache; durable state outside eviction. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-054",
+      "req_ids": [
+        "REQ-054"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Low-space/memory degrades safely; controlled PSS/CPU/I/O measurements."
+      ],
+      "expected": "Observe: Low-space/memory degrades safely; controlled PSS/CPU/I/O measurements. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-055",
+      "req_ids": [
+        "REQ-055"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bound image pixels/frames and apply orientation."
+      ],
+      "expected": "Observe: Bound image pixels/frames and apply orientation. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-056",
+      "req_ids": [
+        "REQ-056"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Passive SVG/animation only qualified; no script or remote reference."
+      ],
+      "expected": "Observe: Passive SVG/animation only qualified; no script or remote reference. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-057",
+      "req_ids": [
+        "REQ-057"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Actual codec/container capability and bounded media playback/subtitles."
+      ],
+      "expected": "Observe: Actual codec/container capability and bounded media playback/subtitles. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-058",
+      "req_ids": [
+        "REQ-058"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Unsupported decode/seek offers scoped external viewer; no hidden fallback."
+      ],
+      "expected": "Observe: Unsupported decode/seek offers scoped external viewer; no hidden fallback. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-059",
+      "req_ids": [
+        "REQ-059"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Isolated bounded PDF/text/document parser, least privilege."
+      ],
+      "expected": "Observe: Isolated bounded PDF/text/document parser, least privilege. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-060",
+      "req_ids": [
+        "REQ-060"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Unsupported format/password/fidelity explicit; no active content/network fetch."
+      ],
+      "expected": "Observe: Unsupported format/password/fidelity explicit; no active content/network fetch. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-061",
+      "req_ids": [
+        "REQ-061"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Strict text decoding, BOM/EOL; explicit malformed conversion."
+      ],
+      "expected": "Observe: Strict text decoding, BOM/EOL; explicit malformed conversion. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-062",
+      "req_ids": [
+        "REQ-062"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Version-checked staged save; undo/cancel preserves original."
+      ],
+      "expected": "Observe: Version-checked staged save; undo/cancel preserves original. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-063",
+      "req_ids": [
+        "REQ-063"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bounded hex range reads and offset arithmetic; seek limitations visible."
+      ],
+      "expected": "Observe: Bounded hex range reads and offset arithmetic; seek limitations visible. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-064",
+      "req_ids": [
+        "REQ-064"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Binary edit deferred until transactional save; no in-place unverified write."
+      ],
+      "expected": "Observe: Binary edit deferred until transactional save; no in-place unverified write. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-065",
+      "req_ids": [
+        "REQ-065"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Read-only consistent SQLite snapshot; no privileged callbacks/extensions."
+      ],
+      "expected": "Observe: Read-only consistent SQLite snapshot; no privileged callbacks/extensions. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-066",
+      "req_ids": [
+        "REQ-066"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Reject unsafe schema/unsupported WAL; bounded export, no source mutation."
+      ],
+      "expected": "Observe: Reject unsafe schema/unsupported WAL; bounded export, no source mutation. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-067",
+      "req_ids": [
+        "REQ-067"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Format-specific metadata read/write; preserve unsupported fields."
+      ],
+      "expected": "Observe: Format-specific metadata read/write; preserve unsupported fields. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-068",
+      "req_ids": [
+        "REQ-068"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Stage scrub/update and verify decode/tags; disclose residual location uncertainty."
+      ],
+      "expected": "Observe: Stage scrub/update and verify decode/tags; disclose residual location uncertainty. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-069",
+      "req_ids": [
+        "REQ-069"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Inspect visible packages/splits/signer lineage; metadata not trust."
+      ],
+      "expected": "Observe: Inspect visible packages/splits/signer lineage; metadata not trust. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-070",
+      "req_ids": [
+        "REQ-070"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "System-approved install/uninstall; reconcile result; APK export not data backup."
+      ],
+      "expected": "Observe: System-approved install/uninstall; reconcile result; APK export not data backup. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-071",
+      "req_ids": [
+        "REQ-071"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned consistent backup manifest, incomplete explicit, previous verified retained."
+      ],
+      "expected": "Observe: Versioned consistent backup manifest, incomplete explicit, previous verified retained. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-072",
+      "req_ids": [
+        "REQ-072"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Staged restore/readback; prune only after recovery verification and policy."
+      ],
+      "expected": "Observe: Staged restore/readback; prune only after recovery verification and policy. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-073",
+      "req_ids": [
+        "REQ-073"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Scoped version conflict handling and atomic cursor/local state."
+      ],
+      "expected": "Observe: Scoped version conflict handling and atomic cursor/local state. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-074",
+      "req_ids": [
+        "REQ-074"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Deletion off by default; complete fresh scan, retention, consent, conditional mutation and caps."
+      ],
+      "expected": "Observe: Deletion off by default; complete fresh scan, retention, consent, conditional mutation and caps. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-075",
+      "req_ids": [
+        "REQ-075"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned declarative rules, preview and scoped quotas/grants."
+      ],
+      "expected": "Observe: Versioned declarative rules, preview and scoped quotas/grants. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-076",
+      "req_ids": [
+        "REQ-076"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Run identity, DST/retry; duplicate trigger not destructive replay, no arbitrary code."
+      ],
+      "expected": "Observe: Run identity, DST/retry; duplicate trigger not destructive replay, no arbitrary code. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-077",
+      "req_ids": [
+        "REQ-077"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Privileged adapter off and isolated until authorized/qualified."
+      ],
+      "expected": "Observe: Privileged adapter off and isolated until authorized/qualified. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-078",
+      "req_ids": [
+        "REQ-078"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Recheck on reboot/revoke; no escalation or policy bypass."
+      ],
+      "expected": "Observe: Recheck on reboot/revoke; no escalation or policy bypass. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-079",
+      "req_ids": [
+        "REQ-079"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Bounded read-only Git status/history/diff; no automatic hooks/helpers/shell."
+      ],
+      "expected": "Observe: Bounded read-only Git status/history/diff; no automatic hooks/helpers/shell. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-080",
+      "req_ids": [
+        "REQ-080"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Mutation only after exact ref, trust and scope qualification."
+      ],
+      "expected": "Observe: Mutation only after exact ref, trust and scope qualification. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-081",
+      "req_ids": [
+        "REQ-081"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Preserve approved brand and semantic contrast across themes."
+      ],
+      "expected": "Observe: Preserve approved brand and semantic contrast across themes. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-082",
+      "req_ids": [
+        "REQ-082"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Accessible focus, touch targets and scalable text, no color-only state."
+      ],
+      "expected": "Observe: Accessible focus, touch targets and scalable text, no color-only state. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-083",
+      "req_ids": [
+        "REQ-083"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Typed scoped routes, valid restoration; stale URI never redirects."
+      ],
+      "expected": "Observe: Typed scoped routes, valid restoration; stale URI never redirects. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-084",
+      "req_ids": [
+        "REQ-084"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Validate back/deep link/share; no unauthorized grant forwarding."
+      ],
+      "expected": "Observe: Validate back/deep link/share; no unauthorized grant forwarding. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-085",
+      "req_ids": [
+        "REQ-085"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+      ],
+      "expected": "Observe: Versioned identity/representation/list/read; distinguish absence/denial/unknown. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-086",
+      "req_ids": [
+        "REQ-086"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Provider substitution without path-only identity or inferred capability."
+      ],
+      "expected": "Observe: Provider substitution without path-only identity or inferred capability. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-087",
+      "req_ids": [
+        "REQ-087"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned intent/evidence/conflict independent of UI/transport."
+      ],
+      "expected": "Observe: Versioned intent/evidence/conflict independent of UI/transport. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-088",
+      "req_ids": [
+        "REQ-088"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Explicit partial/paused/failed/uncertain; missing evidence blocks destruction."
+      ],
+      "expected": "Observe: Explicit partial/paused/failed/uncertain; missing evidence blocks destruction. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-089",
+      "req_ids": [
+        "REQ-089"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Default-deny exports/parsers/network; explicit scoped authority."
+      ],
+      "expected": "Observe: Default-deny exports/parsers/network; explicit scoped authority. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-090",
+      "req_ids": [
+        "REQ-090"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "No caller-controlled policy bypass."
+      ],
+      "expected": "Observe: No caller-controlled policy bypass. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-091",
+      "req_ids": [
+        "REQ-091"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Current grant source/scope/profile and OS-specific permissions."
+      ],
+      "expected": "Observe: Current grant source/scope/profile and OS-specific permissions. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-092",
+      "req_ids": [
+        "REQ-092"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Invalidate queued tasks/derivatives on revoke; no cached authority."
+      ],
+      "expected": "Observe: Invalidate queued tasks/derivatives on revoke; no cached authority. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-093",
+      "req_ids": [
+        "REQ-093"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Shared bounded budgets, cancellation/backpressure."
+      ],
+      "expected": "Observe: Shared bounded budgets, cancellation/backpressure. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-094",
+      "req_ids": [
+        "REQ-094"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Comparable benchmark definitions; unsafe fast path fails."
+      ],
+      "expected": "Observe: Comparable benchmark definitions; unsafe fast path fails. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-095",
+      "req_ids": [
+        "REQ-095"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Scheduler by work/OS/quota; no exact periodic timing guarantee."
+      ],
+      "expected": "Observe: Scheduler by work/OS/quota; no exact periodic timing guarantee. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-096",
+      "req_ids": [
+        "REQ-096"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Persist run identity/stop reason; interrupted destruction reconciles."
+      ],
+      "expected": "Observe: Persist run identity/stop reason; interrupted destruction reconciles. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-097",
+      "req_ids": [
+        "REQ-097"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Versioned DB transaction and scope-consistent cursor/index."
+      ],
+      "expected": "Observe: Versioned DB transaction and scope-consistent cursor/index. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-098",
+      "req_ids": [
+        "REQ-098"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Migration/backup/rollback; journal commit not endpoint durability."
+      ],
+      "expected": "Observe: Migration/backup/rollback; journal commit not endpoint durability. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-099",
+      "req_ids": [
+        "REQ-099"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Separate ordinary settings, policy/secrets; export nonsecret only."
+      ],
+      "expected": "Observe: Separate ordinary settings, policy/secrets; export nonsecret only. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-100",
+      "req_ids": [
+        "REQ-100"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Corrupt/restored settings fail closed; no replay."
+      ],
+      "expected": "Observe: Corrupt/restored settings fail closed; no replay. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-101",
+      "req_ids": [
+        "REQ-101"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Typed bounded redacted diagnostics separate from journal."
+      ],
+      "expected": "Observe: Typed bounded redacted diagnostics separate from journal. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-102",
+      "req_ids": [
+        "REQ-102"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Explicit export; no raw secrets/unintended paths."
+      ],
+      "expected": "Observe: Explicit export; no raw secrets/unintended paths. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-103",
+      "req_ids": [
+        "REQ-103"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Typed error/retryability; unknown never absent."
+      ],
+      "expected": "Observe: Typed error/retryability; unknown never absent. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-104",
+      "req_ids": [
+        "REQ-104"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Actionable provider outcomes; retain partial/uncertain state."
+      ],
+      "expected": "Observe: Actionable provider outcomes; retain partial/uncertain state. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-105",
+      "req_ids": [
+        "REQ-105"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "TR/EN, plural/number/RTL; raw filename independent of display."
+      ],
+      "expected": "Observe: TR/EN, plural/number/RTL; raw filename independent of display. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-106",
+      "req_ids": [
+        "REQ-106"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Directional isolation and explicit ambiguous extension; pseudo-locale/TalkBack."
+      ],
+      "expected": "Observe: Directional isolation and explicit ambiguous extension; pseudo-locale/TalkBack. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-107",
+      "req_ids": [
+        "REQ-107"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Scoped capability state and evidence/freshness."
+      ],
+      "expected": "Observe: Scoped capability state and evidence/freshness. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-108",
+      "req_ids": [
+        "REQ-108"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Revalidate mutation; flags not completeness/durability."
+      ],
+      "expected": "Observe: Revalidate mutation; flags not completeness/durability. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-109",
+      "req_ids": [
+        "REQ-109"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Version persisted formats and stage migration; reject future schema safely."
+      ],
+      "expected": "Observe: Version persisted formats and stage migration; reject future schema safely. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-110",
+      "req_ids": [
+        "REQ-110"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Test signing/update/portable restore before destructive migration."
+      ],
+      "expected": "Observe: Test signing/update/portable restore before destructive migration. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-111",
+      "req_ids": [
+        "REQ-111"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Stable IDs, traceability, gates and actual artifact provenance."
+      ],
+      "expected": "Observe: Stable IDs, traceability, gates and actual artifact provenance. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-112",
+      "req_ids": [
+        "REQ-112"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Scoped synthetic fixture for stated operation; include denied, stale or unsupported variant.",
+      "steps": [
+        "Observed positive/negative/fault evidence; actual Android build/license/SBOM/native qualification."
+      ],
+      "expected": "Observe: Observed positive/negative/fault evidence; actual Android build/license/SBOM/native qualification. Failure must be explicit, no unintended mutation or scope expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-113",
+      "req_ids": [
+        "REQ-113"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Matching target bytes but unknown durability/source version",
+      "steps": [
+        "Require retained durable verified target and exact conditional source deletion; otherwise preserve source."
+      ],
+      "expected": "Move incomplete; source remains.",
+      "evidence": []
+    },
+    {
+      "id": "TST-114",
+      "req_ids": [
+        "REQ-114"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "SAF/URI and direct paths have different semantics; no unconditional private-directory access.",
+      "steps": [
+        "Separate direct, SAF and MediaStore grants/capabilities; no private-directory bypass."
+      ],
+      "expected": "Verify control: Separate direct, SAF and MediaStore grants/capabilities; no private-directory bypass. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-115",
+      "req_ids": [
+        "REQ-115"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Archive/container and compression formats were conflated; build capability-by-format matrix.",
+      "steps": [
+        "Separate archive/container/compressor operation matrix."
+      ],
+      "expected": "Verify control: Separate archive/container/compressor operation matrix. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-116",
+      "req_ids": [
+        "REQ-116"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Device wrapping key lost, correct/wrong independent recovery secret and tampering",
+      "steps": [
+        "Reviewed AEAD, key lifecycle and independent verified recovery before irreversible removal."
+      ],
+      "expected": "Correct independent recovery works; failed recovery publishes no plaintext; no irreversible removal.",
+      "evidence": []
+    },
+    {
+      "id": "TST-117",
+      "req_ids": [
+        "REQ-117"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "APK/PSS/CPU targets lack device, workload, package and measurement definitions.",
+      "steps": [
+        "Define controlled device/workload and metric denominators before performance acceptance."
+      ],
+      "expected": "Verify control: Define controlled device/workload and metric denominators before performance acceptance. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-118",
+      "req_ids": [
+        "REQ-118"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Research on competitors is not exhaustive or runtime-verified; do not claim parity.",
+      "steps": [
+        "Keep competitor claims, inspected source and runtime unknowns distinct."
+      ],
+      "expected": "Verify control: Keep competitor claims, inspected source and runtime unknowns distinct. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-119",
+      "req_ids": [
+        "REQ-119"
+      ],
+      "phase": "WP-11",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "SDK baseline, product license, store channels, package identifier and runner budget remain owner decisions.",
+      "steps": [
+        "FIL-DIR-002 delegates routine SDK/package/toolchain decisions; original license/distribution, costs and physical execution boundaries still open."
+      ],
+      "expected": "Verify control: FIL-DIR-002 delegates routine SDK/package/toolchain decisions; original license/distribution, costs and physical execution boundaries still open. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-120",
+      "req_ids": [
+        "REQ-120"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Provider operations cannot universally guarantee atomicity, resume, trash or metadata preservation.",
+      "steps": [
+        "Expose actual provider atomicity, resume, trash and metadata semantics; unknown never success."
+      ],
+      "expected": "Verify control: Expose actual provider atomicity, resume, trash and metadata semantics; unknown never success. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-121",
+      "req_ids": [
+        "REQ-121"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Concurrent edits and stale sync plan",
+      "steps": [
+        "Complete scoped scan, fresh plan, conditional mutation, retention and explicit consent with deletion guard."
+      ],
+      "expected": "No deletion; explicit conflict.",
+      "evidence": []
+    },
+    {
+      "id": "TST-122",
+      "req_ids": [
+        "REQ-122"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Brand board is not a production adaptive icon set; preserve original and verify semantic themes.",
+      "steps": [
+        "Preserve approved brand, qualify adaptive icon and semantic theme."
+      ],
+      "expected": "Verify control: Preserve approved brand, qualify adaptive icon and semantic theme. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-123",
+      "req_ids": [
+        "REQ-123"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Previous layered diagram conflated runtime calls and source dependencies; design explicit dependency DAG.",
+      "steps": [
+        "Explicit acyclic compile DAG separate from runtime calls."
+      ],
+      "expected": "Verify control: Explicit acyclic compile DAG separate from runtime calls. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-124",
+      "req_ids": [
+        "REQ-124"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Claims about newest Android version/API and competitor Git capabilities need primary verification before specification approval.",
+      "steps": [
+        "Primary OS evidence and verified Git support; unknown competitor claim remains unknown."
+      ],
+      "expected": "Verify control: Primary OS evidence and verified Git support; unknown competitor claim remains unknown. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-125",
+      "req_ids": [
+        "REQ-125"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Open-source repo visibility does not grant reuse rights; project license is undecided; no third-party copying before review.",
+      "steps": [
+        "FIL-DIR-002 authorizes license-compliant reuse; exact candidate license and compatibility remain open. No code imported."
+      ],
+      "expected": "Verify control: FIL-DIR-002 authorizes license-compliant reuse; exact candidate license and compatibility remain open. No code imported. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-126",
+      "req_ids": [
+        "REQ-126"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Do not promise secure erase on flash or physical recovery; distinguish app-managed trash from forensic recovery.",
+      "steps": [
+        "Provider-specific trash only; no forensic recovery/flash secure erase promise."
+      ],
+      "expected": "Verify control: Provider-specific trash only; no forensic recovery/flash secure erase promise. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-127",
+      "req_ids": [
+        "REQ-127"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Prior no-copy and repeated owner approval language conflicts with new delegation.",
+      "steps": [
+        "Governance updated; no code reuse asserted."
+      ],
+      "expected": "Review planning correction; no runtime inference. Governance updated; no code reuse asserted.",
+      "evidence": []
+    },
+    {
+      "id": "TST-128",
+      "req_ids": [
+        "REQ-128"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Textual dependencies in package register were not machine-checkable.",
+      "steps": [
+        "Structured dependency arrays and acyclic check introduced."
+      ],
+      "expected": "Review planning correction; no runtime inference. Structured dependency arrays and acyclic check introduced.",
+      "evidence": []
+    },
+    {
+      "id": "TST-129",
+      "req_ids": [
+        "REQ-129"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Language/toolchain evaluation lacked a dedicated research exit and compatibility tuple.",
+      "steps": [
+        "R-21 introduced; actual compatibility and benchmark evidence pending."
+      ],
+      "expected": "Verify control: R-21 introduced; actual compatibility and benchmark evidence pending. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-130",
+      "req_ids": [
+        "REQ-130"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Research closure lacked a durable third-party adoption ledger and decision register.",
+      "steps": [
+        "Added registers and reuse gate; no actual imported code."
+      ],
+      "expected": "Review planning correction; no runtime inference. Added registers and reuse gate; no actual imported code.",
+      "evidence": []
+    },
+    {
+      "id": "TST-131",
+      "req_ids": [
+        "REQ-131"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "AOSP Rust support does not establish Android application Rust/FFI build feasibility.",
+      "steps": [
+        "Require application-specific build and benchmark spikes."
+      ],
+      "expected": "Verify control: Require application-specific build and benchmark spikes. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-132",
+      "req_ids": [
+        "REQ-132"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Previous plan permitted downstream implementation directly after Foundation without an evidence-based second replan.",
+      "steps": [
+        "FIL-DIR-003; WP-13/G9 inserted as mandatory post-Foundation gate, downstream DAG and validator updated; actual Foundation and gate acceptance remain pending."
+      ],
+      "expected": "Review planning correction; no runtime inference. FIL-DIR-003; WP-13/G9 inserted as mandatory post-Foundation gate, downstream DAG and validator updated; actual Foundation and gate acceptance remain pending.",
+      "evidence": []
+    },
+    {
+      "id": "TST-133",
+      "req_ids": [
+        "REQ-133"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Partial photo/video permission can cause deceptively incomplete search and storage analysis.",
+      "steps": [
+        "Expose scope, unknown coverage and reauthorization; test partial, revoke and empty states. SRC-017."
+      ],
+      "expected": "Verify control: Expose scope, unknown coverage and reauthorization; test partial, revoke and empty states. SRC-017. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-134",
+      "req_ids": [
+        "REQ-134"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "LAN permission for target API 37 applies to discovery, outbound and inbound sockets; INTERNET alone is insufficient.",
+      "steps": [
+        "Permission-gated provider and server sessions, graceful denial/revoke, system-mediated discovery review. SRC-016."
+      ],
+      "expected": "Verify control: Permission-gated provider and server sessions, graceful denial/revoke, system-mediated discovery review. SRC-016. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-135",
+      "req_ids": [
+        "REQ-135"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Application visibility and installation permissions must not be conflated; inventory may be incomplete.",
+      "steps": [
+        "Separate capability/status and store policy; test filtered and full authorized visibility. SRC-018."
+      ],
+      "expected": "Verify control: Separate capability/status and store policy; test filtered and full authorized visibility. SRC-018. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-136",
+      "req_ids": [
+        "REQ-136"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Existing feature baseline misses explicit restic snapshot browsing, cross-source file picker and cross-source diff as distinct candidates.",
+      "steps": [
+        "Compare Twig and backup tools; assess read-only restore, provider boundaries, security and licensing. SRC-027/028."
+      ],
+      "expected": "Verify control: Compare Twig and backup tools; assess read-only restore, provider boundaries, security and licensing. SRC-027/028. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-137",
+      "req_ids": [
+        "REQ-137"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "GPL-family candidate metadata is not an exact-file license compatibility verdict; original project license remains open.",
+      "steps": [
+        "Five pinned candidates; inspect license notices, dependencies, code paths and combined-work obligations before adoption."
+      ],
+      "expected": "Verify control: Five pinned candidates; inspect license notices, dependencies, code paths and combined-work obligations before adoption. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-138",
+      "req_ids": [
+        "REQ-138"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "planning_regression",
+      "fixture": "Prior project state counted 19 findings after FIND-020 was added.",
+      "steps": [
+        "Correct state counts from actual registers; add validator check for declared totals."
+      ],
+      "expected": "Review planning correction; no runtime inference. Correct state counts from actual registers; add validator check for declared totals.",
+      "evidence": []
+    },
+    {
+      "id": "TST-139",
+      "req_ids": [
+        "REQ-139"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Work and private profiles require distinct identity/permissions; cross-profile file paths are unsafe.",
+      "steps": [
+        "Test separate profile, denied intent, locked private space and no metadata leakage; SRC-034/035."
+      ],
+      "expected": "Verify control: Test separate profile, denied intent, locked private space and no metadata leakage; SRC-034/035. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-140",
+      "req_ids": [
+        "REQ-140"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Foreground transfer quotas and boot restrictions can leave orphan operations if no durable journal.",
+      "steps": [
+        "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039."
+      ],
+      "expected": "Verify control: Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-141",
+      "req_ids": [
+        "REQ-141"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "SDK 37.2 QPR2 is distinct from major target API 37; do not conflate minor compile SDK with target API.",
+      "steps": [
+        "Re-evaluate actual stable toolchain/minor SDK and memory-budget API; SRC-042."
+      ],
+      "expected": "Verify control: Re-evaluate actual stable toolchain/minor SDK and memory-budget API; SRC-042. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-142",
+      "req_ids": [
+        "REQ-142"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Twig full flavor exception cannot resolve third-party GPL rights by itself; upstream explicitly reports unresolved compatibility.",
+      "steps": [
+        "Block full-flavor adoption; evaluate libre/unrar5j and upstream licenses separately; SRC-052/053."
+      ],
+      "expected": "Verify control: Block full-flavor adoption; evaluate libre/unrar5j and upstream licenses separately; SRC-052/053. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-143",
+      "req_ids": [
+        "REQ-143"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Archive read directly from container, per-folder usage view, and safe cross-profile sharing require explicit capabilities and tests.",
+      "steps": [
+        "Evaluate targeted streaming with bounded extraction, read-only fallback, scope badges; SRC-034/044/050."
+      ],
+      "expected": "Verify control: Evaluate targeted streaming with bounded extraction, read-only fallback, scope badges; SRC-034/044/050. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-144",
+      "req_ids": [
+        "REQ-144"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Vault recovery must be tested against reset, app removal, device replacement and wrong key; competing Safe folder has export/backup limitations.",
+      "steps": [
+        "Portable authenticated backup and verified restore before irreversible removal; SRC-046."
+      ],
+      "expected": "Verify control: Portable authenticated backup and verified restore before irreversible removal; SRC-046. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-145",
+      "req_ids": [
+        "REQ-145"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Provider lookup failure is not evidence that a file is absent.",
+      "steps": [
+        "Typed found, confirmed absent, denied, unavailable, conflict and unknown states; destructive operations fail closed."
+      ],
+      "expected": "Verify control: Typed found, confirmed absent, denied, unavailable, conflict and unknown states; destructive operations fail closed. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-146",
+      "req_ids": [
+        "REQ-146"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Existing target, failure before/during publish",
+      "steps": [
+        "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
+      ],
+      "expected": "Existing target and source protected; no silent overwrite.",
+      "evidence": []
+    },
+    {
+      "id": "TST-147",
+      "req_ids": [
+        "REQ-147"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "In-memory transfer checkpoints are not durable recovery or content identity.",
+      "steps": [
+        "Persist intent and confirmed checkpoints; validate identity/version and offset after restart; refuse unsafe resume."
+      ],
+      "expected": "Verify control: Persist intent and confirmed checkpoints; validate identity/version and offset after restart; refuse unsafe resume. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-148",
+      "req_ids": [
+        "REQ-148"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Materialized listing and archive traversal can violate resource budgets.",
+      "steps": [
+        "Bounded listing, cancellation, paging where supported and overflow rescan."
+      ],
+      "expected": "Verify control: Bounded listing, cancellation, paging where supported and overflow rescan. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-149",
+      "req_ids": [
+        "REQ-149"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Dry-run plans can become stale before execution.",
+      "steps": [
+        "Revalidate source/target identities and conflict decisions before mutation; invalidate stale plans."
+      ],
+      "expected": "Verify control: Revalidate source/target identities and conflict decisions before mutation; invalidate stale plans. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-150",
+      "req_ids": [
+        "REQ-150"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Sync version retention is not independent backup.",
+      "steps": [
+        "Distinguish local and remote changes, retention, snapshot and independently verified restore."
+      ],
+      "expected": "Verify control: Distinguish local and remote changes, retention, snapshot and independently verified restore. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-151",
+      "req_ids": [
+        "REQ-151"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Peer discovery and session tokens do not establish trusted peer identity.",
+      "steps": [
+        "Explicit peer pairing and verification, scoped expiring tokens and default-deny session."
+      ],
+      "expected": "Verify control: Explicit peer pairing and verification, scoped expiring tokens and default-deny session. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-152",
+      "req_ids": [
+        "REQ-152"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "API 36 job quota and API 37 LAN policies add separate lifecycle and distribution constraints.",
+      "steps": [
+        "Version-specific scheduler matrix and separate Play eligibility checks."
+      ],
+      "expected": "Verify control: Version-specific scheduler matrix and separate Play eligibility checks. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-153",
+      "req_ids": [
+        "REQ-153"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Partial or corrupt restored output must not be reported as successful restore.",
+      "steps": [
+        "Stage restore, verify content and record per-file outcomes; keep originals on failure."
+      ],
+      "expected": "Verify control: Stage restore, verify content and record per-file outcomes; keep originals on failure. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-154",
+      "req_ids": [
+        "REQ-154"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Document rename can invalidate the old provider identity.",
+      "steps": [
+        "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI."
+      ],
+      "expected": "Verify control: Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-155",
+      "req_ids": [
+        "REQ-155"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Nonatomic move fails after partial publication",
+      "steps": [
+        "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
+      ],
+      "expected": "Reconcile both identities; no blind retry or delete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-156",
+      "req_ids": [
+        "REQ-156"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Traversal, absolute path, symlink, prefix collision and outside sentinel",
+      "steps": [
+        "Private staging; reject unsafe paths, links and special objects by default; no overwrite before validated commit."
+      ],
+      "expected": "Reject before public mutation; sentinel/archive unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-157",
+      "req_ids": [
+        "REQ-157"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Compression ratio alone does not bound decompression resource consumption.",
+      "steps": [
+        "Enforce actual output bytes, total entries, depth, memory, time, disk headroom and cancellation; bounded seekable staging."
+      ],
+      "expected": "Verify control: Enforce actual output bytes, total entries, depth, memory, time, disk headroom and cancellation; bounded seekable staging. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-158",
+      "req_ids": [
+        "REQ-158"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Embedded OAuth and inappropriate credential storage expose account access.",
+      "steps": [
+        "External authorization agent, PKCE, scoped tokens, account isolation and revocation; exact provider flows to be verified."
+      ],
+      "expected": "Verify control: External authorization agent, PKCE, scoped tokens, account isolation and revocation; exact provider flows to be verified. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-159",
+      "req_ids": [
+        "REQ-159"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Remote ETag and composite checksum are not universal full-file content digests.",
+      "steps": [
+        "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+      ],
+      "expected": "Verify control: Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-160",
+      "req_ids": [
+        "REQ-160"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Remote mutation retry and stale change-feed cursor can cause divergence.",
+      "steps": [
+        "Use supported conditional mutation; reconcile ambiguous outcomes; persist cursor atomically with applied changes."
+      ],
+      "expected": "Verify control: Use supported conditional mutation; reconcile ambiguous outcomes; persist cursor atomically with applied changes. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-161",
+      "req_ids": [
+        "REQ-161"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Android trust configuration alone does not establish security for each network protocol library.",
+      "steps": [
+        "Protocol-specific host verification and downgrade rules; reject invalid identity; no global trust-all."
+      ],
+      "expected": "Verify control: Protocol-specific host verification and downgrade rules; reject invalid identity; no global trust-all. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-162",
+      "req_ids": [
+        "REQ-162"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Default full-text tokenization can collapse distinct Turkish names and miss locale-equivalent names; short trigram queries can miss matches.",
+      "steps": [
+        "Keep raw identity independent of search keys; define exact, locale-aware and approximate modes; short-query fallback; host SQLite probe recorded, Android matrix pending."
+      ],
+      "expected": "Verify control: Keep raw identity independent of search keys; define exact, locale-aware and approximate modes; short-query fallback; host SQLite probe recorded, Android matrix pending. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-163",
+      "req_ids": [
+        "REQ-163"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Media index generation is not a durable cursor across provider version resets or permission changes.",
+      "steps": [
+        "Scope by profile, volume, access and version; reconcile deletions and revocations; invalidate on changed version."
+      ],
+      "expected": "Verify control: Scope by profile, volume, access and version; reconcile deletions and revocations; invalidate on changed version. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-164",
+      "req_ids": [
+        "REQ-164"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Untrusted previews and oversized images need resource and parser boundaries.",
+      "steps": [
+        "Isolated least-privilege PDF worker, bounded seekable staging, page/pixel quotas, cancel and cleanup; no implicit opening of active content."
+      ],
+      "expected": "Verify control: Isolated least-privilege PDF worker, bounded seekable staging, page/pixel quotas, cancel and cleanup; no implicit opening of active content. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-165",
+      "req_ids": [
+        "REQ-165"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Committed WAL row missing from main database",
+      "steps": [
+        "Use supported consistent snapshot or explicitly report uncertain/incomplete raw database backup; read-only inspection of staged copy, never mutate original."
+      ],
+      "expected": "Consistent snapshot includes row or marked incomplete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-166",
+      "req_ids": [
+        "REQ-166"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Custom dual-pane controls may be inaccessible or fail under changing window and font size.",
+      "steps": [
+        "Semantics, focus order, keyboard actions, adaptive window handling and automated plus manual assistive tests."
+      ],
+      "expected": "Verify control: Semantics, focus order, keyboard actions, adaptive window handling and automated plus manual assistive tests. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-167",
+      "req_ids": [
+        "REQ-167"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Upstream optimization figures are not FILERION benchmarks.",
+      "steps": [
+        "Measure release-like build on device with compilation, battery/thermal/storage workload controls; record raw samples and failures."
+      ],
+      "expected": "Verify control: Measure release-like build on device with compilation, battery/thermal/storage workload controls; record raw samples and failures. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-168",
+      "req_ids": [
+        "REQ-168"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Optional OCR models can increase install size, require download or yield uncertain text.",
+      "steps": [
+        "Compare bundled local and downloadable OCR; opt-in, model integrity/license, local-only indexing, revocation cleanup, no destructive decision from OCR."
+      ],
+      "expected": "Verify control: Compare bundled local and downloadable OCR; opt-in, model integrity/license, local-only indexing, revocation cleanup, no destructive decision from OCR. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-169",
+      "req_ids": [
+        "REQ-169"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Split APK installation requires compatible identity and system-mediated approval when applicable.",
+      "steps": [
+        "Inspect package/version/signature/split set, stage sessions, reconcile status and respect platform approval; no silent install promise."
+      ],
+      "expected": "Verify control: Inspect package/version/signature/split set, stage sessions, reconcile status and respect platform approval; no silent install promise. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-170",
+      "req_ids": [
+        "REQ-170"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Historical reports of profile and restricted-directory failures warrant regression tests, not access workarounds.",
+      "steps": [
+        "Record report age and unverified status; compare current official access rules and synthetic/authorized profile tests; no bypass."
+      ],
+      "expected": "Verify control: Record report age and unverified status; compare current official access rules and synthetic/authorized profile tests; no bypass. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-171",
+      "req_ids": [
+        "REQ-171"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "App-private data can be included in OS backup or device migration; restored operational state may be stale.",
+      "steps": [
+        "Explicit cloud and device-transfer exclusion of credentials, vault keys/caches, indexes and operation journals; restore only approved settings with schema validation and no auto-resume."
+      ],
+      "expected": "Verify control: Explicit cloud and device-transfer exclusion of credentials, vault keys/caches, indexes and operation journals; restore only approved settings with schema validation and no auto-resume. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-172",
+      "req_ids": [
+        "REQ-172"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Journal commit without endpoint evidence",
+      "steps": [
+        "Separate journal durability, endpoint evidence and commit acknowledgement; reconcile both endpoints before retry or deletion, no distributed atomicity claim."
+      ],
+      "expected": "No completed durable move or source deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-173",
+      "req_ids": [
+        "REQ-173"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "EOF and successful close do not universally establish provider stream success.",
+      "steps": [
+        "Check reliable descriptor error when supported; treat unsupported evidence as unknown, require provider-specific completion and content validation; preserve source."
+      ],
+      "expected": "Verify control: Check reliable descriptor error when supported; treat unsupported evidence as unknown, require provider-specific completion and content validation; preserve source. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-174",
+      "req_ids": [
+        "REQ-174"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Research and synthesis gate enforcement lacked cross-register status checks.",
+      "steps": [
+        "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations."
+      ],
+      "expected": "Verify control: Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-175",
+      "req_ids": [
+        "REQ-175"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Hardware-backed key storage is conditional and does not protect authorized key use from a compromised process.",
+      "steps": [
+        "Report actual security level, constrain authorization and plaintext exposure; evaluate StrongBox resource cost and explicit fallback policy."
+      ],
+      "expected": "Verify control: Report actual security level, constrain authorization and plaintext exposure; evaluate StrongBox resource cost and explicit fallback policy. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-176",
+      "req_ids": [
+        "REQ-176"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Source replaced after validation and target changed before delete",
+      "steps": [
+        "Require provider-supported conditional deletion of the exact source version plus retained/protected verified target evidence during delete. Otherwise preserve source and report copy/incomplete move. Same-size/mtime and advisory locks alone are insufficient."
+      ],
+      "expected": "No source mutation without conditional exact version and protected target.",
+      "evidence": []
+    },
+    {
+      "id": "TST-177",
+      "req_ids": [
+        "REQ-177"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "File sync and atomic rename visibility do not imply durable directory publication.",
+      "steps": [
+        "Distinguish flush, file persistence, directory publication and provider acknowledgement; no universal SAF fsync assumption."
+      ],
+      "expected": "Verify control: Distinguish flush, file persistence, directory publication and provider acknowledgement; no universal SAF fsync assumption. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-178",
+      "req_ids": [
+        "REQ-178"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "A lost mutation response or remote rename failure can conceal completed mutation.",
+      "steps": [
+        "Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous."
+      ],
+      "expected": "Verify control: Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-179",
+      "req_ids": [
+        "REQ-179"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Stable toolchain selection can be invalidated by stale release pages or compiler/BOM coupling.",
+      "steps": [
+        "Verify exact stable Maven artifacts, Gradle wrapper checksum, Kotlin/Compose compiler match, BOM and SDK/NDK/JDK tuple; exclude pre-release and deprecated DSL by default; compile before freezing."
+      ],
+      "expected": "Verify control: Verify exact stable Maven artifacts, Gradle wrapper checksum, Kotlin/Compose compiler match, BOM and SDK/NDK/JDK tuple; exclude pre-release and deprecated DSL by default; compile before freezing. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-180",
+      "req_ids": [
+        "REQ-180"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Open descriptor then replace pathname",
+      "steps": [
+        "Never treat open-handle validation as path-delete authorization; require provider-specific exact-version mutation or preserve source. Test deterministic interleavings and constrained path resolution."
+      ],
+      "expected": "No path deletion based on old descriptor.",
+      "evidence": []
+    },
+    {
+      "id": "TST-181",
+      "req_ids": [
+        "REQ-181"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Distinct paths can alias one inode; hardlink publication does not freeze contents.",
+      "steps": [
+        "Separate name, parent, object identity and content version; detect supported alias identities and do not count hardlinks twice for reclaimable bytes. Stage aliases must not be mutable after publication."
+      ],
+      "expected": "Verify control: Separate name, parent, object identity and content version; detect supported alias identities and do not count hardlinks twice for reclaimable bytes. Stage aliases must not be mutable after publication. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-182",
+      "req_ids": [
+        "REQ-182"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Process exit tests and userspace error injection do not establish power-loss persistence.",
+      "steps": [
+        "Maintain separate evidence labels for process interruption, true storage errors, device reboot and power-loss testing; never promote host success to device acceptance."
+      ],
+      "expected": "Verify control: Maintain separate evidence labels for process interruption, true storage errors, device reboot and power-loss testing; never promote host success to device acceptance. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-183",
+      "req_ids": [
+        "REQ-183"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Pinned root license or template does not establish all artifact and transitive redistribution obligations.",
+      "steps": [
+        "Compare exact stable source and binary artifact, per-file notices, build/runtime dependency graph and distribution terms before adoption; SMBJ template and libarchive exceptions need explicit review."
+      ],
+      "expected": "Verify control: Compare exact stable source and binary artifact, per-file notices, build/runtime dependency graph and distribution terms before adoption; SMBJ template and libarchive exceptions need explicit review. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-184",
+      "req_ids": [
+        "REQ-184"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Recent Zip4j advisories require extraction-boundary and pre-extraction resource limits independent of archive API.",
+      "steps": [
+        "Exclude affected releases; verify all remediation, enforce bounded parser/staging and reject unsafe entries before publication; test safe synthetic malformed input with isolated worker."
+      ],
+      "expected": "Verify control: Exclude affected releases; verify all remediation, enforce bounded parser/staging and reject unsafe entries before publication; test safe synthetic malformed input with isolated worker. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-185",
+      "req_ids": [
+        "REQ-185"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Archive library maintenance and distro patch status cannot substitute for exact resolved artifact review.",
+      "steps": [
+        "Scan exact resolved dependency graph, verify advisories and relevant patches, fuzz and resource-test allowed formats; no claim of zero CVEs."
+      ],
+      "expected": "Verify control: Scan exact resolved dependency graph, verify advisories and relevant patches, fuzz and resource-test allowed formats; no claim of zero CVEs. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-186",
+      "req_ids": [
+        "REQ-186"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "SSH client update does not guarantee strict key exchange on an older peer.",
+      "steps": [
+        "Expose negotiated security capabilities; require secure policy, explicit compatibility decision and no silent downgrade; test SSHJ and JSch on supported Android and server versions."
+      ],
+      "expected": "Verify control: Expose negotiated security capabilities; require secure policy, explicit compatibility decision and no silent downgrade; test SSHJ and JSch on supported Android and server versions. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-187",
+      "req_ids": [
+        "REQ-187"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Path totals, distinct objects, allocated blocks and actual reclaimable space are different quantities.",
+      "steps": [
+        "Report typed metrics and uncertainty; deduplicate supported identity, detect aliases, avoid promising reclaimed bytes on sparse/reflink/remote storage."
+      ],
+      "expected": "Verify control: Report typed metrics and uncertainty; deduplicate supported identity, detect aliases, avoid promising reclaimed bytes on sparse/reflink/remote storage. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-188",
+      "req_ids": [
+        "REQ-188"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Search normalization and user query syntax must not alter object identity or broaden authorization.",
+      "steps": [
+        "Use separate literal and advanced query modes, parameter binding, scope filter and bounded search; test locale and revocation, purge sensitive derivative data."
+      ],
+      "expected": "Verify control: Use separate literal and advanced query modes, parameter binding, scope filter and bounded search; test locale and revocation, purge sensitive derivative data. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-189",
+      "req_ids": [
+        "REQ-189"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Recreatable cache may be evicted without notice and must not contain sole durable operation state.",
+      "steps": [
+        "Separate bounded evictable cache from protected journals; handle low space and OS eviction; never silently delete other apps' data."
+      ],
+      "expected": "Verify control: Separate bounded evictable cache from protected journals; handle low space and OS eviction; never silently delete other apps' data. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-190",
+      "req_ids": [
+        "REQ-190"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Source-tag patch ancestry does not establish binary provenance or complete remediation.",
+      "steps": [
+        "Require signed/checksummed resolved binary, full advisory coverage and isolated regression before adoption; maintain distinct snapshot and release evidence."
+      ],
+      "expected": "Verify control: Require signed/checksummed resolved binary, full advisory coverage and isolated regression before adoption; maintain distinct snapshot and release evidence. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-191",
+      "req_ids": [
+        "REQ-191"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Range support and remote object identity can change during media seek; a 200 response is not a validated partial response.",
+      "steps": [
+        "Expose seek capability and conditional versioned ranges, bounded fallback or restart, avoid stale cross-account cache and insecure redirects; no universal seek promise."
+      ],
+      "expected": "Verify control: Expose seek capability and conditional versioned ranges, bounded fallback or restart, avoid stale cross-account cache and insecure redirects; no universal seek promise. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-192",
+      "req_ids": [
+        "REQ-192"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Metadata write support differs from read support; location may survive in XMP, thumbnails or other containers.",
+      "steps": [
+        "Stage copy; format-specific read/write/remove matrix, inspect all supported metadata representations and decode output; preserve original and unsupported fields unless explicit scrub policy; report residual unknowns."
+      ],
+      "expected": "Verify control: Stage copy; format-specific read/write/remove matrix, inspect all supported metadata representations and decode output; preserve original and unsupported fields unless explicit scrub policy; report residual unknowns. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-193",
+      "req_ids": [
+        "REQ-193"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Preference corruption or restoration must not enable dangerous defaults or replay operations.",
+      "steps": [
+        "Separate ordinary preferences, security policy and journals; versioned migration and fail-closed recovery, backup rules, explicit permission restoration."
+      ],
+      "expected": "Verify control: Separate ordinary preferences, security policy and journals; versioned migration and fail-closed recovery, backup rules, explicit permission restoration. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-194",
+      "req_ids": [
+        "REQ-194"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Provider capability flags, grants and actual operations can disagree or change.",
+      "steps": [
+        "Tri-state capability plus reason, freshness and provider/object scope; revalidate for mutations; virtual exports explicitly labeled, typed errors distinct from absence."
+      ],
+      "expected": "Verify control: Tri-state capability plus reason, freshness and provider/object scope; revalidate for mutations; virtual exports explicitly labeled, typed errors distinct from absence. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-195",
+      "req_ids": [
+        "REQ-195"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Approved Trust Blue is not suitable for ordinary text or sole control boundary on navy; white text on Ice Blue fails.",
+      "steps": [
+        "Preserve brand palette; use Frost White on Trust Blue and Deep Navy on Ice Blue, Ice Blue for required control outlines on dark surfaces; verify semantic states and actual UI, avoid rounded contrast threshold."
+      ],
+      "expected": "Verify control: Preserve brand palette; use Frost White on Trust Blue and Deep Navy on Ice Blue, Ice Blue for required control outlines on dark surfaces; verify semantic states and actual UI, avoid rounded contrast threshold. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-196",
+      "req_ids": [
+        "REQ-196"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Bidirectional filenames and translated strings can obscure extension or cause misleading destructive confirmation.",
+      "steps": [
+        "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility."
+      ],
+      "expected": "Verify control: Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-197",
+      "req_ids": [
+        "REQ-197"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Explicit destination and comparison confidence must survive focus changes, stale previews and unreliable timestamps.",
+      "steps": [
+        "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
+      ],
+      "expected": "Verify control: Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-198",
+      "req_ids": [
+        "REQ-198"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Full binary comparison can double I/O and does not establish source correctness or future target retention.",
+      "steps": [
+        "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation."
+      ],
+      "expected": "Verify control: Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-199",
+      "req_ids": [
+        "REQ-199"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Planning validator did not verify feature research links, nested dependency provenance, review path confinement or status vocabulary.",
+      "steps": [
+        "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement."
+      ],
+      "expected": "Verify control: Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-200",
+      "req_ids": [
+        "REQ-200"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Selected NSD service grant does not authorize every address or future network connection.",
+      "steps": [
+        "Bind service identity, current network and authorized addresses; refresh callback and check grant, reauthenticate peer independently; never expand picker scope into broad scanning."
+      ],
+      "expected": "Verify control: Bind service identity, current network and authorized addresses; refresh callback and check grant, reauthenticate peer independently; never expand picker scope into broad scanning. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-201",
+      "req_ids": [
+        "REQ-201"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "USB grant and mounted path are not persistent volume identity or access.",
+      "steps": [
+        "Invalidate mount/USB session and queued mutation on detach, reauthorize and reconcile object identity on reconnect, do not assume path/UUID alone sufficient."
+      ],
+      "expected": "Verify control: Invalidate mount/USB session and queued mutation on detach, reauthorize and reconcile object identity on reconnect, do not assume path/UUID alone sufficient. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-202",
+      "req_ids": [
+        "REQ-202"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "ContentResolver null or FileNotFoundException may indicate provider crash or unsupported mode rather than absence.",
+      "steps": [
+        "Separate unavailable/unsupported/unknown from confirmed absence; no destructive create/replace on ambiguous lookup."
+      ],
+      "expected": "Verify control: Separate unavailable/unsupported/unknown from confirmed absence; no destructive create/replace on ambiguous lookup. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-203",
+      "req_ids": [
+        "REQ-203"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Nonseekable descriptor and nontruncating writer",
+      "steps": [
+        "Require explicit stream/seek/truncate capabilities and fresh staging; verify exact output length and digest; no in-place destructive overwrite without proved semantics."
+      ],
+      "expected": "No in-place overwrite; stage verifies exact output or reject.",
+      "evidence": []
+    },
+    {
+      "id": "TST-204",
+      "req_ids": [
+        "REQ-204"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "OS memory enforcement or user stop can terminate work without cleanup callback.",
+      "steps": [
+        "Persist checkpoints and distinguish user stop from resumable system interruption; no auto destructive replay, bound buffers and record exit cause when available."
+      ],
+      "expected": "Verify control: Persist checkpoints and distinguish user stop from resumable system interruption; no auto destructive replay, bound buffers and record exit cause when available. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-205",
+      "req_ids": [
+        "REQ-205"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Provider advertised root/search/child flags do not establish full visibility or online availability.",
+      "steps": [
+        "Record scope, capability freshness and evidence; unavailable is distinct from empty, never infer completeness from provider flags."
+      ],
+      "expected": "Verify control: Record scope, capability freshness and evidence; unavailable is distinct from empty, never infer completeness from provider flags. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-206",
+      "req_ids": [
+        "REQ-206"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Cross-provider filename transformations can collapse distinct objects or create invalid target names.",
+      "steps": [
+        "Preserve original names, preview target-specific invalid/collision candidates, require explicit rename/skip, revalidate actual provider and no-replace semantics; do not infer identity from normalization."
+      ],
+      "expected": "Verify control: Preserve original names, preview target-specific invalid/collision candidates, require explicit rename/skip, revalidate actual provider and no-replace semantics; do not infer identity from normalization. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-207",
+      "req_ids": [
+        "REQ-207"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Target file-size limit, allocated space, quota and available bytes are separate constraints.",
+      "steps": [
+        "Use typed limits, preflight FAT32 maximum 4294967295 bytes when known, bound unknown-size stream, handle real write failures, retain original and do not auto-split."
+      ],
+      "expected": "Verify control: Use typed limits, preflight FAT32 maximum 4294967295 bytes when known, bound unknown-size stream, handle real write failures, retain original and do not auto-split. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-208",
+      "req_ids": [
+        "REQ-208"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "No-replace rename or lost session ACK without conditional delete",
+      "steps": [
+        "Distinguish native rename, copy-only and conditional move; lost session or ambiguous result requires reconciliation; no automatic destructive retry."
+      ],
+      "expected": "Reconcile uncertain outcome; no generic transactional claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-209",
+      "req_ids": [
+        "REQ-209"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Recursive directory operations can include aliases, cycles, new descendants and unobserved children.",
+      "steps": [
+        "Never follow links by default; bound traversal and validate ancestry where supported; incomplete enumeration blocks parent removal; journal per-object outcomes, no blanket rollback or recursive deletion after partial move."
+      ],
+      "expected": "Verify control: Never follow links by default; bound traversal and validate ancestry where supported; incomplete enumeration blocks parent removal; journal per-object outcomes, no blanket rollback or recursive deletion after partial move. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-210",
+      "req_ids": [
+        "REQ-210"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Archive entry name equality is distinct from safe destination path mapping; collisions can arise at directory prefixes.",
+      "steps": [
+        "Validate raw names, target-specific name restrictions, normalized collision candidates and ancestor identities; reject links and special objects by default; private stage and no-replace publication."
+      ],
+      "expected": "Verify control: Validate raw names, target-specific name restrictions, normalized collision candidates and ancestor identities; reject links and special objects by default; private stage and no-replace publication. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-211",
+      "req_ids": [
+        "REQ-211"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "A limit checked after archive metadata materialization cannot protect the parser itself.",
+      "steps": [
+        "Bound input, parser allocation, metadata, entry count, cumulative actual output and time before and during parsing; isolate worker; test parser-specific limits independently."
+      ],
+      "expected": "Verify control: Bound input, parser allocation, metadata, entry count, cumulative actual output and time before and during parsing; isolate worker; test parser-specific limits independently. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-212",
+      "req_ids": [
+        "REQ-212"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Archive format support is not equivalent to all codec, encryption, split, metadata and seek variants.",
+      "steps": [
+        "Use operation/format/method capability matrix; unsupported variants explicit; read-only RAR/ISO candidates and encrypted 7z writing deferred pending proof; no legacy encryption by default."
+      ],
+      "expected": "Verify control: Use operation/format/method capability matrix; unsupported variants explicit; read-only RAR/ISO candidates and encrypted 7z writing deferred pending proof; no legacy encryption by default. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-213",
+      "req_ids": [
+        "REQ-213"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "CRC success is not cryptographic authenticity; staging cleanup does not imply safe publication.",
+      "steps": [
+        "Separate parser integrity, authentication, content comparison, durable publication and cleanup/recovery; preserve archive and existing files; test cancellation, process death and disk-full."
+      ],
+      "expected": "Verify control: Separate parser integrity, authentication, content comparison, durable publication and cleanup/recovery; preserve archive and existing files; test cancellation, process death and disk-full. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-214",
+      "req_ids": [
+        "REQ-214"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Transport signing, encryption, authentication and authorization are separate negotiated properties.",
+      "steps": [
+        "Require verified host identity and policy-compliant dialect, signing and encryption where needed; FTPS control/data protection; refuse silent guest/plaintext fallback."
+      ],
+      "expected": "Verify control: Require verified host identity and policy-compliant dialect, signing and encryption where needed; FTPS control/data protection; refuse silent guest/plaintext fallback. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-215",
+      "req_ids": [
+        "REQ-215"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Discovery advertisements may disclose user/device identity without authenticating peers.",
+      "steps": [
+        "Minimize TXT/name data, bind discovery to active network and permission scope, pair independently, disable server/discovery when not requested."
+      ],
+      "expected": "Verify control: Minimize TXT/name data, bind discovery to active network and permission scope, pair independently, disable server/discovery when not requested. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-216",
+      "req_ids": [
+        "REQ-216"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "S3 HTTP 200 embedded error and DAV 207 partial failure",
+      "steps": [
+        "Parse bounded protocol response to completion, classify individual outcomes and reconcile exact version before retry; no delete source from status code alone."
+      ],
+      "expected": "Parse outcomes; no source delete based on status.",
+      "evidence": []
+    },
+    {
+      "id": "TST-217",
+      "req_ids": [
+        "REQ-217"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Remote upload URLs and session handles can act as credentials; confirmed ranges are distinct from locally sent bytes.",
+      "steps": [
+        "Redact URLs/handles, scoped encrypted persistence only if needed, verify account/version/expiry and server-confirmed offset; no cross-origin credential forwarding."
+      ],
+      "expected": "Verify control: Redact URLs/handles, scoped encrypted persistence only if needed, verify account/version/expiry and server-confirmed offset; no cross-origin credential forwarding. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-218",
+      "req_ids": [
+        "REQ-218"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Change-feed reset and page replay can corrupt sync if cursor is advanced independently of applied state.",
+      "steps": [
+        "Atomically persist per-scope applied local index and expected cursor; reject stale page, mark reset as incomplete until reconciled; do not interpret absence as deletion."
+      ],
+      "expected": "Verify control: Atomically persist per-scope applied local index and expected cursor; reject stale page, mark reset as incomplete until reconciled; do not interpret absence as deletion. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-219",
+      "req_ids": [
+        "REQ-219"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Cloud export, checksum schemes, scopes and throttling differ by provider.",
+      "steps": [
+        "Typed representation and integrity, least privilege, bounded retries and provider-specific quota/cost/consent; unsupported export or unavailable checksum must be explicit."
+      ],
+      "expected": "Verify control: Typed representation and integrity, least privilege, bounded retries and provider-specific quota/cost/consent; unsupported export or unavailable checksum must be explicit. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-220",
+      "req_ids": [
+        "REQ-220"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Authentic old ciphertext/manifest, no freshness anchor",
+      "steps": [
+        "Bind stable vault/object/version context and authenticated manifest; distinguish freshness from authenticity, define trusted state anchor and explicit rollback uncertainty on offline restore; do not promise rollback immunity."
+      ],
+      "expected": "Authenticity may pass; freshness uncertain; no destructive rollback.",
+      "evidence": []
+    },
+    {
+      "id": "TST-221",
+      "req_ids": [
+        "REQ-221"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Streaming encryption has final-segment and counter/key usage limits; a valid prefix is not a complete authenticated export.",
+      "steps": [
+        "Use maintained reviewed streaming primitive with checked limits; distinguish authentication errors from EOF, stage full export and validate completion before publishing; no custom crypto implementation."
+      ],
+      "expected": "Verify control: Use maintained reviewed streaming primitive with checked limits; distinguish authentication errors from EOF, stage full export and validate completion before publishing; no custom crypto implementation. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-222",
+      "req_ids": [
+        "REQ-222"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Recovery passphrase cost and untrusted KDF parameters can exhaust mobile resources.",
+      "steps": [
+        "Prefer high-entropy recovery secret or measured Argon2id profile; bounded validated parameters, salt, version and resource policy; no silent weaker fallback or hidden master key."
+      ],
+      "expected": "Verify control: Prefer high-entropy recovery secret or measured Argon2id profile; bounded validated parameters, salt, version and resource policy; no silent weaker fallback or hidden master key. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-223",
+      "req_ids": [
+        "REQ-223"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Screen and clipboard controls reduce exposure but do not prevent all observation or downstream copying.",
+      "steps": [
+        "Hide sensitive previews, prevent default clipboard secret export, scope sharing and redact diagnostics; test OEM screens, background snapshots and clipboard; state limitations."
+      ],
+      "expected": "Verify control: Hide sensitive previews, prevent default clipboard secret export, scope sharing and redact diagnostics; test OEM screens, background snapshots and clipboard; state limitations. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-224",
+      "req_ids": [
+        "REQ-224"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Artifact provenance and integrity verification do not establish absence of exploitable vulnerabilities or trustworthy bootstrap.",
+      "steps": [
+        "Pin full revisions, verify resolved hashes/signatures via independently trusted evidence, scan SBOM and actual artifact graph, isolate release signing and untrusted CI; no certification claim."
+      ],
+      "expected": "Verify control: Pin full revisions, verify resolved hashes/signatures via independently trusted evidence, scan SBOM and actual artifact graph, isolate release signing and untrusted CI; no certification claim. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-225",
+      "req_ids": [
+        "REQ-225"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Exported Android components and parsing workers are separate trust boundaries.",
+      "steps": [
+        "Default nonexported; explicit scoped grants and caller checks for intended shares/providers/server; isolate untrusted parsing, limit descriptors and resources, test negative intents and URI scope."
+      ],
+      "expected": "Verify control: Default nonexported; explicit scoped grants and caller checks for intended shares/providers/server; isolate untrusted parsing, limit descriptors and resources, test negative intents and URI scope. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-226",
+      "req_ids": [
+        "REQ-226"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "A read-only SQLite connection can still invoke application callbacks through an untrusted schema.",
+      "steps": [
+        "Use isolated staged read-only snapshot, disable trusted schema and unsafe extension/functions, restrict statements, time, size and result counts; verify actual Android driver support; do not open unknown DB with privileged callbacks."
+      ],
+      "expected": "Verify control: Use isolated staged read-only snapshot, disable trusted schema and unsafe extension/functions, restrict statements, time, size and result counts; verify actual Android driver support; do not open unknown DB with privileged callbacks. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-227",
+      "req_ids": [
+        "REQ-227"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Codec/container names and image dimensions do not establish device decode capability or bounded memory.",
+      "steps": [
+        "Probe device decoder and representation, bound pixel/frame/sample/seek resources, fail explicit on unsupported streams; compare software extensions only after license and resource review."
+      ],
+      "expected": "Verify control: Probe device decoder and representation, bound pixel/frame/sample/seek resources, fail explicit on unsupported streams; compare software extensions only after license and resource review. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-228",
+      "req_ids": [
+        "REQ-228"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Text decoding replacement can silently destroy original bytes during save.",
+      "steps": [
+        "Preserve BOM, encoding and EOL; report malformed/unmappable bytes, require explicit conversion and SafeCore staged save with exact version check; read-only binary fallback."
+      ],
+      "expected": "Verify control: Preserve BOM, encoding and EOL; report malformed/unmappable bytes, require explicit conversion and SafeCore staged save with exact version check; read-only binary fallback. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-229",
+      "req_ids": [
+        "REQ-229"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "APK signer lineage, current signer set and required split set are not a single package label.",
+      "steps": [
+        "Distinguish metadata from verified signature and publisher trust; inspect compatible split set and system-mediated session outcome; export is not app-data backup."
+      ],
+      "expected": "Verify control: Distinguish metadata from verified signature and publisher trust; inspect compatible split set and system-mediated session outcome; export is not app-data backup. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-230",
+      "req_ids": [
+        "REQ-230"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Untrusted repository configuration may execute helpers, filters or hooks even during ostensibly read-only Git commands.",
+      "steps": [
+        "Read-only isolated repository parser first, no automatic hooks, helpers, submodule fetch, external diff/filter or arbitrary shell; explicit trusted scope and mutation confirmation; test exact library behavior."
+      ],
+      "expected": "Verify control: Read-only isolated repository parser first, no automatic hooks, helpers, submodule fetch, external diff/filter or arbitrary shell; explicit trusted scope and mutation confirmation; test exact library behavior. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-231",
+      "req_ids": [
+        "REQ-231"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Debug/root bridge availability is not persistent authority across reboot or revocation.",
+      "steps": [
+        "Separate privileged optional provider from normal explorer, explicit per-session user authorization and capability checks; no privilege escalation, device access or unsupported policy bypass."
+      ],
+      "expected": "Verify control: Separate privileged optional provider from normal explorer, explicit per-session user authorization and capability checks; no privilege escalation, device access or unsupported policy bypass. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-232",
+      "req_ids": [
+        "REQ-232"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Incomplete new backup, only old snapshot recoverable",
+      "steps": [
+        "Separate snapshot creation, verification, retention preview and deletion; retain verified previous generation, independent recovery copy and staged restore; no automatic prune on incomplete backup."
+      ],
+      "expected": "No prune; prior verified recovery retained.",
+      "evidence": []
+    },
+    {
+      "id": "TST-233",
+      "req_ids": [
+        "REQ-233"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Partial scan or stale root and deletion over cap",
+      "steps": [
+        "Require complete authorized enumeration, fresh plan, exact scope and conditional mutation, verified recovery and explicit opt-in; absolute and fractional caps with manual review above threshold; no silent propagation."
+      ],
+      "expected": "No automatic deletion; fresh complete scoped review required.",
+      "evidence": []
+    },
+    {
+      "id": "TST-234",
+      "req_ids": [
+        "REQ-234"
+      ],
+      "phase": "WP-10",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Periodic scheduling and unique work do not guarantee precise time or exactly-once mutation.",
+      "steps": [
+        "Persist scoped run identity, rules version, constraints, missed-run and DST policy; revalidate at execution; bounded retries and no auto destructive replay."
+      ],
+      "expected": "Verify control: Persist scoped run identity, rules version, constraints, missed-run and DST policy; revalidate at execution; bounded retries and no auto destructive replay. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-235",
+      "req_ids": [
+        "REQ-235"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Performance metrics measured under different states or definitions cannot support valid comparisons.",
+      "steps": [
+        "Standardize physical device, build, compilation, thermal, workload and sampling; report PSS/RSS/USS/swap and CPU denominator, readiness and frame deadlines; retain failures and raw samples."
+      ],
+      "expected": "Verify control: Standardize physical device, build, compilation, thermal, workload and sampling; report PSS/RSS/USS/swap and CPU denominator, readiness and frame deadlines; retain failures and raw samples. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-236",
+      "req_ids": [
+        "REQ-236"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Download size, installed footprint and native alignment are different acceptance criteria.",
+      "steps": [
+        "Measure signed APK per ABI, device-target compressed download, full bundle and installed data separately; check all native transitive libraries and 4/16 KiB runtime."
+      ],
+      "expected": "Verify control: Measure signed APK per ABI, device-target compressed download, full bundle and installed data separately; check all native transitive libraries and 4/16 KiB runtime. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-237",
+      "req_ids": [
+        "REQ-237"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Optional intelligence may consume more model storage than expected from SDK download size.",
+      "steps": [
+        "Separate raw model bytes, compressed delivery, native runtime, installed storage, working RAM and energy; optional admission after measured benefit."
+      ],
+      "expected": "Verify control: Separate raw model bytes, compressed delivery, native runtime, installed storage, working RAM and energy; optional admission after measured benefit. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-238",
+      "req_ids": [
+        "REQ-238"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Local inference does not establish zero telemetry or perpetual offline availability.",
+      "steps": [
+        "Explicit consent for model download and privacy/terms review; no hidden telemetry or cloud fallback; normal search fallback."
+      ],
+      "expected": "Verify control: Explicit consent for model download and privacy/terms review; no hidden telemetry or cloud fallback; normal search fallback. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-239",
+      "req_ids": [
+        "REQ-239"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "OCR/similarity data may outlive grants or source versions and cannot authorize destruction.",
+      "steps": [
+        "Bind records to scope/version/model, purge on revoke, recheck before display; suggestions only, exact verification and separate user action for mutation."
+      ],
+      "expected": "Verify control: Bind records to scope/version/model, purge on revoke, recheck before display; suggestions only, exact verification and separate user action for mutation. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-240",
+      "req_ids": [
+        "REQ-240"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Competitor claims do not establish safe equivalence, performance or absence of features.",
+      "steps": [
+        "Claimed/inspected/unknown cells with sources; no inferred parity; later matched scenario tests."
+      ],
+      "expected": "Verify control: Claimed/inspected/unknown cells with sources; no inferred parity; later matched scenario tests. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-241",
+      "req_ids": [
+        "REQ-241"
+      ],
+      "phase": "WP-11",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Distribution channels may impose different signing, license, proprietary dependency and developer-registration requirements.",
+      "steps": [
+        "Before release choose channel and original license with owner; pin signing lineage/application ID, exact notices and reproducibility/registration; no store or account action."
+      ],
+      "expected": "Verify control: Before release choose channel and original license with owner; pin signing lineage/application ID, exact notices and reproducibility/registration; no store or account action. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-242",
+      "req_ids": [
+        "REQ-242"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "A root license or SPDX identifier does not establish compatible combined-work distribution rights.",
+      "steps": [
+        "Use exact file-level expressions, copyright and notices, transitive graph, exceptions and distribution scope; unknown license blocks import; do not relicense original project without authorization."
+      ],
+      "expected": "Verify control: Use exact file-level expressions, copyright and notices, transitive graph, exceptions and distribution scope; unknown license blocks import; do not relicense original project without authorization. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-243",
+      "req_ids": [
+        "REQ-243"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "Two paths/URIs alias one object; skip/cancel",
+      "steps": [
+        "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
+      ],
+      "expected": "Neither mutated; unknown identity blocks replacement.",
+      "evidence": []
+    },
+    {
+      "id": "TST-244",
+      "req_ids": [
+        "REQ-244"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "critical_fault",
+      "fixture": "EXTRA_LOADING then timeout before full listing",
+      "steps": [
+        "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion."
+      ],
+      "expected": "Incomplete visible; no inferred deletion or parent removal.",
+      "evidence": []
+    },
+    {
+      "id": "TST-245",
+      "req_ids": [
+        "REQ-245"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Uninstall and incompatible signing migration can remove access to app-private user data.",
+      "steps": [
+        "Explicit encrypted portable export and tested restore before migration/uninstall; no automatic secret backup or destructive replay; retain verified external copy."
+      ],
+      "expected": "Verify control: Explicit encrypted portable export and tested restore before migration/uninstall; no automatic secret backup or destructive replay; retain verified external copy. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-246",
+      "req_ids": [
+        "REQ-246"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Reported truncation and unreclaimed space require distinct evidence and diagnostics.",
+      "steps": [
+        "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty."
+      ],
+      "expected": "Verify control: Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-247",
+      "req_ids": [
+        "REQ-247"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Toolchain release note alone cannot establish exact artifact resolution; incubating APIs and R8 shrinker behavior require checks.",
+      "steps": [
+        "Compare documented AGP 9.5.3 to previous baseline, verify exact Maven artifacts and wrapper, Kotlin/Compose/KSP tuple and build; avoid incubating API reliance; no freeze until evidence."
+      ],
+      "expected": "Verify control: Compare documented AGP 9.5.3 to previous baseline, verify exact Maven artifacts and wrapper, Kotlin/Compose/KSP tuple and build; avoid incubating API reliance; no freeze until evidence. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-248",
+      "req_ids": [
+        "REQ-248"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "KGP, AGP, KSP and D8/R8 support tables do not imply a single newest fully compatible combination.",
+      "steps": [
+        "Test documented intersection profile first; keep newer AGP/Kotlin variants isolated; verify actual KGP resolution, compiler plugin match, metadata, KSP and minified build; do not freeze unsupported combination."
+      ],
+      "expected": "Verify control: Test documented intersection profile first; keep newer AGP/Kotlin variants isolated; verify actual KGP resolution, compiler plugin match, metadata, KSP and minified build; do not freeze unsupported combination. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-249",
+      "req_ids": [
+        "REQ-249"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Published distribution checksums and release asset metadata are expected identities, not verification of local bytes or Maven artifacts.",
+      "steps": [
+        "Verify actual ZIP, Wrapper JAR and resolved plugin/dependency bytes from trusted origins; no checksum generated from untrusted download as trust anchor; block adoption until exact build and advisory evidence."
+      ],
+      "expected": "Verify control: Verify actual ZIP, Wrapper JAR and resolved plugin/dependency bytes from trusted origins; no checksum generated from untrusted download as trust anchor; block adoption until exact build and advisory evidence. Unverified condition remains blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-250",
+      "req_ids": [
+        "REQ-250"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Small host JVM hashing samples use the same digest engine and do not rank languages or Android I/O.",
+      "steps": [
+        "Retain raw timing and matching reference digest, no native rewrite or buffer tuning based on this fixture; measure Android release build, allocation, throughput and JNI boundary before optimization."
+      ],
+      "expected": "Verify control: Retain raw timing and matching reference digest, no native rewrite or buffer tuning based on this fixture; measure Android release build, allocation, throughput and JNI boundary before optimization. Unverified condition remains blocked.",
+      "evidence": []
+    }
+  ]
+}

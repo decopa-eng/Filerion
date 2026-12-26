@@ -73,6 +73,11 @@
 | [Trial profiles](research/TOOLCHAIN-SPIKE-PROFILES.json) | Exact proposed test pins, expected checksums, no freeze |
 | [JVM digest probe](research/experiments/JVM-HASH-PROBE.md) | Compiled host fixture and raw timing evidence |
 | [R-20 synthesis intake](research/R-20-SYNTHESIS-INTAKE.md) | WP-02 open critical findings and feasibility backlog |
+| [Rev 2.0 draft](project/WORK-PLAN-REV2-DRAFT.md) | Priority, ownership and remaining feasibility |
+| [Requirements draft](product/requirements.json) | Stable REQ IDs and feature/finding trace |
+| [Tests draft](quality/tests.json) | Stable TST IDs, all not run |
+| [Finding traceability](project/finding-traceability.json) | 138 findings mapped, not resolved |
+| [Architecture draft](project/architecture-draft.json) | 25 logical components and compile DAG |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

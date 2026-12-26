@@ -1,0 +1,68 @@
+# Master work plan — rev 2.0 DRAFT (2026-12-26)
+
+Not accepted; rev 1.2 remains canonical. WP-02/R-20 in progress, baseline 818d0d88d4b8049cc6de82cff134c44fb37bc50b. Owner directives and brand preserved. 56 areas, 112 feature slices, 138 finding controls, 250 planned tests, 18 explicit critical fault tests. Initial traceability, not complete atomic decomposition or runtime acceptance.
+
+| Area | Priority | Phase | Logical component |
+|---|---|---|---|
+| FLR-01 File Explorer | MUST | WP-05 | explorer |
+| FLR-02 Storage Providers | MUST | WP-04 | storage |
+| FLR-03 SafeTransfer | MUST | WP-04 | safecore |
+| FLR-04 Task Manager | MUST | WP-04 | tasks |
+| FLR-05 Recovery | MUST | WP-04 | safecore |
+| FLR-06 SmartSearch | MUST | WP-05 | search |
+| FLR-07 Workspace | SHOULD | WP-05 | explorer |
+| FLR-08 Batch Operations | SHOULD | WP-06 | tools |
+| FLR-09 Collections | SHOULD | WP-05 | explorer |
+| FLR-10 Archive Manager | SHOULD | WP-06 | archives |
+| FLR-11 Network Explorer | SHOULD | WP-07 | network |
+| FLR-12 Network Discovery | SHOULD | WP-07 | network |
+| FLR-13 Cloud Manager | SHOULD | WP-09 | cloud |
+| FLR-14 Wireless Transfer | COULD | WP-07 | network |
+| FLR-15 File Server | COULD | WP-07 | network |
+| FLR-16 Remote Streaming | COULD | WP-07 | network |
+| FLR-17 Secure Vault | SHOULD | WP-08 | vault |
+| FLR-18 Identity & Permissions | MUST | WP-03 | policy |
+| FLR-19 Integrity Inspector | SHOULD | WP-06 | tools |
+| FLR-20 Privacy Manager | MUST | WP-03 | policy |
+| FLR-21 Credential Manager | MUST | WP-03 | policy |
+| FLR-22 Operation Journal | MUST | WP-04 | journal |
+| FLR-23 Storage Analyzer | SHOULD | WP-06 | search |
+| FLR-24 Duplicate Finder | SHOULD | WP-06 | search |
+| FLR-25 Similarity Engine | COULD | WP-06 | intelligence |
+| FLR-26 Smart Cleaner | SHOULD | WP-06 | tools |
+| FLR-27 Cache Manager | MUST | WP-03 | resources |
+| FLR-28 Image Viewer | SHOULD | WP-06 | preview |
+| FLR-29 Media Player | SHOULD | WP-06 | preview |
+| FLR-30 Document Viewer | SHOULD | WP-06 | preview |
+| FLR-31 Text & Code Editor | SHOULD | WP-06 | tools |
+| FLR-32 Binary Inspector | COULD | WP-10 | expert |
+| FLR-33 Database Viewer | COULD | WP-10 | expert |
+| FLR-34 Metadata Editor | COULD | WP-06 | tools |
+| FLR-35 APK Manager | COULD | WP-10 | expert |
+| FLR-36 Backup Engine | SHOULD | WP-08 | backup |
+| FLR-37 Sync Engine | SHOULD | WP-09 | sync |
+| FLR-38 Automation Engine | COULD | WP-10 | expert |
+| FLR-39 Root Explorer | DEFER | WP-10 | expert |
+| FLR-40 Git Explorer | COULD | WP-10 | expert |
+| CORE-01 Design System | MUST | WP-03 | design |
+| CORE-02 Navigation | MUST | WP-03 | navigation |
+| CORE-03 Storage Contracts | MUST | WP-03 | contracts |
+| CORE-04 Operation Contracts | MUST | WP-03 | contracts |
+| CORE-05 Security Policy | MUST | WP-03 | policy |
+| CORE-06 Permission Manager | MUST | WP-03 | policy |
+| CORE-07 Resource Manager | MUST | WP-03 | resources |
+| CORE-08 Task Scheduler | MUST | WP-03 | tasks |
+| CORE-09 Database Infrastructure | MUST | WP-03 | journal |
+| CORE-10 Settings & Preferences | MUST | WP-03 | settings |
+| CORE-11 Logging & Diagnostics | MUST | WP-03 | diagnostics |
+| CORE-12 Error Management | MUST | WP-03 | contracts |
+| CORE-13 Localization | MUST | WP-03 | design |
+| CORE-14 Capability Registry | MUST | WP-03 | contracts |
+| CORE-15 Migration Framework | MUST | WP-03 | settings |
+| CORE-16 Testing Infrastructure | MUST | WP-03 | quality |
+
+Delivery priorities: {"MUST":27,"SHOULD":18,"COULD":10,"DEFER":1}. Risk controls mandatory for any affected capability including optional/deferred. No feature ID deleted. Deferred: raw USB drivers, unqualified filesystems, NFS/SCP/DLNA, encrypted 7z writing, full Office editing, privileged bridge, generative AI, Android TV, unqualified native codecs. RAR writing not planned. Recommend defer plaintext FTP (previous optional candidate); reject SMB1, silent downgrade, hidden telemetry, arbitrary downloaded code, unauthorized access or automatic destructive AI. Optional OCR, similarity and network server after privacy/resource feasibility. Proposed technical choices only.
+
+25 logical components with acyclic compile DAG in [architecture draft](architecture-draft.json); versioned ports, private state, one mutation authority, no direct UI-to-adapter destructive call. WP-03 defines contracts/test harness, WP-13 reviews actual Foundation, WP-04 and downstream blocked until WP-13 accepted. Work-package DAG unchanged. Cross-phase controls may require earlier planning and later runtime qualification; review exact phase split before acceptance.
+
+P0 exact trusted Android build tuple, full Python validator, provider identity/conditional mutation, vault recovery/threat model and archive bounded parser. SDK/Gradle/Maven blocker remains; no WP-02 acceptance. P1 resource budgets, accessibility, remote/cloud state. 133 open findings (18 critical), 5 resolved planning only; 14 candidates zero adopted. No original license/channel/paid infrastructure/physical-test decision inferred. Use performance/security contracts; no measured product targets. Before canonical rev 2.0+: refine feature slices/overlapping controls, exact fixtures/OS/provider/format, full validator/regressions, provenance and actual build evidence, resolve or block affected scope. No product coding/release; second replan rev 3.0+ still required.

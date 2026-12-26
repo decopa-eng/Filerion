@@ -1,0 +1,593 @@
+{
+  "revision": 1,
+  "status": "draft_not_accepted",
+  "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
+  "modules": [
+    {
+      "id": "contracts",
+      "depends_on": [],
+      "status": "proposed"
+    },
+    {
+      "id": "design",
+      "depends_on": [],
+      "status": "proposed"
+    },
+    {
+      "id": "resources",
+      "depends_on": [
+        "contracts"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "diagnostics",
+      "depends_on": [
+        "contracts"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "settings",
+      "depends_on": [
+        "contracts"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "policy",
+      "depends_on": [
+        "contracts",
+        "settings",
+        "diagnostics"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "journal",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "diagnostics"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "storage",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "tasks",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "journal",
+        "policy"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "safecore",
+      "depends_on": [
+        "contracts",
+        "policy",
+        "journal",
+        "resources"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "navigation",
+      "depends_on": [
+        "contracts",
+        "design",
+        "policy"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "explorer",
+      "depends_on": [
+        "contracts",
+        "design",
+        "navigation",
+        "safecore",
+        "tasks"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "search",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "journal"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "archives",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "safecore"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "network",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "diagnostics"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "cloud",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "network",
+        "journal"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "vault",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "safecore"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "backup",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "journal",
+        "safecore",
+        "vault"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "sync",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "journal",
+        "safecore",
+        "backup"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "preview",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "tools",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "safecore"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "expert",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy",
+        "safecore"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "intelligence",
+      "depends_on": [
+        "contracts",
+        "resources",
+        "policy"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "quality",
+      "depends_on": [
+        "contracts"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "app",
+      "depends_on": [
+        "design",
+        "navigation",
+        "explorer",
+        "storage",
+        "tasks",
+        "search",
+        "archives",
+        "network",
+        "cloud",
+        "vault",
+        "backup",
+        "sync",
+        "preview",
+        "tools",
+        "expert",
+        "intelligence",
+        "settings",
+        "diagnostics"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "ownership": [
+    {
+      "area": "FLR-01",
+      "priority": "MUST",
+      "phase": "WP-05",
+      "component": "explorer"
+    },
+    {
+      "area": "FLR-02",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "storage"
+    },
+    {
+      "area": "FLR-03",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "safecore"
+    },
+    {
+      "area": "FLR-04",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "tasks"
+    },
+    {
+      "area": "FLR-05",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "safecore"
+    },
+    {
+      "area": "FLR-06",
+      "priority": "MUST",
+      "phase": "WP-05",
+      "component": "search"
+    },
+    {
+      "area": "FLR-07",
+      "priority": "SHOULD",
+      "phase": "WP-05",
+      "component": "explorer"
+    },
+    {
+      "area": "FLR-08",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools"
+    },
+    {
+      "area": "FLR-09",
+      "priority": "SHOULD",
+      "phase": "WP-05",
+      "component": "explorer"
+    },
+    {
+      "area": "FLR-10",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "archives"
+    },
+    {
+      "area": "FLR-11",
+      "priority": "SHOULD",
+      "phase": "WP-07",
+      "component": "network"
+    },
+    {
+      "area": "FLR-12",
+      "priority": "SHOULD",
+      "phase": "WP-07",
+      "component": "network"
+    },
+    {
+      "area": "FLR-13",
+      "priority": "SHOULD",
+      "phase": "WP-09",
+      "component": "cloud"
+    },
+    {
+      "area": "FLR-14",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network"
+    },
+    {
+      "area": "FLR-15",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network"
+    },
+    {
+      "area": "FLR-16",
+      "priority": "COULD",
+      "phase": "WP-07",
+      "component": "network"
+    },
+    {
+      "area": "FLR-17",
+      "priority": "SHOULD",
+      "phase": "WP-08",
+      "component": "vault"
+    },
+    {
+      "area": "FLR-18",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy"
+    },
+    {
+      "area": "FLR-19",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools"
+    },
+    {
+      "area": "FLR-20",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy"
+    },
+    {
+      "area": "FLR-21",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy"
+    },
+    {
+      "area": "FLR-22",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "journal"
+    },
+    {
+      "area": "FLR-23",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search"
+    },
+    {
+      "area": "FLR-24",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search"
+    },
+    {
+      "area": "FLR-25",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "intelligence"
+    },
+    {
+      "area": "FLR-26",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools"
+    },
+    {
+      "area": "FLR-27",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources"
+    },
+    {
+      "area": "FLR-28",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview"
+    },
+    {
+      "area": "FLR-29",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview"
+    },
+    {
+      "area": "FLR-30",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview"
+    },
+    {
+      "area": "FLR-31",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools"
+    },
+    {
+      "area": "FLR-32",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "FLR-33",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "FLR-34",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "tools"
+    },
+    {
+      "area": "FLR-35",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "FLR-36",
+      "priority": "SHOULD",
+      "phase": "WP-08",
+      "component": "backup"
+    },
+    {
+      "area": "FLR-37",
+      "priority": "SHOULD",
+      "phase": "WP-09",
+      "component": "sync"
+    },
+    {
+      "area": "FLR-38",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "FLR-39",
+      "priority": "DEFER",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "FLR-40",
+      "priority": "COULD",
+      "phase": "WP-10",
+      "component": "expert"
+    },
+    {
+      "area": "CORE-01",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design"
+    },
+    {
+      "area": "CORE-02",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "navigation"
+    },
+    {
+      "area": "CORE-03",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts"
+    },
+    {
+      "area": "CORE-04",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts"
+    },
+    {
+      "area": "CORE-05",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy"
+    },
+    {
+      "area": "CORE-06",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy"
+    },
+    {
+      "area": "CORE-07",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources"
+    },
+    {
+      "area": "CORE-08",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "tasks"
+    },
+    {
+      "area": "CORE-09",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "journal"
+    },
+    {
+      "area": "CORE-10",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings"
+    },
+    {
+      "area": "CORE-11",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "diagnostics"
+    },
+    {
+      "area": "CORE-12",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts"
+    },
+    {
+      "area": "CORE-13",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "design"
+    },
+    {
+      "area": "CORE-14",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "contracts"
+    },
+    {
+      "area": "CORE-15",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "settings"
+    },
+    {
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "quality"
+    }
+  ],
+  "rules": [
+    "Logical components, not forced Gradle modules. Compile consumer-to-dependency edges; runtime callbacks via explicit interfaces.",
+    "SafeCore exclusive user-file mutation orchestrator; raw adapter mutation ports private to composition, not exported to UI, AI or schedulers.",
+    "Policy owns authorization; journal owns intent not endpoint durability; resources own budgets; preview/parser and privileged bridge separate boundaries.",
+    "Composition root injects qualified provider ports; unavailable features disabled. Compatible private changes need no unrelated code edits, shared resource regressions required."
+  ]
+}

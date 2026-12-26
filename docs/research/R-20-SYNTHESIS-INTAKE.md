@@ -37,3 +37,6 @@ Status: started, not accepted. Discovery baseline parent f9bc23aa30643300891807b
 
 ## Next synthesis actions
 Produce stable REQ/TST IDs, status and traceability for all 56 areas and 138 findings, not just direct source links. Review duplicates/contradictions and negative evidence; rank MUST/SHOULD/COULD/DEFER/REJECT; phase ownership and resource budgets; verify license and scope blockers. Keep 5 resolved planning findings separate from runtime acceptance. Build/toolchain feasibility is currently blocked by environment (no configured Android SDK/Gradle; DNS failure; exact Maven unresolved); host-only tests are not a substitute. Owner original license, distribution/signing, costs, physical device access remain open; no paid infrastructure or release. WP-03 pending, WP-13 after accepted Foundation, WP-04 blocked. Plan rev 2.0+ not yet delivered. Same-agent review only. 
+
+## Synthesis draft
+[Rev 2.0 draft](../project/WORK-PLAN-REV2-DRAFT.md), [requirements](../product/requirements.json), [tests](../quality/tests.json), [finding map](../project/finding-traceability.json), [architecture](../project/architecture-draft.json). 250 draft requirements/tests (112 feature slices plus 138 risk controls), all tests not_run. Review granularity, exact fixtures, cross-phase ownership and build evidence before acceptance.
