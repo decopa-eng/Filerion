@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "checked": "2026-12-26",
   "status": "research_candidates_not_build_configuration",
   "artifact_verification": "isolated_android_build_passed_dependency_admission_pending",
@@ -112,7 +112,10 @@
     "SRC-363",
     "SRC-364",
     "SRC-365",
-    "SRC-366"
+    "SRC-366",
+    "SRC-368",
+    "SRC-369",
+    "SRC-370"
   ],
   "gate": "WP-02/R-20 must prove an actual supported artifact tuple and isolated Android compile/lint/minification before WP-03; no production code or dependency adoption on this record.",
   "observed_preflight": {
@@ -250,5 +253,89 @@
     "product_build": "not_run",
     "runtime": "not_run",
     "dependency_adoption": false
+  },
+  "observed_strict_replay": {
+    "run": "RUN-018",
+    "head": "be506ea2750668791566be4bba88169f6b0c2005",
+    "url": "https://github.com/decopa-eng/Filerion/actions/runs/51985770076",
+    "native": {
+      "native_inventory": [
+        {
+          "entry": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "bytes": 10096,
+          "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+          "compression": 0,
+          "elf_class": 2,
+          "machine": 183,
+          "load_alignments": [
+            16384,
+            16384,
+            16384
+          ],
+          "load_alignment_16k": true
+        },
+        {
+          "entry": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "bytes": 7252,
+          "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+          "compression": 0,
+          "elf_class": 1,
+          "machine": 40,
+          "load_alignments": [
+            16384,
+            16384,
+            16384
+          ],
+          "load_alignment_16k": true
+        },
+        {
+          "entry": "lib/x86/libandroidx.graphics.path.so",
+          "bytes": 9284,
+          "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af",
+          "compression": 0,
+          "elf_class": 1,
+          "machine": 3,
+          "load_alignments": [
+            16384,
+            16384,
+            16384
+          ],
+          "load_alignment_16k": true
+        },
+        {
+          "entry": "lib/x86_64/libandroidx.graphics.path.so",
+          "bytes": 10760,
+          "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+          "compression": 0,
+          "elf_class": 2,
+          "machine": 62,
+          "load_alignments": [
+            16384,
+            16384,
+            16384
+          ],
+          "load_alignment_16k": true
+        }
+      ],
+      "zipalign_exit": 0
+    },
+    "meta": {
+      "verification_metadata_sha256_observed": "a26e3f6526964d13a77eb471e5b13980717e3fe2d2bb948d48b598a63a00cbaa",
+      "component_count": 469,
+      "independently_trusted": false
+    },
+    "replay": {
+      "release_first": "00a240bcc8533ad711ab0ee52fd2f681948acccd1b1dd37188ba9454d073f3ad",
+      "release_replay": "00a240bcc8533ad711ab0ee52fd2f681948acccd1b1dd37188ba9454d073f3ad",
+      "byte_identical": true,
+      "payload_changed_entries": [],
+      "metadata_unchanged": true,
+      "same_environment_only": true
+    },
+    "components": 469,
+    "artifact_records": 778,
+    "inventory": "docs/research/experiments/ANDROID-BUILD-RUN-018-INVENTORY.json",
+    "dependency_adoption": false,
+    "runtime": "not_run"
   }
 }

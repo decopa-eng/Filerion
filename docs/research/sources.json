@@ -1,5 +1,5 @@
 {
-  "revision": 28,
+  "revision": 29,
   "sources": [
     {
       "id": "SRC-001",
@@ -7015,6 +7015,82 @@
       "checked": "2026-12-26",
       "revision": "3bfcabef18bf7da872367478bf78aaea9b2e6c4d",
       "limitation": "Planning only; no product tests."
+    },
+    {
+      "id": "SRC-368",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51985770076",
+      "type": "internal-experiment",
+      "status": "executed_android_build_replay",
+      "evidence_level": "E3",
+      "finding": "Four actual libandroidx.graphics.path.so ABI variants have 16384-byte LOAD alignments and APK zipalign -P16 passes. Clean same-run offline strict unsigned release replay byte-identical; 469 components, 778 artifact records, metadata unchanged.",
+      "topics": [
+        "R-21",
+        "R-15",
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "be506ea2750668791566be4bba88169f6b0c2005",
+      "limitation": "Same environment, first-use checksums, no runtime or independent dependency trust."
+    },
+    {
+      "id": "SRC-369",
+      "url": "https://google.github.io/osv.dev/post-v1-querybatch/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "OSV batch API accepts exact Maven package/version queries; paginated results must be followed per query.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Database coverage is incomplete; no absence-of-vulnerabilities claim."
+    },
+    {
+      "id": "SRC-370",
+      "url": "https://developer.android.com/jetpack/androidx/releases/graphics",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AndroidX graphics-path release history documents native components; observed resolved version 1.0.1 in spike.",
+      "topics": [
+        "R-21",
+        "R-15",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Release history and resolution not proof of exact AAR-to-APK binary origin."
+    },
+    {
+      "id": "SRC-371",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51985770094",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Tenth planning CI passed exact parent with 266 REQ/TST, 13+24 rejected mutations and clean tracked files.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "be506ea2750668791566be4bba88169f6b0c2005",
+      "limitation": "No product tests."
     }
   ]
 }

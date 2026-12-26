@@ -117,3 +117,6 @@
 
 ## LOG-037 — 2026-12-26
 - Parent 3bfcabef18bf7da872367478bf78aaea9b2e6c4d. RUN-016 exact build success recorded with 87 runtime resolution entries, 449 metadata components and APK hashes. RUN-017 planning success. SRC-362..367, FIND-140..142, REQ/TST-264..266. Fixed research Activity host integration; added ELF/ZIP inventory, observed checksum records and clean offline strict replay, no independent trust or runtime claim. 367 sources, 142 findings, 134 open (18 critical), 266 TST not_run. Both replans unchanged. New experiment pending.
+
+## LOG-038 — 2026-12-26
+- Parent be506ea2750668791566be4bba88169f6b0c2005. RUN-018 successful exact checkout native alignment and same-environment strict offline byte-identical replay, complete 469-component/778-artifact observed inventory saved. RUN-019 tenth planning CI pass. SRC-368..371; FIND-135..137 and 140..142 retain open state with new partial evidence. Added OSV batch advisory lead probe with pagination/fail-closed fixtures, public coordinates only, no paid infrastructure, product adoption or security clearance. Run pending. Both replans unchanged.
