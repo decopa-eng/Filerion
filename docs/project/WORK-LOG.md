@@ -99,3 +99,6 @@
 
 ## LOG-031 — 2026-12-26
 - Parent c2dbda256d2f4d69643d39a537704110ea5e1e5b. RUN-004/005 logs read, repeat SDK37 blocker and successful exact planning regression. Added separate stable SDK37 probe and workflow: existing runner license state only, closed stdin, no new license acceptance, exact API and package metadata, no application build. Removed evidence-only profile file from expensive preflight push trigger (manual main dispatch for pin changes). Actual SDK run pending. No gate/status/adoption changes; both replans preserved.
+
+## LOG-032 — 2026-12-26
+- Parent 4db57ae139a2f8f4af2cad52ecf38c288d326b8a. RUN-006/007/008 read. Detected SDK package-name false-negative: actual API37 packaging uses android-37.0 (upstream report inspected). Corrected both probes and SDK list parser, exact local package XML identity check, parser fixture. No installation attempted in RUN-006; no proof of platform absence. Corrected runner results pending; previous preflight observations of Gradle and POMs retained. No gate change.

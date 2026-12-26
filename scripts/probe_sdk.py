@@ -7,7 +7,7 @@ import re
 import subprocess
 from pathlib import Path
 
-PACKAGE = "platforms;android-37"
+PACKAGE = "platforms;android-37.0"
 
 
 def properties(path):
@@ -32,9 +32,9 @@ def stable_rows(output):
             section = stripped
         cells = [x.strip() for x in line.split("|")]
         if section in ("Installed packages:", "Available Packages:") and len(cells) >= 3:
-            if cells[0] == PACKAGE or cells[0].startswith("build-tools;37."):
+            if cells[0].startswith("platforms;android-37") or cells[0].startswith("build-tools;37."):
                 rows.append({"section": section, "path": cells[0], "version": cells[1],
-                             "description": cells[2]})
+                             "description": cells[2], "location": cells[3] if len(cells) >= 4 else None})
     return rows
 
 
@@ -56,6 +56,9 @@ def main():
     manager = root / "cmdline-tools/latest/bin/sdkmanager"
     if not manager.is_file():
         raise SystemExit("Runner SDK manager missing")
+    # Check parser against the decimal package and avoid matching preview/minor alternatives.
+    fixture = "Installed packages:\nplatforms;android-37.0 | 2 | Android SDK Platform 37.0 | platforms/android-37.0\nAvailable Packages:\nplatforms;android-37.1 | 1 | Android SDK Platform 37.1\nplatforms;android-37 | 1 | Legacy name\n"
+    assert [x["path"] for x in stable_rows(fixture)] == [PACKAGE, "platforms;android-37.1", "platforms;android-37"]
     before = license_fingerprint(root)
     print(json.dumps({"sdkmanager": str(manager.relative_to(root)),
                       "existing_license_files_count": len(before)}), flush=True)
@@ -65,7 +68,7 @@ def main():
     if result.returncode:
         print(result.stdout[-3000:], flush=True)
         raise SystemExit("SDK list failed")
-    platform = root / "platforms/android-37"
+    platform = root / "platforms/android-37.0"
     if not (platform / "android.jar").is_file():
         if not any(x["path"] == PACKAGE and x["section"] == "Available Packages:" for x in rows):
             raise SystemExit("Exact stable platform not listed")
@@ -81,6 +84,11 @@ def main():
     if license_fingerprint(root) != before:
         raise SystemExit("License state changed unexpectedly")
     props = properties(platform / "source.properties")
+    import xml.etree.ElementTree as ET
+    package = ET.parse(platform / "package.xml").getroot()
+    paths = [x.get("path") for x in package.iter() if x.tag.rsplit("}", 1)[-1] == "localPackage"]
+    if paths != [PACKAGE]:
+        raise SystemExit("Exact installed package identity not confirmed")
     jar = platform / "android.jar"
     if not jar.is_file() or props.get("AndroidVersion.ApiLevel") != "37" or props.get("AndroidVersion.CodeName", "REL") != "REL":
         raise SystemExit("Installed package not confirmed stable API 37")

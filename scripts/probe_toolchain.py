@@ -64,14 +64,14 @@ def main():
         raise ValueError("review changed TC-A pins before running")
     sdk = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
     java = os.environ.get("JAVA_HOME_21_X64")
-    sdk_platform = bool(sdk and (Path(sdk) / "platforms/android-37/android.jar").is_file())
+    sdk_platform = bool(sdk and (Path(sdk) / "platforms/android-37.0/android.jar").is_file())
     sdk_build_tools = bool(sdk and (Path(sdk) / "build-tools/36.0.0/aapt2").is_file())
-    print(json.dumps({"sdk_platform_37_present": sdk_platform,
+    print(json.dumps({"sdk_platform_37_0_present": sdk_platform,
                       "sdk_build_tools_36_present": sdk_build_tools,
                       "jdk21_path_present": bool(java and (Path(java) / "bin/java").is_file())}), flush=True)
     failures = []
     if not sdk_platform:
-        failures.append("compile SDK 37 not installed")
+        failures.append("compile SDK package android-37.0 not found")
     if not sdk_build_tools:
         failures.append("SDK Build Tools 36.0.0 not installed")
     with tempfile.TemporaryDirectory(prefix="filerion-tca-") as temp:
