@@ -43,3 +43,6 @@ Produce stable REQ/TST IDs, status and traceability for all 56 areas and 138 fin
 
 ## RUN-001 and artifact preflight handoff
 Exact-checkout Python/Node validation succeeded; see [planning CI](../quality/PLANNING-CI.md). Current registers: 351 sources, 138 findings (131 open, 18 critical open, 7 resolved planning). Earlier figures above are the discovery baseline. TC-A [preflight](experiments/TOOLCHAIN-PREFLIGHT.md) configured, execution not observed yet; actual Android build and dependency qualification remain required. All 250 TST records not_run. No change to either replan gate.
+
+## RUN-002 / RUN-003 follow-up
+TC-A partial preflight failed solely on missing installed SDK37; five official Maven POM coordinates, JDK21, Build Tools36 and Gradle distribution/wrapper checksums verified as scoped in [RUN-002](experiments/TOOLCHAIN-PREFLIGHT.md). RUN-003 exact planning checkout passed. 353 sources, 138 findings, 131 open, 18 critical. Next isolate SDK package availability/license state and trusted dependency/build feasibility; no product build or adoption. All 250 tests not_run.

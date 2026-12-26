@@ -1,8 +1,8 @@
 {
-  "revision": 1,
+  "revision": 2,
   "checked": "2026-12-26",
   "status": "research_candidates_not_build_configuration",
-  "artifact_verification": "not_run",
+  "artifact_verification": "partial_preflight_blocked_sdk37",
   "candidate_profiles": [
     {
       "id": "TC-A",
@@ -97,7 +97,65 @@
     "SRC-131",
     "SRC-134",
     "SRC-135",
-    "SRC-136"
+    "SRC-136",
+    "SRC-352"
   ],
-  "gate": "WP-02/R-20 must prove an actual supported artifact tuple and isolated Android compile/lint/minification before WP-03; no production code or dependency adoption on this record."
+  "gate": "WP-02/R-20 must prove an actual supported artifact tuple and isolated Android compile/lint/minification before WP-03; no production code or dependency adoption on this record.",
+  "observed_preflight": {
+    "run": "RUN-002",
+    "run_url": "https://github.com/decopa-eng/Filerion/actions/runs/51981702308",
+    "head": "9d1a0ec5c1ee482b22238317a06264daf3f31474",
+    "job": 160719437764,
+    "conclusion": "failure",
+    "profile": "TC-A",
+    "jdk": "Temurin 21.0.13.1+2",
+    "sdk_platform_37_present": false,
+    "sdk_build_tools_36_present": true,
+    "gradle_version": "9.5.1",
+    "gradle_revision": "fd78213f09782e62ca4957f9cfd3d90c6c3f1767",
+    "gradle_zip_verified": true,
+    "gradle_zip_sha256": "bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f",
+    "wrapper_generated_verified": true,
+    "wrapper_jar_sha256": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+    "poms": [
+      {
+        "coordinate": "com.android.tools.build:gradle:9.3.1",
+        "bytes": 9034,
+        "sha256_observed": "310b87ad50d932c7ce88a424e9828d460536a524a2f91c2b1656915183c426dd",
+        "origin": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.3.1/gradle-9.3.1.pom",
+        "trusted_artifact_verified": false
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+        "bytes": 10837,
+        "sha256_observed": "934dba7a977a17c008dac6c8670c8c86519a91cedb759b9a8f77040005e95dc5",
+        "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.20/kotlin-gradle-plugin-2.4.20.pom",
+        "trusted_artifact_verified": false
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+        "bytes": 4080,
+        "sha256_observed": "46d6bc1113bbee81d2d9f79fdaf47c2841e259ea8d594275607349318e0bc685",
+        "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/compose-compiler-gradle-plugin/2.4.20/compose-compiler-gradle-plugin-2.4.20.pom",
+        "trusted_artifact_verified": false
+      },
+      {
+        "coordinate": "androidx.compose:compose-bom:2026.09.00",
+        "bytes": 41126,
+        "sha256_observed": "74791c31313009659bd0bf09008bd514a163aa04452dd4cb82df2fb971c757c3",
+        "origin": "https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.09.00/compose-bom-2026.09.00.pom",
+        "trusted_artifact_verified": false
+      },
+      {
+        "coordinate": "com.google.devtools.ksp:symbol-processing-gradle-plugin:2.3.15",
+        "bytes": 1863,
+        "sha256_observed": "ac634ad08039ccd58d91e42b2434cc47d2c01bb668cbdc0fd47a8499544ed8ad",
+        "origin": "https://repo.maven.apache.org/maven2/com/google/devtools/ksp/symbol-processing-gradle-plugin/2.3.15/symbol-processing-gradle-plugin-2.3.15.pom",
+        "trusted_artifact_verified": false
+      }
+    ],
+    "failure": "compile SDK 37 not installed",
+    "product_build": "not_run",
+    "dependency_adoption": false
+  }
 }

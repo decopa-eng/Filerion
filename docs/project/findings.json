@@ -1,5 +1,5 @@
 {
-  "revision": 26,
+  "revision": 27,
   "findings": [
     {
       "id": "FIND-001",
@@ -675,9 +675,10 @@
       "feature": null,
       "research": "R-16",
       "status": "resolved_planning",
-      "resolution": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim.",
+      "resolution": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim. Second exact-checkout run (RUN-003) passed the same negative regressions.",
       "evidence": [
-        "SRC-350"
+        "SRC-350",
+        "SRC-353"
       ]
     },
     {
@@ -1039,9 +1040,10 @@
       "feature": null,
       "research": "R-16",
       "status": "resolved_planning",
-      "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim.",
+      "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement. Exact checkout validation now observed in RUN-001 (SRC-350): both baseline validators passed, Python 13 and Node 24 negative mutations rejected. Regressions retained; no runtime/product claim. Second exact-checkout run (RUN-003) passed the same negative regressions.",
       "evidence": [
-        "SRC-350"
+        "SRC-350",
+        "SRC-353"
       ]
     },
     {
@@ -1739,13 +1741,14 @@
       "feature": "CORE-16",
       "research": "R-21",
       "status": "open",
-      "resolution": "Compare documented AGP 9.5.3 to previous baseline, verify exact Maven artifacts and wrapper, Kotlin/Compose/KSP tuple and build; avoid incubating API reliance; no freeze until evidence.",
+      "resolution": "Compare documented AGP 9.5.3 to previous baseline, verify exact Maven artifacts and wrapper, Kotlin/Compose/KSP tuple and build; avoid incubating API reliance; no freeze until evidence. RUN-002 confirms Gradle ZIP/wrapper checksum and exact POM metadata; SDK37 absent, Android build and trusted dependency graph remain blocked.",
       "evidence": [
         "SRC-334",
         "SRC-335",
         "SRC-336",
         "SRC-131",
-        "SRC-134"
+        "SRC-134",
+        "SRC-352"
       ]
     },
     {
@@ -1755,7 +1758,7 @@
       "feature": "CORE-16",
       "research": "R-21",
       "status": "open",
-      "resolution": "Test documented intersection profile first; keep newer AGP/Kotlin variants isolated; verify actual KGP resolution, compiler plugin match, metadata, KSP and minified build; do not freeze unsupported combination.",
+      "resolution": "Test documented intersection profile first; keep newer AGP/Kotlin variants isolated; verify actual KGP resolution, compiler plugin match, metadata, KSP and minified build; do not freeze unsupported combination. RUN-002 confirms Gradle ZIP/wrapper checksum and exact POM metadata; SDK37 absent, Android build and trusted dependency graph remain blocked.",
       "evidence": [
         "SRC-338",
         "SRC-340",
@@ -1763,7 +1766,8 @@
         "SRC-342",
         "SRC-343",
         "SRC-010",
-        "SRC-131"
+        "SRC-131",
+        "SRC-352"
       ]
     },
     {
@@ -1773,14 +1777,15 @@
       "feature": "CORE-16",
       "research": "R-21",
       "status": "open",
-      "resolution": "Verify actual ZIP, Wrapper JAR and resolved plugin/dependency bytes from trusted origins; no checksum generated from untrusted download as trust anchor; block adoption until exact build and advisory evidence.",
+      "resolution": "Verify actual ZIP, Wrapper JAR and resolved plugin/dependency bytes from trusted origins; no checksum generated from untrusted download as trust anchor; block adoption until exact build and advisory evidence. RUN-002 confirms Gradle ZIP/wrapper checksum and exact POM metadata; SDK37 absent, Android build and trusted dependency graph remain blocked.",
       "evidence": [
         "SRC-341",
         "SRC-345",
         "SRC-346",
         "SRC-347",
         "SRC-348",
-        "SRC-260"
+        "SRC-260",
+        "SRC-352"
       ]
     },
     {

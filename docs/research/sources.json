@@ -1,5 +1,5 @@
 {
-  "revision": 25,
+  "revision": 26,
   "sources": [
     {
       "id": "SRC-001",
@@ -6715,6 +6715,43 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Recheck billing and visibility on future changes; no blanket authorization for paid infrastructure."
+    },
+    {
+      "id": "SRC-352",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51981702308",
+      "type": "internal-experiment",
+      "status": "executed_partial_preflight_blocked",
+      "evidence_level": "E3",
+      "finding": "TC-A exact checkout preflight: five official Maven POM coordinates retrieved, JDK21 and Build Tools36 present, Gradle9.5.1 distribution and generated wrapper JAR matched pinned expected SHA-256; platform android-37 absent, job failed as designed.",
+      "topics": [
+        "R-21",
+        "R-20",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "9d1a0ec5c1ee482b22238317a06264daf3f31474",
+      "limitation": "POM hashes observations only; no full binary/transitive integrity review, SDK installation, Android build, product qualification or dependency adoption."
+    },
+    {
+      "id": "SRC-353",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51981702385",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Second exact checkout planning CI success: 351 sources, 138 findings, 250 REQ/TST, Python13 and Node24 negative mutations rejected, all eight steps successful, clean tracked files.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "9d1a0ec5c1ee482b22238317a06264daf3f31474",
+      "limitation": "Planning registries only; zero product tests passed, no independent audit."
     }
   ]
 }
