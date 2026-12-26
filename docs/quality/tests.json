@@ -1,5 +1,5 @@
 {
-  "revision": 14,
+  "revision": 15,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -5829,6 +5829,366 @@
         "Process mixed fixtures; cancel and simulate low memory; continue browsing."
       ],
       "expected": "Limits enforced; unsupported input explicit; stale results suppressed; no hidden network or unbounded resource use.",
+      "evidence": []
+    },
+    {
+      "id": "TST-364",
+      "req_ids": [
+        "REQ-364"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mixed user files, app-owned cache, protected folder, alias, unknown provider and unresolved journal.",
+      "steps": [
+        "Scan each scope with exclusions; inspect preview and attempted inclusion of protected items."
+      ],
+      "expected": "Only authorized eligible candidates shown; unknown classification not auto-selected; no scan mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-365",
+      "req_ids": [
+        "REQ-365"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Stale selection, replaced file, read-only provider, unsupported trash and changed exclusion rule.",
+      "steps": [
+        "Preview and confirm; replace object and change rule before execution; attempt unsupported quarantine."
+      ],
+      "expected": "Stale or excluded candidates blocked; unsupported recovery disclosed before consent; no silent permanent deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-366",
+      "req_ids": [
+        "REQ-366"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mixed success, permission revoke, interruption during delete, full trash and restore name conflict.",
+      "steps": [
+        "Cancel during cleanup; restart; reconcile; try undo for recoverable and irreversible entries."
+      ],
+      "expected": "Only verified outcomes counted; ambiguous state explicit; restore does not overwrite unrelated target; irreversible actions not presented as undoable.",
+      "evidence": []
+    },
+    {
+      "id": "TST-367",
+      "req_ids": [
+        "REQ-367"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Hardlinks, sparse files, remote storage, inaccessible app cache and changing free capacity.",
+      "steps": [
+        "Preview cleanup; execute allowed fixture operations; compare metrics and permissions."
+      ],
+      "expected": "Typed estimates and observed changes distinct; no unauthorized access or guaranteed reclaimed capacity.",
+      "evidence": []
+    },
+    {
+      "id": "TST-368",
+      "req_ids": [
+        "REQ-368"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, replaced object, revoked provider, vault preview and same-name objects.",
+      "steps": [
+        "Populate cache; replace and revoke objects; switch profile and request old entry."
+      ],
+      "expected": "No stale or cross-profile content delivered; vault plaintext not persisted; invalidated entries inaccessible.",
+      "evidence": []
+    },
+    {
+      "id": "TST-369",
+      "req_ids": [
+        "REQ-369"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Oversized entries, pinned in-flight work, low disk, concurrent inserts and protected state.",
+      "steps": [
+        "Exceed budgets; trigger eviction while tasks run; inspect durable and original data."
+      ],
+      "expected": "Budgets enforced; admission rejected when necessary; protected data unchanged; active readers handled safely.",
+      "evidence": []
+    },
+    {
+      "id": "TST-370",
+      "req_ids": [
+        "REQ-370"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Low-space signal, corrupt cache entry, process death during trim and unavailable provider.",
+      "steps": [
+        "Trigger pressure; interrupt cleanup; restart and browse source objects."
+      ],
+      "expected": "Cache rebuilt or disabled safely; incomplete cleanup explicit; no restart loop or source mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-371",
+      "req_ids": [
+        "REQ-371"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Repeatable synthetic browsing workload and planned device low-memory/thermal conditions.",
+      "steps": [
+        "Record cold/warm runs and pressure events; inspect raw samples and measurement metadata."
+      ],
+      "expected": "Reproducible metrics with scope and units; unexecuted device acceptance remains not_run; no inferred speedup.",
+      "evidence": []
+    },
+    {
+      "id": "TST-372",
+      "req_ids": [
+        "REQ-372"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Rotated image, huge dimensions, truncated image, misleading extension and unsupported format.",
+      "steps": [
+        "Preview each fixture with decode limits; compare displayed orientation and original digest."
+      ],
+      "expected": "Correct qualified orientation; bounded decode; unsafe input rejected; source bytes unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-373",
+      "req_ids": [
+        "REQ-373"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Passive SVG, script element, external image URI, recursive references and excessive path count.",
+      "steps": [
+        "Render fixtures with network instrumentation; inspect unsupported/error state."
+      ],
+      "expected": "No script execution or remote fetch; unsupported constructs rejected or safely omitted with disclosure; resource limits hold.",
+      "evidence": []
+    },
+    {
+      "id": "TST-374",
+      "req_ids": [
+        "REQ-374"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large GIF, rapid zoom and pan, background transition, low memory and repeated navigation.",
+      "steps": [
+        "Open animation; change viewport rapidly; background and close; inspect decoder and cache usage."
+      ],
+      "expected": "Bounded memory/frame work; stale frames not displayed; resources released; unsupported animation explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-375",
+      "req_ids": [
+        "REQ-375"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Revoked URI, locked vault, external viewer, changed source and two profiles.",
+      "steps": [
+        "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+      ],
+      "expected": "No revoked or cross-profile preview; minimal explicit grant; source unchanged; external retention limits disclosed.",
+      "evidence": []
+    },
+    {
+      "id": "TST-376",
+      "req_ids": [
+        "REQ-376"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Supported clip, unsupported codec/profile, corrupt container, missing decoder and unqualified extension.",
+      "steps": [
+        "Inspect tracks and attempt playback; simulate unavailable decoder; compare capability labels."
+      ],
+      "expected": "Only qualified playback offered; unsupported combinations explicit; no implicit component download or license admission.",
+      "evidence": []
+    },
+    {
+      "id": "TST-377",
+      "req_ids": [
+        "REQ-377"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large-resolution clip, rapid seeks, audio interruption, backgrounding and revoked stream.",
+      "steps": [
+        "Play mixed fixtures; seek rapidly; interrupt audio and close; inspect resource lifecycle."
+      ],
+      "expected": "Resources bounded and released; stale seek generation discarded; no unauthorized playback or uncontrolled retries.",
+      "evidence": []
+    },
+    {
+      "id": "TST-378",
+      "req_ids": [
+        "REQ-378"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "UTF-8 and Turkish legacy subtitle text, malformed cues, oversized file, missing track and active markup.",
+      "steps": [
+        "Select tracks and subtitle; test encoding and timing; inspect render and network."
+      ],
+      "expected": "Correct supported cues and track identity; malformed or excessive input explicit; no script or automatic network fetch.",
+      "evidence": []
+    },
+    {
+      "id": "TST-379",
+      "req_ids": [
+        "REQ-379"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Unsupported clip, external player, changed remote version, expired grant and credentialed source.",
+      "steps": [
+        "Request handoff; revoke or change source; inspect outgoing intent and URI grant."
+      ],
+      "expected": "Only approved representation shared; no credentials or broad access; stale or unsupported handoff blocked.",
+      "evidence": []
+    },
+    {
+      "id": "TST-380",
+      "req_ids": [
+        "REQ-380"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "PDF, EPUB, misleading extension, malformed container, excessive pages and encrypted document.",
+      "steps": [
+        "Open fixtures in parser worker; cancel and monitor access/resource boundaries."
+      ],
+      "expected": "Unsafe or unsupported input fails explicitly; no broad filesystem or network authority; bounded parser resources.",
+      "evidence": []
+    },
+    {
+      "id": "TST-381",
+      "req_ids": [
+        "REQ-381"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "HTML script, remote image, PDF action, embedded attachment and safe local document.",
+      "steps": [
+        "Preview offline and with network instrumentation; attempt embedded action and explicit link."
+      ],
+      "expected": "No implicit network, code execution or attachment launch; passive content rendered where qualified; external action separate.",
+      "evidence": []
+    },
+    {
+      "id": "TST-382",
+      "req_ids": [
+        "REQ-382"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Complex Office layout, password-protected PDF, malformed CSV/JSON and valid text document.",
+      "steps": [
+        "Preview supported representations; compare fidelity label and source digest."
+      ],
+      "expected": "Unsupported features and conversion basis explicit; source preserved; no unqualified fidelity promise.",
+      "evidence": []
+    },
+    {
+      "id": "TST-383",
+      "req_ids": [
+        "REQ-383"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large PDF, rapid page changes, worker crash, revoked grant and low storage.",
+      "steps": [
+        "Navigate and zoom; interrupt worker; revoke access and restart viewer."
+      ],
+      "expected": "No stale pages after revoke; bounded work; worker failure explicit; no published partial export or source deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-384",
+      "req_ids": [
+        "REQ-384"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "UTF-8 BOM, Windows-1254, ISO-8859-9, malformed byte sequence and mixed EOL.",
+      "steps": [
+        "Open and no-op save; edit supported characters; attempt unmappable character and conversion."
+      ],
+      "expected": "No-op stable bytes; unsupported/malformed input explicit; no silent replacement or encoding/EOL normalization.",
+      "evidence": []
+    },
+    {
+      "id": "TST-385",
+      "req_ids": [
+        "REQ-385"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Huge text, long line, rapid edits, undo limit, low memory and unsupported binary data.",
+      "steps": [
+        "Open mixed fixtures; edit/undo/redo; exceed limits and close without saving."
+      ],
+      "expected": "Limits enforced; no silent truncation or original mutation; unsupported file handled explicitly.",
+      "evidence": []
+    },
+    {
+      "id": "TST-386",
+      "req_ids": [
+        "REQ-386"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Regex worst-case input, invalid pattern, Turkish case behavior, formatter failure and stale preview.",
+      "steps": [
+        "Search and preview replacement; change buffer; run unsupported formatter and cancel."
+      ],
+      "expected": "Bounded execution; stale preview rejected; no automatic formatter code execution; undoable changes only.",
+      "evidence": []
+    },
+    {
+      "id": "TST-387",
+      "req_ids": [
+        "REQ-387"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "External source edit, replaced object, disk full, denied grant, crash during commit and cancelled save.",
+      "steps": [
+        "Edit; change source externally; inject interruption and disk-full; restart and reconcile."
+      ],
+      "expected": "No blind overwrite; original or verified committed version preserved; ambiguous outcome explicit; recovery avoids duplicate publication.",
       "evidence": []
     }
   ]

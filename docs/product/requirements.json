@@ -1,5 +1,5 @@
 {
-  "revision": 31,
+  "revision": 32,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -18698,6 +18698,910 @@
         "status": "context_not_qualification"
       },
       "title": "Bounded similarity processing"
+    },
+    {
+      "id": "REQ-364",
+      "area": "FLR-26",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Classify candidates by explicit authorized scope and rule version; distinguish cache, temporary files and user content; default exclude protected folders, unresolved journals and vault objects.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-364"
+      ],
+      "precondition": "Mixed user files, app-owned cache, protected folder, alias, unknown provider and unresolved journal.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-045",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cleanup classification and scope"
+    },
+    {
+      "id": "REQ-365",
+      "area": "FLR-26",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind confirmation to exact selected objects, generations and supported trash/quarantine semantics; distinguish recoverable from irreversible actions; revalidate before commit.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-365"
+      ],
+      "precondition": "Stale selection, replaced file, read-only provider, unsupported trash and changed exclusion rule.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-045",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Confirmed cleanup and quarantine"
+    },
+    {
+      "id": "REQ-366",
+      "area": "FLR-26",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Record verified per-object outcomes and restore conflicts; cancel new work on request, preserve in-flight evidence, and never report irreversible deletion as undoable.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-366"
+      ],
+      "precondition": "Mixed success, permission revoke, interruption during delete, full trash and restore name conflict.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-045",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cleanup partial outcomes and undo"
+    },
+    {
+      "id": "REQ-367",
+      "area": "FLR-26",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Separate candidate logical bytes, verified removed bytes and observed capacity change; do not imply access to other apps' private caches or guarantee reclaimed space.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-367"
+      ],
+      "precondition": "Hardlinks, sparse files, remote storage, inaccessible app cache and changing free capacity.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-045",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Space savings and platform limits"
+    },
+    {
+      "id": "REQ-368",
+      "area": "FLR-27",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Key evictable cache entries by profile, provider, stable object/version and representation; exclude protected plaintext and prevent stale hits after revocation or replacement.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-368"
+      ],
+      "precondition": "Two profiles, replaced object, revoked provider, vault preview and same-name objects.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-103",
+          "SRC-105",
+          "SRC-109",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cache namespace and identity"
+    },
+    {
+      "id": "REQ-369",
+      "area": "FLR-27",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Enforce declared memory/disk budgets, entry limits and concurrent work; evict only app-owned eligible derivatives, not durable journals, credentials or original user files.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-369"
+      ],
+      "precondition": "Oversized entries, pinned in-flight work, low disk, concurrent inserts and protected state.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-103",
+          "SRC-105",
+          "SRC-109",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded cache eviction"
+    },
+    {
+      "id": "REQ-370",
+      "area": "FLR-27",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Respond to memory pressure and low storage with bounded trim/cancel and recoverable degradation; handle interrupted eviction and cache corruption without deleting source data.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-370"
+      ],
+      "precondition": "Low-space signal, corrupt cache entry, process death during trim and unavailable provider.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-103",
+          "SRC-105",
+          "SRC-109",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Low-resource degradation and cleanup"
+    },
+    {
+      "id": "REQ-371",
+      "area": "FLR-27",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "resources",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Evaluate cold/warm hit behavior with fixed workload, build/device profile, memory, CPU, I/O and latency denominators; report failures and thermal conditions; do not promote host measurements.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-10",
+        "R-11",
+        "R-15",
+        "R-16",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-371"
+      ],
+      "precondition": "Repeatable synthetic browsing workload and planned device low-memory/thermal conditions.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-103",
+          "SRC-105",
+          "SRC-109",
+          "SRC-168",
+          "SRC-169",
+          "SRC-172",
+          "SRC-289",
+          "SRC-290",
+          "SRC-291"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cache performance evidence"
+    },
+    {
+      "id": "REQ-372",
+      "area": "FLR-28",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Validate image signature, declared and actual dimensions, frame count and decode budgets; apply supported EXIF orientation without altering source; reject malformed or excessive input.",
+      "research": [
+        "R-01",
+        "R-10",
+        "R-11",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-372"
+      ],
+      "precondition": "Rotated image, huge dimensions, truncated image, misleading extension and unsupported format.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-017",
+          "SRC-021",
+          "SRC-105",
+          "SRC-270"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Image decoding bounds and orientation"
+    },
+    {
+      "id": "REQ-373",
+      "area": "FLR-28",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Allow only qualified passive SVG subset with bounded complexity; block scripts, external references, entity expansion and active navigation; never fetch remote resources implicitly.",
+      "research": [
+        "R-01",
+        "R-10",
+        "R-11",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-373"
+      ],
+      "precondition": "Passive SVG, script element, external image URI, recursive references and excessive path count.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-017",
+          "SRC-021",
+          "SRC-105",
+          "SRC-270"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Passive SVG rendering"
+    },
+    {
+      "id": "REQ-374",
+      "area": "FLR-28",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound animation frame scheduling, decoded buffers, zoom/tile requests and background processing; cancel stale work on navigation and release resources on close.",
+      "research": [
+        "R-01",
+        "R-10",
+        "R-11",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-374"
+      ],
+      "precondition": "Large GIF, rapid zoom and pan, background transition, low memory and repeated navigation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-017",
+          "SRC-021",
+          "SRC-105",
+          "SRC-270"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Animation and viewport resource control"
+    },
+    {
+      "id": "REQ-375",
+      "area": "FLR-28",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind thumbnails and previews to current authorization and representation; exclude vault plaintext persistence; grant external viewer only approved item and minimal duration.",
+      "research": [
+        "R-01",
+        "R-10",
+        "R-11",
+        "R-15"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-375"
+      ],
+      "precondition": "Revoked URI, locked vault, external viewer, changed source and two profiles.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-017",
+          "SRC-021",
+          "SRC-105",
+          "SRC-270"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Private preview and external handoff"
+    },
+    {
+      "id": "REQ-376",
+      "area": "FLR-29",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Probe actual container, codec, profile, track and decoder capability for the current device; distinguish hardware/software and licensed optional components; reject unsupported combinations without false compatibility claims.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-11",
+        "R-15",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-376"
+      ],
+      "precondition": "Supported clip, unsupported codec/profile, corrupt container, missing decoder and unqualified extension.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-053",
+          "SRC-083",
+          "SRC-173",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Device media capability matrix"
+    },
+    {
+      "id": "REQ-377",
+      "area": "FLR-29",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound buffers, decoder surfaces, frame dimensions, concurrent sessions and seek requests; release audio/video resources on close, revocation and lifecycle change.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-11",
+        "R-15",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-377"
+      ],
+      "precondition": "Large-resolution clip, rapid seeks, audio interruption, backgrounding and revoked stream.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-053",
+          "SRC-083",
+          "SRC-173",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded media playback lifecycle"
+    },
+    {
+      "id": "REQ-378",
+      "area": "FLR-29",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Parse qualified subtitle formats with bounded text/timing/encoding; expose selected audio/subtitle track and unsupported features; prevent active content or implicit remote subtitle retrieval.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-11",
+        "R-15",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-378"
+      ],
+      "precondition": "UTF-8 and Turkish legacy subtitle text, malformed cues, oversized file, missing track and active markup.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-053",
+          "SRC-083",
+          "SRC-173",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Subtitle and track semantics"
+    },
+    {
+      "id": "REQ-379",
+      "area": "FLR-29",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Offer explicitly approved minimal-scope external player handoff when internal playback unsupported; preserve object/version and remote seek semantics; no raw credential export.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-06",
+        "R-07",
+        "R-11",
+        "R-15",
+        "R-17"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-379"
+      ],
+      "precondition": "Unsupported clip, external player, changed remote version, expired grant and credentialed source.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-053",
+          "SRC-083",
+          "SRC-173",
+          "SRC-269"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "External player and remote representation"
+    },
+    {
+      "id": "REQ-380",
+      "area": "FLR-30",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Identify document type from bounded inspection and qualified parser capability; isolate untrusted document parsing with minimal grants and limits on input, pages, nesting and decompression.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-380"
+      ],
+      "precondition": "PDF, EPUB, misleading extension, malformed container, excessive pages and encrypted document.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-104",
+          "SRC-206",
+          "SRC-264"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Isolated document parser admission"
+    },
+    {
+      "id": "REQ-381",
+      "area": "FLR-30",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Disable active scripts, external fetches, embedded executable actions and automatic links for HTML/Markdown/EPUB/PDF preview; external navigation requires separate explicit action.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-381"
+      ],
+      "precondition": "HTML script, remote image, PDF action, embedded attachment and safe local document.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-104",
+          "SRC-206",
+          "SRC-264"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Passive rich document preview"
+    },
+    {
+      "id": "REQ-382",
+      "area": "FLR-30",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Distinguish original native document, extracted text, rendered pages and converted representation; disclose unsupported Office/EPUB features and passwords; never silently modify source.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-382"
+      ],
+      "precondition": "Complex Office layout, password-protected PDF, malformed CSV/JSON and valid text document.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-104",
+          "SRC-206",
+          "SRC-264"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Fidelity and representation disclosure"
+    },
+    {
+      "id": "REQ-383",
+      "area": "FLR-30",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "preview",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound page rasterization, zoom, text extraction and cached pages; use request generation and cancel worker on close/revoke; quarantine interrupted staging.",
+      "research": [
+        "R-04",
+        "R-05",
+        "R-11",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-383"
+      ],
+      "precondition": "Large PDF, rapid page changes, worker crash, revoked grant and low storage.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-104",
+          "SRC-206",
+          "SRC-264"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Document navigation and worker recovery"
+    },
+    {
+      "id": "REQ-384",
+      "area": "FLR-31",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Detect BOM and EOL without treating heuristic encoding as certainty; preserve supported UTF-8 and Turkish encodings, mixed EOL and original bytes on no-op save; require explicit lossy conversion consent.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-12"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-384"
+      ],
+      "precondition": "UTF-8 BOM, Windows-1254, ISO-8859-9, malformed byte sequence and mixed EOL.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-051",
+          "SRC-068",
+          "SRC-273",
+          "SRC-299"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Lossless text encoding roundtrip"
+    },
+    {
+      "id": "REQ-385",
+      "area": "FLR-31",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use bounded buffers, syntax processing, undo/redo and cancellation; select read-only or paged mode for oversized/unsupported files; keep original unaffected by cancelled edits.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-12"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-385"
+      ],
+      "precondition": "Huge text, long line, rapid edits, undo limit, low memory and unsupported binary data.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-051",
+          "SRC-068",
+          "SRC-273",
+          "SRC-299"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded editing and undo history"
+    },
+    {
+      "id": "REQ-386",
+      "area": "FLR-31",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Provide literal search by default, opt-in bounded regex and formatter capability; preview exact replacements/diff and require confirmation before buffer mutation; never execute downloaded scripts.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-12"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-386"
+      ],
+      "precondition": "Regex worst-case input, invalid pattern, Turkish case behavior, formatter failure and stale preview.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-051",
+          "SRC-068",
+          "SRC-273",
+          "SRC-299"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Search replace and formatter preview"
+    },
+    {
+      "id": "REQ-387",
+      "area": "FLR-31",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "tools",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Stage output with current source identity/version and encoding validation; verify complete bytes before conditional publication; reconcile interrupted save and protect original on conflict.",
+      "research": [
+        "R-02",
+        "R-03",
+        "R-04",
+        "R-11",
+        "R-12"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-387"
+      ],
+      "precondition": "External source edit, replaced object, disk full, denied grant, crash during commit and cancelled save.",
+      "failure_policy": "Fail closed on unauthorized scope, stale identity, invalid input, resource exhaustion or unsupported capability; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-051",
+          "SRC-068",
+          "SRC-273",
+          "SRC-299"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Conditional safe save and recovery"
     }
   ]
 }

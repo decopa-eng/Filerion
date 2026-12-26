@@ -86,3 +86,5 @@ FLR-20..25 refinement: REQ/TST-340..363, 363 proposed requirements/tests, all no
 RUN-060 UTP selected graph succeeded; 18 matches remain. 401 sources, 363 planned tests. Two-configuration Netty trial pending; no adoption or WP-02 acceptance.
 
 RUN-063 Netty trial failed before selection (unknown configuration); lazy exact-scope retry prepared. RUN-064 planning CI passed; 403 sources, 363 planned tests. No adoption or WP-02 acceptance.
+
+FLR-26..31 refinement: REQ/TST-364..387, 387 proposed requirements/tests, all not_run. RUN-066 planning CI passed on parent; RUN-065 lazy Netty experiment in progress at observation. No adoption or WP-02 acceptance.

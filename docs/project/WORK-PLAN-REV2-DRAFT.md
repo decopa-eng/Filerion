@@ -89,3 +89,5 @@ REQ/TST-316..327 refine Wireless Transfer, File Server and Remote Streaming (fou
 REQ/TST-328..339 refine Secure Vault, Identity & Permissions and Integrity Inspector (four slices each). 339 draft requirements/tests, all not_run; 196 feature slices and 143 finding controls. Authenticated transactions and portable recovery, bounded plaintext lifecycle, scope/profile authorization, digest evidence and manifest trust, comparison and verified split/merge. Earlier totals historical; no gate acceptance.
 
 REQ/TST-340..363 refine Privacy Manager, Credential Manager, Operation Journal, Storage Analyzer, Duplicate Finder and Similarity Engine (four slices each). 363 draft requirements/tests, all not_run; 220 feature slices and 143 finding controls. Earlier totals historical; no gate acceptance.
+
+REQ/TST-364..387 refine Smart Cleaner, Cache Manager, Image Viewer, Media Player, Document Viewer and Text & Code Editor (four slices each). 387 draft requirements/tests, all not_run; 244 feature slices and 143 finding controls. Earlier totals historical; no gate acceptance.
