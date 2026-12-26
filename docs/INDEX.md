@@ -18,6 +18,7 @@
 | [Open-source policy](project/OPEN-SOURCE-POLICY.md) | License-compliant adoption gate |
 | [Third-party register](project/third-party.json) | Candidate/adopted component provenance |
 | [Decision register](project/decisions.json) | Technical ADRs |
+| [Registry validator](../scripts/validate_project.py) | Offline JSON/ID/DAG and reference checks |
 | [Brand decision](brand/BRAND-IDENTITY.md) | Approved identity, original artwork |
 
 ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature areas), CORE (shared responsibilities), REQ (atomic requirement), R (research), SRC (source), FIND (finding), ADR (technical decision), WP (work package), TST (test), RUN (execution evidence), LOG (session). Allocate monotonic unique IDs within each family, never renumber; record supersedes/related IDs. Atomic requirements and test records are generated during research synthesis; no fake placeholder passing tests.

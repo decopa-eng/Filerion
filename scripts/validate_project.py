@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Validate canonical FILERION planning registries. Standard library only."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FILES = {
+    "wp": ("docs/project/work-packages.json", "packages"),
+    "r": ("docs/research/topics.json", "topics"),
+    "src": ("docs/research/sources.json", "sources"),
+    "find": ("docs/project/findings.json", "findings"),
+    "dep": ("docs/project/third-party.json", "components"),
+    "adr": ("docs/project/decisions.json", "decisions"),
+}
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def load(path, key):
+    rows = json.loads((ROOT / path).read_text(encoding="utf-8"))[key]
+    result = {row["id"]: row for row in rows}
+    require(len(result) == len(rows), f"Duplicate IDs: {path}")
+    return result
+
+def graph(rows):
+    visited, active = set(), set()
+    def walk(key):
+        require(key in rows, f"Unknown dependency: {key}")
+        require(key not in active, f"Dependency cycle: {key}")
+        if key in visited:
+            return
+        active.add(key)
+        for dep in rows[key]["depends_on"]:
+            walk(dep)
+        active.remove(key)
+        visited.add(key)
+    for key in rows:
+        walk(key)
+
+def main():
+    data = {name: load(*spec) for name, spec in FILES.items()}
+    for key in ("wp", "r"):
+        graph(data[key])
+    for row in data["src"].values():
+        require(set(row["topics"]) <= data["r"].keys(), row["id"])
+    for row in data["r"].values():
+        require(set(row["evidence"]) <= data["src"].keys(), row["id"])
+    for row in data["find"].values():
+        require(row["research"] in data["r"], row["id"])
+    for row in data["adr"].values():
+        require(set(row["sources"]) <= data["src"].keys(), row["id"])
+        require(set(row["research"]) <= data["r"].keys(), row["id"])
+    for row in data["dep"].values():
+        require(row["source"] in data["src"], row["id"])
+        if row["adopted"]:
+            fields = json.loads((ROOT / FILES["dep"][0]).read_text(encoding="utf-8"))["adoption_required_fields"]
+            require(all(row.get(k) is not None and row.get(k) != "" for k in fields), f"Incomplete adoption: {row['id']}")
+    require(set(data["r"]["R-20"]["depends_on"]) == data["r"].keys() - {"R-20"}, "R-20 must follow every discovery topic")
+    print("Planning registries valid:", {name: len(rows) for name, rows in data.items()})
+
+if __name__ == "__main__":
+    main()
