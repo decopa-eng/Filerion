@@ -164,3 +164,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Foundation source](../app/src/main/java/com/decopa/filerion/MainActivity.kt) — initial sample-only shell.
 - [Foundation contracts](../app/src/main/java/com/decopa/filerion/core/ReadAccess.kt) — scoped read authorization.
+
+- [First successful Foundation build](quality/FOUNDATION-BUILD-52016382903.json) — exact debug APK and 22 executed host unit tests.
