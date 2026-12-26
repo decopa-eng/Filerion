@@ -237,3 +237,6 @@
 
 ## LOG-077 — 2026-12-27
 - Parent bec3308df7847371ad690e9e0233d751c58fdc76. RUN-080 exact delta Guava trial success (52008172760, job 160804014491), 52 graphs/edges, zero unexpected delta, 65 callbacks, 136 selected coordinates, four selected/metadata advisory matches, identical APK/replay, all seven fixture groups passed (56 checks). RUN-081 planning exact parent success, 8/8 and 15/24/8 cases. SRC-416/417 indexed and 455 provenance records regenerated. Remaining selected advisory configuration map recorded, no further force. Experimental baseline only, no product adoption or device qualification. Both replans preserved. Actual new CI pending.
+
+## LOG-078 — 2026-12-27
+- Parent 2ec33c38035c6dbbc13790591c7a03dda6e4ca2a. RUN-083 planning CI exact 455-pair checkout passed 8/8 and 15/24/8 checks. SRC-418 indexed; all 455 provenance records regenerated. RUN-080 listener scope: four residual matches; exact six existing module trial adds aligned httpmime/bcutil. Fresh candidate POM/OSV checks, exact 52 selected snapshots and four target rows, callback coverage, zero observed residual/metadata/UTP matches and prior guards via exact reversible projection. Eight synthetic checks prepared; actual CI pending. No device runtime, license, independent trust, vendor support or adoption. Both replans preserved.

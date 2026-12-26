@@ -144,3 +144,5 @@ ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature are
 DEP = third-party candidate/adoption record. R-21 precedes R-20 synthesis by dependency, not numeric order.
  
 WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply execution order.
+
+- [UTP listener scoped trial](research/experiments/UTP-LISTENER-SCOPED-TRIAL.md) — exact six module candidate scope and zero-match acceptance.

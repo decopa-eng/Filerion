@@ -8,7 +8,7 @@ CONFIG = re.compile(r":unified-test-platform-[A-Za-z0-9_-]{1,150}")
 STAGES = {"1", "2", "3", "4", "5"}
 
 
-def summarize(rows, prior_rows, watched):
+def summarize(rows, prior_rows, watched, allow_empty_projection=False):
     if not rows or len(rows) > 2000:
         raise ValueError("Missing/excessive UTP observations")
     seen = set()
@@ -32,7 +32,7 @@ def summarize(rows, prior_rows, watched):
         families[name].update(v for v in values if v.startswith("io.netty:"))
     expected = [(r["stage_started"], r["configuration"], tuple(sorted(r["selected"])))
                 for r in prior_rows if CONFIG.fullmatch(r["configuration"])]
-    if not expected or Counter(projection) != Counter(expected):
+    if (not expected and not allow_empty_projection) or Counter(projection) != Counter(expected):
         raise ValueError("UTP watched projection drift")
     if not any(families.values()):
         raise ValueError("Missing Netty positive control")

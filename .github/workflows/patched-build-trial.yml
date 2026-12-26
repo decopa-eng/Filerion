@@ -10,6 +10,7 @@ on:
       - 'scripts/probe_utp_graph.py'
       - 'scripts/probe_guava_edge_evidence.py'
       - 'scripts/probe_guava_exact_delta.py'
+      - 'scripts/probe_utp_listener.py'
       - 'docs/research/experiments/guava-resolution-observer.init.gradle'
       - '.github/workflows/patched-build-trial.yml'
   workflow_dispatch:
@@ -42,7 +43,7 @@ jobs:
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
       - name: Run isolated constrained classpath build and class-source observation
-        run: python3 -B scripts/probe_patched_build.py --utp-guava-exact
+        run: python3 -B scripts/probe_patched_build.py --utp-listener
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --
