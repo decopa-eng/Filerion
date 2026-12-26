@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -5469,6 +5469,366 @@
         "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
       ],
       "expected": "Only complete verified byte sequence published; original parts/source preserved until authorized separate cleanup; no blind overwrite; failure explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-340",
+      "req_ids": [
+        "REQ-340"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic credentials and private paths in errors, nested URLs, malformed messages and crash diagnostics.",
+      "steps": [
+        "Trigger failures; inspect logs and exported preview; inject unknown structured fields and verify rejection/redaction."
+      ],
+      "expected": "No fixture secret or sensitive path persists in app-owned diagnostics; unknown fields omitted; external OS logging limits disclosed.",
+      "evidence": []
+    },
+    {
+      "id": "TST-341",
+      "req_ids": [
+        "REQ-341"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic backup with prohibited fields, old schema, partial restore and previously active task.",
+      "steps": [
+        "Inspect backup rules; restore valid and malformed fixtures; restart and inspect sessions."
+      ],
+      "expected": "Only permitted settings restored; prohibited data rejected or excluded; no automatic transfer, discovery or mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-342",
+      "req_ids": [
+        "REQ-342"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "History and preview caches, external clipboard, revoked grant, interrupted cache purge and source digest.",
+      "steps": [
+        "Disable history and preview; clear cache during interruption; inspect source bytes and residual state."
+      ],
+      "expected": "No new disabled derivatives; source bytes unchanged; incomplete cleanup explicit; OS/external retention limitations disclosed.",
+      "evidence": []
+    },
+    {
+      "id": "TST-343",
+      "req_ids": [
+        "REQ-343"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Offline device, denied analytics consent, optional model request, revoked consent and network instrumentation.",
+      "steps": [
+        "Exercise local features; reject optional download; consent then revoke; inspect network and queued events."
+      ],
+      "expected": "No optional network traffic before consent or after revocation; local operations remain available; no hidden telemetry.",
+      "evidence": []
+    },
+    {
+      "id": "TST-344",
+      "req_ids": [
+        "REQ-344"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two accounts, same host across protocols, invalidated key, expired token and removed account.",
+      "steps": [
+        "Authenticate each account; invalidate key; remove account; attempt reuse from another scope."
+      ],
+      "expected": "No cross-scope reuse; invalidation explicitly requires renewed authentication; remote content unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-345",
+      "req_ids": [
+        "REQ-345"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic trusted host, changed host key, malformed private key, wrong passphrase and unrelated profile.",
+      "steps": [
+        "Connect to trusted and changed hosts; import malformed/valid synthetic key; inspect diagnostics and backup."
+      ],
+      "expected": "Changed host blocks credential use until separately verified; invalid import rejected; secrets excluded; no global trust-all.",
+      "evidence": []
+    },
+    {
+      "id": "TST-346",
+      "req_ids": [
+        "REQ-346"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Expired token, simultaneous requests, revoked refresh grant, changed account and redirected endpoint.",
+      "steps": [
+        "Trigger parallel refresh; revoke during refresh; deliver stale successful response; attempt redirect."
+      ],
+      "expected": "No stale token installed; bounded refresh attempts; unauthorized redirect receives no credentials; revoked account remains disconnected.",
+      "evidence": []
+    },
+    {
+      "id": "TST-347",
+      "req_ids": [
+        "REQ-347"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Valid profile, embedded token, forged host fingerprint, unknown fields and oversized import.",
+      "steps": [
+        "Export profile; inspect content; import valid and malicious fixtures; observe connection attempts."
+      ],
+      "expected": "Secrets absent; malformed/prohibited fields rejected; import grants no authority; no automatic trust or connection.",
+      "evidence": []
+    },
+    {
+      "id": "TST-348",
+      "req_ids": [
+        "REQ-348"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic valid journal, duplicate ID, illegal transition, truncated record, schema mismatch and interrupted transaction.",
+      "steps": [
+        "Inject records and restart at each transition; attempt recovery with corrupted state."
+      ],
+      "expected": "Only legal verified transitions accepted; ambiguous or corrupt records quarantined; no blind endpoint mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-349",
+      "req_ids": [
+        "REQ-349"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Copy/move across providers, lost acknowledgement, replaced source, existing destination and disconnected endpoint.",
+      "steps": [
+        "Interrupt at staging, publication and source-removal boundaries; restart and reconcile both endpoints."
+      ],
+      "expected": "No duplicate commit or unsafe source deletion; ambiguous outcome explicit; no distributed atomicity claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-350",
+      "req_ids": [
+        "REQ-350"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Completed/failed/unresolved tasks, retention expiry, disk pressure and diagnostic export.",
+      "steps": [
+        "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+      ],
+      "expected": "Eligible history bounded; unresolved recovery evidence not silently deleted; blocked storage condition explicit; no secrets exported.",
+      "evidence": []
+    },
+    {
+      "id": "TST-351",
+      "req_ids": [
+        "REQ-351"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Host process interruption, injected write error, unexecuted device reboot and power-loss cases.",
+      "steps": [
+        "Execute host fixtures; attempt to promote results to device acceptance; inspect result labels."
+      ],
+      "expected": "Evidence scope accurate; unsupported promotion rejected; unresolved device durability tests remain not_run.",
+      "evidence": []
+    },
+    {
+      "id": "TST-352",
+      "req_ids": [
+        "REQ-352"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Sparse files, aliases, inaccessible directory, unknown allocation, large counters and remote quota.",
+      "steps": [
+        "Scan fixture and compare typed metrics; interrupt enumeration; inspect partial coverage."
+      ],
+      "expected": "No overflow or invented allocation; distinct units and provenance; unknown sizes not treated as zero; partial result explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-353",
+      "req_ids": [
+        "REQ-353"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Cycle via alias, hardlinks, nested directories, repeated provider pages and revoked grant.",
+      "steps": [
+        "Scan with depth/time/entry budget; inject loop and duplicate; revoke grant and resume."
+      ],
+      "expected": "Bounded termination; no unauthorized enumeration; known aliases deduplicated under stated basis; uncertain identity explicitly unknown.",
+      "evidence": []
+    },
+    {
+      "id": "TST-354",
+      "req_ids": [
+        "REQ-354"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Files with unknown timestamps, stale listing, same-path replacement and partial scan.",
+      "steps": [
+        "Filter and sort candidates; replace target; initiate cleanup from stale result."
+      ],
+      "expected": "Candidate list is review-only; stale/ambiguous object blocked; no automatic deletion or reclaimed-byte guarantee.",
+      "evidence": []
+    },
+    {
+      "id": "TST-355",
+      "req_ids": [
+        "REQ-355"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large synthetic tree, rapid refresh, low memory, cancellation and changed provider generation.",
+      "steps": [
+        "Start scan; refresh repeatedly; cancel; change objects and reopen results."
+      ],
+      "expected": "No stale generation updates or unbounded queue; resources within declared budget; completion only on verified scope.",
+      "evidence": []
+    },
+    {
+      "id": "TST-356",
+      "req_ids": [
+        "REQ-356"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Same-size distinct files, partial-hash collision fixture, equal content, changing source and denied read.",
+      "steps": [
+        "Run candidate filtering then full verification; mutate one item during read."
+      ],
+      "expected": "Only fully verified stable equal bytes classified exact; partial matches never authorize deletion; incomplete items explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-357",
+      "req_ids": [
+        "REQ-357"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Hardlinked files, separate equal files, sparse/reflink-like fixture and remote unknown allocation.",
+      "steps": [
+        "Compare identity groups and size estimates; inspect proposed cleanup summary."
+      ],
+      "expected": "Aliases not represented as independently reclaimable data; logical and possible allocated savings distinct; uncertainty disclosed.",
+      "evidence": []
+    },
+    {
+      "id": "TST-358",
+      "req_ids": [
+        "REQ-358"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Three verified duplicates, protected item, selected retained original, external replacement and stale confirmation.",
+      "steps": [
+        "Choose retention; attempt all-copy deletion; replace candidate after preview; revoke grant."
+      ],
+      "expected": "At least chosen verified retained object preserved under current evidence; stale/protected items blocked; no automatic deletion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-359",
+      "req_ids": [
+        "REQ-359"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large scan, changed file, revoked provider, cancelled hash and restarted process.",
+      "steps": [
+        "Cancel and resume; modify one member; revoke provider; inspect cached groups."
+      ],
+      "expected": "No stale group presented as verified; incomplete verification explicit; no cross-profile derivatives or destructive authorization.",
+      "evidence": []
+    },
+    {
+      "id": "TST-360",
+      "req_ids": [
+        "REQ-360"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Near-identical images, different images with similar score, exact duplicate and unsupported file.",
+      "steps": [
+        "Generate suggestions; change threshold; compare labels; attempt mutation directly from score."
+      ],
+      "expected": "Similarity never labeled exact without independent verification; review only; no score-driven destructive action.",
+      "evidence": []
+    },
+    {
+      "id": "TST-361",
+      "req_ids": [
+        "REQ-361"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Valid candidate model, modified hash, missing license, denied download and unsupported device capability.",
+      "steps": [
+        "Attempt admission with each fixture; deny consent; inspect network and local fallback."
+      ],
+      "expected": "Unqualified model blocked; no automatic download or cloud fallback; local non-model workflow remains available.",
+      "evidence": []
+    },
+    {
+      "id": "TST-362",
+      "req_ids": [
+        "REQ-362"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, changed file, revoked grant, model update and locked vault.",
+      "steps": [
+        "Index authorized fixtures; switch profile; revoke and update model; inspect derivative visibility."
+      ],
+      "expected": "No cross-profile or vault plaintext exposure; stale derivatives inaccessible; incomplete purge explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-363",
+      "req_ids": [
+        "REQ-363"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Oversized image, malformed media, slow model, low memory and rapid cancellation.",
+      "steps": [
+        "Process mixed fixtures; cancel and simulate low memory; continue browsing."
+      ],
+      "expected": "Limits enforced; unsupported input explicit; stale results suppressed; no hidden network or unbounded resource use.",
       "evidence": []
     }
   ]

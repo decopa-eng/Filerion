@@ -80,3 +80,5 @@ FLR-17/18/19 scope refinement: REQ/TST-328..339, 339 proposed requirements/tests
 RUN-054 expanded Lint trial passed; 18 residual selections remain in UTP. 397 sources, 339 planned tests. Netty family metadata screen prepared, no further force or WP-02 acceptance.
 
 RUN-058 Netty metadata screening passed; RUN-059 exact planning CI passed. 399 sources, 339 planned tests. Passive UTP selected graph observation prepared, no UTP override or WP-02 acceptance.
+
+FLR-20..25 refinement: REQ/TST-340..363, 363 proposed requirements/tests, all not_run. RUN-061 planning CI passed on parent; RUN-060 UTP graph experiment in progress at observation. No adoption or WP-02 acceptance.

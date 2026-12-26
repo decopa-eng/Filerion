@@ -1,5 +1,5 @@
 {
-  "revision": 28,
+  "revision": 29,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -17566,6 +17566,1086 @@
         "status": "context_not_qualification"
       },
       "title": "Split and merge integrity contract"
+    },
+    {
+      "id": "REQ-340",
+      "area": "FLR-20",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Redact secrets, private paths, URI query credentials and vault derivatives before diagnostic persistence or export; use allowlisted fields and explicit preview; exclude raw payloads by default.",
+      "research": [
+        "R-01",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-19"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-340"
+      ],
+      "precondition": "Synthetic credentials and private paths in errors, nested URLs, malformed messages and crash diagnostics.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-034",
+          "SRC-035",
+          "SRC-120",
+          "SRC-121",
+          "SRC-232",
+          "SRC-254",
+          "SRC-255",
+          "SRC-259",
+          "SRC-303",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Structured diagnostic redaction"
+    },
+    {
+      "id": "REQ-341",
+      "area": "FLR-20",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Exclude credentials, key material, vault plaintext, derivative caches and live journals from ordinary backup/device transfer; restore only validated approved settings without activating sessions or tasks.",
+      "research": [
+        "R-01",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-19"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-341"
+      ],
+      "precondition": "Synthetic backup with prohibited fields, old schema, partial restore and previously active task.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-034",
+          "SRC-035",
+          "SRC-120",
+          "SRC-121",
+          "SRC-232",
+          "SRC-254",
+          "SRC-255",
+          "SRC-259",
+          "SRC-303",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Backup and restore privacy boundary"
+    },
+    {
+      "id": "REQ-342",
+      "area": "FLR-20",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Expose separate history, clipboard, previews and cache controls with actual platform capability; clearing app-owned derivatives must not delete source files or claim secure erasure of external copies.",
+      "research": [
+        "R-01",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-19"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-342"
+      ],
+      "precondition": "History and preview caches, external clipboard, revoked grant, interrupted cache purge and source digest.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-034",
+          "SRC-035",
+          "SRC-120",
+          "SRC-121",
+          "SRC-232",
+          "SRC-254",
+          "SRC-255",
+          "SRC-259",
+          "SRC-303",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Privacy controls and cache deletion"
+    },
+    {
+      "id": "REQ-343",
+      "area": "FLR-20",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Default optional telemetry and model downloads off; require separate purpose-specific consent and clear disclosure of destination/data; deny silent cloud fallback and isolate revocation from required local operations.",
+      "research": [
+        "R-01",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-19"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-343"
+      ],
+      "precondition": "Offline device, denied analytics consent, optional model request, revoked consent and network instrumentation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-034",
+          "SRC-035",
+          "SRC-120",
+          "SRC-121",
+          "SRC-232",
+          "SRC-254",
+          "SRC-255",
+          "SRC-259",
+          "SRC-303",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Telemetry and network consent"
+    },
+    {
+      "id": "REQ-344",
+      "area": "FLR-21",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind encrypted credential records to exact profile, account, protocol and endpoint identity; invalidate authorization on revocation, key failure or account removal; never silently recreate missing secrets.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-344"
+      ],
+      "precondition": "Two accounts, same host across protocols, invalidated key, expired token and removed account.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-093",
+          "SRC-099",
+          "SRC-118",
+          "SRC-119",
+          "SRC-120",
+          "SRC-121",
+          "SRC-126",
+          "SRC-233",
+          "SRC-238",
+          "SRC-246",
+          "SRC-251",
+          "SRC-254",
+          "SRC-266",
+          "SRC-267",
+          "SRC-268"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Credential scope and lifecycle"
+    },
+    {
+      "id": "REQ-345",
+      "area": "FLR-21",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require verified SSH host identity before credential use; support explicit host-key change review and qualified key import; protect private keys and passphrases from logs, exports and ordinary backup.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-345"
+      ],
+      "precondition": "Synthetic trusted host, changed host key, malformed private key, wrong passphrase and unrelated profile.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-093",
+          "SRC-099",
+          "SRC-118",
+          "SRC-119",
+          "SRC-120",
+          "SRC-121",
+          "SRC-126",
+          "SRC-233",
+          "SRC-238",
+          "SRC-246",
+          "SRC-251",
+          "SRC-254",
+          "SRC-266",
+          "SRC-267",
+          "SRC-268"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "SSH trust and key handling"
+    },
+    {
+      "id": "REQ-346",
+      "area": "FLR-21",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Serialize refresh per account/session generation, bound retries and invalidate stale responses; never forward tokens to unverified redirect origins or persist transient session URLs by default.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-346"
+      ],
+      "precondition": "Expired token, simultaneous requests, revoked refresh grant, changed account and redirected endpoint.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-093",
+          "SRC-099",
+          "SRC-118",
+          "SRC-119",
+          "SRC-120",
+          "SRC-121",
+          "SRC-126",
+          "SRC-233",
+          "SRC-238",
+          "SRC-246",
+          "SRC-251",
+          "SRC-254",
+          "SRC-266",
+          "SRC-267",
+          "SRC-268"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Token refresh concurrency and revocation"
+    },
+    {
+      "id": "REQ-347",
+      "area": "FLR-21",
+      "priority": "MUST",
+      "phase": "WP-03",
+      "component": "policy",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Export only explicit nonsecret connection fields under versioned schema; import treats endpoints and trust references as unverified until independently authorized; no imported credential or automatic connection.",
+      "research": [
+        "R-05",
+        "R-07",
+        "R-08",
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-17",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-347"
+      ],
+      "precondition": "Valid profile, embedded token, forged host fingerprint, unknown fields and oversized import.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-006",
+          "SRC-093",
+          "SRC-099",
+          "SRC-118",
+          "SRC-119",
+          "SRC-120",
+          "SRC-121",
+          "SRC-126",
+          "SRC-233",
+          "SRC-238",
+          "SRC-246",
+          "SRC-251",
+          "SRC-254",
+          "SRC-266",
+          "SRC-267",
+          "SRC-268"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Sanitized connection profile portability"
+    },
+    {
+      "id": "REQ-348",
+      "area": "FLR-22",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Enforce versioned legal operation state transitions with immutable intent, unique operation identity and durable checkpoint evidence; reject corrupt or unsupported journal records before recovery.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-348"
+      ],
+      "precondition": "Synthetic valid journal, duplicate ID, illegal transition, truncated record, schema mismatch and interrupted transaction.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-121",
+          "SRC-122",
+          "SRC-124",
+          "SRC-127",
+          "SRC-128",
+          "SRC-137",
+          "SRC-141",
+          "SRC-217"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Durable journal transition validation"
+    },
+    {
+      "id": "REQ-349",
+      "area": "FLR-22",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Treat journal persistence and endpoint durability as separate evidence; reconcile current identities, acknowledged ranges and verified destination before retry, cleanup or source deletion.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-349"
+      ],
+      "precondition": "Copy/move across providers, lost acknowledgement, replaced source, existing destination and disconnected endpoint.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-121",
+          "SRC-122",
+          "SRC-124",
+          "SRC-127",
+          "SRC-128",
+          "SRC-137",
+          "SRC-141",
+          "SRC-217"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Reconcile interrupted cross-provider operations"
+    },
+    {
+      "id": "REQ-350",
+      "area": "FLR-22",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Apply bounded history retention only to terminal records eligible for cleanup; preserve unresolved recovery evidence and explicit protection; redact identifiers in diagnostics without altering recovery semantics.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-350"
+      ],
+      "precondition": "Completed/failed/unresolved tasks, retention expiry, disk pressure and diagnostic export.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-121",
+          "SRC-122",
+          "SRC-124",
+          "SRC-127",
+          "SRC-128",
+          "SRC-137",
+          "SRC-141",
+          "SRC-217"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded retention and unresolved journal preservation"
+    },
+    {
+      "id": "REQ-351",
+      "area": "FLR-22",
+      "priority": "MUST",
+      "phase": "WP-04",
+      "component": "journal",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Classify process kill, simulated I/O fault, actual storage failure, reboot and power-loss evidence separately; do not infer durability from host-model tests; require exact observed state and fixture provenance.",
+      "research": [
+        "R-01",
+        "R-04",
+        "R-05",
+        "R-07",
+        "R-09",
+        "R-13",
+        "R-15",
+        "R-16",
+        "R-18",
+        "R-20"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-351"
+      ],
+      "precondition": "Host process interruption, injected write error, unexecuted device reboot and power-loss cases.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-120",
+          "SRC-121",
+          "SRC-122",
+          "SRC-124",
+          "SRC-127",
+          "SRC-128",
+          "SRC-137",
+          "SRC-141",
+          "SRC-217"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Recovery fault evidence separation"
+    },
+    {
+      "id": "REQ-352",
+      "area": "FLR-23",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Report logical bytes, allocated bytes, free capacity and unknown coverage separately; validate units, avoid overflow and distinguish provider-reported from locally observed measurements.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-352"
+      ],
+      "precondition": "Sparse files, aliases, inaccessible directory, unknown allocation, large counters and remote quota.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-004",
+          "SRC-017",
+          "SRC-025",
+          "SRC-044",
+          "SRC-045",
+          "SRC-102",
+          "SRC-169",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172",
+          "SRC-204",
+          "SRC-212",
+          "SRC-215",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Typed size and coverage accounting"
+    },
+    {
+      "id": "REQ-353",
+      "area": "FLR-23",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use bounded traversal with stable identity and visited-set where supported; prevent loops and count aliases only according to documented accounting basis; cancel on revocation.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-353"
+      ],
+      "precondition": "Cycle via alias, hardlinks, nested directories, repeated provider pages and revoked grant.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-004",
+          "SRC-017",
+          "SRC-025",
+          "SRC-044",
+          "SRC-045",
+          "SRC-102",
+          "SRC-169",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172",
+          "SRC-204",
+          "SRC-212",
+          "SRC-215",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Directory traversal identity and budgets"
+    },
+    {
+      "id": "REQ-354",
+      "area": "FLR-23",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Present large/old-file candidates with current identity, timestamp semantics, size basis and incomplete coverage; require a separate SafeCore authorization before any mutation.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-354"
+      ],
+      "precondition": "Files with unknown timestamps, stale listing, same-path replacement and partial scan.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-004",
+          "SRC-017",
+          "SRC-025",
+          "SRC-044",
+          "SRC-045",
+          "SRC-102",
+          "SRC-169",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172",
+          "SRC-204",
+          "SRC-212",
+          "SRC-215",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Actionable large-file review without mutation"
+    },
+    {
+      "id": "REQ-355",
+      "area": "FLR-23",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bound concurrent scans, memory, I/O and result count; use generation-aware incremental updates, cancellable background work and explicit stale status after change.",
+      "research": [
+        "R-01",
+        "R-02",
+        "R-04",
+        "R-05",
+        "R-10",
+        "R-11",
+        "R-13",
+        "R-14",
+        "R-16",
+        "R-18"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-355"
+      ],
+      "precondition": "Large synthetic tree, rapid refresh, low memory, cancellation and changed provider generation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-004",
+          "SRC-017",
+          "SRC-025",
+          "SRC-044",
+          "SRC-045",
+          "SRC-102",
+          "SRC-169",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172",
+          "SRC-204",
+          "SRC-212",
+          "SRC-215",
+          "SRC-332"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Incremental scan and resource control"
+    },
+    {
+      "id": "REQ-356",
+      "area": "FLR-24",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Use size and optional partial digest only as filters; require full stable-content verification before classifying exact duplicates; distinguish incompatible versions and inaccessible data.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-356"
+      ],
+      "precondition": "Same-size distinct files, partial-hash collision fixture, equal content, changing source and denied read.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-043",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Exact duplicate candidate pipeline"
+    },
+    {
+      "id": "REQ-357",
+      "area": "FLR-24",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Distinguish independent files, hardlinks, shared extents and uncertain provider identity; do not promise reclaimed capacity from logical duplicate totals.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-357"
+      ],
+      "precondition": "Hardlinked files, separate equal files, sparse/reflink-like fixture and remote unknown allocation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-043",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Alias and reclaimability distinction"
+    },
+    {
+      "id": "REQ-358",
+      "area": "FLR-24",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Require user-selected retained object, current identity and full-content revalidation before separate conditional deletion; prevent deleting all copies from a group or protected items.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-358"
+      ],
+      "precondition": "Three verified duplicates, protected item, selected retained original, external replacement and stale confirmation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-043",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Protected original and deletion review"
+    },
+    {
+      "id": "REQ-359",
+      "area": "FLR-24",
+      "priority": "SHOULD",
+      "phase": "WP-06",
+      "component": "search",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind duplicate results to scan generation, provider and object version; invalidate groups on changes, cancellation or revocation; resume only from validated checkpoints.",
+      "research": [
+        "R-02",
+        "R-04",
+        "R-10",
+        "R-16"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-359"
+      ],
+      "precondition": "Large scan, changed file, revoked provider, cancelled hash and restarted process.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-043",
+          "SRC-170",
+          "SRC-171",
+          "SRC-172"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Cancellation and stale group invalidation"
+    },
+    {
+      "id": "REQ-360",
+      "area": "FLR-25",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "intelligence",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Label perceptual similarity as approximate ranking with model/algorithm version and scope; distinguish exact duplicates and avoid treating score threshold as deletion authority.",
+      "research": [
+        "R-10",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-360"
+      ],
+      "precondition": "Near-identical images, different images with similar score, exact duplicate and unsupported file.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-101",
+          "SRC-111",
+          "SRC-304",
+          "SRC-305",
+          "SRC-306",
+          "SRC-307",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Similarity score semantics and review"
+    },
+    {
+      "id": "REQ-361",
+      "area": "FLR-25",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "intelligence",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Admit optional on-device models only after explicit download consent, verified artifact hash, license and resource review; disable unsupported model and never silently use cloud inference.",
+      "research": [
+        "R-10",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-361"
+      ],
+      "precondition": "Valid candidate model, modified hash, missing license, denied download and unsupported device capability.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-101",
+          "SRC-111",
+          "SRC-304",
+          "SRC-305",
+          "SRC-306",
+          "SRC-307",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Optional model provenance and consent"
+    },
+    {
+      "id": "REQ-362",
+      "area": "FLR-25",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "intelligence",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Bind embeddings and thumbnails to profile, authorized object/version and model version; remove or hide stale derivatives after revocation, deletion or model replacement; exclude vault plaintext by default.",
+      "research": [
+        "R-10",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-362"
+      ],
+      "precondition": "Two profiles, changed file, revoked grant, model update and locked vault.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-101",
+          "SRC-111",
+          "SRC-304",
+          "SRC-305",
+          "SRC-306",
+          "SRC-307",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Scoped derivative lifecycle"
+    },
+    {
+      "id": "REQ-363",
+      "area": "FLR-25",
+      "priority": "COULD",
+      "phase": "WP-06",
+      "component": "intelligence",
+      "status": "proposed",
+      "kind": "feature_slice",
+      "behavior": "Limit decode dimensions, input bytes, concurrency, model memory and queue length; handle unsupported formats and cancellation without blocking ordinary browsing.",
+      "research": [
+        "R-10",
+        "R-15",
+        "R-16",
+        "R-17",
+        "R-19",
+        "R-21"
+      ],
+      "source_refs": [],
+      "finding_ids": [],
+      "test_ids": [
+        "TST-363"
+      ],
+      "precondition": "Oversized image, malformed media, slow model, low memory and rapid cancellation.",
+      "failure_policy": "Fail closed on unauthorized scope, stale or ambiguous evidence, unsupported capability or incomplete verification; preserve originals and report explicit blocked or partial outcome.",
+      "provenance": {
+        "direct_finding_evidence": "none_recorded",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-101",
+          "SRC-111",
+          "SRC-304",
+          "SRC-305",
+          "SRC-306",
+          "SRC-307",
+          "SRC-316"
+        ],
+        "status": "context_not_qualification"
+      },
+      "title": "Bounded similarity processing"
     }
   ]
 }
