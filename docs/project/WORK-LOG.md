@@ -177,3 +177,6 @@
 
 ## LOG-057 — 2026-12-26
 - Parent d8130877251665098948fb36a6f2a21c666b608e. RUN-051 planning CI success (51997869895, job 160770865970), 8/8 steps, 15/24/8 negative cases, ten free workflows. RUN-050 residual experiment in progress at observation; no inferred result or trial alteration. Added four atomic feature slices each for FLR-08/09/10 (REQ/TST-292..303), explicit negative/fault fixtures and expected outcomes. Existing 291 pairs and risk controls unchanged. 303 proposed pairs, all TST not_run; 393 sources, 135 open findings (18 critical). Next record RUN-050 actual result and continue replan; both gates preserved. Exact new checkout pending.
+
+## LOG-058 — 2026-12-26
+- Parent 85611740badd3e56d6ec1359c8f7f1ed80a4377d. RUN-052 planning CI success (51998148711, job 160771762315), 8/8 steps, 15/24/8 negative cases, ten free workflows. RUN-050 residual experiment remains in progress at observation; no inferred result or trial alteration. Added four atomic feature slices each for FLR-11/12/13 (REQ/TST-304..315), explicit peer/permission/identity, interruption, quota and privacy fixtures and expected outcomes. Existing 303 pairs and risk controls unchanged. 315 proposed pairs, all TST not_run; 393 sources, 135 open findings (18 critical). Next record actual RUN-050 result and continue replan; both gates preserved. Exact new checkout pending.

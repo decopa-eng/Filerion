@@ -1,5 +1,5 @@
 {
-  "revision": 10,
+  "revision": 11,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4929,6 +4929,186 @@
         "Attempt wrong password and corrupt archive; cancel valid extraction; inspect logs, task state and staging cleanup."
       ],
       "expected": "No plaintext publication on failure; secrets absent from logs/state; cleanup or unresolved private staging explicit; no legacy encryption fallback.",
+      "evidence": []
+    },
+    {
+      "id": "TST-304",
+      "req_ids": [
+        "REQ-304"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic SMB/SFTP/WebDAV peers, changed key/certificate, redirected host, reused address and foreign profile.",
+      "steps": [
+        "Connect to trusted endpoint; change identity or redirect; reconnect and inspect authentication attempts."
+      ],
+      "expected": "Credentials only sent after protocol-specific trust checks; identity changes block pending explicit verification; no cross-profile reuse.",
+      "evidence": []
+    },
+    {
+      "id": "TST-305",
+      "req_ids": [
+        "REQ-305"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large synthetic share, repeated page token, duplicate entry, changing directory, timeout and denied subtree.",
+      "steps": [
+        "Enumerate within budget; inject duplicate/repeated tokens and disconnect; refresh after changed generation."
+      ],
+      "expected": "Bounded termination; known identities deduplicated; incomplete listing explicitly marked; no inferred deletion or stale mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-306",
+      "req_ids": [
+        "REQ-306"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Remote staging support and unsupported provider, disconnect before/after commit, offset mismatch and externally replaced target.",
+      "steps": [
+        "Transfer; inject disconnect at commit boundaries; reconnect with stale offset and changed target; replay journal."
+      ],
+      "expected": "No blind resume or replacement; source retained until verified destination; uncertain commit remains unresolved, no duplicate publication.",
+      "evidence": []
+    },
+    {
+      "id": "TST-307",
+      "req_ids": [
+        "REQ-307"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, expired credentials, offline endpoint, active transfer, revoked session and repeated reconnect failures.",
+      "steps": [
+        "Revoke one profile during transfer; trigger retry exhaustion; inspect exported settings and diagnostic output."
+      ],
+      "expected": "Revoked session cannot start new operations; in-flight state reconciled; other profile isolated; resource limits enforced and no secret disclosure.",
+      "evidence": []
+    },
+    {
+      "id": "TST-308",
+      "req_ids": [
+        "REQ-308"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic LANs with overlapping addresses, permission denial, VPN change and delayed callback.",
+      "steps": [
+        "Start discovery after grant; switch network; deliver stale callback; revoke permission; inspect sockets and results."
+      ],
+      "expected": "No stale service shown as current; discovery stops on revoke; no scan or bind outside authorized interface.",
+      "evidence": []
+    },
+    {
+      "id": "TST-309",
+      "req_ids": [
+        "REQ-309"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Malformed and oversized TXT, duplicate names, spoofed address, invalid port and high-rate advertisements.",
+      "steps": [
+        "Feed records and burst traffic to discovery adapter; attempt connection to spoofed identity."
+      ],
+      "expected": "Parsing and storage stay bounded; invalid records rejected; separate peer authentication required before credentials or access.",
+      "evidence": []
+    },
+    {
+      "id": "TST-310",
+      "req_ids": [
+        "REQ-310"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Active and disabled service, interface switch, private profile name and stop/restart sequence.",
+      "steps": [
+        "Inspect synthetic advertisement; disable service or revoke grant; switch interface; capture withdrawal and stale records."
+      ],
+      "expected": "No sensitive metadata advertised; service lifetime and interface limited; stop releases resources; stale records do not authorize access.",
+      "evidence": []
+    },
+    {
+      "id": "TST-311",
+      "req_ids": [
+        "REQ-311"
+      ],
+      "phase": "WP-07",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two same-name services, changed endpoint after selection, expired record and denied permission.",
+      "steps": [
+        "Select one service; replace address and expire record before connection; attempt automatic reconnect."
+      ],
+      "expected": "No automatic trust or credential transfer; stale selection requires refresh and verification; no broad network expansion.",
+      "evidence": []
+    },
+    {
+      "id": "TST-312",
+      "req_ids": [
+        "REQ-312"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic OAuth responses, mismatched state/redirect, expired token, account switch and revoked grant.",
+      "steps": [
+        "Authenticate with valid and mismatched responses; switch account; revoke; inspect token handling and local cache visibility."
+      ],
+      "expected": "Invalid response rejected; tokens never logged/exported; account isolation holds; revoke hides derivatives and remote files unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-313",
+      "req_ids": [
+        "REQ-313"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two clients editing same object, stale version, unsupported conditional operation and ambiguous upload commit.",
+      "steps": [
+        "Preview update; edit remotely; submit stale change; disconnect at commit; reconcile before retry."
+      ],
+      "expected": "Conflict visible; original preserved unless verified conditional commit; unsupported semantics blocked or explicitly limited; no duplicate upload.",
+      "evidence": []
+    },
+    {
+      "id": "TST-314",
+      "req_ids": [
+        "REQ-314"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic 429/Retry-After, expired session, quota exhaustion, mismatched offset and user cancellation.",
+      "steps": [
+        "Upload; inject throttling, quota error and stale session; cancel and restart; inspect confirmed progress."
+      ],
+      "expected": "Retry/backoff bounded; no charge-triggering action; progress based on acknowledged data; resume only when verified, otherwise explicit restart or block.",
+      "evidence": []
+    },
+    {
+      "id": "TST-315",
+      "req_ids": [
+        "REQ-315"
+      ],
+      "phase": "WP-09",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Native file, cloud-native document, unsupported export, offline stale version, revoked grant and two profiles.",
+      "steps": [
+        "Pin and export supported representations; go offline; modify remotely; revoke and reconnect; inspect cached visibility."
+      ],
+      "expected": "Correct representation and version explicit; unsupported export blocked; revoked/cross-profile data inaccessible; no inferred checksum or silent stale overwrite.",
       "evidence": []
     }
   ]
