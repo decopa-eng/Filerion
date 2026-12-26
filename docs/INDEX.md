@@ -161,3 +161,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Current rev 2.0 bounded replan decision](project/RESEARCH-REPLAN-DECISION.md)
 - [Foundation execution](project/FOUNDATION-EXECUTION.md)
 - [R-20 planning closure](research/closures/R-20.md)
+
+- [Foundation source](../app/src/main/java/com/decopa/filerion/MainActivity.kt) — initial sample-only shell.
+- [Foundation contracts](../app/src/main/java/com/decopa/filerion/core/ReadAccess.kt) — scoped read authorization.

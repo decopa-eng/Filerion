@@ -255,3 +255,6 @@
 
 ## LOG-083 — 2026-12-27
 - Parent c9b13bf72b02a9385b0d61f2cf1ceac220889b4a. Owner correction FIL-DIR-005: stop unproductive research/unrealistic targets. Reviewed SRC-419/423/425/426 and 455 pairs/143 findings. Accepted bounded R-20/WP-02 synthesis and rev 2.0; open risks/tests retained at affected gates. Updated validator for explicit planning state and negative transition cases. WP-03 pending exact CI, next original Android shell and contracts. WP-13 unchanged; no adoption or product passes. No repeated experiment.
+
+## LOG-084 — 2026-12-27
+- Parent 006e54f1aed0bb16383119afe4e892ef24557d2a. Exact rev 2.0 planning CI 52013912924/job160822418690 passed 8/8, 15/26/8 negative cases. WP-03 starts; original Android shell, Trust Blue theme, sample-only navigation, pure read authorization contracts and eight unit tests authored. TC-A evaluated with platform Views to minimize optional runtime dependencies, JUnit test-only. New free CI debug build/unit/lint and APK metadata/hash checks; actual results pending. No storage/network/root permission or destructive API, release or dependency adoption. WP-13 pending, downstream blocked.

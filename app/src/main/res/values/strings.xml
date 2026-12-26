@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">FILERION</string>
+    <string name="tagline">ADVANCED FILE MANAGEMENT</string>
+    <string name="sample_notice">Development preview · sample files only</string>
+    <string name="home">Home</string>
+    <string name="folders">Sample workspace</string>
+    <string name="documents">Documents</string>
+    <string name="pictures">Pictures</string>
+    <string name="downloads">Downloads</string>
+    <string name="folder">Folder</string>
+    <string name="file">Sample file</string>
+    <string name="empty">This folder is empty.</string>
+    <string name="back">Back</string>
+    <string name="sample_file">Sample preview only. No device file was accessed.</string>
+    <string name="development">No storage permission requested. File operations will be enabled only after qualification.</string>
+    <string name="sample_document">Sample document.txt</string>
+    <string name="sample_picture">Sample image.jpg</string>
+</resources>

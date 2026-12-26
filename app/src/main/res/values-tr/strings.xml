@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">FILERION</string>
+    <string name="tagline">ADVANCED FILE MANAGEMENT</string>
+    <string name="sample_notice">Geliştirme önizlemesi · yalnızca örnek dosyalar</string>
+    <string name="home">Ana sayfa</string>
+    <string name="folders">Örnek çalışma alanı</string>
+    <string name="documents">Belgeler</string>
+    <string name="pictures">Resimler</string>
+    <string name="downloads">İndirilenler</string>
+    <string name="folder">Klasör</string>
+    <string name="file">Örnek dosya</string>
+    <string name="empty">Bu klasör boş.</string>
+    <string name="back">Geri</string>
+    <string name="sample_file">Yalnızca örnek önizleme. Cihazdaki hiçbir dosyaya erişilmedi.</string>
+    <string name="development">Depolama izni istenmedi. Dosya işlemleri doğrulama sonrasında etkinleştirilecek.</string>
+    <string name="sample_document">Örnek belge.txt</string>
+    <string name="sample_picture">Örnek resim.jpg</string>
+</resources>

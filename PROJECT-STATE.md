@@ -1,7 +1,7 @@
 # Project state — 2026-12-27
 
 ## CURRENT — supersedes historical entries below
-R-20/WP-02 accepted at bounded planning scope; canonical rev 2.0. 20/20 discovery topics accepted; all 21 research packages closed at planning scope. 426 sources, 143 findings (135 open, 18 critical), 455 planned tests, zero product passes, 14 optional candidates none adopted. WP-03 pending exact new checkout CI; next FND-01 original Android shell and FND-02 executable contracts. WP-13/G9 mandatory before WP-04. No global research blocker for separable downstream checks; no production acceptance, license clearance, trust or device proof. [Decision](docs/project/RESEARCH-REPLAN-DECISION.md) and [Foundation execution](docs/project/FOUNDATION-EXECUTION.md). FIL-DIR-005 prioritizes working software.
+R-20/WP-02 accepted at bounded planning scope; canonical rev 2.0. 20/20 discovery topics accepted; all 21 research packages closed at planning scope. 426 sources, 143 findings (135 open, 18 critical), 455 planned tests, zero product passes, 14 optional candidates none adopted. WP-03 in_progress: RUN-094 exact rev 2.0 CI passed (52013912924, job 160822418690), 8/8 steps and 15/26/8 negative cases. FND-01 original Android shell and FND-02 initial executable contracts authored; actual build/unit tests pending. No product test statuses promoted. WP-13/G9 mandatory before WP-04. No global research blocker for separable downstream checks; no production acceptance, license clearance, trust or device proof. [Decision](docs/project/RESEARCH-REPLAN-DECISION.md) and [Foundation execution](docs/project/FOUNDATION-EXECUTION.md). FIL-DIR-005 prioritizes working software.
 
 ## Historical records (not current blockers)
 

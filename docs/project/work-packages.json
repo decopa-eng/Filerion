@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "packages": [
     {
       "id": "WP-00",
@@ -31,10 +31,11 @@
       "id": "WP-03",
       "title": "Foundation",
       "exit": "Architecture contracts, security threat model, design tokens/assets, SDK/CI decisions, test harness",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-02"
-      ]
+      ],
+      "start_record": "docs/project/FOUNDATION-EXECUTION.md"
     },
     {
       "id": "WP-13",

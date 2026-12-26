@@ -30,7 +30,7 @@ function validate(d){
  for(const id of ["explorer","archives","tools","expert","vault","backup","sync","intelligence","preview","search","tasks"])ck(!M.get(id)?.depends_on.some(k=>b.mutation.raw_adapter_ports.includes(k)),"raw adapter edge "+id);
  ck(same(W.get("WP-02").depends_on,["WP-01"])&&W.get("WP-03").depends_on.includes("WP-02")&&same(W.get("WP-13").depends_on,["WP-03"])&&W.get("WP-04").depends_on.includes("WP-13"),"replan edges");
  function anc(k,target){return W.get(k).depends_on.some(x=>x===target||anc(x,target))}for(let i=4;i<=12;i++)ck(anc("WP-"+String(i).padStart(2,"0"),"WP-13"),"gate bypass");
- ck(W.get("WP-01").status==="accepted"&&W.get("WP-02").status==="accepted"&&W.get("WP-02").acceptance_record==="docs/project/RESEARCH-REPLAN-DECISION.md"&&P.get("R-20").status==="accepted"&&P.get("R-20").closure_record==="docs/research/closures/R-20.md"&&W.get("WP-03").status==="pending"&&W.get("WP-13").status==="pending"&&[...W.values()].filter(x=>x.status==="accepted").length===3,"planning phase gate");
+ ck(W.get("WP-01").status==="accepted"&&W.get("WP-02").status==="accepted"&&W.get("WP-02").acceptance_record==="docs/project/RESEARCH-REPLAN-DECISION.md"&&P.get("R-20").status==="accepted"&&P.get("R-20").closure_record==="docs/research/closures/R-20.md"&&W.get("WP-03").status==="in_progress"&&W.get("WP-03").start_record==="docs/project/FOUNDATION-EXECUTION.md"&&W.get("WP-13").status==="pending"&&[...W.values()].filter(x=>x.status==="accepted").length===3,"planning phase gate");
  ck(same(P.get("R-20").depends_on,[...P.keys()].filter(k=>k!=="R-20"))&&[...P.values()].filter(x=>x.status==="accepted").length===21,"research gate");
  return {requirements:Q.size,tests:T.size,findings:F.size,areas:A.size,modules:M.size,critical:[...T.values()].filter(t=>t.kind==="critical_fault").length,context_only:[...Q.values()].filter(q=>!q.source_refs.length).length,topic_only:[...Q.values()].filter(q=>q.provenance.context_kind==="topic_only").length,product_tests_passed:0};
 }
@@ -58,7 +58,7 @@ function negative(d){
  ["missing-wiring","composition wiring",x=>{const m=x.architecture.modules.find(m=>m.id==="app");m.depends_on=m.depends_on.filter(k=>k!=="safecore")}],
  ["raw-mutation-edge","raw adapter edge",x=>x.architecture.modules.find(m=>m.id==="explorer").depends_on.push("storage")],
  ["gate-bypass","replan edges",x=>{x.packages.packages.find(w=>w.id==="WP-04").depends_on=["WP-03"]}],
- ["premature-foundation","planning phase gate",x=>{x.packages.packages.find(w=>w.id==="WP-03").status="in_progress"}],
+ ["premature-foundation-acceptance","planning phase gate",x=>{x.packages.packages.find(w=>w.id==="WP-03").status="accepted"}],
  ["missing-test-text","test text",x=>{x.tests.tests[0].expected=""}],
  ["missing-replan-decision","planning phase gate",x=>{delete x.packages.packages.find(w=>w.id==="WP-02").acceptance_record}],
  ["unaccepted-research","planning phase gate",x=>{x.topics.topics.find(r=>r.id==="R-20").status="in_progress"}]

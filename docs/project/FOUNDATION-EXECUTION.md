@@ -1,6 +1,6 @@
 # WP-03 — practical Foundation execution
 
-Status: pending exact rev 2.0 checkout validation. Next work is code, not another survey.
+Status: in progress. Exact rev 2.0 planning CI passed (52013912924, job 160822418690), 8/8. FND-01/FND-02 initial source authored; actual build, lint and unit tests pending.
 
 | Task | Deliverable | Exit evidence |
 |---|---|---|
@@ -11,3 +11,6 @@ Status: pending exact rev 2.0 checkout validation. Next work is code, not anothe
 | FND-05 | Mandatory WP-13/G9 | Actual Foundation evidence and rev 3.0+ before WP-04 |
 
 Use existing free CI. Prefer original minimal platform code. No speculative upgrades or unrelated experiments. First useful APK is a development artifact, not release; device-only tests remain not_run if unavailable. No real deletion, root, account access, cloud transfer or publishing.
+
+## Initial implementation
+Original Kotlin platform Activity and native Views for first runnable development shell (no optional UI libraries, reversible choice; Compose remains a later qualified UI option). API29/37 TC-A evaluation, provisional application ID com.decopa.filerion, debug-only. Sample folders/files clearly labeled; no actual storage access, root, network, write/delete or broad permissions. Scoped read identity/grant contracts in separate Kotlin package; JUnit 4.13.2 test-only dependency, no production admission. Build script checks exact SDK/Gradle pins, builds debug APK, runs unit tests/lint and checks package/permissions. No release upload or publishing. Actual device launch remains not_run. FND-03/04 and G9 remain open.
