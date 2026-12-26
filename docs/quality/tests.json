@@ -1,5 +1,5 @@
 {
-  "revision": 12,
+  "revision": 13,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -5289,6 +5289,186 @@
         "Try discovery and playback without consent; approve one renderer; redirect or change network; inspect active sessions."
       ],
       "expected": "Unsupported or unqualified protocol remains disabled; no silent redirect or scope expansion; stop session when authorization changes.",
+      "evidence": []
+    },
+    {
+      "id": "TST-328",
+      "req_ids": [
+        "REQ-328"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic vault with deterministic fault injection, concurrent writes, interrupted transaction, repeated nonce candidate and key rotation.",
+      "steps": [
+        "Interrupt each transaction boundary; restart; attempt concurrent and repeated nonce allocations; verify authenticated manifest and committed objects."
+      ],
+      "expected": "No nonce reuse within a key scope; uncertain allocation fails closed or retires key under reviewed policy; no unauthenticated object or manifest published; originals preserved.",
+      "evidence": []
+    },
+    {
+      "id": "TST-329",
+      "req_ids": [
+        "REQ-329"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic device-bound key, independent recovery secret, corrupted/truncated export, older authenticated backup, unavailable original Keystore.",
+      "steps": [
+        "Create recovery export; verify on isolated fresh key environment; corrupt export; restore older version; request source removal."
+      ],
+      "expected": "Corrupt or unverified recovery blocks removal; fresh environment restores correct bytes with independent secret; authenticity distinct from freshness; no false rollback guarantee.",
+      "evidence": []
+    },
+    {
+      "id": "TST-330",
+      "req_ids": [
+        "REQ-330"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic vault contents, active preview/export, app lock, screen-off policy, interrupted process and external recipient.",
+      "steps": [
+        "Inspect app-owned staging and derivatives; lock during preview and export; restart; attempt stale handles and cross-profile access."
+      ],
+      "expected": "No new plaintext access after lock; app-owned plaintext staging removed or quarantined with explicit residual risk; already disclosed external bytes not claimed retractable; no secret diagnostics.",
+      "evidence": []
+    },
+    {
+      "id": "TST-331",
+      "req_ids": [
+        "REQ-331"
+      ],
+      "phase": "WP-08",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Supported and unknown versions, tampered header, excessive lengths, truncated chunks, failed migration and insufficient storage.",
+      "steps": [
+        "Open each fixture; attempt migration with injected failure; restore original after restart; compare full authenticated content."
+      ],
+      "expected": "Unknown/tampered or over-budget input rejected; no silent weaker algorithm fallback; interrupted migration preserves original; only verified new vault committed.",
+      "evidence": []
+    },
+    {
+      "id": "TST-332",
+      "req_ids": [
+        "REQ-332"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic URI grants, tree scope, read-only grant, replacement identity, concurrent revocation and stale queued task.",
+      "steps": [
+        "Request allowed/denied operations; revoke during listing and before commit; resume stale task; inspect actual state."
+      ],
+      "expected": "Only authorized scope and operation allowed; stale tasks blocked before new effects; committed or ambiguous outcomes accurately reconciled; no widening via alias.",
+      "evidence": []
+    },
+    {
+      "id": "TST-333",
+      "req_ids": [
+        "REQ-333"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic personal/work profiles, same names and URI-like IDs, locked private space, disabled profile and stale notifications.",
+      "steps": [
+        "Switch profile; lock private space; attempt stale notification and cached reference; restore availability."
+      ],
+      "expected": "No cross-profile metadata or content exposure; unavailable scope explicit; new authorization required where applicable; no automatic mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-334",
+      "req_ids": [
+        "REQ-334"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic biometric enrollment change, unavailable authenticator, expired authorization, invalidated key and recovery path.",
+      "steps": [
+        "Authenticate with supported method; change enrollment; expire authorization; attempt fallback and recovery."
+      ],
+      "expected": "No silent bypass or weaker fallback; protected operations blocked until valid authorization; key invalidation explicit; data preserved for qualified recovery.",
+      "evidence": []
+    },
+    {
+      "id": "TST-335",
+      "req_ids": [
+        "REQ-335"
+      ],
+      "phase": "WP-03",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Maliciously mismatched MIME, revoked URI, unrelated recipient, persistable grant denied and expired outgoing grant.",
+      "steps": [
+        "Open synthetic external URI; attempt unauthorized write and broad share; expire/revoke app-issued grant; inspect logged metadata."
+      ],
+      "expected": "Claims not treated as authority; only intended recipient and scope granted; revocation handled explicitly; no credential leakage or false guarantee of revoking copies.",
+      "evidence": []
+    },
+    {
+      "id": "TST-336",
+      "req_ids": [
+        "REQ-336"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic known digests, changing source, short read, malformed manifest, legacy algorithm and provider-only checksum.",
+      "steps": [
+        "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
+      ],
+      "expected": "Correct digest for stable bytes; changed/incomplete object not marked verified; evidence scope explicit; legacy digest not used as adversarial security proof.",
+      "evidence": []
+    },
+    {
+      "id": "TST-337",
+      "req_ids": [
+        "REQ-337"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Valid manifest, traversal, absolute path, aliases, duplicate names, unknown algorithm, altered manifest and oversized input.",
+      "steps": [
+        "Verify valid and malformed manifests; attempt outside-root target and conflicting entries; compare provenance labels."
+      ],
+      "expected": "No unauthorized reads; malformed/ambiguous entries rejected; content match separate from source authenticity; partial verification explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-338",
+      "req_ids": [
+        "REQ-338"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large binary/text files, different encodings, normalized Unicode, aliases, partial listing and concurrent modification.",
+      "steps": [
+        "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+      ],
+      "expected": "Comparison basis shown; exact and normalized equality distinct; partial or stale results never labeled complete/equal; resources bounded.",
+      "evidence": []
+    },
+    {
+      "id": "TST-339",
+      "req_ids": [
+        "REQ-339"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic file, missing/reordered/duplicate parts, corrupted chunk, low capacity and interrupted final commit.",
+      "steps": [
+        "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+      ],
+      "expected": "Only complete verified byte sequence published; original parts/source preserved until authorized separate cleanup; no blind overwrite; failure explicit.",
       "evidence": []
     }
   ]

@@ -74,3 +74,5 @@ FLR-11/12/13 scope refinement: REQ/TST-304..315, 315 proposed requirements/tests
 RUN-050 residual scope success; 18/19 selected, four Lint residuals and UTP selections identified. 395 sources, 315 planned tests. Expanded Lint-only trial pending; no adoption or gate acceptance.
 
 FLR-14/15/16 scope refinement: REQ/TST-316..327, 327 proposed requirements/tests, all not_run. RUN-055 planning CI passed on parent; RUN-054 expanded Lint experiment in progress at observation. No adoption or WP-02 acceptance.
+
+FLR-17/18/19 scope refinement: REQ/TST-328..339, 339 proposed requirements/tests, all not_run. RUN-056 planning CI passed on parent; RUN-054 expanded Lint experiment in progress at observation. No adoption or WP-02 acceptance.
