@@ -1,5 +1,5 @@
 {
-  "revision": 46,
+  "revision": 47,
   "sources": [
     {
       "id": "SRC-001",
@@ -7712,6 +7712,42 @@
       ],
       "checked": "2026-12-26",
       "revision": "e6423d325faf0a01b4defedfd2c70d8353954f4e",
+      "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-406",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52003191924",
+      "type": "internal-experiment",
+      "status": "executed_guava_graph_comparator_failure",
+      "evidence_level": "E3",
+      "finding": "52 snapshots across 13 configurations, 136 selected coordinates, four selected and metadata OSV matches, APK/replay identical; Netty comparator rejected unrelated changes after pair exclusion. Five annotation module identities changed consistently across observed stages.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "73231a176bd95d21af41fddc9c3abffe23f213ca",
+      "limitation": "Failed acceptance; exact differences are observations, not proven vendor dependency causality, runtime, trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-407",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52003914005",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 411-pair planning checkout passed all eight steps.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "3930df831241e0c463d5581e956d264ed4e9d141",
       "limitation": "Planning only; no product qualification."
     }
   ]

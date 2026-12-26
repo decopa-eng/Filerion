@@ -213,3 +213,6 @@
 
 ## LOG-069 — 2026-12-26
 - Parent 73231a176bd95d21af41fddc9c3abffe23f213ca. RUN-069 planning CI success (52003191941, job 160788035156), 8/8 steps, 15/24/8 negative cases, ten free workflows. RUN-068 Guava trial in progress at observation; no inferred result or trial alteration. Added four feature slices each for FLR-32..37 (REQ/TST-388..411), explicit binary, SQLite, metadata, package, backup and sync fixtures and expected outcomes. Existing 387 pairs and critical/risk controls unchanged. 411 proposed pairs, all TST not_run; 405 sources, 135 open findings (18 critical). Both gates preserved. Exact new checkout pending.
+
+## LOG-070 — 2026-12-26
+- Parent 3930df831241e0c463d5581e956d264ed4e9d141. RUN-068 failed exact unrelated graph comparator despite four observed selected/metadata advisory matches and identical APK/replay. 52 snapshots, 136 selected coordinates; exact stable deltas across four stages, five annotation identities changed beyond intended pair. RUN-070 planning CI passed 8/8. SRC-406/407 indexed; 411 provenance records regenerated. Preserve RUN-065 last successful baseline and original comparator; prepared exact three-version POM/parent/module metadata investigation and OSV queries for five added coordinates, six parser fixtures. No causal inference, device runtime, adoption or gate transition. Both replans preserved; actual CI pending.
