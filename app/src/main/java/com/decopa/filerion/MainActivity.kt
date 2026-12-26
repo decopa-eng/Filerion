@@ -2,28 +2,54 @@ package com.decopa.filerion
 
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
+import android.text.TextUtils
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
-import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
+import android.widget.BaseAdapter
 import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import com.decopa.filerion.core.DirectoryEntry
+import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.DisplayLabel
+import com.decopa.filerion.core.ListingFailure
+import com.decopa.filerion.core.RequestEpoch
+import com.decopa.filerion.storage.SafRootReader
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.Future
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
-/** Foundation preview: immutable sample data, not a real storage provider. */
+/** Initial real, read-only root browser. No persisted tree grants or file mutations. */
 class MainActivity : Activity() {
     private val backgroundColor = Color.rgb(11, 21, 37)
-    private val surface = Color.rgb(21, 36, 58)
     private val foregroundColor = Color.rgb(239, 245, 255)
     private val muted = Color.rgb(167, 184, 207)
     private val accent = Color.rgb(118, 185, 255)
-    private var folder = 0
+    private val epoch = RequestEpoch()
+    private val worker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
+        ArrayBlockingQueue<Runnable>(1))
+    private var tree: Uri? = null
+    private var result: DirectoryResult? = null
+    private var loading = false
+    private var pickerOpen = false
+    private var message: Int? = null
+    private var active = false
+    private var signal: CancellationSignal? = null
+    private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
+
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
     private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
         TextView(this).apply {
@@ -32,126 +58,251 @@ class MainActivity : Activity() {
             setTextColor(color)
             if (bold) setTypeface(typeface, Typeface.BOLD)
         }
-    private fun panel() = GradientDrawable().apply {
-        setColor(surface)
-        cornerRadius = dp(14).toFloat()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        folder = savedInstanceState?.getInt("sample_folder")?.takeIf { it in 0..3 } ?: 0
         render()
     }
 
-    private fun goBack() {
-        if (folder == 0) finish() else {
-            folder = 0
+    override fun onResume() {
+        super.onResume()
+        active = true
+        if (tree != null && !pickerOpen) load() else render()
+    }
+
+    override fun onPause() {
+        active = false
+        cancelQuery()
+        result = null
+        render()
+        super.onPause()
+    }
+
+    private fun cancelQuery() {
+        epoch.invalidate()
+        task?.cancel(true)
+        // A cancelled provider may still finish late; its result cannot pass the epoch check.
+        val previous = signal
+        signal = null
+        task = null
+        worker.purge()
+        loading = false
+        if (previous != null) {
+            // Android cancellation can contact a remote provider. The bounded
+            // query worker is never replaced by an unbounded pool.
+            previous.cancel()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun pick() {
+        if (pickerOpen) return
+        cancelQuery()
+        tree = null
+        result = null
+        message = null
+        pickerOpen = true
+        try {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }, PICK_TREE)
+        } catch (_: ActivityNotFoundException) {
+            pickerOpen = false
+            message = R.string.picker_unavailable
+        } catch (_: SecurityException) {
+            pickerOpen = false
+            message = R.string.access_denied
+        }
+        render()
+    }
+
+    @Deprecated("Platform activity result bridge; no external runtime dependency")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode != PICK_TREE) return
+        pickerOpen = false
+        tree = null
+        result = null
+        if (resultCode == RESULT_OK) {
+            val uri = data?.data
+            val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
+            if (uri != null && readGranted) {
+                tree = uri
+                message = null
+            } else {
+                message = R.string.access_denied
+            }
+        } else {
+            message = R.string.picker_cancelled
+        }
+        if (active && tree != null) load() else render()
+    }
+
+    private fun load() {
+        val selected = tree ?: return
+        if (!active || loading || pickerOpen) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        result = null
+        message = null
+        render()
+        val reader = SafRootReader(applicationContext)
+        try {
+            task = worker.submit {
+                val listing = reader.list(selected, cancellation)
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tree != selected) return@runOnUiThread
+                    loading = false
+                    signal = null
+                    task = null
+                    result = listing
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.provider_unavailable
             render()
         }
     }
 
-    // Only Android 10–12L use this legacy callback; API 33+ uses the platform dispatcher.
+    private fun closeTree() {
+        cancelQuery()
+        tree = null
+        result = null
+        message = null
+        render()
+    }
+
     @SuppressLint("GestureBackNavigation")
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        if (Build.VERSION.SDK_INT < 33 && folder != 0) goBack()
+        if (Build.VERSION.SDK_INT < 33 && tree != null) closeTree()
         else super.onBackPressed()
     }
 
     private fun updateBackCallback() {
         removeBackCallback?.invoke()
         removeBackCallback = null
-        if (Build.VERSION.SDK_INT >= 33 && folder != 0) {
+        if (Build.VERSION.SDK_INT >= 33 && tree != null) {
             val dispatcher = onBackInvokedDispatcher
-            val callback = android.window.OnBackInvokedCallback { goBack() }
+            val callback = android.window.OnBackInvokedCallback { closeTree() }
             dispatcher.registerOnBackInvokedCallback(
-                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback
-            )
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback)
             removeBackCallback = { dispatcher.unregisterOnBackInvokedCallback(callback) }
         }
     }
 
     override fun onDestroy() {
+        active = false
+        cancelQuery()
+        worker.shutdownNow()
         removeBackCallback?.invoke()
         removeBackCallback = null
         super.onDestroy()
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("sample_folder", folder)
-        super.onSaveInstanceState(outState)
+    private fun failureText(reason: ListingFailure): Int = when (reason) {
+        ListingFailure.DENIED -> R.string.access_denied
+        ListingFailure.CANCELLED -> R.string.query_cancelled
+        ListingFailure.UNAVAILABLE -> R.string.provider_unavailable
+        ListingFailure.INVALID_PROVIDER_DATA -> R.string.provider_invalid
     }
 
     private fun render() {
-        val scroll = ScrollView(this).apply { setBackgroundColor(backgroundColor); isFillViewport = true }
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(20), dp(20), dp(20))
+            setBackgroundColor(backgroundColor)
+            setPadding(dp(16), dp(12), dp(16), dp(12))
         }
-        scroll.addView(column)
-        scroll.setOnApplyWindowInsetsListener { view, insets ->
+        column.setOnApplyWindowInsetsListener { view, insets ->
             if (Build.VERSION.SDK_INT >= 30) {
                 val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-                view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+                view.setPadding(bars.left + dp(16), bars.top + dp(12),
+                    bars.right + dp(16), bars.bottom + dp(12))
             } else {
                 @Suppress("DEPRECATION")
-                view.setPadding(insets.systemWindowInsetLeft, insets.systemWindowInsetTop,
-                    insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+                view.setPadding(insets.systemWindowInsetLeft + dp(16), insets.systemWindowInsetTop + dp(12),
+                    insets.systemWindowInsetRight + dp(16), insets.systemWindowInsetBottom + dp(12))
             }
             insets
         }
-        column.addView(text(getString(R.string.app_name), 32f, foregroundColor, true))
+        column.addView(text(getString(R.string.app_name), 28f, foregroundColor, true))
         column.addView(text(getString(R.string.tagline), 12f, accent, true))
-        column.addView(text(getString(R.string.sample_notice), 14f, muted).apply {
-            setPadding(0, dp(12), 0, dp(24))
+        column.addView(text(getString(R.string.read_only_notice), 14f, muted).apply {
+            setPadding(0, dp(8), 0, dp(8))
         })
-        val title = when (folder) {
-            1 -> R.string.documents
-            2 -> R.string.pictures
-            3 -> R.string.downloads
-            else -> R.string.folders
+        fun button(label: Int, enabled: Boolean = true, action: () -> Unit) = Button(this).apply {
+            text = getString(label)
+            isEnabled = enabled
+            setOnClickListener { action() }
         }
-        column.addView(text(getString(title), 23f, foregroundColor, true))
-        if (folder != 0) {
-            column.addView(Button(this).apply {
-                text = getString(R.string.back)
-                setOnClickListener { goBack() }
-            })
+        column.addView(button(R.string.select_folder, !pickerOpen) { pick() })
+        if (tree != null) {
+            val actions = LinearLayout(this)
+            actions.addView(button(R.string.refresh, !loading && active) { load() },
+                LinearLayout.LayoutParams(0, -2, 1f))
+            actions.addView(button(R.string.close_folder) { closeTree() },
+                LinearLayout.LayoutParams(0, -2, 1f))
+            column.addView(actions)
         }
-        fun row(label: Int, subtitle: Int, action: () -> Unit) {
-            val item = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                background = panel()
-                setPadding(dp(16), dp(12), dp(16), dp(12))
-                minimumHeight = dp(64)
-                isClickable = true
-                isFocusable = true
-                contentDescription = getString(label) + ", " + getString(subtitle)
-                setOnClickListener { action() }
-                addView(text(getString(label), 18f, foregroundColor, true).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
-                addView(text(getString(subtitle), 13f, muted).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
-            }
-            column.addView(item, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })
+        val listing = result
+        val status = when {
+            loading -> getString(R.string.loading)
+            message != null -> getString(requireNotNull(message))
+            listing is DirectoryResult.Failure -> getString(failureText(listing.reason))
+            listing is DirectoryResult.Entries && !listing.complete -> getString(R.string.partial_result, listing.entries.size)
+            listing is DirectoryResult.Entries && listing.entries.isEmpty() -> getString(R.string.empty)
+            listing is DirectoryResult.Entries -> getString(R.string.entry_count, listing.entries.size)
+            else -> getString(R.string.choose_prompt)
         }
-        fun preview() {
-            AlertDialog.Builder(this).setMessage(R.string.sample_file)
-                .setPositiveButton(android.R.string.ok, null).show()
-        }
-        when (folder) {
-            0 -> {
-                row(R.string.documents, R.string.folder) { folder = 1; render() }
-                row(R.string.pictures, R.string.folder) { folder = 2; render() }
-                row(R.string.downloads, R.string.folder) { folder = 3; render() }
-            }
-            1 -> row(R.string.sample_document, R.string.file) { preview() }
-            2 -> row(R.string.sample_picture, R.string.file) { preview() }
-            else -> column.addView(text(getString(R.string.empty), 16f, muted))
-        }
-        column.addView(text(getString(R.string.development), 14f, muted).apply {
-            setPadding(0, dp(24), 0, dp(16))
+        column.addView(text(status, 15f, muted).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            setPadding(0, dp(10), 0, dp(10))
         })
-        setContentView(scroll)
-        scroll.requestApplyInsets()
+        if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
+            column.addView(ListView(this).apply {
+                adapter = EntryAdapter(listing.entries)
+                dividerHeight = dp(1)
+                isClickable = false
+            }, LinearLayout.LayoutParams(-1, 0, 1f))
+        }
+        setContentView(column)
+        column.requestApplyInsets()
         updateBackCallback()
     }
+
+    private inner class EntryAdapter(private val entries: List<DirectoryEntry>) : BaseAdapter() {
+        override fun getCount() = entries.size
+        override fun getItem(position: Int) = entries[position]
+        override fun getItemId(position: Int) = position.toLong()
+        override fun areAllItemsEnabled() = false
+        override fun isEnabled(position: Int) = false
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
+            val row = convertView as? LinearLayout ?: LinearLayout(this@MainActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                minimumHeight = dp(56)
+                setPadding(dp(8), dp(8), dp(8), dp(8))
+                addView(text("", 17f, foregroundColor, true).apply {
+                    maxLines = 2
+                    ellipsize = TextUtils.TruncateAt.END
+                })
+                addView(text("", 13f, muted))
+            }
+            val entry = getItem(position)
+            val label = DisplayLabel.safe(entry.displayName)
+            (row.getChildAt(0) as TextView).text = label.ifBlank { getString(R.string.unknown_name) }
+            (row.getChildAt(1) as TextView).text = when {
+                entry.isDirectory -> getString(R.string.folder)
+                entry.sizeBytes != null -> getString(R.string.file_size,
+                    android.text.format.Formatter.formatFileSize(this@MainActivity, entry.sizeBytes))
+                else -> getString(R.string.unknown_size)
+            }
+            return row
+        }
+    }
+
+    companion object { private const val PICK_TREE = 101 }
 }

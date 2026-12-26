@@ -1,18 +1,23 @@
 <resources>
     <string name="app_name">FILERION</string>
     <string name="tagline">ADVANCED FILE MANAGEMENT</string>
-    <string name="sample_notice">Development preview · sample files only</string>
-    <string name="home">Home</string>
-    <string name="folders">Sample workspace</string>
-    <string name="documents">Documents</string>
-    <string name="pictures">Pictures</string>
-    <string name="downloads">Downloads</string>
-    <string name="folder">Folder</string>
-    <string name="file">Sample file</string>
+    <string name="read_only_notice">Read-only development preview · selected folder only</string>
+    <string name="select_folder">Select folder</string>
+    <string name="refresh">Refresh</string>
+    <string name="close_folder">Close folder</string>
+    <string name="loading">Loading folder…</string>
+    <string name="choose_prompt">Choose a folder using the Android file picker.</string>
+    <string name="picker_unavailable">The system folder picker is unavailable.</string>
+    <string name="picker_cancelled">No folder selected.</string>
+    <string name="access_denied">Read access unavailable. Select the folder again.</string>
+    <string name="query_cancelled">Listing cancelled.</string>
+    <string name="provider_unavailable">The folder provider is unavailable. Try refreshing.</string>
+    <string name="provider_invalid">The folder provider returned invalid data.</string>
+    <string name="partial_result">%1$d entries shown · listing may be incomplete (512-entry limit or provider loading).</string>
     <string name="empty">This folder is empty.</string>
-    <string name="back">Back</string>
-    <string name="sample_file">Sample preview only. No device file was accessed.</string>
-    <string name="development">No storage permission requested. File operations will be enabled only after qualification.</string>
-    <string name="sample_document">Sample document.txt</string>
-    <string name="sample_picture">Sample image.jpg</string>
+    <string name="entry_count">%1$d entries</string>
+    <string name="folder">Folder</string>
+    <string name="file_size">File · %1$s</string>
+    <string name="unknown_size">Size unavailable</string>
+    <string name="unknown_name">Unnamed entry</string>
 </resources>

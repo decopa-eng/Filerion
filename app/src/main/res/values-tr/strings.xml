@@ -1,18 +1,23 @@
 <resources>
     <string name="app_name">FILERION</string>
     <string name="tagline">ADVANCED FILE MANAGEMENT</string>
-    <string name="sample_notice">Geliştirme önizlemesi · yalnızca örnek dosyalar</string>
-    <string name="home">Ana sayfa</string>
-    <string name="folders">Örnek çalışma alanı</string>
-    <string name="documents">Belgeler</string>
-    <string name="pictures">Resimler</string>
-    <string name="downloads">İndirilenler</string>
-    <string name="folder">Klasör</string>
-    <string name="file">Örnek dosya</string>
+    <string name="read_only_notice">Salt okunur geliştirme önizlemesi · yalnızca seçilen klasör</string>
+    <string name="select_folder">Klasör seç</string>
+    <string name="refresh">Yenile</string>
+    <string name="close_folder">Klasörü kapat</string>
+    <string name="loading">Klasör yükleniyor…</string>
+    <string name="choose_prompt">Android dosya seçicisini kullanarak bir klasör seç.</string>
+    <string name="picker_unavailable">Sistem klasör seçicisi kullanılamıyor.</string>
+    <string name="picker_cancelled">Klasör seçilmedi.</string>
+    <string name="access_denied">Okuma erişimi yok. Klasörü yeniden seç.</string>
+    <string name="query_cancelled">Listeleme iptal edildi.</string>
+    <string name="provider_unavailable">Klasör sağlayıcısı kullanılamıyor. Yenilemeyi dene.</string>
+    <string name="provider_invalid">Klasör sağlayıcısı geçersiz veri döndürdü.</string>
+    <string name="partial_result">%1$d öğe gösteriliyor · liste eksik olabilir (512 öğe sınırı veya yükleme).</string>
     <string name="empty">Bu klasör boş.</string>
-    <string name="back">Geri</string>
-    <string name="sample_file">Yalnızca örnek önizleme. Cihazdaki hiçbir dosyaya erişilmedi.</string>
-    <string name="development">Depolama izni istenmedi. Dosya işlemleri doğrulama sonrasında etkinleştirilecek.</string>
-    <string name="sample_document">Örnek belge.txt</string>
-    <string name="sample_picture">Örnek resim.jpg</string>
+    <string name="entry_count">%1$d öğe</string>
+    <string name="folder">Klasör</string>
+    <string name="file_size">Dosya · %1$s</string>
+    <string name="unknown_size">Boyut bilinmiyor</string>
+    <string name="unknown_name">Adsız öğe</string>
 </resources>
