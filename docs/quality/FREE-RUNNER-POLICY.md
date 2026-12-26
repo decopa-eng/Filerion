@@ -12,3 +12,5 @@ First reduce unnecessary repetitions, split bounded jobs, use supported standard
 
 ## Regression
 Conservative static guard verifies the exact reviewed workflow style (static approved runner, exact public-main job guard, read-only token, main trigger, finite timeout, no external actions or risky triggers). It is not a general YAML parser or billing enforcement; any new syntax/workflow/runner requires review and updating the allowlist. Run via planning CI and before authoring changes where possible. It cannot prevent a privileged actor changing the workflow or repository settings, nor guarantee zero costs outside inspected scope. No production build or phase acceptance.
+
+RUN-039 [exact checkout](https://github.com/decopa-eng/Filerion/actions/runs/51993302311) e1ad6f92be790af5fd4a334ffb816545bbb2ab94, job 160756326090: all eight steps passed, 9 workflows and 8 negative runner mutations passed. No alternate provider selected or account billing claim.

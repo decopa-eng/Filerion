@@ -56,3 +56,5 @@ Historical missing-SDK and no-isolated-build statements above superseded by RUN-
 RUN-034 origin result: 37/37 observed SHA-256 matches, no direct Gradle member basename; remaining class-source and independent trust gates open. RUN-035 planning failure due to missing reciprocal source evidence corrected in records; 383 sources, 279 requirements/tests. Exact checkout regression rerun pending. No WP-02 acceptance.
 
 RUN-036 exact planning CI passed (15 Python, 24 Node negative cases). Bounded JVM class-source observation configured in the isolated patched fixture; no adoption, gate change or product tests. 383 sources, 279 REQ/TST.
+
+RUN-038 actual JVM observation identifies one exact residual Guava version loaded during group 2/3, outside reported main graphs. This is stronger evidence of build exposure, not proof of exploitation. Supported patch and task/worker origin, independent artifact trust, license and runtime remain required. RUN-039 free-runner policy check passed; 385 sources, 279 planned tests; no replan acceptance.

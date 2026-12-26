@@ -1,5 +1,5 @@
 {
-  "revision": 35,
+  "revision": 36,
   "sources": [
     {
       "id": "SRC-001",
@@ -7316,6 +7316,43 @@
       "checked": "2026-12-26",
       "revision": "26408f68d8768c7b8cbd64f9979d0c0b2ebed141",
       "limitation": "A failed planning run; not product or security validation."
+    },
+    {
+      "id": "SRC-384",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51992641115",
+      "type": "internal-experiment",
+      "status": "executed_class_source_probe",
+      "evidence_level": "E3",
+      "finding": "Eight JVM logs, 174526 load events; exact observed Guava 33.4.0-jre SHA loaded 284 and 207 times in invocation groups 2/3 despite no selected graph match. Strict clean offline release replay identical.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "1b340de3e67d006e14bd9fd1c94e8fb26ffe46a7",
+      "limitation": "Class loads not distinct classes, vulnerable-method invocation or exploitability. Task/worker origin unknown; other residuals not proven absent. No independent trust, licenses or production acceptance."
+    },
+    {
+      "id": "SRC-385",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51993302311",
+      "type": "internal-experiment",
+      "status": "executed_free_runner_policy_validation",
+      "evidence_level": "E3",
+      "finding": "Exact owner-policy commit passed all planning steps; static nine-workflow runner check and eight negative mutations passed.",
+      "topics": [
+        "R-20",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e1ad6f92be790af5fd4a334ffb816545bbb2ab94",
+      "limitation": "Static template checks only; no account-level billing guarantee or product acceptance."
     }
   ]
 }
