@@ -1,0 +1,104 @@
+{
+  "revision": 1,
+  "sources": [
+    {
+      "id": "SRC-001",
+      "url": "https://developer.android.com/training/data-storage/shared/documents-files",
+      "type": "primary-platform",
+      "status": "initial_read",
+      "finding": "SAF uses user-selected documents and directories; Android 11+ imposes tree selection restrictions.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-002",
+      "url": "https://developer.android.com/guide/topics/providers/document-provider",
+      "type": "primary-platform",
+      "status": "initial_read",
+      "finding": "DocumentsProvider exposes provider-specific roots and stable document IDs; transient roots and persistent URI grants matter.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02"
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-003",
+      "url": "https://github.com/zhanghai/MaterialFiles",
+      "type": "upstream",
+      "status": "initial_read",
+      "finding": "Project describes NIO2 and Linux-aware filesystem handling; candidate for behavioral and architectural comparison, not adopted code.",
+      "topics": [
+        "R-02",
+        "R-04"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-02"
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-004",
+      "url": "https://github.com/TeamAmaze/AmazeFileManager",
+      "type": "upstream",
+      "status": "initial_read",
+      "finding": "Project advertises app, archive, database and storage analysis tools; candidate for feature parity analysis, not device-tested.",
+      "topics": [
+        "R-02",
+        "R-10",
+        "R-11"
+      ],
+      "features": [
+        "FLR-10",
+        "FLR-23",
+        "FLR-33",
+        "FLR-35"
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-005",
+      "url": "https://f-droid.org/en/packages/com.amaze.filemanager/",
+      "type": "distribution-metadata",
+      "status": "initial_read",
+      "finding": "F-Droid lists source-linked builds and permissions; compare distribution and signing models.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-006",
+      "url": "https://github.com/OWASP/masvs",
+      "type": "primary-standard",
+      "status": "initial_read",
+      "finding": "MASVS supplies mobile security/privacy baseline with related test guidance; applicability mapping remains open.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-18",
+        "FLR-20",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26"
+    }
+  ]
+}

@@ -18,3 +18,11 @@ Brand name, tagline, Trust Blue palette (A), and the metallic hexagonal folder/F
 [Original PNG](assets/branding/filerion-trust-blue-brand-board.png) — integrity metadata is recorded in the brand identity document. Do not substitute another design without owner approval.
 
 Feature scope, technical architecture, supported Android versions, distribution and licensing are not yet decided. Branding approval is not feature implementation or release approval.
+
+## Project execution and research
+
+- [Start here — canonical project index](docs/INDEX.md)
+- [Agent instructions](AGENTS.md) · [Current state](PROJECT-STATE.md) · [Master work plan](docs/project/WORK-PLAN.md)
+- [Research protocol](docs/research/PROTOCOL.md) · [Feature register (proposed)](docs/product/features.json)
+
+Research-first planning is active under FIL-DIR-001; mandatory research-driven plan revision precedes production implementation.

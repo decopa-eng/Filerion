@@ -1,0 +1,131 @@
+{
+  "revision": 1,
+  "findings": [
+    {
+      "id": "FIND-001",
+      "description": "Source deletion requires more than matching hash; durability and source identity must be confirmed.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-002",
+      "description": "SAF/URI and direct paths have different semantics; no unconditional private-directory access.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-003",
+      "description": "Archive/container and compression formats were conflated; build capability-by-format matrix.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-004",
+      "description": "Vault device key loss needs independent tested recovery and nonce/metadata design.",
+      "severity": "critical",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-005",
+      "description": "APK/PSS/CPU targets lack device, workload, package and measurement definitions.",
+      "severity": "medium",
+      "feature": "FLR-27",
+      "research": "R-15",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-006",
+      "description": "Research on competitors is not exhaustive or runtime-verified; do not claim parity.",
+      "severity": "medium",
+      "feature": "FLR-01",
+      "research": "R-02",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-007",
+      "description": "SDK baseline, product license, store channels, package identifier and runner budget remain owner decisions.",
+      "severity": "high",
+      "feature": "FLR-18",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-008",
+      "description": "Provider operations cannot universally guarantee atomicity, resume, trash or metadata preservation.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-009",
+      "description": "Sync deletion propagation and external concurrent edits require revalidation and mass-deletion guards.",
+      "severity": "critical",
+      "feature": "FLR-37",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-010",
+      "description": "Brand board is not a production adaptive icon set; preserve original and verify semantic themes.",
+      "severity": "medium",
+      "feature": "FLR-01",
+      "research": "R-14",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-011",
+      "description": "Previous layered diagram conflated runtime calls and source dependencies; design explicit dependency DAG.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-012",
+      "description": "Claims about newest Android version/API and competitor Git capabilities need primary verification before specification approval.",
+      "severity": "medium",
+      "feature": "FLR-40",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-013",
+      "description": "Open-source repo visibility does not grant reuse rights; project license is undecided; no third-party copying before review.",
+      "severity": "high",
+      "feature": "FLR-01",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-014",
+      "description": "Do not promise secure erase on flash or physical recovery; distinguish app-managed trash from forensic recovery.",
+      "severity": "high",
+      "feature": "FLR-05",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Proposed requirement; research and acceptance evidence needed."
+    }
+  ]
+}

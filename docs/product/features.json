@@ -1,0 +1,419 @@
+{
+  "revision": "V3-baseline-normalized",
+  "status": "proposed",
+  "date": "2026-12-26",
+  "features": [
+    {
+      "id": "FLR-01",
+      "name": "File Explorer",
+      "scope": "CRUD, breadcrumb/address bar, tree, history, per-folder layout, natural sort, range/inverse/type selection, clipboard, templates, shortcuts, protected/read-only folders, properties, open-with; Android share intents.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-02",
+      "name": "Storage Providers",
+      "scope": "Local, removable SD/USB, SAF, MediaStore, URI identities, capabilities, unmount/revoke handling, volume identity; no unauthorized access.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-03",
+      "name": "SafeTransfer",
+      "scope": "Streamed copy/move, staging, conditional commit, hash verification levels, source change detection, crash recovery, conflict preview, capacity/path/name checks.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-04",
+      "name": "Task Manager",
+      "scope": "Persistent queues, bounded concurrency, pause/resume only when supported, cancel, notification controls, scheduling and recovery.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-05",
+      "name": "Recovery",
+      "scope": "Trash where supported, undo only when proven, safe overwrite, version retention, quarantine, restore preview, retention quotas.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-06",
+      "name": "SmartSearch",
+      "scope": "Name/content/metadata search, filters, regex limits, incremental FTS, scoped indexing, saved queries, offline first, optional OCR feasibility.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-07",
+      "name": "Workspace",
+      "scope": "Tabs, dual panes, saved workspaces, landscape, drag/drop, keyboard/mouse, DeX/large screen; selection and navigation restoration.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-08",
+      "name": "Batch Operations",
+      "scope": "Regex rename, extension changes, dry run, collision detection, timestamps where supported, bulk selection, cancellation.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-09",
+      "name": "Collections",
+      "scope": "Favorites, labels, pinned folders, categories, recent/history, privacy controls and export.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-10",
+      "name": "Archive Manager",
+      "scope": "ZIP/ZIP64, TAR, 7z, RAR5 read/extract candidates; separate compression streams GZIP/BZIP2/XZ/Zstd/LZ4; ISO/CAB candidates; encrypted/multipart support conditional; traversal/bomb/links/quotas.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-11",
+      "name": "Network Explorer",
+      "scope": "SMB2/3, SFTP, FTPS, HTTPS WebDAV; FTP optional explicit opt-in, SMB1 excluded from initial proposal; SCP/NFS feasibility; reconnect, IPv4/6, VPN, bandwidth limits.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-12",
+      "name": "Network Discovery",
+      "scope": "mDNS/DNS-SD, authorized LAN scope, Android version permission matrix, discovery off by default, diagnostics.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-13",
+      "name": "Cloud Manager",
+      "scope": "Drive, OneDrive, Dropbox, Nextcloud, S3; OAuth PKCE where supported, quotas, direct connections, offline pinning, conflict/version semantics.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-14",
+      "name": "Wireless Transfer",
+      "scope": "Peer and browser transfers, QR pairing, expiry, explicit network consent and encryption feasibility.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-15",
+      "name": "File Server",
+      "scope": "Authenticated HTTPS/WebDAV server, explicit activation, interface binding, session expiry, least privilege; no public exposure by default.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-16",
+      "name": "Remote Streaming",
+      "scope": "Remote media streams, range reads and seek, bandwidth/caching controls, DLNA/UPnP feasibility.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-17",
+      "name": "Secure Vault",
+      "scope": "AEAD, unique nonces, versioned authenticated chunks and metadata, Keystore wrapping, independent recovery key, lock and restore verification.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-18",
+      "name": "Identity & Permissions",
+      "scope": "Central permission broker, URI grants, app lock, biometrics, work profile boundaries, revocation and least privilege.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-19",
+      "name": "Integrity Inspector",
+      "scope": "SHA-256/512, legacy MD5/SHA1 for compatibility only, checksum manifests, file signatures, binary/text/directory diff, split/merge.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-20",
+      "name": "Privacy Manager",
+      "scope": "Sensitive log redaction, clipboard/screenshot policies, private history, backup exclusions, clear cache, explicit export and analytics off.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-21",
+      "name": "Credential Manager",
+      "scope": "Secret storage, OAuth token lifecycle, SSH keys and host verification, TLS validation, sanitized profile export.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-22",
+      "name": "Operation Journal",
+      "scope": "Durable journal, operation IDs, state machine, idempotent recovery, bounded history, redacted diagnostic export.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-23",
+      "name": "Storage Analyzer",
+      "scope": "Storage usage and unknown/inaccessible categories, logical vs allocated sizes, directory breakdown, large/old files; no double-count.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-24",
+      "name": "Duplicate Finder",
+      "scope": "Size filter then optional partial hash and full content verification; revalidate before deletion, hardlink awareness.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-25",
+      "name": "Similarity Engine",
+      "scope": "Perceptual similarity separate from duplicates, review only, optional on-device models.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-26",
+      "name": "Smart Cleaner",
+      "scope": "Preview, quarantine where supported, user approval, exclusions, no other-app cache claims or automatic deletion.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-27",
+      "name": "Cache Manager",
+      "scope": "Bounded memory/disk caches, sensitive thumbnails excluded, eviction, low-space behavior.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-28",
+      "name": "Image Viewer",
+      "scope": "Image/GIF/SVG preview, EXIF orientation, decompression bounds, no active SVG scripts or remote references.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-29",
+      "name": "Media Player",
+      "scope": "File-centric audio/video, subtitles, external player fallback, codec/license feasibility, remote streams.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-30",
+      "name": "Document Viewer",
+      "scope": "PDF, EPUB, TXT/Markdown/HTML passive preview, CSV/JSON; Office fidelity and package size feasibility.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-31",
+      "name": "Text & Code Editor",
+      "scope": "Syntax, encodings including Turkish, CRLF/LF, undo, find/replace, formatters, bounded memory and safe save.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-32",
+      "name": "Binary Inspector",
+      "scope": "HEX inspect/edit, bounded reads and transactional save, binary diff via shared inspector.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-33",
+      "name": "Database Viewer",
+      "scope": "Read-only SQLite default, WAL-aware snapshots, bounded query/export, no arbitrary destructive SQL by default.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-34",
+      "name": "Metadata Editor",
+      "scope": "EXIF and supported tags, metadata removal and validation, preserve unsupported fields.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-35",
+      "name": "APK Manager",
+      "scope": "Installed apps within visibility rules, APK/split export, signature verification, user-approved install/uninstall; no silent install guarantee.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-36",
+      "name": "Backup Engine",
+      "scope": "Incremental backups, manifests, versions, restore drills, encryption optional, documented format.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-37",
+      "name": "Sync Engine",
+      "scope": "One/two-way sync, tombstones, conflict detection, dry run, mass deletion limits, clock skew and offline divergence.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-38",
+      "name": "Automation Engine",
+      "scope": "Scoped rules, preview, quotas, loop protection, auditable automation, no downloaded arbitrary code execution.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-39",
+      "name": "Root Explorer",
+      "scope": "Isolated optional root adapter, explicit authorization, default read-only, no exploit; Shizuku/ADB separate feasibility.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    },
+    {
+      "id": "FLR-40",
+      "name": "Git Explorer",
+      "scope": "Repository browse/status/diff, safe basic local operations; no full Git client commitment; license and resource checks.",
+      "status": "proposed",
+      "research": [],
+      "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
+    }
+  ],
+  "core": [
+    {
+      "id": "CORE-01",
+      "name": "Design System",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-02",
+      "name": "Navigation",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-03",
+      "name": "Storage Contracts",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-04",
+      "name": "Operation Contracts",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-05",
+      "name": "Security Policy",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-06",
+      "name": "Permission Manager",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-07",
+      "name": "Resource Manager",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-08",
+      "name": "Task Scheduler",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-09",
+      "name": "Database Infrastructure",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-10",
+      "name": "Settings & Preferences",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-11",
+      "name": "Logging & Diagnostics",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-12",
+      "name": "Error Management",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-13",
+      "name": "Localization",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-14",
+      "name": "Capability Registry",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-15",
+      "name": "Migration Framework",
+      "status": "proposed"
+    },
+    {
+      "id": "CORE-16",
+      "name": "Testing Infrastructure",
+      "status": "proposed"
+    }
+  ],
+  "crossCutting": [
+    "Trust Blue original brand; semantic dark/light/AMOLED and optional dynamic theme",
+    "Standard/pro/expert presentation only, never weaken security",
+    "Turkish/English, RTL, TalkBack, keyboard/mouse, tablet/foldable/DeX; TV separately deferred",
+    "Native Android preference; no mandatory account, ads, tracking, WebView main UI or hidden cloud upload",
+    "User-controlled offline-first operation; no fake booster/antivirus, unsolicited deletion, forensic recovery claim",
+    "Optional local OCR/AI subject to feasibility; no destructive AI actions",
+    "Kotlin/Compose, Room/FTS, DataStore, Coroutines, scheduler selection and Android 10 minimum are research candidates",
+    "Previous numerical targets (base APK 15 MB, full 40 MB, idle PSS 50 MB, cold median 1s/P95 2s, input P95 100ms, idle CPU 0.5%, 100k entries/100GB file, 85% relative I/O) are unverified hypotheses, not acceptance until workloads and reference devices defined"
+  ]
+}

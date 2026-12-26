@@ -1,0 +1,96 @@
+{
+  "revision": 1,
+  "packages": [
+    {
+      "id": "WP-00",
+      "title": "Governance & baseline",
+      "depends": "none",
+      "exit": "Indexes, directives, draft inventory, research protocol, initial sources and verified commit",
+      "status": "in_review"
+    },
+    {
+      "id": "WP-01",
+      "title": "Discovery & research",
+      "depends": "WP-00",
+      "exit": "R-01–R-19; platform evidence, competitor comparison, library shortlist and gap register",
+      "status": "pending"
+    },
+    {
+      "id": "WP-02",
+      "title": "Feasibility spikes & research synthesis",
+      "depends": "WP-01",
+      "exit": "Synthetic proof-of-concepts for high-risk claims; R-20; revised plan, feature IDs, dependency DAG, risks and budget; owner approval gate",
+      "status": "pending"
+    },
+    {
+      "id": "WP-03",
+      "title": "Foundation",
+      "depends": "WP-02 approved",
+      "exit": "Architecture contracts, security threat model, design tokens/assets, SDK/CI decisions, test harness",
+      "status": "pending"
+    },
+    {
+      "id": "WP-04",
+      "title": "UniversalFS + SafeCore",
+      "depends": "WP-03",
+      "exit": "Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI",
+      "status": "pending"
+    },
+    {
+      "id": "WP-05",
+      "title": "Core Explorer",
+      "depends": "WP-04",
+      "exit": "Read/navigation/search basics, permission flows, tabs/panes, copy/move UX; regression",
+      "status": "pending"
+    },
+    {
+      "id": "WP-06",
+      "title": "Professional Explorer & DeepScan",
+      "depends": "WP-05",
+      "exit": "Archives, batch tools, preview/edit, exact duplicates, safe analysis/cleanup",
+      "status": "pending"
+    },
+    {
+      "id": "WP-07",
+      "title": "Connect",
+      "depends": "WP-04, WP-05",
+      "exit": "Network adapters and discovery, transfer/server, authentication, interoperability",
+      "status": "pending"
+    },
+    {
+      "id": "WP-08",
+      "title": "Vault & data protection",
+      "depends": "WP-04",
+      "exit": "Key lifecycle, portable restore, backup and fault tests",
+      "status": "pending"
+    },
+    {
+      "id": "WP-09",
+      "title": "Cloud & Sync",
+      "depends": "WP-07, WP-08",
+      "exit": "Provider semantics, OAuth, conflict/deletion protections and restore",
+      "status": "pending"
+    },
+    {
+      "id": "WP-10",
+      "title": "Expert tools",
+      "depends": "WP-05, WP-08",
+      "exit": "APK/Git/HEX/SQLite/automation/root as approved and feasible",
+      "status": "pending"
+    },
+    {
+      "id": "WP-11",
+      "title": "Integrated optimization & qualification",
+      "depends": "all approved implementation WPs",
+      "exit": "Physical device matrix, security, data integrity, accessibility, migrations, signing and release evidence",
+      "status": "pending"
+    },
+    {
+      "id": "WP-12",
+      "title": "Maintenance & evolution",
+      "depends": "WP-11 accepted",
+      "exit": "Documented update/migration, dependency refresh, regression and renewed research",
+      "status": "pending"
+    }
+  ]
+}

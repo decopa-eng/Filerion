@@ -1,0 +1,165 @@
+{
+  "revision": 1,
+  "topics": [
+    {
+      "id": "R-01",
+      "title": "Android platform and OS boundaries",
+      "scope": "SAF, MediaStore, all-files access, Android/data/obb, URI grants, intents, work profiles, Android version/SDK and distribution policy, background jobs, LAN permission, 16 KiB, OEM restrictions",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-02",
+      "title": "Android file managers and UX",
+      "scope": "Material Files, Amaze, Fossify, Ghost Commander, MiXplorer, Solid Explorer, X-plore, Total Commander, FX, CX, Files by Google, Samsung My Files, File Manager+, Root Explorer, ZArchiver, MT Manager; distinguish open vs closed and observed vs claimed",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-03",
+      "title": "Desktop and adjacent tools",
+      "scope": "Nautilus, Dolphin, Thunar, Midnight Commander, Double Commander, rclone, rsync, Syncthing, restic, borg, LocalSend, ADB Explorer; examine interaction patterns, not copy UI",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-04",
+      "title": "Filesystem and provider semantics",
+      "scope": "AOSP DocumentsUI/providers, NIO, URI stable IDs, symlinks/hardlinks/sparse files, Unicode and case, FAT32/exFAT/NTFS/EXT4, USB OTG, partial reads, rename/atomicity/fsync, quotas, TOCTOU, concurrent edits",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-05",
+      "title": "SafeCore and recovery",
+      "scope": "Transactional workflows, crash consistency, persistent journal, idempotency, disk-full, cancellation, power loss, unmount, stale grants, conflict and source revalidation; cross-provider non-atomicity",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-06",
+      "title": "Archive and compression",
+      "scope": "ZIP64/7z/RAR5/TAR and compression streams, libarchive/Commons Compress/Zip4j/7-Zip candidates, encrypted/multipart, path traversal, bomb, CRC vs authentication, licensing/ABI",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-07",
+      "title": "Networks and discovery",
+      "scope": "SMB2/3, SSH/SFTP, FTPS, WebDAV, mDNS/DNS-SD, IPv6, VPN, NFS, SCP, DLNA; client libraries, server identity, cleartext constraints, NAS interoperability",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-08",
+      "title": "Cloud and distributed state",
+      "scope": "Drive/OneDrive/Dropbox/Nextcloud/S3 official APIs, OAuth native apps, quotas, pagination, multipart, etags not always hashes, revisions, offline conflicts, cost/terms",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-09",
+      "title": "Crypto and privacy",
+      "scope": "OWASP MASVS/MASTG, Android Keystore, AEAD chunk format, nonce/key lifecycle, recovery and export, metadata, backups, logs, screenshots, clipboard, threat models, no custom crypto primitives",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-10",
+      "title": "Search, indexing, cleaning and analysis",
+      "scope": "SQLite FTS, scoped incremental indexes, Turkish/Unicode, stale index, content extraction, exact duplicate vs near similarity, hardlink and allocated-size accounting, cache/retention",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-11",
+      "title": "Preview, editor and metadata",
+      "scope": "Image/PDF/SVG/EPUB/Office, Media3/codecs, text encoding, binary and SQLite/WAL, EXIF, parser isolation, untrusted content and large input",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-12",
+      "title": "APK, root and developer tools",
+      "scope": "Package visibility, signatures/splits, user-mediated install, Git libraries, ADB/Shizuku official boundaries, root separation, no bypass of OS policy",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-13",
+      "title": "Backup, sync and automation",
+      "scope": "Snapshot consistency, manifests, incremental restore, version retention, conflict/tombstone policies, deletion guards, clock skew, deterministic rules, task quotas",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-14",
+      "title": "Adaptive UI and accessibility",
+      "scope": "Compose vs alternatives, large screens/foldables/DeX, RTL/Turkish, TalkBack, focus/keyboard, contrast, touch targets, adaptive icon and logo production",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-15",
+      "title": "Performance and power",
+      "scope": "Baseline Profiles, Macrobenchmark/Microbenchmark, physical device tiers, PSS/CPU/thermal/I/O/battery, paging, bounded concurrency, APK per ABI and full bundle size, 16 KiB native",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-16",
+      "title": "Security engineering and tests",
+      "scope": "MASVS/MASTG, dependency scanning, SBOM, fuzzing, property tests, synthetic fault injection, device matrix, parser isolation, reproducible build, signing/update keys, CI least privilege",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-17",
+      "title": "Licensing, distribution and product sustainability",
+      "scope": "SPDX, license compatibility, notices, patents/codecs, source offers, Play/F-Droid/direct APK policy, version migration, package ID, trademark, account/cost decisions, export/exit strategy",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-18",
+      "title": "Unknowns and negative evidence",
+      "scope": "Mine issue trackers, release notes, CVEs, user reviews and postmortems for data loss/UX gaps; scan adjacent tools and standards; record excluded candidates, failed searches and contradictions; second discovery pass",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-19",
+      "title": "Optional local intelligence",
+      "scope": "OCR, semantic search, image similarity, local model provenance, size/RAM/power/privacy, opt-in, no AI-directed destructive action",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    },
+    {
+      "id": "R-20",
+      "title": "Research synthesis and replan",
+      "scope": "Trace every prior feature and new finding, deduplicate, score user value/risk/cost/feasibility, prototype hard unknowns, revise scope/dependencies/budgets, owner decision packet and gate before product coding",
+      "status": "pending",
+      "evidence": [],
+      "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion."
+    }
+  ]
+}
