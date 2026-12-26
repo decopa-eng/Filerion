@@ -39,3 +39,6 @@
 
 ## LOG-011 — 2026-12-26
 - Verified parent e3493f3ac24d8492164a2ebbc08b35348720a986. Added SRC-138..141, FIND-068..070, strengthened evidence links, and recorded pinned AOSP API 34 dispatch and Linux manuals. Executed final host filesystem probe twice (14 cases/run, identical output). No real ENOSPC/EIO, power-loss test, Android or production implementation. Container git checkout unavailable (DNS); full Python registry validator remains unexecuted; Code Mode cross-reference checks performed. No research acceptance or dependency adoption. Next: provider-specific tests and candidate/license evidence.
+
+## LOG-012 — 2026-12-26
+- Verified parent 287c474cb5f4233a0d42ffbcc7477e8a5aa37d40. Added SRC-142..159, FIND-071..074 and DEP-006..011; six pinned license/header records, five pinned metadata records and seven advisory leads. Compared archive and SSH/SMB candidates, documented failed SMBJ path lookups and duplicate evidence, tightened adoption policy. No exact artifact clearance, code import or device/build test. Local git DNS rechecked and still unavailable; full Python validator not executed. Checked structural references and readback before publication. No discovery acceptance. Next: exact artifact and transitive graph review, remaining topic exit work.

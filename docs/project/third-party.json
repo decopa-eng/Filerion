@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "components": [
     {
       "id": "DEP-001",
@@ -80,6 +80,122 @@
         "path": "LICENSE",
         "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
       }
+    },
+    {
+      "id": "DEP-006",
+      "name": "Zip4j",
+      "upstream": "https://github.com/srikanth-lingala/zip4j",
+      "source": "SRC-142",
+      "revision": "ac2fd42195825bda252e971a9e5074fbb9ed1f02",
+      "license_claim": "Apache-2.0 root text",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-142",
+        "path": "LICENSE",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      "license_review_sources": [
+        "SRC-142",
+        "SRC-143"
+      ],
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-007",
+      "name": "Apache Commons Compress",
+      "upstream": "https://github.com/apache/commons-compress",
+      "source": "SRC-144",
+      "revision": "2336ed171aad62d9ee93993b62149813912f9f84",
+      "license_claim": "Apache-2.0 root text",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-144",
+        "path": "LICENSE.txt",
+        "blob_sha": "b447376016c314574ee4d4b3d3ebd6eaf2972f07"
+      },
+      "license_review_sources": [
+        "SRC-144",
+        "SRC-145"
+      ],
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-008",
+      "name": "libarchive",
+      "upstream": "https://github.com/libarchive/libarchive",
+      "source": "SRC-146",
+      "revision": "2d3a853910193791ca11e71784542603e17f4924",
+      "license_claim": "BSD-2-Clause-like general notice; BSD-3-Clause, public domain, alternative BLAKE2 licenses and variable build-file terms; per-file notices control",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-146",
+        "path": "COPYING",
+        "blob_sha": "9d0bcf81ff613bf5f36d71983b75e20cd0f69213"
+      },
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-009",
+      "name": "SMBJ",
+      "upstream": "https://github.com/hierynomus/smbj",
+      "source": "SRC-147",
+      "revision": "1c5b9345df2898b8d57cf34d50ae599cab07b2b8",
+      "license_claim": "Apache-2.0 header template; repository metadata NOASSERTION; no root LICENSE file found",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-147",
+        "path": "LICENSE_HEADER",
+        "blob_sha": "fc218119269a9961c30c3b03ebc38000bac26026"
+      },
+      "license_review_sources": [
+        "SRC-147",
+        "SRC-148"
+      ],
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-010",
+      "name": "SSHJ",
+      "upstream": "https://github.com/hierynomus/sshj",
+      "source": "SRC-149",
+      "revision": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+      "license_claim": "Apache-2.0 root text",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-149",
+        "path": "LICENSE",
+        "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      },
+      "license_review_sources": [
+        "SRC-149",
+        "SRC-150"
+      ],
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+    },
+    {
+      "id": "DEP-011",
+      "name": "JSch (mwiede fork)",
+      "upstream": "https://github.com/mwiede/jsch",
+      "source": "SRC-151",
+      "revision": "841f361840ef040a21d5245f03f1b9e0c671cd04",
+      "license_claim": "BSD-style root notice, historical LGPL versions mentioned; exact expressions and per-file coverage pending",
+      "status": "research_candidate",
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-151",
+        "path": "LICENSE.txt",
+        "blob_sha": "303096bf35298ed19a9fc42c8fc91d1b955337ce"
+      },
+      "license_review_sources": [
+        "SRC-151",
+        "SRC-152"
+      ],
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
     }
   ],
   "adoption_required_fields": [

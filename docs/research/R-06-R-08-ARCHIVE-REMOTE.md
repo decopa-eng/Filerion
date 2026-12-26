@@ -14,3 +14,6 @@ Date: 2026-12-26. Discovery in progress. SRC-089..100; official documentation se
 - Proposed tests: stale version, lost response, expired token, revoked access, page retry, duplicate changes, partial upload, server certificate change and unavailable remote checksum.
 
 R-09/R-16: preliminary OAuth, path and transport threat leads only; dedicated Keystore, recovery, AEAD, MASVS, supply-chain and test research remains necessary. FIND-044..049. No imported code, approved dependency, live transfer, archive test or benchmark.
+
+## Pass 2 — dependency and advisory shortlist
+[Candidate review](R-17-DEPENDENCY-SHORTLIST.md): six pinned root-license/header leads, five pinned metadata files and seven advisory records. Zip4j December 2026 reports, Commons Compress/libarchive parser issues and SSH strict KEX constraints require independent safety policy and version-specific verification. FIND-071..074; no adoption or compatibility claims.

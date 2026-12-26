@@ -1,5 +1,5 @@
 {
-  "revision": 10,
+  "revision": 11,
   "sources": [
     {
       "id": "SRC-001",
@@ -2701,6 +2701,353 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Process exit, not power failure; ENOSPC/EIO injected in userspace; no Android, concurrent stress, general durable move or real disk-full test."
+    },
+    {
+      "id": "SRC-142",
+      "checked": "2026-12-26",
+      "url": "https://github.com/srikanth-lingala/zip4j/blob/ac2fd42195825bda252e971a9e5074fbb9ed1f02/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root text",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": "ac2fd42195825bda252e971a9e5074fbb9ed1f02",
+      "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-143",
+      "checked": "2026-12-26",
+      "url": "https://github.com/srikanth-lingala/zip4j/blob/ac2fd42195825bda252e971a9e5074fbb9ed1f02/pom.xml",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "2.12.1-SNAPSHOT; not stable artifact",
+      "topics": [
+        "R-06",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": "ac2fd42195825bda252e971a9e5074fbb9ed1f02",
+      "blob_sha": "2b4388ad99bc433beca3d0d930309fde35d3f211",
+      "limitation": "Pinned build/README information only; no artifact resolution, build or execution."
+    },
+    {
+      "id": "SRC-144",
+      "checked": "2026-12-26",
+      "url": "https://github.com/apache/commons-compress/blob/2336ed171aad62d9ee93993b62149813912f9f84/LICENSE.txt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root text",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": "2336ed171aad62d9ee93993b62149813912f9f84",
+      "blob_sha": "b447376016c314574ee4d4b3d3ebd6eaf2972f07",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-145",
+      "checked": "2026-12-26",
+      "url": "https://github.com/apache/commons-compress/blob/2336ed171aad62d9ee93993b62149813912f9f84/pom.xml",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "1.29.0-SNAPSHOT; 1.28.0 prior documented baseline, no artifact verified",
+      "topics": [
+        "R-06",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": "2336ed171aad62d9ee93993b62149813912f9f84",
+      "blob_sha": "a47a2d00f603972518539d2e1c062402516dfcc7",
+      "limitation": "Pinned build/README information only; no artifact resolution, build or execution."
+    },
+    {
+      "id": "SRC-146",
+      "checked": "2026-12-26",
+      "url": "https://github.com/libarchive/libarchive/blob/2d3a853910193791ca11e71784542603e17f4924/COPYING",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "BSD-2-Clause-like general notice; BSD-3-Clause, public domain, alternative BLAKE2 licenses and variable build-file terms; per-file notices control",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": "2d3a853910193791ca11e71784542603e17f4924",
+      "blob_sha": "9d0bcf81ff613bf5f36d71983b75e20cd0f69213",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-147",
+      "checked": "2026-12-26",
+      "url": "https://github.com/hierynomus/smbj/blob/1c5b9345df2898b8d57cf34d50ae599cab07b2b8/LICENSE_HEADER",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 header template; repository metadata NOASSERTION; no root LICENSE file found",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "1c5b9345df2898b8d57cf34d50ae599cab07b2b8",
+      "blob_sha": "fc218119269a9961c30c3b03ebc38000bac26026",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-148",
+      "checked": "2026-12-26",
+      "url": "https://github.com/hierynomus/smbj/blob/1c5b9345df2898b8d57cf34d50ae599cab07b2b8/build.gradle",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "build config declares Apache license; exact release and file coverage pending",
+      "topics": [
+        "R-07",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "1c5b9345df2898b8d57cf34d50ae599cab07b2b8",
+      "blob_sha": "61582cb29523ef8cc8e6e5321c9dd48aad1b95b4",
+      "limitation": "Pinned build/README information only; no artifact resolution, build or execution."
+    },
+    {
+      "id": "SRC-149",
+      "checked": "2026-12-26",
+      "url": "https://github.com/hierynomus/sshj/blob/e2cfc0bc03b2d476c8a0ab49c95d91794dc32899/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root text",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+      "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-150",
+      "checked": "2026-12-26",
+      "url": "https://github.com/hierynomus/sshj/blob/e2cfc0bc03b2d476c8a0ab49c95d91794dc32899/README.adoc",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "README declares 0.41.2, warns <=0.37.0 Terrapin; no artifact verified",
+      "topics": [
+        "R-07",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "e2cfc0bc03b2d476c8a0ab49c95d91794dc32899",
+      "blob_sha": "0b393b3221be68e975833fb96aa679f576dd8766",
+      "limitation": "Pinned build/README information only; no artifact resolution, build or execution."
+    },
+    {
+      "id": "SRC-151",
+      "checked": "2026-12-26",
+      "url": "https://github.com/mwiede/jsch/blob/841f361840ef040a21d5245f03f1b9e0c671cd04/LICENSE.txt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "BSD-style root notice, historical LGPL versions mentioned; exact expressions and per-file coverage pending",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "841f361840ef040a21d5245f03f1b9e0c671cd04",
+      "blob_sha": "303096bf35298ed19a9fc42c8fc91d1b955337ce",
+      "limitation": "Pinned root license or header template; not exact release, full per-file coverage, compatibility or transitive license clearance."
+    },
+    {
+      "id": "SRC-152",
+      "checked": "2026-12-26",
+      "url": "https://github.com/mwiede/jsch/blob/841f361840ef040a21d5245f03f1b9e0c671cd04/pom.xml",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "2.28.10-SNAPSHOT; build JDK range [25,) not Android runtime requirement",
+      "topics": [
+        "R-07",
+        "R-17",
+        "R-21"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": "841f361840ef040a21d5245f03f1b9e0c671cd04",
+      "blob_sha": "6f5516e723cb796fce548afb45c28706510e67e7",
+      "limitation": "Pinned build/README information only; no artifact resolution, build or execution."
+    },
+    {
+      "id": "SRC-153",
+      "checked": "2026-12-26",
+      "url": "https://www.cve.org/CVERecord?id=2026-149241",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Zip4j advisory reports extraction boundary flaw affecting 2.4.0 through 2.11.6; require patched release and independent boundary tests.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-154",
+      "checked": "2026-12-26",
+      "url": "https://www.cve.org/CVERecord?id=2026-149246",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Zip4j advisory reports excessive central-directory metadata memory consumption before 2.12.0; require bounded parsing and patched release verification.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-155",
+      "checked": "2026-12-26",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/2",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "December 7 security assessment reports seven Zip4j issues; overlapping CVE records not independent evidence; full remediation mapping pending.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-156",
+      "checked": "2026-12-26",
+      "url": "https://commons.apache.org/proper/commons-compress/security.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Upstream security reports include archive parsing denial of service; version and transitive advisory checks required.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-157",
+      "checked": "2026-12-26",
+      "url": "https://ubuntu.com/security/notices/USN-8581-1",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Ubuntu libarchive security notice includes RAR5 and TAR parsing flaws; distribution backport status not upstream artifact clearance.",
+      "topics": [
+        "R-06",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-158",
+      "checked": "2026-12-26",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2023-48795",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Terrapin affected SSHJ through 0.37.0 and JSch fork before 0.2.15; historical minimum remediation not current security certification.",
+      "topics": [
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
+    },
+    {
+      "id": "SRC-159",
+      "checked": "2026-12-26",
+      "url": "https://terrapin-attack.com/patches.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Strict key exchange needs both peers to support it; compatibility policy must distinguish protection from mere client upgrade.",
+      "topics": [
+        "R-07",
+        "R-16",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11"
+      ],
+      "revision": null,
+      "limitation": "Public advisory/search excerpt; no vulnerability reproduction, full advisory scan, artifact or patch verification."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "findings": [
     {
       "id": "FIND-001",
@@ -792,6 +792,68 @@
       "evidence": [
         "SRC-127",
         "SRC-141"
+      ]
+    },
+    {
+      "id": "FIND-071",
+      "description": "Pinned root license or template does not establish all artifact and transitive redistribution obligations.",
+      "severity": "high",
+      "feature": null,
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Compare exact stable source and binary artifact, per-file notices, build/runtime dependency graph and distribution terms before adoption; SMBJ template and libarchive exceptions need explicit review.",
+      "evidence": [
+        "SRC-142",
+        "SRC-143",
+        "SRC-144",
+        "SRC-145",
+        "SRC-146",
+        "SRC-147",
+        "SRC-148",
+        "SRC-149",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152"
+      ]
+    },
+    {
+      "id": "FIND-072",
+      "description": "Recent Zip4j advisories require extraction-boundary and pre-extraction resource limits independent of archive API.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Exclude affected releases; verify all remediation, enforce bounded parser/staging and reject unsafe entries before publication; test safe synthetic malformed input with isolated worker.",
+      "evidence": [
+        "SRC-153",
+        "SRC-154",
+        "SRC-155"
+      ]
+    },
+    {
+      "id": "FIND-073",
+      "description": "Archive library maintenance and distro patch status cannot substitute for exact resolved artifact review.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-16",
+      "status": "open",
+      "resolution": "Scan exact resolved dependency graph, verify advisories and relevant patches, fuzz and resource-test allowed formats; no claim of zero CVEs.",
+      "evidence": [
+        "SRC-156",
+        "SRC-157"
+      ]
+    },
+    {
+      "id": "FIND-074",
+      "description": "SSH client update does not guarantee strict key exchange on an older peer.",
+      "severity": "high",
+      "feature": "FLR-11",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Expose negotiated security capabilities; require secure policy, explicit compatibility decision and no silent downgrade; test SSHJ and JSch on supported Android and server versions.",
+      "evidence": [
+        "SRC-158",
+        "SRC-159"
       ]
     }
   ]

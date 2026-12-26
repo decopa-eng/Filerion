@@ -1,5 +1,5 @@
 {
-  "revision": 10,
+  "revision": 11,
   "topics": [
     {
       "id": "R-01",
@@ -217,7 +217,17 @@
         "SRC-090",
         "SRC-091",
         "SRC-092",
-        "SRC-100"
+        "SRC-100",
+        "SRC-142",
+        "SRC-143",
+        "SRC-144",
+        "SRC-145",
+        "SRC-146",
+        "SRC-153",
+        "SRC-154",
+        "SRC-155",
+        "SRC-156",
+        "SRC-157"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -238,7 +248,15 @@
         "SRC-079",
         "SRC-097",
         "SRC-099",
-        "SRC-128"
+        "SRC-128",
+        "SRC-147",
+        "SRC-148",
+        "SRC-149",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152",
+        "SRC-158",
+        "SRC-159"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -446,7 +464,14 @@
         "SRC-126",
         "SRC-137",
         "SRC-138",
-        "SRC-141"
+        "SRC-141",
+        "SRC-153",
+        "SRC-154",
+        "SRC-155",
+        "SRC-156",
+        "SRC-157",
+        "SRC-158",
+        "SRC-159"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -473,10 +498,29 @@
         "SRC-059",
         "SRC-062",
         "SRC-111",
-        "SRC-112"
+        "SRC-112",
+        "SRC-142",
+        "SRC-143",
+        "SRC-144",
+        "SRC-145",
+        "SRC-146",
+        "SRC-147",
+        "SRC-148",
+        "SRC-149",
+        "SRC-150",
+        "SRC-151",
+        "SRC-152",
+        "SRC-153",
+        "SRC-154",
+        "SRC-155",
+        "SRC-156",
+        "SRC-157",
+        "SRC-158",
+        "SRC-159"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-17-DEPENDENCY-SHORTLIST.md"
     },
     {
       "id": "R-18",
@@ -568,7 +612,12 @@
         "SRC-133",
         "SRC-134",
         "SRC-135",
-        "SRC-136"
+        "SRC-136",
+        "SRC-143",
+        "SRC-145",
+        "SRC-148",
+        "SRC-150",
+        "SRC-152"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",
