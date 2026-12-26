@@ -82,6 +82,7 @@
 | [Synthesis validation record](quality/SYNTHESIS-VALIDATION.md) | Evidence and limitations |
 | [Planning CI](quality/PLANNING-CI.md) | Exact checkout and negative registry tests; run evidence separate |
 | [TC-A preflight](research/experiments/TOOLCHAIN-PREFLIGHT.md) | Artifact, wrapper, SDK and JDK research; no product build |
+| [SDK37 feasibility](research/experiments/SDK-FEASIBILITY.md) | Stable package, existing license state, installation probe |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

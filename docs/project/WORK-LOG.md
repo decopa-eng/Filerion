@@ -96,3 +96,6 @@
 
 ## LOG-030 — 2026-12-26
 - RUN-002 (51981702308) exact parent 9d1a0ec5c1ee482b22238317a06264daf3f31474: five POM coordinates and observed hashes, JDK21, Build Tools36, verified Gradle9.5.1 ZIP and generated Wrapper JAR; overall failure solely absent compile SDK37. RUN-003 (51981702385) exact parent quality success, 13+24 negative mutations, 8/8 steps. SRC-352/353; FIND-135/136/137 remain open, FIND-062/087 planning resolution retained. No app build, SDK install, license acceptance, paid infrastructure or dependency adoption. Updated preflight evidence and context references; validator readback required. 353 sources, 138 findings, 131 open (18 critical), all 250 TST not_run. Both replans retained.
+
+## LOG-031 — 2026-12-26
+- Parent c2dbda256d2f4d69643d39a537704110ea5e1e5b. RUN-004/005 logs read, repeat SDK37 blocker and successful exact planning regression. Added separate stable SDK37 probe and workflow: existing runner license state only, closed stdin, no new license acceptance, exact API and package metadata, no application build. Removed evidence-only profile file from expensive preflight push trigger (manual main dispatch for pin changes). Actual SDK run pending. No gate/status/adoption changes; both replans preserved.

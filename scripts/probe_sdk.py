@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Disposable hosted SDK feasibility; never accept a new license."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+PACKAGE = "platforms;android-37"
+
+
+def properties(path):
+    return dict(line.split("=", 1) for line in path.read_text().splitlines()
+                if "=" in line and not line.startswith("#"))
+
+
+def license_fingerprint(root):
+    directory = root / "licenses"
+    if not directory.is_dir():
+        return {}
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(directory.iterdir()) if p.is_file()}
+
+
+def stable_rows(output):
+    rows = []
+    section = ""
+    for line in output.splitlines():
+        stripped = line.strip()
+        if stripped in ("Installed packages:", "Available Packages:", "Available Updates:"):
+            section = stripped
+        cells = [x.strip() for x in line.split("|")]
+        if section in ("Installed packages:", "Available Packages:") and len(cells) >= 3:
+            if cells[0] == PACKAGE or cells[0].startswith("build-tools;37."):
+                rows.append({"section": section, "path": cells[0], "version": cells[1],
+                             "description": cells[2]})
+    return rows
+
+
+def invoke(manager, root, args, timeout):
+    # No input accepted from CI: do not pass yes, --licenses or license text.
+    return subprocess.run([str(manager), "--sdk_root=" + str(root), *args],
+                          stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, timeout=timeout,
+                          env={**os.environ, "LC_ALL": "C", "LANG": "C"})
+
+
+def main():
+    if os.environ.get("GITHUB_REPOSITORY") != "decopa-eng/Filerion" or os.environ.get("GITHUB_REF") != "refs/heads/main" or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted":
+        raise SystemExit("Only the designated disposable hosted main runner is allowed")
+    raw = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT")
+    if not raw:
+        raise SystemExit("SDK root unavailable")
+    root = Path(raw).resolve()
+    manager = root / "cmdline-tools/latest/bin/sdkmanager"
+    if not manager.is_file():
+        raise SystemExit("Runner SDK manager missing")
+    before = license_fingerprint(root)
+    print(json.dumps({"sdkmanager": str(manager.relative_to(root)),
+                      "existing_license_files_count": len(before)}), flush=True)
+    result = invoke(manager, root, ["--list", "--channel=0"], 120)
+    rows = stable_rows(result.stdout)
+    print(json.dumps({"stable_package_rows": rows, "list_exit": result.returncode}), flush=True)
+    if result.returncode:
+        print(result.stdout[-3000:], flush=True)
+        raise SystemExit("SDK list failed")
+    platform = root / "platforms/android-37"
+    if not (platform / "android.jar").is_file():
+        if not any(x["path"] == PACKAGE and x["section"] == "Available Packages:" for x in rows):
+            raise SystemExit("Exact stable platform not listed")
+        if not before:
+            raise SystemExit("No existing SDK license state; installation not attempted")
+        # SDK manager itself enforces the required accepted license. EOF denies new terms.
+        result = invoke(manager, root, ["--install", PACKAGE, "--channel=0"], 240)
+        print(result.stdout[-5000:], flush=True)
+        if license_fingerprint(root) != before:
+            raise SystemExit("License state changed unexpectedly; reject result")
+        if result.returncode:
+            raise SystemExit("SDK install blocked or failed; no license acceptance supplied")
+    if license_fingerprint(root) != before:
+        raise SystemExit("License state changed unexpectedly")
+    props = properties(platform / "source.properties")
+    jar = platform / "android.jar"
+    if not jar.is_file() or props.get("AndroidVersion.ApiLevel") != "37" or props.get("AndroidVersion.CodeName", "REL") != "REL":
+        raise SystemExit("Installed package not confirmed stable API 37")
+    with jar.open("rb") as stream:
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    print(json.dumps({"sdk_platform": PACKAGE, "revision": props.get("Pkg.Revision"),
+                      "api": props["AndroidVersion.ApiLevel"], "android_jar_sha256_observed": sha,
+                      "android_jar_bytes": jar.stat().st_size,
+                      "license_state_unchanged": True,
+                      "build_tools_36_present": (root / "build-tools/36.0.0/aapt2").is_file(),
+                      "product_build": "not_run", "dependency_adoption": False}), flush=True)
+
+
+if __name__ == "__main__":
+    main()
