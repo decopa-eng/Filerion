@@ -1,0 +1,83 @@
+{
+  "status": "proposed_metadata_only",
+  "source_run": "RUN-054",
+  "candidate_version": "4.1.137.Final",
+  "candidates": [
+    {
+      "group": "io.netty",
+      "artifact": "netty-buffer",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec-http",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec-http2",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec-socks",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-common",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-handler",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-handler-proxy",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-parent",
+      "version": "4.1.137.Final",
+      "kind": "metadata_parent"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-resolver",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-transport-native-unix-common",
+      "version": "4.1.137.Final",
+      "kind": "binary_candidate"
+    }
+  ],
+  "limitations": [
+    "All observed Netty module names including parent metadata; not complete selected graph or assertion of compatibility.",
+    "No JAR execution, new dependency introduction, blanket force or UTP adoption."
+  ]
+}

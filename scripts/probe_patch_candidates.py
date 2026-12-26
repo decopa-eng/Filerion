@@ -51,14 +51,26 @@ def self_test():
         raise AssertionError("Invalid POM accepted")
     print("POM parser fixtures: 6/6", flush=True)
 
-def main():
+def main(utp_family=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
     self_test()
-    rows = json.loads((ROOT / "docs/research/experiments/DEPENDENCY-PATCH-CANDIDATES.json").read_text())["candidates"]
-    if len(rows) != 13:
-        raise ValueError("Unexpected candidate inventory")
+    if utp_family:
+        manifest = json.loads((ROOT / "docs/research/experiments/UTP-NETTY-FAMILY-CANDIDATES.json").read_text())
+        evidence = json.loads((ROOT / "docs/research/experiments/LINT-FULL-RUN-054.json").read_text())
+        rows = manifest["candidates"]
+        observed = {r["coordinate"].split(":")[1] for r in evidence["netty_inventory"]}
+        if (manifest["source_run"] != "RUN-054" or evidence["run"] != "RUN-054" or
+                len(rows) != 12 or {r["artifact"] for r in rows} != observed or
+                any(r["group"] != "io.netty" or r["version"] != "4.1.137.Final" or
+                    r["kind"] != ("metadata_parent" if r["artifact"] == "netty-parent" else "binary_candidate")
+                    for r in rows)):
+            raise ValueError("Unexpected Netty family inventory")
+    else:
+        rows = json.loads((ROOT / "docs/research/experiments/DEPENDENCY-PATCH-CANDIDATES.json").read_text())["candidates"]
+        if len(rows) != 13:
+            raise ValueError("Unexpected candidate inventory")
     queries = [{"package": {"name": x["group"] + ":" + x["artifact"], "ecosystem": "Maven"},
                 "version": x["version"]} for x in rows]
     matches = collect(queries)
@@ -76,12 +88,17 @@ def main():
                          "screened": False, "error": str(exc), "adopted": False}
             outcomes.append(entry)
             print("PATCH_CANDIDATE " + json.dumps(entry, sort_keys=True), flush=True)
-    print(json.dumps({"candidate_count": len(outcomes), "pom_confirmed": sum(x["screened"] for x in outcomes),
+    print(json.dumps({"scope": "utp_netty_family" if utp_family else "original_candidates", "candidate_count": len(outcomes), "pom_confirmed": sum(x["screened"] for x in outcomes),
                       "no_osv_match_with_pom": sum(x["screened"] and not x["advisories"] for x in outcomes),
                       "osv_matched": sum(bool(x["advisories"]) for x in outcomes),
                       "compatibility_tested": False, "dependency_adoption": False}), flush=True)
     if any(not x["screened"] for x in outcomes):
         raise SystemExit("Candidate metadata unavailable; retain blocker")
+    if utp_family and any(x["advisories"] for x in outcomes):
+        raise SystemExit("Candidate advisory match; retain blocker")
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] not in ([], ["--utp-family"]):
+        raise SystemExit("Unsupported arguments")
+    main(utp_family=sys.argv[1:] == ["--utp-family"])

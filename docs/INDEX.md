@@ -98,6 +98,9 @@
 | [Vendor metadata RUN-046](research/experiments/VENDOR-GUAVA-METADATA-RUN-046.json) | Partial failure, exact POM declarations, invalid advisory summary and 404s |
 | [Vendor metadata RUN-048](research/experiments/VENDOR-GUAVA-METADATA-RUN-048.json) | Corrected advisory mapping and official UTP index evidence |
 | [Residual scope RUN-050](research/experiments/RESIDUAL-SCOPE-RUN-050.json) | Full selection and direct incoming edge evidence |
+| [Expanded Lint RUN-054](research/experiments/LINT-FULL-RUN-054.json) | Exact successful Lint and residual UTP evidence |
+| [UTP Netty family screen](research/experiments/UTP-NETTY-FAMILY-SCREEN.md) | Aligned metadata candidates and limits |
+| [UTP Netty candidates](research/experiments/UTP-NETTY-FAMILY-CANDIDATES.json) | Exact 12 candidate POM coordinates |
 | [Remaining Lint mitigation](research/experiments/LINT-RESIDUAL-PATCH-TRIAL.md) | Exact scoped candidate trial |
 | [Residual configuration scope](research/experiments/RESIDUAL-CONFIGURATION-SCOPE.md) | Passive 19-coordinate selection and parent observation |
 | [Vendor Guava metadata](research/experiments/VENDOR-GUAVA-METADATA.md) | Four pinned profile declaration comparison, no adoption |
