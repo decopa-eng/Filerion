@@ -15,3 +15,6 @@ Supersedes FIL-DIR-001 implementation approval assumptions only for routine deve
 
 ## FIL-DIR-003 — 2026-12-26 — owner-approved instruction
 The owner explicitly requires a second mandatory replanning stage immediately after WP-03 Foundation. Retain the existing post-research replan WP-02. Accept the Foundation evidence, review and revise the downstream plan, correct defects and revalidate before starting WP-04 or any dependent implementation. Continue proactive discovery of useful unrequested work. WP-13 is the stable ID allocated to this gate; sequence follows dependencies rather than numeric ID.
+
+## FIL-DIR-004 — 2026-12-26 — owner-approved instruction
+Use only free GitHub runners when needed; if these are insufficient, the owner authorizes finding and using other free options. Standard free GitHub-hosted runners are the first choice. No paid infrastructure, automatic billing, or unapproved account/device access. Existing security, privacy, license, distribution, and physical access boundaries remain; no other project authority is inferred. Apply [free-runner policy](../quality/FREE-RUNNER-POLICY.md). This is an operational governance instruction, not research closure, phase acceptance or release approval.

@@ -1,0 +1,14 @@
+# Free runner policy — FIL-DIR-004 (2026-12-26)
+
+Owner authorization: free GitHub runners first, other free options only when insufficient. No paid resources or automatic billing.
+
+## Current environment and cost evidence
+Official GitHub [billing and usage](https://docs.github.com/en/actions/concepts/billing-and-usage), [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions), [runner selection](https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job) reviewed 2026-12-26: standard hosted runners are free on public repositories; larger runners are billed. Private included quotas may incur charges when exceeded. Existing indexed evidence SRC-351; current policy review links above. No billing account settings inspected or changed.
+
+Inspected nine workflows at 1b340de3e67d006e14bd9fd1c94e8fb26ffe46a7: advisory-details, android-build-spike, dependency-advisory-spike, patch-candidate-screen, patched-build-trial, planning-quality, residual-origin-probe, sdk-feasibility, toolchain-preflight. All use static ubuntu-24.04, public exact repository/main guard, read-only contents, finite timeout 5–20 min, main push/manual dispatch, no external action. No fallback necessary. No paid runner, artifact/cache upload or billing changes selected. Public guard protects job execution, not arbitrary future workflow changes or account-level billing.
+
+## Fallback admission
+First reduce unnecessary repetitions, split bounded jobs, use supported standard free Linux/Windows/macOS as needed after reviewing actual platform/cost constraints. If insufficient, record failed capability, official provider terms and zero-cost evidence, resource limits, data retention, isolation, trust and license review; reject credit-only trials, automatic overage, payment-dependent services or exposing credentials/private data. Do not provision persistent personal-host runners or access physical devices without separate authorization. No alternative currently selected. If none qualifies, record blocker rather than spend or reduce acceptance criteria.
+
+## Regression
+Conservative static guard verifies the exact reviewed workflow style (static approved runner, exact public-main job guard, read-only token, main trigger, finite timeout, no external actions or risky triggers). It is not a general YAML parser or billing enforcement; any new syntax/workflow/runner requires review and updating the allowlist. Run via planning CI and before authoring changes where possible. It cannot prevent a privileged actor changing the workflow or repository settings, nor guarantee zero costs outside inspected scope. No production build or phase acceptance.

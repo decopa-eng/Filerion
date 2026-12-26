@@ -20,3 +20,6 @@ Reproduce: `python3 -B scripts/validate_project.py`, `python3 -B scripts/test_va
 
 ## RUN-013 — sixth exact planning checkout
 [Run 51983464107](https://github.com/decopa-eng/Filerion/actions/runs/51983464107), job 160725051937, 058f8a78ee24384108be2ab416325536f6752ff0. 353 sources, 138 findings at this tested commit, Python13 + Node24 rejected mutations, 250 REQ/TST, zero product tests. Success; record-only follow-up must be validated separately.
+
+## RUN-037 and FIL-DIR-004
+[Run 51992641153](https://github.com/decopa-eng/Filerion/actions/runs/51992641153), job 160754201390, exact parent 1b340de3e67d006e14bd9fd1c94e8fb26ffe46a7, all eight steps success. Existing Python/Node regression steps passed. Owner explicitly restricts infrastructure to free GitHub runners first, verified free fallback only when necessary. All nine existing workflows inspected: standard ubuntu-24.04, public main-only job guard, contents read, bounded timeout, no external actions. [Runner policy](FREE-RUNNER-POLICY.md) and conservative static check added; exact new checkout pending.

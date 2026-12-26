@@ -150,3 +150,6 @@
 
 ## LOG-048 — 2026-12-26
 - Parent af2768c9ccfabe74d5e0f8431e6de63d13fb317b. RUN-036 planning CI success (51991929345, job 160751947610, 8/8 steps, 15 Python + 24 Node rejected mutations). Existing patched-build workflow extended with optional bounded JVM class-source logging, exact residual SHA/name and family classification, sanitized aggregates, nine synthetic fixtures; actual run pending. Existing strict replay and safety guards retained, no product build or adoption. Class loading is not method-level applicability; missing observation is not exhaustive absence. Both replans preserved. Next: read exact trace result and resolve observed scopes.
+
+## LOG-049 — 2026-12-26
+- Parent 1b340de3e67d006e14bd9fd1c94e8fb26ffe46a7. Owner FIL-DIR-004 authorizes free GitHub runners first and verified zero-cost fallback only if necessary; official GitHub billing guidance checked, nine workflows reviewed, no fallback required. Updated directives, agent instructions, current/draft work plan, indexed policy, added conservative static runner guard and eight negative mutations to planning CI. RUN-037 success (51992641153, job 160754201390, 8/8 steps); JVM trace trial still running, no result claimed. No paid service, account setting change, dependency adoption or phase transition. Exact new checkout pending.

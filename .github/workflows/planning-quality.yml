@@ -47,8 +47,10 @@ jobs:
           node --version
           git --version
           uname -sr
-      - name: Validate canonical registries
-        run: python3 -B scripts/validate_project.py
+      - name: Validate canonical registries and free runner policy
+        run: |
+          python3 -B scripts/validate_project.py
+          python3 -B scripts/check_free_runners.py
       - name: Reject invalid planning mutations
         run: python3 -B scripts/test_validate_project.py
       - name: Validate R-20 draft and negative cases

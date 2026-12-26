@@ -73,3 +73,6 @@ RUN-003 repeats exact planning checkout success. TC-A still blocked by missing S
 
 ## SDK37.0 correction
 RUN-009/012 supersede earlier SDK absence inference; exact installed package and direct Java/D8 smoke passed. 251 REQ/TST (112 feature slices, 139 finding controls), FIND-139 resolved_planning; all TST not_run. Full Android plugin compile/lint/R8 and dependency provenance still block acceptance. No silent downgrade or Foundation start.
+
+## Owner runner directive — FIL-DIR-004
+Free standard GitHub-hosted runners first, verified zero-cost alternatives only if insufficient; no paid infrastructure or automatic billing. [Runner policy](../quality/FREE-RUNNER-POLICY.md) applies to research and all future phases. Existing authorization and both replan gates unchanged. Current planning evidence: RUN-037 succeeded; JVM class-source experiment in progress. Current 383 sources, 279 REQ/TST, 135 open findings including 18 critical. Historical draft counts above are baseline snapshots; no production tests run.

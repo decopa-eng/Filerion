@@ -91,6 +91,7 @@
 | [Patch candidates](research/experiments/DEPENDENCY-PATCH-CANDIDATES.json) | Exact unverified research candidates |
 | [Buildscript graph](research/experiments/BUILDSCRIPT-GRAPH-RUN-025.json) | Selected dependency graph and six advisory-matched paths |
 | [Patch screen first run](research/experiments/PATCH-SCREEN-RUN-026.json) | Partial failure, 10/13 POMs confirmed |
+| [Free runner policy](quality/FREE-RUNNER-POLICY.md) | FIL-DIR-004, cost boundaries, fallback admission and guard |
 | [JVM class-source probe](research/experiments/JVM-CLASS-SOURCE-PROBE.md) | Bounded isolated class-load observation and residual scope limits |
 | [Residual origin RUN-034](research/experiments/RESIDUAL-ORIGIN-RUN-034.json) | 37 exact artifact comparisons, direct distribution inventory, limitations |
 | [Residual artifact origin probe](research/experiments/RESIDUAL-ORIGIN-PROBE.md) | Inventory scope, checksum consistency and remaining execution/provenance gaps |
