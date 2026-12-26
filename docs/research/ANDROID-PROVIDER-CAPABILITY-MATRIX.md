@@ -23,4 +23,6 @@ Research proposal only; no provider cell runtime-qualified. SRC-199..208 and ear
 - OS memory termination, foreground timeout, user Task Manager stop, reboot and lost acknowledgement: persisted safe state; no automatic destructive replay. Test UI status and source preservation.
 - Physical qualification: candidate minimum API 29, API 30/32/33/34/35/36/37 and current minor SDK, AOSP/Pixel plus Samsung and at least one additional OEM where accessible; actual min/target selected at R-20. Emulator tests do not replace USB/SD/OEM/profile/power tests. Unsupported environments explicitly marked, not passed.
 
-No library adopted; R-04 and R-05 remain in progress. Provider-specific concurrency, target retention, conditional mutation and storage error evidence still block destructive move acceptance.
+No library adopted; R-04 and R-05 discovery accepted; runtime qualification remains open. Provider-specific concurrency, target retention, conditional mutation and storage error evidence still block destructive move acceptance.
+
+See [mutation contract](SAFECORE-MUTATION-CONTRACT.md) for conservative defaults and [name/size probe](experiments/NAME-PREFLIGHT-PROBE.md) for host-only preflight evidence.

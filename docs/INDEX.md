@@ -34,6 +34,10 @@
 | [Validator regression script](../scripts/test_validate_project.py) | Disposable planning-input mutation tests |
 | [R-01 research closure](research/closures/R-01.md) | Platform research acceptance and mandatory OS/target tests |
 | [Android provider capability matrix](research/ANDROID-PROVIDER-CAPABILITY-MATRIX.md) | Eight provider classes, permission and failure boundaries |
+| [R-04 research closure](research/closures/R-04.md) | Filesystem/provider discovery |
+| [R-05 research closure](research/closures/R-05.md) | SafeCore/recovery discovery |
+| [SafeCore mutation contract](research/SAFECORE-MUTATION-CONTRACT.md) | Capability-based operation policy and residual tests |
+| [Name/size probe](research/experiments/NAME-PREFLIGHT-PROBE.md) | Host synthetic preflight evidence |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

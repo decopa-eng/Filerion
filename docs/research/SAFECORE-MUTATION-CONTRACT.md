@@ -1,0 +1,16 @@
+# SafeCore mutation contract — discovery proposal (2026-12-26)
+
+Applicable to WP-02 synthesis, WP-03 Foundation contracts, WP-13 replan and WP-04 implementation. No provider admitted for destructive cross-provider move by this document.
+
+| Operation | Required evidence | Default on missing evidence |
+|---|---|---|
+| Copy to new target | Current scoped permission, destination identity, preflight name/size/ancestry, bounded staging, exact representation and content verification, no-replace publish where supported | Pause or report unverified/incomplete; preserve source |
+| Replace | Explicit conflict decision for exact target version, safe staged replacement and preservation/recovery policy, verified output | Do not overwrite existing target; offer separate name |
+| Native same-provider rename | Verified provider-specific semantics, current source and destination identities, conflict handling, observed completion | No implicit copy/delete fallback; reconcile uncertain result |
+| Cross-provider move | Durable intent, exact source version + conditional deletion or equivalent proven exclusion, verified durable target retained throughout deletion, authorization, non-aliasing | Copy-only/incomplete move; source retained |
+| Recursive move | Above per object, complete bounded traversal, no link cycles, revalidate children, no unobserved descendants | Partial result per object; no automatic recursive parent deletion |
+| Explicit delete/trash | Separate user intent and scoped object identity, provider-supported semantics, no replay from failed move | Do not claim recoverability or secure erase |
+
+Journal phases: planned, staged, verified, publication uncertain, published, durability evidenced, deletion authorized, deletion uncertain, complete, paused, failed. Record operation ID, scoped endpoint identity, version/representation, capability/authorization evidence, confirmed offsets, verification level, conflict decision, timestamps and redacted diagnostics. User-stop persists paused state; recovery reconciles observations, never blindly repeats destructive mutation. Recorded complete is a historical event, not current availability. Separate copy verification, durability, retention, authorization and delete acknowledgement. No distributed atomicity or universal rollback promise. Cleanup only for positively identified owned staging objects; unknown artifacts retained for review.
+
+Protocol comparison: SMB2 no-replace rename can protect a destination name at rename, not prove source-version deletion; NFSv4.1 replay protection depends on session/reply state and is not a general app idempotency key. SAF generic dispatch lacks content-version precondition; local path unlink can delete a replacement. No provider certified, no live protocol test. Required negative cases: stale name/case/Unicode, reserved names, FAT32 limit, quota/disk full, directory cycles, changed children, source replacement, target mutation, nonseekable streams, cancellation/revocation, power loss, lost acknowledgement and corrupted journal. Critical findings remain open until provider-specific implementation evidence; unsupported destructive path stays disabled. Existing user-initiated standalone delete is not a workaround automatically chained to an incomplete move.

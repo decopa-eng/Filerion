@@ -1,5 +1,5 @@
 {
-  "revision": 15,
+  "revision": 16,
   "topics": [
     {
       "id": "R-01",
@@ -143,7 +143,7 @@
       "id": "R-04",
       "title": "Filesystem and provider semantics",
       "scope": "AOSP DocumentsUI/providers, NIO, URI stable IDs, symlinks/hardlinks/sparse files, Unicode and case, FAT32/exFAT/NTFS/EXT4, USB OTG, partial reads, rename/atomicity/fsync, quotas, TOCTOU, concurrent edits",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-001",
         "SRC-002",
@@ -181,17 +181,28 @@
         "SRC-204",
         "SRC-205",
         "SRC-206",
-        "SRC-207"
+        "SRC-207",
+        "SRC-209",
+        "SRC-210",
+        "SRC-211",
+        "SRC-212",
+        "SRC-213",
+        "SRC-214",
+        "SRC-215",
+        "SRC-216",
+        "SRC-217",
+        "SRC-218"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-04-R-05-PROVIDER-SAFETY.md"
+      "review_record": "docs/research/closures/R-04.md",
+      "closure_record": "docs/research/closures/R-04.md"
     },
     {
       "id": "R-05",
       "title": "SafeCore and recovery",
       "scope": "Transactional workflows, crash consistency, persistent journal, idempotency, disk-full, cancellation, power loss, unmount, stale grants, conflict and source revalidation; cross-provider non-atomicity",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-020",
         "SRC-022",
@@ -232,11 +243,18 @@
         "SRC-141",
         "SRC-193",
         "SRC-205",
-        "SRC-206"
+        "SRC-206",
+        "SRC-209",
+        "SRC-210",
+        "SRC-215",
+        "SRC-216",
+        "SRC-217",
+        "SRC-218"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-04-R-05-PROVIDER-SAFETY.md"
+      "review_record": "docs/research/closures/R-05.md",
+      "closure_record": "docs/research/closures/R-05.md"
     },
     {
       "id": "R-06",
@@ -298,7 +316,9 @@
         "SRC-159",
         "SRC-173",
         "SRC-174",
-        "SRC-199"
+        "SRC-199",
+        "SRC-216",
+        "SRC-217"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -372,7 +392,9 @@
         "SRC-171",
         "SRC-172",
         "SRC-204",
-        "SRC-207"
+        "SRC-207",
+        "SRC-213",
+        "SRC-214"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -482,7 +504,10 @@
         "SRC-189",
         "SRC-190",
         "SRC-194",
-        "SRC-195"
+        "SRC-195",
+        "SRC-209",
+        "SRC-214",
+        "SRC-218"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

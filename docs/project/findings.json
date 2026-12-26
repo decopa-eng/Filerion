@@ -1,5 +1,5 @@
 {
-  "revision": 16,
+  "revision": 17,
   "findings": [
     {
       "id": "FIND-001",
@@ -1120,6 +1120,68 @@
         "SRC-207",
         "SRC-020",
         "SRC-017"
+      ]
+    },
+    {
+      "id": "FIND-094",
+      "description": "Cross-provider filename transformations can collapse distinct objects or create invalid target names.",
+      "severity": "high",
+      "feature": "FLR-08",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Preserve original names, preview target-specific invalid/collision candidates, require explicit rename/skip, revalidate actual provider and no-replace semantics; do not infer identity from normalization.",
+      "evidence": [
+        "SRC-209",
+        "SRC-213",
+        "SRC-214",
+        "SRC-218"
+      ]
+    },
+    {
+      "id": "FIND-095",
+      "description": "Target file-size limit, allocated space, quota and available bytes are separate constraints.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Use typed limits, preflight FAT32 maximum 4294967295 bytes when known, bound unknown-size stream, handle real write failures, retain original and do not auto-split.",
+      "evidence": [
+        "SRC-210",
+        "SRC-211",
+        "SRC-212",
+        "SRC-215",
+        "SRC-218"
+      ]
+    },
+    {
+      "id": "FIND-096",
+      "description": "No-replace rename or protocol replay protection does not prove universal transactional move.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Distinguish native rename, copy-only and conditional move; lost session or ambiguous result requires reconciliation; no automatic destructive retry.",
+      "evidence": [
+        "SRC-216",
+        "SRC-217",
+        "SRC-137",
+        "SRC-141"
+      ]
+    },
+    {
+      "id": "FIND-097",
+      "description": "Recursive directory operations can include aliases, cycles, new descendants and unobserved children.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Never follow links by default; bound traversal and validate ancestry where supported; incomplete enumeration blocks parent removal; journal per-object outcomes, no blanket rollback or recursive deletion after partial move.",
+      "evidence": [
+        "SRC-068",
+        "SRC-129",
+        "SRC-138",
+        "SRC-141",
+        "SRC-207"
       ]
     }
   ]

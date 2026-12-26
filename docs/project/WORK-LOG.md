@@ -54,3 +54,6 @@
 
 ## LOG-016 — 2026-12-26
 - Verified parent 9e32cc24117f1300d6407966efd9c50118f4ee1d. Added SRC-199..208, FIND-088..093 and refreshed four prior source descriptions (no duplicate source IDs). R-01 research accepted after same-agent review, 4/20; eight-class provider capability/lifecycle matrix and OS/OEM test obligations recorded. R-04/R-05 remain open, no actual device, build, full-checkout Python execution, library adoption or product acceptance. Structural cross-reference and candidate readback checks before publication. Both replans remain pending.
+
+## LOG-017 — 2026-12-26
+- Verified parent 7575c834269930ce3cb426c39a7fa124df66d8e2. Added SRC-209..218 and FIND-094..097; primary filesystem/protocol spec excerpts and twice executed name/size host model. Accepted R-04/R-05 discovery only (6/20); explicit SafeCore mutation contract and unsupported destructive path default. No actual FAT32/SMB/NFS/Android test, no dependency adoption, full Python checkout validation still open. Candidate structural checks and script blob verification before publication; both replans preserved.

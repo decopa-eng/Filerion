@@ -1,5 +1,5 @@
 {
-  "revision": 15,
+  "revision": 16,
   "sources": [
     {
       "id": "SRC-001",
@@ -4006,6 +4006,206 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Official Android documentation search excerpt; no pinned implementation, actual target build or device test."
+    },
+    {
+      "id": "SRC-209",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Windows API namespace and reserved device names, prohibited characters and trailing dots/spaces require target-aware validation.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-14"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-08",
+        "CORE-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-210",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fsa/4e3695bd-7574-4f24-a223-b4679c065b63",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Windows FAT32 returns disk-full status for object size greater than 2^32-1 bytes; distinguish file limit from volume free space.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-211",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/exfat-specification",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "exFAT format uses 64-bit file size; specification is not Android OEM mount/write support or usable capacity proof.",
+      "topics": [
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-212",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "NTFS/exFAT/FAT32 differ in sparse files, links, streams, security and metadata; format-level support not provider guarantee.",
+      "topics": [
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-23",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-213",
+      "url": "https://docs.kernel.org/6.14/admin-guide/ext4.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Versioned Linux 6.14 documentation describes per-directory casefold, internal normalization and fallback for invalid encoding in nonstrict mode.",
+      "topics": [
+        "R-04",
+        "R-10"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-06",
+        "CORE-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-214",
+      "url": "https://www.unicode.org/reports/tr15/tr15-58.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Unicode normalization equivalence is separate from filesystem object identity; versioned UAX15 revision 58.",
+      "topics": [
+        "R-04",
+        "R-10",
+        "R-14"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-06",
+        "CORE-13"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-215",
+      "url": "https://www.man7.org/linux/man-pages/man3/statvfs.3.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Free blocks and blocks available to unprivileged users differ; result is observation not reserved capacity.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-23"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-216",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/52aa0b70-8094-4971-862d-79793f41e6a8",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "SMB2 FileRenameInformation specifies no-replace option; not proof of conditional source content-version delete or power-loss durability.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-07"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-11"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-217",
+      "url": "https://www.rfc-editor.org/rfc/rfc8881.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "NFSv4.1 sequence/reply-cache exactly-once semantics are session-scoped; lost session requires reconciliation, not arbitrary new mutation retry.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-07"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-11",
+        "FLR-22"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary specification/manual search excerpt; no actual Android or protocol implementation test; no code reuse."
+    },
+    {
+      "id": "SRC-218",
+      "url": "docs/research/experiments/NAME-PREFLIGHT-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "Conservative name preflight profile, collision candidates and FAT32 integer bounds; twice identical.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-14"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Host Python arithmetic and name model only; no FAT32, Windows, SMB or Android filesystem exercised."
     }
   ]
 }

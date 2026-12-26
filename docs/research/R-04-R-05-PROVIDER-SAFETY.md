@@ -19,3 +19,6 @@ SRC-138..141, FIND-068..070. Public search queries: Linux openat2 RESOLVE_BENEAT
 
 ## Pass 5 — provider capability/lifecycle matrix
 See [matrix](ANDROID-PROVIDER-CAPABILITY-MATRIX.md). SRC-202..207 distinguish USB grant from mount, stream vs seekable descriptor, null/provider crash, invalid mode vs absence, typed conversion and nontruncating writes. FIND-089..091/093 remain open. R-04/R-05 not accepted; no physical or provider-runtime result.
+
+## Pass 6 — filesystem boundaries and discovery exits
+SRC-209..218, FIND-094..097. See [R-04 closure](closures/R-04.md), [R-05 closure](closures/R-05.md) and [mutation contract](SAFECORE-MUTATION-CONTRACT.md). Research accepted only; destructive paths remain capability-blocked without implementation proof. Name/size model twice executed, no real FAT32/Windows/Android test.
