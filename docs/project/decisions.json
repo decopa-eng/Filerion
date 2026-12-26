@@ -1,0 +1,39 @@
+{
+  "revision": 1,
+  "decisions": [
+    {
+      "id": "ADR-001",
+      "title": "Kotlin-first with evidence-gated native candidates",
+      "status": "provisional",
+      "directive": "FIL-DIR-002",
+      "research": [
+        "R-21",
+        "R-15"
+      ],
+      "sources": [
+        "SRC-007",
+        "SRC-008",
+        "SRC-009",
+        "SRC-010",
+        "SRC-011",
+        "SRC-012"
+      ],
+      "document": "TECHNOLOGY-STRATEGY.md",
+      "finalize_at": "R-20"
+    },
+    {
+      "id": "ADR-002",
+      "title": "License-compliant open-source adoption",
+      "status": "accepted_policy",
+      "directive": "FIL-DIR-002",
+      "research": [
+        "R-17"
+      ],
+      "sources": [
+        "SRC-013"
+      ],
+      "document": "OPEN-SOURCE-POLICY.md",
+      "limitation": "Original project license and candidate-specific clearance open"
+    }
+  ]
+}

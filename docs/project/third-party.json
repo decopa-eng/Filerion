@@ -1,0 +1,39 @@
+{
+  "revision": 1,
+  "components": [
+    {
+      "id": "DEP-001",
+      "name": "Material Files",
+      "upstream": "https://github.com/zhanghai/MaterialFiles",
+      "source": "SRC-003",
+      "license_claim": "GPL-3.0-or-later (upstream description, not exact-file audited)",
+      "status": "research_candidate",
+      "revision": null,
+      "adopted": false
+    },
+    {
+      "id": "DEP-002",
+      "name": "Amaze File Manager",
+      "upstream": "https://github.com/TeamAmaze/AmazeFileManager",
+      "source": "SRC-004",
+      "license_claim": "GPL-3.0-or-later (upstream description, not exact-file audited)",
+      "status": "research_candidate",
+      "revision": null,
+      "adopted": false
+    }
+  ],
+  "adoption_required_fields": [
+    "exact_revision",
+    "paths",
+    "license_expression",
+    "license_evidence",
+    "copyright",
+    "integration",
+    "modifications",
+    "transitive_dependencies",
+    "security_review",
+    "compatibility",
+    "obligations",
+    "adr"
+  ]
+}

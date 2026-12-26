@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "findings": [
     {
       "id": "FIND-001",
@@ -62,7 +62,7 @@
       "feature": "FLR-18",
       "research": "R-17",
       "status": "open",
-      "resolution": "Proposed requirement; research and acceptance evidence needed."
+      "resolution": "FIL-DIR-002 delegates routine SDK/package/toolchain decisions; original license/distribution, costs and physical execution boundaries still open."
     },
     {
       "id": "FIND-008",
@@ -116,7 +116,7 @@
       "feature": "FLR-01",
       "research": "R-17",
       "status": "open",
-      "resolution": "Proposed requirement; research and acceptance evidence needed."
+      "resolution": "FIL-DIR-002 authorizes license-compliant reuse; exact candidate license and compatibility remain open. No code imported."
     },
     {
       "id": "FIND-014",
@@ -126,6 +126,46 @@
       "research": "R-05",
       "status": "open",
       "resolution": "Proposed requirement; research and acceptance evidence needed."
+    },
+    {
+      "id": "FIND-015",
+      "description": "Prior no-copy and repeated owner approval language conflicts with new delegation.",
+      "severity": "high",
+      "research": "R-17",
+      "status": "resolved_planning",
+      "resolution": "Governance updated; no code reuse asserted."
+    },
+    {
+      "id": "FIND-016",
+      "description": "Textual dependencies in package register were not machine-checkable.",
+      "severity": "medium",
+      "research": "R-20",
+      "status": "resolved_planning",
+      "resolution": "Structured dependency arrays and acyclic check introduced."
+    },
+    {
+      "id": "FIND-017",
+      "description": "Language/toolchain evaluation lacked a dedicated research exit and compatibility tuple.",
+      "severity": "high",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "R-21 introduced; actual compatibility and benchmark evidence pending."
+    },
+    {
+      "id": "FIND-018",
+      "description": "Research closure lacked a durable third-party adoption ledger and decision register.",
+      "severity": "medium",
+      "research": "R-17",
+      "status": "resolved_planning",
+      "resolution": "Added registers and reuse gate; no actual imported code."
+    },
+    {
+      "id": "FIND-019",
+      "description": "AOSP Rust support does not establish Android application Rust/FFI build feasibility.",
+      "severity": "medium",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Require application-specific build and benchmark spikes."
     }
   ]
 }

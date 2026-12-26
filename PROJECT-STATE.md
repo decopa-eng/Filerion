@@ -1,9 +1,7 @@
 # Project state — 2026-12-26
 
-Status: research planning, no application code or release. Baseline owner-approved brand: FIL-BRAND-001; original PNG preserved. Owner directive FIL-DIR-001 authorizes systematic records and research-first work plan. All 40 feature areas and 16 shared responsibility areas are proposals, not committed feature scope. Repository was public with main at 681b23e8ef80cc420ff9bc450c33ca6f1d2a1729 before this documentation change.
+Status: research planning and initial research, no application code or release. Owner-approved FIL-BRAND-001 unchanged. FIL-DIR-001 requires indexed records and research-first; FIL-DIR-002 authorizes autonomous development, license-compliant open-source reuse and best-fit current stable languages. All 40 feature areas and 16 shared areas remain proposed until synthesis. Plan rev 1.1 corrects governance; mandatory post-research rev 2.0+ remains pending.
 
-Current task: WP-00 governance baseline, documentation review. Next: WP-01 starting R-01 and R-02; then R-03..R-19 with parallel work only where independent. WP-02/R-20 replan is mandatory before production coding.
+WP-00 governance accepted based on prior commit readback; WP-01 in progress. R-21 preliminary E1 toolchain/language research; next R-01 and R-02, then remaining R-03..R-19 and R-21 closure, then R-20/WP-02. 0/20 discovery topics accepted (R-01..19 + R-21), 0/1 synthesis. 13 initial sources, 19 findings (3 resolved at planning level, not runtime proof). Two third-party candidates, zero adopted. No builds/device/benchmark/license audit performed. Original project license, distribution, paid infrastructure and physical test access remain unresolved; routine technical choices delegated. No production coding before applicable gates.
 
-Evidence: six preliminary public sources registered; not a completed systematic literature/code review. No device tests, builds, benchmark, security certification or license approval performed. Open blockers: distribution/licensing/SDK/CI authorization and high-risk provider/crypto feasibility; research may proceed without these decisions. No estimated research completion percentage until task-level evidence exists.
-
-See [index](docs/INDEX.md), [plan](docs/project/WORK-PLAN.md), [research register](docs/research/topics.json), [findings](docs/project/findings.json), [session log](docs/project/WORK-LOG.md).
+Resume at [index](docs/INDEX.md), [work plan](docs/project/WORK-PLAN.md), [topics](docs/research/topics.json), [findings](docs/project/findings.json), [log](docs/project/WORK-LOG.md).

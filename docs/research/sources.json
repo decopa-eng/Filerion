@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "sources": [
     {
       "id": "SRC-001",
@@ -99,6 +99,104 @@
         "FLR-21"
       ],
       "checked": "2026-12-26"
+    },
+    {
+      "id": "SRC-007",
+      "url": "https://developer.android.com/kotlin/first",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "Official Kotlin-first Android recommendation; does not establish benchmark superiority.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-008",
+      "url": "https://developer.android.com/develop/ui/compose/first",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "Compose-first UI direction; runtime and accessibility acceptance still required.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-009",
+      "url": "https://developer.android.com/studio/projects/add-native-code",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "NDK C/C++ integration through JNI; measure boundaries and packaging.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-010",
+      "url": "https://developer.android.com/build/kotlin-support",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "AGP/D8/R8 compatibility depends on Kotlin version; verify complete tuple.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-011",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "Native direct and transitive libraries require page-size compatibility.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-012",
+      "url": "https://source.android.com/docs/setup/build/rust/building-rust-modules/overview",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "AOSP Rust support and memory safety motivation; not app-level NDK toolchain proof.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
+    },
+    {
+      "id": "SRC-013",
+      "url": "https://reuse.software/spec/",
+      "type": "primary-documentation",
+      "status": "initial_read",
+      "evidence_level": "E1",
+      "finding": "REUSE file-level license and copyright metadata; adoption and exact version pending.",
+      "topics": [
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "limitation": "Documentation preliminary; exact version and runtime validation pending."
     }
   ]
 }

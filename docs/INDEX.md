@@ -9,11 +9,17 @@
 | [Work packages](project/work-packages.json) | Machine-readable task index |
 | [Feature register](product/features.json) | FLR-01..40, CORE-01..16 proposed scope |
 | [Research protocol](research/PROTOCOL.md) | Search breadth, evidence, acceptance |
-| [Research topics](research/topics.json) | R-01..20 backlog |
+| [Research topics](research/topics.json) | R-01..21 backlog; R-20 synthesis last |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
 | [Work log](project/WORK-LOG.md) | Chronological changes and review |
+| [Technology strategy](project/TECHNOLOGY-STRATEGY.md) | Language and toolchain policy |
+| [Open-source policy](project/OPEN-SOURCE-POLICY.md) | License-compliant adoption gate |
+| [Third-party register](project/third-party.json) | Candidate/adopted component provenance |
+| [Decision register](project/decisions.json) | Technical ADRs |
 | [Brand decision](brand/BRAND-IDENTITY.md) | Approved identity, original artwork |
 
 ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature areas), CORE (shared responsibilities), REQ (atomic requirement), R (research), SRC (source), FIND (finding), ADR (technical decision), WP (work package), TST (test), RUN (execution evidence), LOG (session). Allocate monotonic unique IDs within each family, never renumber; record supersedes/related IDs. Atomic requirements and test records are generated during research synthesis; no fake placeholder passing tests.
+
+DEP = third-party candidate/adoption record. R-21 precedes R-20 synthesis by dependency, not numeric order.
