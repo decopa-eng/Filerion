@@ -8,6 +8,8 @@ import java.util.concurrent.atomic.AtomicInteger
 
 class GuavaResolutionObserver implements DependencyResolutionListener {
     private final AtomicInteger events = new AtomicInteger()
+    private final Set<String> watched = (System.getenv("FILERION_RESIDUAL_COORDINATES") ?: "")
+        .split(",").findAll { it }.toSet()
     void beforeResolve(ResolvableDependencies d) {}
     void afterResolve(ResolvableDependencies d) {
         int event = events.incrementAndGet()
@@ -19,10 +21,29 @@ class GuavaResolutionObserver implements DependencyResolutionListener {
             c.id instanceof ModuleComponentIdentifier &&
             c.id.group == "com.google.guava" && c.id.module == "guava"
         }
-        if (selected.isEmpty()) return
+        def residual = components.findAll { c ->
+            c.id instanceof ModuleComponentIdentifier &&
+            watched.contains(c.id.group + ":" + c.id.module + ":" + c.id.version)
+        }
+        if (selected.isEmpty() && residual.isEmpty()) return
         def edges = graph.allDependencies
         if (edges.size() > 50000) throw new GradleException("Observation edge budget exceeded")
         def safe = { String s -> s ==~ /[A-Za-z0-9_.:+-]{1,200}/ ? s : "<other>" }
+        if (!residual.isEmpty()) {
+            def residualParents = edges.findAll { e ->
+                e instanceof ResolvedDependencyResult && residual.any { c -> c.id == e.selected.id }
+            }.collect { e ->
+                def p = e.from.id
+                [parent: p instanceof ModuleComponentIdentifier ?
+                    safe(p.group + ":" + p.module + ":" + p.version) : "<project-or-other>",
+                 selected: safe(e.selected.id.displayName)]
+            }.unique().sort { a, b -> (a.parent + a.selected) <=> (b.parent + b.selected) }
+            if (residualParents.size() > 200) throw new GradleException("Residual parent budget exceeded")
+            println("RESIDUAL_RESOLUTION " + JsonOutput.toJson([event: event,
+                configuration: safe(d.path), selected: residual.collect { safe(it.id.displayName) }.sort(),
+                incoming: residualParents, component_count: components.size()]))
+        }
+        if (selected.isEmpty()) return
         def parents = edges.findAll { e ->
             e instanceof ResolvedDependencyResult && selected.any { c -> c.id == e.selected.id }
         }.collect { e ->

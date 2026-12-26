@@ -4,3 +4,5 @@ RUN-043 confirms the isolated Lint-only workaround, not a vendor-supported produ
 
 ## RUN-046 — partial failure and correction
 [Full observation](VENDOR-GUAVA-METADATA-RUN-046.json): 30/32 POMs, all four Lint declarations retain 33.4.0-jre, two inferred UTP POMs HTTP 404. Raw OSV summary was invalid because dictionary iteration emitted integer keys; no new advisory conclusion. Corrected mapping requires exact indexed advisory dictionaries; added three mapping and four index tests. Fresh official group index classifies missing candidates, but does not infer actual selected version. A completed observation with candidates not listed remains incomplete POM coverage, not vendor support. Retry pending.
+
+RUN-048 [corrected result](VENDOR-GUAVA-METADATA-RUN-048.json): 14 fixtures, both literal versions match GHSA-xxph-c9ww-hj94, missing inferred UTP versions not listed in observed 411-version index. No replacement inferred. Next [residual configuration scope](RESIDUAL-CONFIGURATION-SCOPE.md).

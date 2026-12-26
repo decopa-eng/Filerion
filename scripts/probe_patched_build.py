@@ -14,6 +14,7 @@ from probe_sdk import properties, license_fingerprint
 from probe_patch_candidates import pom
 from probe_dependency_advisories import collect
 from probe_jvm_class_sources import observe, trace_env, self_test
+from probe_residual_scope import summarize, self_test as scope_self_test
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -33,12 +34,19 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
     if trace:
         self_test()
+    watched = set()
+    if residual_scope:
+        scope_self_test()
+        prior = json.loads((ROOT / "docs/research/experiments/PATCHED-BUILD-RUN-031.json").read_text())
+        watched = {r["coordinate"] for r in prior["advisory_matches"]}
+        if len(watched) != 19:
+            raise ValueError("Review changed residual inventory")
     profiles = json.loads((ROOT / "docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p = profiles["candidate_profiles"][0]
     if (p["id"], p["gradle"], p["agp"], p["kotlin"]) != ("TC-A", "9.5.1", "9.3.1", "2.4.20"):
@@ -85,6 +93,10 @@ def main(trace=False, isolate_guava=False, lint_patch=False):
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
                "GRADLE_USER_HOME": str(work / "gradle-home")}
+        if residual_scope:
+            env["FILERION_RESIDUAL_COORDINATES"] = ",".join(sorted(watched))
+        else:
+            env.pop("FILERION_RESIDUAL_COORDINATES", None)
         dist = work / "gradle.zip"
         fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
         verify_sha(dist, p["gradle_bin_sha256_expected"])
@@ -95,6 +107,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False):
                 "docs/research/experiments/guava-resolution-observer.init.gradle")]
         stages = []
         observed_resolutions = []
+        residual_rows = []
         def execute(args):
             stage_env = env
             if trace:
@@ -113,7 +126,10 @@ def main(trace=False, isolate_guava=False, lint_patch=False):
                     if line.startswith("GUAVA_RESOLUTION "):
                         row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
                         observed_resolutions.append({"stage_started": str(len(stages)), **row})
-                if len(observed_resolutions) > 2000:
+                    if residual_scope and line.startswith("RESIDUAL_RESOLUTION "):
+                        row = json.loads(line.removeprefix("RESIDUAL_RESOLUTION "))
+                        residual_rows.append({"stage_started": str(len(stages)), **row})
+                if len(observed_resolutions) > 2000 or len(residual_rows) > 2000:
                     raise ValueError("Resolution observation budget exceeded")
             return lines
         # Bootstrap checksums are observations, not independent trust.
@@ -211,12 +227,18 @@ def main(trace=False, isolate_guava=False, lint_patch=False):
                     outcome["old_guava_exact_loaded"] or outcome["old_guava_name_loaded"] or
                     not outcome["apk_matches_prior"]):
                 raise SystemExit("Scoped lint mitigation acceptance failed; retain blocker")
+        if residual_scope:
+            summary = summarize(watched, residual_rows, set(matches))
+            for row in residual_rows:
+                print("RESIDUAL_STAGE_RESOLUTION " + json.dumps(row), flush=True)
+            print("RESIDUAL_SCOPE " + json.dumps(summary), flush=True)
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"]),
-         lint_patch=sys.argv[1:] == ["--lint-patch"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"]),
+         residual_scope=sys.argv[1:] == ["--residual-scope"])

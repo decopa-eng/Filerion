@@ -96,6 +96,8 @@
 | [Guava scope RUN-041](research/experiments/GUAVA-SCOPE-RUN-041.json) | Full resolved graph observations and exact class-source evidence |
 | [Lint patch RUN-043](research/experiments/LINT-GUAVA-PATCH-RUN-043.json) | Exact successful scoped trial, residual UTP and trace limits |
 | [Vendor metadata RUN-046](research/experiments/VENDOR-GUAVA-METADATA-RUN-046.json) | Partial failure, exact POM declarations, invalid advisory summary and 404s |
+| [Vendor metadata RUN-048](research/experiments/VENDOR-GUAVA-METADATA-RUN-048.json) | Corrected advisory mapping and official UTP index evidence |
+| [Residual configuration scope](research/experiments/RESIDUAL-CONFIGURATION-SCOPE.md) | Passive 19-coordinate selection and parent observation |
 | [Vendor Guava metadata](research/experiments/VENDOR-GUAVA-METADATA.md) | Four pinned profile declaration comparison, no adoption |
 | [Lint-scoped Guava trial](research/experiments/LINT-GUAVA-PATCH-TRIAL.md) | Isolated scoped mitigation, no UTP or production override |
 | [Guava scope isolation](research/experiments/GUAVA-SCOPE-ISOLATION.md) | Task-separated observation, direct incoming dependency edges, limitations |

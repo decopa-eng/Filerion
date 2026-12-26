@@ -1,5 +1,5 @@
 {
-  "revision": 39,
+  "revision": 40,
   "sources": [
     {
       "id": "SRC-001",
@@ -7461,6 +7461,42 @@
       "checked": "2026-12-26",
       "revision": "710d76985a2761a277b720ef7fa09170cd11b7c9",
       "limitation": "Planning only, no product qualification."
+    },
+    {
+      "id": "SRC-392",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51997330462",
+      "type": "internal-experiment",
+      "status": "executed_vendor_metadata_classification",
+      "evidence_level": "E3",
+      "finding": "14 fixtures passed; 30/32 POMs observed, two inferred UTP versions not listed in official 411-version artifact index. Both Guava 33.3.1-jre and 33.4.0-jre matched GHSA-xxph-c9ww-hj94 in corrected OSV mapping.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f3f4117f7d813ed6cc30b4a69e0b2cf88d33dbcf",
+      "limitation": "Partial POM coverage; actual UTP selected versions not inferred, no supported graph, runtime, trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-393",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51997330574",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact checkout passed all eight steps, 15 Python, 24 Node and eight free-runner negative cases; ten workflow policy checks.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f3f4117f7d813ed6cc30b4a69e0b2cf88d33dbcf",
+      "limitation": "Planning validation only."
     }
   ]
 }
