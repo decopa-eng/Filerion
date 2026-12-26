@@ -42,6 +42,18 @@ def main():
     data = {name: load(*spec) for name, spec in FILES.items()}
     for key in ("wp", "r"):
         graph(data[key])
+    packages = data["wp"]
+    require(packages["WP-02"]["depends_on"] == ["WP-01"], "Research replan must follow discovery")
+    require("WP-02" in packages["WP-03"]["depends_on"], "Foundation must follow research replan")
+    require(packages["WP-13"]["depends_on"] == ["WP-03"], "Post-Foundation replan must follow Foundation")
+    require("WP-13" in packages["WP-04"]["depends_on"], "SafeCore must follow post-Foundation replan")
+    def ancestors(key):
+        return {dep for parent in packages[key]["depends_on"] for dep in ({parent} | ancestors(parent))}
+    for key in (f"WP-{i:02d}" for i in range(4, 13)):
+        require("WP-13" in ancestors(key), f"Post-Foundation gate bypass: {key}")
+    for key, row in packages.items():
+        if row["status"] in {"accepted", "in_progress"}:
+            require(all(packages[dep]["status"] == "accepted" for dep in row["depends_on"]), f"Unaccepted prerequisite: {key}")
     for row in data["src"].values():
         require(set(row["topics"]) <= data["r"].keys(), row["id"])
     for row in data["r"].values():

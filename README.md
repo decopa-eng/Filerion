@@ -25,4 +25,4 @@ Feature scope, technical architecture, supported Android versions, distribution 
 - [Agent instructions](AGENTS.md) · [Current state](PROJECT-STATE.md) · [Master work plan](docs/project/WORK-PLAN.md)
 - [Research protocol](docs/research/PROTOCOL.md) · [Feature register (proposed)](docs/product/features.json)
 
-Research-first planning is active under FIL-DIR-001; mandatory research-driven plan revision precedes production implementation.
+Research-first planning is active under FIL-DIR-001; WP-02 is the mandatory research-driven plan revision. FIL-DIR-003 adds WP-13, a second mandatory replan after accepted WP-03 Foundation and before WP-04 or downstream implementation.

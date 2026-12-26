@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "packages": [
     {
       "id": "WP-00",
@@ -36,12 +36,21 @@
       ]
     },
     {
+      "id": "WP-13",
+      "title": "Post-Foundation review & mandatory replan",
+      "exit": "Accepted WP-03 evidence baseline; measured build/test/architecture feasibility; delta review of requirements, technology, risk, licenses, budgets, UX and dependency DAG; revised plan rev 3.0+ and traceable gate decision G9; critical gaps closed or affected scope explicitly deferred without weakening safety",
+      "status": "pending",
+      "depends_on": [
+        "WP-03"
+      ]
+    },
+    {
       "id": "WP-04",
       "title": "UniversalFS + SafeCore",
       "exit": "Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI",
       "status": "pending",
       "depends_on": [
-        "WP-03"
+        "WP-13"
       ]
     },
     {

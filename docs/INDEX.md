@@ -5,7 +5,8 @@
 | [Agent instructions](../AGENTS.md) | How every future agent works |
 | [Current state](../PROJECT-STATE.md) | Resume point and blockers |
 | [Owner directives](project/DIRECTIVES.md) | Approved instructions vs proposals |
-| [Work plan](project/WORK-PLAN.md) | Phases and mandatory replan |
+| [Work plan](project/WORK-PLAN.md) | Phases and both mandatory replans |
+| [Post-Foundation review](project/POST-FOUNDATION-REPLAN.md) | WP-13 / G9 evidence, deltas and acceptance |
 | [Work packages](project/work-packages.json) | Machine-readable task index |
 | [Feature register](product/features.json) | FLR-01..40, CORE-01..16 proposed scope |
 | [Research protocol](research/PROTOCOL.md) | Search breadth, evidence, acceptance |
@@ -24,3 +25,5 @@
 ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature areas), CORE (shared responsibilities), REQ (atomic requirement), R (research), SRC (source), FIND (finding), ADR (technical decision), WP (work package), TST (test), RUN (execution evidence), LOG (session). Allocate monotonic unique IDs within each family, never renumber; record supersedes/related IDs. Atomic requirements and test records are generated during research synthesis; no fake placeholder passing tests.
 
 DEP = third-party candidate/adoption record. R-21 precedes R-20 synthesis by dependency, not numeric order.
+ 
+WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply execution order.

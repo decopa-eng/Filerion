@@ -10,3 +10,5 @@ Start with [PROJECT-STATE.md](PROJECT-STATE.md), [index](docs/INDEX.md), [work p
 - Write repository records in English for portability (owner-facing reports may be Turkish). Stable IDs are never recycled; link evidence to source URL/revision, date, feature, decision and test. Check links, IDs, state consistency, diff and branch head before/after commits. Prefer atomic documentation changes and non-force updates.
 
 - Select languages and a compatible current stable toolchain per [technology policy](docs/project/TECHNOLOGY-STRATEGY.md). Require benchmarks and security/ABI review for native adoption. Run `python3 scripts/validate_project.py` before and after substantive changes where executable access exists; record actual run environment and result.
+
+- FIL-DIR-003: enforce the second mandatory replan WP-13/G9 after accepted WP-03 and before WP-04 or downstream work. Pin Foundation evidence, correct/retest defects, revise the plan and record acceptance or blocker in [post-Foundation review](docs/project/POST-FOUNDATION-REPLAN.md). Never infer execution order from WP numeric IDs; use the dependency DAG. Do not bypass either replan gate.

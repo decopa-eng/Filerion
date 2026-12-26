@@ -1,4 +1,4 @@
-# Master work plan — rev 1.1 (2026-12-26)
+# Master work plan — rev 1.2 (2026-12-26)
 
 Objective: deliver an original premium Android advanced file manager with safety and privacy, measured efficiency and predictable failure behavior. Do not optimize feature count at the expense of usefulness. Canonical tasks: [work-packages.json](work-packages.json). Scope baseline: [features](../product/features.json). Research: [protocol](../research/PROTOCOL.md), [topics](../research/topics.json).
 
@@ -8,7 +8,8 @@ Objective: deliver an original premium Android advanced file manager with safety
 | WP-01 | Discovery & research | WP-00 | R-01–R-19 and R-21; platform evidence, competitor comparison, library shortlist and gap register |
 | WP-02 | Feasibility spikes & research synthesis | WP-01 | Synthetic proof-of-concepts for high-risk claims; R-20; revised plan, feature IDs, dependency DAG, risks and budget; evidence-based technical acceptance; escalate only unresolved owner decisions |
 | WP-03 | Foundation | WP-02 accepted | Architecture contracts, security threat model, design tokens/assets, SDK/CI decisions, test harness |
-| WP-04 | UniversalFS + SafeCore | WP-03 | Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI |
+| WP-13 | Post-Foundation review & mandatory replan | WP-03 accepted | G9; actual Foundation evidence, gaps, updated requirements/risks/budgets/DAG, revised plan rev 3.0+, accepted decision |
+| WP-04 | UniversalFS + SafeCore | WP-13 accepted | Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI |
 | WP-05 | Core Explorer | WP-04 | Read/navigation/search basics, permission flows, tabs/panes, copy/move UX; regression |
 | WP-06 | Professional Explorer & DeepScan | WP-05 | Archives, batch tools, preview/edit, exact duplicates, safe analysis/cleanup |
 | WP-07 | Connect | WP-04, WP-05 | Network adapters and discovery, transfer/server, authentication, interoperability |
@@ -25,6 +26,11 @@ Objective: deliver an original premium Android advanced file manager with safety
 4. Revise work plan to rev 2.0+, preserve prior revision in Git history and changelog; map research -> findings -> requirements -> decisions -> tests -> phases; list routine technical choices (SDK, package ID, optional integrations) and unresolved owner decisions (original licensing, distribution, costs).
 5. Run consistency review and targeted recheck until no unresolved critical planning defect, or document explicit blocker. Publish the technical decision packet and accept routine decisions under FIL-DIR-002 when evidence is sufficient; escalate only unresolved consequential choices. Do not start production coding before research and applicable architecture prerequisites; defer affected scope if blocked. No invented completeness or independent review.
 
+## Mandatory post-Foundation replan (WP-13 / G9)
+This is a second, separate gate required by FIL-DIR-003. WP-02/R-20 remains the first research-driven replan. WP-13 follows accepted WP-03 and blocks WP-04 and all downstream implementation, qualification and maintenance. IDs are immutable; WP-13 executes between WP-03 and WP-04, not after WP-12.
+
+Use the [post-Foundation review record](POST-FOUNDATION-REPLAN.md). Pin the accepted Foundation commit and evidence; compare actual module boundaries, contracts, threat model, provider capability assumptions, design assets/accessibility, compatible toolchain/build/test results, dependency provenance, and measured budgets against the WP-02 baseline. Recheck missed needs, failure modes, licensing, reproducibility, migration and resource use; research newly discovered gaps and test realistic alternatives with synthetic fixtures. Fix Foundation defects in WP-03 and revalidate before accepting WP-13. Revise requirements, phase priorities, estimates, risk register, test matrix, dependency graph and plan to rev 3.0+ (or next higher revision); document deltas and rejected/deferred options, preserve stable IDs and approved brand. Record explicit G9 acceptance with reviewed evidence and residual risks, or blocker. Do not bypass a critical architecture/safety prerequisite by deferring it; defer only separable affected features and revalidate dependencies. Routine technical decisions are delegated; unresolved consequential choices follow FIL-DIR-002. Same-agent review is not independent assurance.
+
 ## Work cycle (every task)
 Inspect HEAD/index/state -> define acceptance -> research/design -> implement or document -> run feasible tests -> review failures and unintended changes -> correct -> rerun -> record evidence and residual risks -> atomic commit -> reread committed result -> next task. For high-risk changes use adversarial scenarios, not just happy paths. Human/independent audit remains separate from same-agent self-review.
 
@@ -38,3 +44,6 @@ Use public evidence and existing authorized tools; no paid runner, credential-de
 - Include installation/update/rollback, localization, offline failure, malicious inputs, accessibility, OEM variance, user exit/export, and operational support in discovery; explicitly measure filesystem/network rather than assuming language speed.
 - At every phase gate: validate IDs and dependency DAG, evidence links, status transitions, security and risk disposition; run executable tests when available, log blocked/not-run separately. Repeat focused review when a new material defect is found. No infinite loop or unverifiable 100% claim.
 - WP-02 remains the mandatory full research-driven rev 2.0+ replan; rev 1.1 is a governance correction, not research completion.
+
+## Rev 1.2 — second mandatory replan (FIL-DIR-003)
+- Insert WP-13 immediately after WP-03 and before WP-04; preserve all prior package IDs and WP-02. The machine DAG and acceptance criteria enforce both gates. This is a planning change only; WP-03 and WP-13 are pending.

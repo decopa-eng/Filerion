@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "findings": [
     {
       "id": "FIND-001",
@@ -166,6 +166,14 @@
       "research": "R-21",
       "status": "open",
       "resolution": "Require application-specific build and benchmark spikes."
+    },
+    {
+      "id": "FIND-020",
+      "description": "Previous plan permitted downstream implementation directly after Foundation without an evidence-based second replan.",
+      "severity": "high",
+      "research": "R-20",
+      "status": "resolved_planning",
+      "resolution": "FIL-DIR-003; WP-13/G9 inserted as mandatory post-Foundation gate, downstream DAG and validator updated; actual Foundation and gate acceptance remain pending."
     }
   ]
 }
