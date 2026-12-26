@@ -102,3 +102,6 @@
 
 ## LOG-032 — 2026-12-26
 - Parent 4db57ae139a2f8f4af2cad52ecf38c288d326b8a. RUN-006/007/008 read. Detected SDK package-name false-negative: actual API37 packaging uses android-37.0 (upstream report inspected). Corrected both probes and SDK list parser, exact local package XML identity check, parser fixture. No installation attempted in RUN-006; no proof of platform absence. Corrected runner results pending; previous preflight observations of Gradle and POMs retained. No gate change.
+
+## LOG-033 — 2026-12-26
+- Parent c5ccbc9dac532b53dbef01abc077b85efe12b472. RUN-009 corrected preflight success; SDK37.0 present. RUN-010 exact package listed and XML identity passed but metadata check rejected, no install. RUN-011 planning CI passed. Corrected metadata reconciliation, retained exact package/revision and jar validation; added disposable Java17/D8 smoke, not APK or AGP build. Run pending, no gate changes.

@@ -16,3 +16,5 @@ RUN-002 TC-A preflight: five official POM coordinates retrieved; JDK21 and Build
 RUN-004 repeated partial preflight (same SDK37 absence); RUN-005 exact planning CI passed. Stable SDK37 feasibility workflow configured, no new license acceptance or product build; actual SDK run pending. Evidence-only profile updates no longer trigger redundant full toolchain preflight; manual dispatch for reviewed pin changes.
 
 RUN-006 SDK probe failed before installation because it searched the obsolete bare package name; RUN-007 planning CI passed, RUN-008 repeated old-path preflight. Corrected both probes to android-37.0; exact package presence not yet observed, prior missing-SDK inference superseded. No symlink, downgrade or new license acceptance.
+
+RUN-009 corrected TC-A preflight passed; SDK37.0 already present. RUN-010 SDK metadata guard failed despite exact package listed; investigate source/XML values, test direct Java/DEX smoke. RUN-011 planning passed. Full AGP/Kotlin/Compose dependency/build still unverified.
