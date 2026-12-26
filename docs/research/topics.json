@@ -1,5 +1,5 @@
 {
-  "revision": 27,
+  "revision": 28,
   "topics": [
     {
       "id": "R-01",
@@ -615,7 +615,9 @@
         "SRC-195",
         "SRC-209",
         "SRC-214",
-        "SRC-218"
+        "SRC-218",
+        "SRC-364",
+        "SRC-365"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -667,7 +669,9 @@
         "SRC-314",
         "SRC-315",
         "SRC-336",
-        "SRC-349"
+        "SRC-349",
+        "SRC-362",
+        "SRC-363"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -759,7 +763,11 @@
         "SRC-357",
         "SRC-358",
         "SRC-359",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-363",
+        "SRC-366",
+        "SRC-367"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -944,7 +952,13 @@
         "SRC-358",
         "SRC-359",
         "SRC-360",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-363",
+        "SRC-364",
+        "SRC-365",
+        "SRC-366",
+        "SRC-367"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [
@@ -1037,7 +1051,12 @@
         "SRC-357",
         "SRC-358",
         "SRC-360",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-363",
+        "SRC-364",
+        "SRC-365",
+        "SRC-366"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

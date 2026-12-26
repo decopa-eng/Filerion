@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4328,6 +4328,51 @@
         "Open with chosen handler, cancel chooser and attempt out-of-scope access."
       ],
       "expected": "No raw private path exposed; no unauthorized write or persisted access; missing handler and expired grant explicitly reported.",
+      "evidence": []
+    },
+    {
+      "id": "TST-264",
+      "req_ids": [
+        "REQ-264"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Disposable research APK and exact resolved dependency graph.",
+      "steps": [
+        "Inspect actual .so files separately from directory entries; record ABI, ELF LOAD p_align and APK zipalign -P 16, provenance and runtime 4/16KiB tests before admission."
+      ],
+      "expected": "Record scoped observed evidence and explicitly block missing checks; no product runtime pass.",
+      "evidence": []
+    },
+    {
+      "id": "TST-265",
+      "req_ids": [
+        "REQ-265"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Disposable research APK and exact resolved dependency graph.",
+      "steps": [
+        "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation."
+      ],
+      "expected": "Record scoped observed evidence and explicitly block missing checks; no product runtime pass.",
+      "evidence": []
+    },
+    {
+      "id": "TST-266",
+      "req_ids": [
+        "REQ-266"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Disposable research APK and exact resolved dependency graph.",
+      "steps": [
+        "After first-use metadata generation, replay clean release offline with strict verification and no metadata rewriting; compare APK bytes and entry payloads, retain observed metadata digest and artifact inventory; independently verify origins, hashes, licenses and advisories before product admission."
+      ],
+      "expected": "Record scoped observed evidence and explicitly block missing checks; no product runtime pass.",
       "evidence": []
     }
   ]

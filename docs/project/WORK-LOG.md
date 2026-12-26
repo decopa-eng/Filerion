@@ -114,3 +114,6 @@
 
 ## LOG-036 — 2026-12-26
 - Parent 6945c80427f0e2fdcdf409c0e5d8ec1e4fe7bcf7. RUN-015 planning CI success on exact parent (13+24 negative mutations, 251 REQ/TST). Android build run 51984217753 still in progress at record creation. FLR-01 scope gap review adds REQ/TST-252..263 (12 feature slices); 263 requirements/tests, zero product tests executed, all 139 finding links retained. Existing IDs, priorities, gate and toolchain pins unchanged. Candidate validation 24 negative cases. Remaining feature scope refinement and build result open.
+
+## LOG-037 — 2026-12-26
+- Parent 3bfcabef18bf7da872367478bf78aaea9b2e6c4d. RUN-016 exact build success recorded with 87 runtime resolution entries, 449 metadata components and APK hashes. RUN-017 planning success. SRC-362..367, FIND-140..142, REQ/TST-264..266. Fixed research Activity host integration; added ELF/ZIP inventory, observed checksum records and clean offline strict replay, no independent trust or runtime claim. 367 sources, 142 findings, 134 open (18 critical), 266 TST not_run. Both replans unchanged. New experiment pending.

@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import shutil
+import struct
 import subprocess
 import tempfile
 import zipfile
@@ -13,6 +14,49 @@ from probe_sdk import license_fingerprint, properties
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "docs/research/experiments/android-build-spike"
+
+
+def elf_alignment(data):
+    if len(data) < 64 or data[:4] != b"\x7fELF" or data[5] != 1:
+        raise ValueError("Unsupported ELF header")
+    if data[4] == 2:
+        offset = struct.unpack_from("<Q", data, 32)[0]
+        size, count = struct.unpack_from("<HH", data, 54)
+        fmt, align_index = "<IIQQQQQQ", 7
+    elif data[4] == 1:
+        offset = struct.unpack_from("<I", data, 28)[0]
+        size, count = struct.unpack_from("<HH", data, 42)
+        fmt, align_index = "<IIIIIIII", 7
+    else:
+        raise ValueError("Unknown ELF class")
+    if size < struct.calcsize(fmt) or count == 0 or offset + size * count > len(data):
+        raise ValueError("Invalid ELF program header table")
+    loads = [struct.unpack_from(fmt, data, offset + i * size) for i in range(count)]
+    alignments = [x[align_index] for x in loads if x[0] == 1]
+    if not alignments:
+        raise ValueError("No ELF LOAD segment")
+    return {"elf_class": data[4], "machine": struct.unpack_from("<H", data, 18)[0],
+            "load_alignments": alignments,
+            "load_alignment_16k": all(a >= 16384 and a & (a - 1) == 0 for a in alignments)}
+
+
+def apk_inventory(apk):
+    with zipfile.ZipFile(apk) as z:
+        names = z.namelist()
+        if len(names) != len(set(names)) or "classes.dex" not in names or "AndroidManifest.xml" not in names:
+            raise ValueError("Invalid research APK")
+        payload = {x.filename: hashlib.sha256(z.read(x)).hexdigest()
+                   for x in z.infolist() if not x.is_dir()}
+        libraries = []
+        for x in z.infolist():
+            if x.filename.startswith("lib/") and x.filename.endswith(".so") and not x.is_dir():
+                data = z.read(x)
+                libraries.append({"entry": x.filename, "bytes": len(data), "sha256": payload[x.filename],
+                                  "compression": x.compress_type, **elf_alignment(data)})
+    with apk.open("rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    return {"apk": apk.name, "bytes": apk.stat().st_size, "sha256": digest,
+            "libraries": libraries, "payload": payload}
 
 
 def main():
@@ -55,22 +99,46 @@ def main():
             print(json.dumps({"task": task, "exit": run.returncode}), flush=True)
             if run.returncode:
                 break
-        for apk in sorted((proj / "build/outputs/apk").rglob("*.apk")):
-            with zipfile.ZipFile(apk) as z:
-                names = z.namelist()
-                assert "AndroidManifest.xml" in names and "classes.dex" in names
-            with apk.open("rb") as f:
-                digest = hashlib.file_digest(f, "sha256").hexdigest()
-            print(json.dumps({"research_apk": apk.name, "bytes": apk.stat().st_size,
-                              "sha256_observed": digest, "native_entries": sum(n.startswith("lib/") for n in names)}), flush=True)
-        mapping = proj / "build/outputs/mapping/release/mapping.txt"
+        if len(outcomes) != 4 or any(outcomes.values()):
+            raise SystemExit("Initial research tasks failed")
+        releases = list((proj / "build/outputs/apk/release").glob("*.apk"))
+        if len(releases) != 1:
+            raise SystemExit("Expected one unsigned release APK")
+        first = apk_inventory(releases[0])
+        alignment = subprocess.run([str(sdk / "build-tools/36.0.0/zipalign"), "-c", "-P", "16", "4", str(releases[0])],
+                                   stdin=subprocess.DEVNULL, timeout=60)
+        print(json.dumps({"native_inventory": first["libraries"], "zipalign_exit": alignment.returncode}), flush=True)
         meta = proj / "gradle/verification-metadata.xml"
-        if meta.is_file():
-            import xml.etree.ElementTree as ET
-            tree = ET.parse(meta)
-            print(json.dumps({"verification_metadata_observed": True,
-                              "component_count": sum(e.tag.endswith("}component") for e in tree.iter()),
-                              "independently_trusted": False}), flush=True)
+        import xml.etree.ElementTree as ET
+        tree = ET.parse(meta)
+        observed_hash = hashlib.sha256(meta.read_bytes()).hexdigest()
+        components = [e for e in tree.iter() if e.tag.rsplit("}", 1)[-1] == "component"]
+        print(json.dumps({"verification_metadata_sha256_observed": observed_hash,
+                          "component_count": len(components), "independently_trusted": False}), flush=True)
+        # Record complete checksum inventory from the generated XML, not an admission ledger.
+        for c in components:
+            items = []
+            for a in c:
+                if a.tag.rsplit("}", 1)[-1] == "artifact":
+                    items.append({"name": a.get("name"), "sha256": [x.get("value") for x in a if x.tag.rsplit("}", 1)[-1] == "sha256"]})
+            print("OBSERVED_COMPONENT " + json.dumps({"group": c.get("group"), "name": c.get("name"), "version": c.get("version"), "artifacts": items}), flush=True)
+        replay = subprocess.run(cmd + ["--offline", "--dependency-verification", "strict",
+                                        "--no-build-cache", "clean", "assembleRelease"],
+                                env=env, stdin=subprocess.DEVNULL, timeout=480)
+        print(json.dumps({"offline_strict_replay_exit": replay.returncode}), flush=True)
+        if replay.returncode:
+            raise SystemExit("Offline strict replay failed")
+        second = apk_inventory(releases[0])
+        changed = sorted(k for k in first["payload"].keys() | second["payload"].keys()
+                         if first["payload"].get(k) != second["payload"].get(k))
+        unchanged_metadata = hashlib.sha256(meta.read_bytes()).hexdigest() == observed_hash
+        print(json.dumps({"release_first": first["sha256"], "release_replay": second["sha256"],
+                          "byte_identical": first["sha256"] == second["sha256"],
+                          "payload_changed_entries": changed, "metadata_unchanged": unchanged_metadata,
+                          "same_environment_only": True}), flush=True)
+        mapping = proj / "build/outputs/mapping/release/mapping.txt"
+        if not unchanged_metadata or alignment.returncode or any(not x["load_alignment_16k"] for x in first["libraries"]):
+            raise SystemExit("Static alignment or metadata integrity failed")
         print(json.dumps({"tasks": outcomes, "r8_mapping_present": mapping.is_file(),
                           "product_build": "not_run", "runtime": "not_run",
                           "dependency_adoption": False}), flush=True)

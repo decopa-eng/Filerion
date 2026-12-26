@@ -1,8 +1,8 @@
 {
-  "revision": 3,
+  "revision": 4,
   "checked": "2026-12-26",
   "status": "research_candidates_not_build_configuration",
-  "artifact_verification": "preflight_and_sdk_smoke_passed_full_build_pending",
+  "artifact_verification": "isolated_android_build_passed_dependency_admission_pending",
   "candidate_profiles": [
     {
       "id": "TC-A",
@@ -107,7 +107,12 @@
     "SRC-357",
     "SRC-358",
     "SRC-360",
-    "SRC-361"
+    "SRC-361",
+    "SRC-362",
+    "SRC-363",
+    "SRC-364",
+    "SRC-365",
+    "SRC-366"
   ],
   "gate": "WP-02/R-20 must prove an actual supported artifact tuple and isolated Android compile/lint/minification before WP-03; no production code or dependency adoption on this record.",
   "observed_preflight": {
@@ -203,6 +208,45 @@
     "d8_min_api29": "passed",
     "dex_bytes": 740,
     "agp_build": "not_run",
+    "product_build": "not_run",
+    "runtime": "not_run",
+    "dependency_adoption": false
+  },
+  "observed_android_build": {
+    "run": "RUN-016",
+    "url": "https://github.com/decopa-eng/Filerion/actions/runs/51984217753",
+    "head": "6945c80427f0e2fdcdf409c0e5d8ec1e4fe7bcf7",
+    "job": 160727452936,
+    "conclusion": "success",
+    "plugins": [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    ],
+    "runtime_resolution_entries": 87,
+    "apks": [
+      {
+        "research_apk": "filerion-research-spike-debug.apk",
+        "bytes": 23390805,
+        "sha256_observed": "0f8df8a43241d278b486fe5b7db057da354af5e40c0c9b05142e9eebfbab891d",
+        "native_entries": 4
+      },
+      {
+        "research_apk": "filerion-research-spike-release-unsigned.apk",
+        "bytes": 762459,
+        "sha256_observed": "b173a197242fe67337f5c2c130238e3908e7fb0c114e05600f1057eb3305a781",
+        "native_entries": 4
+      }
+    ],
+    "verification_metadata_components": 449,
+    "independently_trusted": false,
+    "task_results": {
+      "reportProbeVersions": 0,
+      "assembleDebug": 0,
+      "lintDebug": 0,
+      "assembleRelease": 0
+    },
+    "r8_mapping_present": true,
     "product_build": "not_run",
     "runtime": "not_run",
     "dependency_adoption": false

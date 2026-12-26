@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -5099,7 +5099,13 @@
           "SRC-358",
           "SRC-359",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -5196,7 +5202,13 @@
           "SRC-358",
           "SRC-359",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -5949,7 +5961,13 @@
           "SRC-358",
           "SRC-359",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -6012,7 +6030,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -6123,7 +6146,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -6167,7 +6195,13 @@
           "SRC-358",
           "SRC-359",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -6369,7 +6403,13 @@
           "SRC-358",
           "SRC-359",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -6516,7 +6556,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -8117,7 +8162,11 @@
           "SRC-357",
           "SRC-358",
           "SRC-359",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -8414,7 +8463,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -9376,7 +9430,11 @@
           "SRC-357",
           "SRC-358",
           "SRC-359",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -10705,7 +10763,11 @@
           "SRC-357",
           "SRC-358",
           "SRC-359",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-366",
+          "SRC-367"
         ],
         "status": "context_not_qualification"
       }
@@ -11190,7 +11252,9 @@
           "SRC-291",
           "SRC-295",
           "SRC-336",
-          "SRC-349"
+          "SRC-349",
+          "SRC-362",
+          "SRC-363"
         ],
         "status": "context_not_qualification"
       }
@@ -11648,7 +11712,9 @@
         "SRC-352",
         "SRC-357",
         "SRC-358",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-366"
       ],
       "finding_ids": [
         "FIND-135"
@@ -11695,7 +11761,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -11723,7 +11794,9 @@
         "SRC-352",
         "SRC-357",
         "SRC-358",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-366"
       ],
       "finding_ids": [
         "FIND-136"
@@ -11770,7 +11843,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -11797,7 +11875,9 @@
         "SRC-352",
         "SRC-357",
         "SRC-358",
-        "SRC-361"
+        "SRC-361",
+        "SRC-362",
+        "SRC-366"
       ],
       "finding_ids": [
         "FIND-137"
@@ -11844,7 +11924,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -11950,7 +12035,12 @@
           "SRC-357",
           "SRC-358",
           "SRC-360",
-          "SRC-361"
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
         ],
         "status": "context_not_qualification"
       }
@@ -12602,6 +12692,220 @@
         "status": "context_not_qualification"
       },
       "title": "Open with and external sharing"
+    },
+    {
+      "id": "REQ-264",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-02",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "risk_regression",
+      "behavior": "Inspect actual .so files separately from directory entries; record ABI, ELF LOAD p_align and APK zipalign -P 16, provenance and runtime 4/16KiB tests before admission.",
+      "research": [
+        "R-21"
+      ],
+      "source_refs": [
+        "SRC-362",
+        "SRC-363"
+      ],
+      "finding_ids": [
+        "FIND-140"
+      ],
+      "test_ids": [
+        "TST-264"
+      ],
+      "precondition": "Unexpected packaged native entries need exact ELF/ABI and alignment qualification even when original application source is Kotlin.",
+      "failure_policy": "Keep affected capability unqualified; no inferred product pass.",
+      "provenance": {
+        "direct_finding_evidence": "recorded_in_finding",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-260",
+          "SRC-276",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
+        ],
+        "status": "context_not_qualification"
+      }
+    },
+    {
+      "id": "REQ-265",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-02",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "risk_regression",
+      "behavior": "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation.",
+      "research": [
+        "R-21"
+      ],
+      "source_refs": [
+        "SRC-362",
+        "SRC-364",
+        "SRC-365"
+      ],
+      "finding_ids": [
+        "FIND-141"
+      ],
+      "test_ids": [
+        "TST-265"
+      ],
+      "precondition": "Build success alone does not establish Compose lifecycle and saved-state host correctness.",
+      "failure_policy": "Keep affected capability unqualified; no inferred product pass.",
+      "provenance": {
+        "direct_finding_evidence": "recorded_in_finding",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-260",
+          "SRC-276",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
+        ],
+        "status": "context_not_qualification"
+      }
+    },
+    {
+      "id": "REQ-266",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-02",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "risk_regression",
+      "behavior": "After first-use metadata generation, replay clean release offline with strict verification and no metadata rewriting; compare APK bytes and entry payloads, retain observed metadata digest and artifact inventory; independently verify origins, hashes, licenses and advisories before product admission.",
+      "research": [
+        "R-21"
+      ],
+      "source_refs": [
+        "SRC-362",
+        "SRC-366"
+      ],
+      "finding_ids": [
+        "FIND-142"
+      ],
+      "test_ids": [
+        "TST-266"
+      ],
+      "precondition": "Repeated checksum bootstrap can silently expand the observed trust set and cannot establish independently trusted reproducibility.",
+      "failure_policy": "Keep affected capability unqualified; no inferred product pass.",
+      "provenance": {
+        "direct_finding_evidence": "recorded_in_finding",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-011",
+          "SRC-109",
+          "SRC-130",
+          "SRC-131",
+          "SRC-132",
+          "SRC-133",
+          "SRC-134",
+          "SRC-135",
+          "SRC-136",
+          "SRC-260",
+          "SRC-276",
+          "SRC-334",
+          "SRC-335",
+          "SRC-336",
+          "SRC-338",
+          "SRC-339",
+          "SRC-340",
+          "SRC-341",
+          "SRC-342",
+          "SRC-343",
+          "SRC-344",
+          "SRC-345",
+          "SRC-346",
+          "SRC-347",
+          "SRC-348",
+          "SRC-349",
+          "SRC-352",
+          "SRC-354",
+          "SRC-355",
+          "SRC-356",
+          "SRC-357",
+          "SRC-358",
+          "SRC-360",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-364",
+          "SRC-365",
+          "SRC-366"
+        ],
+        "status": "context_not_qualification"
+      }
     }
   ]
 }

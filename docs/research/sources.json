@@ -1,5 +1,5 @@
 {
-  "revision": 27,
+  "revision": 28,
   "sources": [
     {
       "id": "SRC-001",
@@ -6900,6 +6900,121 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Current Gradle documentation; exact trial configuration and dependency graph not yet tested."
+    },
+    {
+      "id": "SRC-362",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51984217753",
+      "type": "internal-experiment",
+      "status": "executed_android_build_spike",
+      "evidence_level": "E3",
+      "finding": "TC-A exact checkout resolved AGP9.3.1/KGP2.4.20/Compose compiler2.4.20, Compose1.12.1; report, debug APK, lintDebug, release R8/resource optimization all exit 0. 449 verification metadata components, 87 resolution entries including root, four lib/ ZIP entries per APK.",
+      "topics": [
+        "R-21",
+        "R-15",
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "6945c80427f0e2fdcdf409c0e5d8ec1e4fe7bcf7",
+      "limitation": "Synthetic build only, no runtime, native identity, independent checksum verification, full dependency admission or product size claim."
+    },
+    {
+      "id": "SRC-363",
+      "url": "https://developer.android.com/guide/practices/page-sizes",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Android 16KiB qualification requires both ELF LOAD alignment and APK ZIP alignment, plus actual runtime testing.",
+      "topics": [
+        "R-21",
+        "R-15",
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Static checks do not establish runtime compatibility."
+    },
+    {
+      "id": "SRC-364",
+      "url": "https://developer.android.com/reference/androidx/activity/ComponentActivity",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "ComponentActivity supplies LifecycleOwner and SavedStateRegistryOwner; ComposeView host should provide view tree owners.",
+      "topics": [
+        "R-21",
+        "R-14",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Reference API, actual fixture lifecycle not exercised."
+    },
+    {
+      "id": "SRC-365",
+      "url": "https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/compose-in-views",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Composition lifecycle and saved state depend on correct host integration; standalone ComposeView is not proof of a valid Activity runtime.",
+      "topics": [
+        "R-21",
+        "R-14",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "No runtime observed."
+    },
+    {
+      "id": "SRC-366",
+      "url": "https://docs.gradle.org/current/userguide/dependency_verification.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Strict verification checks metadata and artifacts; bootstrapping cannot independently authenticate new checksums or prove absence of vulnerabilities.",
+      "topics": [
+        "R-21",
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Independent artifact and advisory review still required."
+    },
+    {
+      "id": "SRC-367",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51984696298",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Ninth planning quality run completed successfully on exact checkout containing 263 requirements/tests and unchanged finding statuses.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "3bfcabef18bf7da872367478bf78aaea9b2e6c4d",
+      "limitation": "Planning only; no product tests."
     }
   ]
 }

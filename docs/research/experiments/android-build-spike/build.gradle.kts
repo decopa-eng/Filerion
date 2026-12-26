@@ -41,6 +41,7 @@ extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtensi
 }
 dependencies {
     add("implementation", platform("androidx.compose:compose-bom:2026.09.00"))
+    add("implementation", "androidx.activity:activity:1.7.0") // already resolved in RUN-016; research pin only
     add("implementation", "androidx.compose.ui:ui")
     add("implementation", "androidx.compose.foundation:foundation")
 }
