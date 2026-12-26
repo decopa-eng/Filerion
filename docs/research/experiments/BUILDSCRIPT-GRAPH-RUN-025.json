@@ -1,0 +1,1855 @@
+{
+  "run": "RUN-025",
+  "head": "169deff4c8e6b27cb00926d99ccddd3e469c2f7d",
+  "job": 160739130587,
+  "components": [
+    "androidx.databinding:databinding-common:9.3.1",
+    "androidx.databinding:databinding-compiler-common:9.3.1",
+    "com.android.databinding:baseLibrary:9.3.1",
+    "com.android.tools.analytics-library:crash:32.3.1",
+    "com.android.tools.analytics-library:protos:32.3.1",
+    "com.android.tools.analytics-library:shared:32.3.1",
+    "com.android.tools.analytics-library:tracker:32.3.1",
+    "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+    "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+    "com.android.tools.build:aapt2-proto:9.3.1-15703166",
+    "com.android.tools.build:aaptcompiler:9.3.1",
+    "com.android.tools.build:apksig:9.3.1",
+    "com.android.tools.build:apkzlib:9.3.1",
+    "com.android.tools.build:builder-model:9.3.1",
+    "com.android.tools.build:builder-test-api:9.3.1",
+    "com.android.tools.build:builder:9.3.1",
+    "com.android.tools.build:bundletool:1.18.3",
+    "com.android.tools.build:gradle-api:9.3.1",
+    "com.android.tools.build:gradle-common-api:9.3.1",
+    "com.android.tools.build:gradle-settings-api:9.3.1",
+    "com.android.tools.build:gradle:9.3.1",
+    "com.android.tools.build:manifest-merger:32.3.1",
+    "com.android.tools.ddms:ddmlib:32.3.1",
+    "com.android.tools.layoutlib:layoutlib-api:32.3.1",
+    "com.android.tools.lint:lint-model:32.3.1",
+    "com.android.tools.lint:lint-typedef-remover:32.3.1",
+    "com.android.tools.utp:gradle-work-action-api:32.3.1",
+    "com.android.tools:annotations:32.3.1",
+    "com.android.tools:common:32.3.1",
+    "com.android.tools:dvlib:32.3.1",
+    "com.android.tools:repository:32.3.1",
+    "com.android.tools:sdk-common:32.3.1",
+    "com.android.tools:sdklib:32.3.1",
+    "com.android:signflinger:9.3.1",
+    "com.android:zipflinger:9.3.1",
+    "com.google.auto.value:auto-value-annotations:1.6.2",
+    "com.google.code.findbugs:jsr305:3.0.2",
+    "com.google.code.gson:gson:2.11.0",
+    "com.google.crypto.tink:tink:1.7.0",
+    "com.google.dagger:dagger:2.28.3",
+    "com.google.errorprone:error_prone_annotations:2.36.0",
+    "com.google.flatbuffers:flatbuffers-java:1.12.0",
+    "com.google.guava:failureaccess:1.0.2",
+    "com.google.guava:guava:33.4.0-jre",
+    "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+    "com.google.j2objc:j2objc-annotations:3.0.0",
+    "com.google.jimfs:jimfs:1.1",
+    "com.google.protobuf:protobuf-java-util:3.25.5",
+    "com.google.protobuf:protobuf-java:3.25.5",
+    "com.googlecode.juniversalchardet:juniversalchardet:1.0.3",
+    "com.squareup:javapoet:1.13.0",
+    "com.squareup:javawriter:2.5.0",
+    "com.sun.istack:istack-commons-runtime:3.0.8",
+    "com.sun.xml.fastinfoset:FastInfoset:1.2.16",
+    "commons-codec:commons-codec:1.17.1",
+    "commons-io:commons-io:2.16.1",
+    "commons-logging:commons-logging:1.2",
+    "jakarta.activation:jakarta.activation-api:1.2.1",
+    "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2",
+    "javax.inject:javax.inject:1",
+    "net.java.dev.jna:jna-platform:5.6.0",
+    "net.java.dev.jna:jna:5.6.0",
+    "net.sf.jopt-simple:jopt-simple:4.9",
+    "net.sf.kxml:kxml2:2.3.0",
+    "org.apache.commons:commons-compress:1.27.1",
+    "org.apache.commons:commons-lang3:3.16.0",
+    "org.apache.httpcomponents:httpclient:4.5.14",
+    "org.apache.httpcomponents:httpcore:4.4.16",
+    "org.apache.httpcomponents:httpmime:4.5.6",
+    "org.bitbucket.b_c:jose4j:0.9.5",
+    "org.bouncycastle:bcpkix-jdk18on:1.79",
+    "org.bouncycastle:bcprov-jdk18on:1.79",
+    "org.bouncycastle:bcutil-jdk18on:1.79",
+    "org.checkerframework:checker-qual:3.43.0",
+    "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+    "org.glassfish.jaxb:txw2:2.3.2",
+    "org.jdom:jdom2:2.0.6",
+    "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+    "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.20",
+    "org.jetbrains.kotlin:kotlin-build-statistics:2.4.20",
+    "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.20",
+    "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.20",
+    "org.jetbrains.kotlin:kotlin-daemon-client:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+    "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+    "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.20",
+    "org.jetbrains.kotlin:kotlin-native-utils:2.4.20",
+    "org.jetbrains.kotlin:kotlin-reflect:2.3.20",
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10",
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.3.20",
+    "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20",
+    "org.jetbrains.kotlin:kotlin-util-io:2.4.20",
+    "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.20",
+    "org.jetbrains.kotlin:kotlin-util-klib:2.4.20",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+    "org.jetbrains:annotations:13.0",
+    "org.jvnet.staxex:stax-ex:1.8.1",
+    "org.ow2.asm:asm-analysis:9.9",
+    "org.ow2.asm:asm-commons:9.9",
+    "org.ow2.asm:asm-tree:9.9",
+    "org.ow2.asm:asm-util:9.9",
+    "org.ow2.asm:asm:9.9",
+    "org.slf4j:slf4j-api:1.7.30",
+    "org.tensorflow:tensorflow-lite-metadata:0.2.0",
+    "root"
+  ],
+  "edges": [
+    [
+      "root",
+      "com.android.tools.build:gradle:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:gradle-settings-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle-settings-api:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20",
+      "org.jetbrains:annotations:13.0"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10"
+    ],
+    [
+      "com.android.tools.build:gradle-settings-api:9.3.1",
+      "com.android.tools.build:gradle-common-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle-common-api:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle-common-api:9.3.1",
+      "com.android.tools.build:gradle-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "com.android.tools.build:builder-test-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder-test-api:9.3.1",
+      "com.android.tools.ddms:ddmlib:32.3.1"
+    ],
+    [
+      "com.android.tools.ddms:ddmlib:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools:common:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools:common:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.guava:failureaccess:1.0.2"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.code.findbugs:jsr305:3.0.2"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "org.checkerframework:checker-qual:3.43.0"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.errorprone:error_prone_annotations:2.36.0"
+    ],
+    [
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.j2objc:j2objc-annotations:3.0.0"
+    ],
+    [
+      "com.android.tools:common:32.3.1",
+      "net.java.dev.jna:jna-platform:5.6.0"
+    ],
+    [
+      "net.java.dev.jna:jna-platform:5.6.0",
+      "net.java.dev.jna:jna:5.6.0"
+    ],
+    [
+      "com.android.tools:common:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.ddms:ddmlib:32.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.ddms:ddmlib:32.3.1",
+      "net.sf.kxml:kxml2:2.3.0"
+    ],
+    [
+      "com.android.tools.ddms:ddmlib:32.3.1",
+      "org.jetbrains:annotations:13.0"
+    ],
+    [
+      "com.android.tools.build:builder-test-api:9.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder-test-api:9.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder-test-api:9.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "com.android.tools.build:gradle-common-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:fus-statistics-gradle-plugin:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20",
+      "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.20",
+      "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea-proto:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-idea:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-klib-commonizer-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-native-utils:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-native-utils:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-io:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-native-utils:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-klib:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-util-klib:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-io:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-build-statistics:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-build-statistics:2.4.20",
+      "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-build-statistics:2.4.20",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.google.code.gson:gson:2.11.0",
+      "com.google.errorprone:error_prone_annotations:2.36.0"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-io:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-util-klib-metadata:2.4.20",
+      "org.jetbrains.kotlin:kotlin-util-klib:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.20",
+      "org.jetbrains.kotlin:kotlin-daemon-client:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-compiler-runner:2.4.20",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "org.jetbrains:annotations:13.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.9.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0"
+    ],
+    [
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:kotlin-native-utils:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.20",
+      "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-annotations:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-native-utils:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-tooling-core:2.4.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.20",
+      "org.jetbrains.kotlin:kotlin-build-tools-api:2.4.20"
+    ],
+    [
+      "com.android.tools.build:gradle-api:9.3.1",
+      "com.android.tools.build:gradle:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle-common-api:9.3.1",
+      "com.android.tools.build:gradle-settings-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools:sdk-common:32.3.1"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools.analytics-library:shared:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "com.android.tools.analytics-library:protos:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:protos:32.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "net.java.dev.jna:jna-platform:5.6.0"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.analytics-library:shared:32.3.1",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools.build:aapt2-proto:9.3.1-15703166"
+    ],
+    [
+      "com.android.tools.build:aapt2-proto:9.3.1-15703166",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools.ddms:ddmlib:32.3.1"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1"
+    ],
+    [
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1",
+      "net.sf.kxml:kxml2:2.3.0"
+    ],
+    [
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1",
+      "org.jetbrains:annotations:13.0"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.android.tools:sdklib:32.3.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "com.android.tools:repository:32.3.1"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "com.android.tools.analytics-library:shared:32.3.1"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "com.google.jimfs:jimfs:1.1"
+    ],
+    [
+      "com.google.jimfs:jimfs:1.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "org.apache.commons:commons-compress:1.27.1"
+    ],
+    [
+      "org.apache.commons:commons-compress:1.27.1",
+      "commons-codec:commons-codec:1.17.1"
+    ],
+    [
+      "org.apache.commons:commons-compress:1.27.1",
+      "commons-io:commons-io:2.16.1"
+    ],
+    [
+      "org.apache.commons:commons-compress:1.27.1",
+      "org.apache.commons:commons-lang3:3.16.0"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2"
+    ],
+    [
+      "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2",
+      "jakarta.activation:jakarta.activation-api:1.2.1"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "org.glassfish.jaxb:txw2:2.3.2"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "com.sun.istack:istack-commons-runtime:3.0.8"
+    ],
+    [
+      "com.sun.istack:istack-commons-runtime:3.0.8",
+      "jakarta.activation:jakarta.activation-api:1.2.1"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "org.jvnet.staxex:stax-ex:1.8.1"
+    ],
+    [
+      "org.jvnet.staxex:stax-ex:1.8.1",
+      "jakarta.activation:jakarta.activation-api:1.2.1"
+    ],
+    [
+      "org.jvnet.staxex:stax-ex:1.8.1",
+      "jakarta.xml.bind:jakarta.xml.bind-api:2.3.2"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "com.sun.xml.fastinfoset:FastInfoset:1.2.16"
+    ],
+    [
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2",
+      "jakarta.activation:jakarta.activation-api:1.2.1"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools:repository:32.3.1",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "com.android.tools:dvlib:32.3.1"
+    ],
+    [
+      "com.android.tools:dvlib:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "org.apache.commons:commons-compress:1.27.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "org.apache.httpcomponents:httpcore:4.4.16"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "org.apache.httpcomponents:httpmime:4.5.6"
+    ],
+    [
+      "org.apache.httpcomponents:httpmime:4.5.6",
+      "org.apache.httpcomponents:httpclient:4.5.14"
+    ],
+    [
+      "org.apache.httpcomponents:httpclient:4.5.14",
+      "org.apache.httpcomponents:httpcore:4.4.16"
+    ],
+    [
+      "org.apache.httpcomponents:httpclient:4.5.14",
+      "commons-logging:commons-logging:1.2"
+    ],
+    [
+      "org.apache.httpcomponents:httpclient:4.5.14",
+      "commons-codec:commons-codec:1.17.1"
+    ],
+    [
+      "com.android.tools:sdklib:32.3.1",
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "javax.inject:javax.inject:1"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "net.sf.kxml:kxml2:2.3.0"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.apache.commons:commons-compress:1.27.1"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.bouncycastle:bcpkix-jdk18on:1.79"
+    ],
+    [
+      "org.bouncycastle:bcpkix-jdk18on:1.79",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    [
+      "org.bouncycastle:bcpkix-jdk18on:1.79",
+      "org.bouncycastle:bcutil-jdk18on:1.79"
+    ],
+    [
+      "org.bouncycastle:bcutil-jdk18on:1.79",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.jetbrains.kotlin:kotlin-reflect:2.3.20"
+    ],
+    [
+      "org.jetbrains.kotlin:kotlin-reflect:2.3.20",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools:sdk-common:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools:sdklib:32.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools:repository:32.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.ddms:ddmlib:32.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:aapt2-proto:9.3.1-15703166"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:aaptcompiler:9.3.1"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "com.android.tools.build:aapt2-proto:9.3.1-15703166"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.build:aaptcompiler:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.analytics-library:crash:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:crash:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:crash:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.analytics-library:crash:32.3.1",
+      "org.apache.httpcomponents:httpclient:4.5.14"
+    ],
+    [
+      "com.android.tools.analytics-library:crash:32.3.1",
+      "org.apache.httpcomponents:httpcore:4.4.16"
+    ],
+    [
+      "com.android.tools.analytics-library:crash:32.3.1",
+      "org.apache.httpcomponents:httpmime:4.5.6"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.analytics-library:shared:32.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.lint:lint-model:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "com.android.tools.build:builder-model:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder-model:9.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder-model:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "com.android.tools:repository:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "com.android.tools:sdk-common:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "com.android.tools:sdklib:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "net.sf.kxml:kxml2:2.3.0"
+    ],
+    [
+      "com.android.tools.lint:lint-model:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.lint:lint-typedef-remover:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-typedef-remover:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.lint:lint-typedef-remover:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.lint:lint-typedef-remover:32.3.1",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "androidx.databinding:databinding-compiler-common:9.3.1"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "androidx.databinding:databinding-common:9.3.1"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.android.databinding:baseLibrary:9.3.1"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.googlecode.juniversalchardet:juniversalchardet:1.0.3"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "com.squareup:javapoet:1.13.0"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "commons-io:commons-io:2.16.1"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2"
+    ],
+    [
+      "androidx.databinding:databinding-compiler-common:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "androidx.databinding:databinding-common:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.databinding:baseLibrary:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:builder-test-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.utp:gradle-work-action-api:32.3.1"
+    ],
+    [
+      "com.android.tools.utp:gradle-work-action-api:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.apache.httpcomponents:httpmime:4.5.6"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "commons-io:commons-io:2.16.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.ow2.asm:asm-analysis:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-analysis:9.9",
+      "org.ow2.asm:asm-tree:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-tree:9.9",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.ow2.asm:asm-commons:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-commons:9.9",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-commons:9.9",
+      "org.ow2.asm:asm-tree:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.ow2.asm:asm-util:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-util:9.9",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-util:9.9",
+      "org.ow2.asm:asm-tree:9.9"
+    ],
+    [
+      "org.ow2.asm:asm-util:9.9",
+      "org.ow2.asm:asm-analysis:9.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.glassfish.jaxb:jaxb-runtime:2.3.2"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "net.sf.jopt-simple:jopt-simple:4.9"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:bundletool:1.18.3"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.android.tools.build:aapt2-proto:9.3.1-15703166"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.auto.value:auto-value-annotations:1.6.2"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.errorprone:error_prone_annotations:2.36.0"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.protobuf:protobuf-java-util:3.25.5"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.code.findbugs:jsr305:3.0.2"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.errorprone:error_prone_annotations:2.36.0"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.google.protobuf:protobuf-java-util:3.25.5",
+      "com.google.j2objc:j2objc-annotations:3.0.0"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "com.google.dagger:dagger:2.28.3"
+    ],
+    [
+      "com.google.dagger:dagger:2.28.3",
+      "javax.inject:javax.inject:1"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "javax.inject:javax.inject:1"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "org.bitbucket.b_c:jose4j:0.9.5"
+    ],
+    [
+      "com.android.tools.build:bundletool:1.18.3",
+      "org.slf4j:slf4j-api:1.7.30"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "com.android.tools.build.jetifier:jetifier-core:1.0.0-beta10"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "org.ow2.asm:asm:9.9"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "org.ow2.asm:asm-util:9.9"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "org.ow2.asm:asm-commons:9.9"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "org.jdom:jdom2:2.0.6"
+    ],
+    [
+      "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.squareup:javapoet:1.13.0"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.google.protobuf:protobuf-java-util:3.25.5"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.google.crypto.tink:tink:1.7.0"
+    ],
+    [
+      "com.google.crypto.tink:tink:1.7.0",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.google.crypto.tink:tink:1.7.0",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "org.tensorflow:tensorflow-lite-metadata:0.2.0"
+    ],
+    [
+      "org.tensorflow:tensorflow-lite-metadata:0.2.0",
+      "org.checkerframework:checker-qual:3.43.0"
+    ],
+    [
+      "org.tensorflow:tensorflow-lite-metadata:0.2.0",
+      "com.google.flatbuffers:flatbuffers-java:1.12.0"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:builder:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.build:builder-model:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.build:builder-test-api:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools:sdklib:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools:sdk-common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.ddms:ddmlib:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android:signflinger:9.3.1"
+    ],
+    [
+      "com.android:signflinger:9.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android:signflinger:9.3.1",
+      "com.android.tools.build:apksig:9.3.1"
+    ],
+    [
+      "com.android:signflinger:9.3.1",
+      "com.android:zipflinger:9.3.1"
+    ],
+    [
+      "com.android:zipflinger:9.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.analytics-library:protos:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.analytics-library:tracker:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.android.tools.analytics-library:protos:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.android.tools.analytics-library:shared:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.android.tools:annotations:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "com.google.protobuf:protobuf-java:3.25.5"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.10"
+    ],
+    [
+      "com.android.tools.analytics-library:tracker:32.3.1",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.layoutlib:layoutlib-api:32.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "org.bouncycastle:bcpkix-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "javax.inject:javax.inject:1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "org.ow2.asm:asm-commons:9.9"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.build:manifest-merger:32.3.1"
+    ],
+    [
+      "com.android.tools.build:manifest-merger:32.3.1",
+      "com.android.tools:common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:manifest-merger:32.3.1",
+      "com.android.tools:sdklib:32.3.1"
+    ],
+    [
+      "com.android.tools.build:manifest-merger:32.3.1",
+      "com.android.tools:sdk-common:32.3.1"
+    ],
+    [
+      "com.android.tools.build:manifest-merger:32.3.1",
+      "com.google.code.gson:gson:2.11.0"
+    ],
+    [
+      "com.android.tools.build:manifest-merger:32.3.1",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android:zipflinger:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.build:apksig:9.3.1"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.android.tools.build:apkzlib:9.3.1"
+    ],
+    [
+      "com.android.tools.build:apkzlib:9.3.1",
+      "com.android.tools.build:apksig:9.3.1"
+    ],
+    [
+      "com.android.tools.build:apkzlib:9.3.1",
+      "com.google.code.findbugs:jsr305:3.0.2"
+    ],
+    [
+      "com.android.tools.build:apkzlib:9.3.1",
+      "com.google.guava:guava:33.4.0-jre"
+    ],
+    [
+      "com.android.tools.build:apkzlib:9.3.1",
+      "org.bouncycastle:bcpkix-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools.build:apkzlib:9.3.1",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    [
+      "com.android.tools.build:builder:9.3.1",
+      "com.squareup:javawriter:2.5.0"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:builder-model:9.3.1"
+    ],
+    [
+      "com.android.tools.build:gradle:9.3.1",
+      "com.android.tools.build:gradle-api:9.3.1"
+    ],
+    [
+      "root",
+      "org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.20"
+    ],
+    [
+      "root",
+      "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.4.20"
+    ],
+    [
+      "root",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.3.20"
+    ],
+    [
+      "root",
+      "org.jetbrains.kotlin:kotlin-reflect:2.3.20"
+    ],
+    [
+      "root",
+      "org.jetbrains:annotations:13.0"
+    ]
+  ],
+  "matched_coordinates": [
+    {
+      "advisories": {
+        "GHSA-xxph-c9ww-hj94": "2026-12-01T16:30:34.141113Z"
+      },
+      "coordinate": "com.google.guava:guava:32.0.1-jre",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "guava-32.0.1-jre.jar",
+        "guava-32.0.1-jre.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-xxph-c9ww-hj94": "2026-12-01T16:30:34.141113Z"
+      },
+      "coordinate": "com.google.guava:guava:33.3.1-jre",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "guava-33.3.1-jre.module"
+      ],
+      "binary_artifact_observed": false,
+      "classification": "metadata_only_observed",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-xxph-c9ww-hj94": "2026-12-01T16:30:34.141113Z"
+      },
+      "coordinate": "com.google.guava:guava:33.4.0-jre",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "guava-33.4.0-jre.jar",
+        "guava-33.4.0-jre.module"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools:sdk-common:32.3.1",
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-3p8m-j85q-pgmj": "2026-09-10T03:50:27.942019Z",
+        "GHSA-558v-64gr-wgg4": "2026-09-10T03:50:12.358146Z",
+        "GHSA-mj4r-2hfc-f8p6": "2026-09-10T03:51:06.526589Z"
+      },
+      "coordinate": "io.netty:netty-codec:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-4.1.110.Final.jar",
+        "netty-codec-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-3p8m-j85q-pgmj": "2026-09-10T03:50:27.942019Z",
+        "GHSA-558v-64gr-wgg4": "2026-09-10T03:50:12.358146Z",
+        "GHSA-mj4r-2hfc-f8p6": "2026-09-10T03:51:06.526589Z"
+      },
+      "coordinate": "io.netty:netty-codec:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-4.1.93.Final.jar",
+        "netty-codec-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-38f8-5428-x5cv": "2026-09-10T03:51:04.415985Z",
+        "GHSA-4mp9-239f-g9hg": "2026-09-10T03:51:10.413004Z",
+        "GHSA-57rv-r2g8-2cj3": "2026-09-10T03:51:04.645242Z",
+        "GHSA-6cqp-g7gg-8hr5": "2026-09-10T03:51:10.615779Z",
+        "GHSA-6jqx-86gh-f27w": "2026-09-10T03:51:10.812069Z",
+        "GHSA-84h7-rjj3-6jx4": "2026-09-10T03:50:31.724062Z",
+        "GHSA-8c42-7qj2-3j46": "2026-09-10T03:51:13.389261Z",
+        "GHSA-f6hv-jmp6-3vwv": "2026-09-10T03:51:05.447415Z",
+        "GHSA-fghv-69vj-qj49": "2026-09-10T03:50:28.333050Z",
+        "GHSA-gcjf-9mgh-3p7g": "2026-09-10T03:50:52.172506Z",
+        "GHSA-hvcg-qmg6-jm4c": "2026-09-10T03:50:50.025404Z",
+        "GHSA-jppx-w49h-x2qq": "2026-09-10T03:50:12.368445Z",
+        "GHSA-m4cv-j2px-7723": "2026-09-10T03:51:06.379210Z",
+        "GHSA-mvh2-crg5-v77c": "2026-09-10T03:50:52.830435Z",
+        "GHSA-pwqr-wmgm-9rr8": "2026-09-10T03:50:40.493461Z",
+        "GHSA-q4f6-jm68-57ww": "2026-09-10T03:50:52.883743Z",
+        "GHSA-v8h7-rr48-vmmv": "2026-09-10T03:50:47.637727Z",
+        "GHSA-xxqh-mfjm-7mv9": "2026-09-10T03:51:07.381332Z"
+      },
+      "coordinate": "io.netty:netty-codec-http:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-http-4.1.110.Final.jar",
+        "netty-codec-http-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-38f8-5428-x5cv": "2026-09-10T03:51:04.415985Z",
+        "GHSA-4mp9-239f-g9hg": "2026-09-10T03:51:10.413004Z",
+        "GHSA-57rv-r2g8-2cj3": "2026-09-10T03:51:04.645242Z",
+        "GHSA-5jpm-x58v-624v": "2026-09-10T03:50:10.174704Z",
+        "GHSA-6cqp-g7gg-8hr5": "2026-09-10T03:51:10.615779Z",
+        "GHSA-6jqx-86gh-f27w": "2026-09-10T03:51:10.812069Z",
+        "GHSA-84h7-rjj3-6jx4": "2026-09-10T03:50:31.724062Z",
+        "GHSA-8c42-7qj2-3j46": "2026-09-10T03:51:13.389261Z",
+        "GHSA-f6hv-jmp6-3vwv": "2026-09-10T03:51:05.447415Z",
+        "GHSA-fghv-69vj-qj49": "2026-09-10T03:50:28.333050Z",
+        "GHSA-gcjf-9mgh-3p7g": "2026-09-10T03:50:52.172506Z",
+        "GHSA-hvcg-qmg6-jm4c": "2026-09-10T03:50:50.025404Z",
+        "GHSA-jppx-w49h-x2qq": "2026-09-10T03:50:12.368445Z",
+        "GHSA-m4cv-j2px-7723": "2026-09-10T03:51:06.379210Z",
+        "GHSA-mvh2-crg5-v77c": "2026-09-10T03:50:52.830435Z",
+        "GHSA-pwqr-wmgm-9rr8": "2026-09-10T03:50:40.493461Z",
+        "GHSA-q4f6-jm68-57ww": "2026-09-10T03:50:52.883743Z",
+        "GHSA-v8h7-rr48-vmmv": "2026-09-10T03:50:47.637727Z",
+        "GHSA-xxqh-mfjm-7mv9": "2026-09-10T03:51:07.381332Z"
+      },
+      "coordinate": "io.netty:netty-codec-http:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-http-4.1.93.Final.jar",
+        "netty-codec-http-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-563q-j3cm-6jxm": "2026-09-10T03:50:48.396944Z",
+        "GHSA-5x3r-wrvg-rp6q": "2026-09-10T03:50:48.488084Z",
+        "GHSA-93wv-jw9v-4972": "2026-09-10T03:51:11.318239Z",
+        "GHSA-c2gf-v879-257j": "2026-10-06T19:45:03.555042Z",
+        "GHSA-c69g-56f8-xwqj": "2026-09-10T03:51:11.564389Z",
+        "GHSA-f6hv-jmp6-3vwv": "2026-09-10T03:51:05.447415Z",
+        "GHSA-prj3-ccx8-p6x4": "2026-09-10T03:50:27.396257Z",
+        "GHSA-w9fj-cfpg-grvv": "2026-09-10T03:50:41.535305Z"
+      },
+      "coordinate": "io.netty:netty-codec-http2:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-http2-4.1.110.Final.jar",
+        "netty-codec-http2-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-563q-j3cm-6jxm": "2026-09-10T03:50:48.396944Z",
+        "GHSA-5x3r-wrvg-rp6q": "2026-09-10T03:50:48.488084Z",
+        "GHSA-93wv-jw9v-4972": "2026-09-10T03:51:11.318239Z",
+        "GHSA-c2gf-v879-257j": "2026-10-06T19:45:03.555042Z",
+        "GHSA-c69g-56f8-xwqj": "2026-09-10T03:51:11.564389Z",
+        "GHSA-f6hv-jmp6-3vwv": "2026-09-10T03:51:05.447415Z",
+        "GHSA-prj3-ccx8-p6x4": "2026-09-10T03:50:27.396257Z",
+        "GHSA-w9fj-cfpg-grvv": "2026-09-10T03:50:41.535305Z",
+        "GHSA-xpw8-rcwv-8f8p": "2026-09-10T03:49:58.760787Z"
+      },
+      "coordinate": "io.netty:netty-codec-http2:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-codec-http2-4.1.93.Final.jar",
+        "netty-codec-http2-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-389x-839f-4rhx": "2026-09-10T03:50:22.454183Z",
+        "GHSA-xq3w-v528-46rv": "2026-09-10T03:50:56.073045Z"
+      },
+      "coordinate": "io.netty:netty-common:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-common-4.1.110.Final.jar",
+        "netty-common-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-389x-839f-4rhx": "2026-09-10T03:50:22.454183Z",
+        "GHSA-xq3w-v528-46rv": "2026-09-10T03:50:56.073045Z"
+      },
+      "coordinate": "io.netty:netty-common:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-common-4.1.93.Final.jar",
+        "netty-common-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-3qp7-7mw8-wx86": "2026-09-10T03:50:55.436123Z",
+        "GHSA-4g8c-wm8x-jfhw": "2026-09-10T03:50:22.400091Z",
+        "GHSA-c4c3-7fpv-j4q5": "2026-09-08T18:27:48.571082Z",
+        "GHSA-c653-97m9-rcg9": "2026-09-10T03:51:08.552933Z",
+        "GHSA-fccg-mwvh-qqg4": "2026-09-08T18:27:48.113951Z",
+        "GHSA-x4gw-5cx5-pgmh": "2026-09-10T03:50:12.401611Z"
+      },
+      "coordinate": "io.netty:netty-handler:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-handler-4.1.110.Final.jar",
+        "netty-handler-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-3qp7-7mw8-wx86": "2026-09-10T03:50:55.436123Z",
+        "GHSA-4g8c-wm8x-jfhw": "2026-09-10T03:50:22.400091Z",
+        "GHSA-6mjq-h674-j845": "2026-09-10T03:50:02.086375Z",
+        "GHSA-c4c3-7fpv-j4q5": "2026-09-08T18:27:48.571082Z",
+        "GHSA-c653-97m9-rcg9": "2026-09-10T03:51:08.552933Z",
+        "GHSA-fccg-mwvh-qqg4": "2026-09-08T18:27:48.113951Z",
+        "GHSA-x4gw-5cx5-pgmh": "2026-09-10T03:50:12.401611Z"
+      },
+      "coordinate": "io.netty:netty-handler:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-handler-4.1.93.Final.jar",
+        "netty-handler-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-45q3-82m4-75jr": "2026-09-10T03:51:04.662453Z"
+      },
+      "coordinate": "io.netty:netty-handler-proxy:4.1.110.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-handler-proxy-4.1.110.Final.jar",
+        "netty-handler-proxy-4.1.110.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-45q3-82m4-75jr": "2026-09-10T03:51:04.662453Z"
+      },
+      "coordinate": "io.netty:netty-handler-proxy:4.1.93.Final",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "netty-handler-proxy-4.1.93.Final.jar",
+        "netty-handler-proxy-4.1.93.Final.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-j288-q9x7-2f5v": "2026-09-10T03:50:26.176912Z"
+      },
+      "coordinate": "org.apache.commons:commons-lang3:3.16.0",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "commons-lang3-3.16.0.jar",
+        "commons-lang3-3.16.0.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools:sdk-common:32.3.1",
+        "org.apache.commons:commons-compress:1.27.1",
+        "org.apache.commons:commons-lang3:3.16.0"
+      ],
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-7r82-7xv7-xcpj": "2026-09-10T03:49:05.835118Z"
+      },
+      "coordinate": "org.apache.httpcomponents:httpclient:4.5.6",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "httpclient-4.5.6.jar",
+        "httpclient-4.5.6.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": false,
+      "shortest_dependency_path": null,
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-3677-xxcr-wjqv": "2026-09-10T03:50:31.318789Z"
+      },
+      "coordinate": "org.bitbucket.b_c:jose4j:0.9.5",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "jose4j-0.9.5.jar",
+        "jose4j-0.9.5.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools.build:bundletool:1.18.3",
+        "org.bitbucket.b_c:jose4j:0.9.5"
+      ],
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-wg6q-6289-32hp": "2026-09-10T03:50:45.075900Z"
+      },
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.79",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "bcpkix-jdk18on-1.79.jar",
+        "bcpkix-jdk18on-1.79.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools:sdk-common:32.3.1",
+        "org.bouncycastle:bcpkix-jdk18on:1.79"
+      ],
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-574f-3g2m-x479": "2026-09-24T15:30:06.452617Z",
+        "GHSA-9pwp-9qqc-pr26": "2026-09-18T17:45:06.105254Z",
+        "GHSA-c3fc-8qff-9hwx": "2026-11-04T03:30:50.055788Z",
+        "GHSA-cggx-vw4r-j93f": "2026-12-22T23:00:11.998386Z",
+        "GHSA-p93r-85wp-75v3": "2026-11-04T03:30:49.735916Z",
+        "GHSA-qp49-qgx5-5m26": "2026-09-18T17:45:06.096277Z"
+      },
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.79",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "bcprov-jdk18on-1.79.jar",
+        "bcprov-jdk18on-1.79.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools:sdk-common:32.3.1",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "actual_code_loading": "not_assessed"
+    },
+    {
+      "advisories": {
+        "GHSA-2363-cqg2-863c": "2025-09-16T15:52:31.388959Z"
+      },
+      "coordinate": "org.jdom:jdom2:2.0.6",
+      "runtime_resolution": false,
+      "observed_artifacts": [
+        "jdom2-2.0.6.jar",
+        "jdom2-2.0.6.pom"
+      ],
+      "binary_artifact_observed": true,
+      "classification": "binary_observed_build_or_other_scope_unresolved",
+      "reachability": "not_assessed",
+      "disposition": "open_pending_graph_and_advisory_review",
+      "selected_buildscript": true,
+      "shortest_dependency_path": [
+        "root",
+        "com.android.tools.build:gradle:9.3.1",
+        "com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10",
+        "org.jdom:jdom2:2.0.6"
+      ],
+      "actual_code_loading": "not_assessed"
+    }
+  ],
+  "limitations": [
+    "Selected graph, not class-loading proof. Other configurations and bundled dependencies unknown.",
+    "Graph includes root and dependency constraints; paths indicate resolution connectivity only."
+  ]
+}

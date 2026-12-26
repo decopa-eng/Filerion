@@ -129,3 +129,6 @@
 
 ## LOG-041 — 2026-12-26
 - Parent 169deff4c8e6b27cb00926d99ccddd3e469c2f7d. RUN-023 success, 52 OSV metadata records and 93 coordinate pairs with fixed events indexed, upstream labels kept distinct from project findings. RUN-024 planning CI success. SRC-374/375, FIND-143 remains open. Registered 13 same-line unverified candidate versions and metadata-only Maven/OSV screen; no forced versions or code execution. Graph and candidate results pending. Both replans preserved.
+
+## LOG-042 — 2026-12-26
+- Parent 2ec4d08a63e34c4e7894876fd3c599f794bc72e8. SRC-376/377. RUN-025 observed 112-node/312-edge selected buildscript graph, 6 matching coordinates with paths, 15 outside graph unresolved, repeat APK hash and strict replay passed. RUN-026 partial failure 10/13 POMs, zero OSV matches, three namespace parser rejections; retain original evidence, correct parser locally in candidate probe and add six fixtures. RUN-027 planning CI success. No override/adoption or gate changes.

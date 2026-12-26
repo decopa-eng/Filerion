@@ -1,5 +1,5 @@
 {
-  "revision": 31,
+  "revision": 32,
   "sources": [
     {
       "id": "SRC-001",
@@ -7167,6 +7167,45 @@
       "checked": "2026-12-26",
       "revision": "169deff4c8e6b27cb00926d99ccddd3e469c2f7d",
       "limitation": "Planning only."
+    },
+    {
+      "id": "SRC-376",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51987900927",
+      "type": "internal-experiment",
+      "status": "executed_buildscript_graph",
+      "evidence_level": "E3",
+      "finding": "Exact research buildscript resolution graph 112 components including root and 312 edges; 6 of 21 OSV matched coordinates selected, 15 outside this graph. Clean offline replay successful and same unsigned APK SHA256 as RUN-018.",
+      "topics": [
+        "R-16",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "169deff4c8e6b27cb00926d99ccddd3e469c2f7d",
+      "limitation": "Only buildscript classpath graph; detached configurations, embedded/shaded dependencies, actual class loading and reachability not assessed."
+    },
+    {
+      "id": "SRC-377",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51988305461",
+      "type": "internal-experiment",
+      "status": "executed_candidate_screen_partial_failure",
+      "evidence_level": "E3",
+      "finding": "All 13 candidate coordinates returned no OSV match; 10 exact POMs confirmed, Bouncy Castle pair and JDOM rejected by namespace-dependent parser. Overall failed; corrected parser pending.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "2ec4d08a63e34c4e7894876fd3c599f794bc72e8",
+      "limitation": "No actual dependency compatibility, artifact admission or vulnerability absence claim."
     }
   ]
 }

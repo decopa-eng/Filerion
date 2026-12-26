@@ -89,6 +89,8 @@
 | [OSV advisory observations](research/experiments/DEPENDENCY-ADVISORY-RUN-020.json) | 21 matching coordinates, 52 advisory IDs, scope and residuals |
 | [Advisory details](research/experiments/DEPENDENCY-ADVISORY-RUN-023.json) | 52 upstream records and 93 range associations |
 | [Patch candidates](research/experiments/DEPENDENCY-PATCH-CANDIDATES.json) | Exact unverified research candidates |
+| [Buildscript graph](research/experiments/BUILDSCRIPT-GRAPH-RUN-025.json) | Selected dependency graph and six advisory-matched paths |
+| [Patch screen first run](research/experiments/PATCH-SCREEN-RUN-026.json) | Partial failure, 10/13 POMs confirmed |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

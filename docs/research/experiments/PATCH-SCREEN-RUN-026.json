@@ -1,0 +1,195 @@
+{
+  "run": "RUN-026",
+  "head": "2ec4d08a63e34c4e7894876fd3c599f794bc72e8",
+  "job": 160740411236,
+  "conclusion": "failure",
+  "candidates": [
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "guava",
+      "group": "com.google.guava",
+      "pom_observed": {
+        "bytes": 9732,
+        "coordinate": "com.google.guava:guava:33.7.2-jre",
+        "origin": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom",
+        "sha256_observed": "5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "33.7.2-jre"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 6081,
+        "coordinate": "io.netty:netty-codec:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec/4.1.137.Final/netty-codec-4.1.137.Final.pom",
+        "sha256_observed": "6d389cab868344dfe7299f5aa24f82fc0a2cac0e43fd207dd178b334c27601d8",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec-http",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 4972,
+        "coordinate": "io.netty:netty-codec-http:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.1.137.Final/netty-codec-http-4.1.137.Final.pom",
+        "sha256_observed": "8b20d9e9a4b59ef8b58136e6a6d936299168960e46d66a00f2d60123f6307447",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-codec-http2",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 6537,
+        "coordinate": "io.netty:netty-codec-http2:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.1.137.Final/netty-codec-http2-4.1.137.Final.pom",
+        "sha256_observed": "02d3f7e352077e3663bd188bf53a944a1434e410ea582e5731edac4f96a70d58",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-common",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 10340,
+        "coordinate": "io.netty:netty-common:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.1.137.Final/netty-common-4.1.137.Final.pom",
+        "sha256_observed": "143b18644fb2e533b661f97113d58e1810dc5aff8549f867f85643f267e964cc",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-handler",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 5400,
+        "coordinate": "io.netty:netty-handler:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.1.137.Final/netty-handler-4.1.137.Final.pom",
+        "sha256_observed": "4af68c10b23bdc576ec83615b3004a5433c3dfffece5891886e06bdc84bcae48",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "netty-handler-proxy",
+      "group": "io.netty",
+      "pom_observed": {
+        "bytes": 4158,
+        "coordinate": "io.netty:netty-handler-proxy:4.1.137.Final",
+        "origin": "https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.1.137.Final/netty-handler-proxy-4.1.137.Final.pom",
+        "sha256_observed": "09c22131eae983bff6f67f2b926ae326faa330d1b29049dc792ce4ded49255aa",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.1.137.Final"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "commons-lang3",
+      "group": "org.apache.commons",
+      "pom_observed": {
+        "bytes": 32038,
+        "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+        "origin": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.pom",
+        "sha256_observed": "aa254b373b6f6d46bc9dca86331b072a8ab86eb25ea9921fd439618392e98a16",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "3.18.0"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "httpclient",
+      "group": "org.apache.httpcomponents",
+      "pom_observed": {
+        "bytes": 6623,
+        "coordinate": "org.apache.httpcomponents:httpclient:4.5.14",
+        "origin": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom",
+        "sha256_observed": "f18355af4cf80a8a4ef04ebd742a47e90a7eaf080c725b2095dbc4fc5dbdefb7",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "4.5.14"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "jose4j",
+      "group": "org.bitbucket.b_c",
+      "pom_observed": {
+        "bytes": 8856,
+        "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+        "origin": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom",
+        "sha256_observed": "3fb7fa713e89d42784bdf4d192ece217400040bda7e933886a9f45ce8b9b557e",
+        "trusted_artifact_verified": false
+      },
+      "screened": true,
+      "version": "0.9.6"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "bcpkix-jdk18on",
+      "error": "POM coordinate mismatch: (None, None, None)",
+      "group": "org.bouncycastle",
+      "pom_observed": null,
+      "screened": false,
+      "version": "1.85"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "bcprov-jdk18on",
+      "error": "POM coordinate mismatch: (None, None, None)",
+      "group": "org.bouncycastle",
+      "pom_observed": null,
+      "screened": false,
+      "version": "1.85"
+    },
+    {
+      "adopted": false,
+      "advisories": {},
+      "artifact": "jdom2",
+      "error": "POM coordinate mismatch: (None, None, None)",
+      "group": "org.jdom",
+      "pom_observed": null,
+      "screened": false,
+      "version": "2.0.6.1"
+    }
+  ],
+  "summary": {
+    "count": 13,
+    "pom_confirmed": 10,
+    "osv_matches": 0,
+    "adopted": 0
+  },
+  "limitation": "POM parser rejected three responses; no inference of absent releases or successful identity."
+}
