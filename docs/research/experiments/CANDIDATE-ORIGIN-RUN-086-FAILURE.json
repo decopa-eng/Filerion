@@ -1,0 +1,275 @@
+{
+  "run": "RUN-086",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/52011034410",
+  "head": "394188a7ad4bc482b940b8f7d30cd57af93a7e02",
+  "job": 160813217432,
+  "conclusion": "failure",
+  "observations": [
+    {
+      "bytes": 3057659,
+      "coordinate": "com.google.guava:guava:33.7.2-jre",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 11358,
+            "member": "META-INF/LICENSE",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          }
+        ],
+        "members": 2003,
+        "nested_archive_count": 0,
+        "signature_markers": [],
+        "signature_verified": false
+      },
+      "name": "guava-33.7.2-jre.jar",
+      "same_origin_consistent": true,
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar"
+    },
+    {
+      "bytes": 7121,
+      "coordinate": "com.google.guava:guava:33.7.2-jre",
+      "name": "guava-33.7.2-jre.module",
+      "same_origin_consistent": true,
+      "sha256": "7170b42bdc6a9cbfd78a2142d6dfb423473503c584bedbae85d24359dca5029f",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.module"
+    },
+    {
+      "bytes": 9732,
+      "coordinate": "com.google.guava:guava:33.7.2-jre",
+      "name": "guava-33.7.2-jre.pom",
+      "pom_license_declarations": [],
+      "same_origin_consistent": true,
+      "sha256": "5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom"
+    },
+    {
+      "bytes": 702952,
+      "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 11359,
+            "member": "META-INF/LICENSE.txt",
+            "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
+          },
+          {
+            "bytes": 174,
+            "member": "META-INF/NOTICE.txt",
+            "sha256": "64bc8696af3f6c770521412b85d3a733fa44b2ef5b0f4bd739e0c4d02eca492a"
+          }
+        ],
+        "members": 444,
+        "nested_archive_count": 0,
+        "signature_markers": [],
+        "signature_verified": false
+      },
+      "name": "commons-lang3-3.18.0.jar",
+      "same_origin_consistent": true,
+      "sha256": "4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar"
+    },
+    {
+      "bytes": 32038,
+      "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+      "name": "commons-lang3-3.18.0.pom",
+      "pom_license_declarations": [],
+      "same_origin_consistent": true,
+      "sha256": "aa254b373b6f6d46bc9dca86331b072a8ab86eb25ea9921fd439618392e98a16",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.pom"
+    },
+    {
+      "bytes": 299502,
+      "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [],
+        "members": 244,
+        "nested_archive_count": 0,
+        "signature_markers": [],
+        "signature_verified": false
+      },
+      "name": "jose4j-0.9.6.jar",
+      "same_origin_consistent": true,
+      "sha256": "7314af50cde9c99e8eaf43eee617a23edcc6bb43036221064355094999d837ef",
+      "url": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.jar"
+    },
+    {
+      "bytes": 8856,
+      "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+      "name": "jose4j-0.9.6.pom",
+      "pom_license_declarations": [
+        {
+          "comments": null,
+          "distribution": null,
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "same_origin_consistent": true,
+      "sha256": "3fb7fa713e89d42784bdf4d192ece217400040bda7e933886a9f45ce8b9b557e",
+      "url": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom"
+    },
+    {
+      "bytes": 1315409,
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 1171,
+            "member": "META-INF/LICENSE.md",
+            "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+          }
+        ],
+        "members": 1100,
+        "nested_archive_count": 0,
+        "signature_markers": [
+          "META-INF/BCRSA204.RSA",
+          "META-INF/BCRSA204.SF"
+        ],
+        "signature_verified": false
+      },
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "same_origin_consistent": true,
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.jar"
+    },
+    {
+      "bytes": 1522,
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "name": "bcpkix-jdk18on-1.85.pom",
+      "pom_license_declarations": [
+        {
+          "comments": null,
+          "distribution": "repo",
+          "name": "Bouncy Castle Licence",
+          "url": "https://www.bouncycastle.org/licence.html"
+        }
+      ],
+      "same_origin_consistent": true,
+      "sha256": "9b052b0cb85cb7d8bb0956afcc74f31c814f1c67e03498e1ca74f8fe8611d957",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom"
+    },
+    {
+      "bytes": 10321819,
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 1171,
+            "member": "META-INF/LICENSE.md",
+            "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+          },
+          {
+            "bytes": 2001,
+            "member": "org/bouncycastle/LICENSE.class",
+            "sha256": "f9e6b01128a66b9887432db0397034793bcb1667770990c27fd4fd04ffc0c12a"
+          }
+        ],
+        "members": 7611,
+        "nested_archive_count": 0,
+        "signature_markers": [
+          "META-INF/BCRSA204.RSA",
+          "META-INF/BCRSA204.SF"
+        ],
+        "signature_verified": false
+      },
+      "name": "bcprov-jdk18on-1.85.jar",
+      "same_origin_consistent": true,
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.jar"
+    },
+    {
+      "bytes": 1160,
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "name": "bcprov-jdk18on-1.85.pom",
+      "pom_license_declarations": [
+        {
+          "comments": null,
+          "distribution": "repo",
+          "name": "Bouncy Castle Licence",
+          "url": "https://www.bouncycastle.org/licence.html"
+        }
+      ],
+      "same_origin_consistent": true,
+      "sha256": "a48e978d6b24c183c4832f5c49d71c1f84156b99c6fa9a410aafb373a254be7c",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom"
+    },
+    {
+      "bytes": 718812,
+      "coordinate": "org.bouncycastle:bcutil-jdk18on:1.85",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 1171,
+            "member": "META-INF/LICENSE.md",
+            "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+          }
+        ],
+        "members": 678,
+        "nested_archive_count": 0,
+        "signature_markers": [
+          "META-INF/BCRSA204.RSA",
+          "META-INF/BCRSA204.SF"
+        ],
+        "signature_verified": false
+      },
+      "name": "bcutil-jdk18on-1.85.jar",
+      "same_origin_consistent": true,
+      "sha256": "590f55ed5d68529239898a4a5c4f730b6e37f45d1cfa3fbe51f8485abe32c42d",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.85/bcutil-jdk18on-1.85.jar"
+    },
+    {
+      "bytes": 1344,
+      "coordinate": "org.bouncycastle:bcutil-jdk18on:1.85",
+      "name": "bcutil-jdk18on-1.85.pom",
+      "pom_license_declarations": [
+        {
+          "comments": null,
+          "distribution": "repo",
+          "name": "Bouncy Castle Licence",
+          "url": "https://www.bouncycastle.org/licence.html"
+        }
+      ],
+      "same_origin_consistent": true,
+      "sha256": "9f1c79a12a7c03d78860e05750dcc44e855e20205c7af7cffbf29a69448d85ea",
+      "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.85/bcutil-jdk18on-1.85.pom"
+    },
+    {
+      "bytes": 327806,
+      "coordinate": "org.jdom:jdom2:2.0.6.1",
+      "jar": {
+        "license_cleared": false,
+        "license_notice_leads": [
+          {
+            "bytes": 2558,
+            "member": "META-INF/LICENSE.txt",
+            "sha256": "9d3878b0a87ad1b2bafb729e8c9085b36b17bd0d30a813030113e13f99cced2c"
+          }
+        ],
+        "members": 227,
+        "nested_archive_count": 0,
+        "signature_markers": [],
+        "signature_verified": false
+      },
+      "name": "jdom2-2.0.6.1.jar",
+      "same_origin_consistent": true,
+      "sha256": "0b20f45e3a0fd8f0d12cdc5316b06776e902b1365db00118876f9175c60f302c",
+      "url": "https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.jar"
+    }
+  ],
+  "completed_file_observations": 14,
+  "planned_files": 43,
+  "fixture_checks": 6,
+  "error": "ValueError: License field budget",
+  "failed_coordinate_inferred_from_order": "org.jdom:jdom2:2.0.6.1",
+  "limitations": [
+    "14 complete observations; subsequent POM parsing exceeded field length budget. Failed field not named in logs; no claim of mismatching hash or malformed license.",
+    "No complete origin consistency, independent trust, license clearance or adoption."
+  ]
+}

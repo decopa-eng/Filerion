@@ -149,3 +149,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Listener RUN-084 success](research/experiments/UTP-LISTENER-RUN-084.json) — full 455-coordinate inventory and zero-match evidence.
 - [Candidate origin and license leads](research/experiments/CANDIDATE-ORIGIN-LICENSE-SCREEN.md) — bounded 21-candidate fresh retrieval, hash and license leads.
+
+- [Candidate origin RUN-086 partial failure](research/experiments/CANDIDATE-ORIGIN-RUN-086-FAILURE.json) — 14 complete file observations and parser limit rejection.

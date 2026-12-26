@@ -1,5 +1,5 @@
 {
-  "revision": 54,
+  "revision": 55,
   "sources": [
     {
       "id": "SRC-001",
@@ -7982,6 +7982,42 @@
       "checked": "2026-12-27",
       "revision": "8f9827a01a89915d02d5d132f4cb3f7f6710f3f4",
       "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-421",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52011034410",
+      "type": "internal-experiment",
+      "status": "executed_origin_screen_partial_parser_failure",
+      "evidence_level": "E3",
+      "finding": "Six fixtures passed and 14 of 43 file observations matched recorded hashes before license field length rejection at next POM.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-27",
+      "revision": "394188a7ad4bc482b940b8f7d30cd57af93a7e02",
+      "limitation": "Incomplete retrieval report; exact overlong field not named in logs, no license clearance or independent trust."
+    },
+    {
+      "id": "SRC-422",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52011034419",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 455-pair checkout passed all eight job steps.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-27",
+      "revision": "394188a7ad4bc482b940b8f7d30cd57af93a7e02",
+      "limitation": "Planning only, no product qualification."
     }
   ]
 }

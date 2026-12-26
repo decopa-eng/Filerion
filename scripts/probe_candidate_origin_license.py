@@ -112,8 +112,13 @@ def pom_leads(path,c):
         if len(rows)>=32:
             raise ValueError("License declaration budget")
         row={k:node.findtext(ns+k) for k in ("name","url","distribution","comments")}
-        if any(v is not None and len(v)>2000 for v in row.values()):
-            raise ValueError("License field budget")
+        # Input is already capped at 2 MB. Do not emit long license texts into CI logs.
+        for k,v in row.items():
+            if v is not None and len(v)>2000:
+                data=v.encode("utf-8")
+                row[k]={"characters":len(v),"bytes":len(data),
+                        "sha256":hashlib.sha256(data).hexdigest(),
+                        "review_required":True,"content_omitted":True}
         rows.append(row)
     return rows
 
@@ -138,7 +143,11 @@ def self_test():
         try: pom_leads(p,"g:a:2")
         except ValueError: pass
         else: raise AssertionError("Wrong POM accepted")
-    print("CANDIDATE_ORIGIN_FIXTURES 6 passed",flush=True)
+        long="L"*2001
+        p.write_text("<project><groupId>g</groupId><artifactId>a</artifactId><version>1</version><licenses><license><name>Example</name><comments>"+long+"</comments></license></licenses></project>")
+        result=pom_leads(p,"g:a:1")[0]
+        assert result["name"]=="Example" and result["comments"]=={"characters":2001,"bytes":2001,"sha256":hashlib.sha256(long.encode()).hexdigest(),"review_required":True,"content_omitted":True}
+    print("CANDIDATE_ORIGIN_FIXTURES 7 passed",flush=True)
 
 
 def main():

@@ -243,3 +243,6 @@
 
 ## LOG-079 — 2026-12-27
 - Parent 8f9827a01a89915d02d5d132f4cb3f7f6710f3f4. RUN-084 exact listener success: 455 observed Maven coordinates, zero matches, 52 UTP rows, 136 selected coordinates, zero unexpected differences, 64 fixtures, identical APK/replay. RUN-085 exact planning CI 8/8, 15/24/8 cases. SRC-419/420 indexed; full inventory and evidence saved, 455 provenance records regenerated. Next 21 candidate JARs and metadata origin consistency and license/notice lead inventory without extraction or execution. Six fixtures prepared, actual CI pending. No independent publisher trust, license clearance, device runtime, product adoption or gate transition. Both replans preserved.
+
+## LOG-080 — 2026-12-27
+- Parent 394188a7ad4bc482b940b8f7d30cd57af93a7e02. RUN-086 six fixtures passed, 14/43 complete matching file observations, next POM license field budget rejection; inferred next coordinate JDOM, exact field not logged. RUN-087 planning CI 8/8. SRC-421/422 indexed, 455 provenance records regenerated. Fix long parsed license fields with explicit omitted-content marker, SHA-256 and byte/character counts under existing bounded input; one new fixture. No license claim or hash check bypass. Actual retry pending; both replans preserved.
