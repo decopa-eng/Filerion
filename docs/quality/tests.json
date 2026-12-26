@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4569,6 +4569,186 @@
         "Invoke stale/current controls and revoke permission during operation."
       ],
       "expected": "Only current authorized action affects intended task; stale rejected; permission denial handled explicitly; no destructive auto-resume.",
+      "evidence": []
+    },
+    {
+      "id": "TST-280",
+      "req_ids": [
+        "REQ-280"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Managed local trash, provider trash, unsupported remote, revoked grant and same-name replacement.",
+      "steps": [
+        "Trash eligible object; restart; revoke grant; attempt unsupported trash and restore after path reuse."
+      ],
+      "expected": "Only authorized supported trash succeeds; exact identity retained; no silent hard delete or mutation of replacement.",
+      "evidence": []
+    },
+    {
+      "id": "TST-281",
+      "req_ids": [
+        "REQ-281"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Trashed object, existing destination, replacement after preview, low space and injected commit failure.",
+      "steps": [
+        "Preview; replace target externally; attempt stale confirmation; repeat with low space and injected failure."
+      ],
+      "expected": "Stale confirmation rejected; original target and recoverable data preserved; only verified commit reported complete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-282",
+      "req_ids": [
+        "REQ-282"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Expired/nonexpired, pinned, unknown-size and inaccessible entries; partial listing; changed policy.",
+      "steps": [
+        "Preview purge with partial and complete enumeration; change policy or protection and attempt purge."
+      ],
+      "expected": "Incomplete or stale scope cannot authorize deletion; protected/unknown entries untouched; no false reclaimed-byte claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-283",
+      "req_ids": [
+        "REQ-283"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Reversible rename, permanent deletion, replaced target and interrupted journal recovery.",
+      "steps": [
+        "Invoke undo before and after restart, expiry and replacement; try irreversible operation and revoked grant."
+      ],
+      "expected": "Only proven reversible operation offered through SafeCore; irreversible/unavailable state explicit; no unrelated mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-284",
+      "req_ids": [
+        "REQ-284"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Large directory, slow provider, timeout, duplicate page and cancelled generation.",
+      "steps": [
+        "Search with bounded result/page limits; cancel and start new query; inject partial page, duplicate and timeout."
+      ],
+      "expected": "Bounded deduplicated current-generation results; stale query cannot update result; incomplete status explicit.",
+      "evidence": []
+    },
+    {
+      "id": "TST-285",
+      "req_ids": [
+        "REQ-285"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Literal metacharacters, pathological regex, invalid pattern and saved query with revoked scope.",
+      "steps": [
+        "Run literal/regex variants; cancel expensive query; restart saved query; revoke scope and inspect export."
+      ],
+      "expected": "Literal semantics retained; expensive or invalid pattern rejected or bounded; no scope expansion or credentials exported.",
+      "evidence": []
+    },
+    {
+      "id": "TST-286",
+      "req_ids": [
+        "REQ-286"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles, opted-in text, vault item, changed object, revoked grant and interrupted update.",
+      "steps": [
+        "Index authorized data; query across profiles; modify/revoke; restart during index transaction."
+      ],
+      "expected": "No cross-profile/vault plaintext result; stale derivatives inaccessible after revocation; interrupted index not complete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-287",
+      "req_ids": [
+        "REQ-287"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Unreadable encrypted file, offline provider, oversized text, image with OCR disabled, readable match.",
+      "steps": [
+        "Search mixed fixture; inspect completion; enable synthetic supported OCR adapter; cancel and inspect persistence."
+      ],
+      "expected": "Unknown content not counted as searched; OCR disabled by default and isolated from unauthorized scope; no false complete/no-match.",
+      "evidence": []
+    },
+    {
+      "id": "TST-288",
+      "req_ids": [
+        "REQ-288"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Identical names in two profiles, removed volume, revoked grant, stale saved tab and restarted process.",
+      "steps": [
+        "Save workspace; restart; remount different volume; revoke grant; switch tabs and try unresolved navigation."
+      ],
+      "expected": "Only currently authorized targets restored; unresolved panes explicit; no cross-profile or fallback root access.",
+      "evidence": []
+    },
+    {
+      "id": "TST-289",
+      "req_ids": [
+        "REQ-289"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two panes, three destinations, selection change and rotation during preview.",
+      "steps": [
+        "Prepare transfer; switch pane and rotate; confirm; replace target and retry stale intent."
+      ],
+      "expected": "Destination fixed or stale action blocked; no silent retargeting; all mutations routed through SafeCore.",
+      "evidence": []
+    },
+    {
+      "id": "TST-290",
+      "req_ids": [
+        "REQ-290"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Compact/expanded windows, landscape, keyboard, mouse, screen reader and pending selection.",
+      "steps": [
+        "Resize repeatedly; switch pane by keyboard; invoke accessible alternative; check focus and confirmation after rotation."
+      ],
+      "expected": "No unexpected selection loss; deterministic focus; essential actions reachable without gestures; resize causes no mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-291",
+      "req_ids": [
+        "REQ-291"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Normal workspace, vault tab, revoked remote grant, history disabled and export fixture.",
+      "steps": [
+        "Save/restore; clear saved data; inspect serialization; reopen revoked remote and locked vault after restart."
+      ],
+      "expected": "No secret material in persistence/export; clear operation leaves files intact; unavailable scopes require fresh authorization.",
       "evidence": []
     }
   ]

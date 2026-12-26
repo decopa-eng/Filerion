@@ -58,3 +58,5 @@ RUN-034 origin result: 37/37 observed SHA-256 matches, no direct Gradle member b
 RUN-036 exact planning CI passed (15 Python, 24 Node negative cases). Bounded JVM class-source observation configured in the isolated patched fixture; no adoption, gate change or product tests. 383 sources, 279 REQ/TST.
 
 RUN-038 actual JVM observation identifies one exact residual Guava version loaded during group 2/3, outside reported main graphs. This is stronger evidence of build exposure, not proof of exploitation. Supported patch and task/worker origin, independent artifact trust, license and runtime remain required. RUN-039 free-runner policy check passed; 385 sources, 279 planned tests; no replan acceptance.
+
+FLR-05/06/07 scope refinement: REQ/TST-280..291, 291 proposed requirements/tests, all not_run. RUN-044 planning CI passed on parent; RUN-043 lint experiment in progress at observation. No production coding or WP-02 acceptance.

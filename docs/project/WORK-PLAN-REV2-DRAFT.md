@@ -76,3 +76,6 @@ RUN-009/012 supersede earlier SDK absence inference; exact installed package and
 
 ## Owner runner directive — FIL-DIR-004
 Free standard GitHub-hosted runners first, verified zero-cost alternatives only if insufficient; no paid infrastructure or automatic billing. [Runner policy](../quality/FREE-RUNNER-POLICY.md) applies to research and all future phases. Existing authorization and both replan gates unchanged. Current planning evidence: RUN-037 succeeded; JVM class-source experiment in progress. Current 383 sources, 279 REQ/TST, 135 open findings including 18 critical. Historical draft counts above are baseline snapshots; no production tests run.
+
+## Additional scope refinement
+REQ/TST-280..291 refine Recovery, SmartSearch and Workspace (four slices each). 291 draft requirements/tests, all not_run; 148 feature slices and 143 finding controls. Explicit failure/partial state, privacy, identity, restore/retention and workspace intent controls. No gate acceptance. Earlier totals are historical.
