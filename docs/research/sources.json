@@ -1,5 +1,5 @@
 {
-  "revision": 12,
+  "revision": 13,
   "sources": [
     {
       "id": "SRC-001",
@@ -13,7 +13,9 @@
       ],
       "features": [
         "FLR-02",
-        "FLR-18"
+        "FLR-18",
+        "CORE-06",
+        "CORE-03"
       ],
       "checked": "2026-12-26"
     },
@@ -328,7 +330,10 @@
       ],
       "features": [
         "FLR-02",
-        "FLR-03"
+        "FLR-03",
+        "CORE-14",
+        "CORE-03",
+        "CORE-06"
       ],
       "checked": "2026-12-26",
       "revision": null,
@@ -1619,7 +1624,9 @@
       ],
       "features": [
         "FLR-02",
-        "FLR-03"
+        "FLR-03",
+        "CORE-03",
+        "CORE-12"
       ],
       "checked": "2026-12-26",
       "revision": null,
@@ -1830,7 +1837,10 @@
       "features": [
         "FLR-11",
         "FLR-13",
-        "FLR-37"
+        "FLR-37",
+        "FLR-16",
+        "CORE-03",
+        "CORE-12"
       ],
       "checked": "2026-12-26",
       "revision": null,
@@ -3299,6 +3309,339 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Synthetic Linux/SQLite 3.46.1; no Android locale/permission/cache or free-space measurement; not production implementation."
+    },
+    {
+      "id": "SRC-173",
+      "url": "https://developer.android.com/reference/androidx/media3/datasource/DataSpec?authuser=370",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Position/length inform HTTP range; seekability, resource identity and cache key are separate concerns.",
+      "topics": [
+        "R-07",
+        "R-11"
+      ],
+      "features": [
+        "FLR-16",
+        "FLR-29",
+        "CORE-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-174",
+      "url": "https://developer.android.com/reference/androidx/media3/datasource/DefaultHttpDataSource?authuser=108",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "HTTP data source exposes response code and final URI; cross-protocol redirect disabled by default, not proof of safe custom adapters.",
+      "topics": [
+        "R-07",
+        "R-11"
+      ],
+      "features": [
+        "FLR-16",
+        "CORE-12"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-175",
+      "url": "https://developer.android.com/reference/androidx/exifinterface/media/ExifInterface?authuser=0",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Read and write support differ; saveAttributes writes original; JPEG/PNG/WebP write support and XMP handling require staged validation.",
+      "topics": [
+        "R-11",
+        "R-09"
+      ],
+      "features": [
+        "FLR-34"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-176",
+      "url": "https://developer.android.com/jetpack/androidx/releases/exifinterface?authuser=894489108",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Release notes document prior WebP corruption fix and XMP storage changes; exact artifact and format-specific regression required.",
+      "topics": [
+        "R-11",
+        "R-16"
+      ],
+      "features": [
+        "FLR-34"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-177",
+      "url": "https://developer.android.com/reference/androidx/datastore/core/DataStore?authuser=44",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Small state transactional updates, durable return or exception; not an operation journal or cross-resource transaction.",
+      "topics": [
+        "R-13",
+        "R-21"
+      ],
+      "features": [
+        "CORE-10",
+        "CORE-12"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-178",
+      "url": "https://developer.android.com/reference/androidx/datastore/core/MultiProcessDataStoreFactory?authuser=44",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "One instance per file per process; migrations and corruption handler need explicit policy, never reset security settings permissively.",
+      "topics": [
+        "R-13",
+        "R-16"
+      ],
+      "features": [
+        "CORE-10",
+        "CORE-12"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-179",
+      "url": "https://developer.android.com/topic/libraries/architecture/datastore?gclsrc=aw.ds",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Multiprocess and backup behavior require classification of preferences and secrets.",
+      "topics": [
+        "R-09",
+        "R-13"
+      ],
+      "features": [
+        "CORE-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-180",
+      "url": "https://developer.android.com/guide/topics/providers/create-document-provider?authuser=536",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Provider flags advertise operations; virtual documents may expose alternate typed streams, not raw original bytes.",
+      "topics": [
+        "R-01",
+        "R-04"
+      ],
+      "features": [
+        "CORE-03",
+        "CORE-06",
+        "CORE-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-181",
+      "url": "https://developer.android.com/training/basics/supporting-devices/languages.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Per-app locale and bidirectional inserted text need independent presentation; never normalize filename identity for display.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-13",
+        "CORE-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-182",
+      "url": "https://developer.android.com/guide/topics/resources/string-resource.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Use localized format strings and plural rules rather than concatenating or hard-coding singular/plural.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-13"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-183",
+      "url": "https://developer.android.com/guide/topics/resources/pseudolocales?authuser=111",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Pseudo-locales reveal untranslated strings, expansion and RTL layout issues.",
+      "topics": [
+        "R-14",
+        "R-16"
+      ],
+      "features": [
+        "CORE-13",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-184",
+      "url": "https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality?authuser=90",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Tiered adaptive quality and input device tests; device window state, not fixed device category.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-01",
+        "CORE-02",
+        "FLR-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-185",
+      "url": "https://developer.android.com/guide/topics/large-screens/tier-1-overview?authuser=758840678",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Desktop-like keyboard selection, hover and inter-app drag/drop as candidates; no OEM compatibility guarantee.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "FLR-07",
+        "CORE-02"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-186",
+      "url": "https://developer.android.com/develop/ui/compose/system/icon_design_adaptive?authuser=51",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Adaptive icon foreground/background and monochrome layer need actual launcher mask and theme tests.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "CORE-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-187",
+      "url": "https://developer.android.com/guide/topics/ui/accessibility/apps?authuser=6",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Android guidance recommends contrast and 48dp touch target; semantics and assistive tests remain necessary.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-01",
+        "CORE-13",
+        "FLR-01",
+        "FLR-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-188",
+      "url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Use 4.5:1 normal text and 3:1 large text reference; threshold not rounded; not certification of Android UI.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-189",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "3:1 relevant control contrast against adjacent colors; sRGB luminance calculation.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "CORE-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no exact dependency artifact, runtime/UI or device test."
+    },
+    {
+      "id": "SRC-190",
+      "url": "docs/research/experiments/PALETTE-CONTRAST.js",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "11 opaque palette pair calculations, two reference checks, repeated identical results; primary dark contrast and white-on-accent fail relevant thresholds.",
+      "topics": [
+        "R-14",
+        "R-16"
+      ],
+      "features": [
+        "CORE-01",
+        "FLR-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "sRGB arithmetic in V8; no rendered UI, opacity, typography, gradient, focus or physical display measurement; original palette unchanged."
     }
   ]
 }

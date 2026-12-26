@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "findings": [
     {
       "id": "FIND-001",
@@ -912,6 +912,92 @@
         "SRC-163",
         "SRC-164",
         "SRC-154"
+      ]
+    },
+    {
+      "id": "FIND-079",
+      "description": "Range support and remote object identity can change during media seek; a 200 response is not a validated partial response.",
+      "severity": "high",
+      "feature": "FLR-16",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Expose seek capability and conditional versioned ranges, bounded fallback or restart, avoid stale cross-account cache and insecure redirects; no universal seek promise.",
+      "evidence": [
+        "SRC-173",
+        "SRC-174",
+        "SRC-097"
+      ]
+    },
+    {
+      "id": "FIND-080",
+      "description": "Metadata write support differs from read support; location may survive in XMP, thumbnails or other containers.",
+      "severity": "high",
+      "feature": "FLR-34",
+      "research": "R-11",
+      "status": "open",
+      "resolution": "Stage copy; format-specific read/write/remove matrix, inspect all supported metadata representations and decode output; preserve original and unsupported fields unless explicit scrub policy; report residual unknowns.",
+      "evidence": [
+        "SRC-175",
+        "SRC-176",
+        "SRC-021"
+      ]
+    },
+    {
+      "id": "FIND-081",
+      "description": "Preference corruption or restoration must not enable dangerous defaults or replay operations.",
+      "severity": "high",
+      "feature": "CORE-10",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Separate ordinary preferences, security policy and journals; versioned migration and fail-closed recovery, backup rules, explicit permission restoration.",
+      "evidence": [
+        "SRC-177",
+        "SRC-178",
+        "SRC-179",
+        "SRC-120"
+      ]
+    },
+    {
+      "id": "FIND-082",
+      "description": "Provider capability flags, grants and actual operations can disagree or change.",
+      "severity": "high",
+      "feature": "CORE-14",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Tri-state capability plus reason, freshness and provider/object scope; revalidate for mutations; virtual exports explicitly labeled, typed errors distinct from absence.",
+      "evidence": [
+        "SRC-020",
+        "SRC-180",
+        "SRC-086"
+      ]
+    },
+    {
+      "id": "FIND-083",
+      "description": "Approved Trust Blue is not suitable for ordinary text or sole control boundary on navy; white text on Ice Blue fails.",
+      "severity": "high",
+      "feature": "CORE-01",
+      "research": "R-14",
+      "status": "open",
+      "resolution": "Preserve brand palette; use Frost White on Trust Blue and Deep Navy on Ice Blue, Ice Blue for required control outlines on dark surfaces; verify semantic states and actual UI, avoid rounded contrast threshold.",
+      "evidence": [
+        "SRC-187",
+        "SRC-188",
+        "SRC-189",
+        "SRC-190"
+      ]
+    },
+    {
+      "id": "FIND-084",
+      "description": "Bidirectional filenames and translated strings can obscure extension or cause misleading destructive confirmation.",
+      "severity": "high",
+      "feature": "CORE-13",
+      "research": "R-14",
+      "status": "open",
+      "resolution": "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility.",
+      "evidence": [
+        "SRC-181",
+        "SRC-182",
+        "SRC-183"
       ]
     }
   ]

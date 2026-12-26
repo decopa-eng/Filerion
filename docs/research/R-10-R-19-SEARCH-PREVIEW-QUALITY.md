@@ -21,3 +21,6 @@ Next: second passes, complete candidate/version/license matrices and unresolved 
 
 ## R-10 second pass and discovery exit
 See [R-10 closure](closures/R-10.md) and [host search/accounting probe](experiments/SEARCH-ACCOUNTING-PROBE.md). Research accepted only for R-10; all other topics in this initial record remain open. No Android implementation or artifact approval.
+
+## R-14 second pass
+See [R-14 closure](closures/R-14.md), [contrast probe](experiments/PALETTE-CONTRAST.md) and [cross-cutting gap pass](CROSS-CUTTING-CONTRACTS.md). Research acceptance only. R-11 metadata and FLR-16 streaming, settings and contract findings remain open.

@@ -26,6 +26,9 @@
 | [R-17 dependency shortlist](research/R-17-DEPENDENCY-SHORTLIST.md) | Pinned archive/network candidates, advisory evidence and blockers |
 | [R-10 research closure](research/closures/R-10.md) | Accepted discovery, mandatory implementation evidence remains open |
 | [Search/accounting probe](research/experiments/SEARCH-ACCOUNTING-PROBE.md) | Host-only locale, scope and allocation observations |
+| [R-14 research closure](research/closures/R-14.md) | Adaptive UX research acceptance, unresolved implementation tests |
+| [Palette contrast probe](research/experiments/PALETTE-CONTRAST.md) | Numerical contrast, semantic role constraints |
+| [Cross-cutting contracts](research/CROSS-CUTTING-CONTRACTS.md) | Eight previously unlinked areas, verification obligations |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

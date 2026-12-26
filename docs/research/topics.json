@@ -1,5 +1,5 @@
 {
-  "revision": 12,
+  "revision": 13,
   "topics": [
     {
       "id": "R-01",
@@ -37,7 +37,8 @@
         "SRC-129",
         "SRC-140",
         "SRC-168",
-        "SRC-169"
+        "SRC-169",
+        "SRC-180"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -155,7 +156,8 @@
         "SRC-141",
         "SRC-170",
         "SRC-171",
-        "SRC-172"
+        "SRC-172",
+        "SRC-180"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -266,7 +268,9 @@
         "SRC-151",
         "SRC-152",
         "SRC-158",
-        "SRC-159"
+        "SRC-159",
+        "SRC-173",
+        "SRC-174"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -309,7 +313,9 @@
         "SRC-120",
         "SRC-121",
         "SRC-125",
-        "SRC-126"
+        "SRC-126",
+        "SRC-175",
+        "SRC-179"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -355,7 +361,11 @@
         "SRC-104",
         "SRC-105",
         "SRC-113",
-        "SRC-114"
+        "SRC-114",
+        "SRC-173",
+        "SRC-174",
+        "SRC-175",
+        "SRC-176"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -400,7 +410,10 @@
         "SRC-114",
         "SRC-120",
         "SRC-122",
-        "SRC-131"
+        "SRC-131",
+        "SRC-177",
+        "SRC-178",
+        "SRC-179"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -410,7 +423,7 @@
       "id": "R-14",
       "title": "Adaptive UI and accessibility",
       "scope": "Compose vs alternatives, large screens/foldables/DeX, RTL/Turkish, TalkBack, focus/keyboard, contrast, touch targets, adaptive icon and logo production",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-039",
         "SRC-045",
@@ -423,11 +436,22 @@
         "SRC-107",
         "SRC-108",
         "SRC-134",
-        "SRC-135"
+        "SRC-135",
+        "SRC-181",
+        "SRC-182",
+        "SRC-183",
+        "SRC-184",
+        "SRC-185",
+        "SRC-186",
+        "SRC-187",
+        "SRC-188",
+        "SRC-189",
+        "SRC-190"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-14.md",
+      "closure_record": "docs/research/closures/R-14.md"
     },
     {
       "id": "R-15",
@@ -493,7 +517,11 @@
         "SRC-159",
         "SRC-163",
         "SRC-164",
-        "SRC-172"
+        "SRC-172",
+        "SRC-176",
+        "SRC-178",
+        "SRC-183",
+        "SRC-190"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -647,7 +675,8 @@
         "SRC-152",
         "SRC-161",
         "SRC-165",
-        "SRC-166"
+        "SRC-166",
+        "SRC-177"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",
