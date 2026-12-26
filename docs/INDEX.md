@@ -108,6 +108,7 @@
 | [Guava metadata RUN-073](research/experiments/GUAVA-METADATA-RUN-073.json) | Three POMs/parents, two modules and five OSV checks |
 | [Guava candidate edges RUN-075](research/experiments/UTP-GUAVA-EDGES-RUN-075.json) | 52 candidate edge snapshots and rejected acceptance |
 | [Guava baseline RUN-078](research/experiments/UTP-GUAVA-BASELINE-RUN-078.json) | Successful old graph and watched edge evidence |
+| [Guava exact RUN-080 success](research/experiments/UTP-GUAVA-EXACT-RUN-080.json) | Exact accepted experimental delta and remaining advisory scope |
 | [Guava exact delta trial](research/experiments/UTP-GUAVA-EXACT-DELTA-TRIAL.md) | Evidence-bound coordinate and edge comparison |
 | [Guava edge attribution](research/experiments/UTP-GUAVA-EDGE-ATTRIBUTION.md) | Passive actual incoming dependency evidence; unchanged guard |
 | [Guava dependency drift](research/experiments/UTP-GUAVA-DEPENDENCY-DRIFT.md) | Published metadata investigation before any comparator change |
