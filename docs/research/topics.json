@@ -1,5 +1,5 @@
 {
-  "revision": 29,
+  "revision": 30,
   "topics": [
     {
       "id": "R-01",
@@ -772,7 +772,9 @@
         "SRC-367",
         "SRC-368",
         "SRC-369",
-        "SRC-371"
+        "SRC-371",
+        "SRC-372",
+        "SRC-373"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -864,7 +866,8 @@
         "SRC-348",
         "SRC-351",
         "SRC-355",
-        "SRC-369"
+        "SRC-369",
+        "SRC-372"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -968,7 +971,9 @@
         "SRC-368",
         "SRC-369",
         "SRC-370",
-        "SRC-371"
+        "SRC-371",
+        "SRC-372",
+        "SRC-373"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [
@@ -1068,7 +1073,8 @@
         "SRC-365",
         "SRC-366",
         "SRC-368",
-        "SRC-370"
+        "SRC-370",
+        "SRC-372"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

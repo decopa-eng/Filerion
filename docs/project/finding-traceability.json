@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "status": "draft_not_resolution",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "mappings": [
@@ -1135,6 +1135,14 @@
       "finding": "FIND-142",
       "requirement": "REQ-266",
       "test": "TST-266",
+      "severity": "high",
+      "source_status": "open",
+      "disposition": "open_pending_evidence"
+    },
+    {
+      "finding": "FIND-143",
+      "requirement": "REQ-267",
+      "test": "TST-267",
       "severity": "high",
       "source_status": "open",
       "disposition": "open_pending_evidence"

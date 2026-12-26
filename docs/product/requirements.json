@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -5109,7 +5109,9 @@
           "SRC-368",
           "SRC-369",
           "SRC-370",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -5216,7 +5218,9 @@
           "SRC-368",
           "SRC-369",
           "SRC-370",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -5926,7 +5930,8 @@
           "SRC-348",
           "SRC-351",
           "SRC-355",
-          "SRC-369"
+          "SRC-369",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -5980,7 +5985,9 @@
           "SRC-368",
           "SRC-369",
           "SRC-370",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -6050,7 +6057,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -6099,7 +6107,8 @@
           "SRC-348",
           "SRC-351",
           "SRC-355",
-          "SRC-369"
+          "SRC-369",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -6169,7 +6178,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -6223,7 +6233,9 @@
           "SRC-368",
           "SRC-369",
           "SRC-370",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -6435,7 +6447,9 @@
           "SRC-368",
           "SRC-369",
           "SRC-370",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -6589,7 +6603,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -8197,7 +8212,9 @@
           "SRC-367",
           "SRC-368",
           "SRC-369",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -8501,7 +8518,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -8741,7 +8759,8 @@
           "SRC-348",
           "SRC-351",
           "SRC-355",
-          "SRC-369"
+          "SRC-369",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -9471,7 +9490,9 @@
           "SRC-367",
           "SRC-368",
           "SRC-369",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -10807,7 +10828,9 @@
           "SRC-367",
           "SRC-368",
           "SRC-369",
-          "SRC-371"
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }
@@ -11523,7 +11546,8 @@
           "SRC-348",
           "SRC-351",
           "SRC-355",
-          "SRC-369"
+          "SRC-369",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -11578,7 +11602,8 @@
           "SRC-348",
           "SRC-351",
           "SRC-355",
-          "SRC-369"
+          "SRC-369",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -11813,7 +11838,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -11844,7 +11870,8 @@
         "SRC-361",
         "SRC-362",
         "SRC-366",
-        "SRC-368"
+        "SRC-368",
+        "SRC-372"
       ],
       "finding_ids": [
         "FIND-136"
@@ -11898,7 +11925,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -11982,7 +12010,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -12095,7 +12124,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -12818,7 +12848,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -12893,7 +12924,8 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
         ],
         "status": "context_not_qualification"
       }
@@ -12914,7 +12946,8 @@
         "SRC-362",
         "SRC-366",
         "SRC-368",
-        "SRC-369"
+        "SRC-369",
+        "SRC-372"
       ],
       "finding_ids": [
         "FIND-142"
@@ -12968,7 +13001,71 @@
           "SRC-365",
           "SRC-366",
           "SRC-368",
-          "SRC-370"
+          "SRC-370",
+          "SRC-372"
+        ],
+        "status": "context_not_qualification"
+      }
+    },
+    {
+      "id": "REQ-267",
+      "area": "CORE-16",
+      "priority": "MUST",
+      "phase": "WP-02",
+      "component": "quality",
+      "status": "proposed",
+      "kind": "risk_regression",
+      "behavior": "Retrieve complete current advisory records and affected/fixed ranges; classify exact plugin/buildscript/tool/runtime graph paths and actual binary scope, determine applicable reachability without treating missing runtime match as safety. Prefer patched compatible official toolchain or removal/isolation of affected dependencies; do not blindly force transitive versions or accept vulnerable artifacts. Repeat strict build, lint, native checks and advisory scan on reviewed graph; unresolved exposure blocks production toolchain admission.",
+      "research": [
+        "R-16"
+      ],
+      "source_refs": [
+        "SRC-372",
+        "SRC-368",
+        "SRC-369"
+      ],
+      "finding_ids": [
+        "FIND-143"
+      ],
+      "test_ids": [
+        "TST-267"
+      ],
+      "precondition": "Pinned research build inventory and complete advisory records with exact dependency paths and patched candidates.",
+      "failure_policy": "No automatic toolchain adoption, suppression or forced version override; retain blocker for unresolved applicable advisories.",
+      "provenance": {
+        "direct_finding_evidence": "recorded_in_finding",
+        "context_kind": "area_and_topic",
+        "context_refs": [
+          "SRC-108",
+          "SRC-183",
+          "SRC-208",
+          "SRC-258",
+          "SRC-259",
+          "SRC-260",
+          "SRC-261",
+          "SRC-262",
+          "SRC-263",
+          "SRC-264",
+          "SRC-265",
+          "SRC-295",
+          "SRC-341",
+          "SRC-350",
+          "SRC-351",
+          "SRC-352",
+          "SRC-353",
+          "SRC-357",
+          "SRC-358",
+          "SRC-359",
+          "SRC-361",
+          "SRC-362",
+          "SRC-363",
+          "SRC-366",
+          "SRC-367",
+          "SRC-368",
+          "SRC-369",
+          "SRC-371",
+          "SRC-372",
+          "SRC-373"
         ],
         "status": "context_not_qualification"
       }

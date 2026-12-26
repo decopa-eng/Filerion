@@ -120,3 +120,6 @@
 
 ## LOG-038 — 2026-12-26
 - Parent be506ea2750668791566be4bba88169f6b0c2005. RUN-018 successful exact checkout native alignment and same-environment strict offline byte-identical replay, complete 469-component/778-artifact observed inventory saved. RUN-019 tenth planning CI pass. SRC-368..371; FIND-135..137 and 140..142 retain open state with new partial evidence. Added OSV batch advisory lead probe with pagination/fail-closed fixtures, public coordinates only, no paid infrastructure, product adoption or security clearance. Run pending. Both replans unchanged.
+
+## LOG-039 — 2026-12-26
+- Parent f178305f6fef161689de9f09e8ff00b6b55b5ea3. RUN-020 OSV 469 queries and 4 parser fixtures passed, 21 matched coordinates/52 distinct IDs, 20 binary observations and 1 metadata-only, 0 exact reported release runtime matches; saved complete results. SRC-372/373, FIND-143 open, REQ/TST-267 not_run. RUN-021 planning CI success. No exploitability/severity or patched-version inference; exact graph and full advisory review block toolchain admission. Both mandatory replans unchanged.

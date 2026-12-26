@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4373,6 +4373,22 @@
         "After first-use metadata generation, replay clean release offline with strict verification and no metadata rewriting; compare APK bytes and entry payloads, retain observed metadata digest and artifact inventory; independently verify origins, hashes, licenses and advisories before product admission."
       ],
       "expected": "Record scoped observed evidence and explicitly block missing checks; no product runtime pass.",
+      "evidence": []
+    },
+    {
+      "id": "TST-267",
+      "req_ids": [
+        "REQ-267"
+      ],
+      "phase": "WP-02",
+      "status": "not_run",
+      "kind": "risk_regression",
+      "fixture": "Observed 469-coordinate inventory, 21 matching coordinates, current advisory details and exact build/runtime graphs.",
+      "steps": [
+        "Resolve exact graph paths and assess each advisory's affected ranges and scope.",
+        "Test patched compatible profile and rerun build/strict verification/advisory scan; record explicit residuals."
+      ],
+      "expected": "Each match has evidence-backed disposition and no unresolved applicable release-blocking exposure; metadata-only and runtime absence not treated as proof of safety.",
       "evidence": []
     }
   ]

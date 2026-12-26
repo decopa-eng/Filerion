@@ -1,5 +1,5 @@
 {
-  "revision": 29,
+  "revision": 30,
   "sources": [
     {
       "id": "SRC-001",
@@ -7091,6 +7091,44 @@
       "checked": "2026-12-26",
       "revision": "be506ea2750668791566be4bba88169f6b0c2005",
       "limitation": "No product tests."
+    },
+    {
+      "id": "SRC-372",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51986733004",
+      "type": "internal-experiment",
+      "status": "executed_advisory_lead_scan",
+      "evidence_level": "E3",
+      "finding": "OSV exact Maven batch queries completed for 469 observed components, 21 coordinates matched 52 distinct advisory IDs; no matched coordinate in reported release runtime resolution. 20 matches have observed binary artifacts, one only metadata. Four pagination/invalid response fixtures passed.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f178305f6fef161689de9f09e8ff00b6b55b5ea3",
+      "limitation": "Advisory IDs/modified timestamps and inventory classification only; no severity/affected code/actual loading/packaged SBOM or exploitability determination, no security clearance."
+    },
+    {
+      "id": "SRC-373",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51986732943",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Eleventh planning-quality workflow completed successfully on exact parent with updated inventory registries.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f178305f6fef161689de9f09e8ff00b6b55b5ea3",
+      "limitation": "Planning validation only."
     }
   ]
 }

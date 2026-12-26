@@ -86,6 +86,7 @@
 | [Android build spike](research/experiments/ANDROID-BUILD-SPIKE.md) | Isolated AGP/Kotlin/Compose/Lint/R8 trial |
 | [Explorer scope review](product/EXPLORER-SCOPE-REVIEW.md) | Twelve detailed FLR-01 requirement and test slices |
 | [Build checksum inventory](research/experiments/ANDROID-BUILD-RUN-018-INVENTORY.json) | 469 observed components and strict replay/native evidence |
+| [OSV advisory observations](research/experiments/DEPENDENCY-ADVISORY-RUN-020.json) | 21 matching coordinates, 52 advisory IDs, scope and residuals |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
