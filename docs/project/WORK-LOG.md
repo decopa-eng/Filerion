@@ -21,3 +21,6 @@
 
 ## LOG-005 — 2026-12-26
 - Read main deba9659cbf4a38359f5ab51f22f42ee9d0ee4f1; second R-01/R-02 pass via official Android/Play and vendor documentation. Inspected five pinned root license files and Twig's pinned license exception, third-party inventory, and Gradle settings. Added SRC-034..059, FIND-027..032; R-17 in progress. Upstream full-flavor licensing issue explicitly blocks adoption. Added OS lifecycle/profile test proposals, API 37.2 distinction, competitor coverage and failure leads. No actual app test, license clearance, imported code or accepted topic. Reviewed IDs, cross references, current-state counts and gate graph before publication; Python validator not executed in this environment.
+
+## LOG-006 — 2026-12-26
+- Read parent 257e45fa09c946bc317c4945a60cd022709da429. Added SRC-060..085, FIND-033..041, R-03 and R-04/R-05 evidence records; extended R-01/R-02; updated evidence associations and state. Desktop manuals, platform/policy sources and five pinned upstream files reviewed; no adoption or runtime acceptance. Structural checks performed before commit; Python validator not executed. Research acceptance remains 0/20.

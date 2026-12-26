@@ -29,3 +29,6 @@ Queries: Android work profiles cross-profile intents content URI private space; 
 | API 37 / 37.2 | LAN permission/picker distinction; QPR2 minor SDK separate from target; test current memory budget APIs after toolchain selection |
 
 Test cases (proposed, not run): own profile vs cross-profile deny/allow content URI grant; private-space lock stops tasks and does not reveal names in other profile; denied notifications and Task Manager stop; timeout during copy/verify/commit; reboot with journal and no implicit destructive resume; install authorization denied and user cancel; target API policy checked before distribution. R-01 remains in progress pending API36/37 details, OEM test plan and final review. No device behavior inferred from docs.
+
+## Pass 3 — scheduler and LAN policy follow-up
+SRC-060..063: review API 36 job quotas even with FGS, OS/target-specific FGS rules and API 37 LAN policy versus user-mediated NSD discovery. Play eligibility is not permission grant. SRC-063 supplements SRC-016, not independent evidence. OEM and physical test matrix remains open; FIND-040.

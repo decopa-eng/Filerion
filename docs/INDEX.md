@@ -29,3 +29,6 @@ ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature are
 DEP = third-party candidate/adoption record. R-21 precedes R-20 synthesis by dependency, not numeric order.
  
 WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply execution order.
+
+- [R-03 desktop and adjacent tools](research/R-03-DESKTOP-TOOLS.md)
+- [R-04/R-05 provider safety](research/R-04-R-05-PROVIDER-SAFETY.md)

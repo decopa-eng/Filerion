@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "sources": [
     {
       "id": "SRC-001",
@@ -1079,6 +1079,532 @@
       "revision": "7281da71feb68f104fc94993a5187d43ea45f33f",
       "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
       "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
+    },
+    {
+      "id": "SRC-060",
+      "url": "https://developer.android.com/about/versions/16/behavior-changes-all",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Android 16 job quotas can apply even concurrently with FGS; test scheduler behavior.",
+      "topics": [
+        "R-01",
+        "R-05",
+        "R-15"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-061",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/changes",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Foreground service restrictions depend on OS and target.",
+      "topics": [
+        "R-01",
+        "R-05"
+      ],
+      "features": [
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-062",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16935362",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Review Play broad LAN permission policy separately from platform permission.",
+      "topics": [
+        "R-01",
+        "R-07",
+        "R-17"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-12",
+        "FLR-14",
+        "FLR-15",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-063",
+      "url": "https://developer.android.com/privacy-and-security/local-network-permission?authuser=112",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "System-mediated NSD picker is an alternative for selected discovery; supplementary passage of SRC-016, not independent.",
+      "topics": [
+        "R-01",
+        "R-07"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-12",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-064",
+      "url": "https://docs.kde.org/stable_kf6/en/dolphin/dolphin/dolphin-view.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Split views and explicit selection.",
+      "topics": [
+        "R-03",
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-065",
+      "url": "https://docs.kde.org/stable_kf6/en/dolphin/dolphin/quick-tips.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Undo, trash and batch rename patterns.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-14"
+      ],
+      "features": [
+        "FLR-05",
+        "FLR-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-066",
+      "url": "https://apps.gnome.org/en/Nautilus/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Simple local/removable/network navigation.",
+      "topics": [
+        "R-03",
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-02",
+        "FLR-11"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-067",
+      "url": "https://manpages.debian.org/unstable/thunar/Thunar.1.en.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "URI navigation and standalone bulk rename; unstable distribution manual.",
+      "topics": [
+        "R-03",
+        "R-14"
+      ],
+      "features": [
+        "FLR-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-068",
+      "url": "https://source.midnight-commander.org/man/mc.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "VFS, viewer/editor/diff; archive browsing can require expensive stream traversal.",
+      "topics": [
+        "R-03",
+        "R-04",
+        "R-11"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-10",
+        "FLR-31",
+        "FLR-32"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-069",
+      "url": "https://doublecmd.github.io/doc/en/syncdirs.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Directory comparison and explicit synchronization actions.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-13"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-070",
+      "url": "https://doublecmd.github.io/doc/en/copymove.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Operation viewer and verification options; verification does not prove durability.",
+      "topics": [
+        "R-03",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-071",
+      "url": "https://doublecmd.github.io/doc/en/about.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Configurable commands, archive and viewer tooling.",
+      "topics": [
+        "R-03",
+        "R-11",
+        "R-14"
+      ],
+      "features": [
+        "FLR-08",
+        "FLR-10",
+        "FLR-32"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-072",
+      "url": "https://rclone.org/commands/rclone_sync/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Sync can delete destination objects, unlike copy; dry run recommended.",
+      "topics": [
+        "R-03",
+        "R-08",
+        "R-13"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-073",
+      "url": "https://rclone.org/commands/rclone_checksum/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Checksum manifests and download for unavailable compatible remote hashes.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-08"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-074",
+      "url": "https://download.samba.org/pub/rsync/rsync.1",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Dry-run and partial directory behavior; plan must be revalidated.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-13"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-075",
+      "url": "https://docs.syncthing.net/users/syncing.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Conflict copies, case conflict and temporary replacement semantics.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-13"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-076",
+      "url": "https://docs.syncthing.net/users/versioning.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Versioning handles remote-origin changes under configured retention, not universal backup.",
+      "topics": [
+        "R-03",
+        "R-13"
+      ],
+      "features": [
+        "FLR-05",
+        "FLR-36",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-077",
+      "url": "https://restic.readthedocs.io/en/stable/050_restore.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Snapshot restore selection, dry run and overwrite/delete considerations.",
+      "topics": [
+        "R-03",
+        "R-09",
+        "R-13"
+      ],
+      "features": [
+        "FLR-36",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-078",
+      "url": "https://borgbackup.readthedocs.io/en/master/usage/extract.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Extraction dry run and integrity handling; development documentation, not stable release.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-13"
+      ],
+      "features": [
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-079",
+      "url": "https://github.com/localsend/protocol/blob/main/README.md",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Prepare-upload session/file tokens and peer fingerprint; discovery is not established trust.",
+      "topics": [
+        "R-03",
+        "R-07",
+        "R-16"
+      ],
+      "features": [
+        "FLR-14",
+        "FLR-15",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-080",
+      "url": "https://github.com/gregko/AdbExplorer",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Desktop ADB workflow lead; not general Android access.",
+      "topics": [
+        "R-03",
+        "R-12"
+      ],
+      "features": [
+        "FLR-39"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary lead; no runtime test; exact release/license not audited."
+    },
+    {
+      "id": "SRC-081",
+      "url": "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/app/src/main/java/me/zhanghai/android/files/provider/common/ForeignCopyMove.kt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Inspected helper removes existing target before replacement, cross-provider move copies then deletes; explicit strong verification/durability not visible in helper. Not a whole-app verdict.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": "93c333960aa897836ba3f215a19d0cb0de494db1",
+      "blob_sha": "6ecbbcd6baedfdc39786054a48aa2632ab2d12d2",
+      "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
+    },
+    {
+      "id": "SRC-082",
+      "url": "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/app/src/main/java/me/zhanghai/android/files/provider/FileSystemProviders.kt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Scheme registry, root exclusions and watch overflow considerations.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-15"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-06",
+        "FLR-11"
+      ],
+      "checked": "2026-12-26",
+      "revision": "93c333960aa897836ba3f215a19d0cb0de494db1",
+      "blob_sha": "7126ca2708d7a8997bde3638d6ef01f794678bef",
+      "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
+    },
+    {
+      "id": "SRC-083",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/core-fs/src/main/kotlin/com/twig/core/FileSystem.kt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Contract distinguishes navigation and stat, exposes overwrite/random-access capabilities; default stat catches exceptions to null; materialized listing.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-29"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "9ace949cc9c47764a47f856b3e821f43467f1561",
+      "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
+    },
+    {
+      "id": "SRC-084",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/core-fs/src/main/kotlin/com/twig/core/TransferCheckpoint.kt",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Opt-in resumable writes, confirmed offset, in-memory checkpoints; URI/size/mtime alone do not establish durable content identity.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "89ca258bad5fa541aab4aa9a478d8b63127d8804",
+      "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
+    },
+    {
+      "id": "SRC-085",
+      "url": "https://github.com/TeamAmaze/AmazeFileManager/blob/650d932e4de28b4472e94bcb9aac936b5703c999/settings.gradle",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Gradle module declarations, not proof of runtime isolation.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-21"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "650d932e4de28b4472e94bcb9aac936b5703c999",
+      "blob_sha": "cb1e87c6e58092918e8136ac1a1ff8423663fa64",
+      "limitation": "Pinned file inspection, not whole-app behavior, runtime test or reuse clearance."
     }
   ]
 }

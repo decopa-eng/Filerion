@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "topics": [
     {
       "id": "R-01",
@@ -27,7 +27,11 @@
         "SRC-039",
         "SRC-040",
         "SRC-041",
-        "SRC-042"
+        "SRC-042",
+        "SRC-060",
+        "SRC-061",
+        "SRC-062",
+        "SRC-063"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -68,7 +72,12 @@
         "SRC-056",
         "SRC-057",
         "SRC-058",
-        "SRC-059"
+        "SRC-059",
+        "SRC-081",
+        "SRC-082",
+        "SRC-083",
+        "SRC-084",
+        "SRC-085"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -78,35 +87,94 @@
       "id": "R-03",
       "title": "Desktop and adjacent tools",
       "scope": "Nautilus, Dolphin, Thunar, Midnight Commander, Double Commander, rclone, rsync, Syncthing, restic, borg, LocalSend, ADB Explorer; examine interaction patterns, not copy UI",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-027",
+        "SRC-028",
+        "SRC-064",
+        "SRC-065",
+        "SRC-066",
+        "SRC-067",
+        "SRC-068",
+        "SRC-069",
+        "SRC-070",
+        "SRC-071",
+        "SRC-072",
+        "SRC-073",
+        "SRC-074",
+        "SRC-075",
+        "SRC-076",
+        "SRC-077",
+        "SRC-078",
+        "SRC-079",
+        "SRC-080"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-03-DESKTOP-TOOLS.md"
     },
     {
       "id": "R-04",
       "title": "Filesystem and provider semantics",
       "scope": "AOSP DocumentsUI/providers, NIO, URI stable IDs, symlinks/hardlinks/sparse files, Unicode and case, FAT32/exFAT/NTFS/EXT4, USB OTG, partial reads, rename/atomicity/fsync, quotas, TOCTOU, concurrent edits",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-001",
+        "SRC-002",
+        "SRC-003",
+        "SRC-014",
+        "SRC-020",
+        "SRC-028",
+        "SRC-054",
+        "SRC-068",
+        "SRC-081",
+        "SRC-082",
+        "SRC-083",
+        "SRC-084",
+        "SRC-085"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-04-R-05-PROVIDER-SAFETY.md"
     },
     {
       "id": "R-05",
       "title": "SafeCore and recovery",
       "scope": "Transactional workflows, crash consistency, persistent journal, idempotency, disk-full, cancellation, power loss, unmount, stale grants, conflict and source revalidation; cross-provider non-atomicity",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-020",
+        "SRC-022",
+        "SRC-036",
+        "SRC-037",
+        "SRC-038",
+        "SRC-060",
+        "SRC-061",
+        "SRC-065",
+        "SRC-069",
+        "SRC-070",
+        "SRC-073",
+        "SRC-074",
+        "SRC-075",
+        "SRC-078",
+        "SRC-081",
+        "SRC-083",
+        "SRC-084"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-04-R-05-PROVIDER-SAFETY.md"
     },
     {
       "id": "R-06",
       "title": "Archive and compression",
       "scope": "ZIP64/7z/RAR5/TAR and compression streams, libarchive/Commons Compress/Zip4j/7-Zip candidates, encrypted/multipart, path traversal, bomb, CRC vs authentication, licensing/ABI",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-050",
+        "SRC-052",
+        "SRC-053"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -115,7 +183,15 @@
       "title": "Networks and discovery",
       "scope": "SMB2/3, SSH/SFTP, FTPS, WebDAV, mDNS/DNS-SD, IPv6, VPN, NFS, SCP, DLNA; client libraries, server identity, cleartext constraints, NAS interoperability",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-016",
+        "SRC-026",
+        "SRC-028",
+        "SRC-053",
+        "SRC-062",
+        "SRC-063",
+        "SRC-079"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -124,7 +200,11 @@
       "title": "Cloud and distributed state",
       "scope": "Drive/OneDrive/Dropbox/Nextcloud/S3 official APIs, OAuth native apps, quotas, pagination, multipart, etags not always hashes, revisions, offline conflicts, cost/terms",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-029",
+        "SRC-072",
+        "SRC-073"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -133,7 +213,12 @@
       "title": "Crypto and privacy",
       "scope": "OWASP MASVS/MASTG, Android Keystore, AEAD chunk format, nonce/key lifecycle, recovery and export, metadata, backups, logs, screenshots, clipboard, threat models, no custom crypto primitives",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-006",
+        "SRC-035",
+        "SRC-046",
+        "SRC-077"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -142,7 +227,12 @@
       "title": "Search, indexing, cleaning and analysis",
       "scope": "SQLite FTS, scoped incremental indexes, Turkish/Unicode, stale index, content extraction, exact duplicate vs near similarity, hardlink and allocated-size accounting, cache/retention",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-004",
+        "SRC-017",
+        "SRC-021",
+        "SRC-025"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -151,7 +241,11 @@
       "title": "Preview, editor and metadata",
       "scope": "Image/PDF/SVG/EPUB/Office, Media3/codecs, text encoding, binary and SQLite/WAL, EXIF, parser isolation, untrusted content and large input",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-004",
+        "SRC-068",
+        "SRC-071"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -160,7 +254,13 @@
       "title": "APK, root and developer tools",
       "scope": "Package visibility, signatures/splits, user-mediated install, Git libraries, ADB/Shizuku official boundaries, root separation, no bypass of OS policy",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-018",
+        "SRC-040",
+        "SRC-049",
+        "SRC-051",
+        "SRC-080"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -169,7 +269,16 @@
       "title": "Backup, sync and automation",
       "scope": "Snapshot consistency, manifests, incremental restore, version retention, conflict/tombstone policies, deletion guards, clock skew, deterministic rules, task quotas",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-029",
+        "SRC-069",
+        "SRC-072",
+        "SRC-074",
+        "SRC-075",
+        "SRC-076",
+        "SRC-077",
+        "SRC-078"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -178,7 +287,15 @@
       "title": "Adaptive UI and accessibility",
       "scope": "Compose vs alternatives, large screens/foldables/DeX, RTL/Turkish, TalkBack, focus/keyboard, contrast, touch targets, adaptive icon and logo production",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-039",
+        "SRC-045",
+        "SRC-064",
+        "SRC-065",
+        "SRC-066",
+        "SRC-067",
+        "SRC-071"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -187,7 +304,14 @@
       "title": "Performance and power",
       "scope": "Baseline Profiles, Macrobenchmark/Microbenchmark, physical device tiers, PSS/CPU/thermal/I/O/battery, paging, bounded concurrency, APK per ABI and full bundle size, 16 KiB native",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-022",
+        "SRC-036",
+        "SRC-042",
+        "SRC-053",
+        "SRC-060",
+        "SRC-082"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -196,7 +320,11 @@
       "title": "Security engineering and tests",
       "scope": "MASVS/MASTG, dependency scanning, SBOM, fuzzing, property tests, synthetic fault injection, device matrix, parser isolation, reproducible build, signing/update keys, CI least privilege",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-006",
+        "SRC-034",
+        "SRC-079"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -218,7 +346,8 @@
         "SRC-056",
         "SRC-057",
         "SRC-058",
-        "SRC-059"
+        "SRC-059",
+        "SRC-062"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
@@ -228,7 +357,11 @@
       "title": "Unknowns and negative evidence",
       "scope": "Mine issue trackers, release notes, CVEs, user reviews and postmortems for data loss/UX gaps; scan adjacent tools and standards; record excluded candidates, failed searches and contradictions; second discovery pass, upgrade/rollback and uninstall, cross-provider metadata loss, accessibility, disaster recovery and export, supply-chain and maintenance failure",
       "status": "pending",
-      "evidence": [],
+      "evidence": [
+        "SRC-024",
+        "SRC-027",
+        "SRC-028"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
     },
@@ -282,7 +415,13 @@
         "SRC-009",
         "SRC-010",
         "SRC-011",
-        "SRC-012"
+        "SRC-012",
+        "SRC-015",
+        "SRC-023",
+        "SRC-041",
+        "SRC-042",
+        "SRC-054",
+        "SRC-085"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20."

@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "findings": [
     {
       "id": "FIND-001",
@@ -280,6 +280,123 @@
       "research": "R-09",
       "status": "open",
       "resolution": "Portable authenticated backup and verified restore before irreversible removal; SRC-046."
+    },
+    {
+      "id": "FIND-033",
+      "description": "Provider lookup failure is not evidence that a file is absent.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Typed found, confirmed absent, denied, unavailable, conflict and unknown states; destructive operations fail closed.",
+      "evidence": [
+        "SRC-083"
+      ]
+    },
+    {
+      "id": "FIND-034",
+      "description": "Foreign copy replacement and cross-provider move must preserve old target and source until verified commit.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain.",
+      "evidence": [
+        "SRC-081"
+      ]
+    },
+    {
+      "id": "FIND-035",
+      "description": "In-memory transfer checkpoints are not durable recovery or content identity.",
+      "severity": "high",
+      "feature": "FLR-04",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Persist intent and confirmed checkpoints; validate identity/version and offset after restart; refuse unsafe resume.",
+      "evidence": [
+        "SRC-084"
+      ]
+    },
+    {
+      "id": "FIND-036",
+      "description": "Materialized listing and archive traversal can violate resource budgets.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Bounded listing, cancellation, paging where supported and overflow rescan.",
+      "evidence": [
+        "SRC-068",
+        "SRC-082",
+        "SRC-083"
+      ]
+    },
+    {
+      "id": "FIND-037",
+      "description": "Dry-run plans can become stale before execution.",
+      "severity": "high",
+      "feature": "FLR-37",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Revalidate source/target identities and conflict decisions before mutation; invalidate stale plans.",
+      "evidence": [
+        "SRC-072",
+        "SRC-074",
+        "SRC-077"
+      ]
+    },
+    {
+      "id": "FIND-038",
+      "description": "Sync version retention is not independent backup.",
+      "severity": "high",
+      "feature": "FLR-36",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Distinguish local and remote changes, retention, snapshot and independently verified restore.",
+      "evidence": [
+        "SRC-075",
+        "SRC-076"
+      ]
+    },
+    {
+      "id": "FIND-039",
+      "description": "Peer discovery and session tokens do not establish trusted peer identity.",
+      "severity": "high",
+      "feature": "FLR-14",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Explicit peer pairing and verification, scoped expiring tokens and default-deny session.",
+      "evidence": [
+        "SRC-079"
+      ]
+    },
+    {
+      "id": "FIND-040",
+      "description": "API 36 job quota and API 37 LAN policies add separate lifecycle and distribution constraints.",
+      "severity": "high",
+      "feature": "FLR-04",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Version-specific scheduler matrix and separate Play eligibility checks.",
+      "evidence": [
+        "SRC-060",
+        "SRC-061",
+        "SRC-062",
+        "SRC-063"
+      ]
+    },
+    {
+      "id": "FIND-041",
+      "description": "Partial or corrupt restored output must not be reported as successful restore.",
+      "severity": "high",
+      "feature": "FLR-36",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Stage restore, verify content and record per-file outcomes; keep originals on failure.",
+      "evidence": [
+        "SRC-077",
+        "SRC-078"
+      ]
     }
   ]
 }
