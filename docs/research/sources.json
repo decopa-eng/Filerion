@@ -1,5 +1,5 @@
 {
-  "revision": 47,
+  "revision": 48,
   "sources": [
     {
       "id": "SRC-001",
@@ -7748,6 +7748,42 @@
       ],
       "checked": "2026-12-26",
       "revision": "3930df831241e0c463d5581e956d264ed4e9d141",
+      "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-408",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52004290043",
+      "type": "internal-experiment",
+      "status": "executed_guava_metadata_throttled",
+      "evidence_level": "E3",
+      "finding": "Six parser fixtures passed; first exact Guava POM request returned HTTP 429/curl 22; zero metadata observations, no added-coordinate OSV scan.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "a32fbcb2c0c8a28d4414524201f3a25469a0a17d",
+      "limitation": "Throttled run, not artifact absence or invalidity; no causality, runtime, trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-409",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52004290039",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 411-pair planning checkout passed eight steps, 15 Python, 24 Node and eight free-runner negative cases; ten workflows.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "a32fbcb2c0c8a28d4414524201f3a25469a0a17d",
       "limitation": "Planning only; no product qualification."
     }
   ]

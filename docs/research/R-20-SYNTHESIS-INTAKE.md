@@ -94,3 +94,5 @@ RUN-065 scoped Netty trial passed; six selected UTP matches remain. 405 sources,
 FLR-32..37 refinement: REQ/TST-388..411, 411 proposed requirements/tests, all not_run. RUN-069 planning CI passed on parent; RUN-068 Guava trial in progress at observation. No adoption or WP-02 acceptance.
 
 RUN-068 failed exact graph guard despite four observed matches; RUN-065 remains accepted experiment baseline. 407 sources, 411 planned tests. Metadata investigation pending; no WP-02 acceptance.
+
+RUN-071 throttled before metadata observation; bounded same-origin retry prepared. RUN-072 planning CI passed. 409 sources, 411 planned tests, no adoption or WP-02 acceptance.

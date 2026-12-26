@@ -4,9 +4,11 @@ import json
 import os
 import re
 import tempfile
+import subprocess
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from probe_toolchain import fetch, digest
+from probe_toolchain import digest
 from probe_patch_candidates import coordinates
 from probe_dependency_advisories import collect
 
@@ -15,6 +17,37 @@ BASE = "https://repo.maven.apache.org/maven2"
 VERSIONS = ("32.0.1-jre", "33.4.0-jre", "33.7.2-jre")
 KEY = re.compile(r"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+")
 TOKEN = re.compile(r"[A-Za-z0-9_.+-]{1,100}")
+
+
+def fetch_metadata(url, path, deadline, optional=False, run=subprocess.run):
+    """At most three attempts; curl honors Retry-After, outer deadline is hard."""
+    if not url.startswith(BASE + "/") or not re.fullmatch(
+            re.escape(BASE) + r"/[A-Za-z0-9_.+/-]+", url) or ".." in url[len(BASE):]:
+        raise ValueError("Unexpected metadata origin")
+    remaining = deadline - time.monotonic()
+    if remaining < 1:
+        raise ValueError("Metadata request budget exhausted")
+    path.unlink(missing_ok=True)
+    cmd = ["curl", "--disable", "--fail", "--silent", "--show-error",
+           "--proto", "=https", "--connect-timeout", "10", "--max-time", "25",
+           "--retry", "2", "--retry-max-time", "60",
+           "--max-filesize", "2000000", "--output", str(path),
+           "--write-out", "%{http_code}", url]
+    try:
+        result = run(cmd, capture_output=True, text=True,
+                     timeout=min(90, remaining), check=False)
+        status = result.stdout.strip()
+        print("GUAVA_HTTP " + json.dumps({"url": url, "status": status,
+                                           "exit": result.returncode}), flush=True)
+        if optional and result.returncode == 22 and status == "404":
+            path.unlink(missing_ok=True)
+            return False
+        if result.returncode != 0 or status != "200" or not path.is_file() or not 0 < path.stat().st_size <= 2_000_000:
+            raise ValueError("Metadata retrieval failed: HTTP " + status)
+        return True
+    except Exception:
+        path.unlink(missing_ok=True)
+        raise
 
 
 def pom_rows(root):
@@ -34,8 +67,15 @@ def pom_rows(root):
                 raise ValueError("Invalid POM dependency")
             rows.append({"kind": kind, "key": key, "version_literal": field(dep, "version"),
                          "scope": field(dep, "scope"), "optional": field(dep, "optional")})
+    props = {}
+    for p in root.findall(ns + "properties/" + "*"):
+        key = p.tag[len(ns):]
+        value = p.text.strip() if p.text else ""
+        if key in props or len(props) >= 200 or len(key) > 150 or len(value) > 1000 or len(p):
+            raise ValueError("Invalid POM property")
+        props[key] = value
     parent = root.find(ns + "parent")
-    return {"coordinate": ":".join(coordinate), "dependencies": rows,
+    return {"coordinate": ":".join(coordinate), "dependencies": rows, "properties": props,
             "parent": [field(parent, k) for k in ("groupId", "artifactId", "version")] if parent is not None else None}
 
 
@@ -83,6 +123,38 @@ def self_test():
             continue
         raise AssertionError("Invalid module accepted")
     print("GUAVA_METADATA_FIXTURES 6 passed", flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "fixture.pom"
+        url = BASE + "/g/a/1/a-1.pom"
+        deadline = time.monotonic() + 100
+        def fake(code, status, payload=b"valid"):
+            def run(cmd, **kw):
+                assert cmd[cmd.index("--retry") + 1] == "2"
+                assert cmd[cmd.index("--retry-max-time") + 1] == "60"
+                assert 0 < kw["timeout"] <= 90
+                path.write_bytes(payload)
+                return subprocess.CompletedProcess(cmd, code, status, "")
+            return run
+        assert fetch_metadata(url, path, deadline, run=fake(0, "200"))
+        assert not fetch_metadata(url, path, deadline, optional=True, run=fake(22, "404"))
+        assert not path.exists()
+        for code, status, payload, optional in ((22, "429", b"rate limit", True),
+                                               (22, "404", b"missing", False),
+                                               (0, "200", b"", False),
+                                               (0, "302", b"redirect", True)):
+            try:
+                fetch_metadata(url, path, deadline, optional=optional, run=fake(code, status, payload))
+            except ValueError:
+                assert not path.exists()
+                continue
+            raise AssertionError("Invalid retrieval accepted")
+        try:
+            fetch_metadata(url, path, time.monotonic() - 1, run=fake(0, "200"))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Expired budget accepted")
+    print("GUAVA_FETCH_FIXTURES 7 passed", flush=True)
 
 
 def main():
@@ -98,12 +170,13 @@ def main():
     if len(added) != 5 or len(removed) > 15:
         raise ValueError("Review changed delta inventory")
     observed = []
+    deadline = time.monotonic() + 300
     with tempfile.TemporaryDirectory(prefix="filerion-guava-metadata-") as tmp:
         tmp = Path(tmp)
         for version in VERSIONS:
             url = f"{BASE}/com/google/guava/guava/{version}/guava-{version}"
             p = tmp / (version + ".pom")
-            fetch(url + ".pom", p, 2_000_000, 45)
+            fetch_metadata(url + ".pom", p, deadline)
             row = pom_rows(ET.parse(p).getroot())
             if row["coordinate"] != "com.google.guava:guava:" + version:
                 raise ValueError("POM coordinate mismatch")
@@ -115,17 +188,15 @@ def main():
                 g, a, v = parent
                 u = f"{BASE}/{g.replace('.', '/')}/{a}/{v}/{a}-{v}.pom"
                 pp = tmp / (version + "-parent.pom")
-                fetch(u, pp, 2_000_000, 45)
+                fetch_metadata(u, pp, deadline)
                 parent_row = pom_rows(ET.parse(pp).getroot())
                 if parent_row["coordinate"] != ":".join(parent):
                     raise ValueError("Parent mismatch")
                 parent_row.update(url=u, sha256_observed=digest(pp))
                 row["parent_observed"] = parent_row
             m = tmp / (version + ".module")
-            try:
-                fetch(url + ".module", m, 2_000_000, 45)
-            except Exception as exc:
-                row["module"] = {"observed": False, "error_type": type(exc).__name__}
+            if not fetch_metadata(url + ".module", m, deadline, optional=True):
+                row["module"] = {"observed": False, "http_status": 404}
             else:
                 row["module"] = {"observed": True, "url": url + ".module",
                                  "sha256_observed": digest(m),

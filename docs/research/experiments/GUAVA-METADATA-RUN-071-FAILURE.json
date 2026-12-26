@@ -1,0 +1,18 @@
+{
+  "run": "RUN-071",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/52004290043",
+  "head": "a32fbcb2c0c8a28d4414524201f3a25469a0a17d",
+  "job": 160791566047,
+  "conclusion": "failure",
+  "synthetic_cases_passed": 6,
+  "first_request": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.pom",
+  "http_status": 429,
+  "curl_exit": 22,
+  "observed_poms": 0,
+  "observed_modules": 0,
+  "added_coordinate_osv_scan": "not_run",
+  "limitations": [
+    "HTTP throttling, not evidence of absent or invalid artifact. No metadata or dependency causality conclusion.",
+    "No comparator change, vendor support, independent trust, license or adoption."
+  ]
+}
