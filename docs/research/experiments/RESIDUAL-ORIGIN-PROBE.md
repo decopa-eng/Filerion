@@ -10,3 +10,5 @@ Baseline f3ec3c8584d634fec0bcbf0d6c304f77f7f9eb7c; [RUN-031](PATCHED-BUILD-RUN-0
 
 ## RUN-034 — executed
 [Result](RESIDUAL-ORIGIN-RUN-034.json) on 26408f68d8768c7b8cbd64f9979d0c0b2ebed141, job 160749714528, success. Nine synthetic cases, 37/37 exact fresh observed SHA-256 matches, 18 JAR artifacts, zero matching direct member basenames in verified distribution; 22,926,803 bytes retrieved. Scope is unchanged: no class-source, shaded/nested, license or independent trust clearance. FIND-143 remains open.
+
+Next observation configured: [JVM class-source probe](JVM-CLASS-SOURCE-PROBE.md). RUN-036 planning regression passed; execution pending.

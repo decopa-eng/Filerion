@@ -13,6 +13,7 @@ from probe_toolchain import fetch, verify_sha
 from probe_sdk import properties, license_fingerprint
 from probe_patch_candidates import pom
 from probe_dependency_advisories import collect
+from probe_jvm_class_sources import observe, trace_env, self_test
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -32,10 +33,12 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main():
+def main(trace=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
+    if trace:
+        self_test()
     profiles = json.loads((ROOT / "docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p = profiles["candidate_profiles"][0]
     if (p["id"], p["gradle"], p["agp"], p["kotlin"]) != ("TC-A", "9.5.1", "9.3.1", "2.4.20"):
@@ -78,8 +81,14 @@ def main():
         verify_sha(dist, p["gradle_bin_sha256_expected"])
         subprocess.run(["unzip", "-q", str(dist), "-d", str(work)], check=True, timeout=60)
         cmd = [str(work / "gradle-9.5.1/bin/gradle"), "--no-daemon", "--console=plain", "--stacktrace", "--project-dir", str(proj)]
+        stages = []
         def execute(args):
-            run = subprocess.run(cmd + args, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+            stage_env = env
+            if trace:
+                stage = str(len(stages) + 1)
+                stages.append(stage)
+                stage_env = trace_env(env, work / ('trace-' + stage))
+            run = subprocess.run(cmd + args, env=stage_env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                  stderr=subprocess.STDOUT, text=True, timeout=480)
             print(run.stdout, flush=True)
             print(json.dumps({"args": args, "exit": run.returncode}), flush=True)
@@ -134,8 +143,16 @@ def main():
         print("PATCH_TRIAL " + json.dumps(result), flush=True)
         if not result["byte_identical"] or not unchanged or not mapping.is_file() or license_fingerprint(sdk) != license_before:
             raise SystemExit("Replay or environment integrity failed")
+        if trace:
+            origin = json.loads((ROOT / "docs/research/experiments/RESIDUAL-ORIGIN-RUN-034.json").read_text())
+            if origin["run"] != "RUN-034" or origin["observations"]["origin_consistency_matches"] != 37:
+                raise ValueError("review changed origin evidence")
+            observe(work, sdk, Path(java), origin["artifact_results"], stages)
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if sys.argv[1:] not in ([], ["--trace"]):
+        raise SystemExit("Unsupported arguments")
+    main(trace=sys.argv[1:] == ["--trace"])
