@@ -1,5 +1,5 @@
 {
-  "revision": 23,
+  "revision": 24,
   "findings": [
     {
       "id": "FIND-001",
@@ -1634,6 +1634,114 @@
         "SRC-299",
         "SRC-081",
         "SRC-083"
+      ]
+    },
+    {
+      "id": "FIND-129",
+      "description": "Distribution channels may impose different signing, license, proprietary dependency and developer-registration requirements.",
+      "severity": "high",
+      "feature": "CORE-16",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Before release choose channel and original license with owner; pin signing lineage/application ID, exact notices and reproducibility/registration; no store or account action.",
+      "evidence": [
+        "SRC-320",
+        "SRC-321",
+        "SRC-322",
+        "SRC-323",
+        "SRC-324",
+        "SRC-325"
+      ]
+    },
+    {
+      "id": "FIND-130",
+      "description": "A root license or SPDX identifier does not establish compatible combined-work distribution rights.",
+      "severity": "high",
+      "feature": "CORE-16",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Use exact file-level expressions, copyright and notices, transitive graph, exceptions and distribution scope; unknown license blocks import; do not relicense original project without authorization.",
+      "evidence": [
+        "SRC-317",
+        "SRC-318",
+        "SRC-319",
+        "SRC-052",
+        "SRC-071"
+      ]
+    },
+    {
+      "id": "FIND-131",
+      "description": "Same object can be exposed through different path/provider representations; skip or cancel must not mutate either side.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-18",
+      "status": "open",
+      "resolution": "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone.",
+      "evidence": [
+        "SRC-328",
+        "SRC-329",
+        "SRC-337",
+        "SRC-081"
+      ]
+    },
+    {
+      "id": "FIND-132",
+      "description": "Incremental directory results cannot authorize recursive completion or deletion.",
+      "severity": "critical",
+      "feature": "FLR-37",
+      "research": "R-18",
+      "status": "open",
+      "resolution": "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion.",
+      "evidence": [
+        "SRC-327",
+        "SRC-330",
+        "SRC-337"
+      ]
+    },
+    {
+      "id": "FIND-133",
+      "description": "Uninstall and incompatible signing migration can remove access to app-private user data.",
+      "severity": "high",
+      "feature": "FLR-36",
+      "research": "R-18",
+      "status": "open",
+      "resolution": "Explicit encrypted portable export and tested restore before migration/uninstall; no automatic secret backup or destructive replay; retain verified external copy.",
+      "evidence": [
+        "SRC-326",
+        "SRC-325",
+        "SRC-321",
+        "SRC-120"
+      ]
+    },
+    {
+      "id": "FIND-134",
+      "description": "Reported truncation and unreclaimed space require distinct evidence and diagnostics.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-18",
+      "status": "open",
+      "resolution": "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty.",
+      "evidence": [
+        "SRC-331",
+        "SRC-332",
+        "SRC-123",
+        "SRC-172"
+      ]
+    },
+    {
+      "id": "FIND-135",
+      "description": "Toolchain release note alone cannot establish exact artifact resolution; incubating APIs and R8 shrinker behavior require checks.",
+      "severity": "medium",
+      "feature": "CORE-16",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Compare documented AGP 9.5.3 to previous baseline, verify exact Maven artifacts and wrapper, Kotlin/Compose/KSP tuple and build; avoid incubating API reliance; no freeze until evidence.",
+      "evidence": [
+        "SRC-334",
+        "SRC-335",
+        "SRC-336",
+        "SRC-131",
+        "SRC-134"
       ]
     }
   ]

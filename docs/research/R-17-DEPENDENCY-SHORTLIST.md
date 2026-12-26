@@ -21,3 +21,6 @@ GitHub API metadata, default-branch ref and exact license files for six candidat
 
 ## Zip4j release verification pass
 SRC-160..164 and SRC-154. GitHub v2.12.0 tag resolves to 5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a; root LICENSE and POM read at that revision, POM version 2.12.0. GitHub compare confirmed ancestors f74c57ab7a612707732f2be6498337c3f54f6e0d (ahead 19, behind 0), 3603dd72453666f153a9e3c762daa99a65c18611 (ahead 23, behind 0), 5cec9bf0ca4ed90e9cf00bb7a06373945da6a4a1 (ahead 18, behind 0). Three of seven advisory IDs have ancestry evidence; four remaining not verified in this pass. Maven Central search identifies coordinate, but incomplete table and no downloaded JAR/POM/signature/checksum. Tag ancestry does not prove no revert or binary equivalence. DEP-006 remains research candidate; FIND-078 open. No code reuse.
+
+## R-17 discovery exit
+See [license/distribution matrix](LICENSE-DISTRIBUTION-MATRIX.md) and [closure](closures/R-17.md). Owner decisions and exact dependency admission remain open. No code adoption or distribution.

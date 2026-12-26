@@ -64,6 +64,11 @@
 | [R-19 research closure](research/closures/R-19.md) | Optional local intelligence discovery |
 | [Local intelligence contract](research/LOCAL-INTELLIGENCE-CONTRACT.md) | Model footprint, privacy and optional adoption |
 | [Model admission probe](research/experiments/MODEL-ADMISSION-PROBE.md) | Synthetic policy test |
+| [R-17 research closure](research/closures/R-17.md) | Licensing and distribution discovery, residual owner decisions |
+| [License/distribution matrix](research/LICENSE-DISTRIBUTION-MATRIX.md) | Channel, signing and adoption constraints |
+| [R-18 research closure](research/closures/R-18.md) | Negative evidence discovery |
+| [Negative evidence register](research/NEGATIVE-EVIDENCE-REGISTER.md) | Six direct issue records and regressions |
+| [Alias/listing probe](research/experiments/ALIAS-LISTING-PROBE.md) | Local identity and synthetic policy checks |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -75,3 +75,6 @@
 
 ## LOG-023 — 2026-12-26
 - Verified parent dfe383e495597e055451b770fb82631204db7620. Added SRC-296..316, FIND-125..128; corrected initial source-count assertion (expected 320, actual 316) before candidate creation. Two prior vendor descriptions updated, 18-product matrix; pinned two OCR model-family licenses/READMEs and four tree entries (not downloaded). R-02/R-19 bounded research accepted (17/20). V8 admission function twice, 105 cases each. No OCR, Android build/device, dependency adoption, exact checkout Python validation or independent audit. Both replans retained. Candidate readback required.
+
+## LOG-024 — 2026-12-26
+- Verified parent c8d6852cb66708f1fed6e457489b42d13ce57efe. Added SRC-317..337, FIND-129..135, R-17/R-18 bounded research exits (19/20), six issue records and license/distribution/negative-evidence matrices. Host alias/listing script twice run; actual local hardlinks, 27 synthetic policy cases and two listing checks each; originals unchanged. R-21 official 9.5.3 lead, failed exact Maven retrieval, DNS and host environment recorded; no build or benchmark. No dependency adopted, no owner license/channel decisions or release, no full checkout Python validation. Candidate structure and experiment blob verified before publish; both replans preserved.

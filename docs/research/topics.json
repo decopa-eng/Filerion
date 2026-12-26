@@ -1,5 +1,5 @@
 {
-  "revision": 22,
+  "revision": 23,
   "topics": [
     {
       "id": "R-01",
@@ -99,7 +99,13 @@
         "SRC-297",
         "SRC-298",
         "SRC-299",
-        "SRC-300"
+        "SRC-300",
+        "SRC-328",
+        "SRC-329",
+        "SRC-330",
+        "SRC-331",
+        "SRC-332",
+        "SRC-333"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -197,7 +203,9 @@
         "SRC-215",
         "SRC-216",
         "SRC-217",
-        "SRC-218"
+        "SRC-218",
+        "SRC-327",
+        "SRC-337"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -263,7 +271,9 @@
         "SRC-238",
         "SRC-244",
         "SRC-245",
-        "SRC-247"
+        "SRC-247",
+        "SRC-327",
+        "SRC-337"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -655,7 +665,8 @@
         "SRC-310",
         "SRC-311",
         "SRC-314",
-        "SRC-315"
+        "SRC-315",
+        "SRC-336"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -749,7 +760,7 @@
       "id": "R-17",
       "title": "Licensing, distribution and product sustainability",
       "scope": "SPDX, license compatibility, notices, patents/codecs, source offers, Play/F-Droid/direct APK policy, version migration, package ID, trademark, account/cost decisions, export/exit strategy, exact-file provenance, copyleft obligations, license compatibility of combined works, REUSE/SPDX and SBOM",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-005",
         "SRC-013",
@@ -813,28 +824,52 @@
         "SRC-308",
         "SRC-309",
         "SRC-312",
-        "SRC-313"
+        "SRC-313",
+        "SRC-317",
+        "SRC-318",
+        "SRC-319",
+        "SRC-320",
+        "SRC-321",
+        "SRC-322",
+        "SRC-323",
+        "SRC-324",
+        "SRC-325",
+        "SRC-326"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-17-DEPENDENCY-SHORTLIST.md"
+      "review_record": "docs/research/closures/R-17.md",
+      "closure_record": "docs/research/closures/R-17.md"
     },
     {
       "id": "R-18",
       "title": "Unknowns and negative evidence",
       "scope": "Mine issue trackers, release notes, CVEs, user reviews and postmortems for data loss/UX gaps; scan adjacent tools and standards; record excluded candidates, failed searches and contradictions; second discovery pass, upgrade/rollback and uninstall, cross-provider metadata loss, accessibility, disaster recovery and export, supply-chain and maintenance failure",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-024",
         "SRC-027",
         "SRC-028",
         "SRC-116",
         "SRC-117",
-        "SRC-120"
+        "SRC-120",
+        "SRC-321",
+        "SRC-323",
+        "SRC-325",
+        "SRC-326",
+        "SRC-327",
+        "SRC-328",
+        "SRC-329",
+        "SRC-330",
+        "SRC-331",
+        "SRC-332",
+        "SRC-333",
+        "SRC-337"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-18.md",
+      "closure_record": "docs/research/closures/R-18.md"
     },
     {
       "id": "R-19",
@@ -940,7 +975,10 @@
         "SRC-260",
         "SRC-276",
         "SRC-305",
-        "SRC-307"
+        "SRC-307",
+        "SRC-334",
+        "SRC-335",
+        "SRC-336"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",
