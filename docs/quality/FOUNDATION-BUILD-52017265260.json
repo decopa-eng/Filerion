@@ -1,0 +1,32 @@
+{
+  "run_id": 52017265260,
+  "job_id": 160833112146,
+  "conclusion": "success",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/52017265260",
+  "tasks": [
+    "assembleDebug",
+    "testDebugUnitTest",
+    "lintDebug"
+  ],
+  "planning_run_id": 52017265238,
+  "planning_job_id": 160833112314,
+  "planning_negative_cases": 49,
+  "commit": "875e5cddb2d321b95f4df293d0d896347bddfdb0",
+  "apk_sha256": "b33788f10882120b4763240061ad0df224290025797d0cba257a7154b7293bfa",
+  "apk_bytes": 2817138,
+  "unit_tests": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "limitations": [
+    "Host JVM tests and debug APK only; no retained downloadable APK.",
+    "No device launch, Android storage, power-loss, resource benchmark or release evidence."
+  ]
+}

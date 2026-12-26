@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "packages": [
     {
       "id": "WP-00",
@@ -31,20 +31,28 @@
       "id": "WP-03",
       "title": "Foundation",
       "exit": "Architecture contracts, security threat model, design tokens/assets, SDK/CI decisions, test harness",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-02"
       ],
-      "start_record": "docs/project/FOUNDATION-EXECUTION.md"
+      "start_record": "docs/project/FOUNDATION-EXECUTION.md",
+      "acceptance_record": "docs/project/FOUNDATION-EXECUTION.md",
+      "accepted_commit": "875e5cddb2d321b95f4df293d0d896347bddfdb0",
+      "evidence_record": "docs/quality/FOUNDATION-BUILD-52017265260.json",
+      "acceptance_scope": "bounded Foundation source, debug build and host contracts; no device or product qualification"
     },
     {
       "id": "WP-13",
       "title": "Post-Foundation review & mandatory replan",
       "exit": "Accepted WP-03 evidence baseline; measured build/test/architecture feasibility; delta review of requirements, technology, risk, licenses, budgets, UX and dependency DAG; revised plan rev 3.0+ and traceable gate decision G9; critical gaps closed or affected scope explicitly deferred without weakening safety",
-      "status": "pending",
+      "status": "accepted",
       "depends_on": [
         "WP-03"
-      ]
+      ],
+      "acceptance_record": "docs/project/POST-FOUNDATION-REPLAN.md",
+      "reviewed_commit": "875e5cddb2d321b95f4df293d0d896347bddfdb0",
+      "plan_revision": "3.0",
+      "acceptance_scope": "bounded phase replan; no unqualified destructive operations or release"
     },
     {
       "id": "WP-04",
