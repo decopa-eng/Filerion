@@ -14,3 +14,6 @@ Use existing free CI. Prefer original minimal platform code. No speculative upgr
 
 ## Initial implementation
 Original Kotlin platform Activity and native Views for first runnable development shell (no optional UI libraries, reversible choice; Compose remains a later qualified UI option). API29/37 TC-A evaluation, provisional application ID com.decopa.filerion, debug-only. Sample folders/files clearly labeled; no actual storage access, root, network, write/delete or broad permissions. Scoped read identity/grant contracts in separate Kotlin package; JUnit 4.13.2 test-only dependency, no production admission. Build script checks exact SDK/Gradle pins, builds debug APK, runs unit tests/lint and checks package/permissions. No release upload or publishing. Actual device launch remains not_run. FND-03/04 and G9 remain open.
+
+## First build correction
+RUN 52014736031 rejected Kotlin compile due to background/foreground View property shadowing; no APK or test results. Corrected color names and sample back navigation. FND-03 initial pure CopyProgress and ByteBudget models added with 14 tests (22 total). Uncertain publishing is terminal pending external reconciliation; no actual verification, storage mutation or persistent journal implied. Actual rerun pending; no phase acceptance.

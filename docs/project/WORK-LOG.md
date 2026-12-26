@@ -258,3 +258,6 @@
 
 ## LOG-084 — 2026-12-27
 - Parent 006e54f1aed0bb16383119afe4e892ef24557d2a. Exact rev 2.0 planning CI 52013912924/job160822418690 passed 8/8, 15/26/8 negative cases. WP-03 starts; original Android shell, Trust Blue theme, sample-only navigation, pure read authorization contracts and eight unit tests authored. TC-A evaluated with platform Views to minimize optional runtime dependencies, JUnit test-only. New free CI debug build/unit/lint and APK metadata/hash checks; actual results pending. No storage/network/root permission or destructive API, release or dependency adoption. WP-13 pending, downstream blocked.
+
+## LOG-085 — 2026-12-27
+- Parent f548a5d6ffe51aea320199298d97949bd79d157f. First Foundation CI 52014736031/job160825067533 failed at two Kotlin color receiver shadowing sites; no completed Gradle tasks. Planning CI 52014735978 succeeded. Fixed both names and sample back handling, added pure copy phase/byte accounting models and 14 unit tests. Build requires 22 actual executed tests. No device storage, persistent journal or product acceptance; exact build rerun pending. No new libraries or research.

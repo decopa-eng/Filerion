@@ -16,9 +16,9 @@ import android.widget.Button
 
 /** Foundation preview: immutable sample data, not a real storage provider. */
 class MainActivity : Activity() {
-    private val background = Color.rgb(11, 21, 37)
+    private val backgroundColor = Color.rgb(11, 21, 37)
     private val surface = Color.rgb(21, 36, 58)
-    private val foreground = Color.rgb(239, 245, 255)
+    private val foregroundColor = Color.rgb(239, 245, 255)
     private val muted = Color.rgb(167, 184, 207)
     private val accent = Color.rgb(118, 185, 255)
     private var folder = 0
@@ -38,7 +38,24 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         folder = savedInstanceState?.getInt("sample_folder")?.takeIf { it in 0..3 } ?: 0
+        if (Build.VERSION.SDK_INT >= 33) {
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
+            ) { goBack() }
+        }
         render()
+    }
+
+    private fun goBack() {
+        if (folder == 0) finish() else {
+            folder = 0
+            render()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        goBack()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -47,7 +64,7 @@ class MainActivity : Activity() {
     }
 
     private fun render() {
-        val scroll = ScrollView(this).apply { setBackgroundColor(background); isFillViewport = true }
+        val scroll = ScrollView(this).apply { setBackgroundColor(backgroundColor); isFillViewport = true }
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(20), dp(20), dp(20))
@@ -64,7 +81,7 @@ class MainActivity : Activity() {
             }
             insets
         }
-        column.addView(text(getString(R.string.app_name), 32f, foreground, true))
+        column.addView(text(getString(R.string.app_name), 32f, foregroundColor, true))
         column.addView(text(getString(R.string.tagline), 12f, accent, true))
         column.addView(text(getString(R.string.sample_notice), 14f, muted).apply {
             setPadding(0, dp(12), 0, dp(24))
@@ -75,11 +92,11 @@ class MainActivity : Activity() {
             3 -> R.string.downloads
             else -> R.string.folders
         }
-        column.addView(text(getString(title), 23f, foreground, true))
+        column.addView(text(getString(title), 23f, foregroundColor, true))
         if (folder != 0) {
             column.addView(Button(this).apply {
                 text = getString(R.string.back)
-                setOnClickListener { folder = 0; render() }
+                setOnClickListener { goBack() }
             })
         }
         fun row(label: Int, subtitle: Int, action: () -> Unit) {
@@ -92,7 +109,7 @@ class MainActivity : Activity() {
                 isFocusable = true
                 contentDescription = getString(label) + ", " + getString(subtitle)
                 setOnClickListener { action() }
-                addView(text(getString(label), 18f, foreground, true).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                addView(text(getString(label), 18f, foregroundColor, true).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
                 addView(text(getString(subtitle), 13f, muted).apply { importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
             }
             column.addView(item, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) })

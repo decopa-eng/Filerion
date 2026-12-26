@@ -58,7 +58,7 @@ def main():
         for file in results:
             root=ET.parse(file).getroot()
             for k in totals: totals[k]+=int(root.attrib.get(k,"0"))
-        if totals["tests"]!=8 or any(totals[k] for k in ("failures","errors","skipped")):
+        if totals["tests"]!=22 or any(totals[k] for k in ("failures","errors","skipped")):
             raise ValueError("Missing or failing Foundation tests")
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
