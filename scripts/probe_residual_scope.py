@@ -7,7 +7,7 @@ COORD = re.compile(r"[A-Za-z0-9_.+~-]+:[A-Za-z0-9_.+~-]+:[A-Za-z0-9_.+~-]+")
 STAGES = {"1", "2", "3", "4", "5"}
 
 
-def summarize(watched, rows, fresh):
+def summarize(watched, rows, fresh, positive_control="com.google.guava:guava:33.4.0-jre"):
     if len(watched) != 19 or any(not COORD.fullmatch(c) for c in watched):
         raise ValueError("Review changed residual coordinates")
     if not rows or len(rows) > 2000:
@@ -31,7 +31,7 @@ def summarize(watched, rows, fresh):
             raise ValueError("Invalid incoming edge")
         selected.update(values)
     old = "com.google.guava:guava:33.4.0-jre"
-    if not any(old in r["selected"] and r["configuration"].startswith(":unified-test-platform-") for r in rows):
+    if positive_control not in watched or not any(positive_control in r["selected"] and r["configuration"].startswith(":unified-test-platform-") for r in rows):
         raise ValueError("Missing known UTP positive control")
     if any(old in r["selected"] and r["configuration"] == ":androidLintTool" for r in rows):
         raise ValueError("Old Lint selection regressed")

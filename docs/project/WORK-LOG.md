@@ -207,3 +207,6 @@
 
 ## LOG-067 — 2026-12-26
 - Parent ed636d10ec6ce6cb7e1e343d693d63b07684cb2c. RUN-066 planning CI success (52002002513, job 160784222641), 8/8 steps, 15/24/8 negative cases, ten free workflows. RUN-065 lazy Netty trial in progress at observation; no inferred result or trial alteration. Added four feature slices each for FLR-26..31 (REQ/TST-364..387), explicit cleanup, cache, image, media, document and editor fixtures and expected outcomes. Existing 363 pairs and critical/risk controls unchanged. 387 proposed pairs, all TST not_run; 403 sources, 135 open findings (18 critical). Both gates preserved. Exact new checkout pending.
+
+## LOG-068 — 2026-12-26
+- Parent e6423d325faf0a01b4defedfd2c70d8353954f4e. RUN-065 successful lazy Netty scope: 10 markers, 52 snapshots, 141 selected coordinates, six selected matches and seven metadata matches, unrelated graph and prior/replay APK unchanged. RUN-067 exact planning CI passed 8/8. SRC-404/405 and 387 provenance records regenerated. Next Guava/failureaccess exact pair in 13 observed UTP names with callback and full unrelated selected multiset against RUN-065, retain Netty/Lint and all previous replay controls; eight synthetic checks. No device runtime, vendor support, independent trust, license or adoption. Actual CI pending. Both replans preserved.

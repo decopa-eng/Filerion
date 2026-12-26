@@ -159,3 +159,86 @@ def netty_self_test():
     else:
         raise AssertionError("Parent force accepted")
     print("UTP_NETTY_FIXTURES 11 passed", flush=True)
+
+# Guava-only follow-up on successful Netty baseline.
+GUAVA_PATCHES = {"com.google.guava:guava": "33.7.2-jre",
+                 "com.google.guava:failureaccess": "1.0.3"}
+
+
+def guava_targets(prior):
+    targets = set()
+    for r in prior:
+        name = r["configuration"]
+        if not CONFIG.fullmatch(name):
+            raise ValueError("Invalid Guava scope")
+        pair = {v.rsplit(":", 1)[0] for v in r["selected"]
+                if v.rsplit(":", 1)[0] in GUAVA_PATCHES}
+        if pair != set(GUAVA_PATCHES):
+            raise ValueError("Missing original Guava pair")
+        targets.add(name)
+    if len(prior) != 52 or len(targets) != 13:
+        raise ValueError("Unexpected baseline Guava scope")
+    return targets
+
+
+def lazy_guava_block(targets):
+    if len(targets) != 13 or any(not CONFIG.fullmatch(n) for n in targets):
+        raise ValueError("Invalid exact Guava target list")
+    names = ", ".join('"' + n.removeprefix(":") + '"' for n in sorted(targets))
+    return ('\nconfigurations.configureEach {\n' +
+            '    if (name in setOf(' + names + ')) {\n' +
+            "".join(f'        resolutionStrategy.force("{k}:{v}")\n'
+                    for k, v in sorted(GUAVA_PATCHES.items())) +
+            '        println("UTP_GUAVA_CONFIGURED :" + name)\n    }\n}\n')
+
+
+def guava_trial(rows, prior, callbacks):
+    targets = guava_targets(prior)
+    desired = {k + ":" + v for k, v in GUAVA_PATCHES.items()}
+    def projection(records, candidate):
+        result = []
+        for r in records:
+            if r["configuration"] not in targets:
+                raise ValueError("Unexpected Guava configuration")
+            values = set(r["selected"])
+            pair = {v for v in values if v.rsplit(":", 1)[0] in GUAVA_PATCHES}
+            if candidate and pair != desired:
+                raise ValueError("Guava pair mismatch")
+            result.append((r["stage_started"], r["configuration"],
+                           tuple(sorted(values - pair)), r["non_module_count"]))
+        return Counter(result)
+    if projection(rows, True) != projection(prior, False):
+        raise ValueError("Unrelated Guava trial graph changed")
+    expected = {(r["stage_started"], r["configuration"]) for r in rows}
+    observed = set(callbacks)
+    if (not expected or not expected <= observed or len(observed) != len(callbacks) or
+            any(stage not in STAGES or name not in targets for stage, name in observed)):
+        raise ValueError("Missing, duplicate or out-of-scope Guava callback")
+    return {"exact_guava_pair": True, "unrelated_graph_unchanged": True,
+            "target_configurations": sorted(targets), "configuration_callbacks": sorted(callbacks),
+            "device_runtime": "not_run", "dependency_adoption": False}
+
+
+def guava_self_test():
+    targets = {f":unified-test-platform-fixture-{i}" for i in range(13)}
+    old = {"com.google.guava:guava:32.0.1-jre", "com.google.guava:failureaccess:1.0.1"}
+    new = {k + ":" + v for k, v in GUAVA_PATCHES.items()}
+    prior = [{"stage_started": str(stage), "event": 1, "configuration": name,
+              "selected": sorted(old | {"example:other:1"}), "non_module_count": 1}
+             for stage in range(1, 5) for name in sorted(targets)]
+    rows = [{**r, "selected": sorted(new | {"example:other:1"})} for r in prior]
+    callbacks = [(r["stage_started"], r["configuration"]) for r in rows]
+    assert guava_trial(rows, prior, callbacks)["exact_guava_pair"]
+    block = lazy_guava_block(targets)
+    assert block.count("resolutionStrategy.force(") == 2 and "configurations.configureEach" in block
+    for bad_rows, bad_callbacks in ((rows[:-1], callbacks),
+                                    ([{**rows[0], "selected": sorted(old)}] + rows[1:], callbacks),
+                                    ([{**rows[0], "selected": rows[0]["selected"] + ["example:new:1"]}] + rows[1:], callbacks),
+                                    (rows, callbacks[:-1]), (rows, callbacks + [callbacks[0]]),
+                                    (rows, callbacks + [("1", ":androidLintTool")])):
+        try:
+            guava_trial(bad_rows, prior, bad_callbacks)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid Guava trial accepted")
+    print("UTP_GUAVA_FIXTURES 8 passed", flush=True)

@@ -17,6 +17,7 @@ from probe_jvm_class_sources import observe, trace_env, self_test
 from probe_residual_scope import summarize, self_test as scope_self_test
 from probe_utp_graph import summarize as summarize_utp, self_test as utp_self_test
 from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS, lazy_netty_block, verify_netty_callbacks
+from probe_utp_graph import GUAVA_PATCHES, guava_targets, lazy_guava_block, guava_trial, guava_self_test
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -46,7 +47,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False, netty_patch=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False, netty_patch=False, guava_patch=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -65,6 +66,16 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         if len(netty_patches) != 11 or any(not k.startswith("io.netty:") or v != "4.1.137.Final"
                                           for k, v in netty_patches.items()):
             raise ValueError("Unexpected Netty candidate scope")
+    guava_prior = None
+    guava_names = set()
+    if guava_patch:
+        if not netty_patch or not lint_full or not utp_graph:
+            raise ValueError("Guava trial requires successful scoped baseline")
+        guava_self_test()
+        guava_prior = json.loads((ROOT / "docs/research/experiments/UTP-NETTY-RUN-065.json").read_text())
+        if guava_prior["run"] != "RUN-065" or not guava_prior["netty_scope"]["exact_target_family"]:
+            raise ValueError("Missing verified Netty baseline")
+        guava_names = guava_targets(guava_prior["graph_rows"])
     watched = set()
     if residual_scope:
         scope_self_test()
@@ -88,7 +99,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
     desired = {k + ":" + v for k, v in PATCHES.items()}
     with tempfile.TemporaryDirectory(prefix="filerion-patch-trial-") as temp:
         work = Path(temp)
-        preflight = {**PATCHES, **LINT_PATCHES, **netty_patches} if lint_full else PATCHES
+        preflight = {**PATCHES, **LINT_PATCHES, **netty_patches, **(GUAVA_PATCHES if guava_patch else {})} if lint_full else PATCHES
         for i, (key, version) in enumerate(preflight.items()):
             directory = work / ("pom-" + str(i))
             directory.mkdir()
@@ -120,6 +131,8 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         if netty_patch:
             # Only the two exact previously observed configurations, no parent or global force.
             text += lazy_netty_block(netty_patches)
+        if guava_patch:
+            text += lazy_guava_block(guava_names)
         build.write_text(text)
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
@@ -148,6 +161,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         lint_components = []
         utp_graph_rows = []
         netty_callbacks = []
+        guava_callbacks = []
         def execute(args):
             stage_env = env
             if trace:
@@ -166,6 +180,10 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                     if line.startswith("GUAVA_RESOLUTION "):
                         row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
                         observed_resolutions.append({"stage_started": str(len(stages)), **row})
+                    if guava_patch and line.startswith("UTP_GUAVA_CONFIGURED "):
+                        guava_callbacks.append((str(len(stages)), line.removeprefix("UTP_GUAVA_CONFIGURED ")))
+                        if len(guava_callbacks) > 200:
+                            raise ValueError("Guava callback budget exceeded")
                     if netty_patch and line.startswith("UTP_NETTY_CONFIGURED "):
                         name = line.removeprefix("UTP_NETTY_CONFIGURED ")
                         netty_callbacks.append((str(len(stages)), name))
@@ -267,19 +285,22 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             outcome = {
                 "lint_rows": len(lint_rows),
                 "lint_all_patched": len(lint_rows) == 5 and all(r["selected"] == [new_guava] for r in lint_rows),
-                "utp_old_scope_unchanged": observed_utp == prior_utp and bool(prior_utp),
+                "utp_old_scope_expected": not observed_utp if guava_patch else observed_utp == prior_utp and bool(prior_utp),
+                "utp_guava_trial": guava_patch,
                 "old_guava_exact_loaded": old_guava in scope["exact_residual_coordinates"],
                 "old_guava_name_loaded": old_guava in scope["name_residual_coordinates"],
                 "apk_matches_prior": first["sha256"] == prior["patched_build"]["first_release"],
                 "vendor_support_verified": False, "utp_runtime": "not_run", "dependency_adoption": False
             }
             print("LINT_PATCH_SCOPE " + json.dumps(outcome), flush=True)
-            if (not outcome["lint_all_patched"] or not outcome["utp_old_scope_unchanged"] or
+            if (not outcome["lint_all_patched"] or not outcome["utp_old_scope_expected"] or
                     outcome["old_guava_exact_loaded"] or outcome["old_guava_name_loaded"] or
                     not outcome["apk_matches_prior"]):
                 raise SystemExit("Scoped lint mitigation acceptance failed; retain blocker")
         if residual_scope:
-            summary = summarize(watched, residual_rows, set(matches))
+            summary = summarize(watched, residual_rows, set(matches),
+                                positive_control="org.bouncycastle:bcprov-jdk18on:1.79" if guava_patch
+                                else "com.google.guava:guava:33.4.0-jre")
             for row in residual_rows:
                 print("RESIDUAL_STAGE_RESOLUTION " + json.dumps(row), flush=True)
             print("RESIDUAL_SCOPE " + json.dumps(summary), flush=True)
@@ -291,8 +312,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                               for r in rows if r["configuration"].startswith(":unified-test-platform-"))
             def projected(rows):
                 return [{**r, "selected": [v for v in r["selected"]
-                         if not (netty_patch and r["configuration"] in NETTY_TARGETS and
-                                 v.startswith("io.netty:"))]} for r in rows]
+                         if not ((netty_patch and r["configuration"] in NETTY_TARGETS and
+                                 v.startswith("io.netty:")) or (guava_patch and r["configuration"] in guava_names and
+                                 v.startswith("com.google.guava:guava:")))]} for r in rows]
             expected_utp = [r for r in projected(baseline_scope["resolution_rows"]) if r["selected"]]
             observed_utp = [r for r in projected(residual_rows) if r["selected"]]
             outcome = {
@@ -303,6 +325,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                                                       for r in residual_rows),
                 "utp_watched_projection_unchanged": utp_selection(observed_utp) == utp_selection(expected_utp),
                 "netty_scope_excluded_from_projection": netty_patch,
+                "guava_scope_excluded_from_projection": guava_patch,
                 "candidate_advisories": scan(desired_lint),
                 "vendor_support_verified": False, "device_runtime": "not_run", "dependency_adoption": False}
             for row in lint_components:
@@ -319,6 +342,11 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                              if not (r["configuration"] in NETTY_TARGETS and v.startswith("io.netty:"))]}
                             for r in expected]
                 expected = [r for r in expected if r["selected"]]
+            if guava_patch:
+                expected = [{**r, "selected": [v for v in r["selected"]
+                             if not (r["configuration"] in guava_names and v.startswith("com.google.guava:guava:"))]}
+                            for r in expected]
+                expected = [r for r in expected if r["selected"]]
             utp = summarize_utp(utp_graph_rows, expected, watched)
             selected_utp = set(utp["selected_coordinates"])
             utp["selected_advisories"] = scan(selected_utp)
@@ -330,7 +358,13 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                 prior_graph = json.loads((ROOT / "docs/research/experiments/UTP-GRAPH-RUN-060.json").read_text())
                 desired_netty = {k + ":" + v for k, v in netty_patches.items()}
                 verify_netty_callbacks(netty_callbacks, utp_graph_rows)
-                comparison = netty_trial(utp_graph_rows, prior_graph["graph_rows"], desired_netty)
+                def without_guava_pair(records):
+                    return [{**r, "selected": [v for v in r["selected"]
+                             if not (r["configuration"] in guava_names and v.rsplit(":", 1)[0] in GUAVA_PATCHES)]}
+                            for r in records] if guava_patch else records
+                comparison = netty_trial(without_guava_pair(utp_graph_rows),
+                                         without_guava_pair(prior_graph["graph_rows"]), desired_netty)
+                comparison["guava_pair_excluded_from_projection"] = guava_patch
                 comparison["configuration_callbacks"] = sorted(netty_callbacks)
                 comparison["netty_selected_advisories"] = {k: v for k, v in utp["selected_advisories"].items()
                                                            if k.startswith("io.netty:")}
@@ -338,16 +372,25 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                 print("UTP_NETTY_PATCH " + json.dumps(comparison), flush=True)
                 if comparison["netty_selected_advisories"] or utp["selected_not_in_metadata_inventory"]:
                     raise SystemExit("Netty scope acceptance failed; retain blocker")
+            if guava_patch:
+                comparison = guava_trial(utp_graph_rows, guava_prior["graph_rows"], guava_callbacks)
+                comparison["guava_selected_advisories"] = {k: v for k, v in utp["selected_advisories"].items()
+                                                          if k.startswith("com.google.guava:")}
+                comparison["remaining_selected_advisories"] = sorted(utp["selected_advisories"])
+                print("UTP_GUAVA_PATCH " + json.dumps(comparison), flush=True)
+                if comparison["guava_selected_advisories"] or utp["selected_not_in_metadata_inventory"]:
+                    raise SystemExit("Guava scope acceptance failed; retain blocker")
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
-         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
-         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
-         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
-         utp_graph=sys.argv[1:] in (["--utp-graph"], ["--utp-netty"]),
-         netty_patch=sys.argv[1:] == ["--utp-netty"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
+         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
+         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
+         utp_graph=sys.argv[1:] in (["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
+         netty_patch=sys.argv[1:] in (["--utp-netty"], ["--utp-guava"]),
+         guava_patch=sys.argv[1:] == ["--utp-guava"])

@@ -102,6 +102,8 @@
 | [Netty family RUN-058](research/experiments/UTP-NETTY-FAMILY-RUN-058.json) | Exact 12 POM and OSV screen observations |
 | [UTP graph RUN-060](research/experiments/UTP-GRAPH-RUN-060.json) | Exact selected Maven snapshots and advisory evidence |
 | [Netty RUN-063 failure](research/experiments/UTP-NETTY-RUN-063-FAILURE.json) | Configuration lookup failure before selection |
+| [Netty RUN-065 success](research/experiments/UTP-NETTY-RUN-065.json) | Exact scoped mitigation and remaining graph |
+| [UTP Guava scoped trial](research/experiments/UTP-GUAVA-SCOPED-TRIAL.md) | Pair update, exact scope and full comparator |
 | [UTP Netty scoped trial](research/experiments/UTP-NETTY-SCOPED-TRIAL.md) | Two exact configurations, family comparator |
 | [UTP selected graph](research/experiments/UTP-SELECTED-GRAPH.md) | Passive selected Maven scope and prior projection guard |
 | [UTP Netty family screen](research/experiments/UTP-NETTY-FAMILY-SCREEN.md) | Aligned metadata candidates and limits |

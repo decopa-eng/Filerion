@@ -4,3 +4,5 @@ RUN-060 [baseline](UTP-GRAPH-RUN-060.json) captured 52 snapshots, 152 selected M
 
 ## RUN-063 failure and retry
 [Exact failed observation](UTP-NETTY-RUN-063-FAILURE.json): direct named lookup failed before selection. Use lazy `configurations.configureEach` with exact name membership, no eager configuration creation or broad force. Observe callback markers and require every resolved target's marker; reject duplicate or out-of-scope callbacks. Gradle's [DomainObjectCollection API](https://docs.gradle.org/current/javadoc/org/gradle/api/DomainObjectCollection.html) documents lazy `configureEach` since 4.9; actual AGP container behavior remains unverified. All original graph and replay guards preserved. Seven additional synthetic checks; retry pending.
+
+RUN-065 [success evidence](UTP-NETTY-RUN-065.json): 10 lazy callbacks, exact family, unrelated graph unchanged, 18 to 6 selected matches, 19 to 7 metadata matches, prior/replay APK identical. Next [Guava scoped trial](UTP-GUAVA-SCOPED-TRIAL.md).

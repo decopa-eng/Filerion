@@ -1,5 +1,5 @@
 {
-  "revision": 45,
+  "revision": 46,
   "sources": [
     {
       "id": "SRC-001",
@@ -7677,6 +7677,42 @@
       "checked": "2026-12-26",
       "revision": "f72f3cc625d53d428162be6d2f4da896ec1181fa",
       "limitation": "Planning validation only."
+    },
+    {
+      "id": "SRC-404",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52002002560",
+      "type": "internal-experiment",
+      "status": "executed_scoped_netty_mitigation",
+      "evidence_level": "E3",
+      "finding": "Lazy exact-name trial passed: 10 callback markers, aligned 11 Netty modules in two configurations, unchanged unrelated selected graph, 52 snapshots/13 configs/141 coordinates, six remaining selected advisory matches vs 18; seven metadata matches vs 19, identical APK/replay.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "ed636d10ec6ce6cb7e1e343d693d63b07684cb2c",
+      "limitation": "Experimental graph only, no device runtime, vendor support, independent trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-405",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52002820943",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 387-pair planning checkout passed all eight job steps.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e6423d325faf0a01b4defedfd2c70d8353954f4e",
+      "limitation": "Planning only; no product qualification."
     }
   ]
 }
