@@ -20,6 +20,7 @@ from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS, lazy_ne
 from probe_utp_graph import GUAVA_PATCHES, guava_targets, lazy_guava_block, guava_trial, guava_self_test
 
 from probe_guava_edge_evidence import summarize as summarize_guava_edges, self_test as guava_edge_self_test
+from probe_guava_edge_evidence import baseline_summary, baseline_self_test
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -49,7 +50,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False, netty_patch=False, guava_patch=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False, netty_patch=False, guava_patch=False, baseline_edges=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -79,6 +80,10 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         if guava_prior["run"] != "RUN-065" or not guava_prior["netty_scope"]["exact_target_family"]:
             raise ValueError("Missing verified Netty baseline")
         guava_names = guava_targets(guava_prior["graph_rows"])
+    if baseline_edges:
+        if guava_patch or not netty_patch or not utp_graph:
+            raise ValueError("Baseline edge observation requires Netty-only trial")
+        baseline_self_test()
     watched = set()
     if residual_scope:
         scope_self_test()
@@ -151,7 +156,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         if utp_graph:
             env["FILERION_UTP_GRAPH"] = "1"
         env.pop("FILERION_GUAVA_EDGES", None)
-        if guava_patch:
+        if guava_patch or baseline_edges:
             env["FILERION_GUAVA_EDGES"] = "1"
         dist = work / "gradle.zip"
         fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
@@ -196,7 +201,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                         netty_callbacks.append((str(len(stages)), name))
                         if len(netty_callbacks) > 100:
                             raise ValueError("Netty callback observation budget exceeded")
-                    if guava_patch and line.startswith("UTP_GUAVA_EDGES "):
+                    if (guava_patch or baseline_edges) and line.startswith("UTP_GUAVA_EDGES "):
                         row = json.loads(line.removeprefix("UTP_GUAVA_EDGES "))
                         guava_edges.append({"stage_started": str(len(stages)), **row})
                         if len(guava_edges) > 200:
@@ -366,6 +371,14 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             for row in utp_graph_rows:
                 print("UTP_STAGE_GRAPH " + json.dumps(row), flush=True)
             print("UTP_GRAPH_SCOPE " + json.dumps(utp), flush=True)
+            if baseline_edges:
+                old_evidence = json.loads((ROOT / "docs/research/experiments/UTP-NETTY-RUN-065.json").read_text())
+                candidate_evidence = json.loads((ROOT / "docs/research/experiments/UTP-GUAVA-EDGES-RUN-075.json").read_text())
+                metadata = json.loads((ROOT / "docs/research/experiments/GUAVA-METADATA-RUN-073.json").read_text())
+                for row in guava_edges:
+                    print("UTP_STAGE_GUAVA_EDGES " + json.dumps(row), flush=True)
+                evidence = baseline_summary(utp_graph_rows, guava_edges, old_evidence, candidate_evidence, metadata)
+                print("UTP_GUAVA_BASELINE_EVIDENCE " + json.dumps(evidence), flush=True)
             if guava_patch:
                 rejected = json.loads((ROOT / "docs/research/experiments/UTP-GUAVA-RUN-068-FAILURE.json").read_text())
                 metadata = json.loads((ROOT / "docs/research/experiments/GUAVA-METADATA-RUN-073.json").read_text())
@@ -404,12 +417,13 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
-         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
-         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
-         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
-         utp_graph=sys.argv[1:] in (["--utp-graph"], ["--utp-netty"], ["--utp-guava"]),
-         netty_patch=sys.argv[1:] in (["--utp-netty"], ["--utp-guava"]),
-         guava_patch=sys.argv[1:] == ["--utp-guava"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         utp_graph=sys.argv[1:] in (["--utp-graph"], ["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         netty_patch=sys.argv[1:] in (["--utp-netty"], ["--utp-guava"], ["--utp-guava-baseline"]),
+         guava_patch=sys.argv[1:] == ["--utp-guava"],
+         baseline_edges=sys.argv[1:] == ["--utp-guava-baseline"])

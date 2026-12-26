@@ -106,6 +106,7 @@
 | [Guava RUN-068 failure](research/experiments/UTP-GUAVA-RUN-068-FAILURE.json) | All 52 exact graph deltas and rejected acceptance |
 | [Guava metadata RUN-071 failure](research/experiments/GUAVA-METADATA-RUN-071-FAILURE.json) | First request throttled, no metadata observation |
 | [Guava metadata RUN-073](research/experiments/GUAVA-METADATA-RUN-073.json) | Three POMs/parents, two modules and five OSV checks |
+| [Guava candidate edges RUN-075](research/experiments/UTP-GUAVA-EDGES-RUN-075.json) | 52 candidate edge snapshots and rejected acceptance |
 | [Guava edge attribution](research/experiments/UTP-GUAVA-EDGE-ATTRIBUTION.md) | Passive actual incoming dependency evidence; unchanged guard |
 | [Guava dependency drift](research/experiments/UTP-GUAVA-DEPENDENCY-DRIFT.md) | Published metadata investigation before any comparator change |
 | [UTP Guava scoped trial](research/experiments/UTP-GUAVA-SCOPED-TRIAL.md) | Pair update, exact scope and full comparator |

@@ -1,5 +1,5 @@
 {
-  "revision": 49,
+  "revision": 50,
   "sources": [
     {
       "id": "SRC-001",
@@ -7820,6 +7820,42 @@
       ],
       "checked": "2026-12-26",
       "revision": "1a39397535d01fc64144d8186129f5fd3694662c",
+      "limitation": "Planning only, no product qualification."
+    },
+    {
+      "id": "SRC-412",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52006066742",
+      "type": "internal-experiment",
+      "status": "executed_guava_candidate_edge_evidence_rejected",
+      "evidence_level": "E3",
+      "finding": "52 candidate graph and edge snapshots reproduced; four direct Guava requests match published JRE metadata, nine other parent coordinates retain jsr305; four advisory matches and identical APK/replay. Original strict graph comparator rejects candidate.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "5232a7a35009b9be5c227543727230e4ccf35e9d",
+      "limitation": "Failed acceptance; old graph incoming-edge attribution incomplete; no device runtime, vendor/trust/license clearance or adoption."
+    },
+    {
+      "id": "SRC-413",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52006742763",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 423-pair planning checkout passed eight steps.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "be5ccab0b8e0b1316894c693abba6bcfd8a19dbe",
       "limitation": "Planning only, no product qualification."
     }
   ]

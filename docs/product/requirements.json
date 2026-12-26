@@ -1,5 +1,5 @@
 {
-  "revision": 38,
+  "revision": 39,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -5149,7 +5149,9 @@
           "SRC-408",
           "SRC-409",
           "SRC-410",
-          "SRC-411"
+          "SRC-411",
+          "SRC-412",
+          "SRC-413"
         ],
         "status": "context_not_qualification"
       }
@@ -5296,7 +5298,9 @@
           "SRC-408",
           "SRC-409",
           "SRC-410",
-          "SRC-411"
+          "SRC-411",
+          "SRC-412",
+          "SRC-413"
         ],
         "status": "context_not_qualification"
       }
@@ -6104,7 +6108,9 @@
           "SRC-408",
           "SRC-409",
           "SRC-410",
-          "SRC-411"
+          "SRC-411",
+          "SRC-412",
+          "SRC-413"
         ],
         "status": "context_not_qualification"
       }
@@ -6196,7 +6202,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -6341,7 +6348,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -6435,7 +6443,9 @@
           "SRC-408",
           "SRC-409",
           "SRC-410",
-          "SRC-411"
+          "SRC-411",
+          "SRC-412",
+          "SRC-413"
         ],
         "status": "context_not_qualification"
       }
@@ -6687,7 +6697,9 @@
           "SRC-408",
           "SRC-409",
           "SRC-410",
-          "SRC-411"
+          "SRC-411",
+          "SRC-412",
+          "SRC-413"
         ],
         "status": "context_not_qualification"
       }
@@ -6863,7 +6875,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -8495,7 +8508,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -8821,7 +8835,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -9819,7 +9834,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -11179,7 +11195,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -12215,7 +12232,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -12323,7 +12341,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -12429,7 +12448,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -12564,7 +12584,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -13309,7 +13330,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -13406,7 +13428,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -13504,7 +13527,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
@@ -13545,7 +13569,8 @@
         "SRC-404",
         "SRC-406",
         "SRC-408",
-        "SRC-410"
+        "SRC-410",
+        "SRC-412"
       ],
       "finding_ids": [
         "FIND-143"
@@ -13610,7 +13635,8 @@
           "SRC-404",
           "SRC-406",
           "SRC-408",
-          "SRC-410"
+          "SRC-410",
+          "SRC-412"
         ],
         "status": "context_not_qualification"
       }
