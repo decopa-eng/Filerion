@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "sources": [
     {
       "id": "SRC-001",
@@ -584,6 +584,501 @@
       "checked": "2026-12-26",
       "revision": "80b4f729c806a988db91a154e4dd7707f848e6c0",
       "limitation": "Documentation/catalog or repository metadata; no runtime test or exact-file licensing audit."
+    },
+    {
+      "id": "SRC-034",
+      "url": "https://developer.android.com/work/managed-profiles",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Work profiles have independent storage and policy-controlled cross-profile intents; share content URI rather than file path.",
+      "topics": [
+        "R-01",
+        "R-16"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-18",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-035",
+      "url": "https://developer.android.com/about/versions/15/features",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Private space is a separate profile; locked apps hidden/stopped; system sharing when unlocked is not blanket cross-space access.",
+      "topics": [
+        "R-01",
+        "R-09"
+      ],
+      "features": [
+        "FLR-04",
+        "FLR-18",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-036",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/timeout",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "API 35+ target dataSync/mediaProcessing background FGS budgets: separate six-hour aggregate per 24h; handle timeout and checkpoint.",
+      "topics": [
+        "R-01",
+        "R-05",
+        "R-15"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-037",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/service-types",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Service types require appropriate declarations and prerequisites; target 35+ dataSync cannot start from BOOT_COMPLETED.",
+      "topics": [
+        "R-01",
+        "R-05"
+      ],
+      "features": [
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-038",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/uidt",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "UIDT requires user initiation and notification; appropriate for long remote transfer, not uninterrupted guarantee.",
+      "topics": [
+        "R-01",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-039",
+      "url": "https://developer.android.com/develop/ui/compose/notifications/notification-permission",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "API 33+ runtime notification permission; FGS must provide notification even if permission not granted; Task Manager visibility differs.",
+      "topics": [
+        "R-01",
+        "R-14"
+      ],
+      "features": [
+        "FLR-04",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-040",
+      "url": "https://support.google.com/googleplay/android-developer/answer/12085295",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Play restricts REQUEST_INSTALL_PACKAGES and requires declaration where applicable; user-driven installation only.",
+      "topics": [
+        "R-01",
+        "R-12",
+        "R-17"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-041",
+      "url": "https://support.google.com/googleplay/android-developer/answer/16561298",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Target policy requires new submissions within one year of latest major release and existing-app visibility within two years; recheck exact deadlines at release.",
+      "topics": [
+        "R-01",
+        "R-17",
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-042",
+      "url": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Official QPR2 release SDK 37.2; evaluate minor SDK and actual memory budget separately from target API 37.",
+      "topics": [
+        "R-01",
+        "R-15",
+        "R-21"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-043",
+      "url": "https://play.google.com/store/apps/details?id=pl.solidexplorer2",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes indexed search, batch rename, dual pane, web server and duplicate scanning.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-07",
+        "FLR-08",
+        "FLR-15",
+        "FLR-24"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-044",
+      "url": "https://play.google.com/store/apps/details?id=nextapp.fx",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes multiple windows, folder usage view and network/cloud access.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-11",
+        "FLR-13",
+        "FLR-23"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-045",
+      "url": "https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes storage analysis, cleaning, network/cloud and phone/tablet/TV.",
+      "topics": [
+        "R-02",
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-23",
+        "FLR-26"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-046",
+      "url": "https://support.google.com/files/answer/9935264",
+      "type": "primary-documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Safe folder docs note backup/share limitations and risk of permanently inaccessible files; portable recovery is a design candidate.",
+      "topics": [
+        "R-02",
+        "R-09"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-047",
+      "url": "https://play.google.com/store/apps/details?id=com.sec.android.app.myfiles",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes removable/cloud storage and home-screen file/folder shortcuts.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-09",
+        "FLR-13"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-048",
+      "url": "https://play.google.com/store/apps/details?id=com.alphainventor.filemanager",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes categorized new files, USB/SD, phone/tablet/TV.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-02",
+        "FLR-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-049",
+      "url": "https://play.google.com/store/apps/details?id=com.speedsoftware.rootexplorer",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes ownership/permissions, symlinks, scripts, checksum and SQLite tools for rooted devices.",
+      "topics": [
+        "R-02",
+        "R-12"
+      ],
+      "features": [
+        "FLR-19",
+        "FLR-33",
+        "FLR-39"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-050",
+      "url": "https://play.google.com/store/apps/details?id=ru.zdevs.zarchiver",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes archive editing and selective direct opening; broad format support not evidence of safe extraction.",
+      "topics": [
+        "R-02",
+        "R-06"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-051",
+      "url": "https://t.me/s/mtmanager",
+      "type": "vendor-description",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Developer-channel release descriptions for advanced APK/resource tools, SQLite and preview; attribution not independently confirmed.",
+      "topics": [
+        "R-02",
+        "R-12"
+      ],
+      "features": [
+        "FLR-31",
+        "FLR-33",
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documented claims only; runtime not tested."
+    },
+    {
+      "id": "SRC-052",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/LICENSE-EXCEPTIONS.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Pinned upstream explicitly GPL-3.0-only; full flavor UnRAR exception is limited and upstream acknowledges other copyright holders have not granted it.",
+      "topics": [
+        "R-02",
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "7cd5372fbefe2be84b20dfdccc931e7d93651e9a",
+      "limitation": "Verified file content at pinned commit, not a dependency/legal audit or runtime result."
+    },
+    {
+      "id": "SRC-053",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/THIRD_PARTY.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Pinned notice claims libre uses unrar5j, full junrar; LGPL libsmb2/libnfs, GPL Termux and media decoder; independent dependency audit pending.",
+      "topics": [
+        "R-02",
+        "R-06",
+        "R-07",
+        "R-15",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10",
+        "FLR-11",
+        "FLR-29"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "67ff49451d8adcf8e8f21a75c1d4d2be1d435bff",
+      "limitation": "Verified file content at pinned commit, not a dependency/legal audit or runtime result."
+    },
+    {
+      "id": "SRC-054",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/settings.gradle.kts",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Pinned Gradle settings declare core-fs, separate protocol/archive/restic/git modules, JitPack repository; runtime isolation and DAG not proven.",
+      "topics": [
+        "R-02",
+        "R-04",
+        "R-21"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-11",
+        "FLR-40"
+      ],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "fc9b479b4043b3b19cc7eff51087875b8df8d30f",
+      "limitation": "Verified file content at pinned commit, not a dependency/legal audit or runtime result."
+    },
+    {
+      "id": "SRC-055",
+      "url": "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/LICENSE",
+      "type": "versioned-license",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Repository root license text is GNU GPL version 3; root text alone does not determine exact per-file expression or third-party obligations.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": "93c333960aa897836ba3f215a19d0cb0de494db1",
+      "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
+    },
+    {
+      "id": "SRC-056",
+      "url": "https://github.com/TeamAmaze/AmazeFileManager/blob/650d932e4de28b4472e94bcb9aac936b5703c999/LICENSE.txt",
+      "type": "versioned-license",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Repository root license text is GNU GPL version 3; root text alone does not determine exact per-file expression or third-party obligations.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": "650d932e4de28b4472e94bcb9aac936b5703c999",
+      "blob_sha": "20d40b6bceca3a6c0237d7455ebf1820aeff3680",
+      "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
+    },
+    {
+      "id": "SRC-057",
+      "url": "https://github.com/FossifyOrg/File-Manager/blob/80b4f729c806a988db91a154e4dd7707f848e6c0/LICENSE",
+      "type": "versioned-license",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Repository root license text is GNU GPL version 3; root text alone does not determine exact per-file expression or third-party obligations.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": "80b4f729c806a988db91a154e4dd7707f848e6c0",
+      "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
+    },
+    {
+      "id": "SRC-058",
+      "url": "https://github.com/dev2ex/twig/blob/bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5/LICENSE",
+      "type": "versioned-license",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Repository root license text is GNU GPL version 3; root text alone does not determine exact per-file expression or third-party obligations.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
+      "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
+    },
+    {
+      "id": "SRC-059",
+      "url": "https://github.com/NextPlayerCloud/Round-Sync/blob/7281da71feb68f104fc94993a5187d43ea45f33f/LICENSE",
+      "type": "versioned-license",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Repository root license text is GNU GPL version 3; root text alone does not determine exact per-file expression or third-party obligations.",
+      "topics": [
+        "R-02",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-26",
+      "revision": "7281da71feb68f104fc94993a5187d43ea45f33f",
+      "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "limitation": "Inspected pinned root license, not per-file or transitive compatibility clearance."
     }
   ]
 }

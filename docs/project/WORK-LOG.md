@@ -18,3 +18,6 @@
 
 ## LOG-004 — 2026-12-26
 - Read main ea3a75a28e89ba1b9fb7d0448b092ad8fa0e53df. First R-01/R-02 discovery passes: official Android API/permission/storage/background and competitor descriptions via web, F-Droid, SourceForge and GitHub metadata. Added SRC-014..033, FIND-021..026, DEP-003..005, pinned five upstream revisions, two indexed evidence reports. Corrected stale findings count. No actual code adoption, app build, physical tests or license audit; both topics remain in progress, 0/20 accepted. Next targeted second pass as recorded in reports. Checked JSON, references, counts and dependency gates using Code Mode; Python script execution not evidenced.
+
+## LOG-005 — 2026-12-26
+- Read main deba9659cbf4a38359f5ab51f22f42ee9d0ee4f1; second R-01/R-02 pass via official Android/Play and vendor documentation. Inspected five pinned root license files and Twig's pinned license exception, third-party inventory, and Gradle settings. Added SRC-034..059, FIND-027..032; R-17 in progress. Upstream full-flavor licensing issue explicitly blocks adoption. Added OS lifecycle/profile test proposals, API 37.2 distinction, competitor coverage and failure leads. No actual app test, license clearance, imported code or accepted topic. Reviewed IDs, cross references, current-state counts and gate graph before publication; Python validator not executed in this environment.

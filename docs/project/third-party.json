@@ -1,5 +1,5 @@
 {
-  "revision": 2,
+  "revision": 3,
   "components": [
     {
       "id": "DEP-001",
@@ -9,7 +9,12 @@
       "license_claim": "GPL-3.0 family (repository metadata and upstream notice; exact file expression pending)",
       "status": "research_candidate",
       "revision": "93c333960aa897836ba3f215a19d0cb0de494db1",
-      "adopted": false
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-055",
+        "path": "LICENSE",
+        "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+      }
     },
     {
       "id": "DEP-002",
@@ -19,7 +24,12 @@
       "license_claim": "GPL-3.0 family (repository metadata and upstream notice; exact file expression pending)",
       "status": "research_candidate",
       "revision": "650d932e4de28b4472e94bcb9aac936b5703c999",
-      "adopted": false
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-056",
+        "path": "LICENSE.txt",
+        "blob_sha": "20d40b6bceca3a6c0237d7455ebf1820aeff3680"
+      }
     },
     {
       "id": "DEP-003",
@@ -29,7 +39,12 @@
       "revision": "80b4f729c806a988db91a154e4dd7707f848e6c0",
       "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
       "status": "research_candidate",
-      "adopted": false
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-057",
+        "path": "LICENSE",
+        "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+      }
     },
     {
       "id": "DEP-004",
@@ -37,9 +52,19 @@
       "upstream": "https://github.com/dev2ex/twig",
       "source": "SRC-028",
       "revision": "bdacb9e2e2316b93f2145bb4a06e2e51b9bc65c5",
-      "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
+      "license_claim": "GPL-3.0-only for project as a whole per pinned LICENSE-EXCEPTIONS.md; variant and third-party restrictions unresolved",
       "status": "research_candidate",
-      "adopted": false
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-058",
+        "path": "LICENSE",
+        "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+      },
+      "license_review_sources": [
+        "SRC-052",
+        "SRC-053"
+      ],
+      "reuse_constraint": "Do not import full-flavor combined code or junrar until independently resolved; prefer libre candidate analysis; no adoption."
     },
     {
       "id": "DEP-005",
@@ -49,7 +74,12 @@
       "revision": "7281da71feb68f104fc94993a5187d43ea45f33f",
       "license_claim": "GPL-3.0 family (GitHub repository metadata; exact-file audit pending)",
       "status": "research_candidate",
-      "adopted": false
+      "adopted": false,
+      "root_license_evidence": {
+        "source": "SRC-059",
+        "path": "LICENSE",
+        "blob_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7"
+      }
     }
   ],
   "adoption_required_fields": [

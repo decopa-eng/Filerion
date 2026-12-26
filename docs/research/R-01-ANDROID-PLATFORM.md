@@ -14,3 +14,18 @@ Status: in progress; E1 official documentation only. Baseline SDK not approved. 
 | Distribution | Play declaration for eligible broad access, separate policy from platform entitlement | Actual listing, target deadlines, install-policy and distribution decision open |
 
 Candidate acceptance tests (not executed): denial/revocation at preflight and mid-operation; partial-media scope badge and refreshed index; USB unmount, grant invalidation, provider read-only/virtual document; LAN denial, revoke and reconnect for client/server; background task cancel and process death; filtered app inventory. Cross references FIND-002/008/012/021..023, FLR-02/03/04/06/11/12/14/15/18/23/28/35. R-01 exit remains open: work profile/private space, OEM variation, SDK/Play target deadlines, install intent and notification/FGS matrix; second discovery and evidence review. No runtime or licensing audit.
+
+## Pass 2 — policy and lifecycle (2026-12-26)
+Queries: Android work profiles cross-profile intents content URI private space; Android 15 foreground dataSync timeout UIDT notification; Google Play target API policy REQUEST_INSTALL_PACKAGES; Android 17 QPR2 SDK. Official evidence SRC-034..042. Negative evidence: no blanket cross-profile path access; no guaranteed persistent background execution; Play permission eligibility is not approval. Vendor-specific storage/USB behavior remains unverified.
+
+| OS/target boundary | Proposed acceptance coverage |
+|---|---|
+| API 29 | Scoped storage and SAF fallback; legacy permission behavior only as applicable to actual target |
+| API 30–32 | All-files/SAF tree restrictions and filtered package inventory; verify grant revocation |
+| API 33 | Notification denial does not remove obligation to supply FGS notification; task controls and visibility |
+| API 34 | Selected media scope and UIDT constraints; user cancellation and lost access |
+| API 35 | Work/private profiles; separate per-type background FGS time budgets; onTimeout, no dataSync boot start |
+| API 36 | Job quota interactions and optional LAN protection test; exact restrictions still to verify |
+| API 37 / 37.2 | LAN permission/picker distinction; QPR2 minor SDK separate from target; test current memory budget APIs after toolchain selection |
+
+Test cases (proposed, not run): own profile vs cross-profile deny/allow content URI grant; private-space lock stops tasks and does not reveal names in other profile; denied notifications and Task Manager stop; timeout during copy/verify/commit; reboot with journal and no implicit destructive resume; install authorization denied and user cancel; target API policy checked before distribution. R-01 remains in progress pending API36/37 details, OEM test plan and final review. No device behavior inferred from docs.

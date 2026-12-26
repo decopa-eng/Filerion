@@ -1,5 +1,5 @@
 {
-  "revision": 4,
+  "revision": 5,
   "findings": [
     {
       "id": "FIND-001",
@@ -227,6 +227,59 @@
       "research": "R-20",
       "status": "resolved_planning",
       "resolution": "Correct state counts from actual registers; add validator check for declared totals."
+    },
+    {
+      "id": "FIND-027",
+      "description": "Work and private profiles require distinct identity/permissions; cross-profile file paths are unsafe.",
+      "severity": "high",
+      "feature": "FLR-18",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Test separate profile, denied intent, locked private space and no metadata leakage; SRC-034/035."
+    },
+    {
+      "id": "FIND-028",
+      "description": "Foreground transfer quotas and boot restrictions can leave orphan operations if no durable journal.",
+      "severity": "high",
+      "feature": "FLR-04",
+      "research": "R-01",
+      "status": "open",
+      "resolution": "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039."
+    },
+    {
+      "id": "FIND-029",
+      "description": "SDK 37.2 QPR2 is distinct from major target API 37; do not conflate minor compile SDK with target API.",
+      "severity": "medium",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Re-evaluate actual stable toolchain/minor SDK and memory-budget API; SRC-042."
+    },
+    {
+      "id": "FIND-030",
+      "description": "Twig full flavor exception cannot resolve third-party GPL rights by itself; upstream explicitly reports unresolved compatibility.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-17",
+      "status": "open",
+      "resolution": "Block full-flavor adoption; evaluate libre/unrar5j and upstream licenses separately; SRC-052/053."
+    },
+    {
+      "id": "FIND-031",
+      "description": "Archive read directly from container, per-folder usage view, and safe cross-profile sharing require explicit capabilities and tests.",
+      "severity": "medium",
+      "feature": "FLR-10",
+      "research": "R-02",
+      "status": "open",
+      "resolution": "Evaluate targeted streaming with bounded extraction, read-only fallback, scope badges; SRC-034/044/050."
+    },
+    {
+      "id": "FIND-032",
+      "description": "Vault recovery must be tested against reset, app removal, device replacement and wrong key; competing Safe folder has export/backup limitations.",
+      "severity": "high",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Portable authenticated backup and verified restore before irreversible removal; SRC-046."
     }
   ]
 }
