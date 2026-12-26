@@ -66,3 +66,55 @@ def self_test():
 
 if __name__ == "__main__":
     self_test()
+
+# Netty-only candidate guard: exact graph snapshots, not device runtime.
+NETTY_TARGETS = {":unified-test-platform-core",
+                 ":unified-test-platform-android-test-plugin-host-emulator-control"}
+
+
+def netty_trial(rows, prior, desired):
+    if len(desired) != 11 or any(not v.startswith("io.netty:") or
+                                  not v.endswith(":4.1.137.Final") for v in desired):
+        raise ValueError("Unexpected candidate family")
+    def transform(records, candidate):
+        output = []
+        counts = Counter()
+        for r in records:
+            name = r["configuration"]
+            values = set(r["selected"])
+            netty = {v for v in values if v.startswith("io.netty:")}
+            if name in NETTY_TARGETS:
+                counts[name] += 1
+                if candidate and netty != desired:
+                    raise ValueError("Candidate Netty family mismatch")
+                if not candidate and {v.rsplit(":", 1)[0] for v in netty} != {
+                        v.rsplit(":", 1)[0] for v in desired}:
+                    raise ValueError("Baseline Netty family mismatch")
+                values -= netty
+            output.append((r["stage_started"], name, tuple(sorted(values)), r["non_module_count"]))
+        if set(counts) != NETTY_TARGETS or any(n != 4 for n in counts.values()):
+            raise ValueError("Missing exact Netty scope observations")
+        return Counter(output)
+    if transform(rows, True) != transform(prior, False):
+        raise ValueError("Unrelated selected graph changed")
+    return {"exact_target_family": True, "unrelated_graph_unchanged": True,
+            "target_configurations": sorted(NETTY_TARGETS), "device_runtime": "not_run",
+            "dependency_adoption": False}
+
+
+def netty_self_test():
+    desired = {f"io.netty:netty-test-{i}:4.1.137.Final" for i in range(11)}
+    baseline = [{"stage_started": str(stage), "event": 1, "configuration": name,
+                 "selected": sorted({v.rsplit(":", 1)[0] + ":4.1.93.Final" for v in desired} |
+                                    {"example:other:1"}), "non_module_count": 1}
+                for stage in range(1, 5) for name in sorted(NETTY_TARGETS)]
+    candidate = [{**r, "selected": sorted(desired | {"example:other:1"})} for r in baseline]
+    assert netty_trial(candidate, baseline, desired)["exact_target_family"]
+    for bad in (candidate[:-1], [{**candidate[0], "selected": ["example:other:1"]}] + candidate[1:],
+                [{**candidate[0], "selected": candidate[0]["selected"] + ["example:new:1"]}] + candidate[1:]):
+        try:
+            netty_trial(bad, baseline, desired)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid Netty trial accepted")
+    print("UTP_NETTY_FIXTURES 4 passed", flush=True)

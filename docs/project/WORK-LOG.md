@@ -198,3 +198,6 @@
 
 ## LOG-064 — 2026-12-26
 - Parent f861c24f4fd60a0a0c7766cdc87a5c0ef9f0cd0b. RUN-061 planning CI success (52000444289, job 160779185745), 8/8 steps, 15/24/8 negative cases, ten free workflows. RUN-060 UTP graph trial in progress at observation; no inferred result or trial alteration. Added four atomic feature slices each for FLR-20..25 (REQ/TST-340..363), with explicit privacy, credentials, recovery, storage, duplicate and similarity fixtures and expected outcomes. Existing 339 pairs and critical/risk controls unchanged. 363 proposed pairs, all TST not_run; 399 sources, 135 open findings (18 critical). Next record actual RUN-060 and continue replan. Both gates preserved. Exact new checkout pending.
+
+## LOG-065 — 2026-12-26
+- Parent c82c4965a8ca5b6773b5dd3e36ae30f11987e3ae. RUN-060 UTP graph success, 52 snapshots across 13 configurations, 152 selected Maven coordinates, 18 matches, no selected outside metadata. RUN-062 planning CI 8/8 successful. SRC-400/401 indexed and 363 provenance records regenerated. Scoped Netty trial applies only 11 screened modules in two exact configurations, compares non-Netty/unrelated graph and preserves Lint, APK/replay guards. Four comparator fixtures. Actual CI pending, no device runtime or vendor/trust/license acceptance. Both replans preserved.

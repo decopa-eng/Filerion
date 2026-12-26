@@ -82,3 +82,5 @@ RUN-054 expanded Lint trial passed; 18 residual selections remain in UTP. 397 so
 RUN-058 Netty metadata screening passed; RUN-059 exact planning CI passed. 399 sources, 339 planned tests. Passive UTP selected graph observation prepared, no UTP override or WP-02 acceptance.
 
 FLR-20..25 refinement: REQ/TST-340..363, 363 proposed requirements/tests, all not_run. RUN-061 planning CI passed on parent; RUN-060 UTP graph experiment in progress at observation. No adoption or WP-02 acceptance.
+
+RUN-060 UTP selected graph succeeded; 18 matches remain. 401 sources, 363 planned tests. Two-configuration Netty trial pending; no adoption or WP-02 acceptance.

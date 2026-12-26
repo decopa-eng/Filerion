@@ -16,6 +16,7 @@ from probe_dependency_advisories import collect
 from probe_jvm_class_sources import observe, trace_env, self_test
 from probe_residual_scope import summarize, self_test as scope_self_test
 from probe_utp_graph import summarize as summarize_utp, self_test as utp_self_test
+from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -45,7 +46,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False, utp_graph=False, netty_patch=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -53,6 +54,17 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         self_test()
     if utp_graph:
         utp_self_test()
+    netty_patches = {}
+    if netty_patch:
+        netty_self_test()
+        screen = json.loads((ROOT / "docs/research/experiments/UTP-NETTY-FAMILY-RUN-058.json").read_text())
+        if screen["run"] != "RUN-058" or screen["osv_matched"] or screen["pom_confirmed"] != 12:
+            raise ValueError("Missing screened Netty candidates")
+        netty_patches = {r["group"] + ":" + r["artifact"]: r["version"] for r in screen["candidates"]
+                         if r["kind"] == "binary_candidate" and r["screened"] and not r["advisories"]}
+        if len(netty_patches) != 11 or any(not k.startswith("io.netty:") or v != "4.1.137.Final"
+                                          for k, v in netty_patches.items()):
+            raise ValueError("Unexpected Netty candidate scope")
     watched = set()
     if residual_scope:
         scope_self_test()
@@ -76,7 +88,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
     desired = {k + ":" + v for k, v in PATCHES.items()}
     with tempfile.TemporaryDirectory(prefix="filerion-patch-trial-") as temp:
         work = Path(temp)
-        preflight = {**PATCHES, **LINT_PATCHES} if lint_full else PATCHES
+        preflight = {**PATCHES, **LINT_PATCHES, **netty_patches} if lint_full else PATCHES
         for i, (key, version) in enumerate(preflight.items()):
             directory = work / ("pom-" + str(i))
             directory.mkdir()
@@ -105,6 +117,12 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                 'configurations.named("androidLintTool") {\n' +
                 "".join(f'    resolutionStrategy.force("{key}:{version}")\n'
                         for key, version in lint_versions.items()) + '}\n')
+        if netty_patch:
+            # Only the two exact previously observed configurations, no parent or global force.
+            for name in sorted(NETTY_TARGETS):
+                text += '\nconfigurations.named("' + name.removeprefix(":") + '") {\n' + "".join(
+                    f'    resolutionStrategy.force("{key}:{version}")\n'
+                    for key, version in sorted(netty_patches.items())) + '}\n'
         build.write_text(text)
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
@@ -268,40 +286,63 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             def utp_selection(rows):
                 return sorted((r["stage_started"], r["configuration"], tuple(sorted(r["selected"])))
                               for r in rows if r["configuration"].startswith(":unified-test-platform-"))
+            def projected(rows):
+                return [{**r, "selected": [v for v in r["selected"]
+                         if not (netty_patch and r["configuration"] in NETTY_TARGETS and
+                                 v.startswith("io.netty:"))]} for r in rows]
+            expected_utp = [r for r in projected(baseline_scope["resolution_rows"]) if r["selected"]]
+            observed_utp = [r for r in projected(residual_rows) if r["selected"]]
             outcome = {
                 "lint_exact_versions": len(lint_components) == 5 and
                     {r["stage_started"] for r in lint_components} == {"1", "2", "3", "4", "5"} and
                     all(sorted(r["selected"]) == desired_lint for r in lint_components),
                 "lint_no_watched_residuals": not any(r["configuration"] == ":androidLintTool"
                                                       for r in residual_rows),
-                "utp_watched_selections_unchanged": utp_selection(residual_rows) ==
-                    utp_selection(baseline_scope["resolution_rows"]),
+                "utp_watched_projection_unchanged": utp_selection(observed_utp) == utp_selection(expected_utp),
+                "netty_scope_excluded_from_projection": netty_patch,
                 "candidate_advisories": scan(desired_lint),
                 "vendor_support_verified": False, "device_runtime": "not_run", "dependency_adoption": False}
             for row in lint_components:
                 print("LINT_STAGE_COMPONENTS " + json.dumps(row), flush=True)
             print("LINT_FULL_SCOPE " + json.dumps(outcome), flush=True)
             if not all(outcome[k] for k in ("lint_exact_versions", "lint_no_watched_residuals",
-                                            "utp_watched_selections_unchanged")) or outcome["candidate_advisories"]:
+                                            "utp_watched_projection_unchanged")) or outcome["candidate_advisories"]:
                 raise SystemExit("Expanded Lint trial acceptance failed; retain blocker")
         if utp_graph:
             baseline_utp = json.loads((ROOT / "docs/research/experiments/LINT-FULL-RUN-054.json").read_text())
-            utp = summarize_utp(utp_graph_rows, baseline_utp["resolution_rows"], watched)
+            expected = baseline_utp["resolution_rows"]
+            if netty_patch:
+                expected = [{**r, "selected": [v for v in r["selected"]
+                             if not (r["configuration"] in NETTY_TARGETS and v.startswith("io.netty:"))]}
+                            for r in expected]
+                expected = [r for r in expected if r["selected"]]
+            utp = summarize_utp(utp_graph_rows, expected, watched)
             selected_utp = set(utp["selected_coordinates"])
             utp["selected_advisories"] = scan(selected_utp)
             utp["selected_not_in_metadata_inventory"] = sorted(selected_utp - coords)
             for row in utp_graph_rows:
                 print("UTP_STAGE_GRAPH " + json.dumps(row), flush=True)
             print("UTP_GRAPH_SCOPE " + json.dumps(utp), flush=True)
+            if netty_patch:
+                prior_graph = json.loads((ROOT / "docs/research/experiments/UTP-GRAPH-RUN-060.json").read_text())
+                desired_netty = {k + ":" + v for k, v in netty_patches.items()}
+                comparison = netty_trial(utp_graph_rows, prior_graph["graph_rows"], desired_netty)
+                comparison["netty_selected_advisories"] = {k: v for k, v in utp["selected_advisories"].items()
+                                                           if k.startswith("io.netty:")}
+                comparison["remaining_selected_advisories"] = sorted(utp["selected_advisories"])
+                print("UTP_NETTY_PATCH " + json.dumps(comparison), flush=True)
+                if comparison["netty_selected_advisories"] or utp["selected_not_in_metadata_inventory"]:
+                    raise SystemExit("Netty scope acceptance failed; retain blocker")
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
-         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
-         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"]),
-         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"]),
-         utp_graph=sys.argv[1:] == ["--utp-graph"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
+         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
+         lint_full=sys.argv[1:] in (["--lint-full"], ["--utp-graph"], ["--utp-netty"]),
+         utp_graph=sys.argv[1:] in (["--utp-graph"], ["--utp-netty"]),
+         netty_patch=sys.argv[1:] == ["--utp-netty"])
