@@ -36,9 +36,11 @@ object DirectoryListing {
         val iterator = rows.iterator()
         while (true) {
             if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
-            if (!iterator.hasNext()) return DirectoryResult.Entries(items.toList(), true)
+            val hasNext = iterator.hasNext()
             if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
+            if (!hasNext) return DirectoryResult.Entries(items.toList(), true)
             val row = iterator.next()
+            if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
             if (!seen.add(row.documentId)) return DirectoryResult.Failure(ListingFailure.INVALID_PROVIDER_DATA)
             if (items.size == limit) return DirectoryResult.Entries(items.toList(), false)
             items.add(row)

@@ -275,3 +275,5 @@ Foundation CI 52016382903/job160830289463 succeeded: debug build, 22/22 host JVM
 
 ## LOG-089 — 2026-12-27
 - Parent 5c59144c6845f718f6118e725a0b4a3c05aae36e. Rev 3.0 transition planning CI 52018258950 completed successfully. Start WP-04; original DirectoryListing contract and SafRootReader adapter, root-only, 512 entries plus bounded lookahead, explicit partial/cancel/denied/error, transient read authorization, no mutation or UI invocation. Nine host tests authored; 39 total expected. Actual new build and device checks pending. No new dependencies, permission manifest changes or product test promotion.
+
+Read-only provider pre-publication review: cancellation checked after lookahead and row retrieval; Android cursor EXTRA_LOADING/EXTRA_INFO marks incomplete results, EXTRA_ERROR fails closed (Android DocumentsContract reference). Added one regression; 40 expected host tests. Runtime provider behavior remains unverified.

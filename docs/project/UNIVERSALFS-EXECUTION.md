@@ -1,3 +1,5 @@
 # WP-04 — UniversalFS + SafeCore implementation
 
 WP-03 and WP-13 accepted, rev 3.0 transition CI 52018258950 succeeded on 5c59144c6845f718f6118e725a0b4a3c05aae36e. First increment: original typed root-only listing and Android SAF adapter, 512-entry cap with explicit partial result, no persisted permission, no mutation, no recursive listing, no UI invocation yet. Caller must provide a system-selected tree and run off main thread; actual provider permission/cancellation and device tests pending. Nine new host tests (39 total) target bounded listing, duplicate IDs and cancellation. Next: picker integration after provider acceptance, nested navigation only with verified parent identity, device/emulator exercise where available. Staged copy and durable effect journal remain separate safety work. No release or new dependency.
+
+Read-only provider pre-publication review: cancellation checked after lookahead and row retrieval; Android cursor EXTRA_LOADING/EXTRA_INFO marks incomplete results, EXTRA_ERROR fails closed (Android DocumentsContract reference). Added one regression; 40 expected host tests. Runtime provider behavior remains unverified.

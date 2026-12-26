@@ -38,6 +38,12 @@ class DirectoryListingTest {
         assertEquals(DirectoryResult.Failure(ListingFailure.CANCELLED),
             DirectoryListing.collect(rows, cancelled = { true }))
     }
+    @Test fun cancellationDuringEmptyLookaheadDoesNotReportComplete() {
+        var cancelled = false
+        val rows = sequence<DirectoryEntry> { cancelled = true }
+        assertEquals(DirectoryResult.Failure(ListingFailure.CANCELLED),
+            DirectoryListing.collect(rows, cancelled = { cancelled }))
+    }
     @Test fun unknownMetadataIsNotFabricated() {
         val row = entry("a")
         assertEquals(null, row.sizeBytes)

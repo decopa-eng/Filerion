@@ -61,7 +61,18 @@ class SafRootReader(private val context: Context) {
                             if (modified < 0 || c.isNull(modified)) null else c.getLong(modified).takeIf { it >= 0 }))
                     }
                 }
-                DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })
+                val listing = DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })
+                if (listing is DirectoryResult.Failure) return@use listing
+                val extras = c.extras
+                if (extras.getString(DocumentsContract.EXTRA_ERROR) != null) {
+                    return@use failure(ListingFailure.UNAVAILABLE)
+                }
+                if (listing is DirectoryResult.Entries &&
+                    (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
+                        extras.getString(DocumentsContract.EXTRA_INFO) != null)) {
+                    return@use listing.copy(complete = false)
+                }
+                listing
             }
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             if (!hasRead(tree)) return failure(ListingFailure.DENIED)
