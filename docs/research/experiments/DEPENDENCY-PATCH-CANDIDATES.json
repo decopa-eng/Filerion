@@ -1,0 +1,72 @@
+{
+  "status": "unverified_research_candidates",
+  "basis": "RUN-023 fixed events; preserve JRE, Netty4.1, HttpClient4.x, and coordinated Bouncy Castle line; no force or adoption.",
+  "candidates": [
+    {
+      "group": "com.google.guava",
+      "artifact": "guava",
+      "version": "33.7.2-jre"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec-http",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-codec-http2",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-common",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-handler",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "io.netty",
+      "artifact": "netty-handler-proxy",
+      "version": "4.1.137.Final"
+    },
+    {
+      "group": "org.apache.commons",
+      "artifact": "commons-lang3",
+      "version": "3.18.0"
+    },
+    {
+      "group": "org.apache.httpcomponents",
+      "artifact": "httpclient",
+      "version": "4.5.14"
+    },
+    {
+      "group": "org.bitbucket.b_c",
+      "artifact": "jose4j",
+      "version": "0.9.6"
+    },
+    {
+      "group": "org.bouncycastle",
+      "artifact": "bcpkix-jdk18on",
+      "version": "1.85"
+    },
+    {
+      "group": "org.bouncycastle",
+      "artifact": "bcprov-jdk18on",
+      "version": "1.85"
+    },
+    {
+      "group": "org.jdom",
+      "artifact": "jdom2",
+      "version": "2.0.6.1"
+    }
+  ],
+  "note": "Exact Maven POM existence and OSV query required. Additional sibling modules and plugin supported combinations must be assessed after graph capture."
+}

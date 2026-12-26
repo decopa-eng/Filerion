@@ -126,3 +126,6 @@
 
 ## LOG-040 — 2026-12-26
 - Parent 87c6789f498427a956f248f51f13a5b1849a612d, planning CI run 51987117504 successful (12th). Added bounded public OSV full-record retrieval and per-coordinate fixed-range extraction; no automatic range comparison, suppression or dependency changes. Added exact buildscript component and edge reporting to research fixture. Both hosted experiments pending; no production code, credentials, paid service or gate transition.
+
+## LOG-041 — 2026-12-26
+- Parent 169deff4c8e6b27cb00926d99ccddd3e469c2f7d. RUN-023 success, 52 OSV metadata records and 93 coordinate pairs with fixed events indexed, upstream labels kept distinct from project findings. RUN-024 planning CI success. SRC-374/375, FIND-143 remains open. Registered 13 same-line unverified candidate versions and metadata-only Maven/OSV screen; no forced versions or code execution. Graph and candidate results pending. Both replans preserved.

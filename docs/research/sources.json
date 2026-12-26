@@ -1,5 +1,5 @@
 {
-  "revision": 30,
+  "revision": 31,
   "sources": [
     {
       "id": "SRC-001",
@@ -7129,6 +7129,44 @@
       "checked": "2026-12-26",
       "revision": "f178305f6fef161689de9f09e8ff00b6b55b5ea3",
       "limitation": "Planning validation only."
+    },
+    {
+      "id": "SRC-374",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51987900868",
+      "type": "internal-experiment",
+      "status": "executed_advisory_detail_retrieval",
+      "evidence_level": "E3",
+      "finding": "52 OSV advisory records, 93 coordinate-advisory pairs, all 93 with fixed events. Database labels 3 critical, 22 high, 25 moderate, 2 low; none withdrawn. Exact candidate and scope qualification pending.",
+      "topics": [
+        "R-16",
+        "R-17",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "169deff4c8e6b27cb00926d99ccddd3e469c2f7d",
+      "limitation": "Labels from database, not product risk ratings. Fixed events may differ by artifact/version line; no compatibility, release authenticity, or reachability proof."
+    },
+    {
+      "id": "SRC-375",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51987900888",
+      "type": "internal-validation",
+      "status": "executed_exact_checkout",
+      "evidence_level": "E3",
+      "finding": "Thirteenth exact-checkout planning CI passed, Python13 and Node24 negative cases rejected, zero product tests.",
+      "topics": [
+        "R-16",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "169deff4c8e6b27cb00926d99ccddd3e469c2f7d",
+      "limitation": "Planning only."
     }
   ]
 }

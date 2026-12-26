@@ -87,6 +87,8 @@
 | [Explorer scope review](product/EXPLORER-SCOPE-REVIEW.md) | Twelve detailed FLR-01 requirement and test slices |
 | [Build checksum inventory](research/experiments/ANDROID-BUILD-RUN-018-INVENTORY.json) | 469 observed components and strict replay/native evidence |
 | [OSV advisory observations](research/experiments/DEPENDENCY-ADVISORY-RUN-020.json) | 21 matching coordinates, 52 advisory IDs, scope and residuals |
+| [Advisory details](research/experiments/DEPENDENCY-ADVISORY-RUN-023.json) | 52 upstream records and 93 range associations |
+| [Patch candidates](research/experiments/DEPENDENCY-PATCH-CANDIDATES.json) | Exact unverified research candidates |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
