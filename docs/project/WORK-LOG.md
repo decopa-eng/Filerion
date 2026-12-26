@@ -138,3 +138,6 @@
 
 ## LOG-044 — 2026-12-26
 - Parent b7efa8b94ac2d735c33b8712cdd0b35ddcd4d168. RUN-030 planning CI success. FLR-02/03/04 scope refinement adds REQ/TST-268..279 (8 storage, 2 transfer, 2 task slices), no existing IDs or finding states changed. Scope includes exact profile/grant, virtual export, partial MediaStore, USB/mount identity, recursive/name checks, bounded queue and stale notification action. 279 TST not_run. Corrected stale open-finding count in state; 135 open, 18 critical. Candidate validator 24 negative mutations; patch trial still in progress. Both replans preserved.
+
+## LOG-045 — 2026-12-26
+- Parent fa531b16ee1502e0f4c5cf449e94193b790abd45. Concurrent main advancement prevented publishing candidate 797b74e0cb8fadb9af73e6b20c54aea7ca223082 (overlapping REQ/TST IDs); rejected lease, did not overwrite or force. Existing LOG-044 scope refinement and IDs preserved. RUN-031 logs read and 484 unique inventory entries, 7 preflight entries, 19 residual OSV match entries and final result checked. RUN-032 exact planning CI success on parent. Added indexed full trial observation record, no finding closure or dependency admission. Next: classify residual tool/worker/distribution reachability, trusted provenance/license checks and remaining scope refinement. Exact checkout of new evidence commit pending; both replans preserved.
