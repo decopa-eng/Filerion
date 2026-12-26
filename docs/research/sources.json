@@ -1,5 +1,5 @@
 {
-  "revision": 48,
+  "revision": 49,
   "sources": [
     {
       "id": "SRC-001",
@@ -7785,6 +7785,42 @@
       "checked": "2026-12-26",
       "revision": "a32fbcb2c0c8a28d4414524201f3a25469a0a17d",
       "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-410",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52005141146",
+      "type": "internal-experiment",
+      "status": "executed_guava_metadata_drift_screen",
+      "evidence_level": "E3",
+      "finding": "3/3 Guava POMs and parents observed, two module metadata files, one explicit 404; six parser and seven retrieval fixtures passed. Five added coordinates zero OSV matches; new JRE declarations replace checker-qual/jsr305 with JSpecify and change Error Prone/J2ObjC versions.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "1a39397535d01fc64144d8186129f5fd3694662c",
+      "limitation": "Metadata declarations support but do not prove graph causality; 32.0.1 module missing; no runtime, vendor support, independent trust, license or adoption."
+    },
+    {
+      "id": "SRC-411",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52005141158",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 411-pair planning checkout passed eight steps, 15 Python, 24 Node and eight free-runner negative cases; ten workflows.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "1a39397535d01fc64144d8186129f5fd3694662c",
+      "limitation": "Planning only, no product qualification."
     }
   ]
 }

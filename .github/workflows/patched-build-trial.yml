@@ -8,6 +8,7 @@ on:
       - 'scripts/probe_jvm_class_sources.py'
       - 'scripts/probe_residual_scope.py'
       - 'scripts/probe_utp_graph.py'
+      - 'scripts/probe_guava_edge_evidence.py'
       - 'docs/research/experiments/guava-resolution-observer.init.gradle'
       - '.github/workflows/patched-build-trial.yml'
   workflow_dispatch:

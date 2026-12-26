@@ -96,3 +96,5 @@ FLR-32..37 refinement: REQ/TST-388..411, 411 proposed requirements/tests, all no
 RUN-068 failed exact graph guard despite four observed matches; RUN-065 remains accepted experiment baseline. 407 sources, 411 planned tests. Metadata investigation pending; no WP-02 acceptance.
 
 RUN-071 throttled before metadata observation; bounded same-origin retry prepared. RUN-072 planning CI passed. 409 sources, 411 planned tests, no adoption or WP-02 acceptance.
+
+RUN-073 metadata success, RUN-074 planning CI success. 411 sources, 411 planned tests. Actual candidate incoming-edge evidence pending; strict guard remains, no adoption or WP-02 acceptance.

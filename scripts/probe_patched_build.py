@@ -19,6 +19,8 @@ from probe_utp_graph import summarize as summarize_utp, self_test as utp_self_te
 from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS, lazy_netty_block, verify_netty_callbacks
 from probe_utp_graph import GUAVA_PATCHES, guava_targets, lazy_guava_block, guava_trial, guava_self_test
 
+from probe_guava_edge_evidence import summarize as summarize_guava_edges, self_test as guava_edge_self_test
+
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
     "com.google.guava:guava": "33.7.2-jre",
@@ -72,6 +74,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         if not netty_patch or not lint_full or not utp_graph:
             raise ValueError("Guava trial requires successful scoped baseline")
         guava_self_test()
+        guava_edge_self_test()
         guava_prior = json.loads((ROOT / "docs/research/experiments/UTP-NETTY-RUN-065.json").read_text())
         if guava_prior["run"] != "RUN-065" or not guava_prior["netty_scope"]["exact_target_family"]:
             raise ValueError("Missing verified Netty baseline")
@@ -147,6 +150,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         env.pop("FILERION_UTP_GRAPH", None)
         if utp_graph:
             env["FILERION_UTP_GRAPH"] = "1"
+        env.pop("FILERION_GUAVA_EDGES", None)
+        if guava_patch:
+            env["FILERION_GUAVA_EDGES"] = "1"
         dist = work / "gradle.zip"
         fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
         verify_sha(dist, p["gradle_bin_sha256_expected"])
@@ -162,6 +168,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         utp_graph_rows = []
         netty_callbacks = []
         guava_callbacks = []
+        guava_edges = []
         def execute(args):
             stage_env = env
             if trace:
@@ -189,6 +196,11 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                         netty_callbacks.append((str(len(stages)), name))
                         if len(netty_callbacks) > 100:
                             raise ValueError("Netty callback observation budget exceeded")
+                    if guava_patch and line.startswith("UTP_GUAVA_EDGES "):
+                        row = json.loads(line.removeprefix("UTP_GUAVA_EDGES "))
+                        guava_edges.append({"stage_started": str(len(stages)), **row})
+                        if len(guava_edges) > 200:
+                            raise ValueError("Guava edge observation budget exceeded")
                     if utp_graph and line.startswith("UTP_GRAPH "):
                         row = json.loads(line.removeprefix("UTP_GRAPH "))
                         utp_graph_rows.append({"stage_started": str(len(stages)), **row})
@@ -354,6 +366,13 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             for row in utp_graph_rows:
                 print("UTP_STAGE_GRAPH " + json.dumps(row), flush=True)
             print("UTP_GRAPH_SCOPE " + json.dumps(utp), flush=True)
+            if guava_patch:
+                rejected = json.loads((ROOT / "docs/research/experiments/UTP-GUAVA-RUN-068-FAILURE.json").read_text())
+                metadata = json.loads((ROOT / "docs/research/experiments/GUAVA-METADATA-RUN-073.json").read_text())
+                for row in guava_edges:
+                    print("UTP_STAGE_GUAVA_EDGES " + json.dumps(row), flush=True)
+                evidence = summarize_guava_edges(utp_graph_rows, guava_edges, rejected, metadata)
+                print("UTP_GUAVA_EDGE_EVIDENCE " + json.dumps(evidence), flush=True)
             if netty_patch:
                 prior_graph = json.loads((ROOT / "docs/research/experiments/UTP-GRAPH-RUN-060.json").read_text())
                 desired_netty = {k + ":" + v for k, v in netty_patches.items()}

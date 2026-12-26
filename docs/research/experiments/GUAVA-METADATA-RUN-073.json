@@ -1,0 +1,960 @@
+{
+  "run": "RUN-073",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/52005141146",
+  "head": "1a39397535d01fc64144d8186129f5fd3694662c",
+  "job": 160794242431,
+  "conclusion": "success",
+  "parser_fixtures": 6,
+  "retrieval_fixtures": 7,
+  "summary": {
+    "added_advisories": {
+      "com.google.errorprone:error_prone_annotations:2.50.0": {},
+      "com.google.guava:failureaccess:1.0.3": {},
+      "com.google.guava:guava:33.7.2-jre": {},
+      "com.google.j2objc:j2objc-annotations:3.1": {},
+      "org.jspecify:jspecify:1.0.1": {}
+    },
+    "causal_graph_verified": false,
+    "comparator_relaxed": false,
+    "dependency_adoption": false,
+    "device_runtime": "not_run",
+    "module_count": 2,
+    "pom_count": 3,
+    "removed_coordinates": [
+      "com.google.code.findbugs:jsr305:3.0.2",
+      "com.google.errorprone:error_prone_annotations:2.23.0",
+      "com.google.errorprone:error_prone_annotations:2.36.0",
+      "com.google.guava:failureaccess:1.0.1",
+      "com.google.guava:failureaccess:1.0.2",
+      "com.google.guava:guava:32.0.1-jre",
+      "com.google.guava:guava:33.4.0-jre",
+      "com.google.j2objc:j2objc-annotations:2.8",
+      "com.google.j2objc:j2objc-annotations:3.0.0",
+      "org.checkerframework:checker-qual:3.33.0",
+      "org.checkerframework:checker-qual:3.43.0"
+    ]
+  },
+  "metadata_rows": [
+    {
+      "coordinate": "com.google.guava:guava:32.0.1-jre",
+      "dependencies": [
+        {
+          "key": "com.google.guava:failureaccess",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "1.0.1"
+        },
+        {
+          "key": "com.google.guava:listenablefuture",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "9999.0-empty-to-avoid-conflict-with-guava"
+        },
+        {
+          "key": "com.google.code.findbugs:jsr305",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "org.checkerframework:checker-qual",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.errorprone:error_prone_annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.j2objc:j2objc-annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        }
+      ],
+      "module": {
+        "http_status": 404,
+        "observed": false
+      },
+      "parent": [
+        "com.google.guava",
+        "guava-parent",
+        "32.0.1-jre"
+      ],
+      "parent_observed": {
+        "coordinate": "com.google.guava:guava-parent:32.0.1-jre",
+        "dependencies": [
+          {
+            "key": "com.google.code.findbugs:jsr305",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "3.0.2"
+          },
+          {
+            "key": "org.checkerframework:checker-qual",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "3.33.0"
+          },
+          {
+            "key": "com.google.errorprone:error_prone_annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "2.18.0"
+          },
+          {
+            "key": "com.google.j2objc:j2objc-annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "2.8"
+          },
+          {
+            "key": "junit:junit",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "4.13.2"
+          },
+          {
+            "key": "org.mockito:mockito-core",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "4.11.0"
+          },
+          {
+            "key": "com.google.jimfs:jimfs",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "1.2"
+          },
+          {
+            "key": "com.google.truth:truth",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "${truth.version}"
+          },
+          {
+            "key": "com.google.truth.extensions:truth-java8-extension",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "${truth.version}"
+          },
+          {
+            "key": "com.google.caliper:caliper",
+            "kind": "managed",
+            "optional": null,
+            "scope": "test",
+            "version_literal": "1.0-beta-3"
+          }
+        ],
+        "parent": null,
+        "properties": {
+          "javac.version": "9+181-r4173-1",
+          "maven-javadoc-plugin.additionalJOptions": "",
+          "maven-javadoc-plugin.version": "3.4.1",
+          "maven-source-plugin.version": "3.2.1",
+          "project.build.outputTimestamp": "2023-06-08T22:27:07Z",
+          "project.build.sourceEncoding": "UTF-8",
+          "test.add.opens": "",
+          "test.include": "%regex[.*.class]",
+          "truth.version": "1.1.3"
+        },
+        "sha256_observed": "43ed0e36b353f41e5eb75cd756667c9e2df97cef06eb16066967158a1d034d2a",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/32.0.1-jre/guava-parent-32.0.1-jre.pom"
+      },
+      "properties": {},
+      "sha256_observed": "42c257f7f736d377b31afeeee978ab26d730cd70af60dde7662e182352e2482a",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.pom"
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.4.0-jre",
+      "dependencies": [
+        {
+          "key": "com.google.guava:failureaccess",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "1.0.2"
+        },
+        {
+          "key": "com.google.guava:listenablefuture",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "9999.0-empty-to-avoid-conflict-with-guava"
+        },
+        {
+          "key": "com.google.code.findbugs:jsr305",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "org.checkerframework:checker-qual",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.errorprone:error_prone_annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.j2objc:j2objc-annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        }
+      ],
+      "module": {
+        "observed": true,
+        "sha256_observed": "820e817e86c493aa7affd6cbb991ee60925b6c8b74541f742cb22070f6f20459",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.module",
+        "variants": [
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "standard-jvm",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-api"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.code.findbugs:jsr305",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.checkerframework:checker-qual",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.43.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.36.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.0"
+                }
+              }
+            ],
+            "name": "jreApiElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "standard-jvm",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-runtime"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.code.findbugs:jsr305",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.checkerframework:checker-qual",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.43.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.36.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.0"
+                }
+              }
+            ],
+            "name": "jreRuntimeElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "android",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-api"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.code.findbugs:jsr305",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.checkerframework:checker-qual",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.43.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.36.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.0"
+                }
+              }
+            ],
+            "name": "androidApiElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "android",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-runtime"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.code.findbugs:jsr305",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.2"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.checkerframework:checker-qual",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.43.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.36.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.0.0"
+                }
+              }
+            ],
+            "name": "androidRuntimeElements"
+          }
+        ]
+      },
+      "parent": [
+        "com.google.guava",
+        "guava-parent",
+        "33.4.0-jre"
+      ],
+      "parent_observed": {
+        "coordinate": "com.google.guava:guava-parent:33.4.0-jre",
+        "dependencies": [
+          {
+            "key": "com.google.code.findbugs:jsr305",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${jsr305.version}"
+          },
+          {
+            "key": "org.checkerframework:checker-qual",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${checker.version}"
+          },
+          {
+            "key": "com.google.errorprone:error_prone_annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${errorprone.version}"
+          },
+          {
+            "key": "com.google.j2objc:j2objc-annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${j2objc.version}"
+          }
+        ],
+        "parent": null,
+        "properties": {
+          "checker.version": "3.43.0",
+          "errorprone.version": "2.36.0",
+          "j2objc.version": "3.0.0",
+          "jsr305.version": "3.0.2",
+          "maven-javadoc-plugin.additionalJOptions": "",
+          "module.status": "release",
+          "otherVariant.jvmEnvironment": "android",
+          "otherVariant.jvmEnvironmentVariantName": "android",
+          "otherVariant.version": "33.4.0-android",
+          "project.build.outputTimestamp": "2024-12-16T21:43:45Z",
+          "project.build.sourceEncoding": "UTF-8",
+          "surefire.toolchain.version": "${java.specification.version}",
+          "test.add.args": "",
+          "test.add.opens": "",
+          "test.include": "%regex[.*.class]",
+          "truth.version": "1.4.4",
+          "variant.jvmEnvironment": "standard-jvm",
+          "variant.jvmEnvironmentVariantName": "jre"
+        },
+        "sha256_observed": "3a499ed34a0d9ee0f1bcc39230021a1cd4e2f7dd0426ab6844f585465d41dcd7",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-jre/guava-parent-33.4.0-jre.pom"
+      },
+      "properties": {},
+      "sha256_observed": "fa94db40022ddfc775af9ecfb130cce515b96f740daf82f20af846d95054134b",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.pom"
+    },
+    {
+      "coordinate": "com.google.guava:guava:33.7.2-jre",
+      "dependencies": [
+        {
+          "key": "com.google.guava:failureaccess",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "${failureaccess.version}"
+        },
+        {
+          "key": "com.google.guava:listenablefuture",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": "${listenablefuture.version}"
+        },
+        {
+          "key": "org.jspecify:jspecify",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.errorprone:error_prone_annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        },
+        {
+          "key": "com.google.j2objc:j2objc-annotations",
+          "kind": "direct",
+          "optional": null,
+          "scope": null,
+          "version_literal": null
+        }
+      ],
+      "module": {
+        "observed": true,
+        "sha256_observed": "7170b42bdc6a9cbfd78a2142d6dfb423473503c584bedbae85d24359dca5029f",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.module",
+        "variants": [
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "standard-jvm",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-api"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.3"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.jspecify:jspecify",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.1"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.50.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.1"
+                }
+              }
+            ],
+            "name": "jreApiElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "standard-jvm",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-runtime"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.3"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.jspecify:jspecify",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.1"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.50.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.1"
+                }
+              }
+            ],
+            "name": "jreRuntimeElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "android",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-api"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.3"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.jspecify:jspecify",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.1"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.50.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.1"
+                }
+              }
+            ],
+            "name": "androidApiElements"
+          },
+          {
+            "attributes": {
+              "org.gradle.category": "library",
+              "org.gradle.dependency.bundling": "external",
+              "org.gradle.jvm.environment": "android",
+              "org.gradle.jvm.version": "8",
+              "org.gradle.libraryelements": "jar",
+              "org.gradle.usage": "java-runtime"
+            },
+            "available_at": null,
+            "dependencies": [
+              {
+                "excludes": [],
+                "key": "com.google.guava:failureaccess",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.3"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.guava:listenablefuture",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "org.jspecify:jspecify",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "1.0.1"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.errorprone:error_prone_annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "2.50.0"
+                }
+              },
+              {
+                "excludes": [],
+                "key": "com.google.j2objc:j2objc-annotations",
+                "kind": "dependencies",
+                "version": {
+                  "requires": "3.1"
+                }
+              }
+            ],
+            "name": "androidRuntimeElements"
+          }
+        ]
+      },
+      "parent": [
+        "com.google.guava",
+        "guava-parent",
+        "33.7.2-jre"
+      ],
+      "parent_observed": {
+        "coordinate": "com.google.guava:guava-parent:33.7.2-jre",
+        "dependencies": [
+          {
+            "key": "org.jspecify:jspecify",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${jspecify.version}"
+          },
+          {
+            "key": "com.google.errorprone:error_prone_annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${error_prone_annotations.version}"
+          },
+          {
+            "key": "com.google.j2objc:j2objc-annotations",
+            "kind": "managed",
+            "optional": null,
+            "scope": null,
+            "version_literal": "${j2objc.version}"
+          }
+        ],
+        "parent": null,
+        "properties": {
+          "animal-sniffer-maven-plugin.version": "1.27",
+          "asm.version": "9.10.1",
+          "build-helper-maven-plugin.version": "3.6.1",
+          "caliper.version": "1.0-beta-3",
+          "central-publishing-maven-plugin.version": "0.11.0",
+          "error_prone_annotations.version": "2.50.0",
+          "error_prone_core.version": "2.50.0",
+          "exec-maven-plugin.version": "3.5.0",
+          "failureaccess.version": "1.0.3",
+          "gummy-bears-api-24-version": "0.15.0",
+          "gwt-maven-plugin.version": "1.1.0",
+          "gwt.version": "2.13.0",
+          "j2objc.version": "3.1",
+          "java18-signature.version": "1.0",
+          "javahome-resolver-maven-plugin.version": "1.0.2",
+          "jimfs.version": "1.3.1",
+          "jspecify.version": "1.0.1",
+          "jsr305.version": "3.0.2",
+          "junit.version": "4.13.2",
+          "listenablefuture.version": "9999.0-empty-to-avoid-conflict-with-guava",
+          "maven-antrun-plugin.version": "3.2.0",
+          "maven-assembly-plugin.version": "3.8.0",
+          "maven-bundle-plugin.version": "5.1.9",
+          "maven-clean-plugin.version": "3.5.0",
+          "maven-compiler-plugin.version": "3.15.0",
+          "maven-dependency-plugin.version": "3.11.0",
+          "maven-deploy-plugin.version": "3.1.4",
+          "maven-enforcer-plugin.version": "3.6.3",
+          "maven-gpg-plugin.version": "3.0.1",
+          "maven-install-plugin.version": "3.1.4",
+          "maven-jar-plugin.version": "3.5.0",
+          "maven-javadoc-plugin.version": "3.12.0",
+          "maven-release-plugin.version": "3.3.1",
+          "maven-resources-plugin.version": "3.5.0",
+          "maven-site-plugin.version": "3.22.0",
+          "maven-source-plugin.version": "3.4.0",
+          "maven-surefire-plugin.version": "3.5.6",
+          "maven-toolchains-plugin.version": "3.2.0",
+          "mockito.version": "4.11.0",
+          "module.status": "release",
+          "otherVariant.jvmEnvironment": "android",
+          "otherVariant.jvmEnvironmentVariantName": "android",
+          "otherVariant.version": "33.7.2-android",
+          "project.build.outputTimestamp": "2026-09-29T14:09:59Z",
+          "project.build.sourceEncoding": "UTF-8",
+          "surefire.toolchain.version": "${java.specification.version}",
+          "test-parameter-injector.version": "1.22",
+          "test.add.opens": "--add-opens java.base/java.lang=ALL-UNNAMED\n      --add-opens java.base/java.util=ALL-UNNAMED\n      --add-opens java.base/sun.security.jca=ALL-UNNAMED",
+          "test.include": "%regex[.*.class]",
+          "toolchains-maven-plugin.version": "4.5.0",
+          "truth.version": "1.4.5",
+          "variant.jvmEnvironment": "standard-jvm",
+          "variant.jvmEnvironmentVariantName": "jre"
+        },
+        "sha256_observed": "a81570d53c8710355e0216a4405afa93834b17c4cdd0ed9aa8beede3a132bbbe",
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.7.2-jre/guava-parent-33.7.2-jre.pom"
+      },
+      "properties": {},
+      "sha256_observed": "5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc",
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom"
+    }
+  ],
+  "http_observations": [
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/32.0.1-jre/guava-parent-32.0.1-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/32.0.1-jre/guava-32.0.1-jre.module",
+      "status": "404",
+      "exit": 22
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-jre/guava-parent-33.4.0-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.4.0-jre/guava-33.4.0-jre.module",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.7.2-jre/guava-parent-33.7.2-jre.pom",
+      "status": "200",
+      "exit": 0
+    },
+    {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.module",
+      "status": "200",
+      "exit": 0
+    }
+  ],
+  "limitations": [
+    "32.0.1-jre module metadata returned explicit HTTP 404; POM and parent observed for all three versions.",
+    "Five added coordinates have no OSV matches in this scan; declarations consistent with observed deltas, not causal graph attribution or runtime proof.",
+    "No comparator change, vendor qualification, trust, license or adoption."
+  ]
+}
