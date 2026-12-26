@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 10,
   "findings": [
     {
       "id": "FIND-001",
@@ -689,6 +689,65 @@
         "SRC-118",
         "SRC-119",
         "SRC-126"
+      ]
+    },
+    {
+      "id": "FIND-064",
+      "description": "Source identity revalidation can race with deletion; target verification can race with external mutation.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Require provider-supported conditional deletion of the exact source version plus retained/protected verified target evidence during delete. Otherwise preserve source and report copy/incomplete move. Same-size/mtime and advisory locks alone are insufficient.",
+      "evidence": [
+        "SRC-127",
+        "SRC-128",
+        "SRC-129",
+        "SRC-137"
+      ]
+    },
+    {
+      "id": "FIND-065",
+      "description": "File sync and atomic rename visibility do not imply durable directory publication.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-04",
+      "status": "open",
+      "resolution": "Distinguish flush, file persistence, directory publication and provider acknowledgement; no universal SAF fsync assumption.",
+      "evidence": [
+        "SRC-127",
+        "SRC-128"
+      ]
+    },
+    {
+      "id": "FIND-066",
+      "description": "A lost mutation response or remote rename failure can conceal completed mutation.",
+      "severity": "high",
+      "feature": "FLR-22",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous.",
+      "evidence": [
+        "SRC-128",
+        "SRC-137"
+      ]
+    },
+    {
+      "id": "FIND-067",
+      "description": "Stable toolchain selection can be invalidated by stale release pages or compiler/BOM coupling.",
+      "severity": "medium",
+      "feature": "CORE-16",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Verify exact stable Maven artifacts, Gradle wrapper checksum, Kotlin/Compose compiler match, BOM and SDK/NDK/JDK tuple; exclude pre-release and deprecated DSL by default; compile before freezing.",
+      "evidence": [
+        "SRC-130",
+        "SRC-131",
+        "SRC-132",
+        "SRC-133",
+        "SRC-134",
+        "SRC-135",
+        "SRC-136"
       ]
     }
   ]

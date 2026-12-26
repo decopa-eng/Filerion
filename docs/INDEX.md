@@ -20,6 +20,8 @@
 | [Host SQLite probe](research/experiments/SQLITE-FTS-PROBE.md) | Reproducible synthetic FTS findings |
 | [R-09/R-16 security and recovery](research/R-09-R-16-SECURITY-RECOVERY.md) | Second-pass security, backup and recovery |
 | [Host SQLite WAL backup probe](research/experiments/SQLITE-WAL-BACKUP.md) | Reproducible snapshot experiment |
+| [R-21 toolchain compatibility](research/R-21-TOOLCHAIN-COMPATIBILITY.md) | Documented candidate tuple and unresolved artifact checks |
+| [SafeCore policy model](research/experiments/SAFECORE-EVIDENCE-MODEL.md) | Reproducer, model results and limitations |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "sources": [
     {
       "id": "SRC-001",
@@ -2411,6 +2411,214 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-127",
+      "url": "https://man7.org/linux/man-pages/man2/fsync.2.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Linux man-pages 6.20: file fsync alone does not necessarily persist directory entry; directory sync and error handling separate.",
+      "topics": [
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-22",
+        "CORE-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-128",
+      "url": "https://man7.org/linux/man-pages/man2/rename.2.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Linux rename atomic visibility is not durability; NFS failure response may follow successful mutation.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-07"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-11",
+        "FLR-22"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-129",
+      "url": "https://developer.android.com/reference/android/provider/DocumentsProvider?authuser=101",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Provider copy/move/remove and parent/document identity are distinct; capability or return value is not a durability guarantee.",
+      "topics": [
+        "R-01",
+        "R-04",
+        "R-05"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-130",
+      "url": "https://developer.android.com/build/releases/agp-9-4-0-release-notes?authuser=661122158",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 9.4.0 release documentation: Gradle 9.6.0, JDK 17, default Build Tools 36.0.0 and NDK 28.2.13676358, max API 37.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-131",
+      "url": "https://developer.android.com/build/releases/agp-9-5-0-release-notes?authuser=6",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 9.5 documentation includes compatibility table and experimental backup tests; observed RC references and inconsistent cached release metadata require stable artifact verification.",
+      "topics": [
+        "R-21",
+        "R-13"
+      ],
+      "features": [
+        "CORE-16",
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-132",
+      "url": "https://developer.android.com/build/releases/gradle-plugin-roadmap?authuser=370",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 10 roadmap estimates DSL/API removal; roadmap is not a released artifact.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-133",
+      "url": "https://developer.android.com/build/migrate-to-built-in-kotlin?authuser=110",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 9 built-in Kotlin default; avoid redundant Kotlin Android plugin in new DSL.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-134",
+      "url": "https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler?authuser=112",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Kotlin 2+ Compose compiler plugin matches Kotlin version; Compose 1.12.0+ requires compileSdk 37 and AGP 9.",
+      "topics": [
+        "R-21",
+        "R-14"
+      ],
+      "features": [
+        "CORE-01",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-135",
+      "url": "https://developer.android.com/develop/ui/compose/bom?authuser=80",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Compose BOM does not pin compiler version; alpha overrides may introduce prerelease artifacts.",
+      "topics": [
+        "R-21",
+        "R-14"
+      ],
+      "features": [
+        "CORE-01",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-136",
+      "url": "https://developer.android.com/build/jdks?authuser=956858896",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Pin Gradle runtime JDK and Java toolchain separately from Android API and bytecode support.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation or search excerpt; not exact artifact verification, provider test, or build result."
+    },
+    {
+      "id": "SRC-137",
+      "url": "docs/research/experiments/SAFECORE-EVIDENCE-MODEL.js",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "Abstract delete evidence guard and restart decision model; executed in Code Mode, no filesystem I/O.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-16"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-22",
+        "CORE-04"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Model only; provider truth, atomic conditional deletion, target retention, concurrency and device behavior not established. Source in same commit."
     }
   ]
 }
