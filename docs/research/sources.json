@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "sources": [
     {
       "id": "SRC-001",
@@ -4372,6 +4372,393 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Host stdlib ZIP only; stored entries, no production extraction, compressed bomb, pre-parser bound, crash, password, Android or large-scale test."
+    },
+    {
+      "id": "SRC-228",
+      "url": "https://learn.microsoft.com/windows-server/storage/file-server/smb-feature-descriptions",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "SMB signing, encryption and guest policy vary by negotiated dialect and configuration; signing is not confidentiality.",
+      "topics": [
+        "R-07",
+        "R-16"
+      ],
+      "features": [
+        "FLR-11",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-229",
+      "url": "https://www.rfc-editor.org/rfc/rfc4918.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "WebDAV collection COPY/MOVE can return multi-status partial errors; Overwrite defaults to T; explicitly request no-replace and parse item outcomes.",
+      "topics": [
+        "R-07",
+        "R-05"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-15",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-230",
+      "url": "https://www.rfc-editor.org/rfc/rfc4217.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "FTPS control and data connections have distinct security; require private data protection and current TLS policy, no cleartext fallback.",
+      "topics": [
+        "R-07",
+        "R-16"
+      ],
+      "features": [
+        "FLR-11",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-231",
+      "url": "https://www.rfc-editor.org/rfc/rfc6763.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "DNS-SD service instance and addresses are discovery data, not authenticated peer identity.",
+      "topics": [
+        "R-07"
+      ],
+      "features": [
+        "FLR-12",
+        "FLR-14"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-232",
+      "url": "https://www.rfc-editor.org/info/rfc8882/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Discovery can expose identity and service metadata; minimize advertised data, restrict active windows and scopes.",
+      "topics": [
+        "R-07",
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-12",
+        "FLR-14",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-233",
+      "url": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "SSH transport authenticates server host key; historical algorithms not current recommended policy; strict key exchange research retained.",
+      "topics": [
+        "R-07",
+        "R-16"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-234",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-uploads",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Resumable upload 308 and server-confirmed Range; supported pre-generated IDs aid duplicate avoidance, not universal idempotency.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-03",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-235",
+      "url": "https://developers.google.com/workspace/drive/api/guides/manage-downloads",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Workspace export differs from original blob download and does not support partial download during export.",
+      "topics": [
+        "R-08",
+        "R-11"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-236",
+      "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Per-file scope preferred; broad/restricted scopes may trigger verification or security assessment; no approval or fee assumption.",
+      "topics": [
+        "R-08",
+        "R-17"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-18"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-237",
+      "url": "https://developers.google.com/workspace/drive/api/guides/enable-shareddrives",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Shared drive and user change scopes differ; cursor and identity need scoped drive context.",
+      "topics": [
+        "R-08"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-238",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-createuploadsession",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Preauthenticated upload URL is sensitive; expiration and server missing ranges, final conflict may occur; avoid bearer header on upload URL as documented.",
+      "topics": [
+        "R-08",
+        "R-05",
+        "R-09"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-03",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-239",
+      "url": "https://learn.microsoft.com/en-us/graph/api/driveitem-delta",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Opaque next/delta links and 410 reset; complete enumeration before deletion; reconcile local modifications.",
+      "topics": [
+        "R-08",
+        "R-13"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-240",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/technical-reference/content-hash",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Dropbox content hash uses SHA-256 over concatenated binary SHA-256 block hashes, distinct from full-file SHA-256.",
+      "topics": [
+        "R-08"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-241",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/detecting-changes",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Cursor expiration returns 409 reset; new enumeration required; update cursor even on empty response.",
+      "topics": [
+        "R-08",
+        "R-13"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-242",
+      "url": "https://docs.dropboxapi.com/dropbox-api/docs/performance",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Per-authorization rate limits and namespace write contention; Retry-After, bounded concurrency and batching.",
+      "topics": [
+        "R-08",
+        "R-15"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-243",
+      "url": "https://docs.nextcloud.com/server/stable/developer_manual/client_apis/WebDAV/chunking.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Nextcloud 35 manual describes chunking v2 destination header, final MOVE, quota and expiry; server version support must be discovered.",
+      "topics": [
+        "R-08",
+        "R-07"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-244",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "S3 CompleteMultipartUpload may return HTTP 200 with embedded error; read and validate complete response.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-245",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "If-Match and If-None-Match conditional writes; 409/412 conflict semantics and multipart restart differ.",
+      "topics": [
+        "R-08",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-246",
+      "url": "https://www.rfc-editor.org/info/rfc9700/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "OAuth security BCP: public-client refresh token replay protection via rotation or sender constraint, reject insecure flows; provider capabilities must be verified.",
+      "topics": [
+        "R-08",
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-21",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary protocol specification or provider documentation excerpt; no exact SDK version, live account, network or device verification."
+    },
+    {
+      "id": "SRC-247",
+      "url": "docs/research/experiments/CLOUD-CURSOR-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_filesystem_probe",
+      "evidence_level": "E3",
+      "finding": "Host SQLite WAL cursor/item transaction, 4 process scenarios twice, scope isolation and stale cursor replay rejection.",
+      "topics": [
+        "R-08",
+        "R-13",
+        "R-05"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37",
+        "CORE-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Synthetic local database only; no actual network, token reset, multiple writers, remote mutations, power-loss or Android test."
     }
   ]
 }

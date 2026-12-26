@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "topics": [
     {
       "id": "R-01",
@@ -251,7 +251,13 @@
         "SRC-217",
         "SRC-218",
         "SRC-221",
-        "SRC-227"
+        "SRC-227",
+        "SRC-229",
+        "SRC-234",
+        "SRC-238",
+        "SRC-244",
+        "SRC-245",
+        "SRC-247"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -306,7 +312,7 @@
       "id": "R-07",
       "title": "Networks and discovery",
       "scope": "SMB2/3, SSH/SFTP, FTPS, WebDAV, mDNS/DNS-SD, IPv6, VPN, NFS, SCP, DLNA; client libraries, server identity, cleartext constraints, NAS interoperability",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-016",
         "SRC-026",
@@ -330,17 +336,25 @@
         "SRC-174",
         "SRC-199",
         "SRC-216",
-        "SRC-217"
+        "SRC-217",
+        "SRC-228",
+        "SRC-229",
+        "SRC-230",
+        "SRC-231",
+        "SRC-232",
+        "SRC-233",
+        "SRC-243"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-06-R-08-ARCHIVE-REMOTE.md"
+      "review_record": "docs/research/closures/R-07.md",
+      "closure_record": "docs/research/closures/R-07.md"
     },
     {
       "id": "R-08",
       "title": "Cloud and distributed state",
       "scope": "Drive/OneDrive/Dropbox/Nextcloud/S3 official APIs, OAuth native apps, quotas, pagination, multipart, etags not always hashes, revisions, offline conflicts, cost/terms",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-029",
         "SRC-072",
@@ -350,11 +364,26 @@
         "SRC-095",
         "SRC-096",
         "SRC-097",
-        "SRC-098"
+        "SRC-098",
+        "SRC-234",
+        "SRC-235",
+        "SRC-236",
+        "SRC-237",
+        "SRC-238",
+        "SRC-239",
+        "SRC-240",
+        "SRC-241",
+        "SRC-242",
+        "SRC-243",
+        "SRC-244",
+        "SRC-245",
+        "SRC-246",
+        "SRC-247"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-06-R-08-ARCHIVE-REMOTE.md"
+      "review_record": "docs/research/closures/R-08.md",
+      "closure_record": "docs/research/closures/R-08.md"
     },
     {
       "id": "R-09",
@@ -375,7 +404,10 @@
         "SRC-125",
         "SRC-126",
         "SRC-175",
-        "SRC-179"
+        "SRC-179",
+        "SRC-232",
+        "SRC-238",
+        "SRC-246"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -430,7 +462,8 @@
         "SRC-174",
         "SRC-175",
         "SRC-176",
-        "SRC-206"
+        "SRC-206",
+        "SRC-235"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -481,7 +514,10 @@
         "SRC-179",
         "SRC-191",
         "SRC-192",
-        "SRC-194"
+        "SRC-194",
+        "SRC-239",
+        "SRC-241",
+        "SRC-247"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -550,7 +586,8 @@
         "SRC-193",
         "SRC-201",
         "SRC-220",
-        "SRC-222"
+        "SRC-222",
+        "SRC-242"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -603,7 +640,12 @@
         "SRC-201",
         "SRC-208",
         "SRC-226",
-        "SRC-227"
+        "SRC-227",
+        "SRC-228",
+        "SRC-230",
+        "SRC-232",
+        "SRC-233",
+        "SRC-246"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -660,7 +702,8 @@
         "SRC-219",
         "SRC-223",
         "SRC-224",
-        "SRC-225"
+        "SRC-225",
+        "SRC-236"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

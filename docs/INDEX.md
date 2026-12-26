@@ -41,6 +41,10 @@
 | [R-06 research closure](research/closures/R-06.md) | Archive research acceptance |
 | [Archive capability matrix](research/ARCHIVE-CAPABILITY-MATRIX.md) | Candidate formats and mandatory safety tests |
 | [ZIP staging probe](research/experiments/ARCHIVE-STAGING-PROBE.md) | 16 small host scenarios, limitations |
+| [R-07 research closure](research/closures/R-07.md) | Network and discovery research acceptance |
+| [R-08 research closure](research/closures/R-08.md) | Cloud and distributed state research acceptance |
+| [Remote provider matrix](research/REMOTE-PROVIDER-MATRIX.md) | Protocol, cloud and residual safety contracts |
+| [Cloud cursor probe](research/experiments/CLOUD-CURSOR-PROBE.md) | Host SQLite transaction and replay evidence |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

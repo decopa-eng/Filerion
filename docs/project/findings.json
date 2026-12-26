@@ -1,5 +1,5 @@
 {
-  "revision": 18,
+  "revision": 19,
   "findings": [
     {
       "id": "FIND-001",
@@ -1241,6 +1241,95 @@
         "SRC-226",
         "SRC-227",
         "SRC-137"
+      ]
+    },
+    {
+      "id": "FIND-102",
+      "description": "Transport signing, encryption, authentication and authorization are separate negotiated properties.",
+      "severity": "high",
+      "feature": "FLR-11",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Require verified host identity and policy-compliant dialect, signing and encryption where needed; FTPS control/data protection; refuse silent guest/plaintext fallback.",
+      "evidence": [
+        "SRC-228",
+        "SRC-230",
+        "SRC-233",
+        "SRC-158",
+        "SRC-159"
+      ]
+    },
+    {
+      "id": "FIND-103",
+      "description": "Discovery advertisements may disclose user/device identity without authenticating peers.",
+      "severity": "high",
+      "feature": "FLR-12",
+      "research": "R-07",
+      "status": "open",
+      "resolution": "Minimize TXT/name data, bind discovery to active network and permission scope, pair independently, disable server/discovery when not requested.",
+      "evidence": [
+        "SRC-231",
+        "SRC-232",
+        "SRC-199"
+      ]
+    },
+    {
+      "id": "FIND-104",
+      "description": "HTTP success status can conceal partial or failed remote mutation.",
+      "severity": "critical",
+      "feature": "FLR-03",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Parse bounded protocol response to completion, classify individual outcomes and reconcile exact version before retry; no delete source from status code alone.",
+      "evidence": [
+        "SRC-229",
+        "SRC-244",
+        "SRC-245"
+      ]
+    },
+    {
+      "id": "FIND-105",
+      "description": "Remote upload URLs and session handles can act as credentials; confirmed ranges are distinct from locally sent bytes.",
+      "severity": "high",
+      "feature": "FLR-21",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Redact URLs/handles, scoped encrypted persistence only if needed, verify account/version/expiry and server-confirmed offset; no cross-origin credential forwarding.",
+      "evidence": [
+        "SRC-234",
+        "SRC-238",
+        "SRC-243"
+      ]
+    },
+    {
+      "id": "FIND-106",
+      "description": "Change-feed reset and page replay can corrupt sync if cursor is advanced independently of applied state.",
+      "severity": "high",
+      "feature": "FLR-37",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Atomically persist per-scope applied local index and expected cursor; reject stale page, mark reset as incomplete until reconciled; do not interpret absence as deletion.",
+      "evidence": [
+        "SRC-237",
+        "SRC-239",
+        "SRC-241",
+        "SRC-247"
+      ]
+    },
+    {
+      "id": "FIND-107",
+      "description": "Cloud export, checksum schemes, scopes and throttling differ by provider.",
+      "severity": "high",
+      "feature": "FLR-13",
+      "research": "R-08",
+      "status": "open",
+      "resolution": "Typed representation and integrity, least privilege, bounded retries and provider-specific quota/cost/consent; unsupported export or unavailable checksum must be explicit.",
+      "evidence": [
+        "SRC-235",
+        "SRC-236",
+        "SRC-240",
+        "SRC-242",
+        "SRC-246"
       ]
     }
   ]

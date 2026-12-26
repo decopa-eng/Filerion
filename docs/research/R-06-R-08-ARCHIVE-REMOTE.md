@@ -20,3 +20,6 @@ R-09/R-16: preliminary OAuth, path and transport threat leads only; dedicated Ke
 
 ## Pass 3 — R-06 discovery exit
 See [archive matrix](ARCHIVE-CAPABILITY-MATRIX.md), [R-06 closure](closures/R-06.md) and [host ZIP probe](experiments/ARCHIVE-STAGING-PROBE.md). SRC-219..227, FIND-098..101. Research only; R-07/R-08 remain in progress.
+
+## Pass 4 — R-07/R-08 research exits
+See [remote provider matrix](REMOTE-PROVIDER-MATRIX.md), [R-07 closure](closures/R-07.md), [R-08 closure](closures/R-08.md) and [host cursor probe](experiments/CLOUD-CURSOR-PROBE.md). SRC-228..247, FIND-102..107. Research accepted only; exact SDKs, live account/network and Android tests remain open.

@@ -1,5 +1,5 @@
 {
-  "revision": 5,
+  "revision": 6,
   "status": "proposed",
   "date": "2026-12-26",
   "features": [
@@ -58,6 +58,7 @@
         "R-06",
         "R-07",
         "R-08",
+        "R-09",
         "R-11",
         "R-13",
         "R-14",
@@ -223,6 +224,8 @@
       "research": [
         "R-01",
         "R-07",
+        "R-09",
+        "R-16",
         "R-17"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -240,7 +243,9 @@
         "R-08",
         "R-09",
         "R-10",
+        "R-11",
         "R-13",
+        "R-15",
         "R-16",
         "R-17"
       ],
@@ -255,6 +260,7 @@
         "R-01",
         "R-03",
         "R-07",
+        "R-09",
         "R-16",
         "R-17"
       ],
@@ -269,6 +275,7 @@
         "R-01",
         "R-02",
         "R-03",
+        "R-05",
         "R-07",
         "R-16",
         "R-17"
@@ -313,6 +320,7 @@
         "R-04",
         "R-05",
         "R-07",
+        "R-08",
         "R-09",
         "R-10",
         "R-14",
@@ -347,6 +355,7 @@
       "status": "proposed",
       "research": [
         "R-01",
+        "R-07",
         "R-09",
         "R-13",
         "R-16",
@@ -360,6 +369,7 @@
       "scope": "Secret storage, OAuth token lifecycle, SSH keys and host verification, TLS validation, sanitized profile export.",
       "status": "proposed",
       "research": [
+        "R-05",
         "R-07",
         "R-08",
         "R-09",
@@ -711,6 +721,8 @@
       "name": "Security Policy",
       "status": "proposed",
       "research": [
+        "R-07",
+        "R-08",
         "R-09",
         "R-16"
       ]
@@ -755,6 +767,7 @@
       "status": "proposed",
       "research": [
         "R-05",
+        "R-08",
         "R-10",
         "R-13",
         "R-16",
