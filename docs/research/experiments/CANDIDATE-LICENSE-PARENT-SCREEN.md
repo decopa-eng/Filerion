@@ -1,3 +1,5 @@
 # Candidate license ancestry — research only
 
 RUN-088 verified all 43 exact file hashes for 21 candidate coordinates from the same origin. Twelve JARs lack matching filename leads; sixteen POMs lack direct declarations. Follow only literal parent coordinates with a unique saved POM hash in RUN-084 inventory or preflight. Read a bounded maximum eight nodes per chain and 64 unique POMs, cache shared parents, reject cycles or identity/hash mismatches; unpinned/nonliteral/depth-limited parents explicitly unresolved. Record declarations at each node, not an effective Maven model or legal conclusion. Separate binary filename leads (including LICENSE.class) from candidate text filenames and unknown extensions, without asserting text content. Eight synthetic cases. No signature verification, independent trust, license clearance or adoption. Actual CI pending.
+
+RUN-090 [exact ancestry evidence](CANDIDATE-LICENSE-PARENTS-RUN-090.json): 21 complete chains, 30 unique pinned POMs, 5 direct/16 ancestor declarations. Next [actual text lead screen](CANDIDATE-LICENSE-TEXT-SCREEN.md); no clearance or adoption.

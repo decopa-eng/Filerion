@@ -116,3 +116,5 @@ RUN-084 listener trial passed, zero observed matches in 455 coordinates; RUN-085
 RUN-086 partial origin screen failed after 14 complete observations; RUN-087 planning CI passed. 422 sources, 455 planned tests. Bounded long-field representation retry pending; no WP-02 acceptance.
 
 RUN-088 same-origin candidate consistency passed; RUN-089 planning CI passed. 424 sources, 455 planned tests. Parent POM and filename classification trial pending; no WP-02 acceptance.
+
+RUN-090 parent POM chain screening passed, RUN-091 planning CI passed. 426 sources, 455 planned tests. Actual text candidate investigation pending; no WP-02 acceptance.

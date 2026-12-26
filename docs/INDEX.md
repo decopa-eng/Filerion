@@ -154,3 +154,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Candidate origin RUN-088 success](research/experiments/CANDIDATE-ORIGIN-RUN-088.json) — 43 exact matching observations.
 - [Candidate license ancestry](research/experiments/CANDIDATE-LICENSE-PARENT-SCREEN.md) — hash-pinned bounded parent POM chain and filename lead classification.
+
+- [License parent RUN-090 success](research/experiments/CANDIDATE-LICENSE-PARENTS-RUN-090.json) — 21 complete literal POM chains and 30 pinned POMs.
+- [Candidate text lead screen](research/experiments/CANDIDATE-LICENSE-TEXT-SCREEN.md) — actual bounded archive text candidate observations.

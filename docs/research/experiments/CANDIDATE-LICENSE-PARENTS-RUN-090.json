@@ -1,0 +1,954 @@
+{
+  "run": "RUN-090",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/52012188062",
+  "head": "56a3650475cab37c4c46fef8eec28d8a360e86f4",
+  "job": 160816905494,
+  "conclusion": "success",
+  "scope": {
+    "candidates": 21,
+    "unique_poms": 30,
+    "bytes": 493320,
+    "complete_literal_chains": 21,
+    "unresolved_chains": 0,
+    "with_direct_declarations": 5,
+    "with_ancestor_declarations": 16,
+    "binary_name_leads": 1,
+    "independent_publisher_trust": false,
+    "effective_license_verified": false,
+    "license_clearance": false,
+    "dependency_adoption": false
+  },
+  "fixture_checks": 8,
+  "observations": [
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "com.google.guava:guava:33.7.2-jre",
+          "direct_license_declarations": [],
+          "parent": "com.google.guava:guava-parent:33.7.2-jre",
+          "sha256": "5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc",
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom"
+        },
+        {
+          "coordinate": "com.google.guava:guava-parent:33.7.2-jre",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "a81570d53c8710355e0216a4405afa93834b17c4cdd0ed9aa8beede3a132bbbe",
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.7.2-jre/guava-parent-33.7.2-jre.pom"
+        }
+      ],
+      "coordinate": "com.google.guava:guava:33.7.2-jre",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 11358,
+          "member": "META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+          "direct_license_declarations": [],
+          "parent": "org.apache.commons:commons-parent:85",
+          "sha256": "aa254b373b6f6d46bc9dca86331b072a8ab86eb25ea9921fd439618392e98a16",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.pom"
+        },
+        {
+          "coordinate": "org.apache.commons:commons-parent:85",
+          "direct_license_declarations": [],
+          "parent": "org.apache:apache:35",
+          "sha256": "d189ff2c0027e96bb65d31e6f227ed2af966169b36af1e973dd5ba08926dc7b5",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-parent/85/commons-parent-85.pom"
+        },
+        {
+          "coordinate": "org.apache:apache:35",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache-2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "ea297dcd114136e8b8e8b630230d52a76c2fc69f6c5db25d672b1857000728b8",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/apache/35/apache-35.pom"
+        }
+      ],
+      "coordinate": "org.apache.commons:commons-lang3:3.18.0",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 11359,
+          "member": "META-INF/LICENSE.txt",
+          "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7"
+        },
+        {
+          "bytes": 174,
+          "member": "META-INF/NOTICE.txt",
+          "sha256": "64bc8696af3f6c770521412b85d3a733fa44b2ef5b0f4bd739e0c4d02eca492a"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 0,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "The Apache Software License, Version 2.0",
+              "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "3fb7fa713e89d42784bdf4d192ece217400040bda7e933886a9f45ce8b9b557e",
+          "url": "https://repo.maven.apache.org/maven2/org/bitbucket/b_c/jose4j/0.9.6/jose4j-0.9.6.pom"
+        }
+      ],
+      "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 0,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Bouncy Castle Licence",
+              "url": "https://www.bouncycastle.org/licence.html"
+            }
+          ],
+          "parent": null,
+          "sha256": "9b052b0cb85cb7d8bb0956afcc74f31c814f1c67e03498e1ca74f8fe8611d957",
+          "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk18on/1.85/bcpkix-jdk18on-1.85.pom"
+        }
+      ],
+      "coordinate": "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 1171,
+          "member": "META-INF/LICENSE.md",
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 0,
+      "binary_name_leads": [
+        {
+          "bytes": 2001,
+          "member": "org/bouncycastle/LICENSE.class",
+          "sha256": "f9e6b01128a66b9887432db0397034793bcb1667770990c27fd4fd04ffc0c12a"
+        }
+      ],
+      "chain": [
+        {
+          "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Bouncy Castle Licence",
+              "url": "https://www.bouncycastle.org/licence.html"
+            }
+          ],
+          "parent": null,
+          "sha256": "a48e978d6b24c183c4832f5c49d71c1f84156b99c6fa9a410aafb373a254be7c",
+          "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85/bcprov-jdk18on-1.85.pom"
+        }
+      ],
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 1171,
+          "member": "META-INF/LICENSE.md",
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 0,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.bouncycastle:bcutil-jdk18on:1.85",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Bouncy Castle Licence",
+              "url": "https://www.bouncycastle.org/licence.html"
+            }
+          ],
+          "parent": null,
+          "sha256": "9f1c79a12a7c03d78860e05750dcc44e855e20205c7af7cffbf29a69448d85ea",
+          "url": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcutil-jdk18on/1.85/bcutil-jdk18on-1.85.pom"
+        }
+      ],
+      "coordinate": "org.bouncycastle:bcutil-jdk18on:1.85",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 1171,
+          "member": "META-INF/LICENSE.md",
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 0,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.jdom:jdom2:2.0.6.1",
+          "direct_license_declarations": [
+            {
+              "comments": {
+                "bytes": 2514,
+                "characters": 2514,
+                "content_omitted": true,
+                "review_required": true,
+                "sha256": "f6416fd844c76e937c55a79e919454400310202d3a152aaff0d42850b8122516"
+              },
+              "distribution": "repo",
+              "name": "Similar to Apache License but with the acknowledgment clause removed",
+              "url": "https://raw.github.com/hunterhacker/jdom/master/LICENSE.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "55795e1018b8ae647b937967cf810a99b08582c2374e7873c128734c8c914bf3",
+          "url": "https://repo.maven.apache.org/maven2/org/jdom/jdom2/2.0.6.1/jdom2-2.0.6.1.pom"
+        }
+      ],
+      "coordinate": "org.jdom:jdom2:2.0.6.1",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 2558,
+          "member": "META-INF/LICENSE.txt",
+          "sha256": "9d3878b0a87ad1b2bafb729e8c9085b36b17bd0d30a813030113e13f99cced2c"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 2,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.apache.httpcomponents:httpclient:4.5.14",
+          "direct_license_declarations": [],
+          "parent": "org.apache.httpcomponents:httpcomponents-client:4.5.14",
+          "sha256": "f18355af4cf80a8a4ef04ebd742a47e90a7eaf080c725b2095dbc4fc5dbdefb7",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.5.14/httpclient-4.5.14.pom"
+        },
+        {
+          "coordinate": "org.apache.httpcomponents:httpcomponents-client:4.5.14",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": "org.apache.httpcomponents:httpcomponents-parent:11",
+          "sha256": "5bad1de4f101447659f89d089868ccbad64a68cc503d2d65410b51f6904aa061",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.14/httpcomponents-client-4.5.14.pom"
+        },
+        {
+          "coordinate": "org.apache.httpcomponents:httpcomponents-parent:11",
+          "direct_license_declarations": [],
+          "parent": "org.apache:apache:21",
+          "sha256": "a901f87b115c55070c7ee43efff63e20e7b02d30af2443ae292bf1f4e532d3aa",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom"
+        },
+        {
+          "coordinate": "org.apache:apache:21",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "af10c108da014f17cafac7b52b2b4b5a3a1c18265fa2af97a325d9143537b380",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom"
+        }
+      ],
+      "coordinate": "org.apache.httpcomponents:httpclient:4.5.14",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 174,
+          "member": "META-INF/NOTICE",
+          "sha256": "f5783fbb52e5fcfb26b6916ce3bb9c717d22759b030cee6deaa03145f1f8d819"
+        },
+        {
+          "bytes": 1028,
+          "member": "META-INF/DEPENDENCIES",
+          "sha256": "e7e32a3d4d7e2072a3e1b43a931afd3d922714575cc94e1c2cf9a98792ab6c6e"
+        },
+        {
+          "bytes": 11358,
+          "member": "META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-buffer:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "5ea302272928331a37743c30f166bfbbe6c1f27e268d2c8b3e73c1e06702abf3",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-buffer/4.1.137.Final/netty-buffer-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-buffer:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-codec:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "6d389cab868344dfe7299f5aa24f82fc0a2cac0e43fd207dd178b334c27601d8",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec/4.1.137.Final/netty-codec-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-codec:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-codec-http:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "8b20d9e9a4b59ef8b58136e6a6d936299168960e46d66a00f2d60123f6307447",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http/4.1.137.Final/netty-codec-http-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-codec-http:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-codec-http2:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "02d3f7e352077e3663bd188bf53a944a1434e410ea582e5731edac4f96a70d58",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-http2/4.1.137.Final/netty-codec-http2-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-codec-http2:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-codec-socks:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "cdf7b6e497dce98fe6c3a0fee65e7db9697fbe5d6095e789caaa26c800e7f823",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-codec-socks/4.1.137.Final/netty-codec-socks-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-codec-socks:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-common:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "143b18644fb2e533b661f97113d58e1810dc5aff8549f867f85643f267e964cc",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-common/4.1.137.Final/netty-common-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-common:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-handler:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "4af68c10b23bdc576ec83615b3004a5433c3dfffece5891886e06bdc84bcae48",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-handler/4.1.137.Final/netty-handler-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-handler:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-handler-proxy:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "09c22131eae983bff6f67f2b926ae326faa330d1b29049dc792ce4ded49255aa",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-handler-proxy/4.1.137.Final/netty-handler-proxy-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-handler-proxy:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-resolver:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "c53455466bbfcae8b8694020adffe9bcf3c80522c488a35a518e0a8971c1f2aa",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver/4.1.137.Final/netty-resolver-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-resolver:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-transport:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "d78debcdc4e5de346f8ea6ccae493c6fc0a95608b902b0a20d0f5860d864cc1c",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport/4.1.137.Final/netty-transport-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-transport:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "io.netty:netty-transport-native-unix-common:4.1.137.Final",
+          "direct_license_declarations": [],
+          "parent": "io.netty:netty-parent:4.1.137.Final",
+          "sha256": "7c0b866bf08c1a00c7b9dba7810344f8aaa24e548af34f2292681e0a4cbcabf9",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-transport-native-unix-common/4.1.137.Final/netty-transport-native-unix-common-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "io.netty:netty-parent:4.1.137.Final",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": null,
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0"
+            }
+          ],
+          "parent": "org.sonatype.oss:oss-parent:9",
+          "sha256": "27e3f74480fdc4bff6469ab9e9983f4a1e42fa1589a37e13b5ec290e2a913e6b",
+          "url": "https://repo.maven.apache.org/maven2/io/netty/netty-parent/4.1.137.Final/netty-parent-4.1.137.Final.pom"
+        },
+        {
+          "coordinate": "org.sonatype.oss:oss-parent:9",
+          "direct_license_declarations": [],
+          "parent": null,
+          "sha256": "fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a",
+          "url": "https://repo.maven.apache.org/maven2/org/sonatype/oss/oss-parent/9/oss-parent-9.pom"
+        }
+      ],
+      "coordinate": "io.netty:netty-transport-native-unix-common:4.1.137.Final",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 1,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "com.google.guava:failureaccess:1.0.3",
+          "direct_license_declarations": [],
+          "parent": "com.google.guava:guava-parent:33.4.0-android",
+          "sha256": "c54beff37f6d42d43e14722d54a522c9ad51ef97fc5b79277e62a3ebf882f3bb",
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.pom"
+        },
+        {
+          "coordinate": "com.google.guava:guava-parent:33.4.0-android",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "7220ede61026596fbc720ee4b93246fa2d14f328058532b59ef053de397c7d83",
+          "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava-parent/33.4.0-android/guava-parent-33.4.0-android.pom"
+        }
+      ],
+      "coordinate": "com.google.guava:failureaccess:1.0.3",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 11358,
+          "member": "META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    },
+    {
+      "ancestor_declaration_count": 2,
+      "binary_name_leads": [],
+      "chain": [
+        {
+          "coordinate": "org.apache.httpcomponents:httpmime:4.5.14",
+          "direct_license_declarations": [],
+          "parent": "org.apache.httpcomponents:httpcomponents-client:4.5.14",
+          "sha256": "e0fec4ad7ff9259c02de86e333761c9a03df9a05b646397e3a325d1c34f8feb1",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.14/httpmime-4.5.14.pom"
+        },
+        {
+          "coordinate": "org.apache.httpcomponents:httpcomponents-client:4.5.14",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": "org.apache.httpcomponents:httpcomponents-parent:11",
+          "sha256": "5bad1de4f101447659f89d089868ccbad64a68cc503d2d65410b51f6904aa061",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.5.14/httpcomponents-client-4.5.14.pom"
+        },
+        {
+          "coordinate": "org.apache.httpcomponents:httpcomponents-parent:11",
+          "direct_license_declarations": [],
+          "parent": "org.apache:apache:21",
+          "sha256": "a901f87b115c55070c7ee43efff63e20e7b02d30af2443ae292bf1f4e532d3aa",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-parent/11/httpcomponents-parent-11.pom"
+        },
+        {
+          "coordinate": "org.apache:apache:21",
+          "direct_license_declarations": [
+            {
+              "comments": null,
+              "distribution": "repo",
+              "name": "Apache License, Version 2.0",
+              "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+            }
+          ],
+          "parent": null,
+          "sha256": "af10c108da014f17cafac7b52b2b4b5a3a1c18265fa2af97a325d9143537b380",
+          "url": "https://repo.maven.apache.org/maven2/org/apache/apache/21/apache-21.pom"
+        }
+      ],
+      "coordinate": "org.apache.httpcomponents:httpmime:4.5.14",
+      "effective_license_verified": false,
+      "license_clearance": false,
+      "status": "literal_chain_complete",
+      "text_name_candidates": [
+        {
+          "bytes": 11358,
+          "member": "META-INF/LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "bytes": 179,
+          "member": "META-INF/NOTICE",
+          "sha256": "896bc4810113dd9a1e5b86d4ba49ee7f335075d903913365d4a7460969d5afd7"
+        },
+        {
+          "bytes": 1242,
+          "member": "META-INF/DEPENDENCIES",
+          "sha256": "5fc7330cf128325419c6c6e0cd4c7a29d8c2a4aaf63683e0322f3fc206ff078f"
+        }
+      ],
+      "unknown_name_leads": [],
+      "unresolved_parent": null
+    }
+  ],
+  "declared_families": {
+    "Apache-2.0-declared": [
+      "com.google.guava:guava:33.7.2-jre",
+      "org.apache.commons:commons-lang3:3.18.0",
+      "org.bitbucket.b_c:jose4j:0.9.6",
+      "org.apache.httpcomponents:httpclient:4.5.14",
+      "io.netty:netty-buffer:4.1.137.Final",
+      "io.netty:netty-codec:4.1.137.Final",
+      "io.netty:netty-codec-http:4.1.137.Final",
+      "io.netty:netty-codec-http2:4.1.137.Final",
+      "io.netty:netty-codec-socks:4.1.137.Final",
+      "io.netty:netty-common:4.1.137.Final",
+      "io.netty:netty-handler:4.1.137.Final",
+      "io.netty:netty-handler-proxy:4.1.137.Final",
+      "io.netty:netty-resolver:4.1.137.Final",
+      "io.netty:netty-transport:4.1.137.Final",
+      "io.netty:netty-transport-native-unix-common:4.1.137.Final",
+      "com.google.guava:failureaccess:1.0.3",
+      "org.apache.httpcomponents:httpmime:4.5.14"
+    ],
+    "Bouncy-Castle-declared": [
+      "org.bouncycastle:bcpkix-jdk18on:1.85",
+      "org.bouncycastle:bcprov-jdk18on:1.85",
+      "org.bouncycastle:bcutil-jdk18on:1.85"
+    ],
+    "JDOM-custom-declared": [
+      "org.jdom:jdom2:2.0.6.1"
+    ]
+  },
+  "limitations": [
+    "Literal POM ancestry, not Maven effective-model evaluation or legal conclusion.",
+    "All 30 POMs match previously observed same-origin hashes; no independent trust. Filename candidates are not verified text.",
+    "Exact license texts, third-party obligations, distribution scope and signatures unresolved; no admission."
+  ]
+}

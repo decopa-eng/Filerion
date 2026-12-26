@@ -249,3 +249,6 @@
 
 ## LOG-081 — 2026-12-27
 - Parent e5665634394c41b1bf4b80ff3039f33e9edd3bff. RUN-088 exact origin screen passed: 43/43 files, 21 candidates, 21752174 bytes, seven fixtures. 12 JARs lack name leads and 16 POMs lack direct declarations; LICENSE.class binary lead not text. RUN-089 planning CI 8/8, 15/24/8. SRC-423/424 indexed, 455 provenance records regenerated. Prepared hash-pinned literal POM parent chains and binary/text-name/unknown lead classification, eight fixtures, bounded retrieval and explicit unresolved states. No legal clearance, independent trust, device runtime, adoption or gate transition. Both replans preserved. Actual CI pending.
+
+## LOG-082 — 2026-12-27
+- Parent 56a3650475cab37c4c46fef8eec28d8a360e86f4. RUN-090 license ancestry success: all 21 chains, 30 unique pinned POMs, 5 direct/16 ancestor declarations, 17 Apache-2.0/3 Bouncy Castle/1 JDOM custom declared families, eight fixtures. RUN-091 planning CI 8/8 and 15/24/8 checks. SRC-425/426 indexed and 455 provenance records regenerated. Prepared 21 pinned binary JAR text lead scan and 12 exact-version sources JAR requests for previous missing filename leads, eight fixtures. Source hashes first observations only; no extraction, execution, legal clearance, independent trust, device runtime or adoption. Both replans preserved. Actual CI pending.
