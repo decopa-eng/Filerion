@@ -1,0 +1,17 @@
+{
+  "brand": "FILERION",
+  "tagline": "ADVANCED FILE MANAGEMENT",
+  "decision": "FIL-BRAND-001",
+  "revision": "1.0",
+  "palette": "A — Trust Blue Premium",
+  "colors": {
+    "primary": "#2457A7",
+    "accent": "#76B9FF",
+    "darkBackground": "#0B1525",
+    "darkSurface": "#15243A",
+    "darkForeground": "#EFF5FF",
+    "darkMuted": "#A7B8CF",
+    "metallicSilver": "#C9D3DD",
+    "amoledBackgroundReference": "#000000"
+  }
+}
