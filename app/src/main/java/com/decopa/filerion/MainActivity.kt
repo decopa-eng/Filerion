@@ -1,5 +1,6 @@
 package com.decopa.filerion
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
@@ -22,6 +23,7 @@ class MainActivity : Activity() {
     private val muted = Color.rgb(167, 184, 207)
     private val accent = Color.rgb(118, 185, 255)
     private var folder = 0
+    private var removeBackCallback: (() -> Unit)? = null
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
     private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
         TextView(this).apply {
@@ -38,11 +40,6 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         folder = savedInstanceState?.getInt("sample_folder")?.takeIf { it in 0..3 } ?: 0
-        if (Build.VERSION.SDK_INT >= 33) {
-            onBackInvokedDispatcher.registerOnBackInvokedCallback(
-                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
-            ) { goBack() }
-        }
         render()
     }
 
@@ -53,9 +50,31 @@ class MainActivity : Activity() {
         }
     }
 
+    // Only Android 10–12L use this legacy callback; API 33+ uses the platform dispatcher.
+    @SuppressLint("GestureBackNavigation")
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
-        goBack()
+        if (Build.VERSION.SDK_INT < 33 && folder != 0) goBack()
+        else super.onBackPressed()
+    }
+
+    private fun updateBackCallback() {
+        removeBackCallback?.invoke()
+        removeBackCallback = null
+        if (Build.VERSION.SDK_INT >= 33 && folder != 0) {
+            val dispatcher = onBackInvokedDispatcher
+            val callback = android.window.OnBackInvokedCallback { goBack() }
+            dispatcher.registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback
+            )
+            removeBackCallback = { dispatcher.unregisterOnBackInvokedCallback(callback) }
+        }
+    }
+
+    override fun onDestroy() {
+        removeBackCallback?.invoke()
+        removeBackCallback = null
+        super.onDestroy()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -133,5 +152,6 @@ class MainActivity : Activity() {
         })
         setContentView(scroll)
         scroll.requestApplyInsets()
+        updateBackCallback()
     }
 }

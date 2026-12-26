@@ -261,3 +261,7 @@
 
 ## LOG-085 — 2026-12-27
 - Parent f548a5d6ffe51aea320199298d97949bd79d157f. First Foundation CI 52014736031/job160825067533 failed at two Kotlin color receiver shadowing sites; no completed Gradle tasks. Planning CI 52014735978 succeeded. Fixed both names and sample back handling, added pure copy phase/byte accounting models and 14 unit tests. Build requires 22 actual executed tests. No device storage, persistent journal or product acceptance; exact build rerun pending. No new libraries or research.
+
+## LOG-086 — 2026-12-27
+- Parent ae0face0a85cbd588b82f3e9b085856a1f4cffcf.
+Foundation CI 52015536854/job160827591647: assembleDebug and testDebugUnitTest succeeded, lintDebug failed on GestureBackNavigation at MainActivity.onBackPressed. Exact test totals/APK metadata not emitted because previous script checked them after lint. Corrected back handling: API33+ platform callback only in nested sample folder, removed on home/destroy, legacy override limited to API29–32 with method-local lint exception; global lint remains strict. Explicit manifest opt-in; no new library. Report and validate unit totals immediately after unit task. New CI pending, device navigation not_run. See https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture and https://developer.android.com/reference/android/window/OnBackInvokedCallback .

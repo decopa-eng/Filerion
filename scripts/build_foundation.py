@@ -46,6 +46,15 @@ def main():
         for task in (":app:assembleDebug",":app:testDebugUnitTest",":app:lintDebug"):
             subprocess.run(cmd+[task],env=env,stdin=subprocess.DEVNULL,check=True,timeout=420)
             print("FOUNDATION_TASK "+json.dumps({"task":task,"result":"success"}),flush=True)
+            if task == ":app:testDebugUnitTest":
+                results=list((proj/"app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
+                totals={k:0 for k in ("tests","failures","errors","skipped")}
+                for file in results:
+                    root=ET.parse(file).getroot()
+                    for k in totals: totals[k]+=int(root.attrib.get(k,"0"))
+                if totals["tests"]!=22 or any(totals[k] for k in ("failures","errors","skipped")):
+                    raise ValueError("Missing or failing Foundation tests")
+                print("FOUNDATION_UNIT_TESTS "+json.dumps(totals),flush=True)
         apks=list((proj/"app/build/outputs/apk/debug").glob("*.apk"))
         if len(apks)!=1: raise ValueError("Expected one debug APK")
         apk=apks[0]
@@ -53,13 +62,6 @@ def main():
         if "package: name='com.decopa.filerion'" not in badging or "sdkVersion:'29'" not in badging or any(line.startswith("uses-permission") for line in badging.splitlines()):
             raise ValueError("Unexpected APK identity or permissions")
         subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
-        results=list((proj/"app/build/test-results/testDebugUnitTest").glob("TEST-*.xml"))
-        totals={k:0 for k in ("tests","failures","errors","skipped")}
-        for file in results:
-            root=ET.parse(file).getroot()
-            for k in totals: totals[k]+=int(root.attrib.get(k,"0"))
-        if totals["tests"]!=22 or any(totals[k] for k in ("failures","errors","skipped")):
-            raise ValueError("Missing or failing Foundation tests")
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
