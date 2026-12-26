@@ -78,6 +78,8 @@
 | [Tests draft](quality/tests.json) | Stable TST IDs, all not run |
 | [Finding traceability](project/finding-traceability.json) | 138 findings mapped, not resolved |
 | [Architecture draft](project/architecture-draft.json) | 25 logical components and compile DAG |
+| [Synthesis validator](../scripts/validate_synthesis.mjs) | Draft registry validation and negative mutations |
+| [Synthesis validation record](quality/SYNTHESIS-VALIDATION.md) | Evidence and limitations |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "status": "draft_not_accepted",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "modules": [
@@ -224,11 +224,18 @@
     {
       "id": "app",
       "depends_on": [
+        "contracts",
         "design",
-        "navigation",
-        "explorer",
+        "resources",
+        "diagnostics",
+        "settings",
+        "policy",
+        "journal",
         "storage",
         "tasks",
+        "safecore",
+        "navigation",
+        "explorer",
         "search",
         "archives",
         "network",
@@ -239,9 +246,7 @@
         "preview",
         "tools",
         "expert",
-        "intelligence",
-        "settings",
-        "diagnostics"
+        "intelligence"
       ],
       "status": "proposed"
     }
@@ -588,6 +593,23 @@
     "Logical components, not forced Gradle modules. Compile consumer-to-dependency edges; runtime callbacks via explicit interfaces.",
     "SafeCore exclusive user-file mutation orchestrator; raw adapter mutation ports private to composition, not exported to UI, AI or schedulers.",
     "Policy owns authorization; journal owns intent not endpoint durability; resources own budgets; preview/parser and privileged bridge separate boundaries.",
-    "Composition root injects qualified provider ports; unavailable features disabled. Compatible private changes need no unrelated code edits, shared resource regressions required."
-  ]
+    "Composition root injects qualified provider ports; unavailable features disabled. Compatible private changes need no unrelated code edits, shared resource regressions required.",
+    "App composition explicitly depends on every wired runtime component. Quality is tooling only; raw adapter mutation interfaces are private injection ports, not public feature APIs. Graph alone is not implementation visibility proof."
+  ],
+  "boundaries": {
+    "mutation": {
+      "orchestrator": "safecore",
+      "raw_adapter_ports": [
+        "storage",
+        "network",
+        "cloud"
+      ],
+      "wiring": "app",
+      "access": "private_injected_only"
+    },
+    "authorization": "policy",
+    "durable_intent": "journal",
+    "resource_budget": "resources",
+    "test_only": "quality"
+  }
 }

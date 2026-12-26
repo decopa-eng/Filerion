@@ -1,0 +1,79 @@
+// Draft-only validator; no network or mutations. Node standard library.
+import {readFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+import {resolve,dirname} from "node:path";
+function validate(d){
+ const ck=(v,m)=>{if(!v)throw Error(m)},non=v=>typeof v==="string"&&!!v.trim(),list=v=>Array.isArray(v)&&v.length>0&&new Set(v).size===v.length&&v.every(non),same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&new Set(a).size===a.length&&a.every(k=>b.includes(k));
+ const idx=(rows,key,label)=>{ck(Array.isArray(rows),"shape "+label);const m=new Map();for(const x of rows){ck(x&&non(x[key])&&!m.has(x[key]),"duplicate/invalid "+label);m.set(x[key],x)}return m};
+ const Q=idx(d.requirements.requirements,"id","REQ"),T=idx(d.tests.tests,"id","TST"),F=idx(d.findings.findings,"id","FIND"),S=idx(d.sources.sources,"id","SRC"),P=idx(d.topics.topics,"id","R"),W=idx(d.packages.packages,"id","WP"),M=idx(d.architecture.modules,"id","module"),O=idx(d.architecture.ownership,"area","owner"),A=idx([...d.features.features,...d.features.core],"id","area"),X=idx(d.trace.mappings,"finding","mapping");
+ const range=(prefix,n,start=1)=>Array.from({length:n},(_,i)=>prefix+String(i+start).padStart(2,"0"));
+ ck(same([...A.keys()],[...range("FLR-",40),...range("CORE-",16)])&&same([...W.keys()],range("WP-",14,0))&&same([...P.keys()],range("R-",21)),"inventory");
+ ck(d.requirements.status==="draft_not_accepted"&&d.tests.status==="draft_not_executed"&&d.architecture.status==="draft_not_accepted"&&d.trace.status==="draft_not_resolution","draft state");
+ ck(O.size===A.size&&X.size===F.size,"coverage size");
+ for(const [id,o] of O)ck(A.has(id)&&W.has(o.phase)&&M.has(o.component)&&["MUST","SHOULD","COULD","DEFER","REJECT"].includes(o.priority),"owner "+id);
+ for(const [id,q] of Q){ck(/^REQ-\d{3,}$/.test(id),"REQ namespace");const o=O.get(q.area);ck(o&&W.has(q.phase)&&M.has(q.component)&&q.status==="proposed"&&["MUST","SHOULD","COULD","DEFER","REJECT"].includes(q.priority),"requirement shape "+id);ck(non(q.behavior)&&non(q.precondition)&&non(q.failure_policy),"requirement text "+id);ck(list(q.research)&&q.research.every(k=>P.has(k))&&Array.isArray(q.source_refs)&&q.source_refs.every(k=>S.has(k)),"source/research "+id);ck(Array.isArray(q.finding_ids)&&q.finding_ids.every(k=>F.has(k)),"finding ref "+id);
+ if(q.kind==="feature_slice")ck(!q.finding_ids.length&&q.priority===o.priority&&q.phase===o.phase&&q.component===o.component&&same(q.research,A.get(q.area).research),"feature owner "+id);else ck(["critical_fault","risk_regression","planning_regression"].includes(q.kind)&&q.finding_ids.length===1&&q.priority==="MUST","risk kind "+id);
+ const direct=q.finding_ids.length?(F.get(q.finding_ids[0]).evidence||[]):[];ck(same(q.source_refs,direct),"direct provenance "+id);
+ const exact=[...S.values()].filter(x=>x.features.includes(q.area)&&x.topics.some(k=>q.research.includes(k))).map(x=>x.id),top=[...S.values()].filter(x=>x.topics.some(k=>q.research.includes(k))).map(x=>x.id),p=q.provenance;
+ ck(p&&p.status==="context_not_qualification"&&p.direct_finding_evidence===(direct.length?"recorded_in_finding":"none_recorded")&&p.context_kind===(exact.length?"area_and_topic":"topic_only")&&list(p.context_refs)&&same(p.context_refs,exact.length?exact:top),"context provenance "+id);
+ ck(list(q.test_ids)&&q.test_ids.every(k=>T.get(k)?.req_ids.includes(id)),"forward test "+id);}
+ for(const [id,t] of T){ck(/^TST-\d{3,}$/.test(id),"TST namespace");ck(t.status==="not_run"&&Array.isArray(t.evidence)&&!t.evidence.length,"unexecuted test "+id);ck(list(t.req_ids)&&t.req_ids.every(k=>Q.get(k)?.test_ids.includes(id)&&Q.get(k).phase===t.phase&&Q.get(k).kind===t.kind),"reverse test "+id);ck(non(t.fixture)&&list(t.steps)&&non(t.expected),"test text "+id);if(t.kind==="critical_fault"){const p=t.protocol;ck(p&&p.status==="specified_not_run"&&list(p.setup)&&list(p.actions)&&list(p.assertions)&&list(p.evidence_required)&&list(p.qualification_packages)&&p.qualification_packages.every(k=>W.has(k))&&p.qualification_packages.includes("WP-11"),"critical protocol "+id)}}
+ for(const [id,f] of F){const x=X.get(id),q=x&&Q.get(x.requirement),t=x&&T.get(x.test);ck(x&&q&&t&&q.finding_ids.includes(id)&&t.req_ids.includes(q.id)&&q.test_ids.includes(t.id)&&q.research.includes(f.research)&&q.area===(f.feature||"CORE-16"),"mapping "+id);ck(x.severity===f.severity&&x.source_status===f.status&&x.disposition===(f.status==="resolved_planning"?"planning_regression":"open_pending_evidence"),"finding status "+id);ck(q.kind===(f.severity==="critical"?"critical_fault":f.status==="resolved_planning"?"planning_regression":"risk_regression"),"finding risk "+id);}
+ for(const [id] of A)ck([...Q.values()].some(q=>q.area===id&&q.kind==="feature_slice"),"uncovered area "+id);
+ for(const [id,q] of Q)if(q.finding_ids.length)ck(X.get(q.finding_ids[0])?.requirement===id,"unmapped risk "+id);
+ function dag(m,label){const done=new Set(),active=new Set();function walk(k){ck(m.has(k)&&!active.has(k),"cycle/unknown "+label+" "+k);if(done.has(k))return;active.add(k);const deps=m.get(k).depends_on;ck(Array.isArray(deps)&&new Set(deps).size===deps.length,"dependency shape "+k);for(const x of deps)walk(x);active.delete(k);done.add(k)}for(const k of m.keys())walk(k)}
+ dag(M,"module");dag(W,"work");dag(P,"research");const b=d.architecture.boundaries;
+ ck(b?.mutation?.orchestrator==="safecore"&&b.mutation.wiring==="app"&&b.mutation.access==="private_injected_only"&&same(b.mutation.raw_adapter_ports,["storage","network","cloud"])&&b.authorization==="policy"&&b.durable_intent==="journal"&&b.resource_budget==="resources"&&b.test_only==="quality","mutation boundary");
+ ck(same(M.get("app").depends_on,[...M.keys()].filter(k=>!["app","quality"].includes(k))),"composition wiring");
+ for(const [id,m] of M)if(id!=="quality")ck(!m.depends_on.includes("quality"),"runtime quality dependency");
+ for(const id of ["explorer","archives","tools","expert","vault","backup","sync"])ck(M.get(id)?.depends_on.includes("safecore"),"mutation edge "+id);
+ for(const id of ["explorer","archives","tools","expert","vault","backup","sync","intelligence","preview","search","tasks"])ck(!M.get(id)?.depends_on.some(k=>b.mutation.raw_adapter_ports.includes(k)),"raw adapter edge "+id);
+ ck(same(W.get("WP-02").depends_on,["WP-01"])&&W.get("WP-03").depends_on.includes("WP-02")&&same(W.get("WP-13").depends_on,["WP-03"])&&W.get("WP-04").depends_on.includes("WP-13"),"replan edges");
+ function anc(k,target){return W.get(k).depends_on.some(x=>x===target||anc(x,target))}for(let i=4;i<=12;i++)ck(anc("WP-"+String(i).padStart(2,"0"),"WP-13"),"gate bypass");
+ ck(W.get("WP-01").status==="accepted"&&W.get("WP-02").status==="in_progress"&&P.get("R-20").status==="in_progress"&&W.get("WP-03").status==="pending"&&W.get("WP-13").status==="pending"&&[...W.values()].filter(x=>x.status==="accepted").length===2,"draft phase gate");
+ ck(same(P.get("R-20").depends_on,[...P.keys()].filter(k=>k!=="R-20"))&&[...P.values()].filter(x=>x.status==="accepted").length===20,"research gate");
+ return {requirements:Q.size,tests:T.size,findings:F.size,areas:A.size,modules:M.size,critical:[...T.values()].filter(t=>t.kind==="critical_fault").length,context_only:[...Q.values()].filter(q=>!q.source_refs.length).length,topic_only:[...Q.values()].filter(q=>q.provenance.context_kind==="topic_only").length,product_tests_passed:0};
+}
+function negative(d){
+ const cases=[
+ ["duplicate-test","duplicate/invalid TST",x=>x.tests.tests.push({...x.tests.tests[0]})],
+ ["req-as-test-id","forward test",x=>{x.tests.tests[0].id=x.requirements.requirements[0].id}],
+ ["missing-test","forward test",x=>x.tests.tests.shift()],
+ ["broken-link","forward test",x=>{x.tests.tests[0].req_ids=["REQ-002"]}],
+ ["invented-source","source/research",x=>x.requirements.requirements[0].source_refs.push("SRC-999999")],
+ ["context-as-direct","direct provenance",x=>x.requirements.requirements[0].source_refs.push(x.requirements.requirements[0].provenance.context_refs[0])],
+ ["missing-context","context provenance",x=>{x.requirements.requirements[0].provenance.context_refs=[]}],
+ ["context-promoted","context provenance",x=>{x.requirements.requirements[0].provenance.status="verified"}],
+ ["unknown-component","requirement shape",x=>{x.requirements.requirements[0].component="ghost"}],
+ ["priority-drift","feature owner",x=>{x.requirements.requirements[0].priority="DEFER"}],
+ ["critical-downgrade","risk kind",x=>{x.requirements.requirements.find(q=>q.kind==="critical_fault").priority="COULD"}],
+ ["fabricated-pass","unexecuted test",x=>{x.tests.tests[0].status="passed"}],
+ ["fabricated-evidence","unexecuted test",x=>x.tests.tests[0].evidence.push("unverified")],
+ ["missing-protocol","critical protocol",x=>{delete x.tests.tests.find(t=>t.kind==="critical_fault").protocol}],
+ ["missing-assertion","critical protocol",x=>{x.tests.tests.find(t=>t.kind==="critical_fault").protocol.assertions=[]}],
+ ["finding-status-drift","finding status",x=>{x.trace.mappings[0].source_status="resolved_planning"}],
+ ["missing-mapping","coverage size",x=>x.trace.mappings.pop()],
+ ["module-cycle","cycle/unknown module",x=>x.architecture.modules.find(m=>m.id==="contracts").depends_on.push("app")],
+ ["runtime-quality","runtime quality dependency",x=>x.architecture.modules.find(m=>m.id==="preview").depends_on.push("quality")],
+ ["missing-wiring","composition wiring",x=>{const m=x.architecture.modules.find(m=>m.id==="app");m.depends_on=m.depends_on.filter(k=>k!=="safecore")}],
+ ["raw-mutation-edge","raw adapter edge",x=>x.architecture.modules.find(m=>m.id==="explorer").depends_on.push("storage")],
+ ["gate-bypass","replan edges",x=>{x.packages.packages.find(w=>w.id==="WP-04").depends_on=["WP-03"]}],
+ ["premature-foundation","draft phase gate",x=>{x.packages.packages.find(w=>w.id==="WP-03").status="in_progress"}],
+ ["missing-test-text","test text",x=>{x.tests.tests[0].expected=""}]
+ ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
+}
+const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
+const files={
+  "requirements": "docs/product/requirements.json",
+  "tests": "docs/quality/tests.json",
+  "trace": "docs/project/finding-traceability.json",
+  "architecture": "docs/project/architecture-draft.json",
+  "features": "docs/product/features.json",
+  "findings": "docs/project/findings.json",
+  "sources": "docs/research/sources.json",
+  "topics": "docs/research/topics.json",
+  "packages": "docs/project/work-packages.json"
+};
+const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));
+console.log(JSON.stringify(validate(data)));
+if(process.argv.includes("--self-test"))console.log(JSON.stringify(negative(data)));

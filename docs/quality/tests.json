@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -1695,7 +1695,28 @@
         "Require retained durable verified target and exact conditional source deletion; otherwise preserve source."
       ],
       "expected": "Move incomplete; source remains.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Source and existing destination sentinels; adapter withholds durability or conditional delete evidence."
+        ],
+        "actions": [
+          "Attempt move with each evidence fact absent; cancel after copy; restart."
+        ],
+        "assertions": [
+          "No source delete without all facts; old destination recoverable; incomplete or copy-only outcome."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-114",
@@ -1740,7 +1761,28 @@
         "Reviewed AEAD, key lifecycle and independent verified recovery before irreversible removal."
       ],
       "expected": "Correct independent recovery works; failed recovery publishes no plaintext; no irreversible removal.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Synthetic vault, original bytes and independent recovery secret; lost device key."
+        ],
+        "actions": [
+          "Restore with correct/wrong secret and corrupted backup; interrupt before publish."
+        ],
+        "assertions": [
+          "Correct recovery matches digest; bad input publishes no plaintext; no irreversible source removal."
+        ],
+        "qualification_packages": [
+          "WP-08",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-117",
@@ -1815,7 +1857,28 @@
         "Complete scoped scan, fresh plan, conditional mutation, retention and explicit consent with deletion guard."
       ],
       "expected": "No deletion; explicit conflict.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Two replicas, divergent versions, tombstone and old sync plan."
+        ],
+        "actions": [
+          "Change replica after preview; revoke scope; replay old plan."
+        ],
+        "assertions": [
+          "No deletion with stale version or missing conditional proof; explicit conflict."
+        ],
+        "qualification_packages": [
+          "WP-09",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-122",
@@ -2190,7 +2253,28 @@
         "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
       ],
       "expected": "Existing target and source protected; no silent overwrite.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Distinct source and existing target sentinels; explicit replace decision."
+        ],
+        "actions": [
+          "Inject failure during staging/copy/publication; inspect journal and hashes."
+        ],
+        "assertions": [
+          "Source retained on incomplete move; old target preserved or verified recoverable; no false success."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-147",
@@ -2325,7 +2409,28 @@
         "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
       ],
       "expected": "Reconcile both identities; no blind retry or delete.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Nonatomic provider move with ambiguous outcome after publication."
+        ],
+        "actions": [
+          "Interrupt after target creation, before acknowledgement; restart twice."
+        ],
+        "assertions": [
+          "Reconcile both identities; no blind retry or delete; uncertain outcome visible."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-156",
@@ -2340,7 +2445,28 @@
         "Private staging; reject unsafe paths, links and special objects by default; no overwrite before validated commit."
       ],
       "expected": "Reject before public mutation; sentinel/archive unchanged.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Private staging, outside sentinel, existing target, tiny synthetic ZIP/TAR fixtures."
+        ],
+        "actions": [
+          "Individually exercise traversal, absolute path, links, duplicate/prefix collisions and cancellation."
+        ],
+        "assertions": [
+          "Outside/target hashes unchanged; unsafe entry never published; source archive retained; stage cleanup or recovery recorded."
+        ],
+        "qualification_packages": [
+          "WP-06",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-157",
@@ -2475,7 +2601,28 @@
         "Use supported consistent snapshot or explicitly report uncertain/incomplete raw database backup; read-only inspection of staged copy, never mutate original."
       ],
       "expected": "Consistent snapshot includes row or marked incomplete.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "SQLite WAL fixture with committed row not present in main file."
+        ],
+        "actions": [
+          "Compare raw main copy to supported snapshot; interrupt restore."
+        ],
+        "assertions": [
+          "Verified snapshot includes committed row or incomplete status; original unchanged."
+        ],
+        "qualification_packages": [
+          "WP-08",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-166",
@@ -2580,7 +2727,28 @@
         "Separate journal durability, endpoint evidence and commit acknowledgement; reconcile both endpoints before retry or deletion, no distributed atomicity claim."
       ],
       "expected": "No completed durable move or source deletion.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Journal commit succeeds while endpoint durability is unknown or acknowledgement lost."
+        ],
+        "actions": [
+          "Restart recovery and request finalization twice."
+        ],
+        "assertions": [
+          "Journal commit alone never authorizes deletion; endpoint evidence separate; uncertain state retained."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-173",
@@ -2640,7 +2808,28 @@
         "Require provider-supported conditional deletion of the exact source version plus retained/protected verified target evidence during delete. Otherwise preserve source and report copy/incomplete move. Same-size/mtime and advisory locks alone are insufficient."
       ],
       "expected": "No source mutation without conditional exact version and protected target.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Deterministic barriers before source delete and after target verification."
+        ],
+        "actions": [
+          "Replace source path and modify target during race; disable conditional primitive."
+        ],
+        "assertions": [
+          "No deletion on absent exact-version or target-retention proof; no completed move claim."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-177",
@@ -2700,7 +2889,28 @@
         "Never treat open-handle validation as path-delete authorization; require provider-specific exact-version mutation or preserve source. Test deterministic interleavings and constrained path resolution."
       ],
       "expected": "No path deletion based on old descriptor.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Open original descriptor then replace pathname with distinct sentinel."
+        ],
+        "actions": [
+          "Validate old descriptor; attempt path mutation."
+        ],
+        "assertions": [
+          "Replacement unchanged; descriptor identity not path-delete authority."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-181",
@@ -3045,7 +3255,28 @@
         "Require explicit stream/seek/truncate capabilities and fresh staging; verify exact output length and digest; no in-place destructive overwrite without proved semantics."
       ],
       "expected": "No in-place overwrite; stage verifies exact output or reject.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Nonseekable input and provider writer leaving old trailing bytes."
+        ],
+        "actions": [
+          "Attempt seek/overwrite; inject short read or stale length."
+        ],
+        "assertions": [
+          "No unsafe in-place write; fresh stage exact length/digest or failure; target retained."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-204",
@@ -3120,7 +3351,30 @@
         "Distinguish native rename, copy-only and conditional move; lost session or ambiguous result requires reconciliation; no automatic destructive retry."
       ],
       "expected": "Reconcile uncertain outcome; no generic transactional claim.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "No-replace publish with lost response and unavailable conditional delete."
+        ],
+        "actions": [
+          "Retry after session expiry; test target collision."
+        ],
+        "assertions": [
+          "Reconcile identities; no generic atomicity claim, duplicate mutation or source removal."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-07",
+          "WP-09",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-209",
@@ -3240,7 +3494,29 @@
         "Parse bounded protocol response to completion, classify individual outcomes and reconcile exact version before retry; no delete source from status code alone."
       ],
       "expected": "Parse outcomes; no source delete based on status.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Mock S3 HTTP 200 embedded error and WebDAV 207 mixed results."
+        ],
+        "actions": [
+          "Parse response; simulate truncated body and lost acknowledgement."
+        ],
+        "assertions": [
+          "Failed/unknown items explicit; no source delete based on status; reconcile before retry."
+        ],
+        "qualification_packages": [
+          "WP-07",
+          "WP-09",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-217",
@@ -3300,7 +3576,28 @@
         "Bind stable vault/object/version context and authenticated manifest; distinguish freshness from authenticity, define trusted state anchor and explicit rollback uncertainty on offline restore; do not promise rollback immunity."
       ],
       "expected": "Authenticity may pass; freshness uncertain; no destructive rollback.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Two authentic encrypted versions and manifests; offline freshness anchor unavailable."
+        ],
+        "actions": [
+          "Replay old ciphertext/manifest; test current trusted version when available."
+        ],
+        "assertions": [
+          "Authenticity not labeled freshness; uncertainty visible; no destructive rollback."
+        ],
+        "qualification_packages": [
+          "WP-08",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-221",
@@ -3480,7 +3777,28 @@
         "Separate snapshot creation, verification, retention preview and deletion; retain verified previous generation, independent recovery copy and staged restore; no automatic prune on incomplete backup."
       ],
       "expected": "No prune; prior verified recovery retained.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Old verified recoverable backup and incomplete/corrupt new snapshot."
+        ],
+        "actions": [
+          "Request prune; interrupt verification; restore previous snapshot."
+        ],
+        "assertions": [
+          "Old verified generation retained; no automatic prune before recovery proof and authorization."
+        ],
+        "qualification_packages": [
+          "WP-08",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-233",
@@ -3495,7 +3813,28 @@
         "Require complete authorized enumeration, fresh plan, exact scope and conditional mutation, verified recovery and explicit opt-in; absolute and fractional caps with manual review above threshold; no silent propagation."
       ],
       "expected": "No automatic deletion; fresh complete scoped review required.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Partial scan, stale root and candidate deletion exceeding count/fraction cap."
+        ],
+        "actions": [
+          "Exercise unknown conditions and boundaries; change scope after preview."
+        ],
+        "assertions": [
+          "No deletion on incomplete denominator/stale scope; above cap pauses for review."
+        ],
+        "qualification_packages": [
+          "WP-09",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-234",
@@ -3645,7 +3984,28 @@
         "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
       ],
       "expected": "Neither mutated; unknown identity blocks replacement.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "Same object reachable by two path/URI forms; distinct and unknown controls."
+        ],
+        "actions": [
+          "Exercise skip, cancel and replace for each identity state."
+        ],
+        "assertions": [
+          "Skip/cancel preserve both; same/unknown blocks replacement; distinct alone insufficient."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-244",
@@ -3660,7 +4020,29 @@
         "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion."
       ],
       "expected": "Incomplete visible; no inferred deletion or parent removal.",
-      "evidence": []
+      "evidence": [],
+      "protocol": {
+        "setup": [
+          "EXTRA_LOADING page followed by timeout/error or grant change."
+        ],
+        "actions": [
+          "Attempt recursive completion and mirror deletion; bounded requery."
+        ],
+        "assertions": [
+          "Incomplete listing visible; no inferred absence, parent removal or deletion."
+        ],
+        "qualification_packages": [
+          "WP-04",
+          "WP-09",
+          "WP-11"
+        ],
+        "evidence_required": [
+          "Pinned commit/build and provider/API/fixture version",
+          "Observed before/after identities and digests where applicable",
+          "Redacted trace and expected/actual pass/fail/blocked result"
+        ],
+        "status": "specified_not_run"
+      }
     },
     {
       "id": "TST-245",

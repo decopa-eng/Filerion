@@ -84,3 +84,6 @@
 
 ## LOG-026 — 2026-12-26
 - Parent 818d0d88d4b8049cc6de82cff134c44fb37bc50b. First two drafts rejected by test-ID reference assertion; fixed TST ID field mistakenly set to REQ ID. Regenerated and checked reference categories before publication. Draft rev 2.0: 250 requirements/tests, 138 finding links, 18 critical fault specs, 56 areas, 25 logical components. All tests not_run, no finding status changed, no app code. Atomic fixture refinement, actual toolchain and full-checkout validation open. Canonical rev 1.2 and both replans retained.
+
+## LOG-027 — 2026-12-26
+- Parent 2674364ed9de30ee04a1da15a0691e94aeef18f4. Classified 143 missing direct evidence records without inventing proof; contextual links for all 250. Refined 18 critical protocols, corrected composition wiring and private mutation boundary. Persistent validator and 24 negative mutations executed twice against nine full proposed registries. No Node/Python exact checkout or Android build; all tests not_run, both replans retained. First combined connector attempt exceeded tool-call limit; publication separated from validation.
