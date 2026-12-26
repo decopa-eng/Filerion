@@ -1,0 +1,47 @@
+package com.decopa.filerion.core
+
+/** A display name is never an object locator. Unknown metadata remains null. */
+data class DirectoryEntry(
+    val documentId: String,
+    val displayName: String,
+    val mimeType: String?,
+    val sizeBytes: Long?,
+    val modifiedMillis: Long?
+) {
+    init {
+        require(documentId.isNotBlank() && documentId.length <= 4096)
+        require(displayName.isNotEmpty() && displayName.length <= 4096)
+        require(mimeType == null || (mimeType.isNotBlank() && mimeType.length <= 256))
+        require(sizeBytes == null || sizeBytes >= 0)
+        require(modifiedMillis == null || modifiedMillis >= 0)
+    }
+    val isDirectory: Boolean get() = mimeType == "vnd.android.document/directory"
+}
+
+enum class ListingFailure { DENIED, CANCELLED, UNAVAILABLE, INVALID_PROVIDER_DATA }
+
+sealed interface DirectoryResult {
+    data class Entries(val entries: List<DirectoryEntry>, val complete: Boolean) : DirectoryResult
+    data class Failure(val reason: ListingFailure) : DirectoryResult
+}
+
+/** Bounded root-only enumeration. Extra rows establish partial coverage; duplicates fail closed. */
+object DirectoryListing {
+    const val MAX_ENTRIES = 512
+    fun collect(rows: Sequence<DirectoryEntry>, limit: Int = MAX_ENTRIES,
+                cancelled: () -> Boolean = { false }): DirectoryResult {
+        require(limit in 1..MAX_ENTRIES)
+        val items = ArrayList<DirectoryEntry>(limit)
+        val seen = HashSet<String>()
+        val iterator = rows.iterator()
+        while (true) {
+            if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
+            if (!iterator.hasNext()) return DirectoryResult.Entries(items.toList(), true)
+            if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
+            val row = iterator.next()
+            if (!seen.add(row.documentId)) return DirectoryResult.Failure(ListingFailure.INVALID_PROVIDER_DATA)
+            if (items.size == limit) return DirectoryResult.Entries(items.toList(), false)
+            items.add(row)
+        }
+    }
+}

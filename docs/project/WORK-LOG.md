@@ -272,3 +272,6 @@ Foundation CI 52016382903/job160830289463 succeeded: debug build, 22/22 host JVM
 
 ## LOG-088 — 2026-12-27
 - Parent 875e5cddb2d321b95f4df293d0d896347bddfdb0. Foundation CI 52017265260/job160833112146 passed 30/30 host tests, strict lint, debug APK signature and zero permissions; planning CI 52017265238 passed 49 negative cases. Record exact evidence. Bounded WP-03 accepted and separate G9/WP-13 same-agent review accepted, plan rev 3.0; no critical WP-03 requirements, all 18 downstream critical findings remain open. Preserve all 455 product tests not_run and dependency/license/release controls. WP-04 next read-only provider, then safe mutation qualification. No WP-04 code in this commit. Transition validator updated, exact CI pending.
+
+## LOG-089 — 2026-12-27
+- Parent 5c59144c6845f718f6118e725a0b4a3c05aae36e. Rev 3.0 transition planning CI 52018258950 completed successfully. Start WP-04; original DirectoryListing contract and SafRootReader adapter, root-only, 512 entries plus bounded lookahead, explicit partial/cancel/denied/error, transient read authorization, no mutation or UI invocation. Nine host tests authored; 39 total expected. Actual new build and device checks pending. No new dependencies, permission manifest changes or product test promotion.

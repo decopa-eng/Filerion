@@ -1,0 +1,79 @@
+package com.decopa.filerion.storage
+
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.CancellationSignal
+import android.os.OperationCanceledException
+import android.os.Process
+import android.provider.DocumentsContract
+import com.decopa.filerion.core.DirectoryEntry
+import com.decopa.filerion.core.DirectoryListing
+import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.ListingFailure
+
+/**
+ * Read-only root listing for a tree URI returned by the system picker.
+ * No persistence of grants, recursive traversal, mutation, path guessing or broad permissions.
+ * Call off the main thread. Provider data and Android URI grants remain authoritative.
+ */
+class SafRootReader(private val context: Context) {
+    private val columns = arrayOf(
+        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+        DocumentsContract.Document.COLUMN_MIME_TYPE,
+        DocumentsContract.Document.COLUMN_SIZE,
+        DocumentsContract.Document.COLUMN_LAST_MODIFIED
+    )
+
+    private fun hasRead(uri: Uri): Boolean =
+        context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
+            Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+
+    fun list(tree: Uri, cancellation: CancellationSignal = CancellationSignal()): DirectoryResult {
+        fun failure(reason: ListingFailure) = DirectoryResult.Failure(reason)
+        try {
+            if (tree.scheme != "content" || !DocumentsContract.isTreeUri(tree)) {
+                return failure(ListingFailure.INVALID_PROVIDER_DATA)
+            }
+            if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
+            if (!hasRead(tree)) return failure(ListingFailure.DENIED)
+            val root = DocumentsContract.getTreeDocumentId(tree)
+            if (root.isBlank() || root.length > 4096) return failure(ListingFailure.INVALID_PROVIDER_DATA)
+            val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, root)
+            val cursor = context.contentResolver.query(children, columns, null, null, null, cancellation)
+                ?: return failure(ListingFailure.UNAVAILABLE)
+            val result = cursor.use { c ->
+                val id = c.getColumnIndexOrThrow(columns[0])
+                val name = c.getColumnIndexOrThrow(columns[1])
+                val mime = c.getColumnIndex(columns[2])
+                val size = c.getColumnIndex(columns[3])
+                val modified = c.getColumnIndex(columns[4])
+                val rows = sequence {
+                    while (!cancellation.isCanceled && c.moveToNext()) {
+                        val itemId = c.getString(id) ?: throw IllegalArgumentException("Missing identity")
+                        val label = c.getString(name) ?: throw IllegalArgumentException("Missing display name")
+                        if (itemId == root) throw IllegalArgumentException("Root returned as child")
+                        yield(DirectoryEntry(itemId, label,
+                            if (mime < 0 || c.isNull(mime)) null else c.getString(mime),
+                            if (size < 0 || c.isNull(size)) null else c.getLong(size).takeIf { it >= 0 },
+                            if (modified < 0 || c.isNull(modified)) null else c.getLong(modified).takeIf { it >= 0 }))
+                    }
+                }
+                DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })
+            }
+            if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
+            if (!hasRead(tree)) return failure(ListingFailure.DENIED)
+            return result
+        } catch (_: OperationCanceledException) {
+            return failure(ListingFailure.CANCELLED)
+        } catch (_: SecurityException) {
+            return failure(ListingFailure.DENIED)
+        } catch (_: IllegalArgumentException) {
+            return failure(ListingFailure.INVALID_PROVIDER_DATA)
+        } catch (_: RuntimeException) {
+            return failure(ListingFailure.UNAVAILABLE)
+        }
+    }
+}

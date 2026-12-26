@@ -168,3 +168,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [First successful Foundation build](quality/FOUNDATION-BUILD-52016382903.json) — exact debug APK and 22 executed host unit tests.
 
 - [Foundation 30-test evidence](quality/FOUNDATION-BUILD-52017265260.json)
+
+- [WP-04 execution](project/UNIVERSALFS-EXECUTION.md) — read-only provider increment.

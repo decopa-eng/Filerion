@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "packages": [
     {
       "id": "WP-00",
@@ -58,10 +58,11 @@
       "id": "WP-04",
       "title": "UniversalFS + SafeCore",
       "exit": "Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-13"
-      ]
+      ],
+      "start_record": "docs/project/UNIVERSALFS-EXECUTION.md"
     },
     {
       "id": "WP-05",
