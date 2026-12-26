@@ -1,5 +1,5 @@
 {
-  "revision": 21,
+  "revision": 22,
   "findings": [
     {
       "id": "FIND-001",
@@ -1500,6 +1500,78 @@
         "SRC-278",
         "SRC-279",
         "SRC-034"
+      ]
+    },
+    {
+      "id": "FIND-120",
+      "description": "Retention pruning can remove the only recoverable version; sync history is not independent backup.",
+      "severity": "critical",
+      "feature": "FLR-36",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Separate snapshot creation, verification, retention preview and deletion; retain verified previous generation, independent recovery copy and staged restore; no automatic prune on incomplete backup.",
+      "evidence": [
+        "SRC-076",
+        "SRC-077",
+        "SRC-286"
+      ]
+    },
+    {
+      "id": "FIND-121",
+      "description": "Mass deletion limits cannot be evaluated from partial listing or stale scope.",
+      "severity": "critical",
+      "feature": "FLR-37",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Require complete authorized enumeration, fresh plan, exact scope and conditional mutation, verified recovery and explicit opt-in; absolute and fractional caps with manual review above threshold; no silent propagation.",
+      "evidence": [
+        "SRC-192",
+        "SRC-247",
+        "SRC-295"
+      ]
+    },
+    {
+      "id": "FIND-122",
+      "description": "Periodic scheduling and unique work do not guarantee precise time or exactly-once mutation.",
+      "severity": "high",
+      "feature": "FLR-38",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Persist scoped run identity, rules version, constraints, missed-run and DST policy; revalidate at execution; bounded retries and no auto destructive replay.",
+      "evidence": [
+        "SRC-287",
+        "SRC-288",
+        "SRC-038"
+      ]
+    },
+    {
+      "id": "FIND-123",
+      "description": "Performance metrics measured under different states or definitions cannot support valid comparisons.",
+      "severity": "high",
+      "feature": "FLR-27",
+      "research": "R-15",
+      "status": "open",
+      "resolution": "Standardize physical device, build, compilation, thermal, workload and sampling; report PSS/RSS/USS/swap and CPU denominator, readiness and frame deadlines; retain failures and raw samples.",
+      "evidence": [
+        "SRC-109",
+        "SRC-289",
+        "SRC-290",
+        "SRC-291",
+        "SRC-292",
+        "SRC-295"
+      ]
+    },
+    {
+      "id": "FIND-124",
+      "description": "Download size, installed footprint and native alignment are different acceptance criteria.",
+      "severity": "medium",
+      "feature": "CORE-16",
+      "research": "R-15",
+      "status": "open",
+      "resolution": "Measure signed APK per ABI, device-target compressed download, full bundle and installed data separately; check all native transitive libraries and 4/16 KiB runtime.",
+      "evidence": [
+        "SRC-011",
+        "SRC-276"
       ]
     }
   ]

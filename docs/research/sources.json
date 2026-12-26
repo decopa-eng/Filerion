@@ -1,5 +1,5 @@
 {
-  "revision": 20,
+  "revision": 21,
   "sources": [
     {
       "id": "SRC-001",
@@ -164,11 +164,14 @@
       "type": "primary-documentation",
       "status": "initial_read",
       "evidence_level": "E1",
-      "finding": "Native direct and transitive libraries require page-size compatibility.",
+      "finding": "Native direct and transitive libraries require page-size compatibility. Check ELF and APK ZIP alignment for every resolved native library and runtime on 16 KiB devices.",
       "topics": [
-        "R-21"
+        "R-21",
+        "R-15"
       ],
-      "features": [],
+      "features": [
+        "CORE-16"
+      ],
       "checked": "2026-12-26",
       "limitation": "Documentation preliminary; exact version and runtime validation pending."
     },
@@ -1412,7 +1415,7 @@
       "type": "documentation",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "Versioning handles remote-origin changes under configured retention, not universal backup.",
+      "finding": "Versioning handles remote-origin changes under configured retention, not universal backup. Versioned v2.0.4 manual search confirms local changes do not archive their own old versions.",
       "topics": [
         "R-03",
         "R-13"
@@ -5283,13 +5286,15 @@
       "type": "documentation",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "APK sets generated from app bundles can include configuration-specific splits; AAB not installable APK.",
+      "finding": "APK sets generated from app bundles can include configuration-specific splits; AAB not installable APK. get-size total estimates compressed installable download size, not universal APK or installed bytes.",
       "topics": [
         "R-12",
-        "R-21"
+        "R-21",
+        "R-15"
       ],
       "features": [
-        "FLR-35"
+        "FLR-35",
+        "CORE-16"
       ],
       "checked": "2026-12-26",
       "revision": null,
@@ -5459,6 +5464,193 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Host synthetic SQLite only, no Android driver or malicious input, not a sandbox certification."
+    },
+    {
+      "id": "SRC-286",
+      "url": "https://restic.readthedocs.io/en/latest/060_forget.html?highlight=keep-within",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Development manual 0.19.1-dev distinguishes forgetting references and pruning data; check after prune; not stable release evidence.",
+      "topics": [
+        "R-13"
+      ],
+      "features": [
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-287",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/getting-started/define-work?authuser=11",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Periodic work minimum interval 15 minutes, constraint-dependent delay or skip; not exact scheduling.",
+      "topics": [
+        "R-13",
+        "R-15"
+      ],
+      "features": [
+        "FLR-38",
+        "CORE-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-288",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/manage-work?authuser=96",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Unique work and replacement policies are scheduler mechanisms, not remote operation idempotency.",
+      "topics": [
+        "R-13"
+      ],
+      "features": [
+        "FLR-38",
+        "CORE-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-289",
+      "url": "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics?authuser=211",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Startup and frame timing metrics distinguish first frame, full draw and CPU frame duration; record actual readiness and refresh deadlines.",
+      "topics": [
+        "R-15"
+      ],
+      "features": [
+        "FLR-27",
+        "CORE-07",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-290",
+      "url": "https://developer.android.com/topic/performance/memory-overview/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "PSS apportions shared pages; heap size is not whole-process memory.",
+      "topics": [
+        "R-15"
+      ],
+      "features": [
+        "FLR-27",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-291",
+      "url": "https://developer.android.com/topic/performance/memory/guide/concepts?authuser=86",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "PSS changes with page sharing and collection can itself cause jank; report RSS/USS and swap alongside controlled PSS samples; no arbitrary cross-device PSS comparison.",
+      "topics": [
+        "R-15"
+      ],
+      "features": [
+        "FLR-27",
+        "CORE-07",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-292",
+      "url": "https://developer.android.com/reference/android/os/PowerManager?authuser=1",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Thermal headroom/status are device-dependent and may be unavailable; do not equate numeric headroom to universal temperature.",
+      "topics": [
+        "R-15"
+      ],
+      "features": [
+        "CORE-07",
+        "CORE-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation search excerpt; no product/runtime verification."
+    },
+    {
+      "id": "SRC-293",
+      "url": "https://github.com/restic/restic/blob/c1812b9fb6f13c8ca8ba9edc47af12fb32da57ca/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "BSD-2-Clause pinned root text; architectural reference only, exact artifact and transitives not cleared.",
+      "topics": [
+        "R-13",
+        "R-17"
+      ],
+      "features": [
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": "c1812b9fb6f13c8ca8ba9edc47af12fb32da57ca",
+      "blob_sha": "29b2ee55a92ff2c5516d7b916224c85fa7e9139a",
+      "limitation": "Pinned root license only; no code adoption or binary clearance."
+    },
+    {
+      "id": "SRC-294",
+      "url": "https://github.com/syncthing/syncthing/blob/738262989860d2d51c46edaff31aa700831704db/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "MPL-2.0 pinned root text; file-level obligations and transitives not cleared, architectural reference only.",
+      "topics": [
+        "R-13",
+        "R-17"
+      ],
+      "features": [
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": "738262989860d2d51c46edaff31aa700831704db",
+      "blob_sha": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+      "limitation": "Pinned root license only; no code adoption or binary clearance."
+    },
+    {
+      "id": "SRC-295",
+      "url": "docs/research/experiments/SYNC-METRIC-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "Deletion gate 128 Boolean, 7 unknown and 8 threshold cases; 7 percentile arithmetic checks, twice identical.",
+      "topics": [
+        "R-13",
+        "R-15",
+        "R-16"
+      ],
+      "features": [
+        "FLR-37",
+        "FLR-38",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Synthetic model only; seven facts assumed, not obtained from providers; illustrative thresholds, no filesystem mutation or benchmark."
     }
   ]
 }

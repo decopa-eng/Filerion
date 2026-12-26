@@ -27,3 +27,6 @@ See [R-14 closure](closures/R-14.md), [contrast probe](experiments/PALETTE-CONTR
 
 ## R-11/R-12 discovery exits
 SRC-269..285, FIND-114..119, [preview/developer matrix](PREVIEW-DEVELOPER-MATRIX.md), [SQLite probe](experiments/READONLY-DB-PROBE.md). Research accepted only; R-11/R-12 implementation and exact dependencies remain open.
+
+## R-13/R-15 discovery exits
+SRC-286..295, FIND-120..124; [backup contract](BACKUP-SYNC-AUTOMATION-CONTRACT.md), [performance contract](PERFORMANCE-MEASUREMENT-CONTRACT.md), [host model](experiments/SYNC-METRIC-PROBE.md). Research only, runtime and exact toolchain open.

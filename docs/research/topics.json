@@ -1,5 +1,5 @@
 {
-  "revision": 20,
+  "revision": 21,
   "topics": [
     {
       "id": "R-01",
@@ -524,7 +524,7 @@
       "id": "R-13",
       "title": "Backup, sync and automation",
       "scope": "Snapshot consistency, manifests, incremental restore, version retention, conflict/tombstone policies, deletion guards, clock skew, deterministic rules, task quotas",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-029",
         "SRC-069",
@@ -550,11 +550,18 @@
         "SRC-194",
         "SRC-239",
         "SRC-241",
-        "SRC-247"
+        "SRC-247",
+        "SRC-286",
+        "SRC-287",
+        "SRC-288",
+        "SRC-293",
+        "SRC-294",
+        "SRC-295"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-13.md",
+      "closure_record": "docs/research/closures/R-13.md"
     },
     {
       "id": "R-14",
@@ -599,7 +606,7 @@
       "id": "R-15",
       "title": "Performance and power",
       "scope": "Baseline Profiles, Macrobenchmark/Microbenchmark, physical device tiers, PSS/CPU/thermal/I/O/battery, paging, bounded concurrency, APK per ABI and full bundle size, 16 KiB native",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-022",
         "SRC-036",
@@ -623,11 +630,20 @@
         "SRC-242",
         "SRC-252",
         "SRC-269",
-        "SRC-270"
+        "SRC-270",
+        "SRC-011",
+        "SRC-276",
+        "SRC-287",
+        "SRC-289",
+        "SRC-290",
+        "SRC-291",
+        "SRC-292",
+        "SRC-295"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-15.md",
+      "closure_record": "docs/research/closures/R-15.md"
     },
     {
       "id": "R-16",
@@ -703,7 +719,8 @@
         "SRC-275",
         "SRC-280",
         "SRC-281",
-        "SRC-285"
+        "SRC-285",
+        "SRC-295"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -771,7 +788,9 @@
         "SRC-267",
         "SRC-282",
         "SRC-283",
-        "SRC-284"
+        "SRC-284",
+        "SRC-293",
+        "SRC-294"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
