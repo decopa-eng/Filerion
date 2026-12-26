@@ -55,7 +55,9 @@ def main():
         if row["status"] in {"accepted", "in_progress"}:
             require(all(packages[dep]["status"] == "accepted" for dep in row["depends_on"]), f"Unaccepted prerequisite: {key}")
     feature_data = json.loads((ROOT / "docs/product/features.json").read_text(encoding="utf-8"))
-    features = {row["id"] for row in feature_data["features"] + feature_data["core"]}
+    feature_rows = feature_data["features"] + feature_data["core"]
+    features = {row["id"] for row in feature_rows}
+    require(len(features) == len(feature_rows), "Duplicate feature IDs")
     for row in data["src"].values():
         require(set(row["topics"]) <= data["r"].keys(), row["id"])
         require(set(row["features"]) <= features, f"Unknown source feature: {row['id']}")
@@ -79,10 +81,29 @@ def main():
         if row["adopted"]:
             fields = json.loads((ROOT / FILES["dep"][0]).read_text(encoding="utf-8"))["adoption_required_fields"]
             require(all(row.get(k) is not None and row.get(k) != "" for k in fields), f"Incomplete adoption: {row['id']}")
-    require(set(data["r"]["R-20"]["depends_on"]) == data["r"].keys() - {"R-20"}, "R-20 must follow every discovery topic")
+    research = data["r"]
+    discovery = set(research) - {"R-20"}
+    require(set(research["R-20"]["depends_on"]) == discovery, "R-20 must follow every discovery topic")
+    for key, row in research.items():
+        if row["status"] in {"accepted", "in_progress"}:
+            require(all(research[dep]["status"] == "accepted" for dep in row["depends_on"]), f"Unaccepted research prerequisite: {key}")
+        if row["status"] == "accepted":
+            require(bool(row["evidence"]), f"Accepted research has no evidence: {key}")
+            closure = row.get("closure_record")
+            require(isinstance(closure, str) and bool(closure), f"Missing closure record: {key}")
+            closure_path = (ROOT / closure).resolve()
+            require(closure_path.is_relative_to(ROOT) and closure_path.is_file(), f"Invalid closure record: {key}")
+    if packages["WP-01"]["status"] == "accepted":
+        require(all(research[key]["status"] == "accepted" for key in discovery), "WP-01 accepted before discovery closure")
+    if research["R-20"]["status"] in {"accepted", "in_progress"}:
+        require(packages["WP-01"]["status"] == "accepted", "R-20 started before WP-01 acceptance")
+    if packages["WP-02"]["status"] == "accepted":
+        require(research["R-20"]["status"] == "accepted", "WP-02 accepted before R-20 closure")
     state = (ROOT / "PROJECT-STATE.md").read_text(encoding="utf-8")
     require(f"{len(data['src'])} sources" in state, "Stale source count in PROJECT-STATE")
     require(f"{len(data['find'])} findings" in state, "Stale finding count in PROJECT-STATE")
+    accepted = sum(research[key]["status"] == "accepted" for key in discovery)
+    require(f"{accepted}/{len(discovery)} discovery topics accepted" in state, "Stale discovery acceptance count")
     print("Planning registries valid:", {name: len(rows) for name, rows in data.items()})
 
 if __name__ == "__main__":

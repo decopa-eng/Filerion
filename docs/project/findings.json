@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "findings": [
     {
       "id": "FIND-001",
@@ -35,7 +35,12 @@
       "feature": "FLR-17",
       "research": "R-09",
       "status": "open",
-      "resolution": "Proposed requirement; research and acceptance evidence needed."
+      "resolution": "Proposed requirement; research and acceptance evidence needed.",
+      "evidence": [
+        "SRC-118",
+        "SRC-119",
+        "SRC-125"
+      ]
     },
     {
       "id": "FIND-005",
@@ -244,7 +249,10 @@
       "feature": "FLR-04",
       "research": "R-01",
       "status": "open",
-      "resolution": "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039."
+      "resolution": "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039.",
+      "evidence": [
+        "SRC-124"
+      ]
     },
     {
       "id": "FIND-029",
@@ -279,7 +287,11 @@
       "feature": "FLR-17",
       "research": "R-09",
       "status": "open",
-      "resolution": "Portable authenticated backup and verified restore before irreversible removal; SRC-046."
+      "resolution": "Portable authenticated backup and verified restore before irreversible removal; SRC-046.",
+      "evidence": [
+        "SRC-119",
+        "SRC-120"
+      ]
     },
     {
       "id": "FIND-033",
@@ -615,6 +627,68 @@
       "evidence": [
         "SRC-116",
         "SRC-117"
+      ]
+    },
+    {
+      "id": "FIND-059",
+      "description": "App-private data can be included in OS backup or device migration; restored operational state may be stale.",
+      "severity": "high",
+      "feature": "FLR-20",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Explicit cloud and device-transfer exclusion of credentials, vault keys/caches, indexes and operation journals; restore only approved settings with schema validation and no auto-resume.",
+      "evidence": [
+        "SRC-120",
+        "SRC-121",
+        "SRC-126"
+      ]
+    },
+    {
+      "id": "FIND-060",
+      "description": "A successful journal transaction does not establish durability of an unrelated file or remote mutation.",
+      "severity": "critical",
+      "feature": "FLR-22",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Separate journal durability, endpoint evidence and commit acknowledgement; reconcile both endpoints before retry or deletion, no distributed atomicity claim.",
+      "evidence": [
+        "SRC-122"
+      ]
+    },
+    {
+      "id": "FIND-061",
+      "description": "EOF and successful close do not universally establish provider stream success.",
+      "severity": "high",
+      "feature": "FLR-03",
+      "research": "R-05",
+      "status": "open",
+      "resolution": "Check reliable descriptor error when supported; treat unsupported evidence as unknown, require provider-specific completion and content validation; preserve source.",
+      "evidence": [
+        "SRC-123"
+      ]
+    },
+    {
+      "id": "FIND-062",
+      "description": "Research and synthesis gate enforcement lacked cross-register status checks.",
+      "severity": "high",
+      "feature": null,
+      "research": "R-16",
+      "status": "open",
+      "resolution": "Add explicit acceptance guard and require topic closure artifacts; test invalid transitions and retain execution limitations.",
+      "evidence": []
+    },
+    {
+      "id": "FIND-063",
+      "description": "Hardware-backed key storage is conditional and does not protect authorized key use from a compromised process.",
+      "severity": "high",
+      "feature": "FLR-17",
+      "research": "R-09",
+      "status": "open",
+      "resolution": "Report actual security level, constrain authorization and plaintext exposure; evaluate StrongBox resource cost and explicit fallback policy.",
+      "evidence": [
+        "SRC-118",
+        "SRC-119",
+        "SRC-126"
       ]
     }
   ]

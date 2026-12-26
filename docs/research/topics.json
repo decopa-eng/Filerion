@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "topics": [
     {
       "id": "R-01",
@@ -32,7 +32,8 @@
         "SRC-061",
         "SRC-062",
         "SRC-063",
-        "SRC-117"
+        "SRC-117",
+        "SRC-124"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -138,7 +139,8 @@
         "SRC-087",
         "SRC-088",
         "SRC-100",
-        "SRC-116"
+        "SRC-116",
+        "SRC-123"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -175,7 +177,10 @@
         "SRC-096",
         "SRC-097",
         "SRC-113",
-        "SRC-114"
+        "SRC-114",
+        "SRC-122",
+        "SRC-123",
+        "SRC-124"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -251,11 +256,17 @@
         "SRC-046",
         "SRC-077",
         "SRC-093",
-        "SRC-099"
+        "SRC-099",
+        "SRC-118",
+        "SRC-119",
+        "SRC-120",
+        "SRC-121",
+        "SRC-125",
+        "SRC-126"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-06-R-08-ARCHIVE-REMOTE.md"
+      "review_record": "docs/research/R-09-R-16-SECURITY-RECOVERY.md"
     },
     {
       "id": "R-10",
@@ -330,7 +341,9 @@
         "SRC-098",
         "SRC-102",
         "SRC-113",
-        "SRC-114"
+        "SRC-114",
+        "SRC-120",
+        "SRC-122"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -376,7 +389,8 @@
         "SRC-109",
         "SRC-110",
         "SRC-111",
-        "SRC-112"
+        "SRC-112",
+        "SRC-124"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -399,11 +413,19 @@
         "SRC-100",
         "SRC-104",
         "SRC-108",
-        "SRC-115"
+        "SRC-115",
+        "SRC-118",
+        "SRC-119",
+        "SRC-120",
+        "SRC-121",
+        "SRC-122",
+        "SRC-123",
+        "SRC-125",
+        "SRC-126"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-06-R-08-ARCHIVE-REMOTE.md"
+      "review_record": "docs/research/R-09-R-16-SECURITY-RECOVERY.md"
     },
     {
       "id": "R-17",
@@ -441,7 +463,8 @@
         "SRC-027",
         "SRC-028",
         "SRC-116",
-        "SRC-117"
+        "SRC-117",
+        "SRC-120"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

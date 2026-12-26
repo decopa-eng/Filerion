@@ -13,9 +13,13 @@
 | [Research topics](research/topics.json) | R-01..21 backlog; R-20 synthesis last |
 | [R-01 Android platform](research/R-01-ANDROID-PLATFORM.md) | First evidence pass, limitations and tests |
 | [R-02 competitor discovery](research/R-02-COMPETITORS.md) | First matrix, pinned candidates and gaps |
+| [R-03 desktop and adjacent tools](research/R-03-DESKTOP-TOOLS.md) | Desktop comparison and transfer patterns |
+| [R-04/R-05 provider safety](research/R-04-R-05-PROVIDER-SAFETY.md) | Provider contracts and safe operations |
 | [R-06/R-07/R-08 archive and remote contracts](research/R-06-R-08-ARCHIVE-REMOTE.md) | Initial archive, remote and security evidence |
 | [R-10..R-15/R-18/R-19 discovery](research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md) | Search, preview, developer tools, backup, UX, performance, unknowns and OCR |
 | [Host SQLite probe](research/experiments/SQLITE-FTS-PROBE.md) | Reproducible synthetic FTS findings |
+| [R-09/R-16 security and recovery](research/R-09-R-16-SECURITY-RECOVERY.md) | Second-pass security, backup and recovery |
+| [Host SQLite WAL backup probe](research/experiments/SQLITE-WAL-BACKUP.md) | Reproducible snapshot experiment |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
@@ -32,6 +36,3 @@ ID convention: FIL-DIR (owner instructions), FIL-BRAND (brand), FLR (feature are
 DEP = third-party candidate/adoption record. R-21 precedes R-20 synthesis by dependency, not numeric order.
  
 WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply execution order.
-
-- [R-03 desktop and adjacent tools](research/R-03-DESKTOP-TOOLS.md)
-- [R-04/R-05 provider safety](research/R-04-R-05-PROVIDER-SAFETY.md)

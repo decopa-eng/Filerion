@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "sources": [
     {
       "id": "SRC-001",
@@ -2225,6 +2225,192 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Historical report search excerpt; not reproduced, current status and root cause unverified."
+    },
+    {
+      "id": "SRC-118",
+      "url": "https://developer.android.com/privacy-and-security/keystore",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Nonexportable keys and conditional hardware protection; compromised process may still use permitted keys; StrongBox availability and costs vary.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-119",
+      "url": "https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder?authuser=111",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Authentication-bound key invalidation depends on configuration, biometric changes and secure lock reset.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-120",
+      "url": "https://developer.android.com/identity/data/autobackup",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Default backup includes many app-private files and databases; cloud backup and device-transfer rules must be explicit.",
+      "topics": [
+        "R-09",
+        "R-13",
+        "R-16",
+        "R-18"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-20",
+        "FLR-21",
+        "FLR-22",
+        "FLR-36",
+        "CORE-15"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-121",
+      "url": "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-2/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Prevent leakage through backups, logs and other side effects; control mapping is not certification.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-20",
+        "FLR-21",
+        "FLR-22",
+        "CORE-11"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-122",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "SQLite atomicity/durability rely on filesystem, locking and flush assumptions; DB transaction does not encompass remote file mutation.",
+      "topics": [
+        "R-05",
+        "R-13",
+        "R-16"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-22",
+        "CORE-09"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-123",
+      "url": "https://developer.android.com/reference/android/os/ParcelFileDescriptor?authuser=9",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "checkError can detect a reliable descriptor peer failure but returns silently if unsupported; EOF alone cannot establish successful transfer.",
+      "topics": [
+        "R-04",
+        "R-05",
+        "R-16"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-124",
+      "url": "https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/long-running?authuser=660",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Long-running WorkManager jobs may exhaust Android 16 job quota even with foreground service; user-initiated transfer jobs are a candidate.",
+      "topics": [
+        "R-01",
+        "R-05",
+        "R-15"
+      ],
+      "features": [
+        "FLR-04",
+        "FLR-22",
+        "CORE-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-125",
+      "url": "https://csrc.nist.gov/projects/block-cipher-techniques/bcm/current-modes",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "GCM requires unique IVs per key; use reviewed authenticated format and nonce lifecycle, not custom ad hoc crypto.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
+    },
+    {
+      "id": "SRC-126",
+      "url": "https://mas.owasp.org/MASVS/controls/MASVS-STORAGE-1/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Sensitive storage protection applies regardless of storage location.",
+      "topics": [
+        "R-09",
+        "R-16"
+      ],
+      "features": [
+        "FLR-17",
+        "FLR-21",
+        "CORE-05"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt, not a pinned implementation, device test or certification."
     }
   ]
 }
