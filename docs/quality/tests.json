@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 10,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4749,6 +4749,186 @@
         "Save/restore; clear saved data; inspect serialization; reopen revoked remote and locked vault after restart."
       ],
       "expected": "No secret material in persistence/export; clear operation leaves files intact; unavailable scopes require fresh authorization.",
+      "evidence": []
+    },
+    {
+      "id": "TST-292",
+      "req_ids": [
+        "REQ-292"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mixed extensions, dotfiles, Unicode names, duplicate basenames and order changes.",
+      "steps": [
+        "Generate preview twice; reorder list; change locale; compare confirmed mapping and inspect filesystem."
+      ],
+      "expected": "Identical inputs yield identical mapping; changed inputs require new preview; no writes before confirmation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-293",
+      "req_ids": [
+        "REQ-293"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "A/B swap, three-name cycle, case-insensitive provider, occupied temporary name and injected process death.",
+      "steps": [
+        "Preview and execute supported cycle; interrupt after each journal boundary; replay with changed target generation."
+      ],
+      "expected": "No overwritten unrelated target; recovery reconciles exact objects or reports blocked partial state; unsupported provider refuses before mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-294",
+      "req_ids": [
+        "REQ-294"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mixed supported/denied items, concurrent replacement, cancellation during commit and restart.",
+      "steps": [
+        "Skip item; revoke one grant; cancel during another commit; restart and inspect journal and summary."
+      ],
+      "expected": "Skipped/replaced objects unchanged; only verified committed items counted; ambiguous result explicitly unresolved; no duplicate operation on replay.",
+      "evidence": []
+    },
+    {
+      "id": "TST-295",
+      "req_ids": [
+        "REQ-295"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Read-only object, provider with coarse timestamp resolution, unsupported creation time and extension-only rename.",
+      "steps": [
+        "Preview requested changes; execute supported and unsupported variants; read back actual metadata and content digest."
+      ],
+      "expected": "Actual supported values verified within documented resolution; unsupported requests explicit; unchanged content digest; no unauthorized mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-296",
+      "req_ids": [
+        "REQ-296"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles with same names, provider rename, path reuse, removed volume and revoked permission.",
+      "steps": [
+        "Create references; rename original; replace same path; revoke and remount different volume."
+      ],
+      "expected": "Only verified original identity resolves; unavailable references explicit; no replacement relinking or cross-profile disclosure.",
+      "evidence": []
+    },
+    {
+      "id": "TST-297",
+      "req_ids": [
+        "REQ-297"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Normal and vault items, disabled history, revoked grant and interrupted persistence update.",
+      "steps": [
+        "Open files in enabled/disabled modes; revoke; restart; clear history and inspect storage."
+      ],
+      "expected": "Disabled history records no new events; revoked/vault entries not exposed; clear only metadata, never user files.",
+      "evidence": []
+    },
+    {
+      "id": "TST-298",
+      "req_ids": [
+        "REQ-298"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Valid export, duplicate IDs, malformed/oversized document, foreign profile and embedded credential fields.",
+      "steps": [
+        "Export; inspect fields; import invalid and valid fixtures; attempt reference resolution without grant."
+      ],
+      "expected": "No secrets exported; malformed or over-budget input rejected; import creates no access authority; unresolved entries remain unavailable.",
+      "evidence": []
+    },
+    {
+      "id": "TST-299",
+      "req_ids": [
+        "REQ-299"
+      ],
+      "phase": "WP-05",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Aliases, partial listing, offline source, unknown sizes, changed grant and duplicate pages.",
+      "steps": [
+        "Build summaries; interrupt enumeration; revoke provider and refresh; compare exact known identities."
+      ],
+      "expected": "No unauthorized entries or false complete totals; verified duplicates counted once; unknown sizes not treated as zero.",
+      "evidence": []
+    },
+    {
+      "id": "TST-300",
+      "req_ids": [
+        "REQ-300"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Misleading extensions, truncated header, unsupported method, standalone compressed stream and incomplete multipart set.",
+      "steps": [
+        "Request list/extract across fixtures; compare capability decision and destination changes."
+      ],
+      "expected": "Only qualified operations offered; unsupported/truncated variants fail explicitly; no destination mutation during inspection.",
+      "evidence": []
+    },
+    {
+      "id": "TST-301",
+      "req_ids": [
+        "REQ-301"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Duplicate entry names, Unicode/case-equivalent names, unsafe paths, existing directory/file collisions and external target replacement.",
+      "steps": [
+        "List and select entries; preview destination; replace target before confirmation; attempt unsafe and ambiguous entries."
+      ],
+      "expected": "Unsafe/ambiguous entries blocked; stale plan rejected; no write outside authorized staging; existing targets preserved.",
+      "evidence": []
+    },
+    {
+      "id": "TST-302",
+      "req_ids": [
+        "REQ-302"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Mixed files, empty directories, unsupported metadata, changing source, low space and interrupted compression.",
+      "steps": [
+        "Preview capability loss; create supported archive; change source or exhaust space; verify staged archive and retry."
+      ],
+      "expected": "Only verified archive published; unsupported metadata disclosed; source data preserved; incomplete archive not presented as complete.",
+      "evidence": []
+    },
+    {
+      "id": "TST-303",
+      "req_ids": [
+        "REQ-303"
+      ],
+      "phase": "WP-06",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic encrypted archive, wrong/correct password, damaged authentication data, cancellation and restart.",
+      "steps": [
+        "Attempt wrong password and corrupt archive; cancel valid extraction; inspect logs, task state and staging cleanup."
+      ],
+      "expected": "No plaintext publication on failure; secrets absent from logs/state; cleanup or unresolved private staging explicit; no legacy encryption fallback.",
       "evidence": []
     }
   ]

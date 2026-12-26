@@ -79,3 +79,5 @@ Free standard GitHub-hosted runners first, verified zero-cost alternatives only 
 
 ## Additional scope refinement
 REQ/TST-280..291 refine Recovery, SmartSearch and Workspace (four slices each). 291 draft requirements/tests, all not_run; 148 feature slices and 143 finding controls. Explicit failure/partial state, privacy, identity, restore/retention and workspace intent controls. No gate acceptance. Earlier totals are historical.
+
+REQ/TST-292..303 refine Batch Operations, Collections and Archive Manager (four slices each). 303 draft requirements/tests, all not_run; 160 feature slices and 143 finding controls. Conditional rename/recovery, private collection identities, bounded imports, archive verification and password lifecycle. Earlier totals historical; no gate acceptance.
