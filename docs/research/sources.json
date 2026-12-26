@@ -1,5 +1,5 @@
 {
-  "revision": 37,
+  "revision": 38,
   "sources": [
     {
       "id": "SRC-001",
@@ -7389,6 +7389,42 @@
       "checked": "2026-12-26",
       "revision": "31e550de2dcf4b415db9ef87c6a195828336dc0d",
       "limitation": "Planning validation only; no product or dependency qualification."
+    },
+    {
+      "id": "SRC-388",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51995183883",
+      "type": "internal-experiment",
+      "status": "executed_lint_scoped_mitigation",
+      "evidence_level": "E3",
+      "finding": "All five androidLintTool rows selected Guava 33.7.2-jre; zero exact/name-matched residual JAR load observed; nine old-Guava UTP configurations unchanged; prior and offline replay APK identical.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "fd1fef37a97edeb0307e0b80a5b75a91ba9eecce",
+      "limitation": "19 matched metadata coordinates remain, UTP device runtime untested, scoped force not vendor-qualified, independent trust/license/product adoption unresolved."
+    },
+    {
+      "id": "SRC-389",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51995473344",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 291-pair planning checkout passed eight steps, 15 Python, 24 Node and eight runner negative cases; nine free workflows.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "2572939cd1bc0f3818fb4b61dea3fc2ccefe4afb",
+      "limitation": "Planning validation only, no product tests."
     }
   ]
 }

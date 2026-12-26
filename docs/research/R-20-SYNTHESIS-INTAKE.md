@@ -60,3 +60,5 @@ RUN-036 exact planning CI passed (15 Python, 24 Node negative cases). Bounded JV
 RUN-038 actual JVM observation identifies one exact residual Guava version loaded during group 2/3, outside reported main graphs. This is stronger evidence of build exposure, not proof of exploitation. Supported patch and task/worker origin, independent artifact trust, license and runtime remain required. RUN-039 free-runner policy check passed; 385 sources, 279 planned tests; no replan acceptance.
 
 FLR-05/06/07 scope refinement: REQ/TST-280..291, 291 proposed requirements/tests, all not_run. RUN-044 planning CI passed on parent; RUN-043 lint experiment in progress at observation. No production coding or WP-02 acceptance.
+
+RUN-043 scoped Lint mitigation success, RUN-045 planning CI success. 389 sources, 291 requirements/tests, no product execution. Vendor declaration comparison pending; UTP/runtime/independent trust and licensing remain open.
