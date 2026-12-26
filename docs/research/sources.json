@@ -1,5 +1,5 @@
 {
-  "revision": 38,
+  "revision": 39,
   "sources": [
     {
       "id": "SRC-001",
@@ -7425,6 +7425,42 @@
       "checked": "2026-12-26",
       "revision": "2572939cd1bc0f3818fb4b61dea3fc2ccefe4afb",
       "limitation": "Planning validation only, no product tests."
+    },
+    {
+      "id": "SRC-390",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51996717807",
+      "type": "internal-experiment",
+      "status": "executed_partial_vendor_metadata_failure",
+      "evidence_level": "E3",
+      "finding": "30/32 vendor POMs observed; all four lint declarations remain Guava 33.4.0-jre; two inferred UTP coordinates returned 404. Seven fixtures passed; OSV summary serialization defect invalidates numeric values.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "710d76985a2761a277b720ef7fa09170cd11b7c9",
+      "limitation": "Partial failed run; no new advisory result, no proof of actual UTP version or supported graph, trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-391",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51996717856",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact planning checkout passed all eight steps, 15 Python/24 Node/8 free-runner negative cases, ten workflow policy checks.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "710d76985a2761a277b720ef7fa09170cd11b7c9",
+      "limitation": "Planning only, no product qualification."
     }
   ]
 }

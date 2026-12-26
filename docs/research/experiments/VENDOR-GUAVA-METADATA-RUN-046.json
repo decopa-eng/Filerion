@@ -1,0 +1,527 @@
+{
+  "run": "RUN-046",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/51996717807",
+  "head": "710d76985a2761a277b720ef7fa09170cd11b7c9",
+  "job": 160767182065,
+  "conclusion": "failure",
+  "synthetic_cases_passed": 7,
+  "raw_summary": {
+    "compatibility_tested": false,
+    "dependency_adoption": false,
+    "exact_guava_versions": {
+      "33.3.1-jre": 0,
+      "33.4.0-jre": 1
+    },
+    "observed_poms": 30,
+    "profiles": 4,
+    "requested_poms": 32,
+    "resolved_graph": false,
+    "vendor_support_verified": false
+  },
+  "osv_summary_valid": false,
+  "osv_summary_defect": "dict(zip(versions, matches)) iterated integer keys of collect() mapping, not advisory dictionaries; discard both numeric values; no new OSV conclusion.",
+  "pom_rows": [
+    {
+      "coordinate": "com.android.tools.build:gradle:9.3.1",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "310b87ad50d932c7ce88a424e9828d460536a524a2f91c2b1656915183c426dd",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.3.1/gradle-9.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools:common:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "compile",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "26ba923394ef19cbd3e2a531a88c018d1f7a873ee61bae18780b5c71aa929903",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/common/32.3.1/common-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools:sdk-common:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "a7d2e28bb56f7d9592726eb796e98f162730466c6ea722ccec18bed7d6c2e67e",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.3.1/sdk-common-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "dfccaa2f7fc88eb7a6265c0b830d2d14e50dcdc28578acf8b871c5ed7574846f",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint/32.3.1/lint-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-api:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "63205457fc51dd1b6690f6b738724c87c78846edb19699df7c7bfe21765cc307",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-api/32.3.1/lint-api-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-checks:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "3528cd9cc49c804a3466b4d695e4fcf9372e0248d76c0fae1e45f2e19bfa2c94",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-checks/32.3.1/lint-checks-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.analytics-library:shared:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "958d1c22da9ab14e1238690e6caba158e66a05180a4ad2672fed413af72fe9cc",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.3.1/shared-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.3.1-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.3.1-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A",
+      "sha256_observed": "1567a873e1112e6d31ab43248a6424732e220fa3e798eef80fe291c3767e2b83",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-result-listener-gradle/32.3.1/android-test-plugin-result-listener-gradle-32.3.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.3.2",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "da8af7ecdb2365d9910cfbd916ef957183648dffe5196811be362ea343031ca4",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.3.2/gradle-9.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools:common:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "compile",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "2cf80006b4ccdfdfe4770edf72b26a3576ad30d77c91f35074945dee85ef9601",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/common/32.3.2/common-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools:sdk-common:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "9f9da47c7e4839f90aed08d77cae7a1915257e2b7a73ff79353bb8361aa9f188",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.3.2/sdk-common-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "b04d472002b06b62ca3df85a46e2343496b81f87c9fae9bae032cf4f7cc7fcca",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint/32.3.2/lint-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-api:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "414f941bf3acb475b4f2c23b5c3fb0f9456b1712313471c2f1683847a0ec44dc",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-api/32.3.2/lint-api-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-checks:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "38269462ce450c147349f1fe3e6247a31e3e55d8118d73f30769dfb26d6e929f",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-checks/32.3.2/lint-checks-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.analytics-library:shared:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "20529564cfd0b009e60280c96f818232e1f0d6e9a92bec8330195adbf3f6afba",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.3.2/shared-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.2",
+      "guava_declarations": [
+        {
+          "exact_version": "33.3.1-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.3.1-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-A2",
+      "sha256_observed": "9ab4051a6254cfbd1960128196390e3e06acc9126c769e8e928e93933b6d09a9",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-result-listener-gradle/32.3.2/android-test-plugin-result-listener-gradle-32.3.2.pom"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.4.1",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "ee7d29e7d41cb389dc65b02518ffa8c806c522ca565510694eb8ee8dad7f938a",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.4.1/gradle-9.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools:common:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "compile",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "9d0456a3387c72157049a43d1a27cc73c859afe4d2d04dac1e6738b0a86e4a29",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/common/32.4.1/common-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools:sdk-common:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "568254c8b3188c8c70e8d87e92071a8ff4612f43ad7caa5794b35663c0aceb88",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.4.1/sdk-common-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "d8651cdcc59932ee5dd7eee0fc5471deac2f5703f5b4fe54a45444c411005aec",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint/32.4.1/lint-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-api:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "5deb997cdabbfa22fd4cbff4dad3deb286507c3c011c17cec0235fb46e936042",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-api/32.4.1/lint-api-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-checks:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "b0444648bf3401f4157abde2afe7934628d8e542921b84d8fd05f525553d93ef",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-checks/32.4.1/lint-checks-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.analytics-library:shared:32.4.1",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-B",
+      "sha256_observed": "e3e3a2a41868adc9462f9ce63c5658e16159fb566d3d5cfb043d2b85a6341a36",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.4.1/shared-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.4.1",
+      "error_type": "CalledProcessError",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": false,
+      "profile": "TC-B",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-result-listener-gradle/32.4.1/android-test-plugin-result-listener-gradle-32.4.1.pom"
+    },
+    {
+      "coordinate": "com.android.tools.build:gradle:9.5.3",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "dee29ade82bed203dd7f111adf611cf5f4748df1bf7d26738bb4ddc6a017770c",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.5.3/gradle-9.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools:common:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "compile",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "08a4b4e5d46bf02b69cb68cd7894657b54d2a00e3676903313295f9e4d47ef51",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/common/32.5.3/common-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools:sdk-common:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "be1e59fa6d91d4be7121f8e6f8734f3602071d0895fde8807b01297e58535076",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/sdk-common/32.5.3/sdk-common-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "2c9f06e346c9a8b924c2dda2f85ac8971cf6e97e17fe814a00a6645ab67c5dfe",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint/32.5.3/lint-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-api:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "a1cfcf874e8f52f7602f63370a38a8055d0b373c947e7d55a1f0d514089e88c9",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-api/32.5.3/lint-api-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools.lint:lint-checks:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "f132b40e872390f784957fa44f1a0b73161874327784c8cb39fb5860c1e99159",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/lint/lint-checks/32.5.3/lint-checks-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools.analytics-library:shared:32.5.3",
+      "guava_declarations": [
+        {
+          "exact_version": "33.4.0-jre",
+          "kind": "direct",
+          "optional": null,
+          "scope": "runtime",
+          "version_literal": "33.4.0-jre"
+        }
+      ],
+      "independent_trust": false,
+      "observed": true,
+      "profile": "TC-C",
+      "sha256_observed": "dd2b23b51151916c4c54870156674a7f4356eb38c532c2e0106079f19428494d",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/analytics-library/shared/32.5.3/shared-32.5.3.pom"
+    },
+    {
+      "coordinate": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.5.3",
+      "error_type": "CalledProcessError",
+      "guava_declarations": [],
+      "independent_trust": false,
+      "observed": false,
+      "profile": "TC-C",
+      "url": "https://dl.google.com/dl/android/maven2/com/android/tools/utp/android-test-plugin-result-listener-gradle/32.5.3/android-test-plugin-result-listener-gradle-32.5.3.pom"
+    }
+  ],
+  "missing_pom_http_status": 404,
+  "limitations": [
+    "30 of 32 exact POMs observed; two inferred UTP versions returned HTTP 404, not evidence of actual selected version or nonexistence.",
+    "All four observed lint POMs declare Guava 33.4.0-jre; TC-A/A2 UTP listener POMs declare 33.3.1-jre. Direct declarations are not resolved graphs.",
+    "No new advisory evidence from malformed summary, no vendor support/compatibility, license, independent trust or adoption."
+  ]
+}

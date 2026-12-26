@@ -62,3 +62,5 @@ RUN-038 actual JVM observation identifies one exact residual Guava version loade
 FLR-05/06/07 scope refinement: REQ/TST-280..291, 291 proposed requirements/tests, all not_run. RUN-044 planning CI passed on parent; RUN-043 lint experiment in progress at observation. No production coding or WP-02 acceptance.
 
 RUN-043 scoped Lint mitigation success, RUN-045 planning CI success. 389 sources, 291 requirements/tests, no product execution. Vendor declaration comparison pending; UTP/runtime/independent trust and licensing remain open.
+
+RUN-046 partial vendor POM failure recorded; OSV summary serialization defect corrected (old numeric values discarded), missing candidate index check added. RUN-047 planning CI passed; 391 sources, 291 planned tests. No adoption or gate acceptance.

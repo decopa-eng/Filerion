@@ -45,6 +45,28 @@ def declarations(root):
     return result
 
 
+def advisory_map(versions, matches):
+    if (len(set(versions)) != len(versions) or set(matches) != set(range(len(versions))) or
+            any(not isinstance(matches[i], dict) for i in range(len(versions)))):
+        raise ValueError("Invalid advisory mapping")
+    return {v: matches[i] for i, v in enumerate(versions)}
+
+
+def index_versions(root):
+    if root.tag != "com.android.tools.utp":
+        raise ValueError("Unexpected group index")
+    rows = root.findall("android-test-plugin-result-listener-gradle")
+    if len(rows) > 1:
+        raise ValueError("Duplicate UTP artifact")
+    if not rows:
+        return []
+    versions = rows[0].get("versions", "").split(",")
+    if (not versions or len(versions) > 10000 or len(set(versions)) != len(versions) or
+            any(not re.fullmatch(r"[A-Za-z0-9_.+-]{1,100}", v) for v in versions)):
+        raise ValueError("Invalid UTP index versions")
+    return versions
+
+
 def self_test():
     def parse(body, ns=""):
         return declarations(ET.fromstring(f'<project{ns}><groupId>g</groupId><artifactId>a</artifactId><version>1</version>{body}</project>'))
@@ -61,7 +83,27 @@ def self_test():
         pass
     else:
         raise AssertionError("duplicate version accepted")
-    print("VENDOR_METADATA_FIXTURES 7 passed", flush=True)
+    versions = ["33.3.1-jre", "33.4.0-jre"]
+    assert advisory_map(versions, {0: {"TEST-1": None}, 1: {}}) == {
+        "33.3.1-jre": {"TEST-1": None}, "33.4.0-jre": {}}
+    for invalid in ({0: {}, 1: 1}, {0: {}}):
+        try:
+            advisory_map(versions, invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid mapping accepted")
+    assert index_versions(ET.fromstring(
+        '<com.android.tools.utp><android-test-plugin-result-listener-gradle versions="32.3.1,32.3.2"/></com.android.tools.utp>')) == ["32.3.1", "32.3.2"]
+    assert index_versions(ET.fromstring("<com.android.tools.utp/>")) == []
+    for invalid in ("<other/>", '<com.android.tools.utp><android-test-plugin-result-listener-gradle versions="32.3.1,32.3.1"/></com.android.tools.utp>'):
+        try:
+            index_versions(ET.fromstring(invalid))
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("invalid index accepted")
+    print("VENDOR_METADATA_FIXTURES 14 passed", flush=True)
 
 
 def main():
@@ -73,6 +115,7 @@ def main():
     if tuple(x["agp"] for x in profiles) != PINS:
         raise ValueError("Review changed profile pins")
     rows = []
+    index = None
     with tempfile.TemporaryDirectory(prefix="filerion-vendor-poms-") as tmp:
         for profile in profiles:
             agp = profile["agp"]
@@ -97,19 +140,43 @@ def main():
                     row["error_type"] = type(exc).__name__
                 rows.append(row)
                 print("VENDOR_POM " + json.dumps(row, sort_keys=True), flush=True)
+        # Only classify inferred missing UTP candidates against a fresh official index.
+        missing = [r for r in rows if not r["observed"]]
+        if missing:
+            index_url = BASE + "/com/android/tools/utp/group-index.xml"
+            index_path = Path(tmp) / "utp-group-index.xml"
+            fetch(index_url, index_path, 2_000_000, 30)
+            listed = index_versions(ET.parse(index_path).getroot())
+            classifications = {}
+            for row in missing:
+                group, artifact, version = row["coordinate"].split(":")
+                classifications[row["coordinate"]] = (
+                    "not_listed_in_observed_index" if group == "com.android.tools.utp" and
+                    artifact == "android-test-plugin-result-listener-gradle" and version not in listed
+                    else "unresolved")
+            index = {"url": index_url, "sha256_observed": digest(index_path),
+                     "artifact_version_count": len(listed), "classifications": classifications,
+                     "actual_selected_versions_inferred": False}
+            print("VENDOR_UTP_INDEX " + json.dumps(index, sort_keys=True), flush=True)
     versions = sorted({d["exact_version"] for r in rows for d in r["guava_declarations"] if d["exact_version"]})
     if len(versions) > 32:
         raise ValueError("version inventory limit")
     queries = [{"package": {"name": GUAVA, "ecosystem": "Maven"}, "version": v} for v in versions]
-    matches = collect(queries) if queries else []
+    matches = collect(queries) if queries else {}
     result = {"profiles": len(profiles), "requested_poms": len(rows),
               "observed_poms": sum(r["observed"] for r in rows),
-              "exact_guava_versions": dict(zip(versions, matches)),
+              "exact_guava_versions": advisory_map(versions, matches),
+              "all_requested_poms_observed": all(r["observed"] for r in rows),
+              "missing_index_classifications": index["classifications"] if index else {},
               "resolved_graph": False, "compatibility_tested": False,
               "vendor_support_verified": False, "dependency_adoption": False}
     print("VENDOR_METADATA " + json.dumps(result, sort_keys=True), flush=True)
-    if not all(r["observed"] for r in rows) or not versions:
-        raise SystemExit("Incomplete vendor metadata; retain blocker")
+    # An absent candidate in the observed index is useful negative evidence, not
+    # complete POM coverage or an inferred replacement. Unknown failures still fail.
+    if not versions or (not all(r["observed"] for r in rows) and (
+            index is None or not index["artifact_version_count"] or
+            any(v != "not_listed_in_observed_index" for v in index["classifications"].values()))):
+        raise SystemExit("Unresolved vendor metadata retrieval; retain blocker")
 
 
 if __name__ == "__main__":
