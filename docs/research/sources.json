@@ -1,5 +1,5 @@
 {
-  "revision": 33,
+  "revision": 34,
   "sources": [
     {
       "id": "SRC-001",
@@ -7244,6 +7244,42 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Research use on isolated buildscript classpath; plugin vendor support and actual compatibility not yet established."
+    },
+    {
+      "id": "SRC-380",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51989605064",
+      "type": "internal-experiment",
+      "status": "executed_isolated_build_trial",
+      "evidence_level": "E3",
+      "finding": "Seven classpath constraints selected; strict offline release replay identical; 484 observed coordinates, 19 OSV matches outside reported selected buildscript/release runtime graph; zero inside those graphs.",
+      "topics": [
+        "R-16",
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "b7efa8b94ac2d735c33b8712cdd0b35ddcd4d168",
+      "limitation": "Other tool/worker/distribution and embedded binary scopes, independent trust, vendor support, licenses and runtime remain open."
+    },
+    {
+      "id": "SRC-381",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51990373925",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact evidence commit planning CI succeeded; all eight job steps successful.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f3ec3c8584d634fec0bcbf0d6c304f77f7f9eb7c",
+      "limitation": "Planning validation only, no product tests or dependency clearance."
     }
   ]
 }

@@ -49,3 +49,6 @@ TC-A partial preflight failed solely on missing installed SDK37; five official M
 
 ## SDK blocker corrected
 RUN-009/012 pass: exact SDK37.0 rev2 present, Java17/D8 smoke passed. 361 sources, 139 findings (8 resolved planning, 131 open, 18 critical), 251 REQ/TST. Full AGP/Kotlin/Compose/lint/R8 and trusted dependency graph remain required. No product tests.
+
+## Current intake — RUN-031 / RUN-033
+Historical missing-SDK and no-isolated-build statements above superseded by RUN-012/016/018/031. SDK37.0, isolated compile/lint/R8, static native alignment and strict offline replay passed. 381 sources, 143 findings (135 open, 18 critical), 279 REQ/TST, zero product tests run. Seven selected buildscript patches passed isolated experiment; 19 residual OSV coordinates outside reported graphs remain unresolved, not an accepted dependency profile. [Residual origin probe](experiments/RESIDUAL-ORIGIN-PROBE.md) and subsequent class-scope, independent provenance/license and runtime evidence required. Rev 2.0 draft; WP-03/WP-13 pending.
