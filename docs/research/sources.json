@@ -1,5 +1,5 @@
 {
-  "revision": 34,
+  "revision": 35,
   "sources": [
     {
       "id": "SRC-001",
@@ -7280,6 +7280,42 @@
       "checked": "2026-12-26",
       "revision": "f3ec3c8584d634fec0bcbf0d6c304f77f7f9eb7c",
       "limitation": "Planning validation only, no product tests or dependency clearance."
+    },
+    {
+      "id": "SRC-382",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51991231340",
+      "type": "internal-experiment",
+      "status": "executed_origin_consistency_probe",
+      "evidence_level": "E3",
+      "finding": "Nine synthetic cases passed; all 37 artifacts (18 JAR) from 19 residual coordinates matched previous observed SHA-256; no matching direct JAR basename in checksum-pinned Gradle 9.5.1 ZIP.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "26408f68d8768c7b8cbd64f9979d0c0b2ebed141",
+      "limitation": "No independent publisher trust, shaded/nested inventory, class loading, license clearance, runtime or dependency adoption."
+    },
+    {
+      "id": "SRC-383",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51991231367",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation_failure",
+      "evidence_level": "E3",
+      "finding": "Planning CI failed on missing reciprocal SRC-380 / R-16 evidence; later regression steps skipped. Source-topic links must be synchronized before publishing.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "26408f68d8768c7b8cbd64f9979d0c0b2ebed141",
+      "limitation": "A failed planning run; not product or security validation."
     }
   ]
 }

@@ -47,6 +47,8 @@ def main():
         ("r", "R-10", lambda r: r.update(review_record="../outside.md"), "Invalid review record"),
         ("r", "R-10", lambda r: r.update(closure_record="missing.md"), "Invalid closure record"),
         ("src", "SRC-001", lambda r: r["topics"].append("R-99"), "SRC-001"),
+        ("r", "R-16", lambda r: r["evidence"].remove("SRC-380"), "Missing reciprocal evidence: SRC-380 / R-16"),
+        ("r", "R-21", lambda r: r["evidence"].append("SRC-381"), "Missing reciprocal topic: R-21 / SRC-381"),
         ("dep", "DEP-001", lambda r: r.update(adopted="false"), "Invalid adoption flag"),
         ("dep", "DEP-001", lambda r: r.update(license_review_sources=["SRC-999999"]), "Unknown license evidence"),
         ("dep", "DEP-001", lambda r: r["root_license_evidence"].update(blob_sha="0" * 40), "License blob mismatch"),

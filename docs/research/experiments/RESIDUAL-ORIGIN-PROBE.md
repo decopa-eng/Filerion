@@ -7,3 +7,6 @@ Baseline f3ec3c8584d634fec0bcbf0d6c304f77f7f9eb7c; [RUN-031](PATCHED-BUILD-RUN-0
 3. Prefer compatible official patched tuple, not blind overrides. Independently verify publisher provenance, licenses/NOTICE and runtime before admission.
 
 [Probe](../../../scripts/probe_residual_origins.py) and [workflow](../../../.github/workflows/residual-origin-probe.yml) configured. Nine synthetic cases: exact URL, matching/mismatching/absent member, invalid coordinate/name/hash, duplicate coordinate, traversal member. Actual execution pending. Fixed HTTPS origins, bounded per-file and aggregate download, no downloaded JAR execution, artifact upload, paid infrastructure or release. Fetch failure or mismatch retains blocker; no suppression or dependency adoption.
+
+## RUN-034 — executed
+[Result](RESIDUAL-ORIGIN-RUN-034.json) on 26408f68d8768c7b8cbd64f9979d0c0b2ebed141, job 160749714528, success. Nine synthetic cases, 37/37 exact fresh observed SHA-256 matches, 18 JAR artifacts, zero matching direct member basenames in verified distribution; 22,926,803 bytes retrieved. Scope is unchanged: no class-source, shaded/nested, license or independent trust clearance. FIND-143 remains open.
