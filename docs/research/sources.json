@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "sources": [
     {
       "id": "SRC-001",
@@ -3642,6 +3642,165 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "sRGB arithmetic in V8; no rendered UI, opacity, typography, gradient, focus or physical display measurement; original palette unchanged."
+    },
+    {
+      "id": "SRC-191",
+      "url": "https://freefilesync.org/manual.php?topic=comparison-settings",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Relative-path comparison; time/size heuristics and content comparison distinct; unreliable timestamps require explicit uncertainty.",
+      "topics": [
+        "R-03",
+        "R-13"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public manual search excerpt, not pinned release or measured behavior."
+    },
+    {
+      "id": "SRC-192",
+      "url": "https://freefilesync.org/manual.php?topic=synchronization-settings",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Two-way state database, mirror and update modes; propagate deletion only with explicit intent.",
+      "topics": [
+        "R-03",
+        "R-13"
+      ],
+      "features": [
+        "FLR-36",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public manual search excerpt, not pinned release or measured behavior."
+    },
+    {
+      "id": "SRC-193",
+      "url": "https://freefilesync.org/manual.php?topic=expert-settings",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Post-copy binary verification has I/O cost and does not prove original source was sound; app lockfiles do not establish universal exclusion.",
+      "topics": [
+        "R-03",
+        "R-05",
+        "R-15"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-19",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public manual search excerpt, not pinned release or measured behavior."
+    },
+    {
+      "id": "SRC-194",
+      "url": "https://docs.kde.org/trunk_kf6/en/krusader/krusader/synchronizer.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Compare, preview, exclude and apply explicit sync direction; trunk manual, not fixed release.",
+      "topics": [
+        "R-03",
+        "R-13",
+        "R-14"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public manual search excerpt, not pinned release or measured behavior."
+    },
+    {
+      "id": "SRC-195",
+      "url": "https://doublecmd.github.io/doc/en/configuration.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Explicit target tab, configurable rename collision and trash action; no silent reliance on focus.",
+      "topics": [
+        "R-03",
+        "R-14"
+      ],
+      "features": [
+        "FLR-05",
+        "FLR-07",
+        "FLR-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Public manual search excerpt, not pinned release or measured behavior."
+    },
+    {
+      "id": "SRC-196",
+      "url": "https://github.com/doublecmd/doublecmd/blob/e20eab3ca80f4a4b9cbdd8736ae78373f724603d/LICENSE.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "GPL v2 root text; exact per-file license and compatibility unresolved.",
+      "topics": [
+        "R-03",
+        "R-17"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-08"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e20eab3ca80f4a4b9cbdd8736ae78373f724603d",
+      "blob_sha": "28fbecabf5c0c4489cdd781e297cdf1c4cd7fde6",
+      "limitation": "Pinned default-branch root license only, not release or full code reuse clearance."
+    },
+    {
+      "id": "SRC-197",
+      "url": "https://github.com/RsyncProject/rsync/blob/61e00a2f09f026251a99475b21d2107a03d38b20/COPYING",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "GPL v3 root text with OpenSSL and xxhash dynamic-link exception; no blanket license clearance.",
+      "topics": [
+        "R-03",
+        "R-17"
+      ],
+      "features": [
+        "FLR-03",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": "61e00a2f09f026251a99475b21d2107a03d38b20",
+      "blob_sha": "fb19ef2ee3794f2c583af016cd149ea3db707b8d",
+      "limitation": "Pinned default-branch root license only, not release or full code reuse clearance."
+    },
+    {
+      "id": "SRC-198",
+      "url": "https://github.com/rclone/rclone/blob/8c7410122f23cd2f6e4681e5b5a3891a264b9b0a/COPYING",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "MIT root text; individual dependencies and release binaries not audited.",
+      "topics": [
+        "R-03",
+        "R-17"
+      ],
+      "features": [
+        "FLR-13",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": "8c7410122f23cd2f6e4681e5b5a3891a264b9b0a",
+      "blob_sha": "8c27c67fd0a12a1e18db983f19450abed435e689",
+      "limitation": "Pinned default-branch root license only, not release or full code reuse clearance."
     }
   ]
 }

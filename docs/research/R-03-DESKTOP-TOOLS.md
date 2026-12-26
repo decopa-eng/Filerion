@@ -13,3 +13,6 @@ Date: 2026-12-26. Status: in progress. Evidence SRC-064..080. Search scope: offi
 | ADB Explorer | Desktop debugging workflow | Not a bypass of Android access limits |
 
 New candidate requirements: safe configurable command palette; compare before sync; explicit copy/sync intent; stale-plan invalidation; checksum manifest import/export; independent restore verification; peer identity verification. Map to existing features rather than inflate scope. FIND-037..041. Next: pinned release/source and license review, compare alternatives and record negative evidence. No adoption.
+
+## Pass 2 and discovery exit
+See [R-03 closure](closures/R-03.md): added FreeFileSync and Krusader comparison, Double Commander target-tab lead and three pinned license texts. SRC-191..198; FIND-085/086. Research accepted only; no code reuse, benchmark or product acceptance.

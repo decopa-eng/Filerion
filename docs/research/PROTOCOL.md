@@ -21,3 +21,5 @@ Research does not end permanently at R-20: WP-13/G9 reopens targeted discovery f
 
 ## Machine-enforced research closure
 A topic marked accepted must have nonempty evidence and an explicit `closure_record` path to its reviewed exit artifact within the repository. Acceptance also requires accepted prerequisites. WP-01 acceptance requires all 20 discovery topics accepted, R-20 may start only after WP-01 acceptance, and WP-02 acceptance requires R-20 acceptance. The validator enforces structural gates, not truth or adequacy of evidence; manual evidence review remains required.
+
+Validator review: verify feature-to-topic associations against each source/finding, nested license/release evidence and adoption flags, allowed status vocabulary and nonempty repository-confined record paths. Run actual Python validator and regression harness on a full checkout whenever possible. A projection run must be labeled separately and cannot establish complete file integrity or independent evidence review. See [RUN-001](../quality/VALIDATOR-REGRESSION-001.md).

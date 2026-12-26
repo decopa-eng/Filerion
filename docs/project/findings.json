@@ -1,5 +1,5 @@
 {
-  "revision": 14,
+  "revision": 15,
   "findings": [
     {
       "id": "FIND-001",
@@ -999,6 +999,46 @@
         "SRC-182",
         "SRC-183"
       ]
+    },
+    {
+      "id": "FIND-085",
+      "description": "Explicit destination and comparison confidence must survive focus changes, stale previews and unreliable timestamps.",
+      "severity": "high",
+      "feature": "FLR-07",
+      "research": "R-03",
+      "status": "open",
+      "resolution": "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality.",
+      "evidence": [
+        "SRC-191",
+        "SRC-192",
+        "SRC-194",
+        "SRC-195",
+        "SRC-074"
+      ]
+    },
+    {
+      "id": "FIND-086",
+      "description": "Full binary comparison can double I/O and does not establish source correctness or future target retention.",
+      "severity": "medium",
+      "feature": "FLR-19",
+      "research": "R-03",
+      "status": "open",
+      "resolution": "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation.",
+      "evidence": [
+        "SRC-193",
+        "SRC-070",
+        "SRC-127"
+      ]
+    },
+    {
+      "id": "FIND-087",
+      "description": "Planning validator did not verify feature research links, nested dependency provenance, review path confinement or status vocabulary.",
+      "severity": "high",
+      "feature": null,
+      "research": "R-16",
+      "status": "open",
+      "resolution": "Harden Python checks and execute negative mutation tests on controlled projection, retain full-checkout verification requirement.",
+      "evidence": []
     }
   ]
 }

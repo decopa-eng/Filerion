@@ -29,6 +29,9 @@
 | [R-14 research closure](research/closures/R-14.md) | Adaptive UX research acceptance, unresolved implementation tests |
 | [Palette contrast probe](research/experiments/PALETTE-CONTRAST.md) | Numerical contrast, semantic role constraints |
 | [Cross-cutting contracts](research/CROSS-CUTTING-CONTRACTS.md) | Eight previously unlinked areas, verification obligations |
+| [R-03 research closure](research/closures/R-03.md) | Desktop and adjacent-tool discovery acceptance |
+| [Validator RUN-001](quality/VALIDATOR-REGRESSION-001.md) | Actual Python projection run and 13 negative tests, exact-checkout residual |
+| [Validator regression script](../scripts/test_validate_project.py) | Disposable planning-input mutation tests |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

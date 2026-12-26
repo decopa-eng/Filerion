@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "topics": [
     {
       "id": "R-01",
@@ -95,7 +95,7 @@
       "id": "R-03",
       "title": "Desktop and adjacent tools",
       "scope": "Nautilus, Dolphin, Thunar, Midnight Commander, Double Commander, rclone, rsync, Syncthing, restic, borg, LocalSend, ADB Explorer; examine interaction patterns, not copy UI",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-027",
         "SRC-028",
@@ -115,11 +115,20 @@
         "SRC-077",
         "SRC-078",
         "SRC-079",
-        "SRC-080"
+        "SRC-080",
+        "SRC-191",
+        "SRC-192",
+        "SRC-193",
+        "SRC-194",
+        "SRC-195",
+        "SRC-196",
+        "SRC-197",
+        "SRC-198"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-03-DESKTOP-TOOLS.md"
+      "review_record": "docs/research/closures/R-03.md",
+      "closure_record": "docs/research/closures/R-03.md"
     },
     {
       "id": "R-04",
@@ -205,7 +214,8 @@
         "SRC-138",
         "SRC-139",
         "SRC-140",
-        "SRC-141"
+        "SRC-141",
+        "SRC-193"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -413,7 +423,10 @@
         "SRC-131",
         "SRC-177",
         "SRC-178",
-        "SRC-179"
+        "SRC-179",
+        "SRC-191",
+        "SRC-192",
+        "SRC-194"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -446,7 +459,9 @@
         "SRC-187",
         "SRC-188",
         "SRC-189",
-        "SRC-190"
+        "SRC-190",
+        "SRC-194",
+        "SRC-195"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -473,7 +488,8 @@
         "SRC-110",
         "SRC-111",
         "SRC-112",
-        "SRC-124"
+        "SRC-124",
+        "SRC-193"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -571,7 +587,10 @@
         "SRC-161",
         "SRC-162",
         "SRC-166",
-        "SRC-167"
+        "SRC-167",
+        "SRC-196",
+        "SRC-197",
+        "SRC-198"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
