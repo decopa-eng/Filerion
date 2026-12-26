@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "findings": [
     {
       "id": "FIND-001",
@@ -499,6 +499,122 @@
       "resolution": "Protocol-specific host verification and downgrade rules; reject invalid identity; no global trust-all.",
       "evidence": [
         "SRC-099"
+      ]
+    },
+    {
+      "id": "FIND-050",
+      "description": "Default full-text tokenization can collapse distinct Turkish names and miss locale-equivalent names; short trigram queries can miss matches.",
+      "severity": "high",
+      "feature": "FLR-06",
+      "research": "R-10",
+      "status": "open",
+      "resolution": "Keep raw identity independent of search keys; define exact, locale-aware and approximate modes; short-query fallback; host SQLite probe recorded, Android matrix pending.",
+      "evidence": [
+        "SRC-101"
+      ]
+    },
+    {
+      "id": "FIND-051",
+      "description": "Media index generation is not a durable cursor across provider version resets or permission changes.",
+      "severity": "high",
+      "feature": "FLR-06",
+      "research": "R-10",
+      "status": "open",
+      "resolution": "Scope by profile, volume, access and version; reconcile deletions and revocations; invalidate on changed version.",
+      "evidence": [
+        "SRC-102",
+        "SRC-103"
+      ]
+    },
+    {
+      "id": "FIND-052",
+      "description": "Untrusted previews and oversized images need resource and parser boundaries.",
+      "severity": "high",
+      "feature": "FLR-30",
+      "research": "R-11",
+      "status": "open",
+      "resolution": "Isolated least-privilege PDF worker, bounded seekable staging, page/pixel quotas, cancel and cleanup; no implicit opening of active content.",
+      "evidence": [
+        "SRC-104",
+        "SRC-105"
+      ]
+    },
+    {
+      "id": "FIND-053",
+      "description": "Copying the main SQLite database alone may omit committed WAL transactions.",
+      "severity": "critical",
+      "feature": "FLR-36",
+      "research": "R-13",
+      "status": "open",
+      "resolution": "Use supported consistent snapshot or explicitly report uncertain/incomplete raw database backup; read-only inspection of staged copy, never mutate original.",
+      "evidence": [
+        "SRC-113",
+        "SRC-114"
+      ]
+    },
+    {
+      "id": "FIND-054",
+      "description": "Custom dual-pane controls may be inaccessible or fail under changing window and font size.",
+      "severity": "high",
+      "feature": "FLR-07",
+      "research": "R-14",
+      "status": "open",
+      "resolution": "Semantics, focus order, keyboard actions, adaptive window handling and automated plus manual assistive tests.",
+      "evidence": [
+        "SRC-106",
+        "SRC-107",
+        "SRC-108"
+      ]
+    },
+    {
+      "id": "FIND-055",
+      "description": "Upstream optimization figures are not FILERION benchmarks.",
+      "severity": "medium",
+      "feature": "FLR-27",
+      "research": "R-15",
+      "status": "open",
+      "resolution": "Measure release-like build on device with compilation, battery/thermal/storage workload controls; record raw samples and failures.",
+      "evidence": [
+        "SRC-109",
+        "SRC-110"
+      ]
+    },
+    {
+      "id": "FIND-056",
+      "description": "Optional OCR models can increase install size, require download or yield uncertain text.",
+      "severity": "medium",
+      "feature": "FLR-06",
+      "research": "R-19",
+      "status": "open",
+      "resolution": "Compare bundled local and downloadable OCR; opt-in, model integrity/license, local-only indexing, revocation cleanup, no destructive decision from OCR.",
+      "evidence": [
+        "SRC-111",
+        "SRC-112"
+      ]
+    },
+    {
+      "id": "FIND-057",
+      "description": "Split APK installation requires compatible identity and system-mediated approval when applicable.",
+      "severity": "high",
+      "feature": "FLR-35",
+      "research": "R-12",
+      "status": "open",
+      "resolution": "Inspect package/version/signature/split set, stage sessions, reconcile status and respect platform approval; no silent install promise.",
+      "evidence": [
+        "SRC-115"
+      ]
+    },
+    {
+      "id": "FIND-058",
+      "description": "Historical reports of profile and restricted-directory failures warrant regression tests, not access workarounds.",
+      "severity": "high",
+      "feature": "FLR-02",
+      "research": "R-18",
+      "status": "open",
+      "resolution": "Record report age and unverified status; compare current official access rules and synthetic/authorized profile tests; no bypass.",
+      "evidence": [
+        "SRC-116",
+        "SRC-117"
       ]
     }
   ]

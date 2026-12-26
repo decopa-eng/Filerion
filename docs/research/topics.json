@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "topics": [
     {
       "id": "R-01",
@@ -31,7 +31,8 @@
         "SRC-060",
         "SRC-061",
         "SRC-062",
-        "SRC-063"
+        "SRC-063",
+        "SRC-117"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -77,7 +78,8 @@
         "SRC-082",
         "SRC-083",
         "SRC-084",
-        "SRC-085"
+        "SRC-085",
+        "SRC-117"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -135,7 +137,8 @@
         "SRC-086",
         "SRC-087",
         "SRC-088",
-        "SRC-100"
+        "SRC-100",
+        "SRC-116"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -170,7 +173,9 @@
         "SRC-094",
         "SRC-095",
         "SRC-096",
-        "SRC-097"
+        "SRC-097",
+        "SRC-113",
+        "SRC-114"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -256,50 +261,62 @@
       "id": "R-10",
       "title": "Search, indexing, cleaning and analysis",
       "scope": "SQLite FTS, scoped incremental indexes, Turkish/Unicode, stale index, content extraction, exact duplicate vs near similarity, hardlink and allocated-size accounting, cache/retention",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-004",
         "SRC-017",
         "SRC-021",
         "SRC-025",
-        "SRC-098"
+        "SRC-098",
+        "SRC-101",
+        "SRC-102",
+        "SRC-103"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-11",
       "title": "Preview, editor and metadata",
       "scope": "Image/PDF/SVG/EPUB/Office, Media3/codecs, text encoding, binary and SQLite/WAL, EXIF, parser isolation, untrusted content and large input",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-004",
         "SRC-068",
-        "SRC-071"
+        "SRC-071",
+        "SRC-104",
+        "SRC-105",
+        "SRC-113",
+        "SRC-114"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-12",
       "title": "APK, root and developer tools",
       "scope": "Package visibility, signatures/splits, user-mediated install, Git libraries, ADB/Shizuku official boundaries, root separation, no bypass of OS policy",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-018",
         "SRC-040",
         "SRC-049",
         "SRC-051",
-        "SRC-080"
+        "SRC-080",
+        "SRC-115",
+        "SRC-116"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-13",
       "title": "Backup, sync and automation",
       "scope": "Snapshot consistency, manifests, incremental restore, version retention, conflict/tombstone policies, deletion guards, clock skew, deterministic rules, task quotas",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-029",
         "SRC-069",
@@ -310,16 +327,20 @@
         "SRC-077",
         "SRC-078",
         "SRC-097",
-        "SRC-098"
+        "SRC-098",
+        "SRC-102",
+        "SRC-113",
+        "SRC-114"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-14",
       "title": "Adaptive UI and accessibility",
       "scope": "Compose vs alternatives, large screens/foldables/DeX, RTL/Turkish, TalkBack, focus/keyboard, contrast, touch targets, adaptive icon and logo production",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-039",
         "SRC-045",
@@ -327,16 +348,20 @@
         "SRC-065",
         "SRC-066",
         "SRC-067",
-        "SRC-071"
+        "SRC-071",
+        "SRC-106",
+        "SRC-107",
+        "SRC-108"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-15",
       "title": "Performance and power",
       "scope": "Baseline Profiles, Macrobenchmark/Microbenchmark, physical device tiers, PSS/CPU/thermal/I/O/battery, paging, bounded concurrency, APK per ABI and full bundle size, 16 KiB native",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-022",
         "SRC-036",
@@ -345,10 +370,17 @@
         "SRC-060",
         "SRC-082",
         "SRC-090",
-        "SRC-091"
+        "SRC-091",
+        "SRC-103",
+        "SRC-105",
+        "SRC-109",
+        "SRC-110",
+        "SRC-111",
+        "SRC-112"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-16",
@@ -364,7 +396,10 @@
         "SRC-092",
         "SRC-093",
         "SRC-099",
-        "SRC-100"
+        "SRC-100",
+        "SRC-104",
+        "SRC-108",
+        "SRC-115"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -389,7 +424,9 @@
         "SRC-057",
         "SRC-058",
         "SRC-059",
-        "SRC-062"
+        "SRC-062",
+        "SRC-111",
+        "SRC-112"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": []
@@ -398,23 +435,31 @@
       "id": "R-18",
       "title": "Unknowns and negative evidence",
       "scope": "Mine issue trackers, release notes, CVEs, user reviews and postmortems for data loss/UX gaps; scan adjacent tools and standards; record excluded candidates, failed searches and contradictions; second discovery pass, upgrade/rollback and uninstall, cross-provider metadata loss, accessibility, disaster recovery and export, supply-chain and maintenance failure",
-      "status": "pending",
+      "status": "in_progress",
       "evidence": [
         "SRC-024",
         "SRC-027",
-        "SRC-028"
+        "SRC-028",
+        "SRC-116",
+        "SRC-117"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-19",
       "title": "Optional local intelligence",
       "scope": "OCR, semantic search, image similarity, local model provenance, size/RAM/power/privacy, opt-in, no AI-directed destructive action",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-101",
+        "SRC-111",
+        "SRC-112"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
-      "depends_on": []
+      "depends_on": [],
+      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
     },
     {
       "id": "R-20",
@@ -465,7 +510,10 @@
         "SRC-054",
         "SRC-085",
         "SRC-088",
-        "SRC-092"
+        "SRC-092",
+        "SRC-101",
+        "SRC-109",
+        "SRC-110"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20."

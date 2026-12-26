@@ -1,5 +1,5 @@
 {
-  "revision": 6,
+  "revision": 7,
   "sources": [
     {
       "id": "SRC-001",
@@ -1896,6 +1896,335 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Documentation search excerpts reviewed; full pinned implementation, exact license and runtime behavior not verified."
+    },
+    {
+      "id": "SRC-101",
+      "url": "https://www.sqlite.org/fts5.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Unicode61 folding and trigram tokenization are not locale-specific filename equality or universal substring search.",
+      "topics": [
+        "R-10",
+        "R-19",
+        "R-21"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-25"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-102",
+      "url": "https://developer.android.com/reference/android/provider/MediaStore",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Volume generation and version must be tracked separately; version change requires full reconciliation.",
+      "topics": [
+        "R-10",
+        "R-13"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-23",
+        "FLR-37"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-103",
+      "url": "https://developer.android.com/reference/android/os/FileObserver",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Observation ceases when observer is collected or watched object deleted; events cannot be treated as durable inventory.",
+      "topics": [
+        "R-10",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-104",
+      "url": "https://developer.android.com/reference/android/graphics/pdf/PdfRenderer",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Seekable input and minimal-permission isolated process recommended for untrusted documents.",
+      "topics": [
+        "R-11",
+        "R-16"
+      ],
+      "features": [
+        "FLR-30"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-105",
+      "url": "https://developer.android.com/reference/android/graphics/BitmapFactory.Options?authuser=19",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Subsampling reduces pixel allocations; bound dimensions and simultaneous decodes.",
+      "topics": [
+        "R-11",
+        "R-15"
+      ],
+      "features": [
+        "FLR-28",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-106",
+      "url": "https://developer.android.com/develop/ui/compose/accessibility/semantics?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Custom components require correct semantic representation and traversal.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-07",
+        "CORE-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-107",
+      "url": "https://developer.android.com/develop/ui/compose/layouts/adaptive/get-started-with-adaptive-apps",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Adapt to window width, posture and font scaling rather than device labels.",
+      "topics": [
+        "R-14"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-07",
+        "CORE-02"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-108",
+      "url": "https://developer.android.com/develop/ui/compose/accessibility/testing",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Automated accessibility checks complement manual TalkBack and Switch Access verification.",
+      "topics": [
+        "R-14",
+        "R-16"
+      ],
+      "features": [
+        "CORE-01",
+        "CORE-16",
+        "FLR-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-109",
+      "url": "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview?authuser=0",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Benchmark compilation state, metrics, battery and physical device conditions matter; emulator is not performance acceptance.",
+      "topics": [
+        "R-15",
+        "R-21"
+      ],
+      "features": [
+        "CORE-07",
+        "CORE-16",
+        "FLR-27"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-110",
+      "url": "https://developer.android.com/topic/performance/baselineprofiles/overview",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Profile-guided compilation is a candidate for critical journeys; upstream gains do not predict this app.",
+      "topics": [
+        "R-15",
+        "R-21"
+      ],
+      "features": [
+        "CORE-07",
+        "FLR-01"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-111",
+      "url": "https://developers.google.com/ml-kit/vision/text-recognition/v2/android",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Bundled vs dynamically downloaded OCR models trade package size against availability; proprietary service terms and offline behavior need evaluation.",
+      "topics": [
+        "R-19",
+        "R-15",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-25"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-112",
+      "url": "https://tesseract-ocr.github.io/tessdoc/Data-Files.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Different traineddata families trade accuracy and speed; exact Turkish model, license, native integration and size not verified.",
+      "topics": [
+        "R-19",
+        "R-15",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-113",
+      "url": "https://www.sqlite.org/backup.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Online database backup API creates database snapshot; not a guarantee that raw file copy is consistent.",
+      "topics": [
+        "R-11",
+        "R-13",
+        "R-05"
+      ],
+      "features": [
+        "FLR-33",
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-114",
+      "url": "https://www.sqlite.org/wal.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "WAL may contain committed state absent from main database file.",
+      "topics": [
+        "R-11",
+        "R-13",
+        "R-05"
+      ],
+      "features": [
+        "FLR-33",
+        "FLR-36"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-115",
+      "url": "https://developer.android.com/reference/android/content/pm/PackageInstaller.Session?authuser=5",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Install sessions require compatible split identity and may require user action.",
+      "topics": [
+        "R-12",
+        "R-16"
+      ],
+      "features": [
+        "FLR-35"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary documentation or search excerpt; no pinned implementation or Android runtime verification."
+    },
+    {
+      "id": "SRC-116",
+      "url": "https://github.com/zhanghai/MaterialFiles/issues/1062",
+      "type": "issue-report",
+      "status": "reviewed_issue_lead",
+      "evidence_level": "E1",
+      "finding": "Historical multi-user/root transfer failure report; not reproduced or proof of current behavior.",
+      "topics": [
+        "R-18",
+        "R-12",
+        "R-04"
+      ],
+      "features": [
+        "FLR-02",
+        "FLR-39"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Historical report search excerpt; not reproduced, current status and root cause unverified."
+    },
+    {
+      "id": "SRC-117",
+      "url": "https://github.com/zhanghai/MaterialFiles/issues/892",
+      "type": "issue-report",
+      "status": "reviewed_issue_lead",
+      "evidence_level": "E1",
+      "finding": "Historical Android/data and OBB access report; OS and OEM-specific lead only, no bypass adoption.",
+      "topics": [
+        "R-18",
+        "R-01",
+        "R-02"
+      ],
+      "features": [
+        "FLR-02"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Historical report search excerpt; not reproduced, current status and root cause unverified."
     }
   ]
 }

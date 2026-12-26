@@ -14,6 +14,8 @@
 | [R-01 Android platform](research/R-01-ANDROID-PLATFORM.md) | First evidence pass, limitations and tests |
 | [R-02 competitor discovery](research/R-02-COMPETITORS.md) | First matrix, pinned candidates and gaps |
 | [R-06/R-07/R-08 archive and remote contracts](research/R-06-R-08-ARCHIVE-REMOTE.md) | Initial archive, remote and security evidence |
+| [R-10..R-15/R-18/R-19 discovery](research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md) | Search, preview, developer tools, backup, UX, performance, unknowns and OCR |
+| [Host SQLite probe](research/experiments/SQLITE-FTS-PROBE.md) | Reproducible synthetic FTS findings |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |
