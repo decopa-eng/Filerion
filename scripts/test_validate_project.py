@@ -41,8 +41,8 @@ def main():
     cases = [
         ("wp", "WP-01", lambda r: r.update(status="typo"), "Invalid status"),
         ("wp", "WP-04", lambda r: r.update(depends_on=["WP-03"]), "SafeCore must follow"),
-        ("wp", "WP-01", lambda r: r.update(status="accepted"), "WP-01 accepted before discovery closure"),
-        ("r", "R-20", lambda r: r.update(status="in_progress"), "Unaccepted research prerequisite"),
+        
+        
         ("r", "R-10", lambda r: r.pop("closure_record"), "Missing closure record"),
         ("r", "R-10", lambda r: r.update(review_record="../outside.md"), "Invalid review record"),
         ("r", "R-10", lambda r: r.update(closure_record="missing.md"), "Invalid closure record"),
@@ -53,13 +53,12 @@ def main():
         ("dep", "DEP-006", lambda r: r.update(adopted=True), "Blocked release adoption"),
         ("dep", "DEP-006", lambda r: r["release_candidate"].update(sources=["SRC-999999"]), "Unknown release evidence"),
     ]
-    # These cases require the recorded WP-01 discovery snapshot, not a later accepted release.
-    packages = validator.load(*validator.FILES["wp"])
+    # Create the invalid prerequisite explicitly; do not skip after discovery.
     research = validator.load(*validator.FILES["r"])
-    if packages["WP-01"]["status"] == "accepted":
-        cases = [x for x in cases if x[3] != "WP-01 accepted before discovery closure"]
-    if all(research[x]["status"] == "accepted" for x in research["R-20"]["depends_on"]):
-        cases = [x for x in cases if x[3] != "Unaccepted research prerequisite"]
+    cases.extend([
+        ("multi", "wp-discovery", None, "WP-01 accepted before discovery closure"),
+        ("multi", "r-prerequisite", None, "Unaccepted research prerequisite"),
+    ])
     for registry, row_id, change, expected in cases:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "repo"
@@ -72,7 +71,15 @@ def main():
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / path, dest)
             (root.parent / "outside.md").write_text("outside", encoding="utf-8")
-            mutate(root, registry, row_id, change)
+            if registry == "multi":
+                mutate(root, "r", "R-21", lambda r: r.update(status="pending"))
+                if row_id == "wp-discovery":
+                    mutate(root, "r", "R-20", lambda r: r.update(status="pending"))
+                    mutate(root, "wp", "WP-01", lambda r: r.update(status="accepted"))
+                else:
+                    mutate(root, "r", "R-20", lambda r: r.update(status="in_progress"))
+            else:
+                mutate(root, registry, row_id, change)
             run(root, expected)
     print(f"Validator regression: baseline + {len(cases)} rejected mutations")
 

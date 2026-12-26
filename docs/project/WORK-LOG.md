@@ -87,3 +87,6 @@
 
 ## LOG-027 — 2026-12-26
 - Parent 2674364ed9de30ee04a1da15a0691e94aeef18f4. Classified 143 missing direct evidence records without inventing proof; contextual links for all 250. Refined 18 critical protocols, corrected composition wiring and private mutation boundary. Persistent validator and 24 negative mutations executed twice against nine full proposed registries. No Node/Python exact checkout or Android build; all tests not_run, both replans retained. First combined connector attempt exceeded tool-call limit; publication separated from validation.
+
+## LOG-028 — 2026-12-26
+- Parent 734cfacea389f1bdc7b90b18ec6168c1ecb72d4a. Local Git DNS still fails. Public repo confirmed, GitHub standard public runner free per official billing docs; configured restricted main-only planning CI, no external actions or credentials, paid service, artifacts, cache or settings change. Fixed two Python prerequisite regression cases that previously skipped after discovery acceptance. Remote execution not yet observed; no app build or gate change. Candidate readback before publication.

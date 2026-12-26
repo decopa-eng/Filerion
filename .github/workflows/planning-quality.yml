@@ -1,0 +1,57 @@
+name: Planning quality
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'docs/**'
+      - 'PROJECT-STATE.md'
+      - '.github/workflows/planning-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planning-quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = decopa-eng/Filerion
+          test "$GITHUB_SERVER_URL" = https://github.com
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git -c credential.helper= fetch --no-tags --depth=1 "https://github.com/decopa-eng/Filerion.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
+          printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
+      - name: Record runner versions
+        run: |
+          set -euo pipefail
+          python3 --version
+          node --version
+          git --version
+          uname -sr
+      - name: Validate canonical registries
+        run: python3 -B scripts/validate_project.py
+      - name: Reject invalid planning mutations
+        run: python3 -B scripts/test_validate_project.py
+      - name: Validate R-20 draft and negative cases
+        run: node scripts/validate_synthesis.mjs --self-test
+      - name: Ensure tracked files unchanged
+        run: git diff --exit-code HEAD --

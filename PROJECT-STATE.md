@@ -8,3 +8,5 @@ Resume at [index](docs/INDEX.md), [work plan](docs/project/WORK-PLAN.md), [topic
 R-20 draft baseline: 250 proposed requirements (112 feature slices, 138 finding controls), 250 not-run tests, 138/138 findings mapped, 56/56 areas assigned, 25 logical components. Rev 2.0 draft only; rev 1.2 canonical. WP-02/R-20 in progress; build feasibility, granular acceptance and full checkout validation open.
 
 R-20 validation refinement: 250/250 requirements have contextual provenance (143 without direct finding evidence); 18 critical protocols specified, all not_run. Persistent JS validator functions executed twice on full nine-registry proposed snapshot, 24 negative mutations rejected each time. Exact Node/Python checkout and Android build remain open. Runtime composition dependencies and private mutation boundary clarified; no product acceptance.
+
+Exact-checkout planning CI configured for public main only, standard free Linux runner, read-only, no external actions or paid resources. Python prerequisite regressions no longer skipped after discovery acceptance. Remote run evidence pending; no Android build or gate acceptance.
