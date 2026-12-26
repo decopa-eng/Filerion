@@ -59,6 +59,11 @@
 | [Backup/sync contract](research/BACKUP-SYNC-AUTOMATION-CONTRACT.md) | Retention, deletion and scheduling boundaries |
 | [Performance measurement contract](research/PERFORMANCE-MEASUREMENT-CONTRACT.md) | Provisional budgets and measurement definitions |
 | [Sync/metric probe](research/experiments/SYNC-METRIC-PROBE.md) | 150 model checks, no performance result |
+| [R-02 research closure](research/closures/R-02.md) | Android competitor discovery |
+| [Android competitor matrix](research/ANDROID-COMPETITOR-MATRIX.md) | 18 products, claims and unknowns |
+| [R-19 research closure](research/closures/R-19.md) | Optional local intelligence discovery |
+| [Local intelligence contract](research/LOCAL-INTELLIGENCE-CONTRACT.md) | Model footprint, privacy and optional adoption |
+| [Model admission probe](research/experiments/MODEL-ADMISSION-PROBE.md) | Synthetic policy test |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

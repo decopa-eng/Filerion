@@ -30,3 +30,6 @@ SRC-269..285, FIND-114..119, [preview/developer matrix](PREVIEW-DEVELOPER-MATRIX
 
 ## R-13/R-15 discovery exits
 SRC-286..295, FIND-120..124; [backup contract](BACKUP-SYNC-AUTOMATION-CONTRACT.md), [performance contract](PERFORMANCE-MEASUREMENT-CONTRACT.md), [host model](experiments/SYNC-METRIC-PROBE.md). Research only, runtime and exact toolchain open.
+
+## R-19 discovery exit
+[Local intelligence contract](LOCAL-INTELLIGENCE-CONTRACT.md), [closure](closures/R-19.md), [admission model](experiments/MODEL-ADMISSION-PROBE.md). Optional OCR only after privacy/resource verification; no inference.

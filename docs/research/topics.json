@@ -1,5 +1,5 @@
 {
-  "revision": 21,
+  "revision": 22,
   "topics": [
     {
       "id": "R-01",
@@ -57,7 +57,7 @@
       "id": "R-02",
       "title": "Android file managers and UX",
       "scope": "Material Files, Amaze, Fossify, Ghost Commander, MiXplorer, Solid Explorer, X-plore, Total Commander, FX, CX, Files by Google, Samsung My Files, File Manager+, Root Explorer, ZArchiver, MT Manager; distinguish open vs closed and observed vs claimed",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-003",
         "SRC-004",
@@ -94,11 +94,17 @@
         "SRC-083",
         "SRC-084",
         "SRC-085",
-        "SRC-117"
+        "SRC-117",
+        "SRC-296",
+        "SRC-297",
+        "SRC-298",
+        "SRC-299",
+        "SRC-300"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-02-COMPETITORS.md"
+      "review_record": "docs/research/closures/R-02.md",
+      "closure_record": "docs/research/closures/R-02.md"
     },
     {
       "id": "R-03",
@@ -344,7 +350,9 @@
         "SRC-232",
         "SRC-233",
         "SRC-243",
-        "SRC-279"
+        "SRC-279",
+        "SRC-298",
+        "SRC-300"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -420,7 +428,9 @@
         "SRC-258",
         "SRC-266",
         "SRC-267",
-        "SRC-268"
+        "SRC-268",
+        "SRC-297",
+        "SRC-303"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -638,7 +648,14 @@
         "SRC-290",
         "SRC-291",
         "SRC-292",
-        "SRC-295"
+        "SRC-295",
+        "SRC-302",
+        "SRC-304",
+        "SRC-306",
+        "SRC-310",
+        "SRC-311",
+        "SRC-314",
+        "SRC-315"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -720,7 +737,8 @@
         "SRC-280",
         "SRC-281",
         "SRC-285",
-        "SRC-295"
+        "SRC-295",
+        "SRC-316"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -790,7 +808,12 @@
         "SRC-283",
         "SRC-284",
         "SRC-293",
-        "SRC-294"
+        "SRC-294",
+        "SRC-303",
+        "SRC-308",
+        "SRC-309",
+        "SRC-312",
+        "SRC-313"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -817,15 +840,32 @@
       "id": "R-19",
       "title": "Optional local intelligence",
       "scope": "OCR, semantic search, image similarity, local model provenance, size/RAM/power/privacy, opt-in, no AI-directed destructive action",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-101",
         "SRC-111",
-        "SRC-112"
+        "SRC-112",
+        "SRC-301",
+        "SRC-302",
+        "SRC-303",
+        "SRC-304",
+        "SRC-305",
+        "SRC-306",
+        "SRC-307",
+        "SRC-308",
+        "SRC-309",
+        "SRC-310",
+        "SRC-311",
+        "SRC-312",
+        "SRC-313",
+        "SRC-314",
+        "SRC-315",
+        "SRC-316"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-10-R-19-SEARCH-PREVIEW-QUALITY.md"
+      "review_record": "docs/research/closures/R-19.md",
+      "closure_record": "docs/research/closures/R-19.md"
     },
     {
       "id": "R-20",
@@ -898,7 +938,9 @@
         "SRC-177",
         "SRC-253",
         "SRC-260",
-        "SRC-276"
+        "SRC-276",
+        "SRC-305",
+        "SRC-307"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",

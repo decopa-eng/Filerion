@@ -72,3 +72,6 @@
 
 ## LOG-022 — 2026-12-26
 - Verified parent 5816f1b9bdf8bca404a7d75bc55ed56987e16c4c. Added SRC-286..295, FIND-120..124; amended three existing source records without duplicate IDs. Pinned restic and Syncthing root licenses as references only. R-13/R-15 research accepted (15/20); backup and performance contracts, G3/G5 refinement. Ran host model twice, 150 checks each, no real delete or benchmark. Thresholds illustrative; no device/build, dependency adoption, full checkout validator or independent review. Candidate structural and executed blob checks before publication; both replans retained.
+
+## LOG-023 — 2026-12-26
+- Verified parent dfe383e495597e055451b770fb82631204db7620. Added SRC-296..316, FIND-125..128; corrected initial source-count assertion (expected 320, actual 316) before candidate creation. Two prior vendor descriptions updated, 18-product matrix; pinned two OCR model-family licenses/READMEs and four tree entries (not downloaded). R-02/R-19 bounded research accepted (17/20). V8 admission function twice, 105 cases each. No OCR, Android build/device, dependency adoption, exact checkout Python validation or independent audit. Both replans retained. Candidate readback required.

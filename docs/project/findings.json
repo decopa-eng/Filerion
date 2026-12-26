@@ -1,5 +1,5 @@
 {
-  "revision": 22,
+  "revision": 23,
   "findings": [
     {
       "id": "FIND-001",
@@ -1572,6 +1572,68 @@
       "evidence": [
         "SRC-011",
         "SRC-276"
+      ]
+    },
+    {
+      "id": "FIND-125",
+      "description": "Optional intelligence may consume more model storage than expected from SDK download size.",
+      "severity": "medium",
+      "feature": "FLR-06",
+      "research": "R-19",
+      "status": "open",
+      "resolution": "Separate raw model bytes, compressed delivery, native runtime, installed storage, working RAM and energy; optional admission after measured benefit.",
+      "evidence": [
+        "SRC-302",
+        "SRC-304",
+        "SRC-310",
+        "SRC-311",
+        "SRC-314",
+        "SRC-315"
+      ]
+    },
+    {
+      "id": "FIND-126",
+      "description": "Local inference does not establish zero telemetry or perpetual offline availability.",
+      "severity": "high",
+      "feature": "FLR-20",
+      "research": "R-19",
+      "status": "open",
+      "resolution": "Explicit consent for model download and privacy/terms review; no hidden telemetry or cloud fallback; normal search fallback.",
+      "evidence": [
+        "SRC-301",
+        "SRC-302",
+        "SRC-303",
+        "SRC-306",
+        "SRC-307"
+      ]
+    },
+    {
+      "id": "FIND-127",
+      "description": "OCR/similarity data may outlive grants or source versions and cannot authorize destruction.",
+      "severity": "high",
+      "feature": "FLR-25",
+      "research": "R-19",
+      "status": "open",
+      "resolution": "Bind records to scope/version/model, purge on revoke, recheck before display; suggestions only, exact verification and separate user action for mutation.",
+      "evidence": [
+        "SRC-316",
+        "SRC-101",
+        "SRC-102"
+      ]
+    },
+    {
+      "id": "FIND-128",
+      "description": "Competitor claims do not establish safe equivalence, performance or absence of features.",
+      "severity": "medium",
+      "feature": "FLR-01",
+      "research": "R-02",
+      "status": "open",
+      "resolution": "Claimed/inspected/unknown cells with sources; no inferred parity; later matched scenario tests.",
+      "evidence": [
+        "SRC-296",
+        "SRC-299",
+        "SRC-081",
+        "SRC-083"
       ]
     }
   ]

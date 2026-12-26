@@ -1,5 +1,5 @@
 {
-  "revision": 21,
+  "revision": 22,
   "sources": [
     {
       "id": "SRC-001",
@@ -525,7 +525,7 @@
       "type": "catalog-or-vendor",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "Vendor advertises dual panels, tabs, archives and customizable actions; observable claims only.",
+      "finding": "Vendor advertises dual panels, tabs, archives and customizable actions; observable claims only. Official vendor page rechecked: landscape dual panel, tabs, customizable buttons and archive add-ons; no runtime proof.",
       "topics": [
         "R-02"
       ],
@@ -923,7 +923,7 @@
       "type": "vendor-description",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "Developer-channel release descriptions for advanced APK/resource tools, SQLite and preview; attribution not independently confirmed.",
+      "finding": "Developer-channel release descriptions for advanced APK/resource tools, SQLite and preview; attribution not independently confirmed. Channel self-identifies developer as Bin; independent publisher attribution unresolved; third-party mtmanager.app not retained as official evidence.",
       "topics": [
         "R-02",
         "R-12"
@@ -5651,6 +5651,415 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Synthetic model only; seven facts assumed, not obtained from providers; illustrative thresholds, no filesystem mutation or benchmark."
+    },
+    {
+      "id": "SRC-296",
+      "url": "https://www.lonelycatgames.com/apps/xplore",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor claims tree navigation, SMB, vault and database viewing; no Git claim established.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-01",
+        "FLR-07",
+        "FLR-11",
+        "FLR-17",
+        "FLR-33"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-297",
+      "url": "https://www.lonelycatgames.com/docs/xplore/vault",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes nested encrypted ZIP representation for hiding names and portable catalog copying; not security audit.",
+      "topics": [
+        "R-02",
+        "R-09"
+      ],
+      "features": [
+        "FLR-17"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-298",
+      "url": "https://www.lonelycatgames.com/docs/xplore/wifi-share",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes scoped LAN sharing and read-only controls; authentication and transport not verified.",
+      "topics": [
+        "R-02",
+        "R-07"
+      ],
+      "features": [
+        "FLR-14",
+        "FLR-15"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-299",
+      "url": "https://www.ghisler.com/android.htm",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor describes dual panels, multi-rename, content comparison and command bar; shell commands not a default FILERION feature.",
+      "topics": [
+        "R-02"
+      ],
+      "features": [
+        "FLR-07",
+        "FLR-08",
+        "FLR-19",
+        "FLR-31"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-300",
+      "url": "https://www.ghisler.com/androidplugins/googleplay/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Separate LAN/WebDAV/cloud plugins; platform and account dependencies may differ.",
+      "topics": [
+        "R-02",
+        "R-07"
+      ],
+      "features": [
+        "FLR-11",
+        "FLR-13"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-301",
+      "url": "https://developers.google.com/ml-kit/vision/text-recognition/v2/languages",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Turkish and English Latin-script supported in documented language list, not measured accuracy.",
+      "topics": [
+        "R-19"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-302",
+      "url": "https://developers.google.com/ml-kit/tips/installation-paths",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Bundled model usable at install vs Google Play services download before use; footprint must include model storage and runtime.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-303",
+      "url": "https://developers.google.com/ml-kit/terms",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Vendor states input/output processed on device, metrics data collected; proprietary terms and privacy policy must be evaluated.",
+      "topics": [
+        "R-19",
+        "R-09",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-304",
+      "url": "https://developers.google.com/edge/litert/performance/delegates",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Hardware delegate support and accuracy differ; CPU fallback and overhead must be measured.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-25",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-305",
+      "url": "https://developers.google.com/edge/litert/android?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "LiteRT runtime/API compatibility; no selected version or accelerator guarantee.",
+      "topics": [
+        "R-19",
+        "R-21"
+      ],
+      "features": [
+        "FLR-25",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-306",
+      "url": "https://developer.android.com/ai/gemini-nano?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AICore hardware and model/token constraints; no hybrid cloud fallback approved.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-25"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-307",
+      "url": "https://developers.google.com/ml-kit/genai/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Model availability/version depends on RAM, OS and AICore state; defer generative feature.",
+      "topics": [
+        "R-19",
+        "R-21"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-25"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Primary description/search excerpt, not observed runtime behavior."
+    },
+    {
+      "id": "SRC-308",
+      "url": "https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root license text inspected.",
+      "topics": [
+        "R-19",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "limitation": "Pinned source/license text, not executed or complete artifact clearance."
+    },
+    {
+      "id": "SRC-309",
+      "url": "https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/README.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "fast family README claims Apache-2.0 model data and LSTM compatibility; engine pairing and notices pending.",
+      "topics": [
+        "R-19",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "blob_sha": "2b07ea0c9e16c155bb293548b25de18d63703bdf",
+      "limitation": "Pinned source/license text, not executed or complete artifact clearance."
+    },
+    {
+      "id": "SRC-310",
+      "url": "https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_tree_metadata",
+      "evidence_level": "E2",
+      "finding": "Git tree reports 4113088 bytes and blob identity; bytes not retrieved or executed.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "blob_sha": "bbef4675053b5b468cdb477053e28b1c698ba08e",
+      "limitation": "Pinned Git tree metadata only; model contents not inspected, SHA-256/download and accuracy not verified.",
+      "size_bytes": 4113088
+    },
+    {
+      "id": "SRC-311",
+      "url": "https://github.com/tesseract-ocr/tessdata_fast/blob/87416418657359cb625c412a48b6e1d6d41c29bd/tur.traineddata",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_tree_metadata",
+      "evidence_level": "E2",
+      "finding": "Git tree reports 4550554 bytes and blob identity; bytes not retrieved or executed.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "blob_sha": "1f0b331ef29f50ceb7c44da58e38c7ec42314d0a",
+      "limitation": "Pinned Git tree metadata only; model contents not inspected, SHA-256/download and accuracy not verified.",
+      "size_bytes": 4550554
+    },
+    {
+      "id": "SRC-312",
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/LICENSE",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Apache-2.0 root license text inspected.",
+      "topics": [
+        "R-19",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "blob_sha": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe",
+      "limitation": "Pinned source/license text, not executed or complete artifact clearance."
+    },
+    {
+      "id": "SRC-313",
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/README.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "best family README claims Apache-2.0 model data and LSTM compatibility; engine pairing and notices pending.",
+      "topics": [
+        "R-19",
+        "R-17"
+      ],
+      "features": [
+        "FLR-06"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "blob_sha": "4b1345ed197d9d62b7cd9e5ac9043c1ed7df1a58",
+      "limitation": "Pinned source/license text, not executed or complete artifact clearance."
+    },
+    {
+      "id": "SRC-314",
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/eng.traineddata",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_tree_metadata",
+      "evidence_level": "E2",
+      "finding": "Git tree reports 15400601 bytes and blob identity; bytes not retrieved or executed.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "blob_sha": "176dc3220de7db34d3b3aecbfa42043a6038348b",
+      "limitation": "Pinned Git tree metadata only; model contents not inspected, SHA-256/download and accuracy not verified.",
+      "size_bytes": 15400601
+    },
+    {
+      "id": "SRC-315",
+      "url": "https://github.com/tesseract-ocr/tessdata_best/blob/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/tur.traineddata",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_tree_metadata",
+      "evidence_level": "E2",
+      "finding": "Git tree reports 7456265 bytes and blob identity; bytes not retrieved or executed.",
+      "topics": [
+        "R-19",
+        "R-15"
+      ],
+      "features": [
+        "FLR-06",
+        "CORE-07"
+      ],
+      "checked": "2026-12-26",
+      "revision": "e12c65a915945e4c28e237a9b52bc4a8f39a0cec",
+      "blob_sha": "297ecddbccd5e597037d2be34043bb0a0c53f3be",
+      "limitation": "Pinned Git tree metadata only; model contents not inspected, SHA-256/download and accuracy not verified.",
+      "size_bytes": 7456265
+    },
+    {
+      "id": "SRC-316",
+      "url": "docs/research/experiments/MODEL-ADMISSION-PROBE.js",
+      "type": "internal-experiment",
+      "status": "executed_synthetic_model",
+      "evidence_level": "E3",
+      "finding": "V8 synthetic policy gate: 105 cases twice; unknown/missing facts fail closed.",
+      "topics": [
+        "R-19",
+        "R-16"
+      ],
+      "features": [
+        "FLR-06",
+        "FLR-25",
+        "FLR-20"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Abstract supplied facts, not OCR or Android execution, not proof of runtime privacy/authorization."
     }
   ]
 }

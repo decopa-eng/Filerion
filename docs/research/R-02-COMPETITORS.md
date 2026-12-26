@@ -37,3 +37,6 @@ Five pinned root license texts inspected (SRC-055..059). Twig pinned additional 
 
 ## Pass 3 — pinned provider architecture inspection
 SRC-081..085: examined Material Files foreign copy/move and registry helpers, Twig FileSystem and transfer checkpoints, and Amaze module declarations. Source-level findings inform R-04/R-05; no whole-app failure or license clearance asserted. See [provider safety](R-04-R-05-PROVIDER-SAFETY.md). R-02 still in progress.
+
+## Pass 4 — R-02 discovery exit
+[18-product documentary matrix](ANDROID-COMPETITOR-MATRIX.md), [closure](closures/R-02.md). Unknown cells retained, no runtime parity.
