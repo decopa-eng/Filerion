@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/probe_patch_candidates.py'
       - 'scripts/probe_guava_dependency_metadata.py'
+      - 'scripts/probe_candidate_origin_license.py'
+      - 'docs/research/experiments/UTP-LISTENER-RUN-084.json'
       - 'docs/research/experiments/UTP-GUAVA-RUN-068-FAILURE.json'
       - 'docs/research/experiments/DEPENDENCY-PATCH-CANDIDATES.json'
       - 'docs/research/experiments/UTP-NETTY-FAMILY-CANDIDATES.json'
@@ -40,7 +42,7 @@ jobs:
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
       - name: Screen exact patch candidate metadata
-        run: python3 -B scripts/probe_guava_dependency_metadata.py
+        run: python3 -B scripts/probe_candidate_origin_license.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

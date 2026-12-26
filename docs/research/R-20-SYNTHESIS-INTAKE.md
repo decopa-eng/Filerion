@@ -110,3 +110,5 @@ CORE-01..16 refinement: REQ/TST-424..455, 455 proposed requirements/tests, all n
 RUN-080 exact Guava delta trial passed; four UTP advisory matches remain. 417 sources, 455 planned tests. Remaining scope indexed; no dependency adoption or WP-02 acceptance.
 
 RUN-083 planning CI passed; 418 sources, 455 planned tests. Exact listener candidate experiment pending; no WP-02 acceptance.
+
+RUN-084 listener trial passed, zero observed matches in 455 coordinates; RUN-085 planning CI passed. 420 sources, 455 planned tests. Candidate origin/license leads experiment pending; no WP-02 acceptance.

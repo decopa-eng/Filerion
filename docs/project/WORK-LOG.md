@@ -240,3 +240,6 @@
 
 ## LOG-078 — 2026-12-27
 - Parent 2ec33c38035c6dbbc13790591c7a03dda6e4ca2a. RUN-083 planning CI exact 455-pair checkout passed 8/8 and 15/24/8 checks. SRC-418 indexed; all 455 provenance records regenerated. RUN-080 listener scope: four residual matches; exact six existing module trial adds aligned httpmime/bcutil. Fresh candidate POM/OSV checks, exact 52 selected snapshots and four target rows, callback coverage, zero observed residual/metadata/UTP matches and prior guards via exact reversible projection. Eight synthetic checks prepared; actual CI pending. No device runtime, license, independent trust, vendor support or adoption. Both replans preserved.
+
+## LOG-079 — 2026-12-27
+- Parent 8f9827a01a89915d02d5d132f4cb3f7f6710f3f4. RUN-084 exact listener success: 455 observed Maven coordinates, zero matches, 52 UTP rows, 136 selected coordinates, zero unexpected differences, 64 fixtures, identical APK/replay. RUN-085 exact planning CI 8/8, 15/24/8 cases. SRC-419/420 indexed; full inventory and evidence saved, 455 provenance records regenerated. Next 21 candidate JARs and metadata origin consistency and license/notice lead inventory without extraction or execution. Six fixtures prepared, actual CI pending. No independent publisher trust, license clearance, device runtime, product adoption or gate transition. Both replans preserved.
