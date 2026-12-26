@@ -70,3 +70,5 @@ RUN-048 corrected metadata success; 30/32 POM coverage, two absent index version
 FLR-08/09/10 scope refinement: REQ/TST-292..303, 303 proposed requirements/tests, all not_run. RUN-051 planning CI passed on parent; RUN-050 residual scope experiment in progress at observation. No adoption or WP-02 acceptance.
 
 FLR-11/12/13 scope refinement: REQ/TST-304..315, 315 proposed requirements/tests, all not_run. RUN-052 planning CI passed on parent; RUN-050 residual scope experiment in progress at observation. No adoption or WP-02 acceptance.
+
+RUN-050 residual scope success; 18/19 selected, four Lint residuals and UTP selections identified. 395 sources, 315 planned tests. Expanded Lint-only trial pending; no adoption or gate acceptance.

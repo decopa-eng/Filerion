@@ -25,6 +25,15 @@ class GuavaResolutionObserver implements DependencyResolutionListener {
             c.id instanceof ModuleComponentIdentifier &&
             watched.contains(c.id.group + ":" + c.id.module + ":" + c.id.version)
         }
+        if (d.path == ":androidLintTool" && System.getenv("FILERION_LINT_COMPONENTS") == "1") {
+            def keys = ["com.google.guava:guava", "org.apache.commons:commons-lang3",
+                        "org.apache.httpcomponents:httpclient", "org.bouncycastle:bcpkix-jdk18on",
+                        "org.bouncycastle:bcprov-jdk18on", "org.bouncycastle:bcutil-jdk18on"] as Set
+            def versions = components.findAll { c ->
+                c.id instanceof ModuleComponentIdentifier && keys.contains(c.id.group + ":" + c.id.module)
+            }.collect { c -> c.id.group + ":" + c.id.module + ":" + c.id.version }.sort()
+            println("LINT_COMPONENTS " + JsonOutput.toJson([event: event, selected: versions]))
+        }
         if (selected.isEmpty() && residual.isEmpty()) return
         def edges = graph.allDependencies
         if (edges.size() > 50000) throw new GradleException("Observation edge budget exceeded")

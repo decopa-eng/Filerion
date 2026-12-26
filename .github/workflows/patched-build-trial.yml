@@ -39,7 +39,7 @@ jobs:
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
       - name: Run isolated constrained classpath build and class-source observation
-        run: python3 -B scripts/probe_patched_build.py --residual-scope
+        run: python3 -B scripts/probe_patched_build.py --lint-full
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

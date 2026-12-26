@@ -27,6 +27,16 @@ PATCHES = {
     "org.jdom:jdom2": "2.0.6.1",
 }
 
+LINT_PATCHES = {
+    "com.google.guava:guava": "33.7.2-jre",
+    "org.apache.commons:commons-lang3": "3.18.0",
+    "org.apache.httpcomponents:httpclient": "4.5.14",
+    "org.bouncycastle:bcpkix-jdk18on": "1.85",
+    "org.bouncycastle:bcprov-jdk18on": "1.85",
+    "org.bouncycastle:bcutil-jdk18on": "1.85",
+}
+
+
 def scan(coords):
     keys = sorted(set(coords))
     queries = [{"package": {"name": k.rsplit(":", 1)[0], "ecosystem": "Maven"},
@@ -34,7 +44,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False):
+def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=False, lint_full=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -63,12 +73,13 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
     desired = {k + ":" + v for k, v in PATCHES.items()}
     with tempfile.TemporaryDirectory(prefix="filerion-patch-trial-") as temp:
         work = Path(temp)
-        for i, (key, version) in enumerate(PATCHES.items()):
+        preflight = {**PATCHES, **LINT_PATCHES} if lint_full else PATCHES
+        for i, (key, version) in enumerate(preflight.items()):
             directory = work / ("pom-" + str(i))
             directory.mkdir()
             group, artifact = key.split(":")
             print("PATCH_PREFLIGHT " + json.dumps(pom("https://repo.maven.apache.org/maven2", group, artifact, version, directory)), flush=True)
-        if scan(desired):
+        if scan({k + ':' + v for k, v in preflight.items()}):
             raise SystemExit("Candidate advisory match; do not execute trial")
         proj = work / "project"
         shutil.copytree(FIXTURE, proj)
@@ -86,9 +97,11 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             lint_anchor = 'apply(plugin = "org.jetbrains.kotlin.plugin.compose")'
             if text.count(lint_anchor) != 1:
                 raise ValueError("Fixture changed")
+            lint_versions = LINT_PATCHES if lint_full else {"com.google.guava:guava": "33.7.2-jre"}
             text = text.replace(lint_anchor, lint_anchor + '\n' +
                 'configurations.named("androidLintTool") {\n' +
-                '    resolutionStrategy.force("com.google.guava:guava:33.7.2-jre")\n}\n')
+                "".join(f'    resolutionStrategy.force("{key}:{version}")\n'
+                        for key, version in lint_versions.items()) + '}\n')
         build.write_text(text)
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
@@ -97,6 +110,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             env["FILERION_RESIDUAL_COORDINATES"] = ",".join(sorted(watched))
         else:
             env.pop("FILERION_RESIDUAL_COORDINATES", None)
+        env.pop("FILERION_LINT_COMPONENTS", None)
+        if lint_full:
+            env["FILERION_LINT_COMPONENTS"] = "1"
         dist = work / "gradle.zip"
         fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip", dist, 250_000_000, 180)
         verify_sha(dist, p["gradle_bin_sha256_expected"])
@@ -108,6 +124,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         stages = []
         observed_resolutions = []
         residual_rows = []
+        lint_components = []
         def execute(args):
             stage_env = env
             if trace:
@@ -126,6 +143,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                     if line.startswith("GUAVA_RESOLUTION "):
                         row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
                         observed_resolutions.append({"stage_started": str(len(stages)), **row})
+                    if lint_full and line.startswith("LINT_COMPONENTS "):
+                        row = json.loads(line.removeprefix("LINT_COMPONENTS "))
+                        lint_components.append({"stage_started": str(len(stages)), **row})
                     if residual_scope and line.startswith("RESIDUAL_RESOLUTION "):
                         row = json.loads(line.removeprefix("RESIDUAL_RESOLUTION "))
                         residual_rows.append({"stage_started": str(len(stages)), **row})
@@ -232,13 +252,36 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             for row in residual_rows:
                 print("RESIDUAL_STAGE_RESOLUTION " + json.dumps(row), flush=True)
             print("RESIDUAL_SCOPE " + json.dumps(summary), flush=True)
+        if lint_full:
+            baseline_scope = json.loads((ROOT / "docs/research/experiments/RESIDUAL-SCOPE-RUN-050.json").read_text())
+            desired_lint = sorted(k + ":" + v for k, v in LINT_PATCHES.items())
+            def utp_selection(rows):
+                return sorted((r["stage_started"], r["configuration"], tuple(sorted(r["selected"])))
+                              for r in rows if r["configuration"].startswith(":unified-test-platform-"))
+            outcome = {
+                "lint_exact_versions": len(lint_components) == 5 and
+                    {r["stage_started"] for r in lint_components} == {"1", "2", "3", "4", "5"} and
+                    all(sorted(r["selected"]) == desired_lint for r in lint_components),
+                "lint_no_watched_residuals": not any(r["configuration"] == ":androidLintTool"
+                                                      for r in residual_rows),
+                "utp_watched_selections_unchanged": utp_selection(residual_rows) ==
+                    utp_selection(baseline_scope["resolution_rows"]),
+                "candidate_advisories": scan(desired_lint),
+                "vendor_support_verified": False, "device_runtime": "not_run", "dependency_adoption": False}
+            for row in lint_components:
+                print("LINT_STAGE_COMPONENTS " + json.dumps(row), flush=True)
+            print("LINT_FULL_SCOPE " + json.dumps(outcome), flush=True)
+            if not all(outcome[k] for k in ("lint_exact_versions", "lint_no_watched_residuals",
+                                            "utp_watched_selections_unchanged")) or outcome["candidate_advisories"]:
+                raise SystemExit("Expanded Lint trial acceptance failed; retain blocker")
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"]),
-         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"]),
-         residual_scope=sys.argv[1:] == ["--residual-scope"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"], ["--residual-scope"], ["--lint-full"]),
+         lint_patch=sys.argv[1:] in (["--lint-patch"], ["--residual-scope"], ["--lint-full"]),
+         residual_scope=sys.argv[1:] in (["--residual-scope"], ["--lint-full"]),
+         lint_full=sys.argv[1:] == ["--lint-full"])

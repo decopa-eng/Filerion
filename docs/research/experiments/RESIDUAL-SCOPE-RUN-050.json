@@ -1,0 +1,4218 @@
+{
+  "run": "RUN-050",
+  "url": "https://github.com/decopa-eng/Filerion/actions/runs/51997869857",
+  "head": "d8130877251665098948fb36a6f2a21c666b608e",
+  "job": 160770865620,
+  "conclusion": "success",
+  "summary": {
+    "watched_coordinates": 19,
+    "resolution_rows": 57,
+    "observed_selected_coordinates": [
+      "com.google.guava:guava:32.0.1-jre",
+      "com.google.guava:guava:33.4.0-jre",
+      "io.netty:netty-codec-http2:4.1.110.Final",
+      "io.netty:netty-codec-http2:4.1.93.Final",
+      "io.netty:netty-codec-http:4.1.110.Final",
+      "io.netty:netty-codec-http:4.1.93.Final",
+      "io.netty:netty-codec:4.1.110.Final",
+      "io.netty:netty-codec:4.1.93.Final",
+      "io.netty:netty-common:4.1.110.Final",
+      "io.netty:netty-common:4.1.93.Final",
+      "io.netty:netty-handler-proxy:4.1.110.Final",
+      "io.netty:netty-handler-proxy:4.1.93.Final",
+      "io.netty:netty-handler:4.1.110.Final",
+      "io.netty:netty-handler:4.1.93.Final",
+      "org.apache.commons:commons-lang3:3.16.0",
+      "org.apache.httpcomponents:httpclient:4.5.6",
+      "org.bouncycastle:bcpkix-jdk18on:1.79",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    "not_observed_selected_coordinates": [
+      "com.google.guava:guava:33.3.1-jre"
+    ],
+    "fresh_osv_selected_matches": [
+      "com.google.guava:guava:32.0.1-jre",
+      "com.google.guava:guava:33.4.0-jre",
+      "io.netty:netty-codec-http2:4.1.110.Final",
+      "io.netty:netty-codec-http2:4.1.93.Final",
+      "io.netty:netty-codec-http:4.1.110.Final",
+      "io.netty:netty-codec-http:4.1.93.Final",
+      "io.netty:netty-codec:4.1.110.Final",
+      "io.netty:netty-codec:4.1.93.Final",
+      "io.netty:netty-common:4.1.110.Final",
+      "io.netty:netty-common:4.1.93.Final",
+      "io.netty:netty-handler-proxy:4.1.110.Final",
+      "io.netty:netty-handler-proxy:4.1.93.Final",
+      "io.netty:netty-handler:4.1.110.Final",
+      "io.netty:netty-handler:4.1.93.Final",
+      "org.apache.commons:commons-lang3:3.16.0",
+      "org.apache.httpcomponents:httpclient:4.5.6",
+      "org.bouncycastle:bcpkix-jdk18on:1.79",
+      "org.bouncycastle:bcprov-jdk18on:1.79"
+    ],
+    "fresh_osv_unwatched_matches": [],
+    "negative_reachability_proven": false,
+    "device_runtime": "not_run",
+    "dependency_adoption": false
+  },
+  "lint_patch": {
+    "lint_rows": 5,
+    "lint_all_patched": true,
+    "utp_old_scope_unchanged": true,
+    "old_guava_exact_loaded": false,
+    "old_guava_name_loaded": false,
+    "apk_matches_prior": true,
+    "vendor_support_verified": false,
+    "utp_runtime": "not_run",
+    "dependency_adoption": false
+  },
+  "class_scope": {
+    "stages": [
+      {
+        "stage_started": "1",
+        "jvm_logs": 2,
+        "class_load_events": 38299,
+        "unknown_or_external_source_events": 11861
+      },
+      {
+        "stage_started": "2",
+        "jvm_logs": 3,
+        "class_load_events": 50283,
+        "unknown_or_external_source_events": 16704
+      },
+      {
+        "stage_started": "3",
+        "jvm_logs": 2,
+        "class_load_events": 43797,
+        "unknown_or_external_source_events": 14095
+      },
+      {
+        "stage_started": "4",
+        "jvm_logs": 3,
+        "class_load_events": 66944,
+        "unknown_or_external_source_events": 22131
+      },
+      {
+        "stage_started": "5",
+        "jvm_logs": 3,
+        "class_load_events": 66152,
+        "unknown_or_external_source_events": 21392
+      }
+    ],
+    "source_count": 3097,
+    "hashed_bytes": 424535048,
+    "exact_residual_coordinates": [],
+    "name_residual_coordinates": [],
+    "family_event_counts": {
+      "netty": 0,
+      "guava": 6060,
+      "bouncycastle": 929,
+      "commons-lang3": 155,
+      "httpclient": 780
+    },
+    "coverage": "inherited_hotspot_class_load_logs_only",
+    "negative_reachability_proven": false,
+    "independent_binary_trust": false,
+    "dependency_adoption": false,
+    "product_runtime": "not_run"
+  },
+  "patched_build": {
+    "patches_selected": 7,
+    "selected_components": 113,
+    "runtime_unchanged": true,
+    "observed_coordinates": 484,
+    "osv_matched_coordinates": 19,
+    "selected_osv_matches": 0,
+    "runtime_osv_matches": 0,
+    "first_release": "00a240bcc8533ad711ab0ee52fd2f681948acccd1b1dd37188ba9454d073f3ad",
+    "replay_release": "00a240bcc8533ad711ab0ee52fd2f681948acccd1b1dd37188ba9454d073f3ad",
+    "byte_identical": true,
+    "metadata_unchanged": true,
+    "native_count": 4,
+    "r8_mapping": true,
+    "product_build": "not_run",
+    "runtime": "not_run",
+    "dependency_adoption": false
+  },
+  "lint_residual_coordinates": [
+    "org.apache.commons:commons-lang3:3.16.0",
+    "org.apache.httpcomponents:httpclient:4.5.6",
+    "org.bouncycastle:bcpkix-jdk18on:1.79",
+    "org.bouncycastle:bcprov-jdk18on:1.79"
+  ],
+  "resolution_rows": [
+    {
+      "stage_started": "1",
+      "event": 6,
+      "configuration": ":androidLintTool",
+      "selected": [
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 69
+    },
+    {
+      "stage_started": "1",
+      "event": 42,
+      "configuration": ":unified-test-platform-android-device-provider-ddmlib",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "stage_started": "1",
+      "event": 43,
+      "configuration": ":unified-test-platform-android-driver-instrumentation",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "stage_started": "1",
+      "event": 44,
+      "configuration": ":unified-test-platform-android-test-plugin",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 22
+    },
+    {
+      "stage_started": "1",
+      "event": 45,
+      "configuration": ":unified-test-platform-android-test-plugin-host-additional-test-output",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "1",
+      "event": 46,
+      "configuration": ":unified-test-platform-android-test-plugin-host-apk-installer",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "1",
+      "event": 47,
+      "configuration": ":unified-test-platform-android-test-plugin-host-coverage",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 32
+    },
+    {
+      "stage_started": "1",
+      "event": 48,
+      "configuration": ":unified-test-platform-android-test-plugin-host-device-info",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "1",
+      "event": 49,
+      "configuration": ":unified-test-platform-android-test-plugin-host-emulator-control",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "io.netty:netty-codec-http2:4.1.110.Final",
+        "io.netty:netty-codec-http:4.1.110.Final",
+        "io.netty:netty-codec:4.1.110.Final",
+        "io.netty:netty-common:4.1.110.Final",
+        "io.netty:netty-handler-proxy:4.1.110.Final",
+        "io.netty:netty-handler:4.1.110.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.emulator:proto:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-host-emulator-control:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-codec-http2:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-handler-proxy:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-util:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        }
+      ],
+      "component_count": 63
+    },
+    {
+      "stage_started": "1",
+      "event": 50,
+      "configuration": ":unified-test-platform-android-test-plugin-host-logcat",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "1",
+      "event": 51,
+      "configuration": ":unified-test-platform-android-test-plugin-result-listener-gradle",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.analytics-library:shared:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.jimfs:jimfs:1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 62
+    },
+    {
+      "stage_started": "1",
+      "event": 52,
+      "configuration": ":unified-test-platform-core",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre",
+        "io.netty:netty-codec-http2:4.1.93.Final",
+        "io.netty:netty-codec-http:4.1.93.Final",
+        "io.netty:netty-codec:4.1.93.Final",
+        "io.netty:netty-common:4.1.93.Final",
+        "io.netty:netty-handler-proxy:4.1.93.Final",
+        "io.netty:netty-handler:4.1.93.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:3.22.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:core:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-codec-http2:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-handler-proxy:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-services:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        }
+      ],
+      "component_count": 49
+    },
+    {
+      "stage_started": "1",
+      "event": 53,
+      "configuration": ":unified-test-platform-gradle-work-action",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 44
+    },
+    {
+      "stage_started": "1",
+      "event": 54,
+      "configuration": ":unified-test-platform-launcher",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 25
+    },
+    {
+      "stage_started": "2",
+      "event": 15,
+      "configuration": ":androidLintTool",
+      "selected": [
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 69
+    },
+    {
+      "stage_started": "2",
+      "event": 44,
+      "configuration": ":unified-test-platform-android-device-provider-ddmlib",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "stage_started": "2",
+      "event": 45,
+      "configuration": ":unified-test-platform-android-driver-instrumentation",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "stage_started": "2",
+      "event": 46,
+      "configuration": ":unified-test-platform-android-test-plugin",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 22
+    },
+    {
+      "stage_started": "2",
+      "event": 47,
+      "configuration": ":unified-test-platform-android-test-plugin-host-additional-test-output",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "2",
+      "event": 48,
+      "configuration": ":unified-test-platform-android-test-plugin-host-apk-installer",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "2",
+      "event": 49,
+      "configuration": ":unified-test-platform-android-test-plugin-host-coverage",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 32
+    },
+    {
+      "stage_started": "2",
+      "event": 50,
+      "configuration": ":unified-test-platform-android-test-plugin-host-device-info",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "2",
+      "event": 51,
+      "configuration": ":unified-test-platform-android-test-plugin-host-emulator-control",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "io.netty:netty-codec-http2:4.1.110.Final",
+        "io.netty:netty-codec-http:4.1.110.Final",
+        "io.netty:netty-codec:4.1.110.Final",
+        "io.netty:netty-common:4.1.110.Final",
+        "io.netty:netty-handler-proxy:4.1.110.Final",
+        "io.netty:netty-handler:4.1.110.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.emulator:proto:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-host-emulator-control:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-codec-http2:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-handler-proxy:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-util:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        }
+      ],
+      "component_count": 63
+    },
+    {
+      "stage_started": "2",
+      "event": 52,
+      "configuration": ":unified-test-platform-android-test-plugin-host-logcat",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "2",
+      "event": 53,
+      "configuration": ":unified-test-platform-android-test-plugin-result-listener-gradle",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.analytics-library:shared:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.jimfs:jimfs:1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 62
+    },
+    {
+      "stage_started": "2",
+      "event": 54,
+      "configuration": ":unified-test-platform-core",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre",
+        "io.netty:netty-codec-http2:4.1.93.Final",
+        "io.netty:netty-codec-http:4.1.93.Final",
+        "io.netty:netty-codec:4.1.93.Final",
+        "io.netty:netty-common:4.1.93.Final",
+        "io.netty:netty-handler-proxy:4.1.93.Final",
+        "io.netty:netty-handler:4.1.93.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:3.22.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:core:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-codec-http2:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-handler-proxy:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-services:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        }
+      ],
+      "component_count": 49
+    },
+    {
+      "stage_started": "2",
+      "event": 55,
+      "configuration": ":unified-test-platform-gradle-work-action",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 44
+    },
+    {
+      "stage_started": "2",
+      "event": 56,
+      "configuration": ":unified-test-platform-launcher",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 25
+    },
+    {
+      "stage_started": "3",
+      "event": 19,
+      "configuration": ":androidLintTool",
+      "selected": [
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 69
+    },
+    {
+      "stage_started": "3",
+      "event": 45,
+      "configuration": ":unified-test-platform-android-device-provider-ddmlib",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "stage_started": "3",
+      "event": 46,
+      "configuration": ":unified-test-platform-android-driver-instrumentation",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "stage_started": "3",
+      "event": 47,
+      "configuration": ":unified-test-platform-android-test-plugin",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 22
+    },
+    {
+      "stage_started": "3",
+      "event": 48,
+      "configuration": ":unified-test-platform-android-test-plugin-host-additional-test-output",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "3",
+      "event": 49,
+      "configuration": ":unified-test-platform-android-test-plugin-host-apk-installer",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "3",
+      "event": 50,
+      "configuration": ":unified-test-platform-android-test-plugin-host-coverage",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 32
+    },
+    {
+      "stage_started": "3",
+      "event": 51,
+      "configuration": ":unified-test-platform-android-test-plugin-host-device-info",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "3",
+      "event": 52,
+      "configuration": ":unified-test-platform-android-test-plugin-host-emulator-control",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "io.netty:netty-codec-http2:4.1.110.Final",
+        "io.netty:netty-codec-http:4.1.110.Final",
+        "io.netty:netty-codec:4.1.110.Final",
+        "io.netty:netty-common:4.1.110.Final",
+        "io.netty:netty-handler-proxy:4.1.110.Final",
+        "io.netty:netty-handler:4.1.110.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.emulator:proto:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-host-emulator-control:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-codec-http2:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-handler-proxy:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-util:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        }
+      ],
+      "component_count": 63
+    },
+    {
+      "stage_started": "3",
+      "event": 53,
+      "configuration": ":unified-test-platform-android-test-plugin-host-logcat",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "3",
+      "event": 54,
+      "configuration": ":unified-test-platform-android-test-plugin-result-listener-gradle",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.analytics-library:shared:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.jimfs:jimfs:1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 62
+    },
+    {
+      "stage_started": "3",
+      "event": 55,
+      "configuration": ":unified-test-platform-core",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre",
+        "io.netty:netty-codec-http2:4.1.93.Final",
+        "io.netty:netty-codec-http:4.1.93.Final",
+        "io.netty:netty-codec:4.1.93.Final",
+        "io.netty:netty-common:4.1.93.Final",
+        "io.netty:netty-handler-proxy:4.1.93.Final",
+        "io.netty:netty-handler:4.1.93.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:3.22.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:core:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-codec-http2:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-handler-proxy:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-services:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        }
+      ],
+      "component_count": 49
+    },
+    {
+      "stage_started": "3",
+      "event": 56,
+      "configuration": ":unified-test-platform-gradle-work-action",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 44
+    },
+    {
+      "stage_started": "3",
+      "event": 57,
+      "configuration": ":unified-test-platform-launcher",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 25
+    },
+    {
+      "stage_started": "4",
+      "event": 16,
+      "configuration": ":androidLintTool",
+      "selected": [
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 69
+    },
+    {
+      "stage_started": "4",
+      "event": 45,
+      "configuration": ":unified-test-platform-android-device-provider-ddmlib",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "stage_started": "4",
+      "event": 46,
+      "configuration": ":unified-test-platform-android-driver-instrumentation",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "stage_started": "4",
+      "event": 47,
+      "configuration": ":unified-test-platform-android-test-plugin",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 22
+    },
+    {
+      "stage_started": "4",
+      "event": 48,
+      "configuration": ":unified-test-platform-android-test-plugin-host-additional-test-output",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "4",
+      "event": 49,
+      "configuration": ":unified-test-platform-android-test-plugin-host-apk-installer",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "4",
+      "event": 50,
+      "configuration": ":unified-test-platform-android-test-plugin-host-coverage",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 32
+    },
+    {
+      "stage_started": "4",
+      "event": 51,
+      "configuration": ":unified-test-platform-android-test-plugin-host-device-info",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "4",
+      "event": 52,
+      "configuration": ":unified-test-platform-android-test-plugin-host-emulator-control",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "io.netty:netty-codec-http2:4.1.110.Final",
+        "io.netty:netty-codec-http:4.1.110.Final",
+        "io.netty:netty-codec:4.1.110.Final",
+        "io.netty:netty-common:4.1.110.Final",
+        "io.netty:netty-handler-proxy:4.1.110.Final",
+        "io.netty:netty-handler:4.1.110.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.emulator:proto:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-host-emulator-control:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-driver-instrumentation:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-codec-http2:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.69.1",
+          "selected": "io.netty:netty-handler-proxy:4.1.110.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-util:1.69.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.110.Final",
+          "selected": "io.netty:netty-handler:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec-http:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-codec:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.110.Final",
+          "selected": "io.netty:netty-common:4.1.110.Final"
+        }
+      ],
+      "component_count": 63
+    },
+    {
+      "stage_started": "4",
+      "event": 53,
+      "configuration": ":unified-test-platform-android-test-plugin-host-logcat",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 33
+    },
+    {
+      "stage_started": "4",
+      "event": 54,
+      "configuration": ":unified-test-platform-android-test-plugin-result-listener-gradle",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre",
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools.analytics-library:shared:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools.utp:android-test-plugin-result-listener-gradle:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "com.google.auto.service:auto-service:1.1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.auto:auto-common:1.2.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.jimfs:jimfs:1.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:android-device-provider-local:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 62
+    },
+    {
+      "stage_started": "4",
+      "event": 55,
+      "configuration": ":unified-test-platform-core",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre",
+        "io.netty:netty-codec-http2:4.1.93.Final",
+        "io.netty:netty-codec-http:4.1.93.Final",
+        "io.netty:netty-codec:4.1.93.Final",
+        "io.netty:netty-common:4.1.93.Final",
+        "io.netty:netty-handler-proxy:4.1.93.Final",
+        "io.netty:netty-handler:4.1.93.Final"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:3.22.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:core:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-api:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-core:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-codec-http2:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-netty:1.57.2",
+          "selected": "io.netty:netty-handler-proxy:4.1.93.Final"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf-lite:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-protobuf:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-services:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.grpc:grpc-stub:1.57.2",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "io.netty:netty-buffer:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http2:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-http:4.1.93.Final",
+          "selected": "io.netty:netty-handler:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec-socks:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-codec:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec-http:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler-proxy:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-codec:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-handler:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-resolver:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport-native-unix-common:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        },
+        {
+          "parent": "io.netty:netty-transport:4.1.93.Final",
+          "selected": "io.netty:netty-common:4.1.93.Final"
+        }
+      ],
+      "component_count": 49
+    },
+    {
+      "stage_started": "4",
+      "event": 56,
+      "configuration": ":unified-test-platform-gradle-work-action",
+      "selected": [
+        "com.google.guava:guava:33.4.0-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:common:32.3.1",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:33.4.0-jre"
+        }
+      ],
+      "component_count": 44
+    },
+    {
+      "stage_started": "4",
+      "event": 57,
+      "configuration": ":unified-test-platform-launcher",
+      "selected": [
+        "com.google.guava:guava:32.0.1-jre"
+      ],
+      "incoming": [
+        {
+          "parent": "com.google.protobuf:protobuf-java-util:4.28.3",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        },
+        {
+          "parent": "com.google.testing.platform:launcher:0.0.9-alpha04",
+          "selected": "com.google.guava:guava:32.0.1-jre"
+        }
+      ],
+      "component_count": 25
+    },
+    {
+      "stage_started": "5",
+      "event": 16,
+      "configuration": ":androidLintTool",
+      "selected": [
+        "org.apache.commons:commons-lang3:3.16.0",
+        "org.apache.httpcomponents:httpclient:4.5.6",
+        "org.bouncycastle:bcpkix-jdk18on:1.79",
+        "org.bouncycastle:bcprov-jdk18on:1.79"
+      ],
+      "incoming": [
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcpkix-jdk18on:1.79"
+        },
+        {
+          "parent": "com.android.tools:sdk-common:32.3.1",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.apache.commons:commons-compress:1.27.1",
+          "selected": "org.apache.commons:commons-lang3:3.16.0"
+        },
+        {
+          "parent": "org.apache.httpcomponents:httpmime:4.5.6",
+          "selected": "org.apache.httpcomponents:httpclient:4.5.6"
+        },
+        {
+          "parent": "org.bouncycastle:bcpkix-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        },
+        {
+          "parent": "org.bouncycastle:bcutil-jdk18on:1.79",
+          "selected": "org.bouncycastle:bcprov-jdk18on:1.79"
+        }
+      ],
+      "component_count": 69
+    }
+  ],
+  "class_source_rows": [
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 24,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "commons-lang3",
+      "class_load_events": 21,
+      "location": "isolated_work",
+      "name": "commons-lang3-3.20.0.jar",
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 604,
+      "location": "isolated_work",
+      "name": "guava-33.4.6-jre.jar",
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "httpclient",
+      "class_load_events": 200,
+      "location": "isolated_work",
+      "name": "httpclient-4.5.14.jar",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "httpclient",
+      "class_load_events": 135,
+      "location": "isolated_work",
+      "name": "httpcore-4.4.14.jar",
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpg-jdk18on-1.84.jar",
+      "sha256": "c0e6303a0d7589040f400950ecee87a14b81312e84ed15e5390ebb0c4566ddab",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "guava",
+      "class_load_events": 231,
+      "location": "isolated_work",
+      "name": "guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "1",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 32,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "commons-lang3",
+      "class_load_events": 21,
+      "location": "isolated_work",
+      "name": "commons-lang3-3.20.0.jar",
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 594,
+      "location": "isolated_work",
+      "name": "guava-33.4.6-jre.jar",
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "httpclient",
+      "class_load_events": 195,
+      "location": "isolated_work",
+      "name": "httpclient-4.5.14.jar",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "httpclient",
+      "class_load_events": 133,
+      "location": "isolated_work",
+      "name": "httpcore-4.4.14.jar",
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpg-jdk18on-1.84.jar",
+      "sha256": "c0e6303a0d7589040f400950ecee87a14b81312e84ed15e5390ebb0c4566ddab",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "guava",
+      "class_load_events": 529,
+      "location": "isolated_work",
+      "name": "guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "bouncycastle",
+      "class_load_events": 29,
+      "location": "isolated_work",
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "bouncycastle",
+      "class_load_events": 866,
+      "location": "isolated_work",
+      "name": "bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "bouncycastle",
+      "class_load_events": 9,
+      "location": "isolated_work",
+      "name": "bcutil-jdk18on-1.85.jar",
+      "sha256": "590f55ed5d68529239898a4a5c4f730b6e37f45d1cfa3fbe51f8485abe32c42d",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "2",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 20,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "commons-lang3",
+      "class_load_events": 21,
+      "location": "isolated_work",
+      "name": "commons-lang3-3.20.0.jar",
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 604,
+      "location": "isolated_work",
+      "name": "guava-33.4.6-jre.jar",
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "httpclient",
+      "class_load_events": 28,
+      "location": "isolated_work",
+      "name": "httpclient-4.5.14.jar",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "httpclient",
+      "class_load_events": 11,
+      "location": "isolated_work",
+      "name": "httpcore-4.4.14.jar",
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpg-jdk18on-1.84.jar",
+      "sha256": "c0e6303a0d7589040f400950ecee87a14b81312e84ed15e5390ebb0c4566ddab",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "guava",
+      "class_load_events": 583,
+      "location": "isolated_work",
+      "name": "guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "3",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 32,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "commons-lang3",
+      "class_load_events": 21,
+      "location": "isolated_work",
+      "name": "commons-lang3-3.20.0.jar",
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 593,
+      "location": "isolated_work",
+      "name": "guava-33.4.6-jre.jar",
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "httpclient",
+      "class_load_events": 28,
+      "location": "isolated_work",
+      "name": "httpclient-4.5.14.jar",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "httpclient",
+      "class_load_events": 11,
+      "location": "isolated_work",
+      "name": "httpcore-4.4.14.jar",
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpg-jdk18on-1.84.jar",
+      "sha256": "c0e6303a0d7589040f400950ecee87a14b81312e84ed15e5390ebb0c4566ddab",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "guava",
+      "class_load_events": 744,
+      "location": "isolated_work",
+      "name": "guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "4",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 32,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 3,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "commons-lang3",
+      "class_load_events": 21,
+      "location": "isolated_work",
+      "name": "commons-lang3-3.20.0.jar",
+      "sha256": "69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 577,
+      "location": "isolated_work",
+      "name": "guava-33.4.6-jre.jar",
+      "sha256": "958a035b74ff6c7d0cdff9c384524b645eb618f7117b60e1ee915f9cffd0e716",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "httpclient",
+      "class_load_events": 28,
+      "location": "isolated_work",
+      "name": "httpclient-4.5.14.jar",
+      "sha256": "c8bc7e1c51a6d4ce72f40d2ebbabf1c4b68bfe76e732104b04381b493478e9d6",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "httpclient",
+      "class_load_events": 11,
+      "location": "isolated_work",
+      "name": "httpcore-4.4.14.jar",
+      "sha256": "f956209e450cb1d0c51776dfbd23e53e9dd8db9a1298ed62b70bf0944ba63b28",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "bouncycastle",
+      "class_load_events": 1,
+      "location": "isolated_work",
+      "name": "bcpg-jdk18on-1.84.jar",
+      "sha256": "c0e6303a0d7589040f400950ecee87a14b81312e84ed15e5390ebb0c4566ddab",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "guava",
+      "class_load_events": 746,
+      "location": "isolated_work",
+      "name": "guava-33.7.2-jre.jar",
+      "sha256": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcpkix-jdk18on-1.85.jar",
+      "sha256": "c9f82b2d4e99c4bbdfccf684e52cc06ea06a0b567bfd0d08f9c5a3f417055996",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "bouncycastle",
+      "class_load_events": 2,
+      "location": "isolated_work",
+      "name": "bcprov-jdk18on-1.85.jar",
+      "sha256": "20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7",
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "commons-lang3",
+      "class_load_events": 1,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    },
+    {
+      "stage_started": "5",
+      "family": "commons-lang3",
+      "class_load_events": 4,
+      "location": "non_file_or_unknown",
+      "name": null,
+      "sha256": null,
+      "exact_residual": null,
+      "name_residual": null
+    }
+  ],
+  "limitations": [
+    "18 matched coordinates selected across observed configurations; one metadata-only Guava not observed selected. No negative reachability conclusion.",
+    "UTP device runtime not executed; Lint four residual selections remain despite no exact/name residual class loading observed.",
+    "No vendor qualification, independent trust, license clearance, or product adoption."
+  ]
+}

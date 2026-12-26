@@ -1,5 +1,5 @@
 {
-  "revision": 40,
+  "revision": 41,
   "sources": [
     {
       "id": "SRC-001",
@@ -7497,6 +7497,42 @@
       "checked": "2026-12-26",
       "revision": "f3f4117f7d813ed6cc30b4a69e0b2cf88d33dbcf",
       "limitation": "Planning validation only."
+    },
+    {
+      "id": "SRC-394",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51997869857",
+      "type": "internal-experiment",
+      "status": "executed_residual_configuration_scope",
+      "evidence_level": "E3",
+      "finding": "57 resolution records; 18 of 19 residual coordinates selected and freshly OSV matched. Four residuals in Lint and UTP listener; Netty 12 coordinates in UTP core/emulator; old Guava in UTP. One Guava metadata-only coordinate not observed selected. Prior Lint Guava and strict replay guards passed.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "d8130877251665098948fb36a6f2a21c666b608e",
+      "limitation": "Configuration selection not class/method execution; no device UTP runtime, vendor qualification, independent trust, licenses or adoption."
+    },
+    {
+      "id": "SRC-395",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51998148711",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 303-pair planning checkout passed eight steps, 15 Python, 24 Node and eight runner negative cases; ten workflows.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "85611740badd3e56d6ec1359c8f7f1ed80a4377d",
+      "limitation": "Planning only; no product qualification."
     }
   ]
 }
