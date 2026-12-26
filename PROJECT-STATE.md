@@ -20,3 +20,5 @@ RUN-006 SDK probe failed before installation because it searched the obsolete ba
 RUN-009 corrected TC-A preflight passed; SDK37.0 already present. RUN-010 SDK metadata guard failed despite exact package listed; investigate source/XML values, test direct Java/DEX smoke. RUN-011 planning passed. Full AGP/Kotlin/Compose dependency/build still unverified.
 
 RUN-012 actual SDK37.0 rev2 metadata and Java17/D8 API29 smoke success; RUN-013 sixth exact checkout planning CI success. Old SDK-absence inference superseded; FIND-139 resolved_planning. 131 findings remain open, 18 critical, zero product tests. Next: isolated AGP/Kotlin/Compose compile, lint and R8 with reviewed dependency provenance and repeatable package identity; no automatic adoption or gate transition.
+
+RUN-014 seventh planning quality run completed successfully (51983837544). Isolated TC-A Android build research fixture and workflow configured; execution pending. No production source, signing or dependency admission.

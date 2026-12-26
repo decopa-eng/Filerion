@@ -108,3 +108,6 @@
 
 ## LOG-034 — 2026-12-26
 - Parent 058f8a78ee24384108be2ab416325536f6752ff0. RUN-012 SDK success: exact decimal package, metadata, revision and observed jar hash; direct Java17/D8 API29 smoke passed, 740-byte DEX. RUN-013 sixth planning quality pass. Indexed SRC-354..SRC-361; FIND-139 resolved_planning, REQ/TST-251 appended without ID reuse. Earlier SDK missing inference corrected; 361 sources, 139 findings, 131 open, 18 critical, 251 TST not_run. No new license acceptance, product APK, AGP/Kotlin/Compose/R8 build, dependency adoption or gate changes. Candidate validation and readback required.
+
+## LOG-035 — 2026-12-26
+- Parent 5c9ba7760d8bb10c525186263033fb6ba562dde8. RUN-014 planning CI success. Authored isolated TC-A build fixture and limited public workflow, explicit decimal SDK DSL and KGP/Compose compiler pins, Gradle checksum verification and SDK observed fingerprint, no production code or dependency admission. First-use dependency checksums observations only; actual build pending. Both replans preserved.
