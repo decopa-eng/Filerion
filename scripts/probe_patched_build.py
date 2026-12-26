@@ -33,7 +33,7 @@ def scan(coords):
     matches = collect(queries)
     return {k: matches[i] for i, k in enumerate(keys) if matches[i]}
 
-def main(trace=False, isolate_guava=False):
+def main(trace=False, isolate_guava=False, lint_patch=False):
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
@@ -72,7 +72,16 @@ def main(trace=False, isolate_guava=False):
         constraints = "        constraints {\n" + "".join(
             f'            add("classpath", "{key}:{version}") {{ version {{ strictly("{version}") }} }}\n'
             for key, version in PATCHES.items()) + "        }\n"
-        build.write_text(original.replace(anchor, constraints + anchor))
+        text = original.replace(anchor, constraints + anchor)
+        if lint_patch:
+            # Research-only exact configuration scope. No change to UTP, app, or all configurations.
+            lint_anchor = 'apply(plugin = "org.jetbrains.kotlin.plugin.compose")'
+            if text.count(lint_anchor) != 1:
+                raise ValueError("Fixture changed")
+            text = text.replace(lint_anchor, lint_anchor + '\n' +
+                'configurations.named("androidLintTool") {\n' +
+                '    resolutionStrategy.force("com.google.guava:guava:33.7.2-jre")\n}\n')
+        build.write_text(text)
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
                "GRADLE_USER_HOME": str(work / "gradle-home")}
@@ -179,11 +188,35 @@ def main(trace=False, isolate_guava=False):
                     "coverage": "observed_resolved_graphs_and_inherited_HotSpot_logs",
                     "negative_reachability_proven": False, "dependency_adoption": False
                 }), flush=True)
+        if lint_patch:
+            prior = json.loads((ROOT / "docs/research/experiments/GUAVA-SCOPE-RUN-041.json").read_text())
+            old_guava = "com.google.guava:guava:33.4.0-jre"
+            new_guava = "com.google.guava:guava:33.7.2-jre"
+            lint_rows = [r for r in observed_resolutions if r["configuration"] == ":androidLintTool"]
+            utp_rows = [r for r in observed_resolutions if r["configuration"].startswith(":unified-test-platform-")]
+            prior_utp = {r["configuration"] for r in prior["resolution_rows"]
+                         if r["configuration"].startswith(":unified-test-platform-") and old_guava in r["selected"]}
+            observed_utp = {r["configuration"] for r in utp_rows if old_guava in r["selected"]}
+            outcome = {
+                "lint_rows": len(lint_rows),
+                "lint_all_patched": len(lint_rows) == 5 and all(r["selected"] == [new_guava] for r in lint_rows),
+                "utp_old_scope_unchanged": observed_utp == prior_utp and bool(prior_utp),
+                "old_guava_exact_loaded": old_guava in scope["exact_residual_coordinates"],
+                "old_guava_name_loaded": old_guava in scope["name_residual_coordinates"],
+                "apk_matches_prior": first["sha256"] == prior["patched_build"]["first_release"],
+                "vendor_support_verified": False, "utp_runtime": "not_run", "dependency_adoption": False
+            }
+            print("LINT_PATCH_SCOPE " + json.dumps(outcome), flush=True)
+            if (not outcome["lint_all_patched"] or not outcome["utp_old_scope_unchanged"] or
+                    outcome["old_guava_exact_loaded"] or outcome["old_guava_name_loaded"] or
+                    not outcome["apk_matches_prior"]):
+                raise SystemExit("Scoped lint mitigation acceptance failed; retain blocker")
         if result["selected_osv_matches"] or result["runtime_osv_matches"]:
             raise SystemExit("Selected graph has advisory matches; retain blocker")
 
 if __name__ == "__main__":
     import sys
-    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"]):
+    if sys.argv[1:] not in ([], ["--trace"], ["--isolate-guava"], ["--lint-patch"]):
         raise SystemExit("Unsupported arguments")
-    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] == ["--isolate-guava"])
+    main(trace=bool(sys.argv[1:]), isolate_guava=sys.argv[1:] in (["--isolate-guava"], ["--lint-patch"]),
+         lint_patch=sys.argv[1:] == ["--lint-patch"])

@@ -1,5 +1,5 @@
 {
-  "revision": 36,
+  "revision": 37,
   "sources": [
     {
       "id": "SRC-001",
@@ -7353,6 +7353,42 @@
       "checked": "2026-12-26",
       "revision": "e1ad6f92be790af5fd4a334ffb816545bbb2ab94",
       "limitation": "Static template checks only; no account-level billing guarantee or product acceptance."
+    },
+    {
+      "id": "SRC-386",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51994181751",
+      "type": "internal-experiment",
+      "status": "executed_guava_scope_isolation",
+      "evidence_level": "E3",
+      "finding": "63 resolution rows; 41 select Guava 33.4.0-jre in ten distinct Android Lint/UTP configurations. Exact old JAR loaded 284 lint, 207 release, 207 offline-release start-group events; strict replay identical.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "31e550de2dcf4b415db9ef87c6a195828336dc0d",
+      "limitation": "UTP device tasks not executed; group is JVM start, not exact task attribution. No vulnerable method proof, independent trust, license or adoption."
+    },
+    {
+      "id": "SRC-387",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/51994181678",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact planning checkout passed eight steps, 15 Python, 24 Node, eight free-runner negative mutations and nine workflow policy checks.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "31e550de2dcf4b415db9ef87c6a195828336dc0d",
+      "limitation": "Planning validation only; no product or dependency qualification."
     }
   ]
 }
