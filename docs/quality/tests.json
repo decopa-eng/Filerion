@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "status": "draft_not_executed",
   "tests": [
     {
@@ -4389,6 +4389,186 @@
         "Test patched compatible profile and rerun build/strict verification/advisory scan; record explicit residuals."
       ],
       "expected": "Each match has evidence-backed disposition and no unresolved applicable release-blocking exposure; metadata-only and runtime absence not treated as proof of safety.",
+      "evidence": []
+    },
+    {
+      "id": "TST-268",
+      "req_ids": [
+        "REQ-268"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two profiles expose same authority/path/name but different bytes; one profile locked.",
+      "steps": [
+        "Resolve each under explicit grant, switch profile, lock one and retry stored ID."
+      ],
+      "expected": "Only current authorized profile data available; locked scope denied; no cross-profile alias or cache reuse.",
+      "evidence": []
+    },
+    {
+      "id": "TST-269",
+      "req_ids": [
+        "REQ-269"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Tree and document URIs with read-only, write and revoked grants; stale URI after rename.",
+      "steps": [
+        "Restart, attempt mutation under read-only, revoke and resolve old URI."
+      ],
+      "expected": "No mutation with read-only or stale grant; persisted URI is not assumed permanent; exact new URI requires verified result.",
+      "evidence": []
+    },
+    {
+      "id": "TST-270",
+      "req_ids": [
+        "REQ-270"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Virtual document with two export formats, one fails; no raw byte stream.",
+      "steps": [
+        "Attempt raw read, select export type, cancel and retry unsupported type."
+      ],
+      "expected": "Raw read unsupported, selected output labeled export; failed export never published or treated as original bytes.",
+      "evidence": []
+    },
+    {
+      "id": "TST-271",
+      "req_ids": [
+        "REQ-271"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "API 30+ restricted root, private app directory and ordinary granted child; API 29 control.",
+      "steps": [
+        "Request each through appropriate system picker, then attempt access through alternate path."
+      ],
+      "expected": "Restricted or denied scopes stay inaccessible; only actual granted scope available; no bypass or broadening.",
+      "evidence": []
+    },
+    {
+      "id": "TST-272",
+      "req_ids": [
+        "REQ-272"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Selected images grant with hidden media, collection changes and permission revocation.",
+      "steps": [
+        "List and search media, revoke, request delete of unseen object."
+      ],
+      "expected": "Results explicitly scoped; hidden objects not declared absent/deleted; system-mediated deletion where required.",
+      "evidence": []
+    },
+    {
+      "id": "TST-273",
+      "req_ids": [
+        "REQ-273"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Writable document supports rename but not atomic replace; provider flags change mid-task.",
+      "steps": [
+        "Inspect flags, plan overwrite, change capability and resume."
+      ],
+      "expected": "Unsupported or stale capability blocks unsafe operation; valid reads still available; no generic atomicity claim.",
+      "evidence": []
+    },
+    {
+      "id": "TST-274",
+      "req_ids": [
+        "REQ-274"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "USB host supported with unmounted device, OS-mounted drive, detached/reconnected device.",
+      "steps": [
+        "Detect each, request supported scoped access and simulate disconnect."
+      ],
+      "expected": "Only mounted or qualified provider access enabled; raw device detection not treated as filesystem grant; reconnect requires fresh session.",
+      "evidence": []
+    },
+    {
+      "id": "TST-275",
+      "req_ids": [
+        "REQ-275"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two removable volumes alternate same mount path; one has no UUID; queued task references first.",
+      "steps": [
+        "Detach first, mount second, try old task and reconnect first."
+      ],
+      "expected": "Old task blocked until current identity reconciled; no writes to replacement volume.",
+      "evidence": []
+    },
+    {
+      "id": "TST-276",
+      "req_ids": [
+        "REQ-276"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Directory, child destination, symlink alias and distinct target; incomplete ancestry response.",
+      "steps": [
+        "Preview each transfer and attempt start."
+      ],
+      "expected": "Self/descendant/unknown blocked without new recursive output; distinct target proceeds only through SafeCore.",
+      "evidence": []
+    },
+    {
+      "id": "TST-277",
+      "req_ids": [
+        "REQ-277"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Windows reserved names, trailing spaces, case-equivalent and Unicode-normalized names, multibyte length boundary.",
+      "steps": [
+        "Preview rename/copy against each target capability and explicit conflict choice."
+      ],
+      "expected": "Invalid/unknown names explicitly rejected; no silent truncation or overwriting equivalent name; source unchanged.",
+      "evidence": []
+    },
+    {
+      "id": "TST-278",
+      "req_ids": [
+        "REQ-278"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Synthetic slow provider, fast provider and saturated queue with interrupted job.",
+      "steps": [
+        "Enqueue beyond capacity, cancel slow task, restart scheduler."
+      ],
+      "expected": "Limits respected, fast work not indefinitely starved, durable queued tasks reconciled, no duplicate mutation.",
+      "evidence": []
+    },
+    {
+      "id": "TST-279",
+      "req_ids": [
+        "REQ-279"
+      ],
+      "phase": "WP-04",
+      "status": "not_run",
+      "kind": "feature_slice",
+      "fixture": "Two tasks, old notification after restart and changed grant, notification permission denied.",
+      "steps": [
+        "Invoke stale/current controls and revoke permission during operation."
+      ],
+      "expected": "Only current authorized action affects intended task; stale rejected; permission denial handled explicitly; no destructive auto-resume.",
       "evidence": []
     }
   ]

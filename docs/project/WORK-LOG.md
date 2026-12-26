@@ -135,3 +135,6 @@
 
 ## LOG-043 — 2026-12-26
 - Parent c42b94d2923bd91eaa14a980e333d831b5b943e5. RUN-028 13/13 exact POMs, six parser regressions and zero OSV matches; RUN-029 planning CI success. SRC-378/379. Seven selected module constraint trial in disposable copy, includes coordinated BC bcutil; no unused dependency addition, forced versions or canonical fixture change. Strict replay, runtime graph and full observed metadata scan gates; results pending. No adoption, product tests or replan changes.
+
+## LOG-044 — 2026-12-26
+- Parent b7efa8b94ac2d735c33b8712cdd0b35ddcd4d168. RUN-030 planning CI success. FLR-02/03/04 scope refinement adds REQ/TST-268..279 (8 storage, 2 transfer, 2 task slices), no existing IDs or finding states changed. Scope includes exact profile/grant, virtual export, partial MediaStore, USB/mount identity, recursive/name checks, bounded queue and stale notification action. 279 TST not_run. Corrected stale open-finding count in state; 135 open, 18 critical. Candidate validator 24 negative mutations; patch trial still in progress. Both replans preserved.
