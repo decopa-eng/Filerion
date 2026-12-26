@@ -102,6 +102,29 @@ def netty_trial(rows, prior, desired):
             "dependency_adoption": False}
 
 
+
+def lazy_netty_block(patches):
+    if len(patches) != 11 or any(not re.fullmatch(r"io\.netty:netty-[a-z0-9-]+", k) or
+                                  k == "io.netty:netty-parent" or v != "4.1.137.Final"
+                                  for k, v in patches.items()):
+        raise ValueError("Invalid exact Netty override")
+    names = ", ".join('"' + n.removeprefix(":") + '"' for n in sorted(NETTY_TARGETS))
+    return ('\nconfigurations.configureEach {\n' +
+            '    if (name in setOf(' + names + ')) {\n' +
+            "".join(f'        resolutionStrategy.force("{k}:{v}")\n'
+                    for k, v in sorted(patches.items())) +
+            '        println("UTP_NETTY_CONFIGURED :" + name)\n    }\n}\n')
+
+
+def verify_netty_callbacks(callbacks, rows):
+    expected = {(r["stage_started"], r["configuration"]) for r in rows
+                if r["configuration"] in NETTY_TARGETS}
+    observed = set(callbacks)
+    if (not expected or not expected <= observed or len(observed) != len(callbacks) or
+            any(stage not in STAGES or name not in NETTY_TARGETS for stage, name in observed)):
+        raise ValueError("Missing, duplicate or out-of-scope lazy Netty callback")
+
+
 def netty_self_test():
     desired = {f"io.netty:netty-test-{i}:4.1.137.Final" for i in range(11)}
     baseline = [{"stage_started": str(stage), "event": 1, "configuration": name,
@@ -117,4 +140,22 @@ def netty_self_test():
         except ValueError:
             continue
         raise AssertionError("Invalid Netty trial accepted")
-    print("UTP_NETTY_FIXTURES 4 passed", flush=True)
+    patches = dict(v.rsplit(":", 1) for v in desired)
+    block = lazy_netty_block(patches)
+    assert "configurations.configureEach" in block and "configurations.named" not in block
+    assert block.count("resolutionStrategy.force(") == 11 and all(n.removeprefix(":") in block for n in NETTY_TARGETS)
+    callbacks = [(r["stage_started"], r["configuration"]) for r in candidate]
+    verify_netty_callbacks(callbacks, candidate)
+    for bad in (callbacks[:-1], callbacks + [callbacks[0]], callbacks + [("1", ":androidLintTool")]):
+        try:
+            verify_netty_callbacks(bad, candidate)
+        except ValueError:
+            continue
+        raise AssertionError("Invalid callback observation accepted")
+    try:
+        lazy_netty_block({**patches, "io.netty:netty-parent": "4.1.137.Final"})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Parent force accepted")
+    print("UTP_NETTY_FIXTURES 11 passed", flush=True)

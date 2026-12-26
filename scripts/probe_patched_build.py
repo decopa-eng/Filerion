@@ -16,7 +16,7 @@ from probe_dependency_advisories import collect
 from probe_jvm_class_sources import observe, trace_env, self_test
 from probe_residual_scope import summarize, self_test as scope_self_test
 from probe_utp_graph import summarize as summarize_utp, self_test as utp_self_test
-from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS
+from probe_utp_graph import netty_trial, netty_self_test, NETTY_TARGETS, lazy_netty_block, verify_netty_callbacks
 
 ROOT = Path(__file__).resolve().parents[1]
 PATCHES = {
@@ -119,10 +119,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                         for key, version in lint_versions.items()) + '}\n')
         if netty_patch:
             # Only the two exact previously observed configurations, no parent or global force.
-            for name in sorted(NETTY_TARGETS):
-                text += '\nconfigurations.named("' + name.removeprefix(":") + '") {\n' + "".join(
-                    f'    resolutionStrategy.force("{key}:{version}")\n'
-                    for key, version in sorted(netty_patches.items())) + '}\n'
+            text += lazy_netty_block(netty_patches)
         build.write_text(text)
         java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ, "JAVA_HOME": java, "PATH": java + "/bin:" + os.environ["PATH"],
@@ -150,6 +147,7 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
         residual_rows = []
         lint_components = []
         utp_graph_rows = []
+        netty_callbacks = []
         def execute(args):
             stage_env = env
             if trace:
@@ -168,6 +166,11 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
                     if line.startswith("GUAVA_RESOLUTION "):
                         row = json.loads(line.removeprefix("GUAVA_RESOLUTION "))
                         observed_resolutions.append({"stage_started": str(len(stages)), **row})
+                    if netty_patch and line.startswith("UTP_NETTY_CONFIGURED "):
+                        name = line.removeprefix("UTP_NETTY_CONFIGURED ")
+                        netty_callbacks.append((str(len(stages)), name))
+                        if len(netty_callbacks) > 100:
+                            raise ValueError("Netty callback observation budget exceeded")
                     if utp_graph and line.startswith("UTP_GRAPH "):
                         row = json.loads(line.removeprefix("UTP_GRAPH "))
                         utp_graph_rows.append({"stage_started": str(len(stages)), **row})
@@ -326,7 +329,9 @@ def main(trace=False, isolate_guava=False, lint_patch=False, residual_scope=Fals
             if netty_patch:
                 prior_graph = json.loads((ROOT / "docs/research/experiments/UTP-GRAPH-RUN-060.json").read_text())
                 desired_netty = {k + ":" + v for k, v in netty_patches.items()}
+                verify_netty_callbacks(netty_callbacks, utp_graph_rows)
                 comparison = netty_trial(utp_graph_rows, prior_graph["graph_rows"], desired_netty)
+                comparison["configuration_callbacks"] = sorted(netty_callbacks)
                 comparison["netty_selected_advisories"] = {k: v for k, v in utp["selected_advisories"].items()
                                                            if k.startswith("io.netty:")}
                 comparison["remaining_selected_advisories"] = sorted(utp["selected_advisories"])

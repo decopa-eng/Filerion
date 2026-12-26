@@ -1,5 +1,5 @@
 {
-  "revision": 44,
+  "revision": 45,
   "sources": [
     {
       "id": "SRC-001",
@@ -7641,6 +7641,42 @@
       "checked": "2026-12-26",
       "revision": "c82c4965a8ca5b6773b5dd3e36ae30f11987e3ae",
       "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-402",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52001557266",
+      "type": "internal-experiment",
+      "status": "executed_netty_configuration_lookup_failure",
+      "evidence_level": "E3",
+      "finding": "19 candidate POM preflights completed and 29 synthetic checks passed; reportProbeVersions failed at build.gradle.kts line 83 with UnknownConfigurationException for UTP host-emulator-control. No candidate graph or APK replay.",
+      "topics": [
+        "R-16",
+        "R-20",
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f72f3cc625d53d428162be6d2f4da896ec1181fa",
+      "limitation": "Lookup failure before candidate selection; creation timing or container ownership needs verification, not evidence of binary incompatibility."
+    },
+    {
+      "id": "SRC-403",
+      "url": "https://github.com/decopa-eng/Filerion/actions/runs/52001557254",
+      "type": "internal-experiment",
+      "status": "executed_planning_validation",
+      "evidence_level": "E3",
+      "finding": "Exact 363-pair checkout passed eight steps, 15 Python, 24 Node and eight runner negative cases; ten workflows.",
+      "topics": [
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "f72f3cc625d53d428162be6d2f4da896ec1181fa",
+      "limitation": "Planning validation only."
     }
   ]
 }
