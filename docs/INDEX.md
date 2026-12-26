@@ -38,6 +38,9 @@
 | [R-05 research closure](research/closures/R-05.md) | SafeCore/recovery discovery |
 | [SafeCore mutation contract](research/SAFECORE-MUTATION-CONTRACT.md) | Capability-based operation policy and residual tests |
 | [Name/size probe](research/experiments/NAME-PREFLIGHT-PROBE.md) | Host synthetic preflight evidence |
+| [R-06 research closure](research/closures/R-06.md) | Archive research acceptance |
+| [Archive capability matrix](research/ARCHIVE-CAPABILITY-MATRIX.md) | Candidate formats and mandatory safety tests |
+| [ZIP staging probe](research/experiments/ARCHIVE-STAGING-PROBE.md) | 16 small host scenarios, limitations |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

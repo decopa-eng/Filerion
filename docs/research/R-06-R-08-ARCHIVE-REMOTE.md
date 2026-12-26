@@ -17,3 +17,6 @@ R-09/R-16: preliminary OAuth, path and transport threat leads only; dedicated Ke
 
 ## Pass 2 — dependency and advisory shortlist
 [Candidate review](R-17-DEPENDENCY-SHORTLIST.md): six pinned root-license/header leads, five pinned metadata files and seven advisory records. Zip4j December 2026 reports, Commons Compress/libarchive parser issues and SSH strict KEX constraints require independent safety policy and version-specific verification. FIND-071..074; no adoption or compatibility claims.
+
+## Pass 3 — R-06 discovery exit
+See [archive matrix](ARCHIVE-CAPABILITY-MATRIX.md), [R-06 closure](closures/R-06.md) and [host ZIP probe](experiments/ARCHIVE-STAGING-PROBE.md). SRC-219..227, FIND-098..101. Research only; R-07/R-08 remain in progress.

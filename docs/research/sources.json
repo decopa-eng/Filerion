@@ -1,5 +1,5 @@
 {
-  "revision": 16,
+  "revision": 17,
   "sources": [
     {
       "id": "SRC-001",
@@ -4206,6 +4206,172 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Host Python arithmetic and name model only; no FAT32, Windows, SMB or Android filesystem exercised."
+    },
+    {
+      "id": "SRC-219",
+      "url": "https://commons.apache.org/proper/commons-compress/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Archive/compressor capability distinction; 7z encrypted reading differs from writing.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-220",
+      "url": "https://commons.apache.org/proper/commons-compress/limitations.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Format-specific stream, compression method and historical parser limitations.",
+      "topics": [
+        "R-06",
+        "R-15"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-221",
+      "url": "https://commons.apache.org/proper/commons-compress/zip",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Central directory differs from streaming local header access; split not equivalent to spanned ZIP.",
+      "topics": [
+        "R-06",
+        "R-05"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-222",
+      "url": "https://commons.apache.org/proper/commons-compress/apidocs/org/apache/commons/compress/archivers/sevenz/SevenZFile.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Documented 1.28.0 subset of 7z codecs and encryption, seekable input; metadata not general Unix backup.",
+      "topics": [
+        "R-06",
+        "R-15"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-223",
+      "url": "https://www.7-zip.org/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Read-only RAR and ISO among formats; unRAR restrictions noted; no native port or reuse approval.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-224",
+      "url": "https://github.com/libarchive/libarchive/blob/2d3a853910193791ca11e71784542603e17f4924/README.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Streaming C library declares RAR/RAR5 read support with limitations; native build and license obligations remain.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "2d3a853910193791ca11e71784542603e17f4924",
+      "blob_sha": "3009e1b54d184df9abe42641892d2ce699c23a77",
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-225",
+      "url": "https://github.com/srikanth-lingala/zip4j/blob/5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a/README.md",
+      "type": "versioned-upstream",
+      "status": "inspected_versioned_file",
+      "evidence_level": "E2",
+      "finding": "Pinned v2.12.0 README claims streams, AES/legacy encryption, ZIP64 and split ZIP; no binary or behavior verification.",
+      "topics": [
+        "R-06",
+        "R-17"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": "5d9acb9bbeb4a12123f3c2c20b8779ffba119e8a",
+      "blob_sha": "3a605e982cfc5549198ce0dd216d2f05f2ab8f72",
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-226",
+      "url": "https://docs.python.org/3.12/library/zipfile.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Archive parsing and decompression limitations; duplicate names and extraction overwrite concerns; documentation not host version pin.",
+      "topics": [
+        "R-06",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Documentary capability lead only; no selected artifact, license clearance or Android execution."
+    },
+    {
+      "id": "SRC-227",
+      "url": "docs/research/experiments/ARCHIVE-STAGING-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_filesystem_probe",
+      "evidence_level": "E3",
+      "finding": "16 tiny ZIP scenarios repeated twice, valid accepted and 15 rejected, private temporary stage removed and marker unchanged.",
+      "topics": [
+        "R-06",
+        "R-05",
+        "R-16"
+      ],
+      "features": [
+        "FLR-10",
+        "FLR-03"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Host stdlib ZIP only; stored entries, no production extraction, compressed bomb, pre-parser bound, crash, password, Android or large-scale test."
     }
   ]
 }

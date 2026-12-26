@@ -1,5 +1,5 @@
 {
-  "revision": 16,
+  "revision": 17,
   "topics": [
     {
       "id": "R-01",
@@ -249,7 +249,9 @@
         "SRC-215",
         "SRC-216",
         "SRC-217",
-        "SRC-218"
+        "SRC-218",
+        "SRC-221",
+        "SRC-227"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -260,7 +262,7 @@
       "id": "R-06",
       "title": "Archive and compression",
       "scope": "ZIP64/7z/RAR5/TAR and compression streams, libarchive/Commons Compress/Zip4j/7-Zip candidates, encrypted/multipart, path traversal, bomb, CRC vs authentication, licensing/ABI",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-050",
         "SRC-052",
@@ -284,11 +286,21 @@
         "SRC-161",
         "SRC-162",
         "SRC-163",
-        "SRC-164"
+        "SRC-164",
+        "SRC-219",
+        "SRC-220",
+        "SRC-221",
+        "SRC-222",
+        "SRC-223",
+        "SRC-224",
+        "SRC-225",
+        "SRC-226",
+        "SRC-227"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
-      "review_record": "docs/research/R-06-R-08-ARCHIVE-REMOTE.md"
+      "review_record": "docs/research/closures/R-06.md",
+      "closure_record": "docs/research/closures/R-06.md"
     },
     {
       "id": "R-07",
@@ -536,7 +548,9 @@
         "SRC-112",
         "SRC-124",
         "SRC-193",
-        "SRC-201"
+        "SRC-201",
+        "SRC-220",
+        "SRC-222"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -587,7 +601,9 @@
         "SRC-190",
         "SRC-200",
         "SRC-201",
-        "SRC-208"
+        "SRC-208",
+        "SRC-226",
+        "SRC-227"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -640,7 +656,11 @@
         "SRC-167",
         "SRC-196",
         "SRC-197",
-        "SRC-198"
+        "SRC-198",
+        "SRC-219",
+        "SRC-223",
+        "SRC-224",
+        "SRC-225"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

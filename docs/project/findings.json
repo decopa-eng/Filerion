@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "findings": [
     {
       "id": "FIND-001",
@@ -1182,6 +1182,65 @@
         "SRC-138",
         "SRC-141",
         "SRC-207"
+      ]
+    },
+    {
+      "id": "FIND-098",
+      "description": "Archive entry name equality is distinct from safe destination path mapping; collisions can arise at directory prefixes.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Validate raw names, target-specific name restrictions, normalized collision candidates and ancestor identities; reject links and special objects by default; private stage and no-replace publication.",
+      "evidence": [
+        "SRC-089",
+        "SRC-100",
+        "SRC-227"
+      ]
+    },
+    {
+      "id": "FIND-099",
+      "description": "A limit checked after archive metadata materialization cannot protect the parser itself.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Bound input, parser allocation, metadata, entry count, cumulative actual output and time before and during parsing; isolate worker; test parser-specific limits independently.",
+      "evidence": [
+        "SRC-154",
+        "SRC-220",
+        "SRC-227"
+      ]
+    },
+    {
+      "id": "FIND-100",
+      "description": "Archive format support is not equivalent to all codec, encryption, split, metadata and seek variants.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Use operation/format/method capability matrix; unsupported variants explicit; read-only RAR/ISO candidates and encrypted 7z writing deferred pending proof; no legacy encryption by default.",
+      "evidence": [
+        "SRC-219",
+        "SRC-221",
+        "SRC-222",
+        "SRC-223",
+        "SRC-224",
+        "SRC-225"
+      ]
+    },
+    {
+      "id": "FIND-101",
+      "description": "CRC success is not cryptographic authenticity; staging cleanup does not imply safe publication.",
+      "severity": "high",
+      "feature": "FLR-10",
+      "research": "R-06",
+      "status": "open",
+      "resolution": "Separate parser integrity, authentication, content comparison, durable publication and cleanup/recovery; preserve archive and existing files; test cancellation, process death and disk-full.",
+      "evidence": [
+        "SRC-226",
+        "SRC-227",
+        "SRC-137"
       ]
     }
   ]

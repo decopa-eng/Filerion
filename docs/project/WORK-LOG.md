@@ -57,3 +57,6 @@
 
 ## LOG-017 — 2026-12-26
 - Verified parent 7575c834269930ce3cb426c39a7fa124df66d8e2. Added SRC-209..218 and FIND-094..097; primary filesystem/protocol spec excerpts and twice executed name/size host model. Accepted R-04/R-05 discovery only (6/20); explicit SafeCore mutation contract and unsupported destructive path default. No actual FAT32/SMB/NFS/Android test, no dependency adoption, full Python checkout validation still open. Candidate structural checks and script blob verification before publication; both replans preserved.
+
+## LOG-018 — 2026-12-26
+- Verified parent 0081b75c062c909b2249154c3d9c1571af7046cc. Added SRC-219..227 and FIND-098..101, two pinned README records, archive capability matrix and R-06 research closure (7/20). Host ZIP probe: 16 cases twice, 1 accepted/15 rejected, marker unchanged and stage cleaned; no compressed bomb, pre-parser resource bound, device or production acceptance. Source blob match and registry checks before publication. No dependency adoption, full checkout Python validation remains open, both replans preserved.
