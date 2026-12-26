@@ -1,0 +1,103 @@
+{
+  "revision": 1,
+  "checked": "2026-12-26",
+  "status": "research_candidates_not_build_configuration",
+  "artifact_verification": "not_run",
+  "candidate_profiles": [
+    {
+      "id": "TC-A",
+      "purpose": "first documented support-intersection feasibility attempt",
+      "agp": "9.3.1",
+      "gradle": "9.5.1",
+      "gradle_bin_sha256_expected": "bafc141b619ad6350fd975fc903156dd5c151998cc8b058e8c1044ab5f7b031f",
+      "wrapper_jar_sha256_expected": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+      "gradle_runtime_jdk_major": 21,
+      "jvm_target": 17,
+      "kotlin": "2.4.20",
+      "compose_compiler": "2.4.20",
+      "compose_bom": "2026.09.00",
+      "ksp_if_needed": "2.3.15",
+      "compile_sdk": 37,
+      "build_tools": "36.0.0",
+      "candidate_min_sdk": 29,
+      "candidate_target_sdk": 37,
+      "limitations": [
+        "AGP 9.3.1 JDK17 lint regression reported fixed in 9.3.2; JDK21 mitigation unproven",
+        "exact artifacts and current advisories unresolved",
+        "explicit KGP pin and actual resolved versions required"
+      ]
+    },
+    {
+      "id": "TC-A2",
+      "purpose": "patch trial if TC-A lint or security evidence requires it",
+      "inherits": "TC-A",
+      "agp": "9.3.2",
+      "limitations": [
+        "patch beyond Kotlin 2.4.20 documented AGP maximum 9.3.1; verify source metadata and actual tests"
+      ]
+    },
+    {
+      "id": "TC-B",
+      "purpose": "newer Kotlin isolated comparison without KSP",
+      "inherits": "TC-A",
+      "agp": "9.4.1",
+      "gradle": "9.6.0",
+      "gradle_bin_sha256_expected": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01",
+      "kotlin": "2.5.0",
+      "compose_compiler": "2.5.0",
+      "ksp_if_needed": null,
+      "limitations": [
+        "KSP 2.3.15 does not document Kotlin 2.5 support",
+        "retrieved D8/R8 table does not include Kotlin 2.5",
+        "actual resolution and shrinker compatibility unknown"
+      ]
+    },
+    {
+      "id": "TC-C",
+      "purpose": "newer AGP isolated comparison only",
+      "inherits": "TC-A",
+      "agp": "9.5.3",
+      "gradle": "9.6.0",
+      "gradle_bin_sha256_expected": "bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01",
+      "limitations": [
+        "outside KGP 2.4.20 documented AGP maximum; 2.5.0 table maximum also 9.4.1",
+        "exact Maven artifact and compatible KGP/KSP graph unresolved"
+      ]
+    }
+  ],
+  "native": {
+    "selected": false,
+    "ndk_candidate": "28.2.13676358",
+    "rust_version": null,
+    "cpp_standard": null,
+    "required": [
+      "measured gain or necessary supported capability",
+      "exact license and security review",
+      "ABI/ELF/APK alignment",
+      "4 KiB and 16 KiB runtime",
+      "FFI ownership/bounds/cancellation/failure containment"
+    ]
+  },
+  "sources": [
+    "SRC-338",
+    "SRC-339",
+    "SRC-340",
+    "SRC-341",
+    "SRC-342",
+    "SRC-343",
+    "SRC-344",
+    "SRC-345",
+    "SRC-346",
+    "SRC-347",
+    "SRC-348",
+    "SRC-349",
+    "SRC-010",
+    "SRC-011",
+    "SRC-130",
+    "SRC-131",
+    "SRC-134",
+    "SRC-135",
+    "SRC-136"
+  ],
+  "gate": "WP-02/R-20 must prove an actual supported artifact tuple and isolated Android compile/lint/minification before WP-03; no production code or dependency adoption on this record."
+}

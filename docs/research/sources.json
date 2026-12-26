@@ -1,5 +1,5 @@
 {
-  "revision": 23,
+  "revision": 24,
   "sources": [
     {
       "id": "SRC-001",
@@ -150,7 +150,7 @@
       "type": "primary-documentation",
       "status": "initial_read",
       "evidence_level": "E1",
-      "finding": "AGP/D8/R8 compatibility depends on Kotlin version; verify complete tuple.",
+      "finding": "AGP/D8/R8 compatibility depends on Kotlin version; verify complete tuple. Rechecked table: Kotlin 2.4 row present; no Kotlin 2.5 row in retrieved version, so D8/R8 compatibility for 2.5 must be independently established.",
       "topics": [
         "R-21"
       ],
@@ -2510,7 +2510,7 @@
       "type": "documentation",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "AGP 9.5 documentation includes compatibility table and experimental backup tests; observed RC references and inconsistent cached release metadata require stable artifact verification. Official 9.5 documentation and Rabbit 2 notes now identify 9.5.3; Gradle 9.6.0, JDK17, Build Tools36.0.0 and max API37 are documented family constraints. Exact POM and metadata opens failed; no artifact freeze.",
+      "finding": "AGP 9.5 documentation includes compatibility table and experimental backup tests; observed RC references and inconsistent cached release metadata require stable artifact verification. Official 9.5 documentation and Rabbit 2 notes now identify 9.5.3; Gradle 9.6.0, JDK17, Build Tools36.0.0 and max API37 are documented family constraints. Exact POM and metadata opens failed; no artifact freeze. Directly opened official 9.5 table and 9.5.3 patch heading this pass; KGP full support bounds from Kotlin documentation evaluated separately.",
       "topics": [
         "R-21",
         "R-13"
@@ -2582,7 +2582,7 @@
       "type": "documentation",
       "status": "reviewed_documentation",
       "evidence_level": "E1",
-      "finding": "Compose BOM does not pin compiler version; alpha overrides may introduce prerelease artifacts.",
+      "finding": "Compose BOM does not pin compiler version; alpha overrides may introduce prerelease artifacts. 2026.09.00 stable BOM example is a concrete initial spike pin, not latest or a selected dependency.",
       "topics": [
         "R-21",
         "R-14"
@@ -2622,7 +2622,8 @@
       "topics": [
         "R-04",
         "R-05",
-        "R-16"
+        "R-16",
+        "R-20"
       ],
       "features": [
         "FLR-03",
@@ -2704,7 +2705,8 @@
       "topics": [
         "R-04",
         "R-05",
-        "R-16"
+        "R-16",
+        "R-20"
       ],
       "features": [
         "FLR-02",
@@ -4366,7 +4368,8 @@
       "topics": [
         "R-06",
         "R-05",
-        "R-16"
+        "R-16",
+        "R-20"
       ],
       "features": [
         "FLR-10",
@@ -4752,7 +4755,8 @@
       "topics": [
         "R-08",
         "R-13",
-        "R-05"
+        "R-05",
+        "R-20"
       ],
       "features": [
         "FLR-13",
@@ -5144,7 +5148,8 @@
       "finding": "Host cryptography AESGCM: four positive checks, eight authentication failures and two replay/freshness counterexamples, repeated twice.",
       "topics": [
         "R-09",
-        "R-16"
+        "R-16",
+        "R-20"
       ],
       "features": [
         "FLR-17",
@@ -6446,7 +6451,8 @@
       "topics": [
         "R-18",
         "R-04",
-        "R-05"
+        "R-05",
+        "R-20"
       ],
       "features": [
         "FLR-03",
@@ -6456,6 +6462,222 @@
       "checked": "2026-12-26",
       "revision": null,
       "limitation": "Real local hardlinks but synthetic supplied identity/decisions and listing flags; no URI resolution, real provider, mutation, concurrency or Android test."
+    },
+    {
+      "id": "SRC-338",
+      "url": "https://kotlinlang.org/docs/gradle-configure-project.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Directly read fully-supported ranges: KGP 2.5.0 Gradle 8.14–9.8.1 and AGP 8.8.2–9.4.1; KGP 2.4.20–2.4.21 Gradle 7.6.3–9.7.0 and AGP 8.5.2–9.3.1. Outside range may work but not fully supported by that table.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-339",
+      "url": "https://kotlinlang.org/docs/releases.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Kotlin 2.5.0 stable language release 2026-12-02; 2.4.20 released 2026-09-07; 2.5.20 Beta1 not production baseline.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-340",
+      "url": "https://kotlinlang.org/docs/ksp-overview.html",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Directly read KSP 2.3.15 requirements: KGP 2.3.20–2.4.x, AGP >=8.13, Gradle >=8.13, JDK >=17. Kotlin 2.5.0 not in documented range; Room 3.x requires KSP.",
+      "topics": [
+        "R-21",
+        "R-20"
+      ],
+      "features": [
+        "CORE-09",
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-341",
+      "url": "https://gradle.org/release-checksums/",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Directly read official published bin ZIP and Wrapper JAR SHA-256 values for Gradle 9.5.1 and 9.6.0; expected values only, no local download/hash validation.",
+      "topics": [
+        "R-21",
+        "R-16"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-342",
+      "url": "https://developer.android.com/build/releases/agp-9-3-0-release-notes?authuser=945769740",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 9.3 family max API37, Gradle 9.5.0 min/default, JDK17 min/default, Build Tools36.0.0. Patch 9.3.2 fixes reported JDK17 lint crash; 9.3.1 remains within KGP 2.4.20 table, actual lint on JDK21 untested.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-343",
+      "url": "https://developer.android.google.cn/build/releases/agp-9-6-0-release-notes?hl=en",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "AGP 9.6 docs currently reference KGP 2.5.0 default, older official notes mention 2.4.20. Exact stable 9.6 artifact status not independently established; not a baseline.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-344",
+      "url": "https://developer.android.com/studio/releases/fixed-bugs/studio/2026.1.2?authuser=19",
+      "type": "documentation",
+      "status": "reviewed_documentation",
+      "evidence_level": "E1",
+      "finding": "Official closed issues record lists AGP 9.4.1. No artifact downloaded or exact compiler/runtime graph resolved.",
+      "topics": [
+        "R-21"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Official documentation, not a resolved build or binary verification."
+    },
+    {
+      "id": "SRC-345",
+      "url": "https://github.com/google/ksp/releases/tag/2.3.15",
+      "type": "release-metadata",
+      "status": "inspected_pinned_release_metadata",
+      "evidence_level": "E2",
+      "finding": "GitHub API non-draft/non-prerelease tag resolves to commit eea26e6677b76b566c2fdff4fd03ce171fef761d, published 2026-12-03; artifacts.zip SHA-256 c26eee21bd01ebe465e6b5b5c0c69bac45515119572100d8f9a4566d90ae33ca.",
+      "topics": [
+        "R-21",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "eea26e6677b76b566c2fdff4fd03ce171fef761d",
+      "limitation": "Tag and published metadata only; no release bytes or Maven equivalence, full license or resolved dependency graph verified."
+    },
+    {
+      "id": "SRC-346",
+      "url": "https://github.com/JetBrains/kotlin/releases/tag/v2.5.0",
+      "type": "release-metadata",
+      "status": "inspected_pinned_release_metadata",
+      "evidence_level": "E2",
+      "finding": "GitHub API non-draft/non-prerelease tag resolves to commit 9e595e8c8769c928d75875e38cf9daa27f10105e, published 2026-12-02; compiler ZIP SHA-256 eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27.",
+      "topics": [
+        "R-21",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "9e595e8c8769c928d75875e38cf9daa27f10105e",
+      "limitation": "Tag and published metadata only; no release bytes or Maven equivalence, full license or resolved dependency graph verified."
+    },
+    {
+      "id": "SRC-347",
+      "url": "https://github.com/JetBrains/kotlin/releases/tag/v2.4.20",
+      "type": "release-metadata",
+      "status": "inspected_pinned_release_metadata",
+      "evidence_level": "E2",
+      "finding": "GitHub API non-draft/non-prerelease tag resolves to commit 890ac1d94fdb80eb85f0eeb5be5e4352df987b2f, published 2026-09-07; KGP JAR SHA-256 53108937eb21542870ce531dd20dccc70bfdf4ff442572ac4b7954494c11e807.",
+      "topics": [
+        "R-21",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "890ac1d94fdb80eb85f0eeb5be5e4352df987b2f",
+      "limitation": "Tag and published metadata only; no release bytes or Maven equivalence, full license or resolved dependency graph verified."
+    },
+    {
+      "id": "SRC-348",
+      "url": "https://github.com/gradle/gradle/releases/tag/v9.6.0",
+      "type": "release-metadata",
+      "status": "inspected_pinned_release_metadata",
+      "evidence_level": "E2",
+      "finding": "GitHub API non-draft/non-prerelease tag resolves to commit 3f750f03d77e42327c5f9fcb9992110088330a32, published 2026-06-19; no assets in returned GitHub release metadata; official checksums separately recorded.",
+      "topics": [
+        "R-21",
+        "R-17"
+      ],
+      "features": [
+        "CORE-16"
+      ],
+      "checked": "2026-12-26",
+      "revision": "3f750f03d77e42327c5f9fcb9992110088330a32",
+      "limitation": "Tag and published metadata only; no release bytes or Maven equivalence, full license or resolved dependency graph verified."
+    },
+    {
+      "id": "SRC-349",
+      "url": "docs/research/experiments/JVM-HASH-PROBE.py",
+      "type": "internal-experiment",
+      "status": "executed_host_benchmark",
+      "evidence_level": "E3",
+      "finding": "Compiled original Java and Kotlin host fixtures to JVM17 bytecode; 96 digest checks and 60 timed samples, reversed process order.",
+      "topics": [
+        "R-21",
+        "R-15",
+        "R-20"
+      ],
+      "features": [
+        "CORE-07",
+        "CORE-16",
+        "FLR-19"
+      ],
+      "checked": "2026-12-26",
+      "revision": null,
+      "limitation": "Linux OpenJDK21.0.12.1, kotlinc-jvm1.9.0; tiny in-memory standard JVM digest workload, no ART/Gradle/SDK, I/O, device, PSS, native comparison or production code."
     }
   ]
 }

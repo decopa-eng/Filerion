@@ -1,5 +1,5 @@
 {
-  "revision": 23,
+  "revision": 24,
   "topics": [
     {
       "id": "R-01",
@@ -666,7 +666,8 @@
         "SRC-311",
         "SRC-314",
         "SRC-315",
-        "SRC-336"
+        "SRC-336",
+        "SRC-349"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -749,7 +750,8 @@
         "SRC-281",
         "SRC-285",
         "SRC-295",
-        "SRC-316"
+        "SRC-316",
+        "SRC-341"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -834,7 +836,11 @@
         "SRC-323",
         "SRC-324",
         "SRC-325",
-        "SRC-326"
+        "SRC-326",
+        "SRC-345",
+        "SRC-346",
+        "SRC-347",
+        "SRC-348"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -906,8 +912,18 @@
       "id": "R-20",
       "title": "Research synthesis and replan",
       "scope": "Trace every prior feature and new finding, deduplicate, score user value/risk/cost/feasibility, prototype hard unknowns, revise scope/dependencies/budgets, technical decision packet, unresolved owner decisions and gate before product coding",
-      "status": "pending",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "SRC-137",
+        "SRC-141",
+        "SRC-227",
+        "SRC-247",
+        "SRC-268",
+        "SRC-337",
+        "SRC-338",
+        "SRC-340",
+        "SRC-349"
+      ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [
         "R-01",
@@ -930,13 +946,14 @@
         "R-18",
         "R-19",
         "R-21"
-      ]
+      ],
+      "review_record": "docs/research/R-20-SYNTHESIS-INTAKE.md"
     },
     {
       "id": "R-21",
       "title": "Language and compatible stable toolchain",
       "scope": "Kotlin/Compose default candidate; compare Kotlin/JVM, Java, Rust, modern C/C++, SQL, cross-platform alternatives as appropriate; AGP/Gradle/JDK/Kotlin/Compose/KSP/SDK/NDK/Rust compatibility, ABI and 16 KiB, JNI and FFI, benchmark per workload, maintainability and provenance",
-      "status": "in_progress",
+      "status": "accepted",
       "evidence": [
         "SRC-007",
         "SRC-008",
@@ -978,11 +995,24 @@
         "SRC-307",
         "SRC-334",
         "SRC-335",
-        "SRC-336"
+        "SRC-336",
+        "SRC-338",
+        "SRC-339",
+        "SRC-340",
+        "SRC-341",
+        "SRC-342",
+        "SRC-343",
+        "SRC-344",
+        "SRC-345",
+        "SRC-346",
+        "SRC-347",
+        "SRC-348",
+        "SRC-349"
       ],
       "depends_on": [],
       "exit": "Versioned compatibility matrix, alternatives and exclusion rationale, synthetic benchmark plan/results, native adoption gate, reproducible toolchain candidate and unresolved limitations; final ADR at R-20.",
-      "review_record": "docs/research/R-21-TOOLCHAIN-COMPATIBILITY.md"
+      "review_record": "docs/research/closures/R-21.md",
+      "closure_record": "docs/research/closures/R-21.md"
     }
   ]
 }

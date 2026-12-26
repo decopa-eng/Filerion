@@ -9,3 +9,5 @@ Benchmark on comparable release builds and synthetic workloads: cold/warm P50/P9
 Initial E1 sources SRC-007..012. Actual SDK versions, supported ABI set, exact native technology and toolchain are not frozen; finalize ADR at R-20 after R-21 evidence. No production implementation or benchmark run in this revision.
 
 Second-pass candidate matrix: [R-21](../research/R-21-TOOLCHAIN-COMPATIBILITY.md). AGP 9.4.0 documentation is a baseline lead, not a selected or latest toolchain. Avoid old DSL from project inception; resolve exact stable compiler/BOM/SDK tuple and native admission before freeze.
+
+Fourth pass: see [R-21 closure](../research/closures/R-21.md) and [trial profiles](../research/TOOLCHAIN-SPIKE-PROFILES.json). Host Java/Kotlin compile/digest experiment executed; no Android performance ranking or native admission. ADR-001 remains provisional. Exact Android artifact/build feasibility blocks WP-02 acceptance; no newer-toolchain automatic upgrade.

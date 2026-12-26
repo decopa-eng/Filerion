@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "status": "proposed",
   "date": "2026-12-26",
   "features": [
@@ -41,6 +41,7 @@
         "R-15",
         "R-16",
         "R-18",
+        "R-20",
         "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -67,6 +68,7 @@
         "R-16",
         "R-17",
         "R-18",
+        "R-20",
         "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -105,7 +107,8 @@
         "R-13",
         "R-14",
         "R-17",
-        "R-18"
+        "R-18",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -162,7 +165,8 @@
         "R-11",
         "R-14",
         "R-17",
-        "R-18"
+        "R-18",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -194,6 +198,7 @@
         "R-15",
         "R-16",
         "R-17",
+        "R-20",
         "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -254,7 +259,8 @@
         "R-13",
         "R-15",
         "R-16",
-        "R-17"
+        "R-17",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -318,6 +324,7 @@
         "R-16",
         "R-17",
         "R-18",
+        "R-20",
         "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
@@ -356,7 +363,9 @@
         "R-08",
         "R-12",
         "R-15",
-        "R-16"
+        "R-16",
+        "R-20",
+        "R-21"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -390,7 +399,8 @@
         "R-13",
         "R-16",
         "R-17",
-        "R-18"
+        "R-18",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -408,7 +418,8 @@
         "R-13",
         "R-15",
         "R-16",
-        "R-18"
+        "R-18",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -647,7 +658,8 @@
         "R-15",
         "R-16",
         "R-17",
-        "R-18"
+        "R-18",
+        "R-20"
       ],
       "acceptance": "Define atomic requirements, supported capability matrix, positive/negative/fault tests and evidence before implementation acceptance."
     },
@@ -745,7 +757,8 @@
       "research": [
         "R-04",
         "R-05",
-        "R-16"
+        "R-16",
+        "R-20"
       ]
     },
     {
@@ -782,6 +795,7 @@
         "R-15",
         "R-16",
         "R-19",
+        "R-20",
         "R-21"
       ]
     },
@@ -808,6 +822,7 @@
         "R-13",
         "R-16",
         "R-17",
+        "R-20",
         "R-21"
       ]
     },
@@ -896,6 +911,7 @@
         "R-16",
         "R-17",
         "R-18",
+        "R-20",
         "R-21"
       ]
     }

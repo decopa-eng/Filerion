@@ -1,5 +1,5 @@
 {
-  "revision": 24,
+  "revision": 25,
   "findings": [
     {
       "id": "FIND-001",
@@ -1742,6 +1742,55 @@
         "SRC-336",
         "SRC-131",
         "SRC-134"
+      ]
+    },
+    {
+      "id": "FIND-136",
+      "description": "KGP, AGP, KSP and D8/R8 support tables do not imply a single newest fully compatible combination.",
+      "severity": "high",
+      "feature": "CORE-16",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Test documented intersection profile first; keep newer AGP/Kotlin variants isolated; verify actual KGP resolution, compiler plugin match, metadata, KSP and minified build; do not freeze unsupported combination.",
+      "evidence": [
+        "SRC-338",
+        "SRC-340",
+        "SRC-339",
+        "SRC-342",
+        "SRC-343",
+        "SRC-010",
+        "SRC-131"
+      ]
+    },
+    {
+      "id": "FIND-137",
+      "description": "Published distribution checksums and release asset metadata are expected identities, not verification of local bytes or Maven artifacts.",
+      "severity": "high",
+      "feature": "CORE-16",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Verify actual ZIP, Wrapper JAR and resolved plugin/dependency bytes from trusted origins; no checksum generated from untrusted download as trust anchor; block adoption until exact build and advisory evidence.",
+      "evidence": [
+        "SRC-341",
+        "SRC-345",
+        "SRC-346",
+        "SRC-347",
+        "SRC-348",
+        "SRC-260"
+      ]
+    },
+    {
+      "id": "FIND-138",
+      "description": "Small host JVM hashing samples use the same digest engine and do not rank languages or Android I/O.",
+      "severity": "medium",
+      "feature": "CORE-07",
+      "research": "R-21",
+      "status": "open",
+      "resolution": "Retain raw timing and matching reference digest, no native rewrite or buffer tuning based on this fixture; measure Android release build, allocation, throughput and JNI boundary before optimization.",
+      "evidence": [
+        "SRC-349",
+        "SRC-109",
+        "SRC-011"
       ]
     }
   ]

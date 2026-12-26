@@ -69,6 +69,10 @@
 | [R-18 research closure](research/closures/R-18.md) | Negative evidence discovery |
 | [Negative evidence register](research/NEGATIVE-EVIDENCE-REGISTER.md) | Six direct issue records and regressions |
 | [Alias/listing probe](research/experiments/ALIAS-LISTING-PROBE.md) | Local identity and synthetic policy checks |
+| [R-21 research closure](research/closures/R-21.md) | Language/toolchain research acceptance, Android feasibility blocker |
+| [Trial profiles](research/TOOLCHAIN-SPIKE-PROFILES.json) | Exact proposed test pins, expected checksums, no freeze |
+| [JVM digest probe](research/experiments/JVM-HASH-PROBE.md) | Compiled host fixture and raw timing evidence |
+| [R-20 synthesis intake](research/R-20-SYNTHESIS-INTAKE.md) | WP-02 open critical findings and feasibility backlog |
 | [Source register](research/sources.json) | SRC IDs and evidence |
 | [Findings register](project/findings.json) | FIND IDs, issues and dispositions |
 | [Quality gates](quality/ACCEPTANCE.md) | Test evidence and stop conditions |

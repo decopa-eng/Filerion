@@ -1,5 +1,5 @@
 {
-  "revision": 1,
+  "revision": 2,
   "decisions": [
     {
       "id": "ADR-001",
@@ -16,10 +16,23 @@
         "SRC-009",
         "SRC-010",
         "SRC-011",
-        "SRC-012"
+        "SRC-012",
+        "SRC-338",
+        "SRC-339",
+        "SRC-340",
+        "SRC-341",
+        "SRC-342",
+        "SRC-343",
+        "SRC-344",
+        "SRC-345",
+        "SRC-346",
+        "SRC-347",
+        "SRC-348",
+        "SRC-349"
       ],
       "document": "TECHNOLOGY-STRATEGY.md",
-      "finalize_at": "R-20"
+      "finalize_at": "R-20",
+      "limitation": "Discovery accepted only. Exact Android toolchain artifacts and build/spike qualification pending WP-02/R-20; no production freeze."
     },
     {
       "id": "ADR-002",

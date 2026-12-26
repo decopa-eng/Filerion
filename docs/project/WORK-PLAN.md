@@ -47,3 +47,6 @@ Use public evidence and existing authorized tools; no paid runner, credential-de
 
 ## Rev 1.2 — second mandatory replan (FIL-DIR-003)
 - Insert WP-13 immediately after WP-03 and before WP-04; preserve all prior package IDs and WP-02. The machine DAG and acceptance criteria enforce both gates. This is a planning change only; WP-03 and WP-13 are pending.
+
+## Discovery handoff (2026-12-26)
+WP-01 accepted for bounded discovery only; R-20/WP-02 started using [synthesis intake](../research/R-20-SYNTHESIS-INTAKE.md). Rev 1.2 retained until full rev 2.0+ synthesis and feasibility review; WP-03 and WP-13 pending. Core Android build feasibility remains open and blocks WP-02 acceptance. No production coding authorized by discovery acceptance.

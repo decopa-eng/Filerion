@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "packages": [
     {
       "id": "WP-00",
@@ -12,7 +12,7 @@
       "id": "WP-01",
       "title": "Discovery & research",
       "exit": "R-01–R-19 and R-21; platform evidence, competitor comparison, library shortlist and gap register",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-00"
       ]
@@ -21,7 +21,7 @@
       "id": "WP-02",
       "title": "Feasibility spikes & research synthesis",
       "exit": "Synthetic proof-of-concepts for high-risk claims; R-20; revised plan, feature IDs, dependency DAG, risks and budget; evidence-based technical acceptance; unresolved owner decisions escalated",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-01"
       ]

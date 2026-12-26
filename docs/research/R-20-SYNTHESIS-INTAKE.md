@@ -1,0 +1,39 @@
+# R-20 / WP-02 synthesis intake — 2026-12-26
+
+Status: started, not accepted. Discovery baseline parent f9bc23aa30643300891807b381ae4759d6a4837c plus current R-21 closure; 20/20 discovery topics accepted at research level. 349 sources, 138 findings (133 open, 18 critical open), 56 proposed feature/core areas, 14 third-party candidates, zero adopted. No approved app scope, Android build or release. Rev 1.2 remains canonical until rev 2.0+ is reviewed and published.
+
+## Mandatory feasibility backlog (all pending unless separate evidence exists)
+| Priority | Work | Gate |
+|---|---|---|
+| P0 | TC-A and isolated alternatives: trusted artifact resolution, exact wrapper/checksum, Kotlin/Compose/KSP matching, SDK/JDK, debug + minified isolated build, lint and dependency graph; full Python registry/regression test on exact checkout | G0/G2/G8; no WP-02 acceptance while core build infeasible |
+| P0 | UniversalFS/SafeCore contracts: typed identity, unknown/partial lookup, source-version, retention, conditional mutation, lost ACK, actual provider/FS concurrency and fault injection | G2/G3/G4; destructive path disabled until evidence |
+| P0 | Vault threat model, staged authenticated export, rollback uncertainty, portable recovery, nonce/key lifecycle and backup integrity | G3/G4; no production vault/adoption until tested |
+| P0 | Archive bounded parser/staging and exact dependency/version security/license; preserve sources and old targets | G3/G4/G8; unsafe variants deferred |
+| P1 | Provider-specific cloud/network capabilities, authenticated scope, reset/replay and partial results | G3/G4/G6; no live accounts without authorization |
+| P1 | Android profile/grant/storage lifecycle, large-list resource and accessibility prototype | G2/G5/G6; physical tests later, no inferred support |
+| P1 | Traceability: every feature and finding to atomic requirement/test, priority, phase, residual risk, candidate acceptance/defer/reject, explicit owner decision register | R-20 rev 2.0+, no invented passes |
+
+## Critical open findings carried forward
+| ID | Feature | Research | Description |
+|---|---|---|---|
+| FIND-001 | FLR-03 | R-05 | Source deletion requires more than matching hash; durability and source identity must be confirmed. |
+| FIND-004 | FLR-17 | R-09 | Vault device key loss needs independent tested recovery and nonce/metadata design. |
+| FIND-009 | FLR-37 | R-13 | Sync deletion propagation and external concurrent edits require revalidation and mass-deletion guards. |
+| FIND-034 | FLR-03 | R-05 | Foreign copy replacement and cross-provider move must preserve old target and source until verified commit. |
+| FIND-043 | FLR-03 | R-05 | Nonatomic move failure can leave ambiguous source and target state. |
+| FIND-044 | FLR-10 | R-06 | Archive extraction can escape destination or overwrite existing objects through names and links. |
+| FIND-053 | FLR-36 | R-13 | Copying the main SQLite database alone may omit committed WAL transactions. |
+| FIND-060 | FLR-22 | R-05 | A successful journal transaction does not establish durability of an unrelated file or remote mutation. |
+| FIND-064 | FLR-03 | R-05 | Source identity revalidation can race with deletion; target verification can race with external mutation. |
+| FIND-068 | FLR-03 | R-05 | A path and open descriptor can refer to different objects after rename/replacement. |
+| FIND-091 | FLR-03 | R-05 | Provider descriptor can be nonseekable and write mode need not truncate existing content. |
+| FIND-096 | FLR-03 | R-05 | No-replace rename or protocol replay protection does not prove universal transactional move. |
+| FIND-104 | FLR-03 | R-08 | HTTP success status can conceal partial or failed remote mutation. |
+| FIND-108 | FLR-17 | R-09 | Authenticated ciphertext can be valid yet stale; AEAD alone cannot establish freshness or detect whole-object rollback. |
+| FIND-120 | FLR-36 | R-13 | Retention pruning can remove the only recoverable version; sync history is not independent backup. |
+| FIND-121 | FLR-37 | R-13 | Mass deletion limits cannot be evaluated from partial listing or stale scope. |
+| FIND-131 | FLR-03 | R-18 | Same object can be exposed through different path/provider representations; skip or cancel must not mutate either side. |
+| FIND-132 | FLR-37 | R-18 | Incremental directory results cannot authorize recursive completion or deletion. |
+
+## Next synthesis actions
+Produce stable REQ/TST IDs, status and traceability for all 56 areas and 138 findings, not just direct source links. Review duplicates/contradictions and negative evidence; rank MUST/SHOULD/COULD/DEFER/REJECT; phase ownership and resource budgets; verify license and scope blockers. Keep 5 resolved planning findings separate from runtime acceptance. Build/toolchain feasibility is currently blocked by environment (no configured Android SDK/Gradle; DNS failure; exact Maven unresolved); host-only tests are not a substitute. Owner original license, distribution/signing, costs, physical device access remain open; no paid infrastructure or release. WP-03 pending, WP-13 after accepted Foundation, WP-04 blocked. Plan rev 2.0+ not yet delivered. Same-agent review only. 
