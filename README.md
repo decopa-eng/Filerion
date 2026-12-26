@@ -1,0 +1,16 @@
+# FILERION
+
+**ADVANCED FILE MANAGEMENT**
+
+Premium Android file manager — designed around trust, control, clarity, and performance.
+
+## Project status
+
+Brand name, tagline, Trust Blue palette (A), and the metallic hexagonal folder/F logo direction were approved by the project owner on 2026-12-26. The latest Trust Blue branding board was accepted as the visual reference.
+
+- [Brand identity and decision record](docs/brand/BRAND-IDENTITY.md)
+- [Machine-readable brand palette](assets/branding/palette.json)
+
+The original branding board is intended for `assets/branding/filerion-trust-blue-brand-board.png`. Its upload status and integrity metadata are recorded in the brand identity document. Do not substitute another design without owner approval.
+
+Feature scope, technical architecture, supported Android versions, distribution and licensing are not yet decided. Branding approval is not feature implementation or release approval.
