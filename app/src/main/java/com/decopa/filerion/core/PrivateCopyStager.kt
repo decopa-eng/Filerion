@@ -494,6 +494,38 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /**
+     * Read-only peer transfer of one verified app-private snapshot. No network
+     * implementation, external publication, checkpoint transition or arbitrary path.
+     * Sink is trusted, synchronous and non-reentrant; it must not modify the workspace.
+     * Its owner closes the channel and handles remote receipt/failure. Revocation is
+     * cooperative here; the transport must interrupt blocked writes independently.
+     */
+    @Synchronized
+    internal fun streamToPeer(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
+                              output: OutputStream, cancelled: () -> Boolean = { false }) {
+        if (staging) throw IOException("A staging operation is active")
+        val scope = PeerReadGrant.Scope(receipt.operationId, receipt.evidence.bytes, receipt.evidence.sha256)
+        if (!lease.claim(scope)) throw IOException("Peer read not authorized")
+        staging = true
+        try {
+            fun stopped() = !lease.isActive() || cancelled()
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
+                current.evidence != receipt.evidence || receipt.evidence.bytes > PeerReadGrant.MAX_BYTES)
+                throw IOException("Peer stage receipt mismatch")
+            verifyRetained(id, receipt.evidence, ::stopped)
+            StagedCopy.streamExact({
+                Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
+            }, output, receipt.evidence, ::stopped)
+            verifyRetained(id, receipt.evidence, ::stopped)
+        } finally {
+            lease.close()
+            staging = false
+        }
+    }
+
     /** Index an exact verified private copy, not the provider's live archive.
      * Serialize with all workspace mutations and revalidate bytes on both sides.
      * No new files, checkpoint transition or extraction.

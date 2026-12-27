@@ -1,0 +1,17 @@
+{
+  "run_id": 52092160158,
+  "job_id": 161073935081,
+  "commit": "7ca476152989ff58d60e58ea78f70933bed61c4e",
+  "conclusion": "failure",
+  "assemble_debug": "success",
+  "gradle_test_task": "success",
+  "unit_test_totals": "not_emitted",
+  "lint": "not_run",
+  "signature": "not_run",
+  "failure": "ValueError: Missing or failing Foundation tests",
+  "source_diagnosis": "Stale exact 517-test count guard",
+  "correction_commit": "5f3f51f5c2b7ea48c41e358640d7f7456d787ee5",
+  "planning_run": 52092160120,
+  "planning_conclusion": "success",
+  "device_runtime": "not_run"
+}

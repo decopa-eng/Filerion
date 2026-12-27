@@ -72,6 +72,27 @@ object StagedCopy {
         return StagedCopyEvidence(count, hex(hash))
     }
 
+    /**
+     * Stream one exact, previously revalidated private object to a trusted sink.
+     * No ownership of the sink: caller owns transport closure and peer acknowledgement.
+     * A failed or cancelled transfer may have sent a prefix; never report it as complete.
+     */
+    internal fun streamExact(open: () -> InputStream, output: OutputStream,
+                             evidence: StagedCopyEvidence, cancelled: () -> Boolean) {
+        val buffer = ByteArray(BUFFER_SIZE)
+        try {
+            checkCancellation(cancelled)
+            val (count, digest) = open().use { input ->
+                scan(input, evidence.bytes, buffer, cancelled, output)
+            }
+            checkCancellation(cancelled)
+            if (count != evidence.bytes || hex(digest) != evidence.sha256)
+                throw IOException("Stream evidence mismatch")
+            output.flush()
+            checkCancellation(cancelled)
+        } finally { buffer.fill(0) }
+    }
+
     /** Read-only comparison to historical evidence; never grants publication authority. */
     fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,
                    cancelled: () -> Boolean = { false }): StagedCopyEvidence {

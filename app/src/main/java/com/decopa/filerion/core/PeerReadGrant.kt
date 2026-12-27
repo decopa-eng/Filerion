@@ -55,6 +55,7 @@ internal class PeerReadGrant private constructor(
 
     private var closed = false
     private var activeLease: ReadLease? = null
+    private var transferClaimed = false
     private var failures = 0
     private var lastElapsed = 0L
 
@@ -89,6 +90,11 @@ internal class PeerReadGrant private constructor(
     internal inner class ReadLease internal constructor() : AutoCloseable {
         fun isActive(): Boolean = synchronized(this@PeerReadGrant) {
             activeLease === this && live()
+        }
+        /** Exactly one transfer may claim this lease, for the original approved scope. */
+        internal fun claim(requested: Scope): Boolean = synchronized(this@PeerReadGrant) {
+            if (activeLease !== this || transferClaimed || requested != scope || !live()) false
+            else { transferClaimed = true; true }
         }
         override fun close() {
             synchronized(this@PeerReadGrant) {
