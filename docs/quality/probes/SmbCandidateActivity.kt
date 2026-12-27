@@ -95,7 +95,10 @@ internal class SmbCandidateActivity : Activity() {
             .setMessage(message).setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.connect_continue) { _,_ ->
                 if (active && screen===owner && permitted()) action()
-            }.create().also { it.show() }
+            }.create().also { d ->
+                d.setOnDismissListener { if(dialog===d) dialog=null }
+                d.show()
+            }
     }
 
     private fun abandon() {
@@ -111,8 +114,15 @@ internal class SmbCandidateActivity : Activity() {
         if(!active || !permitted() || networkApproval?.isCurrent()!=true || pending!=null || running) {
             owner.abandon(work); render(); return
         }
+        val approval=networkApproval ?: run { owner.abandon(work); render(); return }
         pending=work
         render()
+        // render() can synchronously retire the approval and detach the work.
+        if (!active || browser!==owner || pending!==work || networkApproval!==approval ||
+            !permitted() || !approval.isCurrent()) {
+            if(networkApproval===approval) retireNetwork(approval)
+            return
+        }
         val input=EditText(this).apply {
             hint=getString(R.string.smb_candidate_password)
             inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
@@ -131,8 +141,8 @@ internal class SmbCandidateActivity : Activity() {
                 val password=CharArray(input.text.length)
                 for(i in password.indices) password[i]=input.text[i]
                 input.text.clear()
-                if(!active || !permitted() || networkApproval?.isCurrent()!=true || pending!==work ||
-                    transport?.acceptsPassword(password)!=true) {
+                if(!active || !permitted() || networkApproval!==approval || !approval.isCurrent() ||
+                    browser!==owner || pending!==work || transport?.acceptsPassword(password)!=true) {
                     password.fill('\u0000')
                 } else {
                     dispatched=true
@@ -142,6 +152,7 @@ internal class SmbCandidateActivity : Activity() {
                 d.setOnDismissListener {
                     input.text.clear()
                     if(secret===input) secret=null
+                    if(dialog===d) dialog=null
                     if(!dispatched && active && pending===work) abandon()
                 }
                 d.show()
@@ -159,6 +170,12 @@ internal class SmbCandidateActivity : Activity() {
         running=true
         notice=getString(R.string.connect_working)
         render()
+        if (!active || browser!==owner || pending!==work || networkApproval!==approval ||
+            !permitted() || !approval.isCurrent()) {
+            password.fill('\u0000')
+            if(networkApproval===approval) retireNetwork(approval)
+            return
+        }
         try {
             worker.execute {
                 var ran=false
@@ -220,6 +237,10 @@ internal class SmbCandidateActivity : Activity() {
         running=true
         notice=getString(R.string.connect_working)
         render()
+        if (!active || networkApproval!==approval || !permitted() || !approval.isCurrent()) {
+            if(networkApproval===approval) retireNetwork(approval)
+            return
+        }
         try {
             worker.execute {
                 val prepared=try {

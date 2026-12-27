@@ -528,3 +528,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Network binder gate](quality/SMB-TRANSPORT-GATE-52161839437.json)
 - [Real server regression](quality/SMB-SERVER-52161839305.json)
 - [SMB Android compile and graph](quality/SMB-ANDROID-COMPILE-52161839353.json)
+- [SMB approval retirement package evidence](quality/SMB-ANDROID-LAN-52163377765.json)
