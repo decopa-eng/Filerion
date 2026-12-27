@@ -11,6 +11,7 @@ import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.util.Locale
 import javax.net.ssl.SNIHostName
+import javax.net.ssl.SNIServerName
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
@@ -192,7 +193,8 @@ internal class PlatformDavTransport(
         var socket: SSLSocket? = null
         try {
             check()
-            val created = socketFactory.createSocket() as? SSLSocket ?: reject()
+            val raw = socketFactory.createSocket()
+            val created = raw as? SSLSocket ?: run { raw.close(); reject() }
             socket = created
             created.tcpNoDelay = true
             created.keepAlive = false
@@ -204,7 +206,7 @@ internal class PlatformDavTransport(
             val protocols = created.supportedProtocols.filter { it == "TLSv1.3" || it == "TLSv1.2" }
             if (protocols.isEmpty()) reject()
             parameters.protocols = protocols.toTypedArray()
-            if (!uri.host.matches(Regex("[0-9.]+"))) parameters.serverNames = listOf(SNIHostName(uri.host))
+            if (!uri.host.matches(Regex("[0-9.]+"))) parameters.serverNames = mutableListOf<SNIServerName>(SNIHostName(uri.host))
             created.sslParameters = parameters
             check()
             created.startHandshake()
@@ -243,7 +245,7 @@ internal class PlatformDavTransport(
 
             val input = BufferedInputStream(created.inputStream)
             val budget = HeaderBudget()
-            val statusLine = readLine(input,check,MAX_LINE_BYTES,budget)
+            val statusLine = readLine(input,::check,MAX_LINE_BYTES,budget)
             val statusMatch = STATUS.matchEntire(statusLine) ?: reject()
             val status = statusMatch.groupValues[1].toInt()
             if (status !in 200..299) reject()
@@ -368,7 +370,7 @@ internal class PlatformDavTransport(
                     if (closed) return
                     closed = true
                     val opened = body
-                    if (opened != null) opened.close() else wire.close()
+                    try { opened?.close() } finally { wire.close() }
                 }
             }
         } catch (e: Exception) {
