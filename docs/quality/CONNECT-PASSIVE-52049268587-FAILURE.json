@@ -1,0 +1,18 @@
+{
+  "run_id": 52049268587,
+  "job_id": 160936183897,
+  "commit": "9907d6a0ac4fd05a189b253fd4336a9d0d4bdaec",
+  "conclusion": "failure",
+  "fixtures": {
+    "passed": 7,
+    "total": 7
+  },
+  "failure": "Module coordinate mismatch at first candidate",
+  "candidate_inventory_complete": false,
+  "osv_queries": "not_run",
+  "planning_run": 52049268566,
+  "planning_conclusion": "success",
+  "cause": "Observed component mismatch; root-publication explanation plausible, not proven from retained log",
+  "correction": "Exact allowlisted root identity + computed same-origin URL + reciprocal available-at backlink; log observed metadata",
+  "dependency_adoption": false
+}

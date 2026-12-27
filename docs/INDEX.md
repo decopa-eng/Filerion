@@ -340,3 +340,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [443-test Connect evidence](quality/CONNECT-BUILD-52048489471.json)
 - [HTTP client candidate review](project/CONNECT-HTTP-CANDIDATE-REVIEW.md)
 - [Passive candidate probe](../scripts/probe_connect_candidate.py)
+
+- [First passive probe failure and corrective action](quality/CONNECT-PASSIVE-52049268587-FAILURE.json)

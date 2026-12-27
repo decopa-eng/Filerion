@@ -11,6 +11,7 @@ import time
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from urllib.parse import urljoin
 from probe_candidate_origin_license import jar_leads
 
 CENTRAL = "https://repo.maven.apache.org/maven2"
@@ -71,6 +72,60 @@ def parse_pom(raw, coordinate):
             for n in root.findall(NS+"licenses/"+NS+"license")],
             "scm":root.findtext(NS+"scm/"+NS+"url"),
             "effective_graph_resolved":False}
+
+
+# Explicit known Kotlin platform-to-root publication candidates. Never follow an
+# arbitrary metadata URL: fetch the computed Maven coordinate only.
+ROOT_MODULES = {
+    ("com.squareup.okhttp3","okhttp-android"): "okhttp",
+    ("com.squareup.okhttp3","okhttp-jvm"): "okhttp",
+    ("com.squareup.okio","okio-jvm"): "okio",
+    ("androidx.annotation","annotation-jvm"): "annotation",
+}
+
+
+def module_url(base, coordinate):
+    g,a,v = coordinate
+    return f"{base}/{g.replace('.','/')}/{a}/{v}/{a}-{v}.module"
+
+
+def identity(component):
+    return tuple(component.get(k) for k in ("group","module","version"))
+
+
+def module_identity(md, coordinate, base, read_root):
+    component = md.get("component")
+    variants = md.get("variants")
+    if not isinstance(component,dict) or not isinstance(variants,list) or len(variants)>128:
+        raise ValueError("Module metadata shape")
+    current = module_url(base,coordinate)
+    if identity(component) == coordinate and component.get("url") is None:
+        return {"kind":"direct","component":component}
+    g,a,v = coordinate
+    root_name = ROOT_MODULES.get((g,a))
+    root = (g,root_name,v)
+    if root_name is None or identity(component) != root or not isinstance(component.get("url"),str):
+        raise ValueError("Unexpected module component")
+    root_url = module_url(base,root)
+    if urljoin(current,component["url"]) != root_url:
+        raise ValueError("Unexpected module root URL")
+    raw = read_root(root_url)
+    parent = json.loads(raw)
+    parent_component = parent.get("component",{})
+    parent_variants = parent.get("variants",[])
+    if identity(parent_component) != root or parent_component.get("url") is not None or not isinstance(parent_variants,list) or len(parent_variants)>128:
+        raise ValueError("Unexpected root identity")
+    backlinks = []
+    for variant in parent_variants:
+        link = variant.get("available-at")
+        if isinstance(link,dict) and identity(link) == coordinate:
+            if not isinstance(link.get("url"),str) or urljoin(root_url,link["url"]) != current:
+                raise ValueError("Invalid root backlink")
+            backlinks.append(variant.get("name"))
+    if not backlinks:
+        raise ValueError("Missing root backlink")
+    return {"kind":"platform_publication","component":component,"root_url":root_url,
+            "root_sha256":sha(raw),"root_backlinks":backlinks}
 
 
 def aar_leads(raw, folder):
@@ -166,7 +221,19 @@ def self_test():
         assert aar_leads(archive(),folder)["classes"]["license_notice_leads"][0]["sha256"] == sha(b"synthetic")
         reject(lambda: aar_leads(archive("../escape"),folder))
         reject(lambda: aar_leads(archive(classes=False),folder))
-    print("CONNECT_CANDIDATE_FIXTURES 7/7 passed",flush=True)
+    c = ("com.squareup.okhttp3","okhttp-android","5.5.1")
+    r = {"group":c[0],"module":"okhttp","version":c[2]}
+    direct = {"group":c[0],"module":c[1],"version":c[2]}
+    assert module_identity({"component":direct,"variants":[]},c,CENTRAL,
+                           lambda _: None)["kind"] == "direct"
+    platform = {"component":{**r,"url":"../../okhttp/5.5.1/okhttp-5.5.1.module"},"variants":[]}
+    parent = {"component":r,"variants":[{"name":"androidApi",
+              "available-at":{**direct,"url":"../../okhttp-android/5.5.1/okhttp-android-5.5.1.module"}}]}
+    assert module_identity(platform,c,CENTRAL,lambda _:json.dumps(parent).encode())["kind"] == "platform_publication"
+    reject(lambda: module_identity({"component":{**r,"url":"https://other.example/x"},"variants":[]},c,CENTRAL,lambda _:None))
+    reject(lambda: module_identity(platform,c,CENTRAL,lambda _:json.dumps({"component":r,"variants":[]}).encode()))
+    reject(lambda: module_identity({"component":{**direct,"version":"wrong"},"variants":[]},c,CENTRAL,lambda _:None))
+    print("CONNECT_CANDIDATE_FIXTURES 12/12 passed",flush=True)
 
 
 def main():
@@ -185,14 +252,16 @@ def main():
             metadata = parse_pom(pom,(g,a,v))
             module = fetch(root+".module",folder/"candidate.module",META,deadline)
             md = json.loads(module)
-            if md.get("component",{}).get("group") != g or md["component"].get("module") != a or md["component"].get("version") != v:
-                raise ValueError("Module coordinate mismatch")
+            print("CONNECT_MODULE_OBSERVED "+json.dumps({"coordinate":":".join((g,a,v)),
+                  "component":md.get("component"),"sha256":sha(module)},ensure_ascii=True),flush=True)
+            publication = module_identity(md,(g,a,v),base,
+                lambda url: fetch(url,folder/"root.module",META,deadline))
             binary = fetch(root+"."+ext,folder/("candidate."+ext),LIMIT,deadline)
             # Same-repository hash observation is not independent publisher trust.
             leads = aar_leads(binary,folder) if ext == "aar" else jar_leads(folder/"candidate.jar")
             row = {"coordinate":":".join((g,a,v)),"origin":root,"pom_sha256":sha(pom),
                    "module_sha256":sha(module),"binary_sha256":sha(binary),"binary_bytes":len(binary),
-                   "metadata":metadata,"variants":[{"name":x.get("name"),"attributes":x.get("attributes"),
+                   "metadata":metadata,"publication":publication,"variants":[{"name":x.get("name"),"attributes":x.get("attributes"),
                     "dependencies":x.get("dependencies"),"dependencyConstraints":x.get("dependencyConstraints"),
                     "available-at":x.get("available-at")} for x in md.get("variants",[])],
                    "archive":leads,"publisher_signature_verified":False}
