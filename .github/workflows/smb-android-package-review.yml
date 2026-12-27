@@ -1,0 +1,51 @@
+name: SMB Android package review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/probe_smb_android_package.py'
+      - 'docs/quality/SMB-NOTICE-INVENTORY-BC187.json'
+      - 'docs/quality/probes/SmbLoopbackTransport.kt'
+      - 'docs/quality/probes/SmbEncryptedTransportCandidate.java'
+      - 'docs/quality/probes/SmbReadScopeCandidate.java'
+      - 'docs/quality/probes/SmbScopedDiskCandidate.java'
+      - 'app/src/main/java/com/decopa/filerion/core/Smb*.kt'
+      - '.github/workflows/smb-android-package-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smb-android-package-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = decopa-eng/Filerion
+          test "$GITHUB_SERVER_URL" = https://github.com
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git -c credential.helper= fetch --no-tags --depth=1 "https://github.com/decopa-eng/Filerion.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
+          printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
+      - name: Measure temporary zero-permission SMB APK before and after R8
+        run: python3 -B scripts/probe_smb_android_package.py
+      - name: Ensure tracked files unchanged
+        if: always()
+        run: git diff --exit-code HEAD --

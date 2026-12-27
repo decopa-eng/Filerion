@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "prepared_not_packaged",
   "scope": "five exact SMB candidate runtime artifacts with BC 1.87; not distribution clearance",
-  "graph_evidence": "pending_1.87_actual_resolution",
+  "graph_evidence": "docs/quality/SMB-ANDROID-COMPILE-52155716024.json",
   "provenance_evidence": "docs/quality/SMB-PROVENANCE-52152605618.json",
   "artifacts": [
     {

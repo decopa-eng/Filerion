@@ -509,3 +509,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [BC 1.87 signed upgrade evidence](quality/SMB-BC-UPGRADE-52154715476.json)
 - [BC 1.87 candidate notice inventory](quality/SMB-NOTICE-INVENTORY-BC187.json)
 - [Exact active SMB candidate inputs](../scripts/smb_candidate_inputs.py)
+- [BC 1.87 transport evidence](quality/SMB-TRANSPORT-GATE-52155716019.json)
+- [BC 1.87 actual SMB server evidence](quality/SMB-SERVER-52155715867.json)
+- [BC 1.87 Android and graph evidence](quality/SMB-ANDROID-COMPILE-52155716024.json)
+- [SMB Android package/R8 measurement](../scripts/probe_smb_android_package.py)

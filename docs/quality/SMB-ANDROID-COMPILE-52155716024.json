@@ -1,0 +1,136 @@
+{
+  "run_id": 52155716024,
+  "job_id": 161276794838,
+  "conclusion": "success",
+  "commit": "241f4e9e8dc7d51eed5385872ecfc17b42cde7d4",
+  "jar_sha256": {
+    "com.hierynomus:smbj:0.15.0": "af60f2ada54e51e3c511bbff292af516f9cfc007630aa7a53ccc1409403800fe",
+    "org.slf4j:slf4j-api:2.0.18": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55",
+    "org.bouncycastle:bcprov-jdk18on:1.87": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+    "net.engio:mbassador:1.3.2": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67",
+    "com.hierynomus:asn-one:0.6.0": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5"
+  },
+  "kotlin": "compiled",
+  "java": "compiled",
+  "apk": "not_built",
+  "permissions_added": 0,
+  "android_runtime": "not_run",
+  "dependency_adoption": false,
+  "license_clearance": false,
+  "publisher_trust_verified": false,
+  "effective_graph_resolved": true,
+  "graph": {
+    "nodes": [
+      "com.hierynomus:asn-one:0.6.0",
+      "com.hierynomus:smbj:0.15.0",
+      "net.engio:mbassador:1.3.2",
+      "org.bouncycastle:bcprov-jdk18on:1.87",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "org.jetbrains:annotations:13.0",
+      "org.slf4j:slf4j-api:2.0.18",
+      "project::app"
+    ],
+    "edges": [
+      {
+        "from": "project::app",
+        "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "constraint": false
+      },
+      {
+        "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "to": "org.jetbrains:annotations:13.0",
+        "requested": "org.jetbrains:annotations:13.0",
+        "constraint": false
+      },
+      {
+        "from": "project::app",
+        "to": "com.hierynomus:smbj:0.15.0",
+        "requested": "com.hierynomus:smbj:0.15.0",
+        "constraint": false
+      },
+      {
+        "from": "com.hierynomus:smbj:0.15.0",
+        "to": "org.slf4j:slf4j-api:2.0.18",
+        "requested": "org.slf4j:slf4j-api:2.0.18",
+        "constraint": false
+      },
+      {
+        "from": "com.hierynomus:smbj:0.15.0",
+        "to": "org.bouncycastle:bcprov-jdk18on:1.87",
+        "requested": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+        "constraint": false
+      },
+      {
+        "from": "com.hierynomus:smbj:0.15.0",
+        "to": "net.engio:mbassador:1.3.2",
+        "requested": "net.engio:mbassador:1.3.2",
+        "constraint": false
+      },
+      {
+        "from": "com.hierynomus:smbj:0.15.0",
+        "to": "com.hierynomus:asn-one:0.6.0",
+        "requested": "com.hierynomus:asn-one:0.6.0",
+        "constraint": false
+      },
+      {
+        "from": "com.hierynomus:asn-one:0.6.0",
+        "to": "org.slf4j:slf4j-api:2.0.18",
+        "requested": "org.slf4j:slf4j-api:1.7.13",
+        "constraint": false
+      },
+      {
+        "from": "project::app",
+        "to": "org.bouncycastle:bcprov-jdk18on:1.87",
+        "requested": "org.bouncycastle:bcprov-jdk18on:{strictly 1.87}",
+        "constraint": false
+      }
+    ],
+    "artifacts": [
+      {
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "name": "annotations-13.0.jar",
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+      },
+      {
+        "coordinate": "com.hierynomus:asn-one:0.6.0",
+        "name": "asn-one-0.6.0.jar",
+        "bytes": 67005,
+        "sha256": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5"
+      },
+      {
+        "coordinate": "org.bouncycastle:bcprov-jdk18on:1.87",
+        "name": "bcprov-jdk18on-1.87.jar",
+        "bytes": 7337657,
+        "sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "name": "kotlin-stdlib-2.4.20.jar",
+        "bytes": 1853314,
+        "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+      },
+      {
+        "coordinate": "net.engio:mbassador:1.3.2",
+        "name": "mbassador-1.3.2.jar",
+        "bytes": 98376,
+        "sha256": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67"
+      },
+      {
+        "coordinate": "org.slf4j:slf4j-api:2.0.18",
+        "name": "slf4j-api-2.0.18.jar",
+        "bytes": 69982,
+        "sha256": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55"
+      },
+      {
+        "coordinate": "com.hierynomus:smbj:0.15.0",
+        "name": "smbj-0.15.0.jar",
+        "bytes": 683808,
+        "sha256": "af60f2ada54e51e3c511bbff292af516f9cfc007630aa7a53ccc1409403800fe"
+      }
+    ]
+  },
+  "planning_run": 52155715904,
+  "planning_conclusion": "success"
+}

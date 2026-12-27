@@ -52,3 +52,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-27: twenty-seventh reviewed workflow smb-publisher-review.yml, public-main standard Ubuntu read-only seven-minute cap. Verify notice blobs and exact BC JAR/POM detached signatures against HTTPS key explicitly linked by official BC download page. Isolated GPG home, no keyserver, execution, package, upload or adoption.
 
 2026-12-27: twenty-eighth reviewed workflow smb-bc-upgrade-review.yml, existing public-main standard Ubuntu read-only seven-minute guard. Passive exact BC 1.87 JAR/POM, detached signatures against previously observed official publisher fingerprint, bounded license text and two direct OSV coordinates. No candidate execution, APK, upload or dependency adoption.
+
+2026-12-27: twenty-ninth reviewed workflow smb-android-package-review.yml, existing public main standard Ubuntu read-only 20-minute cap. Temporary zero-permission debug APK and conservative R8 measurement, exact five JARs and eight notice assets, no new entrypoint, installation, upload, artifact retention or release. R8 runtime remains unqualified; no broad missing-class suppression.
