@@ -432,3 +432,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Optional foreground receiver discovery](../app/src/main/java/com/decopa/filerion/PeerDiscovery.kt)
 - [609-test Connect CI evidence 52130608139](quality/CONNECT-BUILD-52130608139.json)
 - [609-test Connect CI evidence 52131390459](quality/CONNECT-BUILD-52131390459.json)
+- [Remote provider admission and execution order](project/CONNECT-REMOTE-ADMISSION.md)

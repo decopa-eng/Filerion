@@ -15,10 +15,14 @@ internal class HttpsEndpoint private constructor(val host: String, val port: Int
         private val numeric = Regex("[0-9.]+")
         private val hexAddress = Regex("(?i)0x[0-9a-f]+")
 
-        fun parse(value: String): HttpsEndpoint? {
+        fun parse(value: String): HttpsEndpoint? =
+            parseAuthority(value,"https",443)?.let { (host,port) -> HttpsEndpoint(host,port) }
+
+        /** Shared conservative origin grammar for explicitly selected protocols. */
+        internal fun parseAuthority(value: String, scheme: String, defaultPort: Int): Pair<String,Int>? {
             if (value.length !in 9..512 || value.any { it.code !in 33..126 }) return null
             val uri = try { URI(value) } catch (_: URISyntaxException) { return null }
-            if (!uri.scheme.equals("https", ignoreCase = true) || uri.isOpaque ||
+            if (!uri.scheme.equals(scheme, ignoreCase = true) || uri.isOpaque ||
                 uri.rawUserInfo != null || uri.rawQuery != null || uri.rawFragment != null ||
                 uri.rawPath !in listOf("", "/")) return null
             val original = uri.host ?: return null
@@ -30,12 +34,12 @@ internal class HttpsEndpoint private constructor(val host: String, val port: Int
             } else {
                 if (labels.any { !label.matches(it) } || labels.last().first() !in 'a'..'z') return null
             }
-            val port = if (uri.port == -1) 443 else uri.port
+            val port = if (uri.port == -1) defaultPort else uri.port
             if (port !in 1..65535) return null
             // Reconstruct the exact authority to reject empty/ambiguous port syntax.
             val expected = if (uri.port == -1) original else "$original:$port"
             if (uri.rawAuthority != expected) return null
-            return HttpsEndpoint(host, port)
+            return host to port
         }
     }
 

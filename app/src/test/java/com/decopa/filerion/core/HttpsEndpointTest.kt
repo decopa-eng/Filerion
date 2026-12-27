@@ -82,6 +82,33 @@ class HttpsEndpointTest {
         assertNull(endpoint().resource(listOf("％2e％2e"),false))
     }
 
+    @Test fun sftpApprovalSeparatesOriginRootAccountAndExactHostKey() {
+        val wire = ByteArray(64) { it.toByte() }
+        val fingerprint = "SHA256:"+java.util.Base64.getEncoder().withoutPadding()
+            .encodeToString(java.security.MessageDigest.getInstance("SHA-256").digest(wire))
+        fun spec(origin: String = "sftp://NAS.Example", folder: String = "/files",
+                 user: String = "test-user", pin: String = fingerprint) =
+            SftpConnectionSpec.create(origin,user,folder,pin)
+        val approved = requireNotNull(spec())
+        assertEquals("nas.example",approved.host)
+        assertEquals(22,approved.port)
+        assertEquals("/files/örnek.txt",approved.resource(listOf("örnek.txt"),false))
+        assertNull(approved.resource(listOf(".."),false))
+        assertNull(approved.resource(listOf("a/b"),false))
+        assertNull(approved.resource(emptyList(),false))
+        assertTrue(approved.matchesHostKey(wire))
+        assertFalse(approved.matchesHostKey(wire.copyOf().apply { this[0]=1 }))
+        assertFalse(approved.matchesHostKey(ByteArray(8193)))
+        assertEquals("SftpConnectionSpec(redacted)",approved.toString())
+        for (origin in listOf("ssh://nas.example","ftp://nas.example","sftp://u:p@nas.example",
+            "sftp://nas.example/root","sftp://nas.example:022","sftp://nas.example?x=y"))
+            assertNull(spec(origin=origin))
+        assertNull(spec(folder="/a/../b"))
+        assertNull(spec(user="user\n"))
+        assertNull(spec(pin=fingerprint+"="))
+        assertNull(spec(pin="accept-any"))
+    }
+
     @Test fun endpointLengthAndControlCharactersRejected() {
         assertNull(HttpsEndpoint.parse("https://"+"a".repeat(510)))
         assertNull(HttpsEndpoint.parse("https://nas.example\t"))
