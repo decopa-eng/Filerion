@@ -223,3 +223,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [New-document export adapter](../app/src/main/java/com/decopa/filerion/storage/SafNewDocumentExporter.kt) and [fault tests](../app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt)
 
 - [WP-04 211-test evidence](quality/UNIVERSALFS-BUILD-52033813203.json)
+
+- [Export session policy](../app/src/main/java/com/decopa/filerion/core/ExportPolicy.kt) and [flow tests](../app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt)

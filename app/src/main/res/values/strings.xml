@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">FILERION</string>
     <string name="tagline">ADVANCED FILE MANAGEMENT</string>
-    <string name="read_only_notice">Read-only development preview · selected folder only</string>
+    <string name="read_only_notice">Development preview · scoped browsing and new-file copies</string>
     <string name="select_folder">Select folder</string>
     <string name="refresh">Refresh</string>
     <string name="close_folder">Close folder</string>
@@ -58,4 +58,12 @@
     <string name="external_unavailable">Unable to open this file with another app.</string>
     <string name="cancel_read">Cancel current operation</string>
     <string name="read_cancelled">Operation cancelled. Refresh or select an entry to try again.</string>
+    <string name="export_copy">Copy to new file…</string>
+    <string name="export_warning">Copy %1$s? The original is not changed. Up to 32 MiB per file. A private staging copy is retained for recovery, including after interruption. Choose the new file in the Android picker; the provider may change its name.</string>
+    <string name="export_prepare">Prepare copy</string>
+    <string name="export_loading">Preparing or verifying copy…</string>
+    <string name="export_completed">Copy verified. FILERION did not modify the source; private recovery copy retained.</string>
+    <string name="export_failed">Copy not confirmed. Original unchanged by FILERION; a private copy or incomplete target may remain.</string>
+    <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
+    <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
 </resources>

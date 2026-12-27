@@ -12,7 +12,7 @@ import java.util.UUID
 
 /**
  * Import exactly one observed SAF file to the trusted app-private staging service.
- * Not exposed in the UI until retention and destination admission are implemented.
+ * Used by the explicit bounded new-document export flow.
  * No external writes, source removal, or version/durability guarantee.
  */
 internal class SafCopyImporter(context: Context, private val stager: PrivateCopyStager) {

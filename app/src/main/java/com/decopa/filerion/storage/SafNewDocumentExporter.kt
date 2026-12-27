@@ -9,6 +9,7 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.provider.DocumentsContract
 import com.decopa.filerion.core.DestinationNamePolicy
+import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.NewDocumentTarget
 import com.decopa.filerion.core.NewDocumentReceipt
 import com.decopa.filerion.core.PrivateCopyStager
@@ -26,7 +27,7 @@ import java.security.MessageDigest
 internal class SafNewDocumentExporter(private val context: Context, private val stager: PrivateCopyStager) {
     fun createIntent(name: String, mime: String): Intent {
         require(DestinationNamePolicy.rejection(name) == null)
-        require(validMime(mime))
+        require(ExportPolicy.validMime(mime))
         return Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = mime
@@ -37,7 +38,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
 
     fun exportCreated(receipt: PrivateStageReceipt, result: Intent, sourceAuthority: String,
                       sourceId: String, mime: String, cancellation: CancellationSignal): NewDocumentReceipt {
-        require(validMime(mime))
+        require(ExportPolicy.validMime(mime))
         require(sourceAuthority.isNotBlank() && sourceId.isNotBlank())
         val uri = result.data ?: throw IOException("Missing created document")
         val authority = uri.authority ?: throw IOException("Missing document authority")
@@ -105,7 +106,4 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
         return stager.exportNewDocument(receipt, target) { cancellation.isCanceled }
     }
 
-    private fun validMime(mime: String): Boolean =
-        mime.length in 3..256 && mime.matches(Regex("[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+")) &&
-            mime != DocumentsContract.Document.MIME_TYPE_DIR
 }

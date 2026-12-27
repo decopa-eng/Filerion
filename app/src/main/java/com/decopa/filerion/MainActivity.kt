@@ -39,6 +39,13 @@ import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
+import com.decopa.filerion.core.ExportPolicy
+import com.decopa.filerion.core.ExportPickerSession
+import com.decopa.filerion.core.PrivateStageReceipt
+import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.SafCopyImporter
+import com.decopa.filerion.storage.SafNewDocumentExporter
+import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
@@ -54,7 +61,7 @@ import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
-/** Initial real, read-only root browser. No persisted tree grants or file mutations. */
+/** Scoped source browser and explicit single-file new-document export. */
 class MainActivity : Activity() {
     private val backgroundColor = Color.rgb(11, 21, 37)
     private val foregroundColor = Color.rgb(239, 245, 255)
@@ -80,6 +87,11 @@ class MainActivity : Activity() {
     private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
     private var propertiesDialog: AlertDialog? = null
+    private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String,
+                                     val sourceId: String, val mime: String)
+    private val exportSession = ExportPickerSession<PendingExport, Intent>()
+    private var exportLoading = false
+    private var exportNotice: Int? = null
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
     private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
@@ -98,11 +110,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
-        if (tree != null && !pickerOpen) load() else render()
+        val ready = exportSession.take()
+        if (ready != null) performExport(ready.first, ready.second)
+        else if (tree != null && !pickerOpen) load() else render()
     }
 
     override fun onPause() {
         active = false
+        if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
         result = null
         render()
@@ -122,6 +137,7 @@ class MainActivity : Activity() {
         loading = false
         previewLoading = false
         externalLoading = false
+        exportLoading = false
         if (previous != null) {
             // Remote cancellation must not block the UI. If a provider stalls,
             // cancellation remains best effort; epoch invalidation is authoritative.
@@ -135,7 +151,7 @@ class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     private fun pick() {
-        if (pickerOpen) return
+        if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
         tree = null
         trail = FolderTrail.root()
@@ -160,7 +176,18 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != PICK_TREE) return
+        if (requestCode == PICK_EXPORT) {
+            val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
+            if (!accepted) return
+            pickerOpen = false
+            if (resultCode != RESULT_OK || data == null) exportNotice = R.string.export_picker_cancelled
+            if (active) {
+                val ready = exportSession.take()
+                if (ready != null) performExport(ready.first, ready.second) else render()
+            } else render()
+            return
+        }
+        if (requestCode != PICK_TREE || !pickerOpen || exportSession.busy) return
         pickerOpen = false
         tree = null
         trail = FolderTrail.root()
@@ -183,7 +210,7 @@ class MainActivity : Activity() {
 
     private fun load() {
         val selected = tree ?: return
-        if (!active || loading || pickerOpen) return
+        if (!active || loading || pickerOpen || exportSession.busy) return
         val selectedTrail = trail
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -249,10 +276,135 @@ class MainActivity : Activity() {
         if (ExternalViewPolicy.eligible(entry, snapshot)) {
             builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
         }
+        if (ExportPolicy.eligible(entry, snapshot)) {
+            builder.setView(Button(this).apply {
+                text = getString(R.string.export_copy)
+                setOnClickListener { confirmCopy(entry, snapshot) }
+            })
+        }
         val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
+            tree == null || !ExportPolicy.eligible(entry, snapshot)) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.export_copy)
+            .setMessage(getString(R.string.export_warning, DisplayLabel.safe(entry.displayName)))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot) }
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        val authority = selected.authority ?: return
+        val mime = entry.mimeType ?: return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
+            !ExportPolicy.eligible(entry, snapshot)) return
+        val selectedTrail = trail
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = SafCopyImporter(applicationContext, stager).stage(selected,
+                        selectedTrail.currentId, entry, snapshot, UUID.randomUUID(), ExportPolicy.MAX_BYTES, cancellation)
+                    val request = SafNewDocumentExporter(applicationContext, stager).createIntent(entry.displayName, mime)
+                    PendingExport(receipt, authority, entry.documentId, mime) to request
+                } catch (_: Exception) {
+                    null
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first, prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchExportPicker(pending: PendingExport, request: Intent) {
+        if (!active || pickerOpen || !exportSession.begin(pending)) {
+            exportNotice = R.string.export_interrupted
+            render()
+            return
+        }
+        pickerOpen = true
+        try {
+            startActivityForResult(request, PICK_EXPORT)
+        } catch (_: RuntimeException) {
+            exportSession.clear()
+            pickerOpen = false
+            exportNotice = R.string.export_failed
+        }
+        render()
+    }
+
+    private fun performExport(pending: PendingExport, target: Intent) {
+        if (!active || loading || pickerOpen) {
+            exportNotice = R.string.export_interrupted
+            render()
+            return
+        }
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val completed = try {
+                    SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
+                        .exportCreated(pending.receipt, target, pending.authority, pending.sourceId,
+                            pending.mime, cancellation)
+                    true
+                } catch (_: Exception) {
+                    false
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    exportNotice = if (completed) R.string.export_completed else R.string.export_failed
+                    if (tree != null && result == null) load() else render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun confirmExternal(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
@@ -425,6 +577,7 @@ class MainActivity : Activity() {
 
     private fun cancelCurrentRead() {
         if (!loading || !active) return
+        if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
         // A preview can retain the observed listing, but an interrupted listing
         // has no complete current snapshot. Never dispatch a cancelled result.
@@ -433,6 +586,8 @@ class MainActivity : Activity() {
     }
 
     private fun goBack() {
+        if (pickerOpen || exportSession.busy) return
+        if (exportLoading) { cancelCurrentRead(); return }
         val parent = trail.up()
         if (parent == null) closeTree() else {
             cancelQuery()
@@ -444,6 +599,7 @@ class MainActivity : Activity() {
     }
 
     private fun closeTree() {
+        if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
         tree = null
         trail = FolderTrail.root()
@@ -474,6 +630,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        exportSession.clear()
         cancelQuery()
         worker.shutdownNow()
         cancellationWorker.shutdown()
@@ -517,12 +674,17 @@ class MainActivity : Activity() {
             isEnabled = enabled
             setOnClickListener { action() }
         }
-        column.addView(button(R.string.select_folder, !pickerOpen) { pick() })
+        exportNotice?.let { notice ->
+            column.addView(text(getString(notice), 14f, muted).apply {
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            })
+        }
+        column.addView(button(R.string.select_folder, !pickerOpen && !exportLoading && !exportSession.busy) { pick() })
         if (tree != null) {
             val actions = LinearLayout(this)
             actions.addView(button(R.string.refresh, !loading && active) { load() },
                 LinearLayout.LayoutParams(0, -2, 1f))
-            actions.addView(button(R.string.close_folder) { closeTree() },
+            actions.addView(button(R.string.close_folder, !pickerOpen && !exportLoading && !exportSession.busy) { closeTree() },
                 LinearLayout.LayoutParams(0, -2, 1f))
             column.addView(actions)
             if (loading && active) {
@@ -539,6 +701,7 @@ class MainActivity : Activity() {
         }
         val listing = result
         val status = when {
+            exportLoading -> getString(R.string.export_loading)
             externalLoading -> getString(R.string.external_loading)
             previewLoading -> getString(R.string.preview_loading)
             loading -> getString(R.string.loading)
@@ -576,7 +739,9 @@ class MainActivity : Activity() {
                 if (result !== listing) return
                 val visible = EntryView.select(listing.entries, filter, order)
                 entryAdapter.replace(visible)
-                statusView.text = if (externalLoading) {
+                statusView.text = if (exportLoading) {
+                    getString(R.string.export_loading)
+                } else if (externalLoading) {
                     getString(R.string.external_loading)
                 } else if (previewLoading) {
                     getString(R.string.preview_loading)
@@ -678,5 +843,8 @@ class MainActivity : Activity() {
         }
     }
 
-    companion object { private const val PICK_TREE = 101 }
+    companion object {
+        private const val PICK_TREE = 101
+        private const val PICK_EXPORT = 102
+    }
 }

@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">FILERION</string>
     <string name="tagline">ADVANCED FILE MANAGEMENT</string>
-    <string name="read_only_notice">Salt okunur geliştirme önizlemesi · yalnızca seçilen klasör</string>
+    <string name="read_only_notice">Geliştirme önizlemesi · seçili klasöre erişim ve yeni dosyaya kopyalama</string>
     <string name="select_folder">Klasör seç</string>
     <string name="refresh">Yenile</string>
     <string name="close_folder">Klasörü kapat</string>
@@ -58,4 +58,12 @@
     <string name="external_unavailable">Bu dosya başka bir uygulamada açılamıyor.</string>
     <string name="cancel_read">Geçerli işlemi iptal et</string>
     <string name="read_cancelled">İşlem iptal edildi. Yeniden denemek için yenile veya bir öğe seç.</string>
+    <string name="export_copy">Yeni dosyaya kopyala…</string>
+    <string name="export_warning">%1$s kopyalansın mı? Özgün dosya değiştirilmez. Dosya başına en fazla 32 MiB. Kesinti durumunda da kurtarma için özel bir geçici kopya saklanır. Yeni dosyayı Android seçicisinde seç; sağlayıcı adı değiştirebilir.</string>
+    <string name="export_prepare">Kopyayı hazırla</string>
+    <string name="export_loading">Kopya hazırlanıyor veya doğrulanıyor…</string>
+    <string name="export_completed">Kopya doğrulandı. FILERION kaynak dosyayı değiştirmedi; özel kurtarma kopyası saklandı.</string>
+    <string name="export_failed">Kopya doğrulanamadı. FILERION özgün dosyayı değiştirmedi; özel kopya veya eksik hedef kalmış olabilir.</string>
+    <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
+    <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
 </resources>
