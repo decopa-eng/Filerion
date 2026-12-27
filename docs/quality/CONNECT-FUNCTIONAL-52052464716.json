@@ -1,0 +1,18 @@
+{
+  "run_id": 52052464716,
+  "job_id": 160946502088,
+  "conclusion": "success",
+  "commit": "819baafedd651bb1b2f34eb610816e6a788654a8",
+  "tests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "JVM loopback fixture only",
+  "dependency_adoption": false,
+  "android_runtime": "not_run",
+  "publisher_trust_verified": false,
+  "planning_run": 52052464747,
+  "planning_conclusion": "success"
+}

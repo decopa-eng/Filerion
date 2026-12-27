@@ -63,12 +63,14 @@ class OkHttpDavProbeTest {
         return Material(server,client,tm.trustManagers.filterIsInstance<X509TrustManager>().single())
     }
 
-    private class Server(context: SSLContext, private val response: String) : AutoCloseable {
+    private class Server(context: SSLContext, private val response: String,
+                         private val expectedAuthorization: String? = null) : AutoCloseable {
         private val socket = context.serverSocketFactory.createServerSocket(
             0,1,InetAddress.getByAddress(byteArrayOf(127,0,0,1))) as SSLServerSocket
         private val accepted = AtomicReference<SSLSocket?>()
         private val failure = AtomicReference<Throwable?>()
         val requests = AtomicInteger()
+        val headerBytes = AtomicInteger()
         val port: Int = socket.localPort
         private val thread = Thread({
             try {
@@ -82,6 +84,7 @@ class OkHttpDavProbeTest {
                     while (header.length < 8192 && !header.endsWith("\r\n\r\n")) {
                         val byte = input.read()
                         if (byte < 0) throw IOException("Fixture request ended")
+                        headerBytes.incrementAndGet()
                         header.append(byte.toChar())
                     }
                     check(header.endsWith("\r\n\r\n"))
@@ -89,7 +92,7 @@ class OkHttpDavProbeTest {
                     val fields = header.toString().split("\r\n").drop(1).filter { it.contains(':') }
                         .associate { it.substringBefore(':').lowercase(java.util.Locale.ROOT) to it.substringAfter(':').trim() }
                     check(fields["depth"] == "1" && fields["accept-encoding"] == "identity")
-                    check("authorization" !in fields && "cookie" !in fields)
+                    check(fields["authorization"] == expectedAuthorization && "cookie" !in fields)
                     val length = requireNotNull(fields["content-length"]).toInt()
                     val expected = DavPropfindRequest(java.net.URI("https://127.0.0.1/root/")).body()
                     check(length == expected.size)
@@ -144,6 +147,7 @@ class OkHttpDavProbeTest {
         Server(m.server,response()).use { server ->
             reject { DavFolderClient(OkHttpDavProbe()).list(server.endpoint(),listOf("root")) }
             assertEquals(0,server.requests.get())
+            assertEquals(0,server.headerBytes.get())
         }
     }
     @Test fun wrongSanRejectedEvenWithFixtureTrust() {
@@ -151,6 +155,7 @@ class OkHttpDavProbeTest {
         Server(m.server,response()).use { server ->
             reject { client(m).list(server.endpoint(),listOf("root")) }
             assertEquals(0,server.requests.get())
+            assertEquals(0,server.headerBytes.get())
         }
     }
     @Test fun redirectNeverAccepted() {
@@ -177,6 +182,38 @@ class OkHttpDavProbeTest {
                 reject { client(m).list(server.endpoint(),listOf("root")) }
                 server.requireRequest()
             }
+        }
+    }
+    @Test fun explicitBasicOverVerifiedFixtureTls() {
+        val m = material()
+        Server(m.server,response(),"Basic dXNlcjpwYXNz").use { server ->
+            val ep = server.endpoint()
+            val c = requireNotNull(DavBasicCredential.create(ep,listOf("root"),"user".toCharArray(),"pass".toCharArray()))
+            assertTrue(client(m).listAuthenticated(ep,listOf("root"),c).complete)
+            server.requireRequest()
+            reject { client(m).listAuthenticated(ep,listOf("root"),c) }
+        }
+    }
+    @Test fun basicChallengeAndRedirectAreNotRetried() {
+        val m = material()
+        for (reply in listOf("HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Basic realm=\"fixture\"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+            "HTTP/1.1 302 Found\r\nLocation: /other/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")) {
+            Server(m.server,reply,"Basic dXNlcjpwYXNz").use { server ->
+                val ep = server.endpoint()
+                val c = requireNotNull(DavBasicCredential.create(ep,listOf("root"),"user".toCharArray(),"pass".toCharArray()))
+                reject { client(m).listAuthenticated(ep,listOf("root"),c) }
+                server.requireRequest()
+            }
+        }
+    }
+    @Test fun credentialsAreNotSentWhenCertificateUntrusted() {
+        val m = material()
+        Server(m.server,response(),"Basic dXNlcjpwYXNz").use { server ->
+            val ep = server.endpoint()
+            val c = requireNotNull(DavBasicCredential.create(ep,listOf("root"),"user".toCharArray(),"pass".toCharArray()))
+            reject { DavFolderClient(OkHttpDavProbe()).listAuthenticated(ep,listOf("root"),c) }
+            assertEquals(0,server.requests.get())
+            assertEquals(0,server.headerBytes.get())
         }
     }
     @Test fun cancelledAndNonLoopbackAreRejectedBeforeIo() {

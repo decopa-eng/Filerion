@@ -356,3 +356,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Temporary Android packaging probe](../scripts/probe_connect_android.py)
 
 - [Android candidate packaging partial evidence and lint failure](quality/CONNECT-ANDROID-52051704392-FAILURE.json)
+
+- [Android packaging success](quality/CONNECT-ANDROID-52052464762.json), [host retest](quality/CONNECT-FUNCTIONAL-52052464716.json), [production retest](quality/CONNECT-BUILD-52052464699.json)
+- [Explicit Basic credential contract](../app/src/main/java/com/decopa/filerion/core/DavBasicCredential.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavBasicCredentialTest.kt)

@@ -70,7 +70,7 @@ def main():
             raise ValueError("Unexpected test suite count")
         report = ET.parse(files[0]).getroot()
         totals = {k:int(report.attrib.get(k,"0")) for k in ("tests","failures","errors","skipped")}
-        if totals!={"tests":7,"failures":0,"errors":0,"skipped":0}:
+        if totals!={"tests":10,"failures":0,"errors":0,"skipped":0}:
             raise ValueError("Candidate tests not passed")
     if license_fingerprint(sdk)!=before:
         raise ValueError("SDK license state changed")

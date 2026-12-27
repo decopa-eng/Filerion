@@ -26,6 +26,7 @@ internal class OkHttpDavProbe(private val fixtureTrust: Pair<SSLContext,X509Trus
         check()
         if (request.uri.scheme != "https" || request.uri.host != "127.0.0.1" ||
             request.uri.rawUserInfo != null || request.uri.rawQuery != null || request.uri.rawFragment != null) reject()
+        val authorization = request.takeBasicAuthorization()
         val sent = AtomicBoolean()
         val builder = OkHttpClient.Builder().proxy(Proxy.NO_PROXY)
             .cookieJar(CookieJar.NO_COOKIES).authenticator(Authenticator.NONE)
@@ -38,17 +39,19 @@ internal class OkHttpDavProbe(private val fixtureTrust: Pair<SSLContext,X509Trus
                 check()
                 if (!sent.compareAndSet(false,true) || chain.request().method != request.method ||
                     chain.request().url.toUri() != request.uri ||
-                    chain.request().header("Authorization") != null ||
+                    chain.request().header("Authorization") != authorization ||
                     chain.request().header("Cookie") != null) reject()
                 chain.proceed(chain.request())
             }
         fixtureTrust?.let { builder.sslSocketFactory(it.first.socketFactory,it.second) }
         val client = builder.build()
         try {
-            val req = Request.Builder().url(request.uri.toASCIIString())
+            val requestBuilder = Request.Builder().url(request.uri.toASCIIString())
                 .header("Depth",request.depth).header("Accept",request.accept)
                 .header("Accept-Encoding",request.acceptEncoding).header("Cache-Control","no-store")
-                .method(request.method,request.body().toRequestBody(request.contentType.toMediaType())).build()
+                .method(request.method,request.body().toRequestBody(request.contentType.toMediaType()))
+            if (authorization != null) requestBuilder.header("Authorization",authorization)
+            val req = requestBuilder.build()
             if (req.url.toUri() != request.uri) reject()
             check()
             val call = client.newCall(req)
