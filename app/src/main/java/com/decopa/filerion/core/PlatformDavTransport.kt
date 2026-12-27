@@ -8,6 +8,7 @@ import java.io.InputStream
 import java.io.InterruptedIOException
 import java.net.InetSocketAddress
 import java.net.Socket
+import java.net.Proxy
 import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.util.Locale
@@ -128,6 +129,7 @@ internal class PlatformDavTransport(
             if (closed) throw IOException("WebDAV body closed")
             if (length == 0) return 0
             check()
+            if (done) return -1
             val count = when (framing) {
                 is Framing.Fixed -> {
                     if (remaining == 0L) return -1
@@ -196,7 +198,7 @@ internal class PlatformDavTransport(
         try {
             check()
             val port = if (uri.port == -1) 443 else uri.port
-            val tcp = Socket()
+            val tcp = Socket(Proxy.NO_PROXY)
             tcpSocket = tcp
             tcp.tcpNoDelay = true
             tcp.keepAlive = false
@@ -285,14 +287,14 @@ internal class PlatformDavTransport(
                 else -> Framing.UntilEof
             }
             return Wire(created,input,status,responseHeaders,framing,::check)
-        } catch (e: InterruptedIOException) {
+        } catch (_: InterruptedIOException) {
             try { socket?.close() } catch (_: Exception) {}
             try { tcpSocket?.close() } catch (_: Exception) {}
-            throw e
+            throw InterruptedIOException("WebDAV operation interrupted")
         } catch (e: Exception) {
             try { socket?.close() } catch (_: Exception) {}
             try { tcpSocket?.close() } catch (_: Exception) {}
-            throw IOException("WebDAV transport failed",e)
+            throw IOException("WebDAV transport failed")
         }
     }
 
@@ -373,7 +375,7 @@ internal class PlatformDavTransport(
                 override fun openBody(): InputStream {
                     if (closed || consumed) reject()
                     consumed = true
-                    return wire.body(DavFileImporter.MAX_BYTES).also { body = it }
+                    return wire.body(request.expectedBytes).also { body = it }
                 }
                 override fun close() {
                     if (closed) return

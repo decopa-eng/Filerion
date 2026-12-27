@@ -52,7 +52,8 @@ class PlatformDavTransportTest {
                     }
                     val text = header.toString(StandardCharsets.US_ASCII.name())
                     check(text.endsWith("\r\n\r\n")) { "request terminator" }
-                    check(text.startsWith("$method /root/ HTTP/1.1\r\n")) { "request line" }
+                    val target = if (method == "PROPFIND") "/root/" else "/root/a"
+                    check(text.substringBefore("\r\n") == "$method $target HTTP/1.1") { "request line" }
                     val fields = text.split("\r\n").drop(1).filter { it.contains(':') }
                         .associate { it.substringBefore(':').lowercase(java.util.Locale.ROOT) to it.substringAfter(':').trim() }
                     check(fields["host"] == "127.0.0.1:$port") { "Host header" }
@@ -139,7 +140,7 @@ class PlatformDavTransportTest {
 
     private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/root/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/root/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
     private fun reply(status: String = "200 OK", headers: String, body: ByteArray): ByteArray =
-        ("HTTP/1.1 $status\r\n$headers\r\n").toByteArray(StandardCharsets.US_ASCII)+body
+        ("HTTP/1.1 $status\r\n$headers\r\n\r\n").toByteArray(StandardCharsets.US_ASCII)+body
     private fun propReply() = reply("207 Multi-Status",
         "Content-Type: application/xml\r\nContent-Length: ${xml.size}\r\nConnection: close",xml)
     private fun transport() = PlatformDavTransport(valid.client.socketFactory as SSLSocketFactory)
