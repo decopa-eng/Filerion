@@ -58,11 +58,11 @@
     <string name="cancel_read">Cancel current operation</string>
     <string name="read_cancelled">Operation cancelled. Refresh or select an entry to try again.</string>
     <string name="export_copy">Copy to new file…</string>
-    <string name="export_warning">Copy %1$s? The original is not changed. Up to 32 MiB per file. A private staging copy is retained for recovery, including after interruption. Choose a new file in the Android picker, not an existing file; the provider may change its name.</string>
+    <string name="export_warning">Copy %1$s? No write to the source is requested. Up to 32 MiB per file. A private staging copy may remain for recovery after preparation or interruption. Choose a new file in the Android picker, not an existing file; the provider may change its name.</string>
     <string name="export_prepare">Prepare copy</string>
     <string name="export_loading">Preparing or verifying copy…</string>
-    <string name="export_completed">Copy verified. FILERION did not modify the source; private recovery copy retained.</string>
-    <string name="export_failed">Copy not confirmed. Original unchanged by FILERION; a private copy or incomplete target may remain.</string>
+    <string name="export_completed">Copy verified. No source write requested; private recovery copy retained.</string>
+    <string name="export_failed">Copy not confirmed. A private copy or incomplete target may remain; check the destination before retrying.</string>
     <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
     <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
     <string name="recovery_title">Private recovery copies</string>
@@ -116,7 +116,7 @@
     <string name="zip_folder_row">Folder · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s declared / %3$s compressed</string>
     <string name="draft_open">Text / code draft</string>
-    <string name="draft_notice">Temporary in-memory draft only. No saving, execution or source change. Closing or leaving this screen discards edits. UTF-8 · maximum 16,384 UTF-16 units.</string>
+    <string name="draft_notice">Temporary draft. Check or export to a separate file; no in-place save or execution. A private recovery copy may remain once prepared. Interruption before preparation finishes may lose edits. Choose a new file, not an existing file, in the Android picker. Closing without export discards edits. UTF-8 · maximum 16,384 UTF-16 units.</string>
     <string name="draft_unavailable">Draft unavailable. Complete, bounded UTF-8 text with supported MIME and safe characters is required.</string>
     <string name="draft_check">Check draft</string>
     <string name="draft_discard">Discard and close</string>
@@ -124,4 +124,8 @@
     <string name="draft_changed">Changed · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
     <string name="draft_unchanged">Unchanged · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
     <string name="draft_invalid">Draft contains unsupported characters or exceeds limits. Not saved.</string>
+    <string name="draft_filename">Separate file name</string>
+    <string name="draft_export">Save copy…</string>
+    <string name="draft_bad_name">Choose a valid portable name different from the source.</string>
+    <string name="draft_restored">Preparation failed. Your draft is restored; nothing was automatically retried.</string>
 </resources>

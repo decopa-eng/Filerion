@@ -58,11 +58,11 @@
     <string name="cancel_read">Geçerli işlemi iptal et</string>
     <string name="read_cancelled">İşlem iptal edildi. Yeniden denemek için yenile veya bir öğe seç.</string>
     <string name="export_copy">Yeni dosyaya kopyala…</string>
-    <string name="export_warning">%1$s kopyalansın mı? Özgün dosya değiştirilmez. Dosya başına en fazla 32 MiB. Kesinti durumunda da kurtarma için özel bir geçici kopya saklanır. Android seçicisinde mevcut bir dosya değil, yeni dosya seç; sağlayıcı adı değiştirebilir.</string>
+    <string name="export_warning">%1$s kopyalansın mı? Kaynağa yazma isteği gönderilmez. Dosya başına en fazla 32 MiB. Hazırlık veya kesinti sonrasında özel kurtarma kopyası kalabilir. Android seçicisinde mevcut bir dosya değil, yeni dosya seç; sağlayıcı adı değiştirebilir.</string>
     <string name="export_prepare">Kopyayı hazırla</string>
     <string name="export_loading">Kopya hazırlanıyor veya doğrulanıyor…</string>
-    <string name="export_completed">Kopya doğrulandı. FILERION kaynak dosyayı değiştirmedi; özel kurtarma kopyası saklandı.</string>
-    <string name="export_failed">Kopya doğrulanamadı. FILERION özgün dosyayı değiştirmedi; özel kopya veya eksik hedef kalmış olabilir.</string>
+    <string name="export_completed">Kopya doğrulandı. Kaynağa yazma isteği gönderilmedi; özel kurtarma kopyası saklandı.</string>
+    <string name="export_failed">Kopya doğrulanamadı. Özel kopya veya eksik hedef kalmış olabilir; tekrar denemeden hedefi kontrol et.</string>
     <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
     <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
     <string name="recovery_title">Özel kurtarma kopyaları</string>
@@ -116,7 +116,7 @@
     <string name="zip_folder_row">Klasör · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s beyan edilen / %3$s sıkıştırılmış</string>
     <string name="draft_open">Metin / kod taslağı</string>
-    <string name="draft_notice">Yalnızca geçici bellek içi taslak. Kaydetme, çalıştırma veya kaynak değişikliği yok. Ekranı kapatmak ya da terk etmek değişiklikleri atar. UTF-8 · en fazla 16.384 UTF-16 birimi.</string>
+    <string name="draft_notice">Geçici taslak. Denetle veya ayrı dosyaya aktar; yerinde kaydetme ve çalıştırma yok. Hazırlanan özel kurtarma kopyası kalabilir. Hazırlık bitmeden kesinti olursa düzenlemeler kaybolabilir. Android seçicisinde mevcut bir dosya değil, yeni dosya seç. Aktarmadan kapatmak düzenlemeleri atar. UTF-8 · en fazla 16.384 UTF-16 birimi.</string>
     <string name="draft_unavailable">Taslak açılamadı. Desteklenen MIME türünde, sınırlar içinde, güvenli karakterlerden oluşan eksiksiz UTF-8 metin gerekli.</string>
     <string name="draft_check">Taslağı denetle</string>
     <string name="draft_discard">At ve kapat</string>
@@ -124,4 +124,8 @@
     <string name="draft_changed">Değişti · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
     <string name="draft_unchanged">Değişmedi · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
     <string name="draft_invalid">Taslak desteklenmeyen karakterler içeriyor veya sınırları aşıyor. Kaydedilmedi.</string>
+    <string name="draft_filename">Ayrı dosya adı</string>
+    <string name="draft_export">Kopyayı kaydet…</string>
+    <string name="draft_bad_name">Kaynaktan farklı, geçerli ve taşınabilir bir ad seç.</string>
+    <string name="draft_restored">Hazırlık başarısız. Taslağın geri getirildi; otomatik tekrar yapılmadı.</string>
 </resources>

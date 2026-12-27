@@ -78,6 +78,7 @@ import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
+import com.decopa.filerion.core.DraftExport
 import com.decopa.filerion.storage.SafDraftReader
 import com.decopa.filerion.core.ZipPreviewPolicy
 import com.decopa.filerion.core.ZipMember
@@ -736,7 +737,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
-                        is PreviewContent.Draft -> showDraft(preview.value)
+                        is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
                         null -> Unit
                     }
                 }
@@ -776,7 +777,61 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showDraft(draft: TextDraft) {
+    private fun prepareDraftExport(payload: DraftExport, snapshot: DirectoryResult.Entries, tabId: Long,
+                                   onPreparationFailed: () -> Unit) {
+        val selected = tree ?: return
+        val authority = selected.authority ?: return
+        if (!active || loading || pickerOpen || exportSession.busy ||
+            tabs.active?.id != tabId || result !== snapshot) return
+        val selectedTrail = trail
+        propertiesDialog?.dismiss()
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = stager.stage(UUID.randomUUID(), payload::open,
+                        TextDraftPolicy.MAX_BYTES.toLong(), payload.bytes) { cancellation.isCanceled }
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext, stager)
+                        .createIntent(payload.name, payload.mime)
+                    PendingExport(receipt, authority, payload.sourceId, payload.mime) to request
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                        onPreparationFailed()
+                    } else launchExportPicker(prepared.first, prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+            if (active && tabs.active?.id == tabId && result === snapshot) onPreparationFailed()
+        }
+    }
+
+    private fun showDraft(draft: TextDraft, entry: DirectoryEntry,
+                          snapshot: DirectoryResult.Entries, tabId: Long,
+                          edited: String = draft.original,
+                          filename: String = DraftExport.suggestedName(entry.displayName),
+                          restored: Boolean = false) {
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -793,15 +848,26 @@ class MainActivity : Activity() {
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             filters = arrayOf(InputFilter.LengthFilter(TextDraftPolicy.MAX_CHARS))
-            setText(draft.original)
+            setText(edited)
             contentDescription = getString(R.string.draft_open)
         }
         val status = TextView(this).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
-            text = getString(R.string.draft_unchecked)
+            text = getString(if (restored) R.string.draft_restored else R.string.draft_unchecked)
         }
         content.addView(editor, LinearLayout.LayoutParams(-1, dp(240)))
         content.addView(status)
+        val name = EditText(this).apply {
+            hint = getString(R.string.draft_filename)
+            contentDescription = getString(R.string.draft_filename)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter.LengthFilter(255))
+            setText(filename)
+        }
+        content.addView(name)
         editor.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -811,17 +877,39 @@ class MainActivity : Activity() {
         })
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.draft_open)
-            .setView(content)
+            .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(R.string.draft_check, null)
+            .setNeutralButton(R.string.draft_export, null)
             .setNegativeButton(R.string.draft_discard, null)
             .setCancelable(false)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener {
             editor.text?.clear()
+            name.text?.clear()
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            if (!active || loading || pickerOpen || exportSession.busy ||
+                tabs.active?.id != tabId || result !== snapshot || propertiesDialog !== dialog)
+                return@setOnClickListener
+            val filename = name.text.toString()
+            if (!DraftExport.validName(filename, entry.displayName)) {
+                status.text = getString(R.string.draft_bad_name)
+                return@setOnClickListener
+            }
+            val candidate = editor.text.toString()
+            val payload = try {
+                DraftExport.prepare(entry, snapshot, draft, candidate, filename)
+            } catch (_: java.io.IOException) {
+                status.text = getString(R.string.draft_invalid)
+                return@setOnClickListener
+            }
+            prepareDraftExport(payload, snapshot, tabId) {
+                showDraft(draft, entry, snapshot, tabId, candidate, filename, restored = true)
+            }
+        }
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             try {
                 val stats = draft.check(editor.text.toString())
