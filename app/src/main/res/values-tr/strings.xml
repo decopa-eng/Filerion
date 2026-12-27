@@ -99,4 +99,12 @@
     <string name="path_button">Konum: %1$s</string>
     <string name="path_level">%1$d · %2$s</string>
     <string name="path_current">%1$d · %2$s (geçerli)</string>
+    <string name="split_open">Çift panel</string>
+    <string name="split_close">Tek panel</string>
+    <string name="pane_active">Etkin panel</string>
+    <string name="pane_activate">%1$d. sekmeyi etkinleştir · %2$s</string>
+    <string name="pane_count">%1$d görünür / %2$d yüklü</string>
+    <string name="pane_partial">%1$d görünür / %2$d yüklü · kısmi</string>
+    <string name="pane_refresh">Paneli okumak için etkinleştir veya yenile.</string>
+    <string name="pane_reading_peer">Diğer panel okunuyor · etkin listeyi kullanmak için iptal et</string>
 </resources>

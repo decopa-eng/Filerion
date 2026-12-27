@@ -99,4 +99,12 @@
     <string name="path_button">Location: %1$s</string>
     <string name="path_level">%1$d · %2$s</string>
     <string name="path_current">%1$d · %2$s (current)</string>
+    <string name="split_open">Two panes</string>
+    <string name="split_close">One pane</string>
+    <string name="pane_active">Active pane</string>
+    <string name="pane_activate">Activate tab %1$d · %2$s</string>
+    <string name="pane_count">%1$d visible / %2$d loaded</string>
+    <string name="pane_partial">%1$d visible / %2$d loaded · partial</string>
+    <string name="pane_refresh">Activate or refresh to read this pane.</string>
+    <string name="pane_reading_peer">Reading other pane · cancel to use active list</string>
 </resources>

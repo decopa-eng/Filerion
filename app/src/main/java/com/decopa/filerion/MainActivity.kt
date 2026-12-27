@@ -35,7 +35,11 @@ import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
+import com.decopa.filerion.core.ExplorerPanes
+import com.decopa.filerion.core.PanePair
+import com.decopa.filerion.core.PaneObservation
 import android.widget.HorizontalScrollView
+import android.widget.ScrollView
 import com.decopa.filerion.core.FolderSelection
 import com.decopa.filerion.core.FolderPickerPolicy
 import android.provider.DocumentsContract
@@ -94,6 +98,9 @@ class MainActivity : Activity() {
         ArrayBlockingQueue<Runnable>(1))
     private val tabs = ExplorerTabs<Uri>()
     private val selection = ExplorerSelection()
+    private val panes = ExplorerPanes()
+    private var passiveResult: PaneObservation<Uri>? = null
+    private fun panePair(): PanePair? = panes.reconcile(tabs.active?.id, tabs.tabs.map { it.id })
     private val tree: Uri? get() = tabs.active?.root
     private val trail: FolderTrail get() = tabs.active?.trail ?: FolderTrail.root()
     private val filter: String get() = tabs.active?.filter.orEmpty()
@@ -186,6 +193,7 @@ class MainActivity : Activity() {
 
     private fun cancelQuery() {
         selection.end()
+        passiveResult = null
         propertiesDialog?.dismiss()
         propertiesDialog = null
         epoch.invalidate()
@@ -287,6 +295,9 @@ class MainActivity : Activity() {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val selectedTrail = trail
         val tabId = tabs.active?.id ?: return
+        val peerId = panePair()?.other(tabId)
+        val peer = tabs.tabs.firstOrNull { it.id == peerId }
+        passiveResult = null
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -299,6 +310,20 @@ class MainActivity : Activity() {
         try {
             task = worker.submit {
                 val listing = reader.list(selected, cancellation, selectedTrail.currentId, selectedTrail.parentId)
+                if (peer != null && !cancellation.isCanceled && !Thread.currentThread().isInterrupted) {
+                    // Present the active result while the secondary provider is still being read.
+                    // Keep the same cancellable worker and block source operations until it finishes.
+                    runOnUiThread {
+                        if (active && epoch.isCurrent(token) && tabs.active?.id == tabId &&
+                            tree == selected && trail === selectedTrail) {
+                            result = listing
+                            render()
+                        }
+                    }
+                }
+                val other = if (peer != null && !cancellation.isCanceled && !Thread.currentThread().isInterrupted) {
+                    PaneObservation(peer, reader.list(peer.root, cancellation, peer.trail.currentId, peer.trail.parentId))
+                } else null
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
                         tree != selected || trail !== selectedTrail) return@runOnUiThread
@@ -306,6 +331,10 @@ class MainActivity : Activity() {
                     signal = null
                     task = null
                     result = listing
+                    passiveResult = other?.takeIf { read ->
+                        panePair()?.other(tabId) == read.tab.id &&
+                            read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
+                    }
                     render()
                 }
             }
@@ -801,6 +830,15 @@ class MainActivity : Activity() {
         if (active && tree != null) load() else render()
     }
 
+    private fun togglePanes() {
+        if (!active || pickerOpen || exportLoading || exportSession.busy || tabs.tabs.size < 2) return
+        cancelQuery()
+        panes.setEnabled(!panes.enabled, tabs.active?.id, tabs.tabs.map { it.id })
+        result = null
+        message = null
+        load()
+    }
+
     private fun switchTab(id: Long) {
         if (!active || pickerOpen || exportLoading || exportSession.busy ||
             tabs.active?.id == id || tabs.tabs.none { it.id == id }) return
@@ -895,6 +933,7 @@ class MainActivity : Activity() {
         }
         val navigationEnabled = active && !pickerOpen && !exportLoading && !exportSession.busy
         val openTabs = tabs.tabs
+        val pair = panePair()
         if (openTabs.isNotEmpty()) {
             val tabRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             var activeButton: Button? = null
@@ -936,6 +975,10 @@ class MainActivity : Activity() {
                 LinearLayout.LayoutParams(0, -2, 1f))
             actions.addView(button(R.string.close_tab, !pickerOpen && !exportLoading && !exportSession.busy) { closeTree() },
                 LinearLayout.LayoutParams(0, -2, 1f))
+            if (openTabs.size >= 2) {
+                actions.addView(button(if (pair == null) R.string.split_open else R.string.split_close,
+                    navigationEnabled) { togglePanes() }, LinearLayout.LayoutParams(0, -2, 1f))
+            }
             column.addView(actions)
             if (loading && active) {
                 column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
@@ -963,6 +1006,7 @@ class MainActivity : Activity() {
             exportLoading -> getString(R.string.export_loading)
             externalLoading -> getString(R.string.external_loading)
             previewLoading -> getString(R.string.preview_loading)
+            loading && pair != null && listing != null -> getString(R.string.pane_reading_peer)
             loading -> getString(R.string.loading)
             message != null -> getString(requireNotNull(message))
             listing is DirectoryResult.Failure -> getString(failureText(listing.reason))
@@ -986,6 +1030,8 @@ class MainActivity : Activity() {
                 contentDescription = getString(R.string.transfer_wait)
             }.also { column.addView(it, LinearLayout.LayoutParams(-1, -2)) }
         }
+        val primaryPanel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        if (pair != null) primaryPanel.addView(text(getString(R.string.pane_active), 14f, accent, true))
         if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
             val selecting = selection.active(listing)
             val canSelect = active && !loading && !pickerOpen && !exportSession.busy
@@ -1033,6 +1079,8 @@ class MainActivity : Activity() {
                     getString(R.string.external_loading)
                 } else if (previewLoading) {
                     getString(R.string.preview_loading)
+                } else if (loading) {
+                    getString(if (pair != null) R.string.pane_reading_peer else R.string.loading)
                 } else if (message != null) {
                     getString(requireNotNull(message))
                 } else if (!listing.complete) {
@@ -1044,6 +1092,7 @@ class MainActivity : Activity() {
                 }
             }
             val search = EditText(this).apply {
+                isEnabled = canSelect
                 hint = getString(R.string.search_current)
                 contentDescription = getString(R.string.search_current)
                 setTextColor(foregroundColor)
@@ -1070,6 +1119,7 @@ class MainActivity : Activity() {
             val sortLabels = listOf(R.string.sort_name_asc, R.string.sort_name_desc,
                 R.string.sort_size_desc, R.string.sort_modified_desc).map { getString(it) }
             val sort = Spinner(this).apply {
+                isEnabled = canSelect
                 contentDescription = getString(R.string.sort_by)
                 adapter = ArrayAdapter(this@MainActivity,
                     android.R.layout.simple_spinner_item, sortLabels).apply {
@@ -1115,8 +1165,72 @@ class MainActivity : Activity() {
                 column.addView(HorizontalScrollView(this).apply { addView(selectionActions) })
                 refreshSelection()
             }
-            column.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
+            primaryPanel.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
             updateVisible()
+        }
+        if (pair != null) {
+            val peerId = tabs.active?.id?.let(pair::other)
+            val peer = openTabs.firstOrNull { it.id == peerId }
+            if (peer != null) {
+                val secondary = LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setBackgroundColor(Color.rgb(21, 36, 58))
+                    setPadding(dp(4), dp(4), dp(4), dp(4))
+                }
+                val label = peer.trail.currentName?.let(DisplayLabel::safe)?.take(80)
+                    ?.ifBlank { null } ?: getString(R.string.selected_root)
+                val peerIndex = openTabs.indexOfFirst { it.id == peer.id } + 1
+                secondary.addView(Button(this).apply {
+                    text = getString(R.string.pane_activate, peerIndex, label)
+                    maxLines = 2
+                    ellipsize = TextUtils.TruncateAt.END
+                    isEnabled = navigationEnabled
+                    setOnClickListener { if (renderIdentity === identity) switchTab(peer.id) }
+                })
+                val other = passiveResult?.takeIf { it.matches(peer) }?.listing
+                when (other) {
+                    is DirectoryResult.Entries -> {
+                        val visible = EntryView.select(other.entries, peer.filter, peer.order)
+                        secondary.addView(text(getString(if (other.complete) R.string.pane_count
+                            else R.string.pane_partial, visible.size, other.entries.size), 12f, muted))
+                        if (visible.isNotEmpty()) {
+                            secondary.addView(ListView(this).apply {
+                                adapter = EntryAdapter(visible, other)
+                                dividerHeight = dp(1)
+                                setOnItemClickListener { _, _, _, _ ->
+                                    if (renderIdentity === identity && navigationEnabled) switchTab(peer.id)
+                                }
+                            }, LinearLayout.LayoutParams(-1, 0, 1f))
+                        }
+                    }
+                    is DirectoryResult.Failure -> secondary.addView(text(getString(failureText(other.reason)), 13f, muted))
+                    null -> secondary.addView(text(getString(if (loading) R.string.loading else R.string.pane_refresh), 13f, muted))
+                }
+                val wide = ExplorerPanes.sideBySide(resources.configuration.screenWidthDp)
+                val panels = LinearLayout(this).apply {
+                    orientation = if (wide) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
+                }
+                fun addPanel(view: View) {
+                    panels.addView(view, if (wide) LinearLayout.LayoutParams(0, -1, 1f)
+                        else LinearLayout.LayoutParams(-1, 0, 1f))
+                }
+                if (tabs.active?.id == pair.first) { addPanel(primaryPanel); addPanel(secondary) }
+                else { addPanel(secondary); addPanel(primaryPanel) }
+                // Bound the shared controls so compact and landscape windows retain list space.
+                val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                while (column.childCount > 0) {
+                    val child = column.getChildAt(0)
+                    column.removeViewAt(0)
+                    header.addView(child)
+                }
+                column.addView(ScrollView(this).apply {
+                    isFillViewport = false
+                    addView(header, ViewGroup.LayoutParams(-1, -2))
+                }, LinearLayout.LayoutParams(-1, 0, 2f))
+                column.addView(panels, LinearLayout.LayoutParams(-1, 0, 3f))
+            } else column.addView(primaryPanel, LinearLayout.LayoutParams(-1, 0, 1f))
+        } else if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
+            column.addView(primaryPanel, LinearLayout.LayoutParams(-1, 0, 1f))
         }
         setContentView(column)
         column.requestApplyInsets()

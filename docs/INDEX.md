@@ -266,3 +266,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-05 285-test evidence](quality/EXPLORER-BUILD-52038197579.json)
 - [Natural ordering local evidence](quality/NATURAL-ORDER-LOCAL-20261227.json) and [reproducer](quality/probes/NaturalOrderHarness.kt)
+
+- [Explorer pane state](../app/src/main/java/com/decopa/filerion/core/ExplorerPanes.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ExplorerPanesTest.kt)
+
+- [Pane state local verification](quality/PANES-LOCAL-20261227.json) and [reproducer](quality/probes/PaneHarness.kt)
+- [WP-05 296-test evidence](quality/EXPLORER-BUILD-52038746753.json)

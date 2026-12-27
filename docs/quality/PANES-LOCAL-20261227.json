@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-27",
+  "candidate": "80fcc032ddd8cb8921fb122ea5051dd5043f4f62",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "ExplorerPanes.kt": "5caab3b78eadeeba25814c2faf165f0f9bf10f52",
+    "ExplorerTabs.kt": "f4ff12efdf294704d9b996e0ca647a0403f82c1a",
+    "FolderTrail.kt": "953cdba1a488a0dbbd62906040477c9fe5c50983",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55"
+  },
+  "harness": "docs/quality/probes/PaneHarness.kt",
+  "harness_git_blob_sha": "251e557ed8e319ce8d9eaffe878d1fc915e323ec",
+  "command": "kotlinc ExplorerPanes.kt ExplorerTabs.kt FolderTrail.kt DirectoryListing.kt PaneHarness.kt -include-runtime -d panes.jar && java -jar panes.jar",
+  "assertions": 959,
+  "failed": 0,
+  "stdout": "LOCAL_PANES_ASSERTIONS 959 passed",
+  "limitations": [
+    "Four exact Git-blob-verified production core sources, harness defines only the EntryOrder enum as a test stub",
+    "Synthetic roots and no actual Android views, provider, grants, latency or resource measurement",
+    "Custom host smoke harness, not canonical Android/JUnit execution"
+  ]
+}
