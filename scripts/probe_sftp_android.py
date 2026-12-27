@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Package exact previously qualified JSch and a loopback-only bridge in a temporary APK.
-No install, production dependency, external endpoint, runtime test or release.
+"""Package exact previously qualified JSch and isolated LAN SFTP UI in a temporary APK.
+No install, production dependency, actual remote connection, runtime test or release.
 """
 import json
 import os
@@ -124,9 +124,10 @@ def main():
         if len(apks)!=1: raise ValueError("APK count")
         apk=apks[0]; bt=sdk/"build-tools/36.0.0"
         badging=subprocess.check_output([str(bt/"aapt"),"dump","badging",str(apk)],text=True,timeout=30)
+        permissions=[re.search(r"name='([^']+)'",x).group(1) for x in badging.splitlines()
+                     if x.startswith("uses-permission")]
         if (f"package: name='{PKG}'" not in badging or "sdkVersion:'29'" not in badging or
-            {re.search(r"name='([^']+)'",x).group(1) for x in badging.splitlines()
-             if x.startswith("uses-permission")}!=set(candidate_permissions)):
+            sorted(permissions)!=sorted(candidate_permissions)):
             raise ValueError("APK permission/identity drift")
         xmltree=subprocess.check_output([str(bt/"aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],text=True,timeout=30)
         if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):

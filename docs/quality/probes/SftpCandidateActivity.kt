@@ -142,8 +142,8 @@ internal class SftpCandidateActivity : Activity() {
         if (requestCode!=PICK_KEY || !pickerOpen || pending==null) return
         pickerOpen=false
         val uri=data?.data
-        selectedKey=if (resultCode==RESULT_OK && uri!=null &&
-            data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION!=0 &&
+        selectedKey=if (resultCode==RESULT_OK && data!=null && uri!=null &&
+            (data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION)!=0 &&
             uri.scheme=="content" && data.clipData==null) uri else null
         pickerReturned=true
         if (active) {
@@ -254,14 +254,16 @@ internal class SftpCandidateActivity : Activity() {
                 var ran=false
                 var key: ByteArray?=null
                 try {
-                    key=readKey(uri,cancellation,work)
-                    ran=adapter.execute(work,key,phrase)
+                    val owned=readKey(uri,cancellation,work)
+                    key=owned
+                    ran=adapter.execute(work,owned,phrase)
                 } catch (_: Exception) {
                     // Errors are intentionally sanitized; no key or path logging.
                 } finally { key?.fill(0); phrase.fill(0) }
                 runOnUiThread {
                     if (!active || browser!==owner || pending!==work) return@runOnUiThread
                     pending=null; running=false; signal=null
+                    val userCancelled=work.cancelled
                     val completed=if (ran) owner.finish(work) else owner.abandon(work)
                     notice=when (completed?.status) {
                         SftpBrowserSession.Status.LISTED -> null
@@ -269,13 +271,48 @@ internal class SftpCandidateActivity : Activity() {
                         SftpBrowserSession.Status.CANCELLED -> getString(R.string.connect_cancelled)
                         else -> getString(R.string.sftp_candidate_failed)
                     }
-                    if (!ran && !work.cancelled) notice=getString(R.string.sftp_candidate_failed)
+                    if (!ran && !userCancelled) notice=getString(R.string.sftp_candidate_failed)
                     render()
                 }
             }
         } catch (_: RejectedExecutionException) {
             phrase.fill(0); running=false; signal=null
             abandon(); notice=getString(R.string.connect_busy); render()
+        }
+    }
+
+    private fun prepare(adapter: JschLanTransport) {
+        if (!active || running || browser!=null || !permitted()) return
+        running=true
+        notice=getString(R.string.connect_working)
+        render()
+        try {
+            worker.execute {
+                val prepared=try {
+                    SftpBrowserSession(SftpReadOnly(adapter.approvedSpec,adapter,
+                        AppCopyWorkspace.get(applicationContext)))
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || isFinishing) {
+                        prepared?.close()
+                        return@runOnUiThread
+                    }
+                    running=false
+                    if (prepared==null || !permitted()) {
+                        prepared?.close()
+                        notice=getString(R.string.sftp_candidate_failed)
+                        render()
+                    } else {
+                        transport=adapter
+                        browser=prepared
+                        chooseKey(prepared.refresh())
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            running=false
+            notice=getString(R.string.connect_busy)
+            render()
         }
     }
 
@@ -330,6 +367,8 @@ internal class SftpCandidateActivity : Activity() {
         if (!permitted()) {
             line(getString(R.string.connect_local_permission_notice))
             button(R.string.connect_local_permission,!permissionPending) { requestLocal() }
+        } else if (current==null && running) {
+            line(getString(R.string.connect_working))
         } else if (current==null) {
             val origin=field(R.string.sftp_candidate_origin,512)
             val account=field(R.string.sftp_candidate_account,128)
@@ -349,14 +388,7 @@ internal class SftpCandidateActivity : Activity() {
                 val detail="sftp://"+spec.host+":"+spec.port+"\n"+spec.username+"\n"+
                     "/"+spec.root.joinToString("/")+"\n"+pin.text
                 confirm(getString(R.string.sftp_candidate_confirm)+"\n"+detail) {
-                    try {
-                        transport=adapter
-                        browser=SftpBrowserSession(SftpReadOnly(spec,adapter,AppCopyWorkspace.get(applicationContext)))
-                        chooseKey(browser?.refresh())
-                    } catch (_: Exception) {
-                        browser?.close(); browser=null; transport=null
-                        notice=getString(R.string.sftp_candidate_failed); render()
-                    }
+                    prepare(adapter)
                 }
             }
         } else if (pending!=null || running || pickerOpen) {

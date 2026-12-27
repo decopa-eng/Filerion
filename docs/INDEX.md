@@ -448,3 +448,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SFTP foreground browser coordinator](../app/src/main/java/com/decopa/filerion/core/SftpBrowserSession.kt)
 - [Successful isolated SFTP Android packaging](quality/SFTP-ANDROID-52136238375.json)
 - [Isolated LAN SFTP user interface](../docs/quality/probes/SftpCandidateActivity.kt)
+- [613-test SFTP browser build](quality/CONNECT-BUILD-52136624111.json)
+- [Updated SFTP carrier loopback evidence](quality/SFTP-CANDIDATE-52137428483.json)
