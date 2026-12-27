@@ -187,3 +187,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Verified private-stage discard tests](../app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt) — explicit receipt, tombstone, revalidation and restart.
 
 - [WP-04 107-test evidence](quality/UNIVERSALFS-BUILD-52030429930.json) — exact Android build, lint and host tests.
+
+- [Private no-replace publication tests](../app/src/test/java/com/decopa/filerion/core/PrivatePublicationTest.kt) — deterministic private target and journal fault cases.

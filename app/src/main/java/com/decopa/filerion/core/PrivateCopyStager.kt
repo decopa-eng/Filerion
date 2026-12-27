@@ -6,6 +6,7 @@ import java.io.OutputStream
 import java.nio.channels.Channels
 import java.nio.channels.FileChannel
 import java.nio.file.Files
+import java.nio.file.FileAlreadyExistsException
 import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
@@ -16,12 +17,15 @@ data class PrivateStageReceipt(val operationId: UUID, val evidence: StagedCopyEv
 
 enum class StageDiscardResult { REMOVED, ALREADY_ABSENT }
 
+data class PrivatePublicationReceipt(val operationId: UUID, val evidence: StagedCopyEvidence)
+
 /**
  * Single-owner staging inside a dedicated, trusted app-private directory.
  * Never pass a user-selected directory. Call off the UI thread; do not share
  * the directory with other instances/processes or callbacks that modify it.
- * No publication or user-file deletion API. Only explicitly discarded, evidence-matched
- * private stages may be removed; unknown and incomplete files remain for review.
+ * Publication is restricted to a deterministic new name inside the same private
+ * workspace. No user-selected target or user-file deletion API. Unknown and
+ * incomplete files remain for review.
  * Each operation is admitted against the retained workspace's logical byte and entry bounds.
  */
 class PrivateCopyStager(private val directory: Path,
@@ -36,6 +40,7 @@ class PrivateCopyStager(private val directory: Path,
 
     private val checkpoints = CopyCheckpointStore(directory)
     private fun stagePath(id: UUID) = directory.resolve("$id.stage")
+    private fun publishedPath(id: UUID) = directory.resolve("$id.published")
 
     @Synchronized
     fun stage(id: UUID, openSource: () -> InputStream, maxBytes: Long,
@@ -90,7 +95,7 @@ class PrivateCopyStager(private val directory: Path,
      * Explicit restart reconciliation, with no file effects or automatic replay.
      * A prior VERIFIED state is not fresh evidence. Explicit revalidate is read-only;
      * this recovery method instead abandons the interrupted operation conservatively.
-     * PUBLISHING can only become UNRESOLVED; this class cannot publish.
+     * PUBLISHING can only become UNRESOLVED; no automatic publication replay.
      */
     @Synchronized
     fun recoverInterrupted(id: UUID): CopyCheckpoint? {
@@ -167,9 +172,95 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /**
+     * Publish the already independent private copy under its deterministic operation
+     * name. The trusted single-owner workspace is the only supported destination.
+     * Uses an exclusive hard link, not an atomic move (which may replace an existing
+     * target). No fallback if hard links are unavailable. The original stage and
+     * publication alias each other, NOT the external source; neither is writable
+     * through this API. Both remain retained and are conservatively charged to quota.
+     * COMMITTED means observed publication, not directory/power-loss durability.
+     */
+    @Synchronized
+    fun publishPrivate(receipt: PrivateStageReceipt,
+                       cancelled: () -> Boolean = { false }): PrivatePublicationReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
+                current.evidence != receipt.evidence) throw IOException("Publication receipt mismatch")
+            val target = publishedPath(id)
+            if (!Files.notExists(target, LinkOption.NOFOLLOW_LINKS)) {
+                throw FileAlreadyExistsException(target.fileName.toString())
+            }
+            // Conservative additional logical payload/entry and journal headroom.
+            quota.admit(directory, receipt.evidence.bytes)
+            verifyRetained(id, receipt.evidence, cancelled)
+            if (checkpoints.advance(id, current.revision, CopyEvent.BEGIN_PUBLISH) == null) {
+                throw IOException("Publication checkpoint rejected")
+            }
+            // From here on, failure is uncertain, never an authorization to retry.
+            // The deterministic name is already bound by the checkpoint operation ID.
+            try {
+                if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                val stage = stagePath(id)
+                Files.createLink(target, stage)
+                verifyPath(target, receipt.evidence, cancelled)
+                if (!Files.isSameFile(stage, target)) throw IOException("Publication identity mismatch")
+                if (checkpoints.advance(id, 3, CopyEvent.CONFIRM) == null) {
+                    throw IOException("Publication confirmation rejected")
+                }
+            } catch (failure: Exception) {
+                // If confirmation may have been written, do not overwrite a terminal
+                // state or claim success. Preserve both files and reconcile later.
+                try {
+                    val observed = checkpoints.read(id)
+                    if (observed?.progress?.phase == CopyPhase.PUBLISHING &&
+                        checkpoints.advance(id, observed.revision, CopyEvent.FAIL) == null) {
+                        throw IOException("Publication uncertainty checkpoint rejected")
+                    }
+                } catch (journalFailure: Exception) {
+                    failure.addSuppressed(journalFailure)
+                }
+                if (failure is UnsupportedOperationException) {
+                    throw IOException("Exclusive publication unsupported", failure)
+                }
+                throw failure
+            }
+            return PrivatePublicationReceipt(id, receipt.evidence)
+        } finally {
+            staging = false
+        }
+    }
+
+    /**
+     * Read-only check of an observed publication. Does not promote unresolved state
+     * or imply current source identity, independent backup, or deletion authority.
+     */
+    @Synchronized
+    fun revalidatePublication(id: UUID, cancelled: () -> Boolean = { false }): PrivatePublicationReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            val evidence = current.evidence ?: throw IOException("Missing historical evidence")
+            if (current.progress.phase != CopyPhase.COMMITTED || evidence.bytes > workspaceBytes) {
+                throw IOException("Publication is not eligible for revalidation")
+            }
+            return PrivatePublicationReceipt(id, verifyPath(publishedPath(id), evidence, cancelled))
+        } finally {
+            staging = false
+        }
+    }
+
     private fun verifyRetained(id: UUID, evidence: StagedCopyEvidence,
-                               cancelled: () -> Boolean): StagedCopyEvidence {
-        val path = stagePath(id)
+                               cancelled: () -> Boolean): StagedCopyEvidence =
+        verifyPath(stagePath(id), evidence, cancelled)
+
+    private fun verifyPath(path: Path, evidence: StagedCopyEvidence,
+                           cancelled: () -> Boolean): StagedCopyEvidence {
         return StagedCopy.revalidate({
             val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
             if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
