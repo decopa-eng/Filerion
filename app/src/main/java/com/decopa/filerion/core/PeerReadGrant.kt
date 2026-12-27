@@ -54,6 +54,7 @@ internal class PeerReadGrant private constructor(
     }
 
     private var closed = false
+    private var activeLease: ReadLease? = null
     private var failures = 0
     private var lastElapsed = 0L
 
@@ -81,13 +82,29 @@ internal class PeerReadGrant private constructor(
         return token
     }
 
+    /** A lease is valid only while this grant remains live. The trusted adapter
+     * must poll before/after I/O and independently close blocked sockets on stop.
+     * Closing the lease is terminal; no replay or renewal is allowed.
+     */
+    internal inner class ReadLease internal constructor() : AutoCloseable {
+        fun isActive(): Boolean = synchronized(this@PeerReadGrant) {
+            activeLease === this && live()
+        }
+        override fun close() {
+            synchronized(this@PeerReadGrant) {
+                if (activeLease === this) this@PeerReadGrant.close()
+            }
+        }
+        override fun toString(): String = "PeerReadGrant.ReadLease(redacted)"
+    }
+
     /** One successful redemption only, for the exact read scope and peer.
      * Caller supplies authenticated channel identity, not an untrusted request field.
      * Input buffers remain caller-owned. A denial never extends the lifetime.
      */
     @Synchronized fun redeem(requestSessionId: UUID, requested: Scope,
-                             channelFingerprint: ByteArray, presentedToken: ByteArray): Boolean {
-        if (!live() || pendingToken != null) return false
+                             channelFingerprint: ByteArray, presentedToken: ByteArray): ReadLease? {
+        if (!live() || pendingToken != null || activeLease != null) return null
         val peerMatches = channelFingerprint.size == SECRET_BYTES &&
             MessageDigest.isEqual(peer, channelFingerprint)
         val tokenMatches = if (presentedToken.size != SECRET_BYTES) false else {
@@ -97,19 +114,24 @@ internal class PeerReadGrant private constructor(
         }
         if (requestSessionId != sessionId || requested != scope || !peerMatches || !tokenMatches) {
             if (++failures >= MAX_FAILURES) close()
-            return false
+            return null
         }
-        close()
-        return true
+        clearSecrets()
+        return ReadLease().also { activeLease = it }
+    }
+
+    private fun clearSecrets() {
+        pendingToken?.fill(0)
+        pendingToken = null
+        tokenHash.fill(0)
+        peer.fill(0)
     }
 
     /** Call on user stop, backgrounding, permission/network/session change. */
     @Synchronized override fun close() {
         closed = true
-        pendingToken?.fill(0)
-        pendingToken = null
-        tokenHash.fill(0)
-        peer.fill(0)
+        activeLease = null
+        clearSecrets()
     }
 
     override fun toString(): String = "PeerReadGrant(redacted)"

@@ -20,8 +20,8 @@ class PeerReadGrantTest {
             try {
                 assertEquals(32,token.size)
                 assertNull(grant.takeToken())
-                assertTrue(grant.redeem(session,scope,peer,token))
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNotNull(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0) }
         }
     }
@@ -30,12 +30,12 @@ class PeerReadGrantTest {
         issue().use { grant ->
             val token = requireNotNull(grant.takeToken())
             try {
-                assertFalse(grant.redeem(UUID.randomUUID(),scope,peer,token))
-                assertFalse(grant.redeem(session,scope.copy(stageId=UUID.randomUUID()),peer,token))
-                assertFalse(grant.redeem(session,scope.copy(bytes=4),peer,token))
-                assertFalse(grant.redeem(session,scope.copy(sha256="b".repeat(64)),peer,token))
-                assertFalse(grant.redeem(session,scope,ByteArray(32),token))
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(UUID.randomUUID(),scope,peer,token))
+                assertNull(grant.redeem(session,scope.copy(stageId=UUID.randomUUID()),peer,token))
+                assertNull(grant.redeem(session,scope.copy(bytes=4),peer,token))
+                assertNull(grant.redeem(session,scope.copy(sha256="b".repeat(64)),peer,token))
+                assertNull(grant.redeem(session,scope,ByteArray(32),token))
+                assertNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0) }
         }
     }
@@ -45,9 +45,9 @@ class PeerReadGrantTest {
             val token = requireNotNull(grant.takeToken())
             val wrong = token.copyOf().apply { this[0] = (this[0].toInt() xor 1).toByte() }
             try {
-                assertFalse(grant.redeem(session,scope,peer,wrong))
-                assertFalse(grant.redeem(session,scope,peer,ByteArray(31)))
-                assertTrue(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,wrong))
+                assertNull(grant.redeem(session,scope,peer,ByteArray(31)))
+                assertNotNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0); wrong.fill(0) }
         }
     }
@@ -57,11 +57,11 @@ class PeerReadGrantTest {
             val token = requireNotNull(grant.takeToken())
             try {
                 time += PeerReadGrant.LIFETIME_NANOS-1
-                assertFalse(grant.redeem(session,scope,peer,ByteArray(0)))
+                assertNull(grant.redeem(session,scope,peer,ByteArray(0)))
                 time += 1
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,token))
                 time = 100
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0) }
         }
         issue().use { grant ->
@@ -76,14 +76,14 @@ class PeerReadGrantTest {
             val token = requireNotNull(grant.takeToken())
             try {
                 time -= 1
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0) }
         }
         issue().use { grant ->
             val token = requireNotNull(grant.takeToken())
             try {
                 grant.close()
-                assertFalse(grant.redeem(session,scope,peer,token))
+                assertNull(grant.redeem(session,scope,peer,token))
             } finally { token.fill(0) }
         }
         val grant = issue()
@@ -101,7 +101,7 @@ class PeerReadGrantTest {
             val token = requireNotNull(grant.takeToken())
             try {
                 peer.fill(0)
-                assertTrue(grant.redeem(session,scope,original,token))
+                assertNotNull(grant.redeem(session,scope,original,token))
                 assertArrayEquals(ByteArray(32) { 7 },original)
             } finally { token.fill(0); original.fill(0) }
         }
@@ -118,13 +118,78 @@ class PeerReadGrantTest {
                     Thread {
                         try {
                             if (start.await(5,TimeUnit.SECONDS) &&
-                                grant.redeem(session,scope,peer,token)) wins.incrementAndGet()
+                                grant.redeem(session,scope,peer,token) != null) wins.incrementAndGet()
                         } finally { done.countDown() }
                     }.apply { isDaemon=true; start() }
                 }
                 start.countDown()
                 assertTrue(done.await(5,TimeUnit.SECONDS))
                 assertEquals(1,wins.get())
+            } finally { token.fill(0) }
+        }
+    }
+
+    @Test fun redeemedLeaseExpiresAtOriginalDeadlineWithoutRenewal() {
+        issue().use { grant ->
+            val token = requireNotNull(grant.takeToken())
+            try {
+                time += PeerReadGrant.LIFETIME_NANOS - 1
+                val lease = requireNotNull(grant.redeem(session,scope,peer,token))
+                assertTrue(lease.isActive())
+                time++
+                assertFalse(lease.isActive())
+                time = 100L
+                assertFalse(lease.isActive())
+                assertNull(grant.redeem(session,scope,peer,token))
+            } finally { token.fill(0) }
+        }
+    }
+
+    @Test fun userStopRevokesAlreadyRedeemedLease() {
+        issue().use { grant ->
+            val token = requireNotNull(grant.takeToken())
+            try {
+                val lease = requireNotNull(grant.redeem(session,scope,peer,token))
+                assertTrue(lease.isActive())
+                grant.close()
+                assertFalse(lease.isActive())
+                assertNull(grant.takeToken())
+                assertNull(grant.redeem(session,scope,peer,token))
+            } finally { token.fill(0) }
+        }
+    }
+
+    @Test fun replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal() {
+        issue().use { grant ->
+            val token = requireNotNull(grant.takeToken())
+            try {
+                val lease = requireNotNull(grant.redeem(session,scope,peer,token))
+                repeat(8) { assertNull(grant.redeem(session,scope,peer,token)) }
+                assertTrue(lease.isActive())
+                assertEquals("PeerReadGrant.ReadLease(redacted)",lease.toString())
+                lease.close()
+                lease.close()
+                assertFalse(lease.isActive())
+                assertNull(grant.redeem(session,scope,peer,token))
+            } finally { token.fill(0) }
+        }
+    }
+
+    @Test fun clockFailureDuringActiveLeaseRevokesPermanently() {
+        var broken = false
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,peer) {
+            if (broken) error("clock failed")
+            time
+        })
+        grant.use {
+            val token = requireNotNull(grant.takeToken())
+            try {
+                val lease = requireNotNull(grant.redeem(session,scope,peer,token))
+                assertTrue(lease.isActive())
+                broken = true
+                assertFalse(lease.isActive())
+                broken = false
+                assertFalse(lease.isActive())
             } finally { token.fill(0) }
         }
     }
@@ -136,9 +201,9 @@ class PeerReadGrantTest {
                 val b = requireNotNull(second.takeToken())
                 try {
                     assertFalse(a.contentEquals(b))
-                    assertFalse(second.redeem(session,scope,peer,a))
-                    assertTrue(first.redeem(session,scope,peer,a))
-                    assertTrue(second.redeem(session,scope,peer,b))
+                    assertNull(second.redeem(session,scope,peer,a))
+                    assertNotNull(first.redeem(session,scope,peer,a))
+                    assertNotNull(second.redeem(session,scope,peer,b))
                     assertEquals("PeerReadGrant(redacted)",first.toString())
                     assertEquals("PeerReadGrant.Scope(redacted)",scope.toString())
                 } finally { a.fill(0); b.fill(0) }
