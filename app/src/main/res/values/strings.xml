@@ -189,4 +189,20 @@
     <string name="connect_copy_confirm">Read %1$s into the private recovery area? No external file will be created.</string>
     <string name="connect_unsupported">Only files with a known size up to 32 MiB can be copied here.</string>
     <string name="connect_cancelling">Cancellation requested; waiting for the worker to close.</string>
+    <string name="peer_pairing_title">Device pairing</string>
+    <string name="peer_pairing_notice">Compare the full SHA-256 fingerprint directly on the other device before trusting its public certificate. A pairing card alone is not proof of identity. This screen does not open a network connection.</string>
+    <string name="peer_pairing_failed">Pairing data unavailable or invalid. No automatic repair or key replacement was attempted.</string>
+    <string name="peer_pairing_no_identity">No local device identity.</string>
+    <string name="peer_pairing_create">Create device identity</string>
+    <string name="peer_pairing_create_confirm">Create a local signing key in Android Keystore? The private key stays in the provider. No connection is opened.</string>
+    <string name="peer_pairing_local">Your device fingerprint (compare on the other device)</string>
+    <string name="peer_pairing_card">Public pairing card (select and copy to the other device)</string>
+    <string name="peer_pairing_enrolled">Trusted device fingerprint</string>
+    <string name="peer_pairing_forget">Remove trusted device</string>
+    <string name="peer_pairing_forget_confirm">Remove trust for exactly this device? %1$s</string>
+    <string name="peer_pairing_import">Other device pairing card</string>
+    <string name="peer_pairing_expected">64-character fingerprint read directly from other device</string>
+    <string name="peer_pairing_check">Check and confirm device</string>
+    <string name="peer_pairing_invalid">Invalid card, local identity or fingerprint mismatch.</string>
+    <string name="peer_pairing_confirm">Confirm you independently compared the complete fingerprint on the other device: %1$s</string>
 </resources>

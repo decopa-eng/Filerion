@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.pm.PackageManager
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -151,6 +152,9 @@ internal class ConnectActivity : Activity() {
                 showDialog(getString(R.string.connect_title),
                     getString(R.string.connect_confirm,spec.rootUri.toASCIIString()),{ prepare(spec) })
             }
+        }
+        button(root,R.string.peer_pairing_title,!preparing) {
+            startActivity(Intent(this,PeerPairingActivity::class.java))
         }
         button(root,R.string.connect_close) { finish() }
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })

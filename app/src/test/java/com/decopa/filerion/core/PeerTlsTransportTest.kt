@@ -434,6 +434,26 @@ class PeerTlsTransportTest {
         } finally { sender.close(); receiver.close(); pool.shutdownNow() }
     }
 
+    @Test fun publicPairingCardRoundTripsWithoutGrantingTrust() {
+        val m = material
+        val der = m.serverKeys.getCertificate("server").encoded
+        val card = requireNotNull(PeerPairingCard.encode(der))
+        val imported = requireNotNull(PeerPairingCard.decode(card))
+        assertArrayEquals(der,imported)
+        assertNull(PeerPairingCard.decode(card+"\n"))
+        assertNull(PeerPairingCard.decode("FILERION-PEER-2:"+card.substringAfter(':')))
+        assertNull(PeerPairingCard.decode("x".repeat(PeerPairingCard.MAX_TEXT+1)))
+        val store = PeerTrustStore(temp.newFolder().toPath())
+        assertNull(store.bind())
+        val expected = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        val wrong = m.clientPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        try { store.enroll(imported,wrong); fail("Card granted trust without comparison") }
+        catch (_: IOException) {}
+        assertNull(store.bind())
+        store.enroll(imported,expected)
+        assertArrayEquals(m.serverPin,requireNotNull(store.read()).fingerprint())
+    }
+
     @Test fun numericEndpointPolicyRejectsPublicWildcardUnresolvedAndIpv6() {
         fun address(vararg bytes: Int) = InetAddress.getByAddress(bytes.map { it.toByte() }.toByteArray())
         for (valid in listOf(address(10,0,0,1),address(172,16,0,1),address(172,31,0,1),

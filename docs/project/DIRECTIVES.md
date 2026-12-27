@@ -24,3 +24,6 @@ The owner directs the project to stop unproductive work and unrealistic targets,
 
 ## FIL-DIR-006 — 2026-12-27 — owner direction: software-first qualification
 Prioritize coding, review and achievable automated verification; schedule real-device and field tests at the final qualification stage. Separate software evidence from physical acceptance; use proportionate measurable criteria, never require unavailable physical equipment as a prerequisite for unrelated software work. Preserve scoped authority, no destructive operation without relevant provider evidence, and no release or physical acceptance claims without evidence. Continue proactive useful improvements, fix/retest and use only authorized free runners. This does not waive either replan, safety, license or release restrictions.
+
+## FIL-DIR-007 — 2026-12-27 — owner direction: necessary verification only
+Prioritize useful product functionality and proportionate verification. Add or run tests that materially establish changed behavior, prevent plausible regressions or enforce relevant safety/acceptance boundaries; do not duplicate coverage, inflate test counts or spend time on speculative checks. Retain required regression/build/lint and genuinely necessary security gates. Keep real-device qualification at the final stage. Record evidence, not test-count percentages as overall product completion.

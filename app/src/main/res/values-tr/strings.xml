@@ -189,4 +189,20 @@
     <string name="connect_copy_confirm">%1$s özel kurtarma alanına okunsun mu? Harici dosya oluşturulmayacak.</string>
     <string name="connect_unsupported">Burada yalnızca boyutu bilinen, en fazla 32 MiB dosyalar kopyalanabilir.</string>
     <string name="connect_cancelling">İptal istendi; işlemin kapanması bekleniyor.</string>
+    <string name="peer_pairing_title">Cihaz eşleştirme</string>
+    <string name="peer_pairing_notice">Açık sertifikaya güvenmeden önce SHA-256 parmak izinin tamamını doğrudan diğer cihazdan karşılaştırın. Eşleştirme kartı tek başına kimlik kanıtı değildir. Bu ekran ağ bağlantısı açmaz.</string>
+    <string name="peer_pairing_failed">Eşleştirme verileri kullanılamıyor veya geçersiz. Otomatik onarım ya da anahtar değiştirme yapılmadı.</string>
+    <string name="peer_pairing_no_identity">Yerel cihaz kimliği yok.</string>
+    <string name="peer_pairing_create">Cihaz kimliği oluştur</string>
+    <string name="peer_pairing_create_confirm">Android Keystore içinde yerel imzalama anahtarı oluşturulsun mu? Özel anahtar sağlayıcıda kalır. Bağlantı açılmaz.</string>
+    <string name="peer_pairing_local">Cihazınızın parmak izi (diğer cihazda karşılaştırın)</string>
+    <string name="peer_pairing_card">Açık eşleştirme kartı (seçip diğer cihaza kopyalayın)</string>
+    <string name="peer_pairing_enrolled">Güvenilen cihazın parmak izi</string>
+    <string name="peer_pairing_forget">Güvenilen cihazı kaldır</string>
+    <string name="peer_pairing_forget_confirm">Tam olarak bu cihazın güven kaydı kaldırılsın mı? %1$s</string>
+    <string name="peer_pairing_import">Diğer cihazın eşleştirme kartı</string>
+    <string name="peer_pairing_expected">Diğer cihazdan doğrudan okunan 64 karakterli parmak izi</string>
+    <string name="peer_pairing_check">Cihazı denetle ve onayla</string>
+    <string name="peer_pairing_invalid">Geçersiz kart, yerel kimlik veya eşleşmeyen parmak izi.</string>
+    <string name="peer_pairing_confirm">Parmak izinin tamamını diğer cihazdan bağımsız olarak karşılaştırdığınızı onaylayın: %1$s</string>
 </resources>
