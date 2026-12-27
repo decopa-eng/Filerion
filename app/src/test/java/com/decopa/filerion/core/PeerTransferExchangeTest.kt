@@ -199,6 +199,58 @@ class PeerTransferExchangeTest {
         assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())
     }
 
+    @Test fun senderRejectsReportWhenOriginalGrantExpiresDuringAckRead() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        var time = 0L
+        val grant = requireNotNull(PeerReadGrant.issue(session,offer.scope,peer) { time })
+        val token = requireNotNull(grant.takeToken())
+        val input = object : ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.READY)+
+            frame(offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED)) {
+            override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                val readingReport = available() <= PeerTransferFrame.SIZE
+                val result = super.read(buffer,offset,length)
+                if (readingReport) time = PeerReadGrant.LIFETIME_NANOS
+                return result
+            }
+        }
+        denied {
+            PeerTransferExchange.send(session,receipt,grant,token,peer,source,input,
+                ByteArrayOutputStream(),nowNanos={ 0L })
+        }
+        assertEquals(receipt,source.revalidate(receipt.operationId))
+        assertTrue(token.all { it == 0.toByte() })
+    }
+
+    @Test fun receiverRevocationAfterVerifiedCheckpointDoesNotReportSuccess() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val root = temp.newFolder().toPath()
+        val target = PrivateCopyStager(root)
+        val consent = approve(offer)
+        val output = object : ByteArrayOutputStream() {
+            override fun write(bytes: ByteArray, offset: Int, length: Int) {
+                if (size() >= PeerTransferFrame.SIZE) consent.close()
+                super.write(bytes,offset,length)
+            }
+        }
+        denied {
+            PeerTransferExchange.receive(consent,peer,target,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
+                    frame(offer,PeerTransferFrame.Kind.BODY_END)),output)
+        }
+        val path = java.nio.file.Files.list(root).use { paths ->
+            paths.filter { it.fileName.toString().endsWith(".stage") }.findFirst().orElseThrow()
+        }
+        val id = UUID.fromString(path.fileName.toString().removeSuffix(".stage"))
+        assertEquals(CopyPhase.VERIFIED,target.checkpoint(id)?.progress?.phase)
+        assertEquals(receipt.evidence,target.revalidate(id).evidence)
+        // Already written bytes cannot be recalled; local success is not returned.
+        assertEquals(PeerTransferFrame.SIZE*2,output.size())
+    }
+
     @Test fun lostAcknowledgementDoesNotEraseVerifiedReceiverStage() {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())

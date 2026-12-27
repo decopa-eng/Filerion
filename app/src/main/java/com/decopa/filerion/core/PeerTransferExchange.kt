@@ -109,10 +109,10 @@ internal object PeerTransferExchange {
                 fun pending() = deadline.stopped() || !lease.isActive()
                 writeFrame(output,offer,::pending)
                 expect(input,offer,PeerTransferFrame.Kind.READY,::pending)
-                stager.streamToPeer(receipt,lease,output,deadline::stopped)
-                // The data lease is now spent. Only the bounded control exchange remains.
-                writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.BODY_END),deadline::stopped)
-                expect(input,offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED,deadline::stopped)
+                stager.streamToPeerAndConfirm(receipt,lease,output,deadline::stopped) {
+                    writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.BODY_END),::pending)
+                    expect(input,offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED,::pending)
+                }
             }
         } finally {
             token.fill(0)
@@ -128,14 +128,15 @@ internal object PeerTransferExchange {
             val deadline = Deadline(cancelled,nowNanos)
             val offer = readFrame(input,deadline::stopped)
             if (offer.kind != PeerTransferFrame.Kind.OFFER) throw IOException("Expected peer offer")
-            val receipt = consent.receive(offer.session,offer.scope,channelFingerprint,stager,deadline::stopped) { consume ->
-                fun pending() = deadline.stopped() || !consent.isActive()
+            fun pending() = deadline.stopped() || !consent.isActive()
+            return consent.receiveAndConfirm(offer.session,offer.scope,channelFingerprint,stager,
+                deadline::stopped,confirm={
+                    writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.PRIVATE_VERIFIED),::pending)
+                }) { consume ->
                 writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.READY),::pending)
                 consume({ Body(input,offer.scope.bytes,::pending) },::pending)
                 expect(input,offer,PeerTransferFrame.Kind.BODY_END,::pending)
             }
-            writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.PRIVATE_VERIFIED),deadline::stopped)
-            return receipt
         } finally {
             consent.close()
         }

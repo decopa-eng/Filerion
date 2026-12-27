@@ -80,13 +80,28 @@ internal class PeerReceiveConsent private constructor(
                 channelFingerprint: ByteArray, stager: PrivateCopyStager,
                 cancelled: () -> Boolean = { false },
                 progress: (TransferProgress) -> Unit = {},
+                withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt =
+        receiveAndConfirm(requestSession,requested,channelFingerprint,stager,cancelled,progress,{},withSource)
+
+    /** Confirmation is after private verification but within the original approval.
+     * A failed acknowledgement never rolls back the verified local snapshot.
+     */
+    internal fun receiveAndConfirm(requestSession: UUID, requested: PeerReadGrant.Scope,
+                channelFingerprint: ByteArray, stager: PrivateCopyStager,
+                cancelled: () -> Boolean = { false },
+                progress: (TransferProgress) -> Unit = {},
+                confirm: () -> Unit,
                 withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
         if (!claim(requestSession,requested,channelFingerprint))
             throw IOException("Peer receive not authorized")
         try {
-            return stager.stagePeerSnapshot(operationId,
+            val receipt = stager.stagePeerSnapshot(operationId,
                 StagedCopyEvidence(scope.bytes,scope.sha256),
                 { stopped() || cancelled() },progress,withSource)
+            if (stopped() || cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            confirm()
+            if (stopped() || cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            return receipt
         } finally {
             close()
         }

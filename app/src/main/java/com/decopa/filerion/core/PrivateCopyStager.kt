@@ -530,7 +530,16 @@ class PrivateCopyStager(private val directory: Path,
      */
     @Synchronized
     internal fun streamToPeer(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
-                              output: OutputStream, cancelled: () -> Boolean = { false }) {
+                              output: OutputStream, cancelled: () -> Boolean = { false }) =
+        streamToPeerAndConfirm(receipt,lease,output,cancelled) {}
+
+    /** Trusted bounded confirmation runs under the same lease, after readback.
+     * It must not reenter the workspace or start another transfer.
+     */
+    @Synchronized
+    internal fun streamToPeerAndConfirm(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
+                                        output: OutputStream, cancelled: () -> Boolean,
+                                        confirm: () -> Unit) {
         if (staging) throw IOException("A staging operation is active")
         val scope = PeerReadGrant.Scope(receipt.operationId, receipt.evidence.bytes, receipt.evidence.sha256)
         if (!lease.claim(scope)) throw IOException("Peer read not authorized")
@@ -547,6 +556,9 @@ class PrivateCopyStager(private val directory: Path,
                 Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
             }, output, receipt.evidence, ::stopped)
             verifyRetained(id, receipt.evidence, ::stopped)
+            if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            confirm()
+            if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         } finally {
             lease.close()
             staging = false
