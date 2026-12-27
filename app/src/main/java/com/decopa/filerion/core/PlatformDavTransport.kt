@@ -251,16 +251,31 @@ internal class PlatformDavTransport(
                     .append("Content-Type: application/xml; charset=UTF-8\r\n")
                     .append("Content-Length: ").append(body.size).append("\r\n")
             }
-            if (auth != null) headers.append("Authorization: ").append(auth).append("\r\n")
-            headers.append("\r\n")
+            // Keep the authorization value out of the shared header builder and
+            // erase its temporary encoded bytes even on cancellation or write failure.
+            // The immutable Basic value and TLS implementation copies cannot be erased.
             val headerBytes = headers.toString().toByteArray(StandardCharsets.US_ASCII)
-            if (headerBytes.size > MAX_HEADER_BYTES) reject()
-            check()
-            val output = created.outputStream
-            output.write(headerBytes)
-            if (body.isNotEmpty()) output.write(body)
-            output.flush()
-            check()
+            val authPrefix = "Authorization: ".toByteArray(StandardCharsets.US_ASCII)
+            val terminator = byteArrayOf(13,10)
+            val authBytes = auth?.toByteArray(StandardCharsets.US_ASCII)
+            try {
+                val authSize = if (authBytes == null) 0 else authPrefix.size + authBytes.size + terminator.size
+                if (headerBytes.size + authSize + terminator.size > MAX_HEADER_BYTES) reject()
+                check()
+                val output = created.outputStream
+                output.write(headerBytes)
+                if (authBytes != null) {
+                    output.write(authPrefix)
+                    output.write(authBytes)
+                    output.write(terminator)
+                }
+                output.write(terminator)
+                if (body.isNotEmpty()) output.write(body)
+                output.flush()
+                check()
+            } finally {
+                authBytes?.fill(0)
+            }
 
             val input = BufferedInputStream(created.inputStream)
             val budget = HeaderBudget()
@@ -384,6 +399,7 @@ internal class PlatformDavTransport(
 
                 override fun openBody(): InputStream {
                     if (closed || consumed) reject()
+                    wire.check()
                     consumed = true
                     return wire.body(request.expectedBytes).also { body = it }
                 }

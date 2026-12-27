@@ -431,6 +431,59 @@ class PlatformDavTransportTest {
         }
     }
 
+    @Test fun cancellationAfterResponseBeforeBodyOpenRejectsAccess() {
+        Server(valid.server,reply(headers="Content-Length: 3",body="abc".toByteArray()),"GET").use { server ->
+            val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
+            val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
+            transport().open(DavFileRequest(uri,3,null),cancelled::get).use { response ->
+                cancelled.set(true)
+                try {
+                    response.openBody().close()
+                    fail("Cancelled body opened")
+                } catch (_: java.io.InterruptedIOException) {}
+            }
+            server.requireRequest()
+        }
+    }
+
+    @Test fun elapsedDeadlineAfterBodyOpenPreventsReadingBufferedBytes() {
+        Server(valid.server,reply(headers="Content-Length: 3",body="abc".toByteArray()),"GET").use { server ->
+            val time = java.util.concurrent.atomic.AtomicLong(0L)
+            val transport = PlatformDavTransport(valid.client.socketFactory,time::get)
+            val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
+            transport.open(DavFileRequest(uri,3,null)) { false }.use { response ->
+                response.openBody().use { stream ->
+                    time.set(15_000_000_000L)
+                    val buffer = ByteArray(3) { 42 }
+                    try {
+                        stream.read(buffer)
+                        fail("Expired deadline accepted")
+                    } catch (_: java.io.InterruptedIOException) {}
+                    assertArrayEquals(ByteArray(3) { 42 },buffer)
+                }
+            }
+            server.requireRequest()
+        }
+    }
+
+    @Test fun cancelledBodyReadNeverReturnsAlreadyBufferedData() {
+        Server(valid.server,reply(headers="Content-Length: 3",body="abc".toByteArray()),"GET").use { server ->
+            val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
+            val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
+            transport().open(DavFileRequest(uri,3,null),cancelled::get).use { response ->
+                response.openBody().use { stream ->
+                    assertEquals('a'.code,stream.read())
+                    cancelled.set(true)
+                    try {
+                        stream.read()
+                        fail("Cancelled body read returned data")
+                    } catch (_: java.io.InterruptedIOException) {}
+                }
+            }
+            server.requireRequest()
+        }
+    }
+
     @Test fun cancellationBeforeSocketCreationDoesNotConnect() {
         val server = Server(valid.server,propReply(),"PROPFIND",null,
             DavPropfindRequest(java.net.URI("https://127.0.0.1/root/")).body())
