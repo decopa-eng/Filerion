@@ -416,3 +416,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [590-test enrolled identity CI evidence](quality/CONNECT-BUILD-52097281231.json)
 - [594-test peer transfer CI evidence](quality/CONNECT-BUILD-52097908246.json)
 - [596-test peer transfer CI evidence](quality/CONNECT-BUILD-52098167581.json)
+- [600-test authority clock CI evidence](quality/CONNECT-BUILD-52124278708.json)
+- [Foreground peer transfer session](../app/src/main/java/com/decopa/filerion/core/PeerTransferSession.kt)

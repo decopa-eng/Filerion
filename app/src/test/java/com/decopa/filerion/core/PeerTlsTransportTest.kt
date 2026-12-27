@@ -390,6 +390,85 @@ class PeerTlsTransportTest {
         }
     }
 
+    @Test fun preparedSessionsTransferWithExactPeerAndCannotBeReused() {
+        val m = material
+        fun identity(keys: KeyStore, alias: String) = PeerLocalIdentity.create(
+            keys.getKey(alias,password) as java.security.PrivateKey,
+            keys.getCertificate(alias) as java.security.cert.X509Certificate)
+        fun storeFor(cert: java.security.cert.Certificate): PeerTrustStore {
+            val der = cert.encoded
+            return PeerTrustStore(temp.newFolder().toPath()).apply {
+                enroll(der,MessageDigest.getInstance("SHA-256").digest(der)
+                    .joinToString("") { "%02x".format(it.toInt() and 255) })
+            }
+        }
+        val clientStore = storeFor(m.serverKeys.getCertificate("server"))
+        val serverStore = storeFor(m.clientKeys.getCertificate("client"))
+        val source = workspace()
+        val target = workspace()
+        val bytes = "prepared-transfer".toByteArray()
+        val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(bytes) },bytes.size.toLong(),bytes.size.toLong())
+        val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
+        val sender = PeerTransferSession.prepareSend(clientStore,identity(m.clientKeys,"client"),
+            m.serverPin,session,receipt,source)
+        val receiver = PeerTransferSession.prepareReceive(serverStore,identity(m.serverKeys,"server"),
+            m.clientPin,session,scope,target)
+        val port = java.util.concurrent.CompletableFuture<Int>()
+        val pool = executor()
+        try {
+            val received = pool.submit<PrivateStageReceipt?> {
+                receiver.execute { context ->
+                    (context.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket).use { listener ->
+                        listener.soTimeout=5_000
+                        port.complete(listener.localPort)
+                        listener.accept() as SSLSocket
+                    }
+                }
+            }
+            assertNull(sender.execute { context ->
+                context.socketFactory.createSocket(loopback,port.get(5,TimeUnit.SECONDS)) as SSLSocket
+            })
+            val retained = requireNotNull(received.get(15,TimeUnit.SECONDS))
+            assertEquals(receipt.evidence,retained.evidence)
+            assertEquals(retained,target.revalidate(retained.operationId))
+            try { sender.execute { fail("Replay opened socket"); error("unreachable") }; fail("Replay accepted") }
+            catch (_: IOException) {}
+            try { receiver.execute { fail("Replay opened socket"); error("unreachable") }; fail("Replay accepted") }
+            catch (_: IOException) {}
+            assertNotNull(clientStore.bind()?.also { it.close() })
+            assertNotNull(serverStore.bind()?.also { it.close() })
+        } finally { sender.close(); receiver.close(); pool.shutdownNow() }
+    }
+
+    @Test fun preparedSessionRejectsWrongPeerExpiredApprovalAndConnectFailure() {
+        val m = material
+        val identity = PeerLocalIdentity.create(
+            m.clientKeys.getKey("client",password) as java.security.PrivateKey,
+            m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate)
+        val store = PeerTrustStore(temp.newFolder().toPath())
+        val der = m.serverKeys.getCertificate("server").encoded
+        store.enroll(der,m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) })
+        val source = workspace()
+        val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(byteArrayOf(1)) },1,1)
+        try {
+            PeerTransferSession.prepareSend(store,identity,m.clientPin,session,receipt,source)
+            fail("Wrong peer accepted")
+        } catch (_: IOException) {}
+        var now = 0L
+        val expired = PeerTransferSession.prepareSend(store,identity,m.serverPin,session,receipt,source) { now }
+        now = PeerReadGrant.LIFETIME_NANOS
+        try { expired.execute { fail("Expired approval opened socket"); error("unreachable") }; fail("Expired approval accepted") }
+        catch (_: IOException) {}
+        val failed = PeerTransferSession.prepareSend(store,identity,m.serverPin,session,receipt,source)
+        try { failed.execute { throw IOException("Fixture connect failure") }; fail("Failure ignored") }
+        catch (_: IOException) {}
+        assertNotNull(store.bind()?.also { it.close() })
+        val revoked = PeerTransferSession.prepareSend(store,identity,m.serverPin,session,receipt,source)
+        assertTrue(store.forget(m.serverPin))
+        try { revoked.execute { fail("Revoked approval opened socket"); error("unreachable") }; fail("Revoked approval accepted") }
+        catch (_: IOException) {}
+    }
+
     @Test fun revokedBindingDisablesPreviouslyCreatedKeyManager() {
         val m = material
         val identity = PeerLocalIdentity.create(
