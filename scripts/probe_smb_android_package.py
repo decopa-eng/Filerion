@@ -124,10 +124,33 @@ def main():
         rules.write_text("""-keep class com.decopa.filerion.** { *; }
 -keep class net.engio.mbassy.** { *; }
 -keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
--keepnames class com.hierynomus.smbj.SMBClient
--keepnames class com.hierynomus.security.bc.BCSecurityProvider
--keepnames class org.bouncycastle.crypto.digests.MD4Digest
--keepnames class org.bouncycastle.crypto.modes.GCMBlockCipher
+# Preserve reflection-based close/logoff/tree-disconnect handlers.
+-keepclassmembers class com.hierynomus.smbj.** {
+    @net.engio.mbassy.listener.Handler <methods>;
+}
+# Keep the measured required classes; keepnames alone allows deletion.
+-keep class com.hierynomus.smbj.SMBClient { *; }
+-keep class com.hierynomus.security.bc.BCSecurityProvider { *; }
+-keep class org.bouncycastle.crypto.digests.MD4Digest { *; }
+-keep class org.bouncycastle.crypto.modes.GCMBlockCipher { *; }
+# Measurement only: exact missing optional desktop GSS / expression language
+# types from 52156851199. No wildcard or global warning suppression.
+# SMBJ detects Android, and the candidate explicitly selects NTLMv2.
+# Its three pinned event handlers have no EL condition or filters.
+# These rules are NOT evidence of successful Android execution.
+-dontwarn javax.el.BeanELResolver
+-dontwarn javax.el.ELContext
+-dontwarn javax.el.ELResolver
+-dontwarn javax.el.ExpressionFactory
+-dontwarn javax.el.FunctionMapper
+-dontwarn javax.el.ValueExpression
+-dontwarn javax.el.VariableMapper
+-dontwarn org.ietf.jgss.GSSContext
+-dontwarn org.ietf.jgss.GSSCredential
+-dontwarn org.ietf.jgss.GSSException
+-dontwarn org.ietf.jgss.GSSManager
+-dontwarn org.ietf.jgss.GSSName
+-dontwarn org.ietf.jgss.Oid
 """)
         needed={"Lcom/decopa/filerion/core/SmbLoopbackTransport;",
                 "Lcom/decopa/filerion/core/SmbEncryptedTransportCandidate;",
@@ -203,6 +226,8 @@ def main():
             "saved_bytes":unshrunk["apk_bytes"]-shrunk["apk_bytes"],
             "unshrunk_dex_bytes":unshrunk["dex_bytes"],"r8_dex_bytes":shrunk["dex_bytes"],
             "lint_unshrunk":"passed","permissions":0,"packaged_notices":8,
-            "r8_runtime":"not_run","dependency_adoption":False,"distribution_clearance":False}),flush=True)
+            "r8_runtime":"not_run","r8_optional_missing_class_rules":13,
+            "r8_runtime_qualification_required":True,
+            "dependency_adoption":False,"distribution_clearance":False}),flush=True)
 
 if __name__=="__main__": main()

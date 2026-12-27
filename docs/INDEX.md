@@ -513,3 +513,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [BC 1.87 actual SMB server evidence](quality/SMB-SERVER-52155715867.json)
 - [BC 1.87 Android and graph evidence](quality/SMB-ANDROID-COMPILE-52155716024.json)
 - [SMB Android package/R8 measurement](../scripts/probe_smb_android_package.py)
+- [SMB unshrunk package evidence and R8 failure](quality/SMB-ANDROID-PACKAGE-52156851199-PARTIAL.json)

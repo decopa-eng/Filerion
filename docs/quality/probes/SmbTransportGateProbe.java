@@ -51,7 +51,28 @@ public final class SmbTransportGateProbe {
         denied(()->SmbEncryptedTransportCandidate.readFrame(new ByteArrayInputStream(new byte[]{0,16,0,1})));
         denied(()->SmbEncryptedTransportCandidate.readFrame(new ByteArrayInputStream(new byte[]{1,0,0,64})));
         denied(()->SmbEncryptedTransportCandidate.readFrame(new ByteArrayInputStream(new byte[]{0,0,0,64,0})));
-        new SmbEncryptedTransportCandidate(1445).config();
+        var config=new SmbEncryptedTransportCandidate(1445).config();
+        var methods=config.getSupportedAuthenticators();
+        if(methods.size()!=1 || !(methods.get(0) instanceof com.hierynomus.smbj.auth.NtlmAuthenticator.Factory))
+            throw new AssertionError("Unexpected authenticator");
+        // The pinned SMBJ subscribes these three classes to its event bus.
+        // No expression-language predicates or filter instantiation in these
+        // handlers; the Android package measurement must retain reflection.
+        int handlerCount=0;
+        for(Class<?> type:new Class<?>[]{com.hierynomus.smbj.SMBClient.class,
+            com.hierynomus.smbj.connection.Connection.class,com.hierynomus.smbj.session.Session.class}) {
+            for(var method:type.getDeclaredMethods()) {
+                var handler=method.getAnnotation(net.engio.mbassy.listener.Handler.class);
+                if(handler==null) continue;
+                if(!handler.condition().isEmpty() || handler.filters().length!=0 ||
+                    method.getParameterCount()!=1 || !handler.enabled() ||
+                    handler.delivery()!=net.engio.mbassy.listener.Invoke.Synchronously ||
+                    handler.invocation()!=net.engio.mbassy.dispatch.ReflectiveHandlerInvocation.class)
+                    throw new AssertionError("Unsupported event handler");
+                handlerCount++;
+            }
+        }
+        if(handlerCount!=3) throw new AssertionError("Event handler inventory changed");
         System.out.println("SMB_GATE bounded_direct_tcp_and_config passed");
     }
     private static byte[] encrypted(byte[] plaintext,javax.crypto.SecretKey key) throws Exception {

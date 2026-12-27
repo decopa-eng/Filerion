@@ -46,6 +46,9 @@ final class SmbEncryptedTransportCandidate
 
     SmbConfig config() {
         return SmbConfig.builder().withDialects(SMB2Dialect.SMB_3_1_1)
+            // This password-only candidate uses the reviewed NTLMv2 path.
+            // No Kerberos/GSS authenticator or automatic alternate mechanism.
+            .withAuthenticators(new com.hierynomus.smbj.auth.NtlmAuthenticator.Factory())
             .withSigningEnabled(true).withSigningRequired(true).withEncryptData(true)
             .withDfsEnabled(false).withMultiProtocolNegotiate(false)
             .withBufferSize(65536).withTimeout(5,TimeUnit.SECONDS)
