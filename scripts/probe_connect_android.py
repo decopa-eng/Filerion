@@ -28,9 +28,14 @@ def manifest_summary(root, guarded):
         raise ValueError("Missing application")
     components=[(e.tag,e.get(A+"name")) for e in app if e.tag in
                 ("activity","activity-alias","provider","service","receiver")]
-    activities=[n for k,n in components if k=="activity"]
-    if activities not in [[PKG+".MainActivity"],[".MainActivity"]]:
+    activities=app.findall("activity")
+    names=[e.get(A+"name","") for e in activities]
+    normalized=[PKG+n if n.startswith(".") else n for n in names]
+    if sorted(normalized)!=[PKG+".ConnectActivity",PKG+".MainActivity"]:
         raise ValueError("Activity inventory")
+    connect=activities[normalized.index(PKG+".ConnectActivity")]
+    if connect.get(A+"exported")!="false" or connect.find("intent-filter") is not None:
+        raise ValueError("Unexpected Connect activity exposure")
     other=[(k,n) for k,n in components if k!="activity"]
     providers=app.findall("provider")
     if guarded:
@@ -64,8 +69,8 @@ def assert_graph(expected, actual, allow_startup_edge=False):
 
 
 def self_test():
-    raw=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><uses-permission android:name="android.permission.INTERNET"/><application><activity android:name=".MainActivity"/><provider android:name="{PROVIDER}" android:exported="false" android:authorities="{PKG}.androidx-startup"><meta-data android:name="{INITIALIZER}" android:value="androidx.startup"/></provider></application></manifest>'
-    guarded=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><application android:name=".ConnectProbeApplication" android:usesCleartextTraffic="false"><activity android:name=".MainActivity"/></application></manifest>'
+    raw=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><uses-permission android:name="android.permission.INTERNET"/><application><activity android:name=".MainActivity"/><activity android:name=".ConnectActivity" android:exported="false"/><provider android:name="{PROVIDER}" android:exported="false" android:authorities="{PKG}.androidx-startup"><meta-data android:name="{INITIALIZER}" android:value="androidx.startup"/></provider></application></manifest>'
+    guarded=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><application android:name=".ConnectProbeApplication" android:usesCleartextTraffic="false"><activity android:name=".MainActivity"/><activity android:name=".ConnectActivity" android:exported="false"/></application></manifest>'
     assert len(manifest_summary(ET.fromstring(raw),False)["permissions"])==1
     assert manifest_summary(ET.fromstring(guarded),True)["permissions"]==[]
     def reject(xml, flag):
@@ -74,7 +79,9 @@ def self_test():
         except ValueError:
             return
         raise AssertionError("Expected manifest rejection")
-    reject(raw.replace('exported="false"','exported="true"'),False)
+    reject(raw.replace(f'android:name="{PROVIDER}" android:exported="false"',f'android:name="{PROVIDER}" android:exported="true"'),False)
+    reject(guarded.replace('android:name=".ConnectActivity" android:exported="false"','android:name=".ConnectActivity" android:exported="true"'),True)
+    reject(guarded.replace('<activity android:name=".ConnectActivity" android:exported="false"/>',''),True)
     reject(raw.replace(INITIALIZER,"unexpected"),False)
     reject(guarded.replace('usesCleartextTraffic="false"','usesCleartextTraffic="true"'),True)
     reject(guarded.replace("<application",'<uses-permission android:name="android.permission.INTERNET"/><application'),True)
@@ -96,7 +103,7 @@ def self_test():
     reject_graph(expected,True)
     reject_graph({**explicit,"artifacts":[{**explicit["artifacts"][0],"sha256":"0"*64}]+
                  explicit["artifacts"][1:]},True)
-    print("CONNECT_ANDROID_FIXTURES 12/12 passed",flush=True)
+    print("CONNECT_ANDROID_FIXTURES 14/14 passed",flush=True)
 
 def main():
     self_test()

@@ -1,0 +1,297 @@
+package com.decopa.filerion
+
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.text.InputFilter
+import android.text.InputType
+import android.text.method.PasswordTransformationMethod
+import android.view.inputmethod.EditorInfo
+import android.widget.ScrollView
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.CheckBox
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ListView
+import android.widget.TextView
+import com.decopa.filerion.core.*
+import com.decopa.filerion.storage.AppCopyWorkspace
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.SynchronousQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
+
+/** Explicit, read-only Connect screen. No automatic reconnection, persistence,
+ * external publication or background transfer. Candidate network permission
+ * is supplied only by the isolated CI packaging experiment.
+ */
+internal class ConnectActivity : Activity() {
+    companion object {
+        // No queued secret-bearing jobs and no overlap across Activity recreation.
+        private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
+    }
+    private var session: DavSession? = null
+    private var preparing = false
+    private var active = false
+    private var dialog: AlertDialog? = null
+    private var notice: Int? = null
+    private var screen = Any()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        active = true
+        renderForm()
+    }
+
+    private fun column(): LinearLayout = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        isSaveEnabled = false
+        importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+        setOnApplyWindowInsetsListener { view,insets ->
+            val pad = (16 * resources.displayMetrics.density).toInt()
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                view.setPadding(bars.left+pad,bars.top+pad,bars.right+pad,bars.bottom+pad)
+            } else {
+                @Suppress("DEPRECATION")
+                view.setPadding(insets.systemWindowInsetLeft+pad,insets.systemWindowInsetTop+pad,
+                    insets.systemWindowInsetRight+pad,insets.systemWindowInsetBottom+pad)
+            }
+            insets
+        }
+    }
+    private fun field(hintId: Int, limit: Int, type: Int) = EditText(this).apply {
+        hint = getString(hintId)
+        isSaveEnabled = false
+        setSingleLine(true)
+        inputType = type
+        imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+        filters = arrayOf(InputFilter.LengthFilter(limit))
+        importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+        if (type and InputType.TYPE_MASK_VARIATION == InputType.TYPE_TEXT_VARIATION_PASSWORD) {
+            setLongClickable(false)
+            setTextIsSelectable(false)
+            transformationMethod = PasswordTransformationMethod.getInstance()
+        }
+    }
+    private fun line(parent: LinearLayout, value: CharSequence) {
+        parent.addView(TextView(this).apply { text = value; textSize = 16f })
+    }
+    private fun button(parent: LinearLayout, label: Int, enabled: Boolean = true, action: () -> Unit) {
+        val identity = screen
+        parent.addView(Button(this).apply {
+            text = getString(label)
+            isEnabled = enabled
+            setOnClickListener { if (active && screen === identity) action() }
+        })
+    }
+    private fun hasNetwork() = packageName == "com.decopa.filerion.connecttest" &&
+        checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+
+    private fun renderForm() {
+        screen = Any()
+        val root = column()
+        line(root,getString(R.string.connect_title))
+        line(root,getString(R.string.connect_notice))
+        if (!hasNetwork()) line(root,getString(R.string.connect_offline))
+        val origin = field(R.string.connect_origin,512,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
+        val folder = field(R.string.connect_folder,8192,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+        folder.setText("/")
+        val basic = CheckBox(this).apply { text = getString(R.string.connect_basic); isSaveEnabled = false }
+        root.addView(origin)
+        root.addView(folder)
+        root.addView(basic)
+        notice?.let { line(root,getString(it)) }
+        button(root,R.string.connect_validate,!preparing) {
+            val spec = DavConnectionSpec.create(origin.text.toString(),folder.text.toString(),
+                if (basic.isChecked) DavAuthMode.BASIC else DavAuthMode.ANONYMOUS)
+            if (spec == null) { origin.error = getString(R.string.connect_invalid); return@button }
+            if (!hasNetwork()) {
+                showDialog(getString(R.string.connect_offline),spec.rootUri.toASCIIString(),null)
+            } else {
+                showDialog(getString(R.string.connect_title),
+                    getString(R.string.connect_confirm,spec.rootUri.toASCIIString()),{ prepare(spec) })
+            }
+        }
+        button(root,R.string.connect_close) { finish() }
+        setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })
+    }
+
+    private fun showDialog(title: String, message: String, proceed: (() -> Unit)?) {
+        val identity = screen
+        val builder = AlertDialog.Builder(this).setTitle(title).setMessage(message)
+            .setNegativeButton(android.R.string.cancel,null)
+        if (proceed != null) builder.setPositiveButton(R.string.connect_continue) { _,_ ->
+            if (active && screen === identity) proceed()
+        }
+        dialog = builder.create().also { it.show() }
+    }
+
+    private fun prepare(spec: DavConnectionSpec) {
+        if (!active || !hasNetwork() || preparing || session != null) return
+        preparing = true
+        notice = R.string.connect_working
+        renderForm()
+        try {
+            worker.execute {
+                val pair = try {
+                    val transport = PlatformDavTransport()
+                    DavFolderClient(transport) to DavFileImporter(transport,AppCopyWorkspace.get(applicationContext))
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active) return@runOnUiThread
+                    preparing = false
+                    if (pair == null) {
+                        notice = R.string.connect_failed
+                        renderForm()
+                    } else {
+                        session = DavSession.start(spec,pair.first,pair.second)
+                        notice = null
+                        renderSession()
+                        // User explicitly starts the first request with Refresh. Do not
+                        // race the worker's return to its synchronous handoff queue.
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            preparing = false
+            notice = R.string.connect_busy
+            renderForm()
+        }
+    }
+
+    private fun request(work: DavSession.Work) {
+        val owner = session ?: return
+        renderSession()
+        if (work.authMode == DavAuthMode.ANONYMOUS) {
+            dispatch(owner,work,null,null)
+            return
+        }
+        val inputs = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+        }
+        val user = field(R.string.connect_user,128,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
+        val pass = field(R.string.connect_password,512,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD)
+        line(inputs,work.target.toASCIIString())
+        inputs.addView(user)
+        inputs.addView(pass)
+        fun clearFields() { user.text.clear(); pass.text.clear() }
+        val d = AlertDialog.Builder(this).setTitle(R.string.connect_basic).setView(inputs)
+            .setNegativeButton(android.R.string.cancel) { _,_ ->
+                clearFields(); owner.abandon(work); if (active) renderSession()
+            }
+            .setPositiveButton(R.string.connect_continue) { _,_ ->
+                if (!active || session !== owner) {
+                    clearFields(); owner.abandon(work)
+                } else {
+                    val u = CharArray(user.length()) { user.text[it] }
+                    val p = CharArray(pass.length()) { pass.text[it] }
+                    clearFields()
+                    dispatch(owner,work,u,p)
+                }
+            }.create()
+        d.setOnCancelListener {
+            clearFields(); owner.abandon(work); if (active) renderSession()
+        }
+        d.setOnDismissListener { clearFields() }
+        dialog = d
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    private fun dispatch(owner: DavSession, work: DavSession.Work, user: CharArray?, pass: CharArray?) {
+        fun wipe() { user?.fill('\u0000'); pass?.fill('\u0000') }
+        if (!active || session !== owner || !hasNetwork()) {
+            wipe(); owner.abandon(work); if (active) renderSession(); return
+        }
+        notice = R.string.connect_working
+        renderSession()
+        try {
+            worker.execute {
+                try {
+                    if (user != null && pass != null) work.runBasic(user,pass) else work.run()
+                } finally { wipe() }
+                runOnUiThread {
+                    if (!active || session !== owner) return@runOnUiThread
+                    val done = owner.finish(work) ?: return@runOnUiThread
+                    notice = when (done.status) {
+                        DavSession.Status.LISTED -> null
+                        DavSession.Status.STAGED -> R.string.connect_staged
+                        DavSession.Status.FAILED -> R.string.connect_failed
+                        DavSession.Status.CANCELLED -> R.string.connect_cancelled
+                    }
+                    renderSession()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            wipe(); owner.abandon(work); notice = R.string.connect_busy; renderSession()
+        }
+    }
+
+    private fun renderSession() {
+        val owner = session ?: return
+        screen = Any()
+        val identity = screen
+        val root = column()
+        line(root,getString(R.string.connect_title))
+        notice?.let { line(root,getString(it)) }
+        button(root,R.string.refresh,!owner.busy) { owner.refresh()?.let { request(it) } }
+        button(root,R.string.parent_folder,!owner.busy && owner.depth>0) { owner.up()?.let { request(it) } }
+        button(root,R.string.cancel_read,owner.busy) {
+            owner.cancel()
+            notice = R.string.connect_cancelled
+            renderSession()
+        }
+        button(root,R.string.connect_close) { finish() }
+        val view = owner.current
+        if (view != null) {
+            line(root,"/"+view.path.joinToString("/") { DisplayLabel.safe(it) })
+            if (!view.listing.complete) line(root,getString(R.string.connect_partial,view.listing.failed))
+            val rows = view.listing.entries
+            val labels = rows.map { row ->
+                val name = DisplayLabel.safe(row.name)
+                if (row.collection) getString(R.string.connect_dir,name)
+                else getString(R.string.connect_file,name,row.bytes?.toString() ?: getString(R.string.connect_unknown))
+            }
+            root.addView(ListView(this).apply {
+                adapter = ArrayAdapter(this@ConnectActivity,android.R.layout.simple_list_item_1,labels)
+                setOnItemClickListener { _,_,position,_ ->
+                    if (active && screen === identity && session === owner && !owner.busy) {
+                        val row = rows.getOrNull(position) ?: return@setOnItemClickListener
+                        if (row.collection) owner.enter(view,row)?.let { request(it) }
+                        else if (owner.canStage(view,row)) {
+                            showDialog(getString(R.string.connect_copy),
+                                getString(R.string.connect_copy_confirm,DisplayLabel.safe(row.name)),{
+                                    if (session === owner) owner.stage(view,row)?.let { request(it) }
+                                })
+                        } else {
+                            notice = R.string.connect_unsupported
+                            renderSession()
+                        }
+                    }
+                }
+            },LinearLayout.LayoutParams(-1,0,1f))
+        }
+        setContentView(root)
+    }
+
+    override fun onPause() {
+        active = false
+        screen = Any()
+        dialog?.dismiss()
+        dialog = null
+        session?.close()
+        session = null
+        finish()
+        super.onPause()
+    }
+}

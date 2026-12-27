@@ -382,3 +382,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [508-test Connect transport evidence](quality/CONNECT-BUILD-52061778021.json)
 - [Connection form contract](../app/src/main/java/com/decopa/filerion/core/DavConnectionSpec.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavConnectionSpecTest.kt)
+
+- [517-test connection evidence](quality/CONNECT-BUILD-52062709273.json)
+- [Connect Android screen](../app/src/main/java/com/decopa/filerion/ConnectActivity.kt)

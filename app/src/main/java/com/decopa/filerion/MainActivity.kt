@@ -1438,6 +1438,10 @@ class MainActivity : Activity() {
         pickerRow.addView(button(R.string.new_tab, navigationEnabled && tabs.canOpen) { pick(newTab = true) },
             LinearLayout.LayoutParams(0, -2, 1f))
         column.addView(pickerRow)
+        column.addView(button(R.string.connect_title,navigationEnabled && !loading &&
+            !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
+            startActivity(Intent(this,ConnectActivity::class.java))
+        })
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
         if (tree == null && loading && active) {
             column.addView(button(R.string.cancel_read) { cancelCurrentRead() })

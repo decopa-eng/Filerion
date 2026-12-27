@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -64,6 +65,44 @@ def main():
         subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+
+        # Separate non-release, non-installing candidate; normal APK remains permission-free.
+        manifest=proj/"app/src/main/AndroidManifest.xml"
+        original=manifest.read_text()
+        if "<uses-permission" in original or 'android:usesCleartextTraffic="false"' not in original:
+            raise ValueError("Unexpected base manifest")
+        manifest.write_text(original.replace("    <application ",'    <uses-permission android:name="android.permission.INTERNET"/>\n    <application ',1))
+        gradle=proj/"app/build.gradle.kts"
+        source=gradle.read_text()
+        if source.count('applicationId = "com.decopa.filerion"')!=1:
+            raise ValueError("Unexpected application ID")
+        gradle.write_text(source.replace('applicationId = "com.decopa.filerion"','applicationId = "com.decopa.filerion.connecttest"'))
+        for folder in ("values","values-tr"):
+            labels=proj/"app/src/main/res"/folder/"strings.xml"
+            label_source=labels.read_text()
+            old='<string name="app_name">FILERION</string>'
+            if label_source.count(old)!=1: raise ValueError("Missing app label")
+            labels.write_text(label_source.replace(old,'<string name="app_name">FILERION Connect test</string>'))
+        for task in (":app:assembleDebug",":app:lintDebug"):
+            subprocess.run(cmd+[task],env=env,stdin=subprocess.DEVNULL,check=True,timeout=420)
+        candidate=list((proj/"app/build/outputs/apk/debug").glob("*.apk"))
+        if len(candidate)!=1: raise ValueError("Expected one Connect candidate")
+        apk=candidate[0]
+        badging=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","badging",str(apk)],text=True,timeout=30)
+        permissions=[line for line in badging.splitlines() if line.startswith("uses-permission")]
+        if ("package: name='com.decopa.filerion.connecttest'" not in badging or
+                len(permissions)!=1 or "name='android.permission.INTERNET'" not in permissions[0]):
+            raise ValueError("Unexpected Connect candidate identity or permissions")
+        xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],text=True,timeout=30)
+        if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
+            raise ValueError("Connect candidate cleartext setting")
+        blocks=re.split(r'(?m)^\s*E: activity\b[^\n]*\n',xmltree)[1:]
+        connect=[part for part in blocks if '="com.decopa.filerion.ConnectActivity"' in part]
+        if len(connect)!=1 or not re.search(r'android:exported(?:\([^)]*\))?=\(type 0x12\)0x0\b',connect[0]):
+            raise ValueError("Connect candidate activity export setting")
+        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
+        if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
+        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":["android.permission.INTERNET"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
 if __name__=="__main__":
     main()
