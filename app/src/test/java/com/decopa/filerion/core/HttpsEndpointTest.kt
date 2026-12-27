@@ -110,6 +110,22 @@ class HttpsEndpointTest {
         assertNull(spec(pin="accept-any"))
     }
 
+    @Test fun explicitFtpsApprovalRejectsPlaintextAndCommandInjection() {
+        val spec=requireNotNull(FtpsConnectionSpec.create("ftps://NAS.Example","reader","/files"))
+        assertEquals("nas.example",spec.host)
+        assertEquals(21,spec.port)
+        assertEquals("/files/örnek.txt",spec.resource(listOf("örnek.txt"),false))
+        for (origin in listOf("ftp://nas.example","sftp://nas.example","ftps://u:p@nas.example",
+            "ftps://nas.example/files","ftps://nas.example:021","ftps://nas.example?auth=x"))
+            assertNull(FtpsConnectionSpec.create(origin,"reader","/files"))
+        assertNull(FtpsConnectionSpec.create("ftps://nas.example","a\r\nPASS b","/"))
+        assertNull(FtpsConnectionSpec.create("ftps://nas.example","reader","/a/../b"))
+        assertNull(spec.resource(listOf("file\r\nDELE x"),false))
+        assertNull(spec.resource(listOf("a/b"),false))
+        assertNull(spec.resource(listOf("％2f"),false))
+        assertEquals("FtpsConnectionSpec(redacted)",spec.toString())
+    }
+
     @Test fun endpointLengthAndControlCharactersRejected() {
         assertNull(HttpsEndpoint.parse("https://"+"a".repeat(510)))
         assertNull(HttpsEndpoint.parse("https://nas.example\t"))
