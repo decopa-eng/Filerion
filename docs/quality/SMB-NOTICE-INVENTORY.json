@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "prepared_not_packaged",
+  "scope": "five exact SMB runtime artifacts; not distribution clearance",
+  "graph_evidence": "docs/quality/SMB-GRAPH-LICENSE-52151486360.json",
+  "provenance_evidence": "docs/quality/SMB-PROVENANCE-52152605618.json",
+  "artifacts": [
+    {
+      "coordinate": "com.hierynomus:smbj:0.15.0",
+      "license": "Apache-2.0",
+      "jar_sha256": "af60f2ada54e51e3c511bbff292af516f9cfc007630aa7a53ccc1409403800fe",
+      "files": [
+        {
+          "source": "docs/research/notices/asn-one-0.6.0/UPSTREAM-LICENSE.txt",
+          "git_blob": "37ec93a14fdcd0d6e525d97c0cfa6b314eaa98d8",
+          "asset": "assets/third-party/smbj-0.15.0/LICENSE.txt"
+        },
+        {
+          "source": "docs/research/notices/smbj-0.15.0/UPSTREAM-LICENSE_HEADER.txt",
+          "git_blob": "fc218119269a9961c30c3b03ebc38000bac26026",
+          "asset": "assets/third-party/smbj-0.15.0/COPYRIGHT.txt"
+        },
+        {
+          "source": "docs/research/notices/smbj-0.15.0/MAVEN-SOURCE-HEADER.txt",
+          "git_blob": "5084f49d79d3437b88521a7aa2d92047e463d52b",
+          "asset": "assets/third-party/smbj-0.15.0/SOURCE-COPYRIGHT.txt"
+        }
+      ]
+    },
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "license": "Apache-2.0",
+      "jar_sha256": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5",
+      "files": [
+        {
+          "source": "docs/research/notices/asn-one-0.6.0/UPSTREAM-LICENSE.txt",
+          "git_blob": "37ec93a14fdcd0d6e525d97c0cfa6b314eaa98d8",
+          "asset": "assets/third-party/asn-one-0.6.0/LICENSE.txt"
+        },
+        {
+          "source": "docs/research/notices/asn-one-0.6.0/MAVEN-SOURCE-HEADER.txt",
+          "git_blob": "b6d12331f14c3f952f9f6f2cbb345ce3486dcc99",
+          "asset": "assets/third-party/asn-one-0.6.0/COPYRIGHT.txt"
+        }
+      ]
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "license": "MIT",
+      "jar_sha256": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67",
+      "files": [
+        {
+          "source": "docs/research/notices/mbassador-1.3.2/UPSTREAM-MIT-LEAD.txt",
+          "git_blob": "f8986b821616dfc06cf27dda307f4e4ab9f8ab74",
+          "asset": "assets/third-party/mbassador-1.3.2/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "license": "MIT",
+      "jar_sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+      "files": [
+        {
+          "source": "docs/research/notices/bcprov-jdk18on-1.85.2/LICENSE.md",
+          "git_blob": "1f0172c5b42e09e809d0c43f4c8393fdd1ade4f5",
+          "asset": "assets/third-party/bcprov-jdk18on-1.85.2/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "license": "MIT",
+      "jar_sha256": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55",
+      "files": [
+        {
+          "source": "docs/research/notices/slf4j-api-2.0.18/LICENSE.txt",
+          "git_blob": "f5c0abddf1786dbdbf572a280c917a5c1af914fa",
+          "asset": "assets/third-party/slf4j-api-2.0.18/LICENSE.txt"
+        }
+      ]
+    }
+  ],
+  "apache_text_source": "ASN-One upstream Apache 2.0 text reused for SMBJ, separate copyright retained",
+  "distribution_notice_completeness": "review_pending",
+  "publisher_trust_verified": false,
+  "dependency_adoption": false
+}

@@ -1,0 +1,108 @@
+{
+  "run_id": 52152605618,
+  "job_id": 161266805023,
+  "conclusion": "success",
+  "commit": "2310530af8f3c00336a2e305e7cea20223deb607",
+  "mb_exact_java_tree_match": true,
+  "mb_license_blob_verified": true,
+  "bc_jar_sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+  "bc_signed_classes": 7163,
+  "bc_signed_entries": 7175,
+  "bc_unsigned_metadata_entries": 2,
+  "bc_signer_leaf_sha256": [
+    "7c3b84e39bab35b23044ada94939fde3c817b0d4214e02d2185ebed98e4620d9"
+  ],
+  "bc_entry_signatures_verified": true,
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "apk": "not_built",
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "mbassador": {
+    "coordinate": "net.engio:mbassador:1.3.2",
+    "upstream_commit": "60c153fb72868fc31e535852cf0c420022d26c2b",
+    "archive_sha256": "4db42f9be73e630b216f989b112daad86ce27757d45dd395f595ab1d91ba4340",
+    "published_source_sha256": "cac49d28a65502b5b8c9fd433162e4a280f3f00d9fad52cf2aed0993e89d7840",
+    "published_java": 69,
+    "upstream_java": 69,
+    "exact_matches": 69,
+    "published_missing_or_different": [],
+    "upstream_only": [],
+    "exact_java_tree_match": true,
+    "license_git_blob": "f8986b821616dfc06cf27dda307f4e4ab9f8ab74",
+    "license_sha256": "ab2654d8c44f6816b82afa9c45bd79a5b203b7b08634a67a95d02b26aa9a7fec",
+    "binary_source_equivalence": false
+  },
+  "bc_footprint": {
+    "jar_bytes": 10280518,
+    "groups": {
+      "multi_release": {
+        "classes": 1365,
+        "compressed_bytes": 1444281,
+        "uncompressed_bytes": 3189936
+      },
+      "org/bouncycastle/LICENSE.class": {
+        "classes": 1,
+        "compressed_bytes": 1154,
+        "uncompressed_bytes": 2001
+      },
+      "org/bouncycastle/asn1": {
+        "classes": 474,
+        "compressed_bytes": 489159,
+        "uncompressed_bytes": 1156175
+      },
+      "org/bouncycastle/crypto": {
+        "classes": 1002,
+        "compressed_bytes": 1204528,
+        "uncompressed_bytes": 2526523
+      },
+      "org/bouncycastle/i18n": {
+        "classes": 14,
+        "compressed_bytes": 8528,
+        "uncompressed_bytes": 18127
+      },
+      "org/bouncycastle/internal": {
+        "classes": 25,
+        "compressed_bytes": 18875,
+        "uncompressed_bytes": 41557
+      },
+      "org/bouncycastle/jcajce": {
+        "classes": 2029,
+        "compressed_bytes": 1189091,
+        "uncompressed_bytes": 2771558
+      },
+      "org/bouncycastle/jce": {
+        "classes": 133,
+        "compressed_bytes": 186834,
+        "uncompressed_bytes": 463549
+      },
+      "org/bouncycastle/ldap": {
+        "classes": 1,
+        "compressed_bytes": 867,
+        "uncompressed_bytes": 1501
+      },
+      "org/bouncycastle/math": {
+        "classes": 267,
+        "compressed_bytes": 375744,
+        "uncompressed_bytes": 847833
+      },
+      "org/bouncycastle/pqc": {
+        "classes": 1731,
+        "compressed_bytes": 1634845,
+        "uncompressed_bytes": 3824005
+      },
+      "org/bouncycastle/util": {
+        "classes": 83,
+        "compressed_bytes": 56297,
+        "uncompressed_bytes": 112253
+      },
+      "org/bouncycastle/x509": {
+        "classes": 38,
+        "compressed_bytes": 67284,
+        "uncompressed_bytes": 165861
+      }
+    }
+  },
+  "planning_run": 52152605587,
+  "planning_conclusion": "success"
+}
