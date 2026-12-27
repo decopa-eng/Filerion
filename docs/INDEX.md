@@ -445,3 +445,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SFTP loopback partial qualification and auth correction](quality/SFTP-CANDIDATE-52135530317-PARTIAL.json)
 - [Successful SFTP loopback qualification](quality/SFTP-CANDIDATE-52135790568.json)
 - [Isolated SFTP Android packaging probe](../scripts/probe_sftp_android.py)
+- [SFTP foreground browser coordinator](../app/src/main/java/com/decopa/filerion/core/SftpBrowserSession.kt)
