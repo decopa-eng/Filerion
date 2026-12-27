@@ -4,6 +4,8 @@ import java.io.IOException
 import java.net.InetAddress
 import java.nio.file.Files
 import java.nio.file.Path
+import java.util.UUID
+import java.security.MessageDigest
 import java.security.KeyStore
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -64,7 +66,8 @@ class OkHttpDavProbeTest {
     }
 
     private class Server(context: SSLContext, private val response: String,
-                         private val expectedAuthorization: String? = null) : AutoCloseable {
+                         private val expectedAuthorization: String? = null,
+                         private val fileRequest: Boolean = false) : AutoCloseable {
         private val socket = context.serverSocketFactory.createServerSocket(
             0,1,InetAddress.getByAddress(byteArrayOf(127,0,0,1))) as SSLServerSocket
         private val accepted = AtomicReference<SSLSocket?>()
@@ -88,15 +91,21 @@ class OkHttpDavProbeTest {
                         header.append(byte.toChar())
                     }
                     check(header.endsWith("\r\n\r\n"))
-                    check(header.startsWith("PROPFIND /root/ HTTP/1."))
+                    check(header.startsWith(if (fileRequest) "GET /root/a HTTP/1." else "PROPFIND /root/ HTTP/1."))
                     val fields = header.toString().split("\r\n").drop(1).filter { it.contains(':') }
                         .associate { it.substringBefore(':').lowercase(java.util.Locale.ROOT) to it.substringAfter(':').trim() }
-                    check(fields["depth"] == "1" && fields["accept-encoding"] == "identity")
+                    check(fields["accept-encoding"] == "identity")
                     check(fields["authorization"] == expectedAuthorization && "cookie" !in fields)
-                    val length = requireNotNull(fields["content-length"]).toInt()
-                    val expected = DavPropfindRequest(java.net.URI("https://127.0.0.1/root/")).body()
-                    check(length == expected.size)
-                    check(input.readNBytes(length).contentEquals(expected))
+                    check("range" !in fields && "transfer-encoding" !in fields)
+                    if (fileRequest) {
+                        check("depth" !in fields && (fields["content-length"] == null || fields["content-length"] == "0"))
+                    } else {
+                        check(fields["depth"] == "1")
+                        val length = requireNotNull(fields["content-length"]).toInt()
+                        val expected = DavPropfindRequest(java.net.URI("https://127.0.0.1/root/")).body()
+                        check(length == expected.size)
+                        check(input.readNBytes(length).contentEquals(expected))
+                    }
                     requests.incrementAndGet()
                     peer.outputStream.write(response.toByteArray(Charsets.US_ASCII))
                     peer.outputStream.flush()
@@ -220,5 +229,131 @@ class OkHttpDavProbeTest {
         val endpoint = requireNotNull(HttpsEndpoint.parse("https://nas.example"))
         reject { DavFolderClient(OkHttpDavProbe()).list(endpoint,listOf("root")) }
         reject { DavFolderClient(OkHttpDavProbe()).list(endpoint,listOf("root")) { true } }
+    }
+
+    private fun listing(ep: HttpsEndpoint, size: Int): DavListing =
+        WebDavListing.parse(ep,listOf("root"),xml.replace("<d:getcontentlength>3</d:getcontentlength>",
+            "<d:getcontentlength>$size</d:getcontentlength>").toByteArray())
+
+    private fun fileReply(body: String = "abc", length: Int? = body.length, extra: String = "",
+                          status: String = "200 OK") =
+        "HTTP/1.1 $status\r\n" + (if (length == null) "" else "Content-Length: $length\r\n") +
+        extra + "Connection: close\r\n\r\n" + body
+
+    @Test fun realAuthenticatedGetStagesAndVerifiesMultiBufferFile() {
+        val m = material()
+        val body = "abcdef0123456789".repeat(10000)
+        Server(m.server,fileReply(body),"Basic dXNlcjpwYXNz",fileRequest=true).use { server ->
+            val ep = server.endpoint()
+            val snapshot = listing(ep,body.length)
+            val root = temp.newFolder().toPath()
+            val stager = PrivateCopyStager(root)
+            val id = UUID.randomUUID()
+            val credential = requireNotNull(DavBasicCredential.createForFile(ep,listOf("root","a"),
+                "user".toCharArray(),"pass".toCharArray()))
+            val result = DavFileImporter(OkHttpDavProbe(m.client to m.trust),stager)
+                .stageAuthenticated(ep,listOf("root"),snapshot,snapshot.entries.single(),id,credential)
+            assertEquals(body.length.toLong(),result.evidence.bytes)
+            assertArrayEquals(body.toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
+            val digest = MessageDigest.getInstance("SHA-256").digest(body.toByteArray())
+                .joinToString("") { "%02x".format(it.toInt() and 255) }
+            assertEquals(digest,result.evidence.sha256)
+            assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)
+            assertFalse(Files.exists(root.resolve("$id.published")))
+            server.requireRequest()
+        }
+    }
+
+    @Test fun realGetWithoutDeclaredLengthUsesObservedBound() {
+        val m = material()
+        Server(m.server,fileReply(length=null),fileRequest=true).use { server ->
+            val ep = server.endpoint()
+            val snapshot = listing(ep,3)
+            val stager = PrivateCopyStager(temp.newFolder().toPath())
+            val id = UUID.randomUUID()
+            val result = DavFileImporter(OkHttpDavProbe(m.client to m.trust),stager)
+                .stage(ep,listOf("root"),snapshot,snapshot.entries.single(),id)
+            assertEquals(3L,result.evidence.bytes)
+            assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)
+            server.requireRequest()
+        }
+    }
+
+    @Test fun realGetRejectsRedirectRangeAndInvalidFraming() {
+        val m = material()
+        for (reply in listOf(fileReply(status="302 Found",extra="Location: /other\r\n"),
+            fileReply(status="206 Partial Content",extra="Content-Range: bytes 0-2/8\r\n"),
+            fileReply(extra="Content-Encoding: gzip\r\n"),fileReply(extra="Content-Length: 3\r\n"),
+            fileReply(extra="Transfer-Encoding: chunked\r\n"),fileReply(length=4))) {
+            Server(m.server,reply,fileRequest=true).use { server ->
+                val ep = server.endpoint()
+                val snapshot = listing(ep,3)
+                val root = temp.newFolder().toPath()
+                val stager = PrivateCopyStager(root)
+                val id = UUID.randomUUID()
+                reject { DavFileImporter(OkHttpDavProbe(m.client to m.trust),stager)
+                    .stage(ep,listOf("root"),snapshot,snapshot.entries.single(),id) }
+                assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
+                assertFalse(Files.exists(root.resolve("$id.stage")))
+                server.requireRequest()
+            }
+        }
+    }
+
+    @Test fun realGetTruncatedAndOverlongBodiesNeverVerify() {
+        val m = material()
+        for (reply in listOf(fileReply("ab",length=3),fileReply("abcd",length=null))) {
+            Server(m.server,reply,fileRequest=true).use { server ->
+                val ep = server.endpoint()
+                val snapshot = listing(ep,3)
+                val root = temp.newFolder().toPath()
+                val stager = PrivateCopyStager(root)
+                val id = UUID.randomUUID()
+                reject { DavFileImporter(OkHttpDavProbe(m.client to m.trust),stager)
+                    .stage(ep,listOf("root"),snapshot,snapshot.entries.single(),id) }
+                assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
+                assertTrue(Files.size(root.resolve("$id.stage")) <= 3)
+                assertFalse(Files.exists(root.resolve("$id.published")))
+                server.requireRequest()
+            }
+        }
+    }
+
+    @Test fun realGetUntrustedCertificateDoesNotSendCredential() {
+        val m = material()
+        Server(m.server,fileReply(),"Basic dXNlcjpwYXNz",fileRequest=true).use { server ->
+            val ep = server.endpoint()
+            val snapshot = listing(ep,3)
+            val stager = PrivateCopyStager(temp.newFolder().toPath())
+            val id = UUID.randomUUID()
+            val credential = requireNotNull(DavBasicCredential.createForFile(ep,listOf("root","a"),
+                "user".toCharArray(),"pass".toCharArray()))
+            reject { DavFileImporter(OkHttpDavProbe(),stager)
+                .stageAuthenticated(ep,listOf("root"),snapshot,snapshot.entries.single(),id,credential) }
+            assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
+            assertEquals(0,server.requests.get())
+            assertEquals(0,server.headerBytes.get())
+        }
+    }
+
+    @Test fun realGetZeroLengthAndCooperativeCancellation() {
+        val m = material()
+        Server(m.server,fileReply(""),fileRequest=true).use { server ->
+            val ep = server.endpoint()
+            val snapshot = listing(ep,0)
+            val stager = PrivateCopyStager(temp.newFolder().toPath())
+            val id = UUID.randomUUID()
+            val result = DavFileImporter(OkHttpDavProbe(m.client to m.trust),stager)
+                .stage(ep,listOf("root"),snapshot,snapshot.entries.single(),id)
+            assertEquals(0L,result.evidence.bytes)
+            server.requireRequest()
+        }
+        val ep = requireNotNull(HttpsEndpoint.parse("https://nas.example"))
+        val snapshot = listing(ep,3)
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val id = UUID.randomUUID()
+        reject { DavFileImporter(OkHttpDavProbe(),stager)
+            .stage(ep,listOf("root"),snapshot,snapshot.entries.single(),id,cancelled={true}) }
+        assertNull(stager.checkpoint(id))
     }
 }

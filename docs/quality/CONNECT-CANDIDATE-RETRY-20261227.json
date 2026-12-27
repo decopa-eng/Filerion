@@ -1,0 +1,28 @@
+{
+  "commit": "78e99e1ddc88d5394041006d89dcca52103ae602",
+  "attempt": 1,
+  "records": [
+    {
+      "run_id": 52053269219,
+      "job_id": 160949078816,
+      "conclusion": "failure",
+      "stage": "candidate artifact retrieval",
+      "cause": "HTTP 429",
+      "tests": "not_run"
+    },
+    {
+      "run_id": 52053269230,
+      "job_id": 160949078915,
+      "conclusion": "failure",
+      "stage": "candidate graph resolution",
+      "fixtures": {
+        "passed": 12,
+        "total": 12
+      },
+      "cause": "Multiple existing Gradle/plugin dependencies not found; exact underlying repository cause not established",
+      "packaging": "not_run"
+    }
+  ],
+  "retry_requested": true,
+  "dependency_adoption": false
+}

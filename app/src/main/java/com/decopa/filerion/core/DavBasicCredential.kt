@@ -18,11 +18,19 @@ internal class DavBasicCredential private constructor(
 
     companion object {
         fun create(endpoint: HttpsEndpoint, folder: List<String>,
-                   username: CharArray, password: CharArray): DavBasicCredential? {
+                   username: CharArray, password: CharArray): DavBasicCredential? =
+            createTarget(endpoint,folder,true,username,password)
+
+        fun createForFile(endpoint: HttpsEndpoint, path: List<String>,
+                          username: CharArray, password: CharArray): DavBasicCredential? =
+            createTarget(endpoint,path,false,username,password)
+
+        private fun createTarget(endpoint: HttpsEndpoint, folder: List<String>, collection: Boolean,
+                                 username: CharArray, password: CharArray): DavBasicCredential? {
             if (folder.size > 32 || username.size !in 1..128 || password.size !in 1..512 ||
                 username.any { it.code !in 32..126 || it == ':' } ||
                 password.any { it.code !in 32..126 }) return null
-            val target = endpoint.resource(folder.toList(),true) ?: return null
+            val target = endpoint.resource(folder.toList(),collection) ?: return null
             val bytes = ByteArray(username.size + 1 + password.size)
             for (i in username.indices) bytes[i] = username[i].code.toByte()
             bytes[username.size] = ':'.code.toByte()
