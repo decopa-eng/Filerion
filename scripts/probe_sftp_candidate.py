@@ -3,6 +3,7 @@
 No app dependency, device install, system account change or real credential.
 """
 import base64
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -35,7 +36,7 @@ def main():
     if evidence["conclusion"]!="success" or evidence["observed"]!=3:
         raise ValueError("Missing passive evidence")
     row=next(r for r in evidence["records"] if r["coordinate"]==COORD)
-    with tempfile.TemporaryDirectory(prefix="filerion-sftp-",dir="/tmp") as temp:
+    with tempfile.TemporaryDirectory(prefix="filerion-sftp-",dir="/tmp") as temp, ExitStack() as cleanup:
         folder=Path(temp)
         jar=folder/"jsch.jar"
         pom=fetch(row["origin"]+".pom",folder/"jsch.pom",META,time.monotonic()+60)
@@ -66,11 +67,35 @@ def main():
         print("SFTP_EXACT_MODEL "+json.dumps({"coordinate":COORD,"jar_sha256":sha(binary),
               "pom_sha256":sha(pom),"published_runtime_dependencies":0,
               "license_texts":licenses,"publisher_trust_verified":False}),flush=True)
-        # Use the existing runner OpenSSH installation only; no package installs,
-        # system account modifications, global configuration or non-loopback bind.
+        # Prefer the installed server. If absent, use the distro's authenticated
+        # APT package index and extract the binary privately, never apt install.
+        # No service registration, account changes or global configuration.
+        if shutil.which("sudo") is None:
+            raise ValueError("Disposable runner privilege separation unavailable")
         sshd=Path("/usr/sbin/sshd")
-        if not sshd.is_file() or not Path("/run/sshd").is_dir() or shutil.which("sudo") is None:
-            raise ValueError("Runner has no ready isolated OpenSSH server capability")
+        if not sshd.is_file():
+            packages=folder/"packages"; packages.mkdir()
+            run(["apt-get","download","openssh-server"],cwd=packages,timeout=60)
+            archives=list(packages.glob("openssh-server_*.deb"))
+            if len(archives)!=1 or not 0<archives[0].stat().st_size<=24_000_000:
+                raise ValueError("Unexpected OpenSSH package")
+            package=archives[0]
+            identity=run(["dpkg-deb","-f",str(package),"Package"],capture_output=True,text=True).stdout.strip()
+            if identity!="openssh-server": raise ValueError("Unexpected package identity")
+            version=run(["dpkg-deb","-f",str(package),"Version"],capture_output=True,text=True).stdout.strip()
+            print("SFTP_SERVER_PACKAGE "+json.dumps({"package":identity,"version":version,
+                  "sha256":sha(package.read_bytes()),"installed":False}),flush=True)
+            extracted=folder/"openssh"; extracted.mkdir()
+            run(["dpkg-deb","-x",str(package),str(extracted)])
+            sshd=extracted/"usr/sbin/sshd"
+            if not sshd.is_file() or sshd.is_symlink():
+                raise ValueError("Extracted server unavailable")
+        privilege=Path("/run/sshd")
+        if not privilege.exists():
+            run(["sudo","-n","mkdir","-m","0755",str(privilege)])
+            cleanup.callback(run,["sudo","-n","rmdir",str(privilege)])
+        if not privilege.is_dir() or privilege.is_symlink() or privilege.stat().st_uid!=0:
+            raise ValueError("Unexpected privilege-separation directory")
         user=run(["id","-un"],capture_output=True,text=True).stdout.strip()
         if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_.-]{0,63}",user) or user=="root":
             raise ValueError("Unexpected fixture account")
@@ -97,7 +122,7 @@ def main():
             f"HostKey {host}",f"PidFile {folder/'sshd.pid'}",
             f"AuthorizedKeysFile {authorized}",f"AllowUsers {user}",
             "PermitRootLogin no","PubkeyAuthentication yes","AuthenticationMethods publickey",
-            "PasswordAuthentication no","KbdInteractiveAuthentication no","UsePAM no",
+            "PasswordAuthentication no","KbdInteractiveAuthentication no","UsePAM yes",
             "StrictModes yes","PermitEmptyPasswords no","DisableForwarding yes",
             "PermitTTY no","PermitUserEnvironment no","X11Forwarding no",
             "LoginGraceTime 10","MaxAuthTries 1","MaxSessions 1","MaxStartups 2",
@@ -146,6 +171,10 @@ def main():
                                 raise ValueError("Unexpected fixture process identity")
                             run(["sudo","-n","kill","-TERM",str(pid)],timeout=5)
                         server.wait(timeout=5)
+                # Generated fixture-only paths and diagnostics; never real accounts.
+                log.flush()
+                if (folder/"server.log").stat().st_size:
+                    print((folder/"server.log").read_text(errors="replace")[-4000:],flush=True)
         print("SFTP_CANDIDATE_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],
             "coordinate":COORD,"fixture_checks":2,"scope":"JVM localhost public-key auth",
             "published_runtime_dependencies":0,"android_runtime":"not_run",
