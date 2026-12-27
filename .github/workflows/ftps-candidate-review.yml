@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/probe_ftps_candidate.py'
       - 'docs/quality/probes/FtpsCandidateProbe.java'
+      - 'docs/quality/probes/FtpsReadChannelCandidate.java'
       - '.github/workflows/ftps-candidate-review.yml'
   workflow_dispatch:
 

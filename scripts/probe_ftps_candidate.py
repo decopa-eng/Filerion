@@ -111,13 +111,24 @@ class Server:
                     passive.bind(("127.0.0.1",0))
                     passive.listen(1); passive.settimeout(5)
                     reply(f"229 Entering Extended Passive Mode (|||{passive.getsockname()[1]}|)")
-                elif command=="RETR /payload.txt" and passive is not None:
+                elif command=="MLST /" and binary:
+                    reply("250-Listing")
+                    reply(" type=dir; /")
+                    reply("250 End")
+                elif command=="MLST /payload.txt" and binary:
+                    reply("250-Listing")
+                    reply(f" type=file;size={len(BODY)};modify=20261227123456;unique=fixture; /payload.txt")
+                    reply("250 End")
+                elif command in ("RETR /payload.txt","MLSD /") and passive is not None:
                     reply("150 Opening data")
                     raw,_=passive.accept()
                     raw.settimeout(5)
                     try:
                         with self.data.wrap_socket(raw,server_side=True) as tls:
-                            tls.sendall(BODY)
+                            payload=BODY if command.startswith("RETR ") else (
+                                f"type=file;size={len(BODY)};modify=20261227123456;unique=fixture; payload.txt\r\n"
+                            ).encode("ascii")
+                            tls.sendall(payload)
                             try: tls.unwrap()
                             except (OSError,ssl.SSLError): pass
                     except (OSError,ssl.SSLError):
@@ -126,7 +137,7 @@ class Server:
                     try: reply("226 Complete")
                     except OSError:
                         if self.data is self.control: raise
-                    break
+                    if self.data is not self.control: break
                 else:
                     raise ValueError("Unexpected fixture command")
         except Exception as failure:
@@ -169,10 +180,15 @@ def main():
         java=Path(os.environ["JAVA_HOME_21_X64"])/"bin"
         classes=folder/"classes"; classes.mkdir()
         cp=os.pathsep.join(jars)
-        run([str(java/"javac"),"-cp",cp,"-d",str(classes),str(ROOT/"docs/quality/probes/FtpsCandidateProbe.java")])
+        run([str(java/"javac"),"-cp",cp,"-d",str(classes),str(ROOT/"docs/quality/probes/FtpsReadChannelCandidate.java"),
+            str(ROOT/"docs/quality/probes/FtpsCandidateProbe.java")])
         valid=Server(contexts[0],contexts[0]); invalid=Server(contexts[0],contexts[1])
-        output=run([str(java/"java"),"-cp",str(classes)+os.pathsep+cp,"FtpsCandidateProbe",
-            str(valid.port),str(invalid.port),*certs],timeout=35,capture_output=True,text=True)
+        try:
+            output=run([str(java/"java"),"-cp",str(classes)+os.pathsep+cp,"FtpsCandidateProbe",
+                str(valid.port),str(invalid.port),*certs],timeout=35,capture_output=True,text=True)
+        except subprocess.CalledProcessError as failure:
+            print((failure.stdout or "")[-2000:],(failure.stderr or "")[-3000:],flush=True)
+            raise
         print(output.stdout,flush=True)
         valid.finish(); invalid.finish()
         if output.stdout.splitlines().count("FTPS_FIXTURE_RESULT 2/2")!=1: raise ValueError("Missing fixture result")

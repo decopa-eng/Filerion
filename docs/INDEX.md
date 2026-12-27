@@ -458,3 +458,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [FTPS machine-readable facts](../app/src/main/java/com/decopa/filerion/core/FtpsMachineFacts.kt)
 - [FTPS verified read-only policy](../app/src/main/java/com/decopa/filerion/core/FtpsReadOnly.kt)
 - [614-test FTPS approval build](quality/CONNECT-BUILD-52138378916.json)
+- [Isolated FTPS carrier](../docs/quality/probes/FtpsReadChannelCandidate.java)
+- [FTPS loopback policy bridge](../docs/quality/probes/FtpsLoopbackTransport.kt)
