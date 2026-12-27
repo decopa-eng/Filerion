@@ -535,3 +535,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault device key build evidence](quality/VAULT-BUILD-52168976447.json)
 - [Exclusive vault device records](../app/src/main/java/com/decopa/filerion/core/VaultDeviceRecordStore.kt)
 - [Vault one-use record build evidence](quality/VAULT-BUILD-52170227601.json)
+- [Vault private record publication evidence](quality/VAULT-BUILD-52170624213.json)
