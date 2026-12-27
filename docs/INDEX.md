@@ -422,3 +422,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Explicit local peer socket opening](../app/src/main/java/com/decopa/filerion/core/PeerSocketOpening.kt)
 - [605-test prepared session CI evidence](quality/CONNECT-BUILD-52125480108.json)
 - [Local peer pairing screen](../app/src/main/java/com/decopa/filerion/PeerPairingActivity.kt)
+- [607-test explicit endpoint CI evidence](quality/CONNECT-BUILD-52126258119.json)
