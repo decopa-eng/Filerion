@@ -366,3 +366,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Exact-source candidate retry evidence](quality/CONNECT-FUNCTIONAL-52053269219.json)
 
 - [Android candidate exact-source retry success](quality/CONNECT-ANDROID-52053269230.json)
+
+- [Remote navigation state](../app/src/main/java/com/decopa/filerion/core/DavNavigation.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt)
+- [Connect CI evidence](quality/CONNECT-BUILD-52054814245.json)
+- [Connect CI evidence](quality/CONNECT-FUNCTIONAL-52054814199.json)
+- [Connect CI evidence](quality/CONNECT-ANDROID-52054814179.json)

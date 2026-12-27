@@ -69,6 +69,7 @@ internal class DavFileImporter(private val transport: DavFileTransport,
         check()
         if (parent.size >= 32 || listing.entries.size > 512 || listing.failed !in 0..512 ||
             listing.entries.size + listing.failed > 512 || entry.collection ||
+            listing.entries.any { it.name.length > DestinationNamePolicy.MAX_UTF8_BYTES } ||
             listing.entries.none { it === entry } ||
             listing.entries.count { it.resource == entry.resource } != 1 ||
             listing.entries.count { DestinationNamePolicy.key(it.name) == DestinationNamePolicy.key(entry.name) } != 1) reject()

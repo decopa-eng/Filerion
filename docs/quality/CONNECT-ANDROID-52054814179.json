@@ -1,0 +1,77 @@
+{
+  "run_id": 52054814179,
+  "job_id": 160954033779,
+  "conclusion": "success",
+  "commit": "55045f07b89ebc385f9615887cdb6838c965a755",
+  "raw_apk_bytes": 4890867,
+  "guarded_apk_bytes": 5240294,
+  "raw_permissions": 1,
+  "guarded_permissions": 0,
+  "manual_initialization_compiled": true,
+  "lint": "passed",
+  "device_runtime": "not_run",
+  "dependency_adoption": false,
+  "publisher_trust_verified": false,
+  "planning_run": 52054814203,
+  "planning_conclusion": "success",
+  "fixtures": {
+    "passed": 12,
+    "total": 12
+  },
+  "packages": [
+    {
+      "scope": "raw_candidate",
+      "manifest": {
+        "permissions": [
+          "android.permission.INTERNET"
+        ],
+        "components": [
+          [
+            "activity",
+            "com.decopa.filerion.MainActivity"
+          ],
+          [
+            "provider",
+            "androidx.startup.InitializationProvider"
+          ]
+        ],
+        "application": null,
+        "cleartext": null
+      },
+      "apk_bytes": 4890867,
+      "apk_sha256": "a76f385635ff505b54f650451f6c9537eff6488d98d62b7066d40b1f7224272e",
+      "debug_signature_verified": true
+    },
+    {
+      "scope": "guarded_candidate",
+      "manifest": {
+        "permissions": [],
+        "components": [
+          [
+            "activity",
+            "com.decopa.filerion.MainActivity"
+          ]
+        ],
+        "application": "com.decopa.filerion.ConnectProbeApplication",
+        "cleartext": "false"
+      },
+      "apk_bytes": 5240294,
+      "apk_sha256": "1869faf2c4ef9d1a5fa9f470bb8b1ab0106b0e633ceffaa703a1b0e1d5cea7da",
+      "debug_signature_verified": true
+    }
+  ],
+  "graphs": [
+    {
+      "scope": "raw",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 16
+    },
+    {
+      "scope": "guarded",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 17
+    }
+  ]
+}
