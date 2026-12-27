@@ -58,7 +58,7 @@
     <string name="cancel_read">Geçerli işlemi iptal et</string>
     <string name="read_cancelled">İşlem iptal edildi. Yeniden denemek için yenile veya bir öğe seç.</string>
     <string name="export_copy">Yeni dosyaya kopyala…</string>
-    <string name="export_warning">%1$s kopyalansın mı? Özgün dosya değiştirilmez. Dosya başına en fazla 32 MiB. Kesinti durumunda da kurtarma için özel bir geçici kopya saklanır. Yeni dosyayı Android seçicisinde seç; sağlayıcı adı değiştirebilir.</string>
+    <string name="export_warning">%1$s kopyalansın mı? Özgün dosya değiştirilmez. Dosya başına en fazla 32 MiB. Kesinti durumunda da kurtarma için özel bir geçici kopya saklanır. Android seçicisinde mevcut bir dosya değil, yeni dosya seç; sağlayıcı adı değiştirebilir.</string>
     <string name="export_prepare">Kopyayı hazırla</string>
     <string name="export_loading">Kopya hazırlanıyor veya doğrulanıyor…</string>
     <string name="export_completed">Kopya doğrulandı. FILERION kaynak dosyayı değiştirmedi; özel kurtarma kopyası saklandı.</string>
@@ -107,4 +107,6 @@
     <string name="pane_partial">%1$d görünür / %2$d yüklü · kısmi</string>
     <string name="pane_refresh">Paneli okumak için etkinleştir veya yenile.</string>
     <string name="pane_reading_peer">Diğer panel okunuyor · etkin listeyi kullanmak için iptal et</string>
+    <string name="copy_selected">Seçili dosyayı kopyala…</string>
+    <string name="export_peer_hint">Dosya seçici diğer panelde açılabilir. Hedefi kendin onayla; bu, oraya otomatik yazma izni değildir.</string>
 </resources>

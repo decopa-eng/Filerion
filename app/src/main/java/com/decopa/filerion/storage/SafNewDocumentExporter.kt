@@ -26,13 +26,42 @@ import java.security.MessageDigest
  * arbitrary intents or previously selected URIs. No persisted grants or deletes.
  */
 internal class SafNewDocumentExporter(private val context: Context, private val stager: PrivateCopyStager) {
-    fun createIntent(name: String, mime: String): Intent {
+    /** Best-effort initial picker location, based on a previously observed read tree.
+     * Does not grant or imply write access. Called only on the existing worker. */
+    fun initialDirectory(tree: Uri, folderId: String?, cancellation: CancellationSignal): Uri? {
+        cancellation.throwIfCanceled()
+        return try {
+            val authority = tree.authority ?: return null
+            if (tree.scheme != "content" || !DocumentsContract.isTreeUri(tree)) return null
+            val root = DocumentsContract.getTreeDocumentId(tree)
+            if (root.isBlank() || root.length > 4096 ||
+                tree != DocumentsContract.buildTreeDocumentUri(authority, root)) return null
+            val id = folderId ?: root
+            if (id.isBlank() || id.length > 4096) return null
+            val directory = DocumentsContract.buildDocumentUriUsingTree(tree, id)
+            val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
+            fun readable(uri: Uri) = context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+            if (!readable(tree) || !readable(directory)) return null
+            if (id != root && !DocumentsContract.isChildDocument(context.contentResolver, rootUri, directory))
+                return null
+            cancellation.throwIfCanceled()
+            if (!readable(tree) || !readable(directory)) return null
+            directory
+        } catch (_: RuntimeException) {
+            cancellation.throwIfCanceled()
+            null
+        }
+    }
+
+    fun createIntent(name: String, mime: String, initialDirectory: Uri? = null): Intent {
         require(DestinationNamePolicy.rejection(name) == null)
         require(ExportPolicy.validMime(mime))
         return Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
             addCategory(Intent.CATEGORY_OPENABLE)
             type = mime
             putExtra(Intent.EXTRA_TITLE, name)
+            initialDirectory?.let { putExtra(DocumentsContract.EXTRA_INITIAL_URI, it) }
             flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         }
     }

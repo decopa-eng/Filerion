@@ -271,3 +271,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Pane state local verification](quality/PANES-LOCAL-20261227.json) and [reproducer](quality/probes/PaneHarness.kt)
 - [WP-05 296-test evidence](quality/EXPLORER-BUILD-52038746753.json)
+
+- [Explorer copy UX regression tests](../app/src/test/java/com/decopa/filerion/core/ExplorerCopyUxTest.kt)
+
+- [Copy UX local verification](quality/COPY-UX-LOCAL-20261227.json) and [reproducer](quality/probes/CopyUxHarness.kt)
+- [WP-05 306-test evidence](quality/EXPLORER-BUILD-52039399249.json)

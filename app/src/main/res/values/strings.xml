@@ -58,7 +58,7 @@
     <string name="cancel_read">Cancel current operation</string>
     <string name="read_cancelled">Operation cancelled. Refresh or select an entry to try again.</string>
     <string name="export_copy">Copy to new file…</string>
-    <string name="export_warning">Copy %1$s? The original is not changed. Up to 32 MiB per file. A private staging copy is retained for recovery, including after interruption. Choose the new file in the Android picker; the provider may change its name.</string>
+    <string name="export_warning">Copy %1$s? The original is not changed. Up to 32 MiB per file. A private staging copy is retained for recovery, including after interruption. Choose a new file in the Android picker, not an existing file; the provider may change its name.</string>
     <string name="export_prepare">Prepare copy</string>
     <string name="export_loading">Preparing or verifying copy…</string>
     <string name="export_completed">Copy verified. FILERION did not modify the source; private recovery copy retained.</string>
@@ -107,4 +107,6 @@
     <string name="pane_partial">%1$d visible / %2$d loaded · partial</string>
     <string name="pane_refresh">Activate or refresh to read this pane.</string>
     <string name="pane_reading_peer">Reading other pane · cancel to use active list</string>
+    <string name="copy_selected">Copy selected file…</string>
+    <string name="export_peer_hint">The picker may start in the other pane. Confirm the destination yourself; this is not automatic permission to write there.</string>
 </resources>

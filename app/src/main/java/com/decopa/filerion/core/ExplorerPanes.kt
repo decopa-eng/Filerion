@@ -55,3 +55,13 @@ internal class ExplorerPanes {
 internal data class PaneObservation<T : Any>(val tab: ExplorerTab<T>, val listing: DirectoryResult) {
     fun matches(current: ExplorerTab<T>?): Boolean = tab === current
 }
+
+/** Optional location hint only, never evidence of destination write authority. */
+internal fun <T : Any> peerPickerHint(activeId: Long?, pair: PanePair?,
+                                      current: ExplorerTab<T>?,
+                                      observation: PaneObservation<T>?): ExplorerTab<T>? {
+    if (activeId == null || current == null || pair?.other(activeId) != current.id ||
+        observation == null || !observation.matches(current) ||
+        observation.listing !is DirectoryResult.Entries) return null
+    return current
+}

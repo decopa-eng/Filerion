@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-27",
+  "candidate": "3df9ce69aaf2e9717240a8a582ce363552b818e0",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55",
+    "ExplorerPanes.kt": "c7c4e6ec765640ae17b525573d609031d729d5b8",
+    "ExplorerSelection.kt": "34b1be09917d18cdc3edfd34a8e2e0dc6c4c8660",
+    "ExplorerTabs.kt": "f4ff12efdf294704d9b996e0ca647a0403f82c1a",
+    "FolderTrail.kt": "953cdba1a488a0dbbd62906040477c9fe5c50983"
+  },
+  "harness": "docs/quality/probes/CopyUxHarness.kt",
+  "harness_git_blob_sha": "acdce5418920e57b1d2570cfc9b626ea2e14c782",
+  "command": "kotlinc ExplorerSelection.kt ExplorerPanes.kt ExplorerTabs.kt FolderTrail.kt DirectoryListing.kt CopyUxHarness.kt -include-runtime -d copy-ux.jar && java -jar copy-ux.jar",
+  "assertions": 6130,
+  "failed": 0,
+  "stdout": "LOCAL_COPY_UX_ASSERTIONS 6130 passed",
+  "limitations": [
+    "Five exact Git-blob-verified production core sources; EntryOrder enum-only test stub",
+    "No Android picker/URI grant, UI, keyboard or actual provider behavior tested",
+    "Custom host smoke harness, not canonical Android/JUnit execution"
+  ]
+}

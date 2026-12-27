@@ -52,7 +52,7 @@ def main():
                 for file in results:
                     root=ET.parse(file).getroot()
                     for k in totals: totals[k]+=int(root.attrib.get(k,"0"))
-                if totals["tests"]!=306 or any(totals[k] for k in ("failures","errors","skipped")):
+                if totals["tests"]!=314 or any(totals[k] for k in ("failures","errors","skipped")):
                     raise ValueError("Missing or failing Foundation tests")
                 print("FOUNDATION_UNIT_TESTS "+json.dumps(totals),flush=True)
         apks=list((proj/"app/build/outputs/apk/debug").glob("*.apk"))

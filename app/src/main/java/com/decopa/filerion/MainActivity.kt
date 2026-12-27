@@ -38,6 +38,9 @@ import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.ExplorerPanes
 import com.decopa.filerion.core.PanePair
 import com.decopa.filerion.core.PaneObservation
+import com.decopa.filerion.core.ExplorerTab
+import com.decopa.filerion.core.peerPickerHint
+import android.view.KeyEvent
 import android.widget.HorizontalScrollView
 import android.widget.ScrollView
 import com.decopa.filerion.core.FolderSelection
@@ -471,28 +474,41 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
+    private fun copyHint(): ExplorerTab<Uri>? {
+        val pair = panePair()
+        val id = tabs.active?.id
+        val peer = id?.let { pair?.other(it) }
+        return peerPickerHint(id, pair, tabs.tabs.firstOrNull { it.id == peer }, passiveResult)
+    }
+
     private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
             tree == null || !ExportPolicy.eligible(entry, snapshot)) return
+        val hint = copyHint()
+        val warning = getString(R.string.export_warning, DisplayLabel.safe(entry.displayName)) +
+            if (hint == null) "" else "\n\n" + getString(R.string.export_peer_hint)
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.export_copy)
-            .setMessage(getString(R.string.export_warning, DisplayLabel.safe(entry.displayName)))
+            .setMessage(warning)
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot) }
+            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot, hint) }
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
     }
 
-    private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+    private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                            proposedHint: ExplorerTab<Uri>?) {
         val selected = tree ?: return
         val authority = selected.authority ?: return
         val mime = entry.mimeType ?: return
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
             !ExportPolicy.eligible(entry, snapshot)) return
         val selectedTrail = trail
+        val hint = proposedHint?.takeIf { it === copyHint() }
+        selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -508,7 +524,12 @@ class MainActivity : Activity() {
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = SafCopyImporter(applicationContext, stager).stage(selected,
                         selectedTrail.currentId, entry, snapshot, UUID.randomUUID(), ExportPolicy.MAX_BYTES, cancellation, observer)
-                    val request = SafNewDocumentExporter(applicationContext, stager).createIntent(entry.displayName, mime)
+                    val exporter = SafNewDocumentExporter(applicationContext, stager)
+                    val initial = hint?.let {
+                        exporter.initialDirectory(it.root, it.trail.currentId, cancellation)
+                    }
+                    cancellation.throwIfCanceled()
+                    val request = exporter.createIntent(entry.displayName, mime, initial)
                     PendingExport(receipt, authority, entry.documentId, mime) to request
                 } catch (_: Exception) {
                     null
@@ -850,6 +871,26 @@ class MainActivity : Activity() {
         load()
     }
 
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        // No global clipboard interception or destructive shortcuts.
+        if (active && !loading && !pickerOpen && !exportSession.busy &&
+            propertiesDialog == null && event.repeatCount == 0 && event.hasNoModifiers()) {
+            if (keyCode == KeyEvent.KEYCODE_F6) {
+                val peer = tabs.active?.id?.let { panePair()?.other(it) }
+                if (peer != null) { switchTab(peer); return true }
+            }
+            if (keyCode == KeyEvent.KEYCODE_ESCAPE && currentFocus !is EditText) {
+                val listing = result
+                if (listing is DirectoryResult.Entries && selection.active(listing)) {
+                    selection.end()
+                    render()
+                    return true
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
     @SuppressLint("GestureBackNavigation")
     @Suppress("DEPRECATION")
     override fun onBackPressed() {
@@ -1039,11 +1080,16 @@ class MainActivity : Activity() {
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             }
             val entryAdapter = EntryAdapter(emptyList(), listing)
+            var copyButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
             fun validSelection() = validListing() && selection.active(listing)
             fun refreshSelection() {
                 selectionStatus.text = getString(R.string.selection_count, selection.count)
+                copyButton?.isEnabled = validSelection() &&
+                    selection.singleVisible(entryAdapter.visible(), listing)?.let {
+                        ExportPolicy.eligible(it, listing)
+                    } == true
                 entryAdapter.notifyDataSetChanged()
             }
             val list = ListView(this).apply {
@@ -1071,6 +1117,7 @@ class MainActivity : Activity() {
                 if (result !== listing) return
                 val visible = EntryView.select(listing.entries, filter, order)
                 entryAdapter.replace(visible)
+                if (selecting) refreshSelection()
                 statusView.text = if (recoveryLoading) {
                     getString(R.string.recovery_loading)
                 } else if (exportLoading) {
@@ -1162,6 +1209,13 @@ class MainActivity : Activity() {
                 selectionActions.addView(button(R.string.clear_selection, canSelect) {
                     if (validSelection() && selection.clear(listing)) refreshSelection()
                 })
+                copyButton = button(R.string.copy_selected, false) {
+                    if (validSelection()) {
+                        selection.singleVisible(entryAdapter.visible(), listing)?.let {
+                            if (ExportPolicy.eligible(it, listing)) confirmCopy(it, listing)
+                        }
+                    }
+                }.also { selectionActions.addView(it) }
                 column.addView(HorizontalScrollView(this).apply { addView(selectionActions) })
                 refreshSelection()
             }
@@ -1266,6 +1320,7 @@ class MainActivity : Activity() {
             val selected = selection.contains(entry, listing)
             row.setBackgroundColor(if (selected) Color.rgb(36, 87, 167) else Color.TRANSPARENT)
             row.isActivated = selected
+            row.isSelected = selected
             (row.getChildAt(0) as TextView).text = if (selection.active(listing))
                 getString(if (selected) R.string.selection_row_checked else R.string.selection_row_unchecked, label)
             else label

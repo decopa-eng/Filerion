@@ -52,6 +52,14 @@ internal class ExplorerSelection {
         return ids
     }
 
+    /** Only a single selected object that is still visible may enter the copy flow. */
+    fun singleVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): DirectoryEntry? {
+        if (selected.size != 1) return null
+        val ids = visibleIds(visible, listing) ?: return null
+        val id = selected.single()
+        return if (id in ids) observed[id] else null
+    }
+
     /** Replace selection with exactly the currently visible, observed objects. */
     fun selectVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): Boolean {
         val ids = visibleIds(visible, listing) ?: return false
