@@ -15,22 +15,27 @@ import javax.crypto.spec.GCMParameterSpec
  */
 internal object VaultKeyWrap {
     internal enum class Purpose(val wire: Byte) { DEVICE(1), RECOVERY(2) }
-    internal data class Context(val vault: UUID, val generation: Long, val purpose: Purpose) {
+    internal data class Context(val vault: UUID, val generation: Long, val purpose: Purpose,
+                                val binding: UUID) {
         init { require(generation > 0) }
     }
 
-    private const val VERSION: Byte = 1
+    private const val VERSION: Byte = 2
     private const val KEY_BYTES = 32
     private const val IV_BYTES = 12
     private const val TAG_BYTES = 16
-    private const val SIZE = 1 + IV_BYTES + KEY_BYTES + TAG_BYTES
+    internal const val SIZE = 1 + IV_BYTES + KEY_BYTES + TAG_BYTES
+
+    internal fun hasShape(envelope: ByteArray): Boolean =
+        envelope.size == SIZE && envelope[0] == VERSION
 
     private fun aad(context: Context): ByteArray =
-        ByteBuffer.allocate(4 + 1 + 1 + 16 + 8)
+        ByteBuffer.allocate(4 + 1 + 1 + 16 + 8 + 16)
             .putInt(0x464C5256) // FLRV, domain separation for key wrapping
             .put(VERSION).put(context.purpose.wire)
             .putLong(context.vault.mostSignificantBits).putLong(context.vault.leastSignificantBits)
-            .putLong(context.generation).array()
+            .putLong(context.generation)
+            .putLong(context.binding.mostSignificantBits).putLong(context.binding.leastSignificantBits).array()
 
     private fun rejected() = GeneralSecurityException("Vault key wrap rejected")
 
@@ -57,7 +62,7 @@ internal object VaultKeyWrap {
     /** Returns the authenticated key only after tag verification, or throws.
      * The returned array is caller-owned; there is no implicit persistence. */
     fun unwrap(wrappingKey: SecretKey, context: Context, envelope: ByteArray): ByteArray {
-        if (wrappingKey.algorithm != "AES" || envelope.size != SIZE || envelope[0] != VERSION)
+        if (wrappingKey.algorithm != "AES" || !hasShape(envelope))
             throw rejected()
         // Work from a single bounded snapshot rather than retaining caller storage.
         val snapshot = envelope.copyOf()

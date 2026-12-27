@@ -532,3 +532,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault and data protection execution](project/VAULT-EXECUTION.md)
 - [SMB UI retry evidence](quality/SMB-ANDROID-LAN-52167506093.json)
 - [Vault wrapping build evidence](quality/VAULT-BUILD-52168223436.json)
+- [Vault device key build evidence](quality/VAULT-BUILD-52168976447.json)

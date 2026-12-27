@@ -9,7 +9,7 @@ import org.junit.Test
 
 class VaultKeyWrapTest {
     private fun key() = SecretKeySpec(ByteArray(32).also { SecureRandom().nextBytes(it) }, "AES")
-    private val context = VaultKeyWrap.Context(UUID.randomUUID(), 1, VaultKeyWrap.Purpose.DEVICE)
+    private val context = VaultKeyWrap.Context(UUID.randomUUID(), 1, VaultKeyWrap.Purpose.DEVICE, UUID.randomUUID())
 
     @Test fun authenticatedRewrapAndRecovery() {
         val device = key()
@@ -52,6 +52,7 @@ class VaultKeyWrapTest {
         rejected { VaultKeyWrap.unwrap(key(), context, envelope) }
         rejected { VaultKeyWrap.unwrap(device, context.copy(vault = UUID.randomUUID()), envelope) }
         rejected { VaultKeyWrap.unwrap(device, context.copy(generation = 2), envelope) }
+        rejected { VaultKeyWrap.unwrap(device, context.copy(binding = UUID.randomUUID()), envelope) }
         rejected { VaultKeyWrap.unwrap(device, context.copy(purpose = VaultKeyWrap.Purpose.RECOVERY), envelope) }
         rejected { VaultKeyWrap.wrap(device, context, ByteArray(31)) }
         rejected { VaultKeyWrap.unwrap(device, context, envelope.copyOf(envelope.size - 1)) }
