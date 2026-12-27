@@ -414,15 +414,21 @@ class PeerTlsTransportTest {
         val receiver = PeerTransferSession.prepareReceive(serverStore,identity(m.serverKeys,"server"),
             m.clientPin,session,scope,target)
         val port = java.util.concurrent.CompletableFuture<Int>()
+        val announcementClosed = AtomicBoolean(false)
         val pool = executor()
         try {
             val received = pool.submit<PrivateStageReceipt?> {
-                receiver.executeAccept(java.net.InetSocketAddress(loopback,0),loopback) {
+                receiver.executeAccept(java.net.InetSocketAddress(loopback,0),loopback,
+                    advertise={ bound ->
+                        assertTrue(bound > 0)
+                        AutoCloseable { assertTrue(announcementClosed.compareAndSet(false,true)) }
+                    }) {
                     port.complete(it)
                 }
             }
             assertNull(sender.executeConnect(java.net.InetSocketAddress(loopback,port.get(5,TimeUnit.SECONDS)),loopback))
             val retained = requireNotNull(received.get(15,TimeUnit.SECONDS))
+            assertTrue(announcementClosed.get())
             assertEquals(receipt.evidence,retained.evidence)
             assertEquals(retained,target.revalidate(retained.operationId))
             try { sender.execute { fail("Replay opened socket"); error("unreachable") }; fail("Replay accepted") }
@@ -521,16 +527,21 @@ class PeerTlsTransportTest {
 
     @Test fun cancelledOneShotListenerClosesBoundPort() {
         val stop = AtomicBoolean(false)
+        val announcementClosed = AtomicBoolean(false)
         var port = 0
         try {
             PeerSocketOpening.accept(SSLContext.getDefault(),java.net.InetSocketAddress(loopback,0),
-                loopback,stop::get) { selected ->
+                loopback,stop::get,advertise={ bound ->
+                    assertTrue(bound > 0)
+                    AutoCloseable { assertTrue(announcementClosed.compareAndSet(false,true)) }
+                }) { selected ->
                 port = selected
                 stop.set(true)
             }
             fail("Cancelled accept succeeded")
         } catch (_: StagedCopy.Cancelled) {}
         assertTrue(port > 0)
+        assertTrue(announcementClosed.get())
         java.net.ServerSocket().use { probe ->
             probe.bind(java.net.InetSocketAddress(loopback,port))
             assertTrue(probe.isBound)
