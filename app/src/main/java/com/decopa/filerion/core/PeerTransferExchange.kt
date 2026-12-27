@@ -129,9 +129,10 @@ internal object PeerTransferExchange {
             val offer = readFrame(input,deadline::stopped)
             if (offer.kind != PeerTransferFrame.Kind.OFFER) throw IOException("Expected peer offer")
             val receipt = consent.receive(offer.session,offer.scope,channelFingerprint,stager,deadline::stopped) { consume ->
-                writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.READY),deadline::stopped)
-                consume({ Body(input,offer.scope.bytes,deadline::stopped) },deadline::stopped)
-                expect(input,offer,PeerTransferFrame.Kind.BODY_END,deadline::stopped)
+                fun pending() = deadline.stopped() || !consent.isActive()
+                writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.READY),::pending)
+                consume({ Body(input,offer.scope.bytes,::pending) },::pending)
+                expect(input,offer,PeerTransferFrame.Kind.BODY_END,::pending)
             }
             writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.PRIVATE_VERIFIED),deadline::stopped)
             return receipt

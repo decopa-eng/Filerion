@@ -64,6 +64,9 @@ internal class PeerReceiveConsent private constructor(
         return true
     }
 
+    /** For the trusted claimed exchange's control and body I/O only. */
+    @Synchronized internal fun isActive(): Boolean = claimed && live()
+
     @Synchronized private fun stopped(): Boolean = !live()
 
     /**

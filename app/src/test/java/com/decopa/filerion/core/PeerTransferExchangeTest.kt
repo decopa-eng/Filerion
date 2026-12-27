@@ -163,6 +163,42 @@ class PeerTransferExchangeTest {
         assertTrue(token.all { it == 0.toByte() })
     }
 
+    @Test fun consentExpiryBeforeReadyDoesNotAdvertiseReadiness() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        var reads = 0
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,offer.scope,peer) {
+            if (++reads >= 3) PeerReadGrant.LIFETIME_NANOS else 0L
+        })
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.receive(consent,peer,workspace(),
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertEquals(0,output.size())
+    }
+
+    @Test fun revocationWhileReadingEndFramePreventsAcknowledgement() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val consent = approve(offer)
+        val bytes = frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
+            frame(offer,PeerTransferFrame.Kind.BODY_END)
+        val input = object : ByteArrayInputStream(bytes) {
+            override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+                val readingEnd = available() <= PeerTransferFrame.SIZE
+                val result = super.read(buffer,offset,length)
+                if (readingEnd) consent.close()
+                return result
+            }
+        }
+        val output = ByteArrayOutputStream()
+        denied { PeerTransferExchange.receive(consent,peer,workspace(),input,output) }
+        assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())
+    }
+
     @Test fun lostAcknowledgementDoesNotEraseVerifiedReceiverStage() {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
