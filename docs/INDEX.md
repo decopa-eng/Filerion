@@ -443,3 +443,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated read-only JSch channel candidate](../docs/quality/probes/JschReadChannelCandidate.java)
 - [612-test SFTP policy build](quality/CONNECT-BUILD-52134831984.json)
 - [SFTP loopback partial qualification and auth correction](quality/SFTP-CANDIDATE-52135530317-PARTIAL.json)
+- [Successful SFTP loopback qualification](quality/SFTP-CANDIDATE-52135790568.json)
+- [Isolated SFTP Android packaging probe](../scripts/probe_sftp_android.py)
