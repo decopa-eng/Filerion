@@ -14,7 +14,8 @@ import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Isolated, loopback-only SMBJ transport candidate. Not an admitted provider.
+/** Isolated numeric private-IPv4 SMBJ transport candidate. Not an admitted provider.
+ * Loopback fixture retained; LAN port 445 only, no DNS or proxy.
  * Bounds Direct TCP frames BEFORE allocation. Plaintext only for negotiation
  * and session setup; once sealed, exact-session encrypted transforms only.
  * Before forwarding sealed frames, independently inspect their authenticated
@@ -38,7 +39,8 @@ final class SmbEncryptedTransportCandidate
         this(port,cancelled,new SmbReadScopeCandidate("Documents",""));
     }
     SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled,SmbReadScopeCandidate scope) {
-        if((port!=445 && port<1024) || port>65535) throw new IllegalArgumentException("Fixture port");
+        if(scope==null || (port!=445 && (!scope.loopback() || port<1024)) || port>65535)
+            throw new IllegalArgumentException("SMB port");
         this.port=port;
         this.scope=java.util.Objects.requireNonNull(scope);
         this.cancelled=java.util.Objects.requireNonNull(cancelled);
@@ -236,14 +238,15 @@ final class SmbEncryptedTransportCandidate
             check();
         }
         @Override public void connect(InetSocketAddress target) throws IOException {
-            if(!started.compareAndSet(false,true) || closed.get() || target.getPort()!=port ||
-                !"127.0.0.1".equals(target.getHostString())) { abort(); throw denied(); }
+            if(!started.compareAndSet(false,true) || closed.get() || !scope.matches(target,port)) {
+                abort(); throw denied();
+            }
             try {
                 owner=Thread.currentThread(); startedAt=System.nanoTime();
                 check();
                 watchdog=new Thread(this::watch,"filerion-smb-candidate-watchdog");
                 watchdog.setDaemon(true); watchdog.start();
-                raw.connect(new InetSocketAddress(InetAddress.getByAddress(new byte[]{127,0,0,1}),port),IO_MS);
+                raw.connect(new InetSocketAddress(scope.address(),port),IO_MS);
                 raw.setSoTimeout(IO_MS); check();
                 reader=new Thread(this::receive,"filerion-smb-candidate-reader");
                 reader.setDaemon(true); reader.start();

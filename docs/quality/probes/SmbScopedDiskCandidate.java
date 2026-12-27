@@ -18,7 +18,7 @@ final class SmbScopedDiskCandidate {
         if(!(connected instanceof DiskShare) ||
             connected.getTreeConnect().getSession()!=session ||
             connected.getTreeConnect().isDfsShare() ||
-            !"127.0.0.1".equals(connected.getSmbPath().getHostname()) ||
+            !scope.host().equals(connected.getSmbPath().getHostname()) ||
             !scope.share().equals(connected.getSmbPath().getShareName()) ||
             (connected.getSmbPath().getPath()!=null && !connected.getSmbPath().getPath().isEmpty()))
             throw new IOException("SMB tree rejected");

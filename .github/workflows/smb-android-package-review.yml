@@ -7,6 +7,9 @@ on:
       - 'scripts/probe_smb_android_package.py'
       - 'docs/quality/SMB-NOTICE-INVENTORY-BC187.json'
       - 'docs/quality/probes/SmbLoopbackTransport.kt'
+      - 'docs/quality/probes/SmbLanTransport.kt'
+      - 'docs/quality/probes/SmbCandidateActivity.kt'
+      - 'docs/quality/probes/smb-candidate-*.xml'
       - 'docs/quality/probes/SmbEncryptedTransportCandidate.java'
       - 'docs/quality/probes/SmbReadScopeCandidate.java'
       - 'docs/quality/probes/SmbScopedDiskCandidate.java'
@@ -44,8 +47,13 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Measure temporary zero-permission SMB APK before and after R8
-        run: python3 -B scripts/probe_smb_android_package.py
+      - name: Package isolated LAN UI or explicit manual R8 measurement
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            python3 -B scripts/probe_smb_android_package.py
+          else
+            python3 -B scripts/probe_smb_android_package.py --lan-ui
+          fi
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

@@ -216,9 +216,38 @@ public final class SmbTransportGateProbe {
         System.out.println("SMB_GATE silent_socket_cancellation passed");
     }
 
+    private static void lanScope() throws Exception {
+        for(String host:new String[]{"10.1.2.3","172.16.1.2","172.31.255.1","192.168.1.10"}) {
+            if(!SmbReadScopeCandidate.lanHost(host)) throw new AssertionError("Private address rejected");
+        }
+        for(String host:new String[]{"127.0.0.1","127.0.0.2","169.254.1.1","172.15.1.2",
+            "172.32.1.2","8.8.8.8","192.168.1.0","192.168.1.255","192.168.01.10","host.local","::1"}) {
+            if(SmbReadScopeCandidate.lanHost(host)) throw new AssertionError("Unapproved address");
+        }
+        var scope=new SmbReadScopeCandidate("192.168.1.10","Documents","files");
+        if(!scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.10",445),445) ||
+            scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.11",445),445) ||
+            scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.10",1445),445))
+            throw new AssertionError("Target binding");
+        byte[] name="\\\\192.168.1.10\\Documents".getBytes(java.nio.charset.StandardCharsets.UTF_16LE);
+        byte[] request=java.util.Arrays.copyOf(treeRequest("Documents"),72+name.length);
+        ByteBuffer.wrap(request).order(ByteOrder.LITTLE_ENDIAN).putShort(70,(short)name.length);
+        System.arraycopy(name,0,request,72,name.length);
+        scope.verify(request,false); scope.verify(treeReply(),true);
+        scope.verify(create("files\\payload.txt",false),false);
+        var wrong=new SmbReadScopeCandidate("192.168.1.11","Documents","files");
+        denied(()->wrong.verify(request,false));
+        try {
+            new SmbEncryptedTransportCandidate(1445,()->false,
+                new SmbReadScopeCandidate("192.168.1.10","Documents",""));
+            throw new AssertionError("Unexpected LAN port");
+        } catch(IllegalArgumentException expected) {}
+        System.out.println("SMB_GATE exact_private_ipv4_and_unc passed");
+    }
+
     public static void main(String[] args) throws Exception {
         if(args.length!=0) throw new AssertionError("Unexpected arguments");
-        admission(); bounds(); cryptographicGate(); cancellation(); scopedCreate();
-        System.out.println("SMB_GATE_RESULT 5/5");
+        admission(); bounds(); cryptographicGate(); cancellation(); scopedCreate(); lanScope();
+        System.out.println("SMB_GATE_RESULT 6/6");
     }
 }

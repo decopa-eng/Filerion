@@ -12,11 +12,13 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Isolated compile candidate, exact loopback:445 only. No LAN or app entry.
+/** Isolated one-operation candidate, exact approved numeric host:445 only.
+ * Loopback factory retained for prior compile fixtures.
  * Explicit fixture credentials, one-shot per open; no default trust, no
  * production enrollment or credential persistence. */
 internal class SmbLoopbackTransport private constructor(
-    val approvedSpec: SmbConnectionSpec,private val supplied: CharArray
+    val approvedSpec: SmbConnectionSpec,private val supplied: CharArray,
+    private val permitted: ()->Boolean
 ): SmbReadTransport,AutoCloseable {
     companion object {
         fun create(spec: SmbConnectionSpec,password: CharArray): SmbLoopbackTransport? {
@@ -25,11 +27,21 @@ internal class SmbLoopbackTransport private constructor(
                     password.size !in 1..1024 || password.any { it.code !in 33..126 }) return null
                 // Enforce the stricter carrier's literal root and share policy.
                 SmbReadScopeCandidate(spec.share,spec.root.joinToString("\\"))
-                return SmbLoopbackTransport(spec,password.copyOf())
+                return SmbLoopbackTransport(spec,password.copyOf(),{ true })
             } catch(_: Exception) { return null }
             finally { password.fill('\u0000') }
         }
-        private fun rejected(): Nothing=throw IOException("SMB loopback candidate rejected")
+        /** Used only by the isolated LAN UI with explicit foreground approval. */
+        fun createLan(spec:SmbConnectionSpec,password:CharArray,permitted:()->Boolean):SmbLoopbackTransport? {
+            try {
+                if(!permitted() || !SmbReadScopeCandidate.lanHost(spec.host) || spec.port!=445 ||
+                    password.size !in 1..1024 || password.any { it.code !in 33..126 }) return null
+                SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
+                return SmbLoopbackTransport(spec,password.copyOf(),permitted)
+            } catch(_:Exception) { return null }
+            finally { password.fill('\u0000') }
+        }
+        private fun rejected(): Nothing=throw IOException("SMB candidate rejected")
         private fun fileId(value: Long): String=java.lang.Long.toUnsignedString(value,16).padStart(16,'0')
         private fun kind(flags: Long)=if(flags and 0x10L!=0L) SmbNodeKind.DIRECTORY else SmbNodeKind.FILE
         private fun attrs(entry: DiskEntry): SmbAttributes {
@@ -51,30 +63,33 @@ internal class SmbLoopbackTransport private constructor(
             if(spec!==approvedSpec || !claimed.compareAndSet(false,true)) rejected()
             supplied.copyOf().also { supplied.fill('\u0000') }
         }
-        val scope=SmbReadScopeCandidate(spec.share,spec.root.joinToString("\\"))
-        val factory=SmbEncryptedTransportCandidate(spec.port,{ cancelled() },scope)
+        fun stopped()=cancelled() || Thread.currentThread().isInterrupted || !permitted()
+        val scope=SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
+        val factory=SmbEncryptedTransportCandidate(spec.port,{ stopped() },scope)
         var client: SMBClient?=null
         var connection: Connection?=null
         var session: Session?=null
         var share: Share?=null
         try {
-            if(cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if(stopped()) throw StagedCopy.Cancelled()
             val openedClient=SMBClient(factory.config()); client=openedClient
             val connected=openedClient.connect(spec.host,spec.port); connection=connected
             val auth=AuthenticationContext(spec.username,secret,spec.domain)
             val authenticated=try { connected.authenticate(auth) }
                 finally { auth.password.fill('\u0000'); secret.fill('\u0000') }
             session=authenticated
+            if(stopped()) throw StagedCopy.Cancelled()
             factory.seal(authenticated)
             val tree=authenticated.connectShare(spec.share); share=tree
             val disk=SmbScopedDiskCandidate(authenticated,tree,scope)
-            return Channel(spec,openedClient,connected,authenticated,tree,disk,factory,cancelled)
+            if(stopped()) throw StagedCopy.Cancelled()
+            return Channel(spec,openedClient,connected,authenticated,tree,disk,factory,::stopped)
         } catch(_: Exception) {
             // Failed admission: close the raw transport first, no additional commands.
             runCatching { factory.closeOwnedTransport() }
             runCatching { connection?.close(true) }
             runCatching { client?.close() }
-            if(cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if(stopped()) throw StagedCopy.Cancelled()
             rejected()
         } finally { secret.fill('\u0000') }
     }

@@ -1,0 +1,14 @@
+    <string name="smb_candidate_title">SMB3 (izole aday)</string>
+    <string name="smb_candidate_notice">Salt okunur özel IPv4, port 445. SMB3.1.1 şifrelemesi zorunlu. NTLMv2 bağımsız sunucu kimliği doğrulaması sağlamaz. Yalnızca güvenilen ağda, sunucuda sınırlandırılmış özel bir hesap kullanın. Kerberos, DNS ve şifresiz dosya trafiğine geçiş yok. Dosyalar özel kurtarma alanında kalır.</string>
+    <string name="smb_candidate_origin">smb://192.168.1.10</string>
+    <string name="smb_candidate_share">Paylaşım adı</string>
+    <string name="smb_candidate_domain">Etki alanı veya çalışma grubu (isteğe bağlı)</string>
+    <string name="smb_candidate_account">SMB hesabı</string>
+    <string name="smb_candidate_confirm">Sunucu IP adresini, paylaşımı, hesabı ve kök dizini onaylayın. NTLMv2 kimlik doğrulaması şifreli dosya trafiğinden önce gerçekleşir; bağımsız sunucu kimliği doğrulaması sağlamaz. Yalnızca güvenilen sunucu ve ağla devam edin.</string>
+    <string name="smb_candidate_password">SMB parolası</string>
+    <string name="smb_candidate_password_notice">Bu işlem için sınırlandırılmış hesabın parolasını girin. Yalnızca boşluk dışındaki yazdırılabilir ASCII karakterleri. Kaydedilmez. Yönetici veya başka yerde kullanılan parola girmeyin.</string>
+    <string name="smb_candidate_failed">SMB işlemi başarısız. Onaylanan adresi, paylaşımı, hesabı ve zorunlu SMB3.1.1 şifrelemesini kontrol edin. Otomatik tekrar yok.</string>
+    <string name="smb_candidate_up">Üst dizin</string>
+    <string name="smb_candidate_skipped">Dışlanan kayıtlar: %1$d</string>
+    <string name="smb_candidate_read">%1$s (%2$s bayt) için doğrulanmış özel kopya hazırlansın mı?</string>
+    <string name="smb_candidate_disconnect">SMB oturumunu kapat</string>

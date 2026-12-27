@@ -514,3 +514,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [BC 1.87 Android and graph evidence](quality/SMB-ANDROID-COMPILE-52155716024.json)
 - [SMB Android package/R8 measurement](../scripts/probe_smb_android_package.py)
 - [SMB unshrunk package evidence and R8 failure](quality/SMB-ANDROID-PACKAGE-52156851199-PARTIAL.json)
+- [Successful SMB R8 measurement](quality/SMB-ANDROID-PACKAGE-52158141207.json)
+- [NTLM-only actual SMB server](quality/SMB-SERVER-52158141156.json)
+- [NTLM-only transport gate](quality/SMB-TRANSPORT-GATE-52158141128.json)
+- [NTLM-only Android graph and compile](quality/SMB-ANDROID-COMPILE-52158141117.json)
+- [Isolated SMB LAN browser](quality/probes/SmbCandidateActivity.kt)

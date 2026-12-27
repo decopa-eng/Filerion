@@ -1,0 +1,14 @@
+    <string name="smb_candidate_title">SMB3 (isolated candidate)</string>
+    <string name="smb_candidate_notice">Read-only private IPv4, port 445. SMB3.1.1 encryption required. NTLMv2 does not independently verify server identity. Use only a trusted network and a dedicated server-restricted account. No Kerberos, DNS or plaintext file-traffic fallback. Private recovery only.</string>
+    <string name="smb_candidate_origin">smb://192.168.1.10</string>
+    <string name="smb_candidate_share">Share name</string>
+    <string name="smb_candidate_domain">Domain or workgroup (optional)</string>
+    <string name="smb_candidate_account">SMB account</string>
+    <string name="smb_candidate_confirm">Confirm the exact server IP, share, account and root. NTLMv2 authentication occurs before encrypted file traffic; it does not establish independent server identity. Continue only with a trusted server and network.</string>
+    <string name="smb_candidate_password">SMB password</string>
+    <string name="smb_candidate_password_notice">Enter the password of the restricted account for this operation. Printable non-space ASCII only. Not saved. Do not use an administrator or reused password.</string>
+    <string name="smb_candidate_failed">SMB operation failed. Check the approved address, share, account and mandatory SMB3.1.1 encryption. No automatic retry.</string>
+    <string name="smb_candidate_up">Parent directory</string>
+    <string name="smb_candidate_skipped">Excluded entries: %1$d</string>
+    <string name="smb_candidate_read">Prepare a verified private copy of %1$s (%2$s bytes)?</string>
+    <string name="smb_candidate_disconnect">Close SMB session</string>

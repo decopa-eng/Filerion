@@ -11,17 +11,50 @@ import java.util.Locale;
 final class SmbReadScopeCandidate {
     static final long READ_ACCESS=0x81L;
     static final long NO_FOLLOW=0x00200000L;
-    private final String share,root,unc;
+    private final String host,share,root,unc;
+    private final java.net.InetAddress address;
     private boolean attempted,pending,failed;
     private long message,tree;
-    SmbReadScopeCandidate(String share,String root) {
-        if(!component(share) || share.length()>80 || share.indexOf('$')>=0 ||
+    SmbReadScopeCandidate(String share,String root) { this("127.0.0.1",share,root); }
+    SmbReadScopeCandidate(String host,String share,String root) {
+        address=numericAddress(host);
+        if(address==null || !component(share) || share.length()>80 || share.indexOf('$')>=0 ||
             java.util.Set.of("IPC","PRINT","ADMIN").contains(share.toUpperCase(Locale.ROOT)) ||
             !literal(root)) throw new IllegalArgumentException("Invalid fixture scope");
-        this.share=share; this.root=root;
-        unc="\\\\127.0.0.1\\"+share;
+        this.host=host; this.share=share; this.root=root;
+        unc="\\\\"+host+"\\"+share;
     }
+    String host(){return host;}
     String share(){return share;}
+    java.net.InetAddress address(){return address;}
+    boolean loopback(){return address.isLoopbackAddress();}
+    static java.net.InetAddress numericAddress(String host) {
+        if(host==null || host.length()<7 || host.length()>15) return null;
+        String[] parts=host.split("\\.",-1);
+        if(parts.length!=4) return null;
+        byte[] raw=new byte[4];
+        for(int i=0;i<4;i++) {
+            String part=parts[i];
+            if(!part.matches("0|[1-9][0-9]{0,2}")) return null;
+            int n=Integer.parseInt(part);
+            if(n>255) return null;
+            raw[i]=(byte)n;
+        }
+        int first=raw[0]&255,second=raw[1]&255,last=raw[3]&255;
+        boolean privateV4=first==10 || (first==172 && second>=16 && second<=31) ||
+            (first==192 && second==168);
+        if(!"127.0.0.1".equals(host) && (!privateV4 || last==0 || last==255)) return null;
+        try { return java.net.InetAddress.getByAddress(raw); }
+        catch(java.net.UnknownHostException impossible) { return null; }
+    }
+    static boolean lanHost(String host) {
+        var a=numericAddress(host);
+        return a!=null && !a.isLoopbackAddress();
+    }
+    boolean matches(java.net.InetSocketAddress target,int port) {
+        return target!=null && target.getPort()==port && host.equals(target.getHostString()) &&
+            (target.isUnresolved() || address.equals(target.getAddress()));
+    }
     static boolean component(String s) {
         if(s==null || s.isEmpty() || s.length()>255 || s.equals(".") || s.equals("..") ||
             s.endsWith(".") || s.endsWith(" ") || s.startsWith(" ") ||

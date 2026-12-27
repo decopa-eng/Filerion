@@ -39,10 +39,10 @@ def main():
         result=run([str(java/"java"),"-cp",str(classes)+os.pathsep+cp,"SmbTransportGateProbe"],
                    capture_output=True,text=True)
         print(result.stdout,flush=True)
-        if result.stdout.splitlines().count("SMB_GATE_RESULT 5/5")!=1:
+        if result.stdout.splitlines().count("SMB_GATE_RESULT 6/6")!=1:
             raise ValueError("Missing exact gate fixture result")
         print("SMB_TRANSPORT_GATE_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],
-            "fixture_checks":5,"jar_sha256":hashes,"scope":"synthetic frame gate, authenticated plaintext and silent TCP cancellation",
+            "fixture_checks":6,"jar_sha256":hashes,"scope":"synthetic frame gate, authenticated plaintext and silent TCP cancellation",
             "actual_smb_session":"not_run","cryptographic_validation":"synthetic_aes128_gcm_only",
             "publisher_trust_verified":False,"effective_graph_resolved":False,
             "dependency_adoption":False}),flush=True)

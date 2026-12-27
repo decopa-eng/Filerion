@@ -3,6 +3,7 @@
 No install, user entry, upload, release or runtime qualification.
 """
 import json
+import sys
 import hashlib
 import os
 import re
@@ -30,6 +31,10 @@ def main():
     if (os.environ.get("GITHUB_REPOSITORY"),os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT"))!=("decopa-eng/Filerion","refs/heads/main","github-hosted"):
         raise SystemExit("Designated disposable public runner only")
+    global PKG
+    if sys.argv[1:] not in ([],["--lan-ui"]): raise SystemExit("Unexpected arguments")
+    lan_ui=sys.argv[1:]==["--lan-ui"]
+    if lan_ui: PKG="com.decopa.filerion.smbtest"
     records=candidate_rows()
     profile=json.loads((ROOT/"docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p=profile["candidate_profiles"][0]
@@ -61,6 +66,30 @@ def main():
         manifest=ET.parse(app/"src/main/AndroidManifest.xml").getroot()
         if any(x.tag.startswith("uses-permission") for x in manifest):
             raise ValueError("Baseline permission drift")
+        candidate_permissions=["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"] if lan_ui else []
+        if lan_ui:
+            shutil.copy2(PROBES/"SmbLanTransport.kt",src/"SmbLanTransport.kt")
+            shutil.copy2(PROBES/"SmbCandidateActivity.kt",src.parent/"SmbCandidateActivity.kt")
+            manifest_path=app/"src/main/AndroidManifest.xml"
+            original_manifest=manifest_path.read_text()
+            marker='    <activity android:name=".ConnectActivity" android:exported="false"/>'
+            if original_manifest.count(marker)!=1: raise ValueError("Connect entry drift")
+            permission_xml="".join(f'    <uses-permission android:name="{name}"/>\n' for name in candidate_permissions)
+            manifest_path.write_text(original_manifest.replace("    <application ",permission_xml+"    <application ",1)
+                .replace(marker,marker+'\n        <activity android:name=".SmbCandidateActivity" android:exported="false"/>',1))
+            connect=src.parent/"ConnectActivity.kt"
+            content=connect.read_text()
+            anchor="        val origin = field(R.string.connect_origin,"
+            if content.count(anchor)!=1: raise ValueError("Connect form drift")
+            connect.write_text(content.replace(anchor,
+                '        button(root,R.string.smb_candidate_title,!preparing) {\n'
+                '            startActivity(Intent(this,SmbCandidateActivity::class.java))\n        }\n'+anchor,1))
+            for locale in ("values","values-tr"):
+                path=app/"src/main/res"/locale/"strings.xml"
+                content=path.read_text()
+                extra=(PROBES/("smb-candidate-"+locale+".xml")).read_text()
+                if content.count("</resources>")!=1: raise ValueError("String resource drift")
+                path.write_text(content.replace("</resources>",extra+"\n</resources>"))
         java=os.environ["JAVA_HOME_21_X64"]
         env={**os.environ,"JAVA_HOME":java,"PATH":java+"/bin:"+os.environ["PATH"],
              "GRADLE_USER_HOME":str(work/"gradle-home")}
@@ -160,14 +189,17 @@ def main():
                 "Lcom/hierynomus/security/bc/BCSecurityProvider;",
                 "Lorg/bouncycastle/crypto/digests/MD4Digest;",
                 "Lorg/bouncycastle/crypto/modes/GCMBlockCipher;"}
+        if lan_ui: needed.update({"Lcom/decopa/filerion/core/SmbLanTransport;","Lcom/decopa/filerion/SmbCandidateActivity;"})
         bt=sdk/"build-tools/36.0.0"
         def inspect(label):
             apks=list((app/"build/outputs/apk/debug").glob("*.apk"))
             if len(apks)!=1: raise ValueError("APK count")
             apk=apks[0]
             badging=run([str(bt/"aapt"),"dump","badging",str(apk)],capture_output=True,text=True,timeout=30).stdout
+            permissions=[re.search(r"name='([^']+)'",line).group(1) for line in badging.splitlines()
+                         if line.startswith("uses-permission")]
             if (f"package: name='{PKG}'" not in badging or "sdkVersion:'29'" not in badging or
-                any(line.startswith("uses-permission") for line in badging.splitlines())):
+                sorted(permissions)!=sorted(candidate_permissions)):
                 raise ValueError("APK identity/permission drift")
             tree=run([str(bt/"aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],capture_output=True,text=True,timeout=30).stdout
             if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',tree):
@@ -175,8 +207,9 @@ def main():
             if re.search(r'(?m)^\s*E: (provider|service|receiver|activity-alias)\b',tree):
                 raise ValueError("Unexpected component")
             names=re.findall(r'(?m)^\s*A: android:name(?:\([^)]*\))?="(com\.decopa\.filerion\.[^"]+Activity)"',tree)
-            if sorted(names)!=sorted("com.decopa.filerion."+n for n in
-                ("MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity")):
+            activities=["MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity"]
+            if lan_ui: activities.append("SmbCandidateActivity")
+            if sorted(names)!=sorted("com.decopa.filerion."+n for n in activities):
                 raise ValueError("Activity inventory drift")
             run([str(bt/"apksigner"),"verify",str(apk)],timeout=30)
             found=set(); definitions=0; dex_bytes=0
@@ -204,14 +237,18 @@ def main():
             result={"commit":os.environ["GITHUB_SHA"],"variant":label,"package":PKG,
                 "jar_sha256":jar_hashes,"apk_bytes":apk.stat().st_size,"apk_sha256":sha(apk.read_bytes()),
                 "dex_bytes":dex_bytes,"dex_definitions":definitions,"required_definitions":sorted(found),
-                "permissions":0,"packaged_notices":len(expected),"debug_signature_verified":True,
+                "permissions":len(permissions),"permission_names":permissions,"packaged_notices":len(expected),"debug_signature_verified":True,
                 "android_runtime":"not_run","dependency_adoption":False,"distribution_clearance":False}
             print("SMB_ANDROID_PACKAGE_VARIANT "+json.dumps(result),flush=True)
             return result
         build.write_text(base)
         run(cmd+[":app:assembleDebug"],env=env)
         run(cmd+[":app:lintDebug"],env=env)
-        unshrunk=inspect("unshrunk")
+        unshrunk=inspect("lan_ui_unshrunk" if lan_ui else "unshrunk")
+        if lan_ui:
+            print("SMB_ANDROID_LAN_RESULT "+json.dumps({**unshrunk,"lint":"passed",
+                "r8":"not_attempted","actual_lan_runtime":"not_run"}),flush=True)
+            return
         # Same debug signing/manifest/resources; change only minification.
         shutil.rmtree(app/"build/outputs/apk/debug")
         build.write_text(base+'\nconfigure<com.android.build.api.dsl.ApplicationExtension> {\n'
