@@ -359,3 +359,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Android packaging success](quality/CONNECT-ANDROID-52052464762.json), [host retest](quality/CONNECT-FUNCTIONAL-52052464716.json), [production retest](quality/CONNECT-BUILD-52052464699.json)
 - [Explicit Basic credential contract](../app/src/main/java/com/decopa/filerion/core/DavBasicCredential.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavBasicCredentialTest.kt)
+
+- [455-test production evidence](quality/CONNECT-BUILD-52053269262.json) and [candidate retry record](quality/CONNECT-CANDIDATE-RETRY-20261227.json)
+- [Scoped remote file importer](../app/src/main/java/com/decopa/filerion/core/DavFileImporter.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavFileImporterTest.kt)
+
+- [Exact-source candidate retry evidence](quality/CONNECT-FUNCTIONAL-52053269219.json)

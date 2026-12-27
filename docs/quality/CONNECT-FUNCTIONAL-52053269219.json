@@ -1,0 +1,18 @@
+{
+  "run_id": 52053269219,
+  "run_attempt": 2,
+  "job_id": 160950632809,
+  "conclusion": "success",
+  "commit": "78e99e1ddc88d5394041006d89dcca52103ae602",
+  "tests": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "JVM loopback fixture only",
+  "dependency_adoption": false,
+  "android_runtime": "not_run",
+  "publisher_trust_verified": false,
+  "previous_attempt_record": "docs/quality/CONNECT-CANDIDATE-RETRY-20261227.json"
+}
