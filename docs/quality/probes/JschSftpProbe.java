@@ -70,6 +70,11 @@ public final class JschSftpProbe {
             root.matches("/[A-Za-z0-9_./-]+"),"Fixture boundary");
         byte[] digest=Base64.getDecoder().decode(args[2]);
         require(digest.length==32,"Invalid fixture fingerprint");
+        require(JschReadChannelCandidate.lanEndpoint("192.168.1.2",
+            InetAddress.getByAddress(new byte[]{(byte)192,(byte)168,1,2}),22),"LAN address rejected");
+        require(!JschReadChannelCandidate.lanEndpoint("127.0.0.1",loopback(),22),"Loopback admitted to LAN");
+        require(!JschReadChannelCandidate.lanEndpoint("8.8.8.8",
+            InetAddress.getByAddress(new byte[]{8,8,8,8}),22),"Public address admitted");
         JSch client=new JSch();
         try {
             client.addIdentity(args[4]);

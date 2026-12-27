@@ -1,0 +1,14 @@
+    <string name="sftp_candidate_title">SFTP (isolated candidate)</string>
+    <string name="sftp_candidate_notice">Read-only local IPv4, ECDSA P-256 SSH key and strict KEX. Use a server-restricted read-only account. Each operation selects a key again; received files remain in private recovery. No password login or public network.</string>
+    <string name="sftp_candidate_origin">sftp://192.168.1.10:22</string>
+    <string name="sftp_candidate_account">SSH account</string>
+    <string name="sftp_candidate_pin">Independently verified SHA256 fingerprint</string>
+    <string name="sftp_candidate_confirm">Confirm this exact host, account, root and independently verified key fingerprint. No trust on first use.</string>
+    <string name="sftp_candidate_key">Select your SSH private key document</string>
+    <string name="sftp_candidate_phrase">Key passphrase (optional)</string>
+    <string name="sftp_candidate_phrase_notice">Enter the existing key passphrase if required. Do not remove key encryption. Used for this operation only.</string>
+    <string name="sftp_candidate_failed">SFTP operation failed. Check the approved server, key, permissions and supported algorithms. No automatic retry.</string>
+    <string name="sftp_candidate_up">Parent directory</string>
+    <string name="sftp_candidate_skipped">Excluded entries: %1$d</string>
+    <string name="sftp_candidate_read">Prepare a verified private copy of %1$s (%2$s bytes)?</string>
+    <string name="sftp_candidate_disconnect">Close SFTP session</string>

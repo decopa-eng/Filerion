@@ -69,7 +69,7 @@ final class JschReadChannelCandidate implements AutoCloseable {
         void entry(String name, SftpATTRS attributes) throws IOException;
     }
 
-    private final Socket socket = new Socket();
+    private final Socket socket = new Socket(java.net.Proxy.NO_PROXY);
     private final AtomicBoolean stopped = new AtomicBoolean(false);
     private final AtomicBoolean closed = new AtomicBoolean(false);
     private final AtomicBoolean socketClaimed = new AtomicBoolean(false);
@@ -116,6 +116,29 @@ final class JschReadChannelCandidate implements AutoCloseable {
         if (!"127.0.0.1".equals(host) || !host.equals(resolved.getHostAddress()) ||
             port<1024 || port>65535 || !user.matches("[A-Za-z_][A-Za-z0-9_.-]{0,63}"))
             throw new IOException("SFTP fixture endpoint rejected");
+        return openApproved(client,user,host,resolved,port,pin,cancelled);
+    }
+
+    /** Explicit private IPv4 route only; no DNS or public endpoint. */
+    static boolean lanEndpoint(String host, InetAddress address, int port) {
+        byte[] bytes=address.getAddress();
+        if (bytes.length!=4 || !host.equals(address.getHostAddress()) || port<1 || port>65535)
+            return false;
+        int a=bytes[0]&255, b=bytes[1]&255;
+        return a==10 || (a==172 && b>=16 && b<=31) ||
+            (a==192 && b==168) || (a==169 && b==254);
+    }
+
+    static JschReadChannelCandidate openLan(JSch client, String user, String host, InetAddress resolved,
+                                            int port, Pin pin, BooleanSupplier cancelled) throws IOException {
+        if (!lanEndpoint(host,resolved,port) || !user.matches("[A-Za-z0-9_.@-]{1,128}"))
+            throw new IOException("SFTP LAN endpoint rejected");
+        return openApproved(client,user,host,resolved,port,pin,cancelled);
+    }
+
+    private static JschReadChannelCandidate openApproved(JSch client, String user, String host,
+                                         InetAddress resolved, int port, Pin pin,
+                                         BooleanSupplier cancelled) throws IOException {
         JschReadChannelCandidate result = new JschReadChannelCandidate(cancelled);
         try {
             result.check();

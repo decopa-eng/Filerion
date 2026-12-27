@@ -6,6 +6,10 @@ on:
     paths:
       - 'scripts/probe_sftp_android.py'
       - 'docs/quality/probes/JschLoopbackTransport.kt'
+      - 'docs/quality/probes/JschLanTransport.kt'
+      - 'docs/quality/probes/JschReadChannelCandidate.java'
+      - 'docs/quality/probes/SftpCandidateActivity.kt'
+      - 'docs/quality/probes/sftp-candidate-*.xml'
       - '.github/workflows/sftp-android-review.yml'
   workflow_dispatch:
 

@@ -1,0 +1,14 @@
+    <string name="sftp_candidate_title">SFTP (izole aday)</string>
+    <string name="sftp_candidate_notice">Salt okunur yerel IPv4, ECDSA P-256 SSH anahtarı ve strict KEX. Sunucuda sınırlandırılmış salt okunur hesap kullanın. Her işlemde anahtar yeniden seçilir; alınan dosyalar özel kurtarma alanında kalır. Parolalı oturum veya genel ağ yok.</string>
+    <string name="sftp_candidate_origin">sftp://192.168.1.10:22</string>
+    <string name="sftp_candidate_account">SSH hesabı</string>
+    <string name="sftp_candidate_pin">Bağımsız doğrulanmış SHA256 parmak izi</string>
+    <string name="sftp_candidate_confirm">Tam olarak bu sunucuyu, hesabı, kök dizini ve bağımsız doğrulanmış anahtar parmak izini onaylayın. İlk bağlantıda otomatik güven yok.</string>
+    <string name="sftp_candidate_key">SSH özel anahtar belgenizi seçin</string>
+    <string name="sftp_candidate_phrase">Anahtar parolası (isteğe bağlı)</string>
+    <string name="sftp_candidate_phrase_notice">Gerekiyorsa mevcut anahtar parolasını girin. Anahtar şifrelemesini kaldırmayın. Yalnızca bu işlem için kullanılır.</string>
+    <string name="sftp_candidate_failed">SFTP işlemi başarısız. Onaylanan sunucuyu, anahtarı, izinleri ve desteklenen algoritmaları kontrol edin. Otomatik tekrar yok.</string>
+    <string name="sftp_candidate_up">Üst dizin</string>
+    <string name="sftp_candidate_skipped">Dışlanan kayıtlar: %1$d</string>
+    <string name="sftp_candidate_read">%1$s (%2$s bayt) için doğrulanmış özel kopya hazırlansın mı?</string>
+    <string name="sftp_candidate_disconnect">SFTP oturumunu kapat</string>
