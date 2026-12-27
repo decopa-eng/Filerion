@@ -305,7 +305,7 @@ class PrivateCopyStager(private val directory: Path,
             if (fingerprint.length != 64 || fingerprint.any { it !in '0'..'9' && it !in 'a'..'f' }) {
                 throw IOException("Invalid target identity")
             }
-            quota.admit(directory, 0)
+            quota.admitExternalPublication(directory, directory.resolve("$id.checkpoint"))
             verifyRetained(id, receipt.evidence, cancelled)
             target.checkEmpty()
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()

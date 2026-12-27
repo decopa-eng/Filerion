@@ -236,3 +236,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Transfer-rate regression tests](../app/src/test/java/com/decopa/filerion/core/TransferRateTest.kt)
 
 - [WP-04 243-test evidence](quality/UNIVERSALFS-BUILD-52035037804.json)
+
+- [WP-04 software closure review](project/WP04-SOFTWARE-REVIEW.md)
+
+- [WP-04 249-test evidence](quality/UNIVERSALFS-BUILD-52035401241.json)

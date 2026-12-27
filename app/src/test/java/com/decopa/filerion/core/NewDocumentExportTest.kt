@@ -59,6 +59,28 @@ class NewDocumentExportTest {
             PrivateCopyStager(root).checkpoint(id))
     }
 
+    @Test fun exportCanCompleteAtOriginalStageAdmissionBoundary() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root, workspaceBytes = 515, workspaceEntries = 3)
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity)
+        assertEquals(receipt.evidence, stager.exportNewDocument(receipt, target).evidence)
+        assertEquals(1, target.opens)
+        assertEquals(CopyPhase.COMMITTED, stager.checkpoint(id)?.progress?.phase)
+        assertArrayEquals("abc".toByteArray(), target.bytes)
+    }
+
+    @Test fun insufficientJournalHeadroomStopsBeforeExternalEffect() {
+        val root = temporary.newFolder().toPath()
+        val original = PrivateCopyStager(root)
+        val receipt = original.stage(id, ::source, 3)
+        val limited = PrivateCopyStager(root, workspaceBytes = 514)
+        val target = Target(identity)
+        expectIo { limited.exportNewDocument(receipt, target) }
+        assertEquals(0, target.opens)
+        assertEquals(CopyPhase.VERIFIED, limited.checkpoint(id)?.progress?.phase)
+    }
+
     @Test fun nonemptyTargetNeverOpened() {
         val stager = PrivateCopyStager(temporary.newFolder().toPath())
         val receipt = stager.stage(id, ::source, 3)

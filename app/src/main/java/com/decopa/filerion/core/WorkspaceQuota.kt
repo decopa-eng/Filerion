@@ -16,7 +16,20 @@ import java.nio.file.attribute.BasicFileAttributes
 internal class WorkspaceQuota(private val maxBytes: Long, private val maxEntries: Int) {
     init { require(maxBytes >= 0 && maxEntries in 3..4096) }
 
-    fun admit(directory: Path, payloadBytes: Long) {
+    fun admit(directory: Path, payloadBytes: Long) =
+        admitPeak(directory, payloadBytes, extraEntries = 3, journalBytes = 512)
+
+    /** No new payload. Reserve one temp entry and up to 512 bytes total for
+     * the growing v3 checkpoint plus its atomic replacement, without double
+     * charging the existing canonical checkpoint. */
+    fun admitExternalPublication(directory: Path, checkpoint: Path) {
+        require(checkpoint.parent == directory)
+        val attrs = Files.readAttributes(checkpoint, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+        if (!attrs.isRegularFile || attrs.size() !in 1L..256L) throw IOException("Invalid existing checkpoint")
+        admitPeak(directory, 0, extraEntries = 1, journalBytes = 512 - attrs.size())
+    }
+
+    private fun admitPeak(directory: Path, payloadBytes: Long, extraEntries: Int, journalBytes: Long) {
         require(payloadBytes >= 0)
         var remaining = maxBytes
         var entries = 0
@@ -27,7 +40,7 @@ internal class WorkspaceQuota(private val maxBytes: Long, private val maxEntries
         try {
             Files.newDirectoryStream(directory).use { files ->
                 for (path in files) {
-                    if (++entries > maxEntries - 3) throw IOException("Private workspace entry budget exceeded")
+                    if (++entries > maxEntries - extraEntries) throw IOException("Private workspace entry budget exceeded")
                     val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
                     if (!attrs.isRegularFile) throw IOException("Unrecognized private workspace entry")
                     charge(attrs.size())
@@ -36,9 +49,9 @@ internal class WorkspaceQuota(private val maxBytes: Long, private val maxEntries
         } catch (e: DirectoryIteratorException) {
             throw IOException("Private workspace enumeration failed", e)
         }
-        // The checkpoint format is bounded to 256 bytes; account for both old
-        // and temporary records at peak, without overflow in payload + overhead.
-        charge(512)
+        // Count the existing files above, then reserve the required peak journal
+        // overhead. No overflow-prone sum of payload and overhead.
+        charge(journalBytes)
         charge(payloadBytes)
     }
 }

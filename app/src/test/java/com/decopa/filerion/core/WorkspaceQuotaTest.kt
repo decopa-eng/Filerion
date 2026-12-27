@@ -75,6 +75,24 @@ class WorkspaceQuotaTest {
         expectIo { WorkspaceQuota(1024, 8).admit(root, 0) }
     }
 
+    @Test fun externalPublicationReservesOnlyOneJournalTemp() {
+        val root = temporary.newFolder().toPath()
+        Files.write(root.resolve("existing.stage"), ByteArray(100))
+        val journal = Files.write(root.resolve("existing.checkpoint"), ByteArray(128))
+        WorkspaceQuota(612, 3).admitExternalPublication(root, journal)
+        expectIo { WorkspaceQuota(611, 3).admitExternalPublication(root, journal) }
+        expectIo { WorkspaceQuota(612, 3).admit(root, 0) }
+        Files.createFile(root.resolve("extra"))
+        expectIo { WorkspaceQuota(612, 3).admitExternalPublication(root, journal) }
+    }
+
+    @Test fun externalPublicationStillRejectsUnrecognizedEntries() {
+        val root = temporary.newFolder().toPath()
+        val journal = Files.write(root.resolve("existing.checkpoint"), ByteArray(128))
+        Files.createDirectory(root.resolve("nested"))
+        expectIo { WorkspaceQuota(1024, 8).admitExternalPublication(root, journal) }
+    }
+
     @Test fun reentrantStageAndRecoveryCannotMutateActiveOperation() {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)
