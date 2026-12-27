@@ -34,3 +34,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-27: eighteenth reviewed workflow sftp-android-review.yml, same public-main read-only standard Ubuntu guard; max 20 minutes, exact public checkout, temporary Android packaging only, hash-pinned local JSch JAR, no new runtime permissions, install, device, release, upload or production dependency. No duplicate JVM fixture or app unit-suite run for packaging-only change.
 
 2026-12-27: nineteenth reviewed workflow ftps-candidate-review.yml, same public-main/read-only standard Ubuntu guard, seven-minute limit, temporary generated TLS certificates and loopback FTP server only, exact Commons Net artifact and new Commons IO observation, bounded two focused fixture checks, no external endpoint, installs, upload or product dependency.
+
+2026-12-27: twentieth reviewed workflow ftps-android-review.yml, same public-main/read-only standard Ubuntu guard, twenty-minute limit. Exact hash-pinned two local JARs, temporary APK, no runtime network permissions, install, device, release, upload, production dependency or repeat of host suite.

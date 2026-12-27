@@ -461,3 +461,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated FTPS carrier](../docs/quality/probes/FtpsReadChannelCandidate.java)
 - [FTPS loopback policy bridge](../docs/quality/probes/FtpsLoopbackTransport.kt)
 - [616-test FTPS read policy build](quality/CONNECT-BUILD-52139204288.json)
+- [Bounded FTPS carrier loopback evidence](quality/FTPS-CANDIDATE-52139929322.json)
+- [Isolated FTPS Android packaging](../scripts/probe_ftps_android.py)
