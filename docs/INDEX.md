@@ -327,3 +327,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [HTTPS fixture compilation failure and correction](quality/CONNECT-BUILD-52046821931-FAILURE.json)
 
 - [HTTPS map type correction probe](quality/probes/HttpsMapTypeProbe.kt)
+
+- [Offline WebDAV listing parser](../app/src/main/java/com/decopa/filerion/core/WebDavListing.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/WebDavListingTest.kt)
+
+- [Connect 418-test and TLS evidence](quality/CONNECT-BUILD-52047317055.json)
