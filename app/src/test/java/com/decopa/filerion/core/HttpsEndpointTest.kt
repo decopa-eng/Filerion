@@ -92,6 +92,7 @@ class HttpsEndpointTest {
         val approved = requireNotNull(spec())
         assertEquals("nas.example",approved.host)
         assertEquals(22,approved.port)
+        assertEquals("a",requireNotNull(spec(origin="sftp://a")).host)
         assertEquals("/files/örnek.txt",approved.resource(listOf("örnek.txt"),false))
         assertNull(approved.resource(listOf(".."),false))
         assertNull(approved.resource(listOf("a/b"),false))

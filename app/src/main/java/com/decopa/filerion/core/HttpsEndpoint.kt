@@ -20,7 +20,7 @@ internal class HttpsEndpoint private constructor(val host: String, val port: Int
 
         /** Shared conservative origin grammar for explicitly selected protocols. */
         internal fun parseAuthority(value: String, scheme: String, defaultPort: Int): Pair<String,Int>? {
-            if (value.length !in 9..512 || value.any { it.code !in 33..126 }) return null
+            if (value.length !in (scheme.length+4)..512 || value.any { it.code !in 33..126 }) return null
             val uri = try { URI(value) } catch (_: URISyntaxException) { return null }
             if (!uri.scheme.equals(scheme, ignoreCase = true) || uri.isOpaque ||
                 uri.rawUserInfo != null || uri.rawQuery != null || uri.rawFragment != null ||

@@ -24,3 +24,5 @@ RUN-043 evidence recorded; the new metadata-only vendor comparison adds a tenth 
 2026-12-27: add fourteenth reviewed workflow connect-functional-review.yml; standard public Ubuntu/main, contents read, 15-minute timeout, temporary host-only test classpath with pinned and hash-checked JARs, no app dependency or manifest mutation, no artifact uploads. Loopback test code only; no OS network isolation claim. Candidate not adopted.
 
 2026-12-27: add fifteenth reviewed workflow connect-android-review.yml, static public Ubuntu/main guard, contents read, 20-minute cap, temporary candidate packaging and lint, no installation, upload or production adoption. Verify dependency graph and raw/guarded permissions; actual CI pending.
+
+2026-12-27: sixteenth reviewed workflow remote-provider-passive.yml, static standard public Ubuntu/main guard, contents read, seven-minute timeout, exact public checkout, no external action or upload. One bounded passive POM/JAR inventory and OSV batch for three remote-provider candidates. No candidate execution. Actual run 52132974410 passed; planning 52132974420 rejected missing allowlist entry, now corrected without relaxing guard.

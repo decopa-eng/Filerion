@@ -27,7 +27,7 @@ internal class SftpConnectionSpec private constructor(
                    independentlyVerifiedFingerprint: String): SftpConnectionSpec? {
             val (host,port) = HttpsEndpoint.parseAuthority(origin,"sftp",22) ?: return null
             if (!userPattern.matches(username) || folder.length !in 1..8192 ||
-                !folder.startsWith('/')) return null
+                !folder.startsWith('/') || folder.toByteArray(Charsets.UTF_8).size > 8192) return null
             val relative = folder.removePrefix("/").removeSuffix("/")
             if (folder != "/" && relative.isEmpty()) return null
             val root = if (relative.isEmpty()) emptyList() else relative.split('/')

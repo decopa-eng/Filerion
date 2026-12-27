@@ -29,7 +29,7 @@ internal object PeerDiscovery {
 
     fun supported(): Boolean =
         Build.VERSION.SDK_INT >= 37 ||
-            (Build.VERSION.SDK_INT >= 34 && SdkExtensions.getExtensionVersion(33) >= 22)
+            (Build.VERSION.SDK_INT >= 34 && SdkExtensions.getExtensionVersion(Build.VERSION_CODES.TIRAMISU) >= 22)
 
     private fun manager(context: Context): NsdManager {
         if (!supported() || !LocalNetworkAccess.granted(context))

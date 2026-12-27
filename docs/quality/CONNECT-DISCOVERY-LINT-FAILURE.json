@@ -1,0 +1,36 @@
+{
+  "runs": [
+    {
+      "commit": "0ca9393e786f5e78e642f7816fb05279e86a63a0",
+      "run_id": 52132064921,
+      "job_id": 161201056711,
+      "conclusion": "failure",
+      "unit_tests": {
+        "tests": 609,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_task": "lintDebug",
+      "finding": "WrongConstant: SdkExtensions.getExtensionVersion(33) requires named VERSION_CODES constant",
+      "apk_qualification": "not_passed"
+    },
+    {
+      "commit": "da3a9e7a271dee0b7e20ad6b73a4dff75325d107",
+      "run_id": 52132301862,
+      "job_id": 161202510576,
+      "conclusion": "failure",
+      "unit_tests": {
+        "tests": 609,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_task": "lintDebug",
+      "finding": "WrongConstant: SdkExtensions.getExtensionVersion(33) requires named VERSION_CODES constant",
+      "apk_qualification": "not_passed"
+    }
+  ],
+  "correction": "Use Build.VERSION_CODES.TIRAMISU; no lint suppression or SDK downgrade.",
+  "correction_qualification": "pending"
+}
