@@ -407,3 +407,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [578-test compile failure and correction](quality/CONNECT-BUILD-52095035373-FAILURE.json)
 - [Earlier 580-test compilation failure](quality/CONNECT-BUILD-52095329819-FAILURE.json)
 - [Bounded peer certificate enrollment contract](../app/src/main/java/com/decopa/filerion/core/PeerCertificateEnrollment.kt)
+- [580-test corrected TLS authorization CI evidence](quality/CONNECT-BUILD-52095582071.json)
