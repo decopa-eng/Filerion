@@ -36,6 +36,7 @@ class PlatformDavTransportTest {
         private val failure = java.util.concurrent.atomic.AtomicReference<Throwable?>()
         private val finished = java.util.concurrent.CountDownLatch(1)
         val requests = AtomicInteger()
+        val headerBytes = AtomicInteger()
         val port = listener.localPort
         private val thread = Thread({
             try {
@@ -48,6 +49,7 @@ class PlatformDavTransportTest {
                     while (header.size() < 8192 && !header.toString(StandardCharsets.US_ASCII.name()).endsWith("\r\n\r\n")) {
                         val value = input.read()
                         if (value < 0) throw EOFException("Request ended")
+                        headerBytes.incrementAndGet()
                         header.write(value)
                     }
                     val text = header.toString(StandardCharsets.US_ASCII.name())
@@ -88,6 +90,7 @@ class PlatformDavTransportTest {
         fun noRequest() {
             check(finished.await(7,TimeUnit.SECONDS)) { "TLS fixture did not finish" }
             assertEquals(0,requests.get())
+            assertEquals(0,headerBytes.get())
         }
         fun diagnostic(): String {
             finished.await(7,TimeUnit.SECONDS)
@@ -336,6 +339,94 @@ class PlatformDavTransportTest {
                 } catch (_: IOException) {}
                 assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
                 server.requireRequest()
+            }
+        }
+    }
+
+    @Test fun malformedDirectRequestUrisRejectedBeforeIo() {
+        val transport = PlatformDavTransport()
+        var checks = 0
+        val cancelled = { checks++; true }
+        val invalidFiles = listOf("https://127.0.0.1/root/", "https://127.0.0.1/",
+            "https://127.0.0.1/root/../a", "https://127.0.0.1/root/%2Fa",
+            "https://127.0.0.1/root/%252e", "https://127.0.0.1/root/%61",
+            "https://127.0.0.1:443/root/a", "https://127.0.0.1:0/root/a",
+            "https://127.0.0.1/root//a", "https://127.0.0.1/root/a?x=1",
+            "https://127.0.0.1/root/a#x", "https://user@127.0.0.1/root/a",
+            "https://EXAMPLE.invalid/root/a", "http://127.0.0.1/root/a")
+        for (url in invalidFiles) {
+            try {
+                transport.open(DavFileRequest(java.net.URI(url),3,null),cancelled).close()
+                fail("Malformed file request accepted")
+            } catch (_: IOException) {}
+        }
+        for (url in listOf("https://127.0.0.1/root", "https://127.0.0.1/root//",
+            "https://127.0.0.1/root/%2e%2e/")) {
+            try {
+                transport.execute(DavPropfindRequest(java.net.URI(url)),cancelled)
+                fail("Malformed collection request accepted")
+            } catch (_: IOException) {}
+        }
+        assertEquals(0,checks)
+    }
+
+    @Test fun canonicalUnicodeAndRootRequestsReachCancellationBoundary() {
+        val endpoint = requireNotNull(HttpsEndpoint.parse("https://127.0.0.1"))
+        val transport = PlatformDavTransport()
+        var checks = 0
+        val cancelled = { checks++; true }
+        try {
+            transport.open(DavFileRequest(requireNotNull(endpoint.resource(listOf("root","Türkçe dosya"),false)),3,null),cancelled)
+            fail("Cancelled")
+        } catch (_: IOException) {}
+        try {
+            transport.execute(DavPropfindRequest(requireNotNull(endpoint.resource(emptyList(),true))),cancelled)
+            fail("Cancelled")
+        } catch (_: IOException) {}
+        assertEquals(2,checks)
+    }
+
+    @Test fun allBodyFramingsHaveStableEofAndSingleOpen() {
+        for ((headers,body) in listOf(
+            "Content-Length: 3" to "abc",
+            "Transfer-Encoding: chunked" to "1\r\na\r\n2\r\nbc\r\n0\r\n\r\n",
+            "Connection: close" to "abc")) {
+            Server(valid.server,reply(headers=headers,body=body.toByteArray()),"GET").use { server ->
+                val ep = server.endpoint()
+                val uri = requireNotNull(ep.resource(listOf("root","a"),false))
+                transport().open(DavFileRequest(uri,3,null)) { false }.use { response ->
+                    response.openBody().use { stream ->
+                        assertArrayEquals("abc".toByteArray(),stream.readNBytes(3))
+                        assertEquals(-1,stream.read())
+                        assertEquals(-1,stream.read(ByteArray(8)))
+                        assertEquals(0,stream.read(ByteArray(0)))
+                        try { response.openBody(); fail("Body opened twice") } catch (_: IOException) {}
+                    }
+                }
+                server.requireRequest()
+            }
+        }
+    }
+
+    @Test fun unknownLengthOverflowAndChunkTrailersFailClosed() {
+        for ((headers,body) in listOf(
+            "Connection: close" to "abcd",
+            "Transfer-Encoding: chunked" to "4\r\nabcd\r\n0\r\n\r\n",
+            "Transfer-Encoding: chunked" to "3\r\nabc\r\n0\r\nX-Trailer: yes\r\n\r\n",
+            "Transfer-Encoding: chunked" to "3;ext=yes\r\nabc\r\n0\r\n\r\n")) {
+            Server(valid.server,reply(headers=headers,body=body.toByteArray()),"GET").use { server ->
+                failStage(server,server.endpoint(),entry(server).second)
+            }
+        }
+    }
+
+    @Test fun excessiveAndMalformedResponseHeadersFailClosed() {
+        val many = (1..129).joinToString("\r\n") { "X-Field-$it: a" }
+        val large = (1..5).joinToString("\r\n") { "X-Field-$it: " + "a".repeat(7000) }
+        for (headers in listOf(many,large,"X-Field: "+"a".repeat(8192),
+            "X-Field : value"," X-Field: value","Content-Length: +3")) {
+            Server(valid.server,reply(headers=headers,body=ByteArray(0)),"GET").use { server ->
+                failStage(server,server.endpoint(),entry(server).second)
             }
         }
     }

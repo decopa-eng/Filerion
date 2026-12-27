@@ -132,7 +132,7 @@ internal class PlatformDavTransport(
             if (done) return -1
             val count = when (framing) {
                 is Framing.Fixed -> {
-                    if (remaining == 0L) return -1
+                    if (remaining == 0L) { done = true; return -1 }
                     val requested = minOf(length.toLong(),remaining).toInt()
                     val n = input.read(buffer,offset,requested)
                     check()
@@ -159,7 +159,7 @@ internal class PlatformDavTransport(
                     val requested = minOf(length.toLong(),limit-total+1L).coerceAtLeast(1L).toInt()
                     val n = input.read(buffer,offset,requested)
                     check()
-                    if (n < 0) return -1
+                    if (n < 0) { done = true; return -1 }
                     if (n == 0) throw IOException("Invalid WebDAV stream progress")
                     if (n.toLong() > limit-total) throw IOException("WebDAV body limit")
                     n
@@ -177,15 +177,25 @@ internal class PlatformDavTransport(
         }
     }
 
-    private fun checkUri(uri: URI) {
-        if (uri.scheme != "https" || uri.host.isNullOrBlank() || uri.rawUserInfo != null ||
-            uri.rawQuery != null || uri.rawFragment != null || uri.rawPath?.startsWith("/") != true ||
-            uri.toASCIIString().length > 8192) reject()
+    private fun checkUri(uri: URI, method: String) {
+        if (method !in setOf("GET","PROPFIND") || uri.scheme != "https" ||
+            uri.rawUserInfo != null || uri.rawQuery != null || uri.rawFragment != null ||
+            uri.toString().length > 8192) reject()
+        val authority = uri.rawAuthority ?: reject()
+        val endpoint = HttpsEndpoint.parse("https://$authority") ?: reject()
+        val path = uri.path ?: reject()
+        val collection = method == "PROPFIND"
+        if (!path.startsWith("/") || path.endsWith("/") != collection) reject()
+        val relative = path.removePrefix("/").let { if (collection) it.removeSuffix("/") else it }
+        val components = if (relative.isEmpty()) emptyList() else relative.split('/')
+        val canonical = endpoint.resource(components,collection) ?: reject()
+        // Reject encoded separators, dot segments, ambiguous authority and noncanonical encoding.
+        if (canonical.toASCIIString() != uri.toString()) reject()
     }
 
     private fun exchange(uri: URI, method: String, body: ByteArray,
                          authorization: () -> String?, cancelled: () -> Boolean): Wire {
-        checkUri(uri)
+        checkUri(uri,method)
         val started = nanoTime()
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted)
