@@ -1,0 +1,24 @@
+{
+  "run_id": 52048489471,
+  "job_id": 160933647213,
+  "conclusion": "success",
+  "commit": "43d0d9ddadaf2b85f339777922766157a59289bd",
+  "apk_sha256": "e02f8e75b0deb3595cde91c5706129be2230b327fff60f93abec243bc2f866d5",
+  "apk_bytes": 3334268,
+  "unit_tests": {
+    "tests": 443,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "limitations": [
+    "Host JVM tests, build/lint only",
+    "No actual WebDAV transport/Android runtime",
+    "No retained APK or release"
+  ]
+}

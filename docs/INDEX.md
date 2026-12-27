@@ -336,3 +336,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WebDAV local contract verification](quality/DAV-CONTRACT-LOCAL-20261227.json) and [reproducer](quality/probes/DavContractHarness.kt)
 - [Connect 432-test CI evidence including retry](quality/CONNECT-BUILD-52047760054.json)
+
+- [443-test Connect evidence](quality/CONNECT-BUILD-52048489471.json)
+- [HTTP client candidate review](project/CONNECT-HTTP-CANDIDATE-REVIEW.md)
+- [Passive candidate probe](../scripts/probe_connect_candidate.py)

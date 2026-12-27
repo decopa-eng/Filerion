@@ -16,3 +16,5 @@ Conservative static guard verifies the exact reviewed workflow style (static app
 RUN-039 [exact checkout](https://github.com/decopa-eng/Filerion/actions/runs/51993302311) e1ad6f92be790af5fd4a334ffb816545bbb2ab94, job 160756326090: all eight steps passed, 9 workflows and 8 negative runner mutations passed. No alternate provider selected or account billing claim.
 
 RUN-043 evidence recorded; the new metadata-only vendor comparison adds a tenth reviewed standard public Ubuntu workflow to the allowlist. No paid fallback required; actual new policy CI pending.
+
+2026-12-27: twelfth reviewed workflow connect-candidate-review.yml: static standard public Ubuntu, exact main guard, contents read, ten-minute cap, no external actions or artifact uploads. Passive six-coordinate metadata/ZIP/advisory observations only; no candidate execution. Allowlist updated; planning/actual CI pending.

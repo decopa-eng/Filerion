@@ -1,5 +1,5 @@
 {
-  "revision": 7,
+  "revision": 8,
   "components": [
     {
       "id": "DEP-001",
@@ -265,6 +265,32 @@
         "blob_sha": "b2c74ad730d6e71af52dd0f2a45c58275aad428f"
       },
       "reuse_constraint": "Exact stable release, Android support, security, license obligations, dependencies and resource tests required; no shell fallback."
+    },
+    {
+      "id": "DEP-015",
+      "name": "OkHttp",
+      "upstream": "https://github.com/lysine-dev/okhttp",
+      "source": "SRC-427",
+      "license_claim": "Apache-2.0 published POM lead; actual license/notice and transitive review pending",
+      "status": "research_candidate",
+      "adopted": false,
+      "license_review_sources": [
+        "SRC-428",
+        "SRC-429"
+      ],
+      "release_candidate": {
+        "version": "5.5.1",
+        "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+        "sources": [
+          "SRC-427",
+          "SRC-428",
+          "SRC-429",
+          "SRC-430"
+        ],
+        "binary_verified": false,
+        "adoption_blocked": true
+      },
+      "reuse_constraint": "Verify exact tag and publisher signing keys, resolved Android variants, notices, startup/manifest and certificate patch behavior; no code import or network activation until gate passes."
     }
   ],
   "adoption_required_fields": [

@@ -1,5 +1,5 @@
 {
-  "revision": 57,
+  "revision": 58,
   "sources": [
     {
       "id": "SRC-001",
@@ -8090,6 +8090,81 @@
       "checked": "2026-12-27",
       "revision": "56a3650475cab37c4c46fef8eec28d8a360e86f4",
       "limitation": "Planning only; no product qualification."
+    },
+    {
+      "id": "SRC-427",
+      "url": "https://lysine.dev/okhttp/",
+      "type": "upstream-documentation",
+      "status": "reviewed_candidate_lead",
+      "evidence_level": "E1",
+      "finding": "Upstream overview: API 21+ and JVM compatibility lead; exact artifact and trust remain unverified.",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-27",
+      "limitation": "Documentary lead only; no resolved graph, binary trust, license clearance, network/runtime qualification or adoption."
+    },
+    {
+      "id": "SRC-428",
+      "url": "https://central.sonatype.com/artifact/com.squareup.okhttp3/okhttp-android",
+      "type": "upstream-documentation",
+      "status": "reviewed_candidate_lead",
+      "evidence_level": "E1",
+      "finding": "5.5.1 POM lead: Apache-2.0, Kotlin stdlib 2.1.21, Okio JVM 3.18.1, AndroidX annotation-jvm 1.10.0 and startup-runtime 1.2.0. Gradle variants/effective graph and exact artifact remain unverified.",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-27",
+      "limitation": "Documentary lead only; no resolved graph, binary trust, license clearance, network/runtime qualification or adoption."
+    },
+    {
+      "id": "SRC-429",
+      "url": "https://central.sonatype.com/artifact/com.squareup.okhttp3/okhttp-jvm",
+      "type": "upstream-documentation",
+      "status": "reviewed_candidate_lead",
+      "evidence_level": "E1",
+      "finding": "5.5.1 JVM coordinate; POM lead Kotlin stdlib 2.1.21 and Okio JVM 3.18.1; host testing candidate, not Android substitute.",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-27",
+      "limitation": "Documentary lead only; no resolved graph, binary trust, license clearance, network/runtime qualification or adoption."
+    },
+    {
+      "id": "SRC-430",
+      "url": "https://github.com/lysine-dev/okhttp/issues/9813",
+      "type": "upstream-documentation",
+      "status": "reviewed_candidate_lead",
+      "evidence_level": "E1",
+      "finding": "Upstream discussion identifies certificate blocklist fix in 5.5.1 and 4.12.1; actual patch ancestry and binaries need verification.",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-27",
+      "limitation": "Documentary lead only; no resolved graph, binary trust, license clearance, network/runtime qualification or adoption."
+    },
+    {
+      "id": "SRC-431",
+      "url": "https://developer.android.com/reference/android/net/http/UrlRequest.Builder",
+      "type": "upstream-documentation",
+      "status": "reviewed_candidate_lead",
+      "evidence_level": "E1",
+      "finding": "Platform HttpEngine custom verb API introduced at API 34 (extension availability varies); cannot assume coverage of minSdk 29.",
+      "topics": [
+        "R-07",
+        "R-17"
+      ],
+      "features": [],
+      "checked": "2026-12-27",
+      "limitation": "Documentary lead only; no resolved graph, binary trust, license clearance, network/runtime qualification or adoption."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "revision": 57,
+  "revision": 58,
   "topics": [
     {
       "id": "R-01",
@@ -362,7 +362,12 @@
         "SRC-243",
         "SRC-279",
         "SRC-298",
-        "SRC-300"
+        "SRC-300",
+        "SRC-427",
+        "SRC-428",
+        "SRC-429",
+        "SRC-430",
+        "SRC-431"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],
@@ -899,7 +904,12 @@
         "SRC-372",
         "SRC-374",
         "SRC-377",
-        "SRC-378"
+        "SRC-378",
+        "SRC-427",
+        "SRC-428",
+        "SRC-429",
+        "SRC-430",
+        "SRC-431"
       ],
       "exit": "Record primary sources, revisions/licenses, findings, gaps, applicable feature IDs, negative evidence and feasible next step; no invented completion.",
       "depends_on": [],

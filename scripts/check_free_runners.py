@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"advisory-details.yml", "android-build-spike.yml", "foundation-build.yml",
          "dependency-advisory-spike.yml", "patch-candidate-screen.yml",
          "patched-build-trial.yml", "planning-quality.yml",
-         "residual-origin-probe.yml", "sdk-feasibility.yml", "toolchain-preflight.yml", "vendor-guava-metadata.yml"}
+         "residual-origin-probe.yml", "sdk-feasibility.yml", "toolchain-preflight.yml", "vendor-guava-metadata.yml", "connect-candidate-review.yml"}
 GUARD = "    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false"
 
 
