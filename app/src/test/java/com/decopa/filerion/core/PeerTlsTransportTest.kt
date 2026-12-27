@@ -140,6 +140,59 @@ class PeerTlsTransportTest {
         }
     }
 
+    @Test fun trustRecordPersistsExactPeerAndRequiresExplicitForgetBeforeReplacement() {
+        val m = material
+        val root = temp.newFolder().toPath()
+        val server = m.serverKeys.getCertificate("server").encoded
+        val client = m.clientKeys.getCertificate("client").encoded
+        val serverHex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        val clientHex = m.clientPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        val store = PeerTrustStore(root)
+        assertNull(store.read())
+        try { store.enroll(server,clientHex); fail("Wrong fingerprint accepted") }
+        catch (_: IOException) {}
+        assertNull(store.read())
+        val record = store.enroll(server,serverHex)
+        assertArrayEquals(m.serverPin,record.fingerprint())
+        record.fingerprint().fill(0)
+        assertArrayEquals(m.serverPin,record.fingerprint())
+        val reopened = PeerTrustStore(root)
+        val retained = requireNotNull(reopened.read())
+        assertArrayEquals(server,retained.certificate.encoded)
+        try { reopened.enroll(client,clientHex); fail("Silent trust replacement") }
+        catch (_: IOException) {}
+        assertFalse(reopened.forget(m.clientPin))
+        assertArrayEquals(server,requireNotNull(reopened.read()).certificate.encoded)
+        assertTrue(reopened.forget(m.serverPin))
+        assertNull(reopened.read())
+        assertFalse(reopened.forget(m.serverPin))
+        assertArrayEquals(client,reopened.enroll(client,clientHex).certificate.encoded)
+    }
+
+    @Test fun damagedTrustRecordFailsClosedAndCannotBeSilentlyReplaced() {
+        val m = material
+        val der = m.serverKeys.getCertificate("server").encoded
+        val hex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        for (damage in 0..3) {
+            val root = temp.newFolder().toPath()
+            val store = PeerTrustStore(root)
+            store.enroll(der,hex)
+            val path = root.resolve("peer.trust")
+            val original = Files.readAllBytes(path)
+            val invalid = when (damage) {
+                0 -> original.copyOf().apply { this[4]=2 }
+                1 -> original.copyOf().apply { this[lastIndex]=(this[lastIndex].toInt() xor 1).toByte() }
+                2 -> original.copyOf(original.size-1)
+                else -> original+byteArrayOf(0)
+            }
+            Files.write(path,invalid)
+            try { store.read(); fail("Damaged trust accepted") } catch (_: IOException) {}
+            try { store.enroll(der,hex); fail("Damaged trust overwritten") } catch (_: IOException) {}
+            try { store.forget(m.serverPin); fail("Damaged record deleted") } catch (_: IOException) {}
+            assertArrayEquals(invalid,Files.readAllBytes(path))
+        }
+    }
+
     @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
         val m = material
         val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate
