@@ -193,6 +193,84 @@ class PeerTlsTransportTest {
         }
     }
 
+    @Test fun trustBindingIsExclusiveSingleUseAndNeverRevivesAfterForget() {
+        val m = material
+        val store = PeerTrustStore(temp.newFolder().toPath())
+        val der = m.serverKeys.getCertificate("server").encoded
+        val hex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        assertNull(store.bind())
+        store.enroll(der,hex)
+        val binding = requireNotNull(store.bind())
+        assertNull(store.bind())
+        assertTrue(binding.claim())
+        assertFalse(binding.claim())
+        assertFalse(store.forget(m.clientPin))
+        assertFalse(binding.isRevoked())
+        assertTrue(store.forget(m.serverPin))
+        assertTrue(binding.isRevoked())
+        store.enroll(der,hex)
+        val next = requireNotNull(store.bind())
+        assertTrue(binding.isRevoked())
+        assertFalse(binding.claim())
+        binding.close()
+        assertNull(store.bind())
+        assertTrue(next.claim())
+        next.close()
+        assertNotNull(store.bind()?.also { it.close() })
+    }
+
+    @Test fun forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse() {
+        val m = material
+        val store = PeerTrustStore(temp.newFolder().toPath())
+        val der = m.serverKeys.getCertificate("server").encoded
+        val hex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        store.enroll(der,hex)
+        val binding = requireNotNull(store.bind())
+        val context = PeerTlsContext.create(m.clientKeys,password,
+            binding.record.certificate,binding.record.fingerprint())
+        val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        val ready = CountDownLatch(1)
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val observer = pool.submit {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth=true
+                        socket.soTimeout=10_000
+                        socket.startHandshake()
+                        ready.countDown()
+                        try { socket.inputStream.read() } catch (_: IOException) {}
+                    }
+                }
+                val socket = context.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                val root = temp.newFolder().toPath()
+                val target = PrivateCopyStager(root)
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receiveEnrolled(socket,binding,consent,target)
+                }
+                assertTrue(ready.await(10,TimeUnit.SECONDS))
+                assertTrue(store.forget(m.serverPin))
+                try { receiver.get(3,TimeUnit.SECONDS); fail("Expected revoked trust exchange") }
+                catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }
+                assertTrue(socket.isClosed)
+                assertTrue(binding.isRevoked())
+                assertEquals(0L,Files.list(root).use { it.count() })
+                observer.get(5,TimeUnit.SECONDS)
+            }
+            store.enroll(der,hex)
+            val staleSocket = context.socketFactory.createSocket() as SSLSocket
+            val freshConsent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+            try {
+                PeerTlsTransport.receiveEnrolled(staleSocket,binding,freshConsent,workspace())
+                fail("Stale trust binding accepted")
+            } catch (_: IOException) {}
+            assertTrue(staleSocket.isClosed)
+            assertTrue(freshConsent.transportCancelled())
+        } finally { binding.close(); consent.close(); pool.shutdownNow() }
+    }
+
     @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
         val m = material
         val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate

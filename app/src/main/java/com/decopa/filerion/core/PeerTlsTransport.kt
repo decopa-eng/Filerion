@@ -28,6 +28,43 @@ internal object PeerTlsTransport {
     // Process-wide, no queue: at most two active connections/watchdogs.
     private val slots = Semaphore(2)
 
+    /**
+     * Product integration entry points: consume an exact store binding and
+     * separate transfer authorization. The connected socket must be created
+     * using a fresh PeerTlsContext for binding.record by the trusted owner.
+     * Raw pin overloads below remain internal building blocks/host fixtures.
+     */
+    fun sendEnrolled(socket: SSLSocket, binding: PeerTrustStore.Binding, session: UUID,
+                     receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
+                     stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) {
+        if (!binding.claim()) {
+            try { socket.close() } catch (_: Exception) {}
+            token.fill(0)
+            grant.close()
+            throw IOException("Peer trust binding unavailable")
+        }
+        try {
+            send(socket,binding.record.fingerprint(),session,receipt,grant,token,stager) {
+                binding.isRevoked() || cancelled()
+            }
+        } finally { binding.close() }
+    }
+
+    fun receiveEnrolled(socket: SSLSocket, binding: PeerTrustStore.Binding,
+                        consent: PeerReceiveConsent, stager: PrivateCopyStager,
+                        cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        if (!binding.claim()) {
+            try { socket.close() } catch (_: Exception) {}
+            consent.close()
+            throw IOException("Peer trust binding unavailable")
+        }
+        try {
+            return receive(socket,binding.record.fingerprint(),consent,stager) {
+                binding.isRevoked() || cancelled()
+            }
+        } finally { binding.close() }
+    }
+
     fun send(socket: SSLSocket, expectedPeer: ByteArray, session: UUID,
              receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
              stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) {

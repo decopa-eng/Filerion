@@ -10,6 +10,7 @@ import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.security.MessageDigest
 import java.security.cert.X509Certificate
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * One explicitly enrolled peer, in a dedicated trusted app-private directory.
@@ -28,6 +29,41 @@ internal class PeerTrustStore(private val directory: Path) {
     }
 
     private val path = directory.resolve("peer.trust")
+    private var active: Binding? = null
+
+    /**
+     * Identity-bound, single-use authority for a trusted foreground controller.
+     * A stored certificate is not itself transfer consent. The controller still
+     * needs a separate grant or receive consent and must build the TLS context
+     * from this exact record. No callbacks or socket I/O under the store lock.
+     */
+    internal inner class Binding internal constructor(val record: Record) : AutoCloseable {
+        private val revoked = AtomicBoolean(false)
+        private var claimed = false
+
+        internal fun claim(): Boolean = synchronized(this@PeerTrustStore) {
+            if (active !== this || revoked.get() || claimed) false
+            else { claimed = true; true }
+        }
+
+        fun isRevoked(): Boolean = revoked.get()
+
+        override fun close() {
+            synchronized(this@PeerTrustStore) {
+                revoked.set(true)
+                if (active === this) active = null
+            }
+        }
+
+        override fun toString(): String = "PeerTrustStore.Binding(redacted)"
+    }
+
+    /** One outstanding binding per store; never revive a prior binding. */
+    @Synchronized fun bind(): Binding? {
+        if (active != null) return null
+        val record = read() ?: return null
+        return Binding(record).also { active = it }
+    }
 
     init {
         Files.createDirectories(directory)
@@ -86,13 +122,15 @@ internal class PeerTrustStore(private val directory: Path) {
 
     /**
      * Explicit removal of the exact known record, including an expired peer.
-     * Active grants/sockets must be revoked separately by the trusted controller.
-     * A damaged record is not silently removed or replaced.
+     * Revoke the active binding before deletion; the enrolled TLS carrier
+     * observes this flag even during blocked I/O. A failed deletion does not
+     * restore the revoked binding. A damaged record is not silently removed.
      */
     @Synchronized fun forget(expectedFingerprint: ByteArray): Boolean {
         if (expectedFingerprint.size != 32) return false
         val raw = readRaw() ?: return false
         if (!MessageDigest.isEqual(raw.pin,expectedFingerprint)) return false
+        active?.close()
         Files.delete(path)
         return true
     }
