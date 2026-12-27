@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-27",
+  "base_commit": "47507f4f8d1ebf00b2a7111a3cc2d0d68f2212ca",
+  "environment": "Linux container; kotlinc-jvm; OpenJDK 21.0.12.1",
+  "probe": "docs/quality/probes/ZipEnvelopeProbe.kt",
+  "probe_git_blob_sha": "9d355d940ded5b17b1ece40929745c2b98d124b4",
+  "probe_sha256": "8c883c78e680978fc9d215b997ef417913023cec7258f6a379662dfd9d731223",
+  "command": "kotlinc ZipEnvelopeProbe.kt -include-runtime -d probe.jar && java -Xmx64m -jar probe.jar",
+  "assertions": 21,
+  "failed": 0,
+  "stdout": "ZIP_ENVELOPE_PROBE 21 checks passed",
+  "limits": {
+    "archive_bytes": 33554432,
+    "central_bytes": 1048576,
+    "entries": 512,
+    "name_bytes": 4096,
+    "tail_bytes": 65557
+  },
+  "limitations": [
+    "Isolated feasibility code, not production archive support; no Android/JUnit tests",
+    "Only EOCD and central-record envelope checks; ZIP64 marker rejection, no complete ZIP64/extra-field validation",
+    "No local-header, filename decoding, traversal, symlink, CRC or payload validation; malformed local header deliberately accepted by envelope probe",
+    "No extraction, decompression, nested parsing, external publication or claims of parser safety",
+    "64 MiB JVM heap is a probe configuration, not app RAM measurement"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "revision": 9,
+  "revision": 10,
   "packages": [
     {
       "id": "WP-00",
@@ -72,20 +72,25 @@
       "id": "WP-05",
       "title": "Core Explorer",
       "exit": "Read/navigation/search basics, permission flows, tabs/panes, copy/move UX; regression",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-04"
       ],
-      "start_record": "docs/project/CORE-EXPLORER-EXECUTION.md"
+      "start_record": "docs/project/CORE-EXPLORER-EXECUTION.md",
+      "acceptance_record": "docs/project/WP05-SOFTWARE-REVIEW.md",
+      "accepted_commit": "47507f4f8d1ebf00b2a7111a3cc2d0d68f2212ca",
+      "evidence_record": "docs/quality/EXPLORER-BUILD-52039927165.json",
+      "acceptance_scope": "bounded Core Explorer navigation, selection, panes and explicit empty-target copy UX; no destructive, runtime or release qualification"
     },
     {
       "id": "WP-06",
       "title": "Professional Explorer & DeepScan",
       "exit": "Archives, batch tools, preview/edit, exact duplicates, safe analysis/cleanup",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-05"
-      ]
+      ],
+      "start_record": "docs/project/PROFESSIONAL-EXPLORER-EXECUTION.md"
     },
     {
       "id": "WP-07",
