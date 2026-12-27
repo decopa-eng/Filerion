@@ -1,5 +1,5 @@
 {
-  "revision": 11,
+  "revision": 12,
   "packages": [
     {
       "id": "WP-00",
@@ -111,10 +111,11 @@
       "id": "WP-08",
       "title": "Vault & data protection",
       "exit": "Key lifecycle, portable restore, backup and fault tests",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-04"
-      ]
+      ],
+      "start_record": "docs/project/VAULT-EXECUTION.md"
     },
     {
       "id": "WP-09",
