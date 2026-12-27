@@ -36,15 +36,16 @@ class PeerTlsTransportTest {
                                 val serverKeys: KeyStore)
     private val material by lazy { material() }
 
-    private fun keys(name: String): KeyStore {
+    private fun keys(name: String, vararg extensions: String): KeyStore {
         val store = temp.root.toPath().resolve("$name.p12")
         val log = temp.root.toPath().resolve("$name.log")
         val exe = if (System.getProperty("os.name").startsWith("Windows",true)) "keytool.exe" else "keytool"
-        val process = ProcessBuilder(Path.of(System.getProperty("java.home"),"bin",exe).toString(),
+        val args = mutableListOf(Path.of(System.getProperty("java.home"),"bin",exe).toString(),
             "-genkeypair","-alias",name,"-keyalg","RSA","-keysize","2048","-validity","2",
             "-dname","CN=$name.invalid","-storetype","PKCS12","-keystore",store.toString(),
             "-storepass",String(password),"-keypass",String(password),"-noprompt")
-            .redirectErrorStream(true).redirectOutput(log.toFile()).start()
+        for (extension in extensions) args.addAll(listOf("-ext",extension))
+        val process = ProcessBuilder(args).redirectErrorStream(true).redirectOutput(log.toFile()).start()
         try {
             check(process.waitFor(30,TimeUnit.SECONDS) && process.exitValue()==0) { "Fixture keytool failed" }
         } finally {
@@ -101,7 +102,7 @@ class PeerTlsTransportTest {
         val wrong = (if (hex[0]=='0') "1" else "0")+hex.drop(1)
         assertNull(PeerCertificateEnrollment.approve(der,wrong))
         assertNull(PeerCertificateEnrollment.approve(der,hex.take(16)))
-        assertNull(PeerCertificateEnrollment.approve(der,hex.uppercase()))
+        assertNull(PeerCertificateEnrollment.approve(der,"A"+hex.drop(1)))
         val mutable = der.copyOf()
         val retained = requireNotNull(PeerCertificateEnrollment.approve(mutable,hex))
         mutable.fill(0)
@@ -117,6 +118,25 @@ class PeerTlsTransportTest {
                 .joinToString("") { "%02x".format(it.toInt() and 255) }
             assertNull(PeerCertificateEnrollment.candidateFingerprint(invalid))
             assertNull(PeerCertificateEnrollment.approve(invalid,matching))
+        }
+    }
+
+    @Test fun caAndNonSigningCertificatesCannotEnterTlsTrustContextEvenWithMatchingPin() {
+        val m = material
+        val cases = listOf(
+            keys("ca","bc=ca:true").getCertificate("ca"),
+            keys("encipher-only","ku=keyEncipherment").getCertificate("encipher-only"))
+        for (raw in cases) {
+            val cert = raw as java.security.cert.X509Certificate
+            val pin = MessageDigest.getInstance("SHA-256").digest(cert.encoded)
+            val hex = pin.joinToString("") { "%02x".format(it.toInt() and 255) }
+            assertNull(PeerCertificateEnrollment.candidateFingerprint(cert.encoded))
+            assertNull(PeerCertificateEnrollment.approve(cert.encoded,hex))
+            assertNull(PeerCertificateEnrollment.verify(cert.encoded,pin))
+            try {
+                PeerTlsContext.create(m.clientKeys,password,cert,pin)
+                fail("Restricted certificate entered trust context")
+            } catch (_: IOException) {}
         }
     }
 

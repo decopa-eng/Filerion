@@ -108,11 +108,10 @@ internal object PeerTlsTransport {
                 throw IOException("Peer TLS authentication rejected")
             val cert = session.peerCertificates.firstOrNull() as? X509Certificate
                 ?: throw IOException("Peer TLS certificate unavailable")
-            cert.checkValidity()
-            val fingerprint = MessageDigest.getInstance("SHA-256").digest(cert.encoded)
+            val approved = PeerCertificateEnrollment.verify(cert.encoded,expected)
+                ?: throw IOException("Peer TLS identity rejected")
+            val fingerprint = MessageDigest.getInstance("SHA-256").digest(approved.encoded)
             actual = fingerprint
-            if (!MessageDigest.isEqual(expected,fingerprint))
-                throw IOException("Peer TLS identity rejected")
             check()
             val result = exchange(fingerprint,::stopped)
             check()

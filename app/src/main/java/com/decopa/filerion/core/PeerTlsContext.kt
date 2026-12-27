@@ -20,13 +20,8 @@ internal object PeerTlsContext {
     fun create(localKeys: KeyStore, keyPassword: CharArray, enrolledPeer: X509Certificate,
                expectedPeer: ByteArray): SSLContext {
         try {
-            if (expectedPeer.size != 32) throw IOException("Invalid peer identity")
-            enrolledPeer.checkValidity()
-            val fingerprint = MessageDigest.getInstance("SHA-256").digest(enrolledPeer.encoded)
-            try {
-                if (!MessageDigest.isEqual(expectedPeer,fingerprint))
-                    throw IOException("Enrolled certificate mismatch")
-            } finally { fingerprint.fill(0) }
+            val approved = PeerCertificateEnrollment.verify(enrolledPeer.encoded,expectedPeer)
+                ?: throw IOException("Enrolled certificate rejected")
 
             // Require exactly one private-key identity: no ambient alias selection.
             val aliases = localKeys.aliases().toList().filter { localKeys.isKeyEntry(it) }
@@ -37,13 +32,17 @@ internal object PeerTlsContext {
                 throw IOException("Local private key unavailable")
             val localCert = localKeys.getCertificate(alias) as? X509Certificate
                 ?: throw IOException("Local certificate unavailable")
-            localCert.checkValidity()
-            if (MessageDigest.isEqual(localCert.encoded,enrolledPeer.encoded))
-                throw IOException("Local and remote identities must differ")
+            if (PeerCertificateEnrollment.candidateFingerprint(localCert.encoded) == null)
+                throw IOException("Local certificate rejected")
+            // Distinct certificates can still share one private key. Reject that too.
+            val localPublic = localCert.publicKey.encoded ?: throw IOException("Local public key unavailable")
+            val peerPublic = approved.publicKey.encoded ?: throw IOException("Peer public key unavailable")
+            if (MessageDigest.isEqual(localPublic,peerPublic))
+                throw IOException("Local and remote keys must differ")
 
             val trust = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
                 load(null,null)
-                setCertificateEntry("enrolled-peer",enrolledPeer)
+                setCertificateEntry("enrolled-peer",approved)
             }
             val km = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply {
                 init(localKeys,keyPassword)

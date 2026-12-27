@@ -39,11 +39,22 @@ internal object PeerCertificateEnrollment {
     fun approve(der: ByteArray, independentlyVerifiedSha256: String): X509Certificate? {
         if (der.size !in 1..MAX_DER_BYTES || !digestPattern.matches(independentlyVerifiedSha256)) return null
         return try {
-            val snapshot = der.copyOf()
             val expected = ByteArray(32) { i ->
                 ((HEX.indexOf(independentlyVerifiedSha256[i*2]) shl 4) or
                     HEX.indexOf(independentlyVerifiedSha256[i*2+1])).toByte()
             }
+            try { verify(der,expected) } finally { expected.fill(0) }
+        } catch (_: Exception) { null }
+    }
+
+    /** Apply the same enrollment restrictions at every trust boundary.
+     * The pin is independently approved, caller-owned and exactly 32 bytes.
+     */
+    internal fun verify(der: ByteArray, expectedPeer: ByteArray): X509Certificate? {
+        if (der.size !in 1..MAX_DER_BYTES || expectedPeer.size != 32) return null
+        return try {
+            val snapshot = der.copyOf()
+            val expected = expectedPeer.copyOf()
             val actual = MessageDigest.getInstance("SHA-256").digest(snapshot)
             try {
                 if (!MessageDigest.isEqual(expected,actual)) null else parse(snapshot)
@@ -58,7 +69,7 @@ internal object PeerCertificateEnrollment {
         if (input.available() != 0 || !cert.encoded.contentEquals(snapshot)) return null
         cert.checkValidity()
         // Pair identities are end-entity certificates, not general CA roots.
-        if (cert.basicConstraints != -1) return null
+        if (cert.basicConstraints != -1 || cert.hasUnsupportedCriticalExtension()) return null
         val usage = cert.keyUsage
         if (usage != null && (usage.isEmpty() || !usage[0])) return null
         return cert
