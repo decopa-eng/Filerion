@@ -453,3 +453,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [LAN SFTP UI compile failure and correction](quality/SFTP-ANDROID-52137428438-FAILURE.json)
 - [Explicit FTPS approval](../app/src/main/java/com/decopa/filerion/core/FtpsConnectionSpec.kt)
 - [Isolated FTPS TLS data-channel fixture](../scripts/probe_ftps_candidate.py)
+- [Qualified isolated SFTP LAN UI](quality/SFTP-ANDROID-52137755564.json)
+- [FTPS exact artifact and TLS data-channel evidence](quality/FTPS-CANDIDATE-52138378924.json)
