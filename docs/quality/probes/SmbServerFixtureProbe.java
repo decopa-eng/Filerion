@@ -32,12 +32,21 @@ public final class SmbServerFixtureProbe {
                 var auth=new AuthenticationContext(args[0],owned,"WORKGROUP");
                 var session=connection.authenticate(auth);
                 Arrays.fill(owned,'\0');
+                System.out.println("SMB_SERVER_STAGE authentication_returned");
                 try(session) {
+                    System.out.println(session.getSessionContext().isEncryptData()
+                        ? "SMB_SERVER_STAGE server_session_encryption_required"
+                        : "SMB_SERVER_STAGE session_encryption_not_required");
+                    System.out.println(session.isSigningRequired()
+                        ? "SMB_SERVER_STAGE separate_session_signing_required"
+                        : "SMB_SERVER_STAGE separate_session_signing_not_required");
                     factory.seal(session);
                     System.out.println("SMB_SERVER_STAGE authenticated_encrypted_session");
                     try(var share=session.connectShare("Documents")) {
+                        System.out.println("SMB_SERVER_STAGE tree_connected");
                         var disk=new SmbScopedDiskCandidate(session,share,scope);
                         try(var root=disk.open("",true)) {}
+                        System.out.println("SMB_SERVER_STAGE root_observed");
                         var names=new HashSet<String>();
                         try(var directory=(Directory)disk.open("files",true)) {
                             int entries=0;

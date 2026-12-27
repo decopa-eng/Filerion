@@ -70,7 +70,14 @@ final class SmbEncryptedTransportCandidate
                 session.getConnection()!=owned.handlers.getReceiver() ||
                 !session.getConnection().isConnected() ||
                 session.getConnection().getNegotiatedProtocol().getDialect()!=SMB2Dialect.SMB_3_1_1 ||
-                session.isGuest() || session.isAnonymous() || !session.isSigningRequired() ||
+                session.isGuest() || session.isAnonymous() ||
+                !owned.config.isSigningRequired() ||
+                !session.getConnection().getConnectionContext().isServerRequiresSigning() ||
+                // SMBJ disables separate session signing when the server
+                // mandates session encryption (SMBSessionBuilder). Require
+                // negotiated signing policy and authenticated encryption,
+                // not a redundant per-message signature on AEAD ciphertext.
+                !(session.isSigningRequired() || session.getSessionContext().isEncryptData()) ||
                 !session.shouldEncryptData() || session.getSessionContext().getSessionKey()==null ||
                 session.getSessionContext().getSigningKey()==null ||
                 session.getSessionContext().getEncryptionKey()==null ||

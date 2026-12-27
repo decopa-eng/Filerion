@@ -1,0 +1,21 @@
+{
+  "run_id": 52147844088,
+  "job_id": 161251581726,
+  "commit": "a62406e28e225910588b88f6c05e1d27d744eab8",
+  "conclusion": "failure",
+  "samba_version": "4.19.5-Ubuntu",
+  "candidate_compile": "passed",
+  "namespace": "passed",
+  "private_passdb": "passed",
+  "isolated_listener": "passed",
+  "negotiation": "observed",
+  "authentication": "not_distinguished_from_seal",
+  "last_stage": "failed_java",
+  "actual_smb_session": "not_verified",
+  "fixture_checks_passed": 0,
+  "source_finding": "SMBSessionBuilder sets signingRequired false for mandatory session encryption",
+  "correction": "require both configured and negotiated signing policy, mandatory separate signing or session-required encryption, preserve authenticated bidirectional encryption and keys; split fixed stage markers",
+  "planning_run": 52147844018,
+  "planning_conclusion": "success",
+  "dependency_adoption": false
+}

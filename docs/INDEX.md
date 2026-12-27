@@ -488,3 +488,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated actual SMB3 server fixture](../scripts/probe_smb_server.py)
 - [Interrupted actual SMB3 fixture evidence](quality/SMB-SERVER-52146910237-FAILURE.json)
 - [Actual SMB fixture namespace failure](quality/SMB-SERVER-52147279063-FAILURE.json)
+- [SMB real negotiation and session admission failure](quality/SMB-SERVER-52147844088-FAILURE.json)
