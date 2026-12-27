@@ -1,0 +1,12 @@
+{
+  "run_id": 52134197385,
+  "job_id": 161207852936,
+  "commit": "1b1d191cd51f395225b1aa9f29eef3ffcaaf5d45",
+  "conclusion": "failure",
+  "failed_stage": "artifact retrieval",
+  "http_status": 429,
+  "fixture_checks_run": 0,
+  "dependency_adoption": false,
+  "android_runtime": "not_run",
+  "next_action": "Respect repository rate limit; do not repeat immediately. Retry targeted hash-pinned candidate review after access is available. No unverified mirror."
+}

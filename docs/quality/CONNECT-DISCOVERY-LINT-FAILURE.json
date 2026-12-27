@@ -47,5 +47,16 @@
     }
   ],
   "correction": "Use Build.VERSION_CODES.TIRAMISU; no lint suppression or SDK downgrade.",
-  "correction_qualification": "pending"
+  "correction_qualification": {
+    "conclusion": "success",
+    "commit": "d598739c4c575c46a1805adb15b9e33f6fdb2549",
+    "run_id": 52133248658,
+    "unit_tests": {
+      "tests": 610,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": "passed"
+  }
 }
