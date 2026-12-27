@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "candidate": "fb3878d746152e886d3a0be61075d81ad78ecce9",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_path": "app/src/main/java/com/decopa/filerion/core/WorkspaceQuota.kt",
+  "source_git_blob_sha": "042ba4063b3d0640b2ec552273c4d286dbbf9a30",
+  "harness_path": "docs/quality/probes/QuotaHarness.kt",
+  "harness_git_blob_sha": "18789cc59e18832691b7a2f8b5c68a6f5f36eb2e",
+  "command": "kotlinc WorkspaceQuota.kt QuotaHarness.kt -include-runtime -d quota.jar && java -jar quota.jar",
+  "assertions": 1546,
+  "failed": 0,
+  "stdout": "LOCAL_QUOTA_ASSERTIONS 1546 passed",
+  "scope": "256 journal lengths times six exact byte/entry boundary cases, three invalid journal sizes, four unknown/symlink/directory/missing cases, three original-stage boundary/overflow cases; synthetic real local files",
+  "limitations": [
+    "Custom smoke harness, not canonical JUnit/Android CI",
+    "Only one production Kotlin source compiled; no integration with checkpoint store tested locally",
+    "No Android provider, disk allocation or power-loss qualification",
+    "Direct Git checkout unavailable: DNS resolution failure; exact Git blob verified before compilation"
+  ]
+}

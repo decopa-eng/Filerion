@@ -240,3 +240,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-04 software closure review](project/WP04-SOFTWARE-REVIEW.md)
 
 - [WP-04 249-test evidence](quality/UNIVERSALFS-BUILD-52035401241.json)
+
+- [Quota local verification](quality/QUOTA-LOCAL-20261227.json) and [reproducer](quality/probes/QuotaHarness.kt)
