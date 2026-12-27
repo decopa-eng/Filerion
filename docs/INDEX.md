@@ -385,3 +385,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [517-test connection evidence](quality/CONNECT-BUILD-52062709273.json)
 - [Connect Android screen](../app/src/main/java/com/decopa/filerion/ConnectActivity.kt)
+- [517-test UI and isolated candidate evidence](quality/CONNECT-BUILD-52063818170.json)
+- [OkHttp guarded manifest failure and correction](quality/CONNECT-ANDROID-52063818168-FAILURE.json)

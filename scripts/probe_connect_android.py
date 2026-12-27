@@ -68,7 +68,49 @@ def assert_graph(expected, actual, allow_startup_edge=False):
         raise ValueError("Candidate graph drift")
 
 
+
+def guarded_source(text):
+    ET.register_namespace("android", A[1:-1])
+    ET.register_namespace("tools", T[1:-1])
+    root=ET.fromstring(text)
+    apps=root.findall("application")
+    if root.tag!="manifest" or len(apps)!=1:
+        raise ValueError("Manifest source drift")
+    app=apps[0]
+    if (app.get(A+"usesCleartextTraffic")!="false" or A+"name" in app.attrib or
+            any(e.tag.startswith("uses-permission") for e in root) or
+            any(e.tag in ("provider","service","receiver","activity-alias") for e in app)):
+        raise ValueError("Unexpected baseline capability")
+    app.set(A+"name",".ConnectProbeApplication")
+    root.insert(0,ET.Element("uses-permission",{A+"name":"android.permission.INTERNET",T+"node":"remove"}))
+    ET.SubElement(app,"provider",{A+"name":PROVIDER,T+"node":"remove"})
+    result=ET.tostring(root,encoding="unicode")
+    ET.fromstring(result)
+    return result
+
+def source_test(baseline):
+    original=ET.fromstring(baseline)
+    modified=ET.fromstring(guarded_source(baseline))
+    app=modified.find("application")
+    assert app.attrib=={**original.find("application").attrib,A+"name":".ConnectProbeApplication"}
+    assert modified.find("uses-permission").attrib=={A+"name":"android.permission.INTERNET",T+"node":"remove"}
+    assert app.find("provider").attrib=={A+"name":PROVIDER,T+"node":"remove"}
+    assert [ET.tostring(e) for e in app.findall("activity")]==[ET.tostring(e) for e in original.find("application").findall("activity")]
+    for invalid in (baseline.replace('usesCleartextTraffic="false"','usesCleartextTraffic="true"'),
+                    baseline.replace('<application ','<application android:name=".Other" '),
+                    baseline.replace('<application ','<uses-permission android:name="android.permission.INTERNET"/><application '),
+                    baseline.replace('</application>','<provider android:name=".Other"/></application>'),
+                    baseline.replace('</manifest>','<application/></manifest>')):
+        if invalid==baseline:
+            raise AssertionError("Source mutation not exercised")
+        try:
+            guarded_source(invalid)
+        except ValueError:
+            continue
+        raise AssertionError("Expected source rejection")
+
 def self_test():
+    source_test((ROOT/"app/src/main/AndroidManifest.xml").read_text())
     raw=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><uses-permission android:name="android.permission.INTERNET"/><application><activity android:name=".MainActivity"/><activity android:name=".ConnectActivity" android:exported="false"/><provider android:name="{PROVIDER}" android:exported="false" android:authorities="{PKG}.androidx-startup"><meta-data android:name="{INITIALIZER}" android:value="androidx.startup"/></provider></application></manifest>'
     guarded=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><application android:name=".ConnectProbeApplication" android:usesCleartextTraffic="false"><activity android:name=".MainActivity"/><activity android:name=".ConnectActivity" android:exported="false"/></application></manifest>'
     assert len(manifest_summary(ET.fromstring(raw),False)["permissions"])==1
@@ -103,7 +145,7 @@ def self_test():
     reject_graph(expected,True)
     reject_graph({**explicit,"artifacts":[{**explicit["artifacts"][0],"sha256":"0"*64}]+
                  explicit["artifacts"][1:]},True)
-    print("CONNECT_ANDROID_FIXTURES 14/14 passed",flush=True)
+    print("CONNECT_ANDROID_FIXTURES 20/20 passed",flush=True)
 
 def main():
     self_test()
@@ -189,15 +231,7 @@ def main():
             return data
         raw=inspect("raw_candidate",False)
         manifest=proj/"app/src/main/AndroidManifest.xml"
-        text=manifest.read_text()
-        first='<manifest xmlns:android="http://schemas.android.com/apk/res/android">'
-        if text.count(first)!=1 or text.count("<application ")!=1 or text.count("</application>")!=1:
-            raise ValueError("Manifest source drift")
-        text=text.replace(first,first[:-1]+' xmlns:tools="http://schemas.android.com/tools">\n'
-            '    <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>')
-        text=text.replace("<application ",'<application android:name=".ConnectProbeApplication" android:usesCleartextTraffic="false" ')
-        text=text.replace("</application>",f'<provider android:name="{PROVIDER}" tools:node="remove"/>\n    </application>')
-        manifest.write_text(text)
+        manifest.write_text(guarded_source(manifest.read_text()))
         src=proj/"app/src/main/java/com/decopa/filerion"
         (src/"ConnectProbeApplication.kt").write_text(
             'package com.decopa.filerion\nimport android.app.Application\nimport okhttp3.OkHttp\n'

@@ -1,0 +1,43 @@
+{
+  "run_id": 52063818168,
+  "job_id": 160982726755,
+  "commit": "f7abbf22953ecb83cbbd8315d6e5add2725e7279",
+  "conclusion": "failure",
+  "fixtures": {
+    "passed": 14,
+    "total": 14
+  },
+  "graphs": [
+    {
+      "scope": "raw",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 16
+    },
+    {
+      "scope": "guarded",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 17
+    }
+  ],
+  "raw_apk": {
+    "bytes": 4987935,
+    "sha256": "e6f60c7b95ae2de605297f8030b66ae2360b59aaf56f42a042f222ad69f186c0",
+    "debug_signature_verified": true,
+    "permissions": [
+      "android.permission.INTERNET"
+    ]
+  },
+  "guarded_apk": "not_built",
+  "failure": "processDebugMainManifest: Error parsing AndroidManifest.xml",
+  "source_diagnosis": "duplicate android:usesCleartextTraffic attribute inserted by old textual rewrite",
+  "correction": "structured XML rewrite and six source fixtures; full CI pending",
+  "local_helper_replay": {
+    "passed": 6,
+    "total": 6,
+    "scope": "copied baseline and proposed helper only"
+  },
+  "device_runtime": "not_run",
+  "dependency_adoption": false
+}
