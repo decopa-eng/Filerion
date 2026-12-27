@@ -371,3 +371,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Connect CI evidence](quality/CONNECT-BUILD-52054814245.json)
 - [Connect CI evidence](quality/CONNECT-FUNCTIONAL-52054814199.json)
 - [Connect CI evidence](quality/CONNECT-ANDROID-52054814179.json)
+
+- [481-test Connect evidence](quality/CONNECT-BUILD-52055268939.json)
+- [Remote session coordinator](../app/src/main/java/com/decopa/filerion/core/DavSession.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt)
