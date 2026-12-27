@@ -234,4 +234,8 @@
     <string name="peer_transfer_stopped">Transfer stopped: approval expired, connection changed or cancellation was requested. A private recovery copy may remain.</string>
     <string name="peer_transfer_metadata">Suggested name: %1$s\nDeclared type: %2$s (not content verification)</string>
     <string name="peer_transfer_save_confirm">Save this verified received copy as a new file? Review the suggested name and declared type. Choose the location in Android. No file is opened or executed.</string>
+    <string name="connect_local_permission">Allow local network access</string>
+    <string name="connect_local_permission_notice">Android 17 requires separate permission for direct local-network connections. Grant it only if you intend to use local file transfer or a local WebDAV server. No connection starts automatically.</string>
+    <string name="connect_local_permission_denied">Local network permission not granted. Local transfers are disabled; you can grant access later in system settings.</string>
+    <string name="connect_local_permission_granted">Local network permission granted. Confirm the connection separately.</string>
 </resources>

@@ -428,3 +428,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [609-test manual peer transfer CI evidence](quality/CONNECT-BUILD-52128066083.json)
 - [609-test direct source and recovery save CI evidence](quality/CONNECT-BUILD-52128950687.json)
 - [609-test local link continuity CI evidence](quality/CONNECT-BUILD-52130078556.json)
+- [Android 17 local network permission boundary](../app/src/main/java/com/decopa/filerion/LocalNetworkAccess.kt)

@@ -1,9 +1,7 @@
 package com.decopa.filerion
 
-import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -124,8 +122,45 @@ internal class ConnectActivity : Activity() {
             setOnClickListener { if (active && screen === identity) action() }
         })
     }
-    private fun hasNetwork() = packageName == "com.decopa.filerion.connecttest" &&
-        checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+    private var permissionPending = false
+    private var permissionReturned = false
+
+    private fun hasNetwork() = LocalNetworkAccess.candidate(this)
+
+    @Suppress("DEPRECATION")
+    private fun requestLocalAccess() {
+        if (!active || preparing || session != null || permissionPending ||
+            !LocalNetworkAccess.needsRequest(this)) return
+        permissionPending = true
+        try { requestPermissions(arrayOf(LocalNetworkAccess.PERMISSION),LocalNetworkAccess.REQUEST) }
+        catch (_: Exception) {
+            permissionPending = false
+            notice = R.string.connect_local_permission_denied
+            renderForm()
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>,
+                                            grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode,permissions,grantResults)
+        if (requestCode != LocalNetworkAccess.REQUEST || !permissionPending) return
+        permissionPending = false
+        permissionReturned = true
+        if (active) completePermissionRequest()
+    }
+
+    private fun completePermissionRequest() {
+        permissionReturned = false
+        notice = if (LocalNetworkAccess.granted(this)) R.string.connect_local_permission_granted
+            else R.string.connect_local_permission_denied
+        renderForm()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        active = true
+        if (permissionReturned) completePermissionRequest()
+    }
 
     private fun renderForm() {
         stopProgress()
@@ -134,6 +169,10 @@ internal class ConnectActivity : Activity() {
         line(root,getString(R.string.connect_title))
         line(root,getString(R.string.connect_notice))
         if (!hasNetwork()) line(root,getString(R.string.connect_offline))
+        else if (LocalNetworkAccess.needsRequest(this)) {
+            line(root,getString(R.string.connect_local_permission_notice))
+            button(root,R.string.connect_local_permission,!preparing && !permissionPending) { requestLocalAccess() }
+        }
         val origin = field(R.string.connect_origin,512,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_URI)
         val folder = field(R.string.connect_folder,8192,InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS)
         folder.setText("/")
@@ -343,7 +382,7 @@ internal class ConnectActivity : Activity() {
         dialog = null
         session?.close()
         session = null
-        finish()
+        if (!permissionPending) finish()
         super.onPause()
     }
 }

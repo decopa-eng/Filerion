@@ -81,7 +81,9 @@ def main():
         original=manifest.read_text()
         if "<uses-permission" in original or 'android:usesCleartextTraffic="false"' not in original:
             raise ValueError("Unexpected base manifest")
-        manifest.write_text(original.replace("    <application ",'    <uses-permission android:name="android.permission.INTERNET"/>\n    <application ',1))
+        candidate_permissions = ["android.permission.INTERNET", "android.permission.ACCESS_LOCAL_NETWORK"]
+        permission_xml = "".join(f'    <uses-permission android:name="{name}"/>\n' for name in candidate_permissions)
+        manifest.write_text(original.replace("    <application ",permission_xml+"    <application ",1))
         gradle=proj/"app/build.gradle.kts"
         source=gradle.read_text()
         if source.count('applicationId = "com.decopa.filerion"')!=1:
@@ -101,7 +103,8 @@ def main():
         badging=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","badging",str(apk)],text=True,timeout=30)
         permissions=[line for line in badging.splitlines() if line.startswith("uses-permission")]
         if ("package: name='com.decopa.filerion.connecttest'" not in badging or
-                len(permissions)!=1 or "name='android.permission.INTERNET'" not in permissions[0]):
+                len(permissions)!=len(candidate_permissions) or
+                not all(any(f"name='{name}'" in line for line in permissions) for name in candidate_permissions)):
             raise ValueError("Unexpected Connect candidate identity or permissions")
         xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],text=True,timeout=30)
         if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
@@ -112,7 +115,7 @@ def main():
             raise ValueError("Connect candidate activity export setting")
         subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
-        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":["android.permission.INTERNET"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
 if __name__=="__main__":
     main()

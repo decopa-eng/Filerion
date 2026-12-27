@@ -1,9 +1,7 @@
 package com.decopa.filerion
 
-import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.pm.PackageManager
 import android.content.Intent
 import android.os.CancellationSignal
 import com.decopa.filerion.storage.SafNewDocumentExporter
@@ -75,8 +73,38 @@ internal class PeerTransferActivity : Activity() {
     private var dialog: AlertDialog? = null
     private var job: Job? = null
 
-    private fun hasNetwork() = packageName == "com.decopa.filerion.connecttest" &&
-        checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+    private var permissionPending = false
+    private var permissionReturned = false
+
+    private fun hasNetwork() = LocalNetworkAccess.granted(this)
+
+    private fun permissionResult() {
+        if (!active || !permissionReturned) return
+        permissionReturned = false
+        if (hasNetwork()) refresh()
+        else { notice = getString(R.string.connect_local_permission_denied); render() }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun requestLocalAccess() {
+        if (!active || busy || permissionPending || !LocalNetworkAccess.needsRequest(this)) return
+        permissionPending = true
+        try { requestPermissions(arrayOf(LocalNetworkAccess.PERMISSION),LocalNetworkAccess.REQUEST) }
+        catch (_: Exception) {
+            permissionPending = false
+            notice = getString(R.string.connect_local_permission_denied)
+            render()
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>,
+                                            grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode,permissions,grantResults)
+        if (requestCode != LocalNetworkAccess.REQUEST || !permissionPending) return
+        permissionPending = false
+        permissionReturned = true
+        permissionResult()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,6 +124,7 @@ internal class PeerTransferActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
+        permissionResult()
         val ready = savePicker.take()
         if (ready != null) {
             pickerReturned = false
@@ -374,8 +403,12 @@ internal class PeerTransferActivity : Activity() {
         line(getString(R.string.peer_transfer_notice))
         notice?.let { line(it,true) }
         val current = inventory
-        if (!hasNetwork()) line(getString(R.string.connect_offline))
-        else if (pickerOpen || savePicker.busy) {
+        if (!hasNetwork()) {
+            if (LocalNetworkAccess.needsRequest(this)) {
+                line(getString(R.string.connect_local_permission_notice))
+                button(R.string.connect_local_permission,!permissionPending) { requestLocalAccess() }
+            } else line(getString(R.string.connect_offline))
+        } else if (pickerOpen || savePicker.busy) {
             line(getString(R.string.connect_working))
         } else if (busy) {
             line(getString(R.string.connect_working))
