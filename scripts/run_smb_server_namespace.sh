@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Invoked only in a disposable hosted-runner PID/network namespace.
+set -euo pipefail
+umask 077
+test "$#" -eq 4
+base=$1
+account=$2
+java=$3
+cp=$4
+[[ "$base" =~ ^/tmp/filerion-smb-server-[A-Za-z0-9_]+$ ]]
+[[ "$account" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]
+test "$(id -u)" = 0
+test "$account" != root
+test "$(id -u "$account")" != 0
+test "$(readlink /proc/self/ns/net)" != "$(readlink /proc/1/ns/net)" || test "$(cat /proc/1/comm)" = bash
+# Only loopback exists. No network interfaces or default route are added.
+test "$(ip -o link show | wc -l)" -eq 1
+ip link set lo up
+test -z "$(ip route show)"
+serverdir="$base/server"
+test -d "$serverdir" && test ! -L "$serverdir"
+server=""
+cleanup() {
+  if [[ -n "$server" ]]; then
+    kill "$server" 2>/dev/null || true
+    wait "$server" 2>/dev/null || true
+  fi
+  rm -rf -- "$serverdir"
+}
+trap cleanup EXIT
+IFS= read -r password
+[[ "$password" =~ ^[0-9a-f]{48}$ ]]
+# Private Samba-only passdb; never set a Unix password.
+printf '%s\n%s\n' "$password" "$password" |
+  smbpasswd -c "$serverdir/smb.conf" -s -a "$account" >/dev/null
+testparm -s "$serverdir/smb.conf" >/dev/null 2>&1
+smbd --foreground --no-process-group --configfile="$serverdir/smb.conf" \
+  >"$serverdir/daemon.log" 2>&1 &
+server=$!
+for attempt in {1..40}; do
+  kill -0 "$server"
+  if ss -H -ltn 'sport = :1445' | grep -q '127\.0\.0\.1:1445'; then break; fi
+  sleep 0.1
+done
+test "$(ss -H -ltn 'sport = :1445' | wc -l)" -eq 1
+ss -H -ltn 'sport = :1445' | grep -q '127\.0\.0\.1:1445'
+echo "SMB_SERVER_STAGE isolated_listener"
+# Run the candidate JARs without elevated privileges or runner secrets.
+printf '%s\n' "$password" |
+  runuser -u "$account" -- env -i PATH=/usr/bin:/bin HOME="$base" \
+    "$java" -cp "$cp" SmbServerFixtureProbe "$account"
+unset password

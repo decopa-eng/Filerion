@@ -485,3 +485,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SMB read-only wire scope](../docs/quality/probes/SmbReadScopeCandidate.java)
 - [SMB local resolver candidate](../docs/quality/probes/SmbScopedDiskCandidate.java)
 - [SMB exact share and read-only CREATE gate evidence](quality/SMB-TRANSPORT-GATE-52146035586.json)
+- [Isolated actual SMB3 server fixture](../scripts/probe_smb_server.py)

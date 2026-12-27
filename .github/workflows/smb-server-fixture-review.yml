@@ -1,0 +1,74 @@
+name: SMB server fixture review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/probe_smb_server.py'
+      - 'scripts/run_smb_server_namespace.sh'
+      - 'docs/quality/probes/SmbEncryptedTransportCandidate.java'
+      - 'docs/quality/probes/SmbServerFixtureProbe.java'
+      - 'docs/quality/probes/SmbReadScopeCandidate.java'
+      - 'docs/quality/probes/SmbScopedDiskCandidate.java'
+      - '.github/workflows/smb-server-fixture-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smb-server-fixture-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  passive:
+    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = decopa-eng/Filerion
+          test "$GITHUB_SERVER_URL" = https://github.com
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git -c credential.helper= fetch --no-tags --depth=1 "https://github.com/decopa-eng/Filerion.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
+          printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
+      - name: Prepare distro-authenticated Samba without system service activation
+        run: |
+          set -euo pipefail
+          if ! command -v smbd >/dev/null || ! command -v smbpasswd >/dev/null; then
+            policy=/usr/sbin/policy-rc.d
+            created=0
+            cleanup() { if [[ "$created" = 1 ]]; then sudo rm -f "$policy"; fi; }
+            trap cleanup EXIT
+            if [[ ! -e "$policy" && ! -L "$policy" ]]; then
+              printf '#!/bin/sh\nexit 101\n' | sudo tee "$policy" >/dev/null
+              sudo chmod 755 "$policy"
+              created=1
+            else
+              code=0
+              sudo "$policy" smbd start || code=$?
+              test "$code" = 101
+            fi
+            sudo timeout 180s apt-get update -qq
+            sudo timeout 240s env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends samba
+          fi
+          command -v smbd
+          command -v smbpasswd
+          smbd --version
+          if pgrep -x smbd >/dev/null; then echo 'Unexpected system SMB service'; exit 1; fi
+      - name: Compile exact SMBJ inputs and run isolated real encrypted server fixture
+        run: python3 -B scripts/probe_smb_server.py
+      - name: Ensure tracked files unchanged
+        if: always()
+        run: git diff --exit-code HEAD --

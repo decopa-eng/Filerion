@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NAMES = {"advisory-details.yml", "android-build-spike.yml", "foundation-build.yml",
          "dependency-advisory-spike.yml", "patch-candidate-screen.yml",
          "patched-build-trial.yml", "planning-quality.yml",
-         "residual-origin-probe.yml", "sdk-feasibility.yml", "toolchain-preflight.yml", "vendor-guava-metadata.yml", "connect-candidate-review.yml", "connect-graph-review.yml", "connect-functional-review.yml", "connect-android-review.yml", "remote-provider-passive.yml", "sftp-candidate-review.yml", "sftp-android-review.yml", "ftps-candidate-review.yml", "ftps-android-review.yml", "smb-runtime-review.yml", "smb-transport-gate-review.yml"}
+         "residual-origin-probe.yml", "sdk-feasibility.yml", "toolchain-preflight.yml", "vendor-guava-metadata.yml", "connect-candidate-review.yml", "connect-graph-review.yml", "connect-functional-review.yml", "connect-android-review.yml", "remote-provider-passive.yml", "sftp-candidate-review.yml", "sftp-android-review.yml", "ftps-candidate-review.yml", "ftps-android-review.yml", "smb-runtime-review.yml", "smb-transport-gate-review.yml", "smb-server-fixture-review.yml"}
 GUARD = "    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false"
 
 
