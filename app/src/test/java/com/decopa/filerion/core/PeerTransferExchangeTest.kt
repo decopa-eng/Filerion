@@ -95,6 +95,25 @@ class PeerTransferExchangeTest {
         assertEquals(receipt,approved.revalidate(receipt.operationId))
     }
 
+    @Test fun changedApprovedSnapshotDoesNotDiscloseOfferMetadata() {
+        val root = temp.newFolder().toPath()
+        val source = PrivateCopyStager(root)
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        java.nio.file.Files.write(root.resolve("${receipt.operationId}.stage"),"xyz".toByteArray())
+        val grant = grant(offer,source)
+        val token = requireNotNull(grant.takeToken())
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.send(session,receipt,grant,token,peer,source,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.READY)),output)
+        }
+        assertEquals(0,output.size())
+        assertTrue(token.all { it == 0.toByte() })
+        assertNull(grant.takeToken())
+        assertEquals(CopyPhase.VERIFIED,source.checkpoint(receipt.operationId)?.progress?.phase)
+    }
+
     @Test fun senderDoesNotSendBodyWithoutMatchingReady() {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
@@ -158,6 +177,25 @@ class PeerTransferExchangeTest {
                 ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
         }
         assertEquals(0,output.size())
+    }
+
+    @Test fun insufficientPrivateQuotaNeverSendsReadyOrCreatesCheckpoint() {
+        val source = workspace()
+        val offer = offer(stage(source,"abc".toByteArray()))
+        val root = temp.newFolder().toPath()
+        val target = PrivateCopyStager(root,workspaceBytes=2)
+        val output = ByteArrayOutputStream()
+        val consent = approve(offer,target)
+        denied {
+            PeerTransferExchange.receive(consent,peer,target,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertEquals(0,output.size())
+        assertEquals(0L,java.nio.file.Files.list(root).use { it.count() })
+        denied {
+            PeerTransferExchange.receive(consent,peer,target,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
+        }
     }
 
     @Test fun receiverNeverAcknowledgesWrongDigestTruncatedOrExtraBody() {

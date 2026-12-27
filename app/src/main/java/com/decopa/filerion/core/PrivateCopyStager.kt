@@ -106,7 +106,11 @@ class PrivateCopyStager(private val directory: Path,
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
         if (!Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Stage already exists or is inaccessible")
+        if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
+            throw StagedCopy.Cancelled()
         quota.admit(directory, expectedBytes ?: maxBytes)
+        if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
+            throw StagedCopy.Cancelled()
         if (checkpoints.begin(id) == null) throw IOException("Operation already exists")
         val started = checkpoints.advance(id, 0, CopyEvent.START)
             ?: throw IOException("Cannot enter staging phase")
@@ -117,6 +121,8 @@ class PrivateCopyStager(private val directory: Path,
             val owner = Thread.currentThread()
             var accepting = true
             try {
+                if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
+                    throw StagedCopy.Cancelled()
                 withSource { openSource, sourceCancelled ->
                     if (Thread.currentThread() !== owner || !accepting) {
                         throw IOException("Source adapter must be synchronous")
@@ -539,6 +545,7 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     internal fun streamToPeerAndConfirm(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
                                         output: OutputStream, cancelled: () -> Boolean,
+                                        beforeBody: () -> Unit = {},
                                         confirm: () -> Unit) {
         if (staging) throw IOException("A staging operation is active")
         val scope = PeerReadGrant.Scope(receipt.operationId, receipt.evidence.bytes, receipt.evidence.sha256)
@@ -552,6 +559,10 @@ class PrivateCopyStager(private val directory: Path,
                 current.evidence != receipt.evidence || receipt.evidence.bytes > PeerReadGrant.MAX_BYTES)
                 throw IOException("Peer stage receipt mismatch")
             verifyRetained(id, receipt.evidence, ::stopped)
+            if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            // Trusted bounded offer/ready exchange, only after local verification.
+            beforeBody()
+            if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             StagedCopy.streamExact({
                 Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
             }, output, receipt.evidence, ::stopped)

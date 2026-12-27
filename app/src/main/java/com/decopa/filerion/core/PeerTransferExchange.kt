@@ -108,9 +108,11 @@ internal object PeerTransferExchange {
             try {
                 if (!lease.authorizesSource(stager)) throw IOException("Peer source not authorized")
                 fun pending() = deadline.stopped() || !lease.isActive()
-                writeFrame(output,offer,::pending)
-                expect(input,offer,PeerTransferFrame.Kind.READY,::pending)
-                stager.streamToPeerAndConfirm(receipt,lease,output,deadline::stopped) {
+                stager.streamToPeerAndConfirm(receipt,lease,output,deadline::stopped,
+                    beforeBody={
+                        writeFrame(output,offer,::pending)
+                        expect(input,offer,PeerTransferFrame.Kind.READY,::pending)
+                    }) {
                     writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.BODY_END),::pending)
                     expect(input,offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED,::pending)
                 }

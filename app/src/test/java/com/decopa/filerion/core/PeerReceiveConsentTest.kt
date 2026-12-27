@@ -159,6 +159,20 @@ class PeerReceiveConsentTest {
         assertEquals(0L,Files.list(root).use { it.count() })
     }
 
+    @Test fun alreadyCancelledReceiveDoesNotCreateJournalOrOpenSource() {
+        val root = temp.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        approve(stager).use { consent ->
+            denied {
+                consent.receive(session,scope,peer,stager,cancelled={ true }) {
+                    fail("Must not open")
+                }
+            }
+            denied { receive(consent,stager) }
+        }
+        assertEquals(0L,Files.list(root).use { it.count() })
+    }
+
     @Test fun wrongPrivateTargetConsumesApprovalWithoutCreatingAnyStage() {
         val approvedRoot = temp.newFolder().toPath()
         val wrongRoot = temp.newFolder().toPath()
