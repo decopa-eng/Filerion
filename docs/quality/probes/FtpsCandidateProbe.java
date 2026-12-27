@@ -73,6 +73,22 @@ public final class FtpsCandidateProbe {
     public static void main(String[] args) throws Exception {
         require(args.length==4,"Fixture argument count");
         SSLContext context=trust(args[2],args[3]);
+        require(FtpsReadChannelCandidate.lanEndpoint("192.168.1.2",
+            InetAddress.getByAddress(new byte[]{(byte)192,(byte)168,1,2}),21),"LAN gate");
+        require(!FtpsReadChannelCandidate.lanEndpoint("8.8.8.8",
+            InetAddress.getByAddress(new byte[]{8,8,8,8}),21),"Public gate");
+        require(!FtpsReadChannelCandidate.validCredential("reader","x\r\nDELE a".toCharArray()),
+            "Credential command injection");
+        require(!FtpsReadChannelCandidate.validCredential("reader\nUSER x","pass".toCharArray()),
+            "Account command injection");
+        char[] rejected="fixture".toCharArray();
+        try {
+            FtpsReadChannelCandidate.openLan("127.0.0.1",InetAddress.getByAddress(new byte[]{127,0,0,1}),
+                21,"reader",rejected,()->false);
+            throw new AssertionError("Loopback admitted as LAN");
+        } catch(IOException expected) {
+            for(char c:rejected) require(c==0,"Rejected password retained");
+        }
         try (var valid=FtpsReadChannelCandidate.open(context,Integer.parseInt(args[0]),()->false)) {
             require(valid.mlst("/").equals("type=dir; /"),"MLST root");
             java.util.ArrayList<String> rows=new java.util.ArrayList<>();

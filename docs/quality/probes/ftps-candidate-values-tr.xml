@@ -1,0 +1,12 @@
+    <string name="ftps_candidate_title">FTPS (izole aday)</string>
+    <string name="ftps_candidate_notice">Salt okunur yerel IPv4. Tam IP adresini içeren ve platformun güvendiği sertifikayla açık AUTH TLS, korumalı EPSV veri kanalı. Sunucuda sınırlandırılmış hesap kullanın. Şifresiz bağlantıya geçiş yok. Dosyalar özel kurtarma alanında kalır.</string>
+    <string name="ftps_candidate_origin">ftps://192.168.1.10:21</string>
+    <string name="ftps_candidate_account">FTPS hesabı</string>
+    <string name="ftps_candidate_confirm">Sunucu adresini, hesabı ve kök dizini onaylayın. Sertifika güveni ve IP kimliği girişten önce denetlenir.</string>
+    <string name="ftps_candidate_password">FTPS parolası</string>
+    <string name="ftps_candidate_password_notice">Bu işlem için mevcut parolayı girin. Yalnızca yazdırılabilir ASCII karakterleri. Kaydedilmez. TLS doğrulamasından önce gönderilmez.</string>
+    <string name="ftps_candidate_failed">FTPS işlemi başarısız. Onaylanan adresi, sertifikayı, hesabı ve sunucu özelliklerini kontrol edin. Otomatik tekrar yok.</string>
+    <string name="ftps_candidate_up">Üst dizin</string>
+    <string name="ftps_candidate_skipped">Dışlanan kayıtlar: %1$d</string>
+    <string name="ftps_candidate_read">%1$s (%2$s bayt) için doğrulanmış özel kopya hazırlansın mı?</string>
+    <string name="ftps_candidate_disconnect">FTPS oturumunu kapat</string>

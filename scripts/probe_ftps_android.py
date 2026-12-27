@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Package the exact qualified FTPS JARs and loopback bridge in a temporary APK.
-No install, permissions, production dependency, runtime test or release.
+"""Package exact FTPS JARs and isolated LAN browser in a temporary APK.
+No install, production dependency, actual remote connection, runtime test or release.
 """
 import json
 import os
@@ -88,6 +88,8 @@ def main():
         carrier=(PROBES/"FtpsReadChannelCandidate.java").read_text()
         (src/"FtpsReadChannelCandidate.java").write_text("package com.decopa.filerion.core;\n"+carrier)
         shutil.copy2(PROBES/"FtpsLoopbackTransport.kt",src/"FtpsLoopbackTransport.kt")
+        shutil.copy2(PROBES/"FtpsLanTransport.kt",src/"FtpsLanTransport.kt")
+        shutil.copy2(PROBES/"FtpsCandidateActivity.kt",src.parent/"FtpsCandidateActivity.kt")
         build=app/"build.gradle.kts"
         original=build.read_text()
         old='applicationId = "com.decopa.filerion"'
@@ -101,7 +103,27 @@ def main():
         manifest=ET.parse(app/"src/main/AndroidManifest.xml").getroot()
         if any(x.tag.startswith("uses-permission") for x in manifest):
             raise ValueError("Baseline permission drift")
-        candidate_permissions=[]
+        candidate_permissions=["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"]
+        manifest_path=app/"src/main/AndroidManifest.xml"
+        original_manifest=manifest_path.read_text()
+        marker='    <activity android:name=".ConnectActivity" android:exported="false"/>'
+        if original_manifest.count(marker)!=1: raise ValueError("Connect entry drift")
+        permission_xml="".join(f'    <uses-permission android:name="{name}"/>\n' for name in candidate_permissions)
+        manifest_path.write_text(original_manifest.replace("    <application ",permission_xml+"    <application ",1)
+            .replace(marker,marker+'\n        <activity android:name=".FtpsCandidateActivity" android:exported="false"/>',1))
+        connect=src.parent/"ConnectActivity.kt"
+        content=connect.read_text()
+        anchor="        val origin = field(R.string.connect_origin,"
+        if content.count(anchor)!=1: raise ValueError("Connect form drift")
+        connect.write_text(content.replace(anchor,
+            '        button(root,R.string.ftps_candidate_title,!preparing) {\n'
+            '            startActivity(Intent(this,FtpsCandidateActivity::class.java))\n        }\n'+anchor,1))
+        for locale in ("values","values-tr"):
+            strings=app/"src/main/res"/locale/"strings.xml"
+            content=strings.read_text()
+            extra=(PROBES/("ftps-candidate-"+locale+".xml")).read_text()
+            if content.count("</resources>")!=1: raise ValueError("String resource drift")
+            strings.write_text(content.replace("</resources>",extra+"\n</resources>"))
         java=os.environ["JAVA_HOME_21_X64"]
         env={**os.environ,"JAVA_HOME":java,"PATH":java+"/bin:"+os.environ["PATH"],
              "GRADLE_USER_HOME":str(work/"gradle-home")}
@@ -130,13 +152,14 @@ def main():
             raise ValueError("Unexpected component")
         activity_names=re.findall(r'(?m)^\s*A: android:name(?:\([^)]*\))?="(com\.decopa\.filerion\.[^"]+Activity)"',xmltree)
         if sorted(activity_names)!=sorted("com.decopa.filerion."+n for n in
-            ("MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity")):
+            ("MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity","FtpsCandidateActivity")):
             raise ValueError("Activity inventory drift")
         run([str(bt/"apksigner"),"verify",str(apk)],timeout=30)
         # Verify actual class definitions via dexdump, not a mere source import.
         needed={"Lorg/apache/commons/net/ftp/FTPSClient;","Lorg/apache/commons/io/IOUtils;",
                 "Lcom/decopa/filerion/core/FtpsReadChannelCandidate;",
-                "Lcom/decopa/filerion/core/FtpsLoopbackTransport;"}
+                "Lcom/decopa/filerion/core/FtpsLoopbackTransport;",
+                "Lcom/decopa/filerion/core/FtpsLanTransport;","Lcom/decopa/filerion/FtpsCandidateActivity;"}
         found=set()
         with zipfile.ZipFile(apk) as archive:
             for name,data in expected.items():

@@ -465,3 +465,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated FTPS Android packaging](../scripts/probe_ftps_android.py)
 - [FTPS foreground browser session](../app/src/main/java/com/decopa/filerion/core/FtpsBrowserSession.kt)
 - [Successful isolated FTPS Android package](quality/FTPS-ANDROID-52140465471.json)
+- [FTPS cancellation qualification](quality/FTPS-CANDIDATE-52140981220.json)
+- [Isolated LAN FTPS browser](../docs/quality/probes/FtpsCandidateActivity.kt)

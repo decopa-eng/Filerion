@@ -28,6 +28,8 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
     private final AtomicBoolean controlClaimed=new AtomicBoolean();
     private final Timer watchdog=new Timer("filerion-ftps-fixture-deadline",true);
     private final SSLContext context;
+    private final String approvedHost;
+    private final InetAddress approvedAddress;
     private final Client client;
     private volatile Socket controlRaw,dataRaw;
     private byte[] controlPin;
@@ -35,8 +37,9 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
     boolean dataIdentityRejected;
     @FunctionalInterface interface Visitor { void line(String line) throws IOException; }
 
-    private FtpsReadChannelCandidate(SSLContext trust,BooleanSupplier cancelled) {
-        context=trust; this.cancelled=cancelled; client=new Client(trust);
+    private FtpsReadChannelCandidate(SSLContext trust,String host,InetAddress address,BooleanSupplier cancelled) {
+        context=trust; approvedHost=host; approvedAddress=address;
+        this.cancelled=cancelled; client=new Client(trust);
         watchdog.scheduleAtFixedRate(new TimerTask(){
             @Override public void run(){ if (shouldStop()) abort(); }
         },0,50);
@@ -130,9 +133,24 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
             if(sendCommand("AUTH","TLS")!=234) throw new IOException("Explicit TLS required");
         }
         byte[] leaf() throws IOException {
-            if (!(_socket_ instanceof SSLSocket tls) || !getRemoteAddress().isLoopbackAddress())
+            if (!(_socket_ instanceof SSLSocket tls) || !approvedAddress.equals(getRemoteAddress()))
                 throw new IOException("Control TLS rejected");
             return digest(tls.getSession());
+        }
+        // Avoid an immutable password String or a protocol-command event.
+        // The TLS writer/provider may still retain internal copies.
+        void authenticate(String account,char[] password) throws IOException {
+            check();
+            if(controlPin==null || !(_socket_ instanceof SSLSocket) ||
+                !validCredential(account,password)) throw new IOException("Credential rejected");
+            if(sendCommand("USER",account)!=331) throw new IOException("Password authentication required");
+            check();
+            _controlOutput_.write("PASS ");
+            _controlOutput_.write(password,0,password.length);
+            _controlOutput_.write("\r\n");
+            _controlOutput_.flush();
+            if(getReply()!=230) throw new IOException("Authentication rejected");
+            check();
         }
     }
 
@@ -140,24 +158,61 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
         try { return MessageDigest.getInstance("SHA-256").digest(session.getPeerCertificates()[0].getEncoded()); }
         catch(Exception failure){ throw new IOException("TLS identity unavailable"); }
     }
+    static boolean validCredential(String account,char[] password) {
+        if(account==null || account.length()<1 || account.length()>128 ||
+            account.chars().anyMatch(c->c<33 || c>126) ||
+            password==null || password.length<1 || password.length>1024) return false;
+        for(char c:password) if(c<32 || c>126) return false;
+        return true;
+    }
+    static boolean lanEndpoint(String host,InetAddress address,int port) {
+        if(address==null || !host.equals(address.getHostAddress()) || port<1 || port>65535) return false;
+        byte[] bytes=address.getAddress();
+        if(bytes.length!=4) return false;
+        int a=bytes[0]&255,b=bytes[1]&255;
+        return a==10 || (a==172 && b>=16 && b<=31) || (a==192 && b==168) || (a==169 && b==254);
+    }
     static FtpsReadChannelCandidate open(SSLContext trust,int port,BooleanSupplier cancelled) throws IOException {
         if(port<1024 || port>65535) throw new IOException("Fixture port");
-        FtpsReadChannelCandidate result=new FtpsReadChannelCandidate(trust,cancelled);
+        return openApproved(trust,"127.0.0.1",InetAddress.getByAddress(new byte[]{127,0,0,1}),
+            port,"fixture","fixture-only".toCharArray(),cancelled);
+    }
+    /** LAN candidate uses only default platform trust and exact IP SAN checking.
+     * No caller-supplied trust manager, certificate bypass or public DNS.
+     * Takes ownership of password even on admission failure.
+     */
+    static FtpsReadChannelCandidate openLan(String host,InetAddress address,int port,String account,
+                                             char[] password,BooleanSupplier cancelled) throws IOException {
         try {
+            if(!lanEndpoint(host,address,port) || !validCredential(account,password))
+                throw new IOException("LAN approval rejected");
+            SSLContext trust=SSLContext.getInstance("TLS");
+            trust.init(null,null,null);
+            return openApproved(trust,host,address,port,account,password,cancelled);
+        } catch(Exception failure) {
+            throw new IOException("FTPS LAN connection rejected");
+        } finally { if(password!=null) java.util.Arrays.fill(password,'\0'); }
+    }
+    private static FtpsReadChannelCandidate openApproved(SSLContext trust,String host,InetAddress address,
+        int port,String account,char[] password,BooleanSupplier cancelled) throws IOException {
+        FtpsReadChannelCandidate result=null;
+        try {
+            if(!validCredential(account,password)) throw new IOException("Credential rejected");
+            result=new FtpsReadChannelCandidate(trust,host,address,cancelled);
             result.check();
-            result.client.connect("127.0.0.1",port);
+            result.client.connect(host,port);
             result.controlPin=result.client.leaf();
             result.client.setSoTimeout(IO_MS);
-            result.check();
-            if(!result.client.login("fixture","fixture-only")) throw new IOException("Fixture authentication failed");
+            try { result.client.authenticate(account,password); }
+            finally { java.util.Arrays.fill(password,'\0'); }
             result.client.execPBSZ(0); result.client.execPROT("P");
             if(!result.client.setFileType(FTP.BINARY_FILE_TYPE)) throw new IOException("Binary required");
             result.check();
             return result;
         } catch(Exception failure) {
-            try { result.close(); } catch(IOException ignored){}
+            if(result!=null) try { result.close(); } catch(IOException ignored){}
             throw new IOException("FTPS candidate connection rejected");
-        }
+        } finally { java.util.Arrays.fill(password,'\0'); }
     }
     private static void literal(String path) throws IOException {
         if(path==null || !path.startsWith("/") || path.length()>8192 ||
@@ -198,7 +253,7 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
             raw.setSoTimeout(IO_MS);
             int code=client.sendCommand(command,path);
             if(code!=125 && code!=150) throw new IOException("Data command rejected");
-            SSLSocket tls=(SSLSocket)context.getSocketFactory().createSocket(raw,"127.0.0.1",port,true);
+            SSLSocket tls=(SSLSocket)context.getSocketFactory().createSocket(raw,approvedHost,port,true);
             tls.setEnabledProtocols(new String[]{"TLSv1.3","TLSv1.2"});
             SSLParameters params=tls.getSSLParameters();
             params.setEndpointIdentificationAlgorithm("HTTPS");

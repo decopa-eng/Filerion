@@ -6,6 +6,9 @@ on:
     paths:
       - 'scripts/probe_ftps_android.py'
       - 'docs/quality/probes/FtpsLoopbackTransport.kt'
+      - 'docs/quality/probes/FtpsLanTransport.kt'
+      - 'docs/quality/probes/FtpsCandidateActivity.kt'
+      - 'docs/quality/probes/ftps-candidate-*.xml'
       - 'docs/quality/probes/FtpsReadChannelCandidate.java'
       - '.github/workflows/ftps-android-review.yml'
   workflow_dispatch:

@@ -1,0 +1,12 @@
+    <string name="ftps_candidate_title">FTPS (isolated candidate)</string>
+    <string name="ftps_candidate_notice">Read-only local IPv4. Explicit AUTH TLS with a platform-trusted certificate containing the exact IP address, protected EPSV data channel. Use a server-restricted account. No plaintext fallback. Private recovery only.</string>
+    <string name="ftps_candidate_origin">ftps://192.168.1.10:21</string>
+    <string name="ftps_candidate_account">FTPS account</string>
+    <string name="ftps_candidate_confirm">Confirm the exact server address, account and root. Certificate trust and IP identity are checked before login.</string>
+    <string name="ftps_candidate_password">FTPS password</string>
+    <string name="ftps_candidate_password_notice">Enter the existing password for this operation. Printable ASCII only. Not saved. Never sent before TLS authentication.</string>
+    <string name="ftps_candidate_failed">FTPS operation failed. Check the approved endpoint, certificate, account and server capabilities. No automatic retry.</string>
+    <string name="ftps_candidate_up">Parent directory</string>
+    <string name="ftps_candidate_skipped">Excluded entries: %1$d</string>
+    <string name="ftps_candidate_read">Prepare a verified private copy of %1$s (%2$s bytes)?</string>
+    <string name="ftps_candidate_disconnect">Close FTPS session</string>
