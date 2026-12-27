@@ -232,7 +232,9 @@ class PeerTlsTransportTest {
             binding.record.certificate,binding.record.fingerprint())
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        val root = temp.newFolder().toPath()
+        val target = PrivateCopyStager(root)
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,target))
         val ready = CountDownLatch(1)
         val pool = executor()
         try {
@@ -247,8 +249,6 @@ class PeerTlsTransportTest {
                     }
                 }
                 val socket = context.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
-                val root = temp.newFolder().toPath()
-                val target = PrivateCopyStager(root)
                 val receiver = pool.submit<PrivateStageReceipt> {
                     PeerTlsTransport.receiveEnrolled(socket,binding,consent,target)
                 }
@@ -263,9 +263,10 @@ class PeerTlsTransportTest {
             }
             store.enroll(der,hex)
             val staleSocket = context.socketFactory.createSocket() as SSLSocket
-            val freshConsent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+            val freshTarget = workspace()
+            val freshConsent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,freshTarget))
             try {
-                PeerTlsTransport.receiveEnrolled(staleSocket,binding,freshConsent,workspace())
+                PeerTlsTransport.receiveEnrolled(staleSocket,binding,freshConsent,freshTarget)
                 fail("Stale trust binding accepted")
             } catch (_: IOException) {}
             assertTrue(staleSocket.isClosed)
@@ -361,7 +362,7 @@ class PeerTlsTransportTest {
         val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
         val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
         val grant = requireNotNull(PeerReadGrant.issue(session,scope,clientBinding.record.fingerprint()))
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,serverBinding.record.fingerprint()))
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,serverBinding.record.fingerprint(),target))
         val token = requireNotNull(grant.takeToken())
         val pool = executor()
         try {
@@ -473,7 +474,7 @@ class PeerTlsTransportTest {
         val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
         val scope = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
         val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin))
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin))
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin,target))
         val token = requireNotNull(grant.takeToken())
         val pool = executor()
         try {
@@ -528,7 +529,7 @@ class PeerTlsTransportTest {
         val target = PrivateCopyStager(targetRoot)
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin))
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin,target))
         val pool = executor()
         try {
             listener().use { listener ->
@@ -588,7 +589,9 @@ class PeerTlsTransportTest {
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
         val time = java.util.concurrent.atomic.AtomicLong(0)
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,time::get))
+        val targetRoot = temp.newFolder().toPath()
+        val target = PrivateCopyStager(targetRoot)
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,target,time::get))
         val handshake = CountDownLatch(1)
         val pool = executor()
         try {
@@ -603,8 +606,6 @@ class PeerTlsTransportTest {
                     }
                 }
                 val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
-                val targetRoot = temp.newFolder().toPath()
-                val target = PrivateCopyStager(targetRoot)
                 val receiver = pool.submit<PrivateStageReceipt> {
                     PeerTlsTransport.receive(socket,m.serverPin,consent,target)
                 }
@@ -628,8 +629,9 @@ class PeerTlsTransportTest {
         }
         val ready = CountDownLatch(2)
         val stop = AtomicBoolean(false)
-        val consents = List(2) {
-            requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        val targets = List(2) { workspace() }
+        val consents = List(2) { i ->
+            requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,targets[i]))
         }
         val sockets = mutableListOf<SSLSocket>()
         try {
@@ -649,7 +651,7 @@ class PeerTlsTransportTest {
                     val receivers = listOf(first,second).mapIndexed { i,listener ->
                         val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
                         sockets.add(socket)
-                        val target = workspace()
+                        val target = targets[i]
                         pool.submit<PrivateStageReceipt> {
                             PeerTlsTransport.receive(socket,m.serverPin,consents[i],target,stop::get)
                         }
@@ -658,9 +660,10 @@ class PeerTlsTransportTest {
                     listener().use { third ->
                         val socket = m.client.socketFactory.createSocket(loopback,third.localPort) as SSLSocket
                         sockets.add(socket)
-                        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+                        val target = workspace()
+                        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,target))
                         try {
-                            PeerTlsTransport.receive(socket,m.serverPin,consent,workspace())
+                            PeerTlsTransport.receive(socket,m.serverPin,consent,target)
                             fail("Expected capacity rejection")
                         } catch (e: IOException) {
                             assertEquals("Peer TLS capacity exhausted",e.message)
@@ -679,7 +682,7 @@ class PeerTlsTransportTest {
             val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(ByteArray(0)) },0,0)
             val next = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
             val grant = requireNotNull(PeerReadGrant.issue(session,next,m.serverPin))
-            val consent = requireNotNull(PeerReceiveConsent.approve(session,next,m.clientPin))
+            val consent = requireNotNull(PeerReceiveConsent.approve(session,next,m.clientPin,target))
             val token = requireNotNull(grant.takeToken())
             try {
                 listener().use { listener ->
@@ -704,7 +707,8 @@ class PeerTlsTransportTest {
         val m = material
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
             "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        val target = workspace()
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,target))
         val stop = AtomicBoolean(false)
         val handshake = CountDownLatch(1)
         val pool = executor()
@@ -720,7 +724,6 @@ class PeerTlsTransportTest {
                     }
                 }
                 val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
-                val target = workspace()
                 val receiver = pool.submit<PrivateStageReceipt> {
                     PeerTlsTransport.receive(socket,m.serverPin,consent,target,stop::get)
                 }

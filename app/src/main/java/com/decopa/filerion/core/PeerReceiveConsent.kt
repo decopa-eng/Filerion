@@ -10,23 +10,25 @@ import java.util.UUID
  * Only a trusted foreground controller may create this after displaying and
  * approving the immutable manifest and independently authenticating the peer.
  * The caller must supply the actual authenticated channel identity, not an
- * identity from the request payload. No network, persistence or publication.
+ * identity from the request payload. Approval binds one exact private workspace
+ * instance before any source is opened. No network, persistence or publication.
  */
 internal class PeerReceiveConsent private constructor(
     private val sessionId: UUID,
     private val scope: PeerReadGrant.Scope,
     private val peer: ByteArray,
+    private val approvedTarget: PrivateCopyStager,
     private val nowNanos: () -> Long,
     private val issuedAt: Long
 ) : AutoCloseable {
     companion object {
         fun approve(sessionId: UUID, scope: PeerReadGrant.Scope,
-                    verifiedPeerFingerprint: ByteArray,
+                    verifiedPeerFingerprint: ByteArray, approvedTarget: PrivateCopyStager,
                     nowNanos: () -> Long = System::nanoTime): PeerReceiveConsent? {
             if (scope.bytes !in 0..PeerReadGrant.MAX_BYTES ||
                 !scope.sha256.matches(Regex("[0-9a-f]{64}")) ||
                 verifiedPeerFingerprint.size != 32) return null
-            return PeerReceiveConsent(sessionId, scope, verifiedPeerFingerprint.copyOf(),
+            return PeerReceiveConsent(sessionId, scope, verifiedPeerFingerprint.copyOf(), approvedTarget,
                 nowNanos, nowNanos())
         }
     }
@@ -52,9 +54,9 @@ internal class PeerReceiveConsent private constructor(
     }
 
     @Synchronized private fun claim(requestSession: UUID, requested: PeerReadGrant.Scope,
-                                    channelFingerprint: ByteArray): Boolean {
+                                    channelFingerprint: ByteArray, target: PrivateCopyStager): Boolean {
         if (!live() || claimed) return false
-        if (requestSession != sessionId || requested != scope ||
+        if (target !== approvedTarget || requestSession != sessionId || requested != scope ||
             channelFingerprint.size != 32 || !MessageDigest.isEqual(peer,channelFingerprint)) {
             // A mismatched attempt requires fresh explicit consent.
             close()
@@ -93,10 +95,10 @@ internal class PeerReceiveConsent private constructor(
                 progress: (TransferProgress) -> Unit = {},
                 confirm: () -> Unit,
                 withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
-        if (!claim(requestSession,requested,channelFingerprint))
+        if (!claim(requestSession,requested,channelFingerprint,stager))
             throw IOException("Peer receive not authorized")
         try {
-            val receipt = stager.stagePeerSnapshot(operationId,
+            val receipt = approvedTarget.stagePeerSnapshot(operationId,
                 StagedCopyEvidence(scope.bytes,scope.sha256),
                 { stopped() || cancelled() },progress,withSource)
             if (stopped() || cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()

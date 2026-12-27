@@ -17,7 +17,7 @@ class PeerReceiveConsentTest {
     private val scope = PeerReadGrant.Scope(UUID.randomUUID(),3,
         "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
     private var time = 100L
-    private fun approve() = requireNotNull(PeerReceiveConsent.approve(session,scope,peer) { time })
+    private fun approve(stager: PrivateCopyStager) = requireNotNull(PeerReceiveConsent.approve(session,scope,peer,stager) { time })
     private fun denied(action: () -> Unit) {
         try { action() } catch (_: IOException) { return }
         fail("Expected peer receive denial")
@@ -30,7 +30,7 @@ class PeerReceiveConsentTest {
     @Test fun approvedManifestReceivesOnlyOnceWithLocalOperationIdentity() {
         val root = temp.newFolder().toPath()
         val stager = PrivateCopyStager(root)
-        approve().use { consent ->
+        approve(stager).use { consent ->
             val receipt = receive(consent,stager)
             assertNotEquals(scope.stageId,receipt.operationId)
             assertEquals(StagedCopyEvidence(scope.bytes,scope.sha256),receipt.evidence)
@@ -50,7 +50,7 @@ class PeerReceiveConsentTest {
             Triple(session,scope.copy(sha256="a".repeat(64)),peer),
             Triple(session,scope,ByteArray(32)))
         for ((sid,manifest,fingerprint) in variants) {
-            approve().use { consent ->
+            approve(stager).use { consent ->
                 denied { consent.receive(sid,manifest,fingerprint,stager) { fail("Must not open") } }
                 denied { receive(consent,stager) }
             }
@@ -59,15 +59,15 @@ class PeerReceiveConsentTest {
 
     @Test fun expiredRevokedAndRolledBackApprovalsNeverOpenSource() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
-        approve().use { consent ->
+        approve(stager).use { consent ->
             time += PeerReadGrant.LIFETIME_NANOS
             denied { consent.receive(session,scope,peer,stager) { fail("Must not open") } }
         }
-        approve().use { consent ->
+        approve(stager).use { consent ->
             consent.close()
             denied { receive(consent,stager) }
         }
-        approve().use { consent ->
+        approve(stager).use { consent ->
             time--
             denied { consent.receive(session,scope,peer,stager) { fail("Must not open") } }
         }
@@ -76,7 +76,7 @@ class PeerReceiveConsentTest {
     @Test fun revocationAfterBodyPreventsVerifiedAndReplay() {
         val root = temp.newFolder().toPath()
         val stager = PrivateCopyStager(root)
-        approve().use { consent ->
+        approve(stager).use { consent ->
             denied {
                 consent.receive(session,scope,peer,stager) { consume ->
                     consume({ ByteArrayInputStream("abc".toByteArray()) },{ false })
@@ -94,7 +94,7 @@ class PeerReceiveConsentTest {
 
     @Test fun digestMismatchAndSourceFailureConsumeApproval() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
-        approve().use { consent ->
+        approve(stager).use { consent ->
             denied {
                 consent.receive(session,scope,peer,stager) { consume ->
                     consume({ ByteArrayInputStream("xyz".toByteArray()) },{ false })
@@ -102,20 +102,34 @@ class PeerReceiveConsentTest {
             }
             denied { receive(consent,stager) }
         }
-        approve().use { consent ->
+        approve(stager).use { consent ->
             denied { consent.receive(session,scope,peer,stager) { throw IOException("Fixture transport") } }
             denied { receive(consent,stager) }
         }
     }
 
     @Test fun invalidManifestAndFingerprintRejectedAndDescriptionRedacted() {
-        assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=-1),peer))
-        assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer))
-        assertNull(PeerReceiveConsent.approve(session,scope.copy(sha256="invalid"),peer))
-        assertNull(PeerReceiveConsent.approve(session,scope,ByteArray(31)))
-        approve().use { consent ->
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=-1),peer,stager))
+        assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer,stager))
+        assertNull(PeerReceiveConsent.approve(session,scope.copy(sha256="invalid"),peer,stager))
+        assertNull(PeerReceiveConsent.approve(session,scope,ByteArray(31),stager))
+        approve(stager).use { consent ->
             assertEquals("PeerReceiveConsent(redacted)",consent.toString())
         }
+    }
+
+    @Test fun wrongPrivateTargetConsumesApprovalWithoutCreatingAnyStage() {
+        val approvedRoot = temp.newFolder().toPath()
+        val wrongRoot = temp.newFolder().toPath()
+        val approved = PrivateCopyStager(approvedRoot)
+        val wrong = PrivateCopyStager(wrongRoot)
+        approve(approved).use { consent ->
+            denied { consent.receive(session,scope,peer,wrong) { fail("Must not open") } }
+            denied { receive(consent,approved) }
+        }
+        assertEquals(0L,Files.list(approvedRoot).use { it.count() })
+        assertEquals(0L,Files.list(wrongRoot).use { it.count() })
     }
 
     @Test fun senderAndReceiverRoundTripThroughSyntheticMemoryChannel() {
@@ -125,7 +139,7 @@ class PeerReceiveConsentTest {
         val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },
             data.size.toLong(),data.size.toLong())
         val manifest = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
-        val receiver = requireNotNull(PeerReceiveConsent.approve(session,manifest,peer) { time })
+        val receiver = requireNotNull(PeerReceiveConsent.approve(session,manifest,peer,target) { time })
         val sender = requireNotNull(PeerReadGrant.issue(session,manifest,peer) { time })
         receiver.use { consent ->
             sender.use { grant ->

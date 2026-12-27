@@ -27,8 +27,8 @@ class PeerTransferExchangeTest {
         PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,session,scope(receipt))
     private fun frame(offer: PeerTransferFrame.Message, kind: PeerTransferFrame.Kind) =
         requireNotNull(PeerTransferFrame.encode(offer.copy(kind=kind)))
-    private fun approve(offer: PeerTransferFrame.Message) =
-        requireNotNull(PeerReceiveConsent.approve(offer.session,offer.scope,peer))
+    private fun approve(offer: PeerTransferFrame.Message, target: PrivateCopyStager) =
+        requireNotNull(PeerReceiveConsent.approve(offer.session,offer.scope,peer,target))
     private fun grant(offer: PeerTransferFrame.Message) =
         requireNotNull(PeerReadGrant.issue(offer.session,offer.scope,peer))
     private fun denied(action: () -> Unit) {
@@ -43,7 +43,7 @@ class PeerTransferExchangeTest {
             val original = stage(source,data)
             val offer = offer(original)
             val grant = grant(offer)
-            val consent = approve(offer)
+            val consent = approve(offer,target)
             val token = requireNotNull(grant.takeToken())
             val toReceiver = PipedInputStream(4096)
             val senderOut = PipedOutputStream(toReceiver)
@@ -114,8 +114,27 @@ class PeerTransferExchangeTest {
         val target = workspace()
         val output = ByteArrayOutputStream()
         denied {
-            PeerTransferExchange.receive(approve(offer),peer,target,
+            PeerTransferExchange.receive(approve(offer,target),peer,target,
                 ByteArrayInputStream(frame(offer.copy(session=UUID.randomUUID()),PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertEquals(0,output.size())
+    }
+
+    @Test fun unapprovedWorkspaceReceivesNeitherReadyNorBody() {
+        val source = workspace()
+        val offer = offer(stage(source,"abc".toByteArray()))
+        val approved = workspace()
+        val wrong = workspace()
+        val output = ByteArrayOutputStream()
+        val consent = approve(offer,approved)
+        denied {
+            PeerTransferExchange.receive(consent,peer,wrong,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertEquals(0,output.size())
+        denied {
+            PeerTransferExchange.receive(consent,peer,approved,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
         }
         assertEquals(0,output.size())
     }
@@ -126,8 +145,9 @@ class PeerTransferExchangeTest {
         val offer = offer(receipt)
         for (body in listOf("xyz","ab","abcd")) {
             val output = ByteArrayOutputStream()
+            val target = workspace()
             denied {
-                PeerTransferExchange.receive(approve(offer),peer,workspace(),
+                PeerTransferExchange.receive(approve(offer,target),peer,target,
                     ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+body.toByteArray()+
                         frame(offer,PeerTransferFrame.Kind.BODY_END)),output)
             }
@@ -140,8 +160,9 @@ class PeerTransferExchangeTest {
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
         val output = ByteArrayOutputStream()
+        val target = workspace()
         denied {
-            PeerTransferExchange.receive(approve(offer),peer,workspace(),
+            PeerTransferExchange.receive(approve(offer,target),peer,target,
                 ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
                     frame(offer,PeerTransferFrame.Kind.OFFER)),output)
         }
@@ -167,13 +188,14 @@ class PeerTransferExchangeTest {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
+        val target = workspace()
         var reads = 0
-        val consent = requireNotNull(PeerReceiveConsent.approve(session,offer.scope,peer) {
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,offer.scope,peer,target) {
             if (++reads >= 3) PeerReadGrant.LIFETIME_NANOS else 0L
         })
         val output = ByteArrayOutputStream()
         denied {
-            PeerTransferExchange.receive(consent,peer,workspace(),
+            PeerTransferExchange.receive(consent,peer,target,
                 ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)),output)
         }
         assertEquals(0,output.size())
@@ -183,7 +205,8 @@ class PeerTransferExchangeTest {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
-        val consent = approve(offer)
+        val target = workspace()
+        val consent = approve(offer,target)
         val bytes = frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
             frame(offer,PeerTransferFrame.Kind.BODY_END)
         val input = object : ByteArrayInputStream(bytes) {
@@ -195,7 +218,7 @@ class PeerTransferExchangeTest {
             }
         }
         val output = ByteArrayOutputStream()
-        denied { PeerTransferExchange.receive(consent,peer,workspace(),input,output) }
+        denied { PeerTransferExchange.receive(consent,peer,target,input,output) }
         assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())
     }
 
@@ -229,7 +252,7 @@ class PeerTransferExchangeTest {
         val offer = offer(receipt)
         val root = temp.newFolder().toPath()
         val target = PrivateCopyStager(root)
-        val consent = approve(offer)
+        val consent = approve(offer,target)
         val output = object : ByteArrayOutputStream() {
             override fun write(bytes: ByteArray, offset: Int, length: Int) {
                 if (size() >= PeerTransferFrame.SIZE) consent.close()
@@ -262,7 +285,7 @@ class PeerTransferExchangeTest {
             override fun write(b: Int) { if (++count > PeerTransferFrame.SIZE) throw IOException("Fixture lost ACK") }
         }
         denied {
-            PeerTransferExchange.receive(approve(offer),peer,target,
+            PeerTransferExchange.receive(approve(offer,target),peer,target,
                 ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
                     frame(offer,PeerTransferFrame.Kind.BODY_END)),output)
         }
