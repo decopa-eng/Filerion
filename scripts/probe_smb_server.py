@@ -4,6 +4,7 @@ import json
 import getpass
 import re
 import secrets
+import selectors
 import os
 import subprocess
 import tempfile
@@ -45,6 +46,7 @@ def main():
         run([str(java/"javac"),"-cp",cp,"-d",str(classes),
              str(probes/"SmbEncryptedTransportCandidate.java"),str(probes/"SmbReadScopeCandidate.java"),
              str(probes/"SmbScopedDiskCandidate.java"),str(probes/"SmbServerFixtureProbe.java")])
+        print("SMB_SERVER_STAGE candidate_compiled",flush=True)
         account=getpass.getuser()
         if os.getuid()==0 or not re.fullmatch(r"[a-z_][a-z0-9_-]{0,31}",account):
             raise ValueError("Expected unprivileged hosted runner")
@@ -94,17 +96,53 @@ wide links = no
 """
         (server/"smb.conf").write_text(conf)
         password=secrets.token_hex(24)
-        result=subprocess.run(["sudo","-n","unshare","--net","--pid","--fork","--mount-proc",
-             "bash",str(ROOT/"scripts/run_smb_server_namespace.sh"),str(folder),account,
-             str(java/"java"),str(classes)+os.pathsep+cp],
-             input=password+"\n",text=True,capture_output=True,timeout=75)
-        # Only fixed stage markers; no daemon logs, passwords or library errors.
-        for line in result.stdout.splitlines():
-            if re.fullmatch(r"SMB_SERVER_(?:STAGE [a-z_]+|FIXTURE [a-z_]+ passed|RESULT 1/1)",line):
-                print(line,flush=True)
-        # Restore synthetic directory permissions for TemporaryDirectory cleanup.
-        files.chmod(0o755); share.chmod(0o755)
-        if result.returncode or result.stdout.splitlines().count("SMB_SERVER_RESULT 1/1")!=1:
+        # Observe whitelisted stage markers as they arrive, even if runner exits.
+        # No unfiltered process output. The unshare parent kills the namespace
+        # init if it exits; the PID namespace kills remaining descendants.
+        host_net=os.readlink("/proc/self/ns/net")
+        result=None
+        matches=0
+        try:
+            with subprocess.Popen(["sudo","-n","unshare","--net","--pid","--fork",
+                 "--kill-child=SIGKILL","--mount-proc","bash",
+                 str(ROOT/"scripts/run_smb_server_namespace.sh"),str(folder),account,
+                 str(java/"java"),str(classes)+os.pathsep+cp,host_net],
+                 stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+                 start_new_session=True) as proc:
+                try:
+                    proc.stdin.write((password+"\n").encode("ascii"))
+                    proc.stdin.close()
+                    stop=time.monotonic()+75
+                    pending=bytearray()
+                    total=0
+                    with selectors.DefaultSelector() as select:
+                        select.register(proc.stdout,selectors.EVENT_READ)
+                        while True:
+                            remaining=stop-time.monotonic()
+                            if remaining<=0 or not select.select(remaining):
+                                raise TimeoutError("Isolated fixture deadline")
+                            chunk=os.read(proc.stdout.fileno(),4096)
+                            if not chunk: break
+                            total+=len(chunk)
+                            if total>65536: raise ValueError("Fixture output bound")
+                            pending.extend(chunk)
+                            while b"\n" in pending:
+                                line,_,tail=pending.partition(b"\n")
+                                pending=bytearray(tail)
+                                if re.fullmatch(rb"SMB_SERVER_(?:STAGE [a-z_]+|FIXTURE [a-z_]+ passed|RESULT 1/1)",line):
+                                    print(line.decode("ascii"),flush=True)
+                                    matches+=line==b"SMB_SERVER_RESULT 1/1"
+                        if pending: raise ValueError("Unterminated fixture output")
+                    result=proc.wait(timeout=max(1,stop-time.monotonic()))
+                finally:
+                    if proc.poll() is None:
+                        proc.terminate()
+                        try: proc.wait(timeout=3)
+                        except subprocess.TimeoutExpired:
+                            proc.kill(); proc.wait(timeout=3)
+        finally:
+            files.chmod(0o755); share.chmod(0o755)
+        if result!=0 or matches!=1:
             raise ValueError("Actual isolated SMB fixture failed; last stage above")
         version=run(["smbd","--version"],capture_output=True,text=True).stdout.strip()
         print("SMB_SERVER_FIXTURE_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],

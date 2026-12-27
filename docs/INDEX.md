@@ -486,3 +486,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SMB local resolver candidate](../docs/quality/probes/SmbScopedDiskCandidate.java)
 - [SMB exact share and read-only CREATE gate evidence](quality/SMB-TRANSPORT-GATE-52146035586.json)
 - [Isolated actual SMB3 server fixture](../scripts/probe_smb_server.py)
+- [Interrupted actual SMB3 fixture evidence](quality/SMB-SERVER-52146910237-FAILURE.json)

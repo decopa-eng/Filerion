@@ -1,0 +1,17 @@
+{
+  "run_id": 52146910237,
+  "job_id": 161248583134,
+  "commit": "1c527de0c6e2ae0ba39a21ec5456aa8afc5caef5",
+  "conclusion": "failure",
+  "samba_version": "4.19.5-Ubuntu",
+  "distro_install": "passed",
+  "system_service_start": "denied_by_policy",
+  "runner_exit": 143,
+  "failure": "runner received shutdown signal before fixture result",
+  "actual_smb_session": "not_verified",
+  "fixture_checks_passed": 0,
+  "protocol_failure_attribution": false,
+  "planning_run": 52146910214,
+  "planning_conclusion": "success",
+  "dependency_adoption": false
+}
