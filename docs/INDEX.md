@@ -321,3 +321,9 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Connect 397-test evidence](quality/CONNECT-BUILD-52045900200.json)
 - [Bounded HTTPS reader](../app/src/main/java/com/decopa/filerion/core/BoundedHttpsReader.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt)
+
+- [Loopback TLS regressions](../app/src/test/java/com/decopa/filerion/core/LoopbackHttpsTest.kt)
+
+- [HTTPS fixture compilation failure and correction](quality/CONNECT-BUILD-52046821931-FAILURE.json)
+
+- [HTTPS map type correction probe](quality/probes/HttpsMapTypeProbe.kt)

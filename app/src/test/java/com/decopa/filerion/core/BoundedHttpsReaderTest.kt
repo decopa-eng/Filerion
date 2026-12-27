@@ -60,9 +60,12 @@ class BoundedHttpsReaderTest {
         fail("Expected $expected")
     }
     private fun reader(fake: Fake) = BoundedHttpsReader({ fake })
-    private fun fake(status: Int = 200, headers: Map<String?, List<String>> = mapOf("Content-Length" to listOf("3")),
-                     data: ByteArray = byteArrayOf(1,2,3)) =
-        Fake(requireNotNull(endpoint.resource(listOf("file"),false)),status,headers,data)
+    private fun fake(status: Int = 200, headers: Map<out String?, List<String>> = mapOf("Content-Length" to listOf("3")),
+                     data: ByteArray = byteArrayOf(1,2,3)): Fake {
+        val fields = LinkedHashMap<String?, List<String>>()
+        fields.putAll(headers)
+        return Fake(requireNotNull(endpoint.resource(listOf("file"),false)),status,fields,data)
+    }
 
     @Test fun exactResponseAndConnectionSettings() {
         val f = fake(headers=mapOf("content-length" to listOf("3"),"Content-Type" to listOf("text/plain")))
@@ -182,6 +185,15 @@ class BoundedHttpsReaderTest {
             val f = fake(headers=h)
             reject(HttpsReadFailure.METADATA) { reader(f).get(endpoint,listOf("file")) }
             assertFalse(f.openedBody)
+        }
+    }
+    @Test fun emptyHeaderValueListAndOversizedNameAreRejected() {
+        for (headers in listOf(mapOf("Content-Length" to emptyList<String>()),
+            mapOf("X".repeat(32769) to listOf("x")))) {
+            val f = fake(headers=headers)
+            reject(HttpsReadFailure.METADATA) { reader(f).get(endpoint,listOf("file")) }
+            assertFalse(f.openedBody)
+            assertTrue(f.disconnected)
         }
     }
     @Test fun transportErrorsAreRedactedAndConnectionClosed() {

@@ -49,10 +49,11 @@ internal class BoundedHttpsReader(
         var units = 0L
         var fields = 0L
         for ((key, values) in headers) {
-            if (key != null && !FIELD_NAME.matches(key)) reject(HttpsReadFailure.METADATA)
             units += key?.length ?: 0
             fields += values.size
-            if (fields > MAX_HEADERS || units > MAX_HEADER_UNITS) reject(HttpsReadFailure.METADATA)
+            if (fields > MAX_HEADERS || units > MAX_HEADER_UNITS || values.isEmpty())
+                reject(HttpsReadFailure.METADATA)
+            if (key != null && !FIELD_NAME.matches(key)) reject(HttpsReadFailure.METADATA)
             for (value in values) {
                 units += value.length
                 if (units > MAX_HEADER_UNITS ||

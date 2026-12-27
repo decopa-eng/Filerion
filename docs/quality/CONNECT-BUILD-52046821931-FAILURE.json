@@ -1,0 +1,30 @@
+{
+  "run_id": 52046821931,
+  "job_id": 160928290332,
+  "commit": "369d2a2147dd558e74150af230354031ae1f8c89",
+  "conclusion": "failure",
+  "debug_assembly": "success",
+  "unit_tests": "not_run",
+  "stage": ":app:compileDebugUnitTestKotlin",
+  "errors": [
+    {
+      "file": "app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt",
+      "line": 95,
+      "message": "Argument type mismatch: actual type is Map<String, List<String>>, but Map<String?, List<String>> was expected."
+    },
+    {
+      "file": "app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt",
+      "line": 120,
+      "message": "Argument type mismatch: actual type is Map<String, List<String>>, but Map<String?, List<String>> was expected."
+    },
+    {
+      "file": "app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt",
+      "line": 182,
+      "message": "Argument type mismatch: actual type is Map<String, List<String>>, but Map<String?, List<String>> was expected."
+    }
+  ],
+  "planning_run": 52046822037,
+  "planning_conclusion": "success",
+  "last_verified_tests": 397,
+  "corrective_action": "Accept Map<out String?, List<String>> in test fixture helper and copy into LinkedHashMap<String?, List<String>>. No production security policy relaxation."
+}
