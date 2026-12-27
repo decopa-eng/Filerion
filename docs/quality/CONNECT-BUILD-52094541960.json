@@ -1,0 +1,34 @@
+{
+  "run_id": 52094541960,
+  "job_id": 161081263751,
+  "commit": "b2077135a5b07771bf7b59298cbc043cd26b4b9b",
+  "conclusion": "success",
+  "apk_sha256": "c028aa485ae820596220f95b03714367e85601e70715aa90ca421d400aa45006",
+  "apk_bytes": 3505380,
+  "unit_tests": {
+    "tests": 574,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_reports": 58,
+  "permissions": 0,
+  "lint": "passed",
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "planning_run": 52094542028,
+  "planning_conclusion": "success",
+  "connect_ui_candidate": {
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "apk_sha256": "dad87fe3b0ad541a8e4ba2ec0a63174b7c9ed5ac9dff3e908a0bfbbd21411e0a",
+    "apk_bytes": 3505456,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run"
+  }
+}

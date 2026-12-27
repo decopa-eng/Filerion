@@ -403,3 +403,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Peer TLS carrier and synthetic loopback tests](../app/src/test/java/com/decopa/filerion/core/PeerTlsTransportTest.kt)
 - [568-test duplex transfer CI evidence](quality/CONNECT-BUILD-52094003075.json)
 - [Dedicated peer TLS context](../app/src/main/java/com/decopa/filerion/core/PeerTlsContext.kt)
+- [574-test peer TLS carrier CI evidence](quality/CONNECT-BUILD-52094541960.json)
