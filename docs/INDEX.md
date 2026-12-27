@@ -412,3 +412,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [583-test enrollment and admission CI evidence](quality/CONNECT-BUILD-52096039984.json)
 - [Scoped peer signing identity](../app/src/main/java/com/decopa/filerion/core/PeerLocalIdentity.kt)
 - [AndroidKeyStore peer adapter](../app/src/main/java/com/decopa/filerion/core/AndroidPeerIdentity.kt)
+- [586-test persistent trust CI evidence](quality/CONNECT-BUILD-52096616431.json)
