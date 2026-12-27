@@ -42,4 +42,10 @@
     <string name="property_modified">Modified: %1$s</string>
     <string name="property_snapshot_notice">Metadata from the loaded folder listing; refresh for updated information. Folder sizes are not calculated.</string>
     <string name="loaded_summary">Loaded: %1$d folders · %2$d files · %3$d unknown type · %4$s known file sizes · %5$d files without size. Not recursive.</string>
+    <string name="preview_text">Text preview</string>
+    <string name="preview_loading">Reading text preview…</string>
+    <string name="preview_unavailable">Text preview unavailable. Only valid UTF-8 plain text is supported.</string>
+    <string name="preview_empty">Empty text</string>
+    <string name="preview_notice">Read-only text preview. Contents may change at the provider.</string>
+    <string name="preview_truncated">Partial text preview · maximum 64 KiB read and 8,192 displayed characters.</string>
 </resources>

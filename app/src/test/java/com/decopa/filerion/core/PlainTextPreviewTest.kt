@@ -1,0 +1,97 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.io.InputStream
+import org.junit.Assert.*
+import org.junit.Test
+
+class PlainTextPreviewTest {
+    private fun read(bytes: ByteArray) = PlainTextPreview.read({ ByteArrayInputStream(bytes) })
+    private fun expectIo(action: () -> Unit) {
+        try { action() } catch (_: IOException) { return }
+        throw AssertionError("Expected IOException")
+    }
+
+    @Test fun onlyObservedPlainTextEligible() {
+        val e = DirectoryEntry("id", "x", "text/plain", null, null)
+        val listing = DirectoryResult.Entries(listOf(e), false)
+        assertTrue(PlainTextPreview.eligible(e, listing))
+        assertFalse(PlainTextPreview.eligible(e.copy(), listing))
+        for (mime in listOf(null, "text/html", "application/pdf", "vnd.android.document/directory")) {
+            val other = e.copy(mimeType = mime)
+            assertFalse(PlainTextPreview.eligible(other, DirectoryResult.Entries(listOf(other), true)))
+        }
+    }
+    @Test fun utf8AndLineBreaksPreserved() {
+        assertEquals(TextPreview("Türkçe\n日本語\t😀", false), read("Türkçe\n日本語\t😀".toByteArray()))
+    }
+    @Test fun emptyAndBomHandled() {
+        assertEquals(TextPreview("", false), read(byteArrayOf()))
+        assertEquals(TextPreview("abc", false), read("\uFEFFabc".toByteArray()))
+    }
+    @Test fun malformedAndIncompleteUtf8RejectedAtEof() {
+        expectIo { read(byteArrayOf(0xc3.toByte(), 0x28)) }
+        expectIo { read(byteArrayOf(0xe2.toByte(), 0x82.toByte())) }
+    }
+    @Test fun binaryControlsRejectedAndBidiSanitized() {
+        expectIo { read(byteArrayOf(97, 0, 98)) }
+        assertEquals("a\ufffdb", read("a\u202eb".toByteArray()).text)
+    }
+    @Test fun htmlRemainsLiteralPlainText() {
+        assertEquals("<script>alert(1)</script>", read("<script>alert(1)</script>".toByteArray()).text)
+    }
+    @Test fun byteLimitConsumesAtMostOneExtraByteAndCloses() {
+        var consumed = 0
+        var closed = false
+        val stream = object : InputStream() {
+            override fun read() = error("Bulk read expected")
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                b.fill(97, off, off + len)
+                consumed += len
+                return len
+            }
+            override fun close() { closed = true }
+        }
+        val result = PlainTextPreview.read({ stream })
+        assertEquals(PlainTextPreview.MAX_BYTES + 1, consumed)
+        assertEquals(PlainTextPreview.MAX_CHARS, result.text.length)
+        assertTrue(result.truncated)
+        assertTrue(closed)
+    }
+    @Test fun truncatedUtf8AtByteBoundaryDoesNotProduceReplacementCharacter() {
+        val text = "a".repeat(PlainTextPreview.MAX_BYTES - 1) + "€"
+        val result = read(text.toByteArray())
+        assertTrue(result.truncated)
+        assertFalse(result.text.contains('\ufffd'))
+    }
+    @Test fun characterLimitDoesNotSplitSurrogatePair() {
+        val result = read(("a".repeat(PlainTextPreview.MAX_CHARS - 1) + "😀").toByteArray())
+        assertEquals(PlainTextPreview.MAX_CHARS - 1, result.text.length)
+        assertTrue(result.truncated)
+    }
+    @Test fun exactCharacterLimitNotTruncated() {
+        assertFalse(read("a".repeat(PlainTextPreview.MAX_CHARS).toByteArray()).truncated)
+    }
+    @Test fun cancellationBeforeOpenAndDuringReadCloses() {
+        expectIo { PlainTextPreview.read({ error("Must not open") }, { true }) }
+        var stopped = false
+        var closed = false
+        val stream = object : ByteArrayInputStream(byteArrayOf(97)) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                stopped = true
+                return super.read(b, off, len)
+            }
+            override fun close() { closed = true }
+        }
+        expectIo { PlainTextPreview.read({ stream }, { stopped }) }
+        assertTrue(closed)
+    }
+    @Test fun zeroProgressRejected() {
+        val stream = object : InputStream() {
+            override fun read() = 0
+            override fun read(b: ByteArray, off: Int, len: Int) = 0
+        }
+        expectIo { PlainTextPreview.read({ stream }) }
+    }
+}

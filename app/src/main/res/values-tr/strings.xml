@@ -42,4 +42,10 @@
     <string name="property_modified">Değiştirilme: %1$s</string>
     <string name="property_snapshot_notice">Yüklenen klasör listesindeki bilgiler; güncel bilgi için yenile. Klasör boyutları hesaplanmaz.</string>
     <string name="loaded_summary">Yüklenen: %1$d klasör · %2$d dosya · %3$d türü bilinmeyen · %4$s bilinen dosya boyutu · %5$d boyutu bilinmeyen dosya. Alt klasörler hariç.</string>
+    <string name="preview_text">Metin önizleme</string>
+    <string name="preview_loading">Metin önizlemesi okunuyor…</string>
+    <string name="preview_unavailable">Metin önizlemesi kullanılamıyor. Yalnızca geçerli UTF-8 düz metin desteklenir.</string>
+    <string name="preview_empty">Boş metin</string>
+    <string name="preview_notice">Salt okunur metin önizlemesi. Sağlayıcıdaki içerik değişebilir.</string>
+    <string name="preview_truncated">Kısmi metin önizlemesi · en fazla 64 KiB okuma ve 8.192 karakter gösterimi.</string>
 </resources>

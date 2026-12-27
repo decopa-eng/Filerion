@@ -192,3 +192,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-04 120-test evidence](quality/UNIVERSALFS-BUILD-52030779238.json)
 - [Snapshot metadata and folder summary](../app/src/main/java/com/decopa/filerion/core/EntryProperties.kt)
+
+- [WP-04 132-test evidence](quality/UNIVERSALFS-BUILD-52031038286.json)
+- [Bounded plain text preview](../app/src/main/java/com/decopa/filerion/core/PlainTextPreview.kt)

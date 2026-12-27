@@ -36,6 +36,9 @@ import com.decopa.filerion.core.EntryOrder
 import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
+import com.decopa.filerion.core.PlainTextPreview
+import com.decopa.filerion.core.TextPreview
+import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -62,6 +65,7 @@ class MainActivity : Activity() {
     private var order = EntryOrder.NAME_ASC
     private var result: DirectoryResult? = null
     private var loading = false
+    private var previewLoading = false
     private var pickerOpen = false
     private var message: Int? = null
     private var active = false
@@ -109,6 +113,7 @@ class MainActivity : Activity() {
         task = null
         worker.purge()
         loading = false
+        previewLoading = false
         if (previous != null) {
             // Remote cancellation must not block the UI. If a provider stalls,
             // cancellation remains best effort; epoch invalidation is authoritative.
@@ -224,9 +229,74 @@ class MainActivity : Activity() {
             getString(R.string.property_snapshot_notice)
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
-        val dialog = AlertDialog.Builder(this)
+        val builder = AlertDialog.Builder(this)
             .setTitle(R.string.properties)
             .setMessage(description)
+            .setPositiveButton(android.R.string.ok, null)
+        if (PlainTextPreview.eligible(entry, snapshot)) {
+            builder.setNeutralButton(R.string.preview_text) { _, _ -> preview(entry, snapshot) }
+        }
+        val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        if (!active || loading || pickerOpen || result !== snapshot ||
+            !PlainTextPreview.eligible(entry, snapshot)) return
+        val selectedTrail = trail
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        previewLoading = true
+        message = null
+        render()
+        val reader = SafTextReader(applicationContext)
+        try {
+            task = worker.submit {
+                var failure = R.string.preview_unavailable
+                val preview = try {
+                    reader.read(selected, selectedTrail.currentId, entry, snapshot, cancellation)
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
+                } catch (_: java.io.IOException) {
+                    null
+                } catch (_: RuntimeException) {
+                    null
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    loading = false
+                    previewLoading = false
+                    signal = null
+                    task = null
+                    message = if (preview == null) failure else null
+                    render()
+                    if (preview != null) showPreview(preview)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.preview_unavailable
+            render()
+        }
+    }
+
+    private fun showPreview(preview: TextPreview) {
+        val content = if (preview.text.isEmpty()) getString(R.string.preview_empty) else preview.text
+        val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.preview_text)
+            .setMessage(notice + "\n\n" + content)
             .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog
@@ -352,6 +422,7 @@ class MainActivity : Activity() {
         }
         val listing = result
         val status = when {
+            previewLoading -> getString(R.string.preview_loading)
             loading -> getString(R.string.loading)
             message != null -> getString(requireNotNull(message))
             listing is DirectoryResult.Failure -> getString(failureText(listing.reason))
@@ -387,7 +458,11 @@ class MainActivity : Activity() {
                 if (result !== listing) return
                 val visible = EntryView.select(listing.entries, filter, order)
                 entryAdapter.replace(visible)
-                statusView.text = if (!listing.complete) {
+                statusView.text = if (previewLoading) {
+                    getString(R.string.preview_loading)
+                } else if (message != null) {
+                    getString(requireNotNull(message))
+                } else if (!listing.complete) {
                     getString(R.string.filtered_partial, visible.size, listing.entries.size)
                 } else if (filter.isNotBlank()) {
                     getString(R.string.filtered_count, visible.size, listing.entries.size)
