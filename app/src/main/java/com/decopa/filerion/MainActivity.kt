@@ -34,6 +34,7 @@ import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.ExplorerTabs
+import com.decopa.filerion.core.ExplorerSelection
 import android.widget.HorizontalScrollView
 import com.decopa.filerion.core.FolderSelection
 import com.decopa.filerion.core.FolderPickerPolicy
@@ -92,6 +93,7 @@ class MainActivity : Activity() {
     private val cancellationWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
         ArrayBlockingQueue<Runnable>(1))
     private val tabs = ExplorerTabs<Uri>()
+    private val selection = ExplorerSelection()
     private val tree: Uri? get() = tabs.active?.root
     private val trail: FolderTrail get() = tabs.active?.trail ?: FolderTrail.root()
     private val filter: String get() = tabs.active?.filter.orEmpty()
@@ -183,6 +185,7 @@ class MainActivity : Activity() {
     }
 
     private fun cancelQuery() {
+        selection.end()
         propertiesDialog?.dismiss()
         propertiesDialog = null
         epoch.invalidate()
@@ -284,6 +287,7 @@ class MainActivity : Activity() {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val selectedTrail = trail
         val tabId = tabs.active?.id ?: return
+        selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -740,6 +744,12 @@ class MainActivity : Activity() {
     private fun goBack() {
         if (pickerOpen || exportSession.busy) return
         if (exportLoading) { cancelCurrentRead(); return }
+        val current = result
+        if (current is DirectoryResult.Entries && selection.active(current)) {
+            selection.end()
+            render()
+            return
+        }
         val parent = trail.up()
         if (parent == null) closeTree() else {
             cancelQuery()
@@ -809,7 +819,11 @@ class MainActivity : Activity() {
         ListingFailure.INVALID_PROVIDER_DATA -> R.string.provider_invalid
     }
 
+    private var renderIdentity: Any? = null
+
     private fun render() {
+        val identity = Any()
+        renderIdentity = identity
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(backgroundColor)
@@ -933,19 +947,36 @@ class MainActivity : Activity() {
             }.also { column.addView(it, LinearLayout.LayoutParams(-1, -2)) }
         }
         if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
-            val entryAdapter = EntryAdapter(emptyList())
+            val selecting = selection.active(listing)
+            val canSelect = active && !loading && !pickerOpen && !exportSession.busy
+            val selectionStatus = text("", 14f, accent, true).apply {
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            }
+            val entryAdapter = EntryAdapter(emptyList(), listing)
+            fun validListing() = renderIdentity === identity && active && !loading &&
+                !pickerOpen && !exportSession.busy && result === listing
+            fun validSelection() = validListing() && selection.active(listing)
+            fun refreshSelection() {
+                selectionStatus.text = getString(R.string.selection_count, selection.count)
+                entryAdapter.notifyDataSetChanged()
+            }
             val list = ListView(this).apply {
                 adapter = entryAdapter
                 dividerHeight = dp(1)
                 setOnItemClickListener { _, _, position, _ ->
+                    if (!validListing()) return@setOnItemClickListener
                     entryAdapter.entryAt(position)?.let {
-                        if (it.isDirectory) enterFolder(it, listing) else showProperties(it, listing)
+                        if (selecting) {
+                            if (validSelection() && selection.toggle(it, listing)) refreshSelection()
+                        } else if (it.isDirectory) enterFolder(it, listing) else showProperties(it, listing)
                     }
                 }
                 setOnItemLongClickListener { _, _, position, _ ->
                     val entry = entryAdapter.entryAt(position)
-                    if (entry == null) false else {
-                        showProperties(entry, listing)
+                    if (entry == null || !validListing()) false else {
+                        if (selecting) {
+                            if (validSelection() && selection.toggle(entry, listing)) refreshSelection()
+                        } else showProperties(entry, listing)
                         true
                     }
                 }
@@ -984,8 +1015,13 @@ class MainActivity : Activity() {
                 addTextChangedListener(object : TextWatcher {
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                        if (result !== listing) return
-                        tabs.setFilter(s?.toString().orEmpty())
+                        if (!validListing()) return
+                        val next = s?.toString().orEmpty()
+                        if (filter != next && selection.active(listing)) {
+                            selection.clear(listing)
+                            refreshSelection()
+                        }
+                        tabs.setFilter(next)
                         updateVisible()
                     }
                     override fun afterTextChanged(s: Editable?) = Unit
@@ -1003,8 +1039,9 @@ class MainActivity : Activity() {
                 onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                     override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                        if (result !== listing) return
-                        tabs.setOrder(EntryOrder.entries[position])
+                        if (!validListing()) return
+                        val next = EntryOrder.entries.getOrNull(position) ?: return
+                        tabs.setOrder(next)
                         updateVisible()
                     }
                 }
@@ -1017,6 +1054,27 @@ class MainActivity : Activity() {
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             column.addView(search)
             column.addView(sort)
+            column.addView(button(if (selecting) R.string.selection_exit else R.string.selection_start, canSelect) {
+                if (validListing()) {
+                    if (selection.active(listing)) selection.end() else selection.begin(listing)
+                    render()
+                }
+            })
+            if (selecting) {
+                column.addView(selectionStatus)
+                val selectionActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                selectionActions.addView(button(R.string.select_visible, canSelect) {
+                    if (validSelection() && selection.selectVisible(entryAdapter.visible(), listing)) refreshSelection()
+                })
+                selectionActions.addView(button(R.string.invert_visible, canSelect) {
+                    if (validSelection() && selection.invertVisible(entryAdapter.visible(), listing)) refreshSelection()
+                })
+                selectionActions.addView(button(R.string.clear_selection, canSelect) {
+                    if (validSelection() && selection.clear(listing)) refreshSelection()
+                })
+                column.addView(HorizontalScrollView(this).apply { addView(selectionActions) })
+                refreshSelection()
+            }
             column.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
             updateVisible()
         }
@@ -1025,8 +1083,10 @@ class MainActivity : Activity() {
         updateBackCallback()
     }
 
-    private inner class EntryAdapter(private var entries: List<DirectoryEntry>) : BaseAdapter() {
+    private inner class EntryAdapter(private var entries: List<DirectoryEntry>,
+                                     private val listing: DirectoryResult.Entries) : BaseAdapter() {
         fun entryAt(position: Int): DirectoryEntry? = entries.getOrNull(position)
+        fun visible(): List<DirectoryEntry> = entries
         fun replace(next: List<DirectoryEntry>) {
             entries = next
             notifyDataSetChanged()
@@ -1048,8 +1108,13 @@ class MainActivity : Activity() {
                 addView(text("", 13f, muted))
             }
             val entry = getItem(position)
-            val label = DisplayLabel.safe(entry.displayName)
-            (row.getChildAt(0) as TextView).text = label.ifBlank { getString(R.string.unknown_name) }
+            val label = DisplayLabel.safe(entry.displayName).ifBlank { getString(R.string.unknown_name) }
+            val selected = selection.contains(entry, listing)
+            row.setBackgroundColor(if (selected) Color.rgb(36, 87, 167) else Color.TRANSPARENT)
+            row.isActivated = selected
+            (row.getChildAt(0) as TextView).text = if (selection.active(listing))
+                getString(if (selected) R.string.selection_row_checked else R.string.selection_row_unchecked, label)
+            else label
             (row.getChildAt(1) as TextView).text = when {
                 entry.isDirectory -> getString(R.string.folder)
                 entry.sizeBytes != null -> getString(R.string.file_size,

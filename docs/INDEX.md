@@ -256,3 +256,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Explorer tabs state](../app/src/main/java/com/decopa/filerion/core/ExplorerTabs.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt)
 
 - [Production tab core local smoke evidence](quality/TABS-LOCAL-20261227.json) and [reproducer](quality/probes/TabsHarness.kt)
+
+- [Explorer selection policy](../app/src/main/java/com/decopa/filerion/core/ExplorerSelection.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt)
+
+- [Selection local evidence](quality/SELECTION-LOCAL-20261227.json) and [reproducer](quality/probes/SelectionHarness.kt)
+- [WP-05 275-test evidence](quality/EXPLORER-BUILD-52037659390.json)

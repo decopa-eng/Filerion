@@ -1,0 +1,144 @@
+package com.decopa.filerion.core
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class ExplorerSelectionTest {
+    private fun file(id: String) = DirectoryEntry(id, id, "text/plain", 1, null)
+    private fun listing(vararg items: DirectoryEntry, complete: Boolean = true) =
+        DirectoryResult.Entries(items.toList(), complete)
+
+    @Test fun inactiveSelectionCannotAct() {
+        val s = ExplorerSelection()
+        val e = file("a")
+        val l = listing(e)
+        assertFalse(s.active(l))
+        assertFalse(s.toggle(e, l))
+        assertFalse(s.selectVisible(listOf(e), l))
+        assertFalse(s.invertVisible(listOf(e), l))
+        assertFalse(s.clear(l))
+        assertEquals(0, s.count)
+    }
+
+    @Test fun toggleUsesExactObservedObject() {
+        val s = ExplorerSelection()
+        val e = file("a")
+        val l = listing(e)
+        assertTrue(s.begin(l))
+        assertFalse(s.toggle(e.copy(), l))
+        assertTrue(s.toggle(e, l))
+        assertTrue(s.contains(e, l))
+        assertFalse(s.contains(e.copy(), l))
+        assertEquals(1, s.count)
+        assertTrue(s.toggle(e, l))
+        assertEquals(0, s.count)
+    }
+
+    @Test fun equalButDifferentSnapshotCannotChangeSelection() {
+        val s = ExplorerSelection()
+        val e = file("a")
+        val l = listing(e)
+        s.begin(l)
+        s.toggle(e, l)
+        val stale = l.copy()
+        assertFalse(s.clear(stale))
+        assertFalse(s.toggle(e, stale))
+        assertFalse(s.selectVisible(emptyList(), stale))
+        assertFalse(s.invertVisible(listOf(e), stale))
+        assertTrue(s.contains(e, l))
+    }
+
+    @Test fun rebindClearsSameIdAcrossRoots() {
+        val s = ExplorerSelection()
+        val a = file("same")
+        val b = file("same")
+        val l = listing(a)
+        val other = listing(b)
+        s.begin(l)
+        s.toggle(a, l)
+        s.begin(other)
+        assertEquals(0, s.count)
+        assertFalse(s.toggle(a, other))
+        assertFalse(s.toggle(a, l))
+        assertTrue(s.toggle(b, other))
+    }
+
+    @Test fun visibleOnlySelectionOnPartialListing() {
+        val s = ExplorerSelection()
+        val a = file("a")
+        val b = file("b")
+        val l = listing(a,b,complete=false)
+        s.begin(l)
+        s.toggle(b,l)
+        assertTrue(s.selectVisible(listOf(a),l))
+        assertTrue(s.contains(a,l))
+        assertFalse(s.contains(b,l))
+        assertEquals(1,s.count)
+    }
+
+    @Test fun inverseRemovesHiddenSelection() {
+        val s = ExplorerSelection()
+        val a = file("a")
+        val b = file("b")
+        val c = file("c")
+        val l = listing(a,b,c)
+        s.begin(l)
+        s.selectVisible(listOf(a,c),l)
+        assertTrue(s.invertVisible(listOf(a,b),l))
+        assertEquals(1,s.count)
+        assertTrue(s.contains(b,l))
+        assertFalse(s.contains(c,l))
+    }
+
+    @Test fun invalidVisibleInputIsAtomic() {
+        val s = ExplorerSelection()
+        val a = file("a")
+        val b = file("b")
+        val l = listing(a,b)
+        s.begin(l)
+        s.toggle(a,l)
+        for (bad in listOf(listOf(b.copy()),listOf(b,b),listOf(file("foreign")))) {
+            assertFalse(s.selectVisible(bad,l))
+            assertFalse(s.invertVisible(bad,l))
+            assertTrue(s.contains(a,l))
+            assertEquals(1,s.count)
+        }
+    }
+
+    @Test fun duplicateOrOversizedSnapshotFailsClosed() {
+        val s = ExplorerSelection()
+        val a = file("a")
+        val l = listing(a)
+        s.begin(l)
+        s.toggle(a,l)
+        assertFalse(s.begin(listing(a,a.copy())))
+        assertFalse(s.active(l))
+        assertEquals(0,s.count)
+        assertFalse(s.begin(DirectoryResult.Entries(List(513) { file("id$it") },true)))
+        assertEquals(0,s.count)
+    }
+
+    @Test fun fullBoundSelectionAndInverse() {
+        val s = ExplorerSelection()
+        val l = DirectoryResult.Entries(List(512) { file("id$it") },false)
+        assertTrue(s.begin(l))
+        assertTrue(s.selectVisible(l.entries,l))
+        assertEquals(512,s.count)
+        assertTrue(s.invertVisible(l.entries,l))
+        assertEquals(0,s.count)
+    }
+
+    @Test fun filterClearAndEndInvalidatePreviousActions() {
+        val s = ExplorerSelection()
+        val e = file("a")
+        val l = listing(e)
+        s.begin(l)
+        s.toggle(e,l)
+        assertTrue(s.clear(l))
+        assertTrue(s.active(l))
+        assertEquals(0,s.count)
+        s.end()
+        assertFalse(s.toggle(e,l))
+        assertFalse(s.active(l))
+    }
+}

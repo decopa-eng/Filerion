@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "candidate": "a4137f13f9ab97ddb00a98b7942570269ea5f14a",
+  "environment": "Linux container, kotlinc-jvm 1.9.0, OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "ExplorerSelection.kt": "4615ac48cd36dde97ca40e381d4e14cf37aad1ac",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55"
+  },
+  "harness": "docs/quality/probes/SelectionHarness.kt",
+  "harness_git_blob_sha": "7f7f4448bc04e2881591d2cbc3746978607cef3d",
+  "command": "kotlinc DirectoryListing.kt ExplorerSelection.kt SelectionHarness.kt -include-runtime -d selection.jar && java -jar selection.jar",
+  "assertions": 4120,
+  "failed": 0,
+  "stdout": "LOCAL_SELECTION_ASSERTIONS 4120 passed",
+  "limitations": [
+    "Custom local core smoke harness, not Android/JUnit or UI runtime evidence",
+    "Two exact production core sources; synthetic objects, no provider authorization",
+    "Direct Git checkout DNS resolution failed"
+  ]
+}
