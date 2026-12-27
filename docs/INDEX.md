@@ -206,3 +206,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [External viewer local policy evidence](quality/EXTERNAL-VIEW-LOCAL-20261227.json)
 
 - [Scoped SAF copy source](../app/src/main/java/com/decopa/filerion/storage/SafCopyImporter.kt) — source scope encloses private verification.
+
+- [Committed stage release tests](../app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt)

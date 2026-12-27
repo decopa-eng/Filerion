@@ -46,7 +46,7 @@ class PrivateCopyStager(private val directory: Path,
     fun stage(id: UUID, openSource: () -> InputStream, maxBytes: Long,
               expectedBytes: Long? = null, cancelled: () -> Boolean = { false }): PrivateStageReceipt {
         return stageScoped(id, maxBytes, expectedBytes, cancelled) { consume ->
-            consume(openSource, cancelled)
+            consume(openSource, { false })
         }
     }
 
@@ -287,6 +287,44 @@ class PrivateCopyStager(private val directory: Path,
                 throw IOException("Publication is not eligible for revalidation")
             }
             return PrivatePublicationReceipt(id, verifyPath(publishedPath(id), evidence, cancelled))
+        } finally {
+            staging = false
+        }
+    }
+
+    /**
+     * Explicitly release only the redundant private staging name after COMMITTED.
+     * Fresh target digest, exact receipt and same-file identity are mandatory;
+     * preserve the published name and checkpoint even on failure. No external
+     * file access or physical durability guarantee. Retry checks the target again.
+     * In the trusted single-owner workspace, no callback runs between the final
+     * identity check and unlink. This reclaims logical quota, not allocated blocks.
+     */
+    @Synchronized
+    fun releasePublishedStage(receipt: PrivatePublicationReceipt,
+                              cancelled: () -> Boolean = { false }): StageDiscardResult {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.progress.phase != CopyPhase.COMMITTED || current.revision != 4L ||
+                current.evidence != receipt.evidence) throw IOException("Publication receipt mismatch")
+            val target = publishedPath(id)
+            val stage = stagePath(id)
+            verifyPath(target, receipt.evidence, cancelled)
+            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (Files.notExists(stage, LinkOption.NOFOLLOW_LINKS)) {
+                return StageDiscardResult.ALREADY_ABSENT
+            }
+            val stageAttrs = Files.readAttributes(stage, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+            val targetAttrs = Files.readAttributes(target, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+            if (!stageAttrs.isRegularFile || !targetAttrs.isRegularFile ||
+                stageAttrs.size() != receipt.evidence.bytes || targetAttrs.size() != receipt.evidence.bytes ||
+                !Files.isSameFile(stage, target)) throw IOException("Redundant stage identity mismatch")
+            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            Files.delete(stage)
+            return StageDiscardResult.REMOVED
         } finally {
             staging = false
         }
