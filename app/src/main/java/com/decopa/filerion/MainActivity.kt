@@ -5,6 +5,7 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
@@ -24,6 +25,7 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.ArrayAdapter
 import android.widget.AdapterView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -36,8 +38,10 @@ import com.decopa.filerion.core.EntryOrder
 import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
+import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
+import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
@@ -235,6 +239,8 @@ class MainActivity : Activity() {
             .setPositiveButton(android.R.string.ok, null)
         if (PlainTextPreview.eligible(entry, snapshot)) {
             builder.setNeutralButton(R.string.preview_text) { _, _ -> preview(entry, snapshot) }
+        } else if (ImagePreviewPolicy.eligible(entry, snapshot)) {
+            builder.setNeutralButton(R.string.preview_image) { _, _ -> preview(entry, snapshot, image = true) }
         }
         val dialog = builder.create()
         propertiesDialog = dialog
@@ -242,10 +248,16 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+    private sealed interface PreviewContent {
+        data class Text(val value: TextPreview) : PreviewContent
+        data class Image(val value: Bitmap) : PreviewContent
+    }
+
+    private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries, image: Boolean = false) {
         val selected = tree ?: return
-        if (!active || loading || pickerOpen || result !== snapshot ||
-            !PlainTextPreview.eligible(entry, snapshot)) return
+        val eligible = if (image) ImagePreviewPolicy.eligible(entry, snapshot)
+            else PlainTextPreview.eligible(entry, snapshot)
+        if (!active || loading || pickerOpen || result !== snapshot || !eligible) return
         val selectedTrail = trail
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -254,12 +266,15 @@ class MainActivity : Activity() {
         previewLoading = true
         message = null
         render()
-        val reader = SafTextReader(applicationContext)
+        val unavailable = if (image) R.string.image_preview_unavailable else R.string.preview_unavailable
         try {
             task = worker.submit {
-                var failure = R.string.preview_unavailable
+                var failure = unavailable
                 val preview = try {
-                    reader.read(selected, selectedTrail.currentId, entry, snapshot, cancellation)
+                    if (image) PreviewContent.Image(SafImageReader(applicationContext)
+                        .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                    else PreviewContent.Text(SafTextReader(applicationContext)
+                        .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                 } catch (_: android.os.OperationCanceledException) {
                     failure = R.string.query_cancelled
                     null
@@ -273,19 +288,26 @@ class MainActivity : Activity() {
                 }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tree != selected ||
-                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                        trail !== selectedTrail || result !== snapshot) {
+                        if (preview is PreviewContent.Image) preview.value.recycle()
+                        return@runOnUiThread
+                    }
                     loading = false
                     previewLoading = false
                     signal = null
                     task = null
                     message = if (preview == null) failure else null
                     render()
-                    if (preview != null) showPreview(preview)
+                    when (preview) {
+                        is PreviewContent.Text -> showPreview(preview.value)
+                        is PreviewContent.Image -> showImagePreview(preview.value)
+                        null -> Unit
+                    }
                 }
             }
         } catch (_: RejectedExecutionException) {
             cancelQuery()
-            message = R.string.preview_unavailable
+            message = unavailable
             render()
         }
     }
@@ -301,6 +323,34 @@ class MainActivity : Activity() {
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showImagePreview(bitmap: Bitmap) {
+        propertiesDialog?.dismiss()
+        val image = ImageView(this).apply {
+            contentDescription = getString(R.string.preview_image)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setImageBitmap(bitmap)
+            adjustViewBounds = true
+            maxHeight = dp(440)
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            addView(image, LinearLayout.LayoutParams(-1, -2))
+            addView(TextView(this@MainActivity).apply { text = getString(R.string.image_preview_notice) })
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.preview_image)
+            .setView(content)
+            .setPositiveButton(android.R.string.ok, null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            image.setImageDrawable(null)
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
         dialog.show()
     }
 

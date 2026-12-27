@@ -48,4 +48,7 @@
     <string name="preview_empty">Boş metin</string>
     <string name="preview_notice">Salt okunur metin önizlemesi. Sağlayıcıdaki içerik değişebilir.</string>
     <string name="preview_truncated">Kısmi metin önizlemesi · en fazla 64 KiB okuma ve 8.192 karakter gösterimi.</string>
+    <string name="preview_image">Görsel önizleme</string>
+    <string name="image_preview_unavailable">Görsel önizleme kullanılamıyor. Yalnızca sınırlar içindeki durağan JPEG, PNG ve WebP desteklenir.</string>
+    <string name="image_preview_notice">Salt okunur küçültülmüş önizleme. Özgün görsel değiştirilmez.</string>
 </resources>

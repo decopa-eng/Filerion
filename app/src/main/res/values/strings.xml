@@ -48,4 +48,7 @@
     <string name="preview_empty">Empty text</string>
     <string name="preview_notice">Read-only text preview. Contents may change at the provider.</string>
     <string name="preview_truncated">Partial text preview · maximum 64 KiB read and 8,192 displayed characters.</string>
+    <string name="preview_image">Image preview</string>
+    <string name="image_preview_unavailable">Image preview unavailable. Only bounded static JPEG, PNG and WebP are supported.</string>
+    <string name="image_preview_notice">Read-only reduced preview. Original image is not modified.</string>
 </resources>
