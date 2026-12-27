@@ -1,0 +1,158 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.nio.file.Files
+import java.util.UUID
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class RecoveryInventoryTest {
+    @get:Rule val temporary = TemporaryFolder()
+    private fun source() = ByteArrayInputStream("abc".toByteArray())
+    private fun expectIo(block: () -> Unit) {
+        try { block() } catch (_: IOException) { return }
+        throw AssertionError("Expected IOException")
+    }
+    private class Target : NewDocumentTarget {
+        override val fingerprint = "a".repeat(64)
+        private val data = ByteArrayOutputStream()
+        override fun checkEmpty() { check(data.size() == 0) }
+        override fun openOutput() = data
+        override fun openRead() = ByteArrayInputStream(data.toByteArray())
+        override fun checkAfter(expectedBytes: Long) { check(data.size().toLong() == expectedBytes) }
+    }
+    @Test fun inventoryDoesNotModifyAndCountsUnknownEntries() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        stager.stage(id, ::source, 3)
+        val before = stager.checkpoint(id)
+        Files.write(root.resolve("unknown"), byteArrayOf(1))
+        Files.createSymbolicLink(root.resolve("link"), root.resolve("unknown"))
+        val inventory = stager.recoveryInventory()
+        assertEquals(3, inventory.regularEntries)
+        assertEquals(3, inventory.protectedEntries)
+        assertEquals(RecoveryCandidate(before!!), inventory.candidates.single())
+        assertEquals(before, stager.checkpoint(id))
+        assertTrue(Files.isSymbolicLink(root.resolve("link")))
+    }
+    @Test fun committedExternalCanExplicitlyDiscardWithoutTouchingTarget() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        val target = Target()
+        stager.exportNewDocument(stager.stage(id, ::source, 3), target)
+        val candidate = stager.recoveryInventory().candidates.single()
+        assertEquals(StageDiscardResult.REMOVED, stager.discardRecovery(candidate))
+        assertEquals(StageDiscardResult.ALREADY_ABSENT, stager.discardRecovery(candidate))
+        assertArrayEquals("abc".toByteArray(), target.openRead().readBytes())
+        assertEquals(candidate.checkpoint, stager.checkpoint(id))
+        assertTrue(stager.recoveryInventory().candidates.isEmpty())
+    }
+    @Test fun verifiedDiscardLeavesCancellationTombstone() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(UUID.randomUUID(), ::source, 3)
+        val candidate = stager.recoveryInventory().candidates.single()
+        stager.discardRecovery(candidate)
+        assertEquals(CopyPhase.CANCELLED, stager.checkpoint(receipt.operationId)?.progress?.phase)
+        expectIo { stager.discardRecovery(candidate) }
+        expectIo { stager.publishPrivate(receipt) }
+    }
+    @Test fun uncertainAndPrivatePublicationProtected() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val a = stager.stage(UUID.randomUUID(), ::source, 3)
+        val b = stager.stage(UUID.randomUUID(), ::source, 3)
+        stager.publishPrivate(b)
+        CopyCheckpointStore(root).beginExternalPublication(a.operationId, 2, "b".repeat(64))
+        stager.recoverInterrupted(a.operationId)
+        assertTrue(stager.recoveryInventory().candidates.isEmpty())
+        for (id in listOf(a.operationId,b.operationId)) {
+            expectIo { stager.discardRecovery(RecoveryCandidate(stager.checkpoint(id)!!)) }
+            assertTrue(Files.exists(root.resolve("$id.stage")))
+        }
+    }
+    @Test fun changedBytesAndSymlinkCannotBeDiscarded() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        stager.stage(id, ::source, 3)
+        val candidate = stager.recoveryInventory().candidates.single()
+        val stage = root.resolve("$id.stage")
+        Files.write(stage, "abd".toByteArray())
+        expectIo { stager.discardRecovery(candidate) }
+        Files.delete(stage)
+        val other = Files.write(root.resolve("other"), "abc".toByteArray())
+        Files.createSymbolicLink(stage, other)
+        expectIo { stager.discardRecovery(candidate) }
+        assertTrue(Files.isSymbolicLink(stage))
+        assertArrayEquals("abc".toByteArray(), Files.readAllBytes(other))
+    }
+    @Test fun staleCandidateCannotDiscardAfterExport() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(UUID.randomUUID(), ::source, 3)
+        val candidate = stager.recoveryInventory().candidates.single()
+        stager.exportNewDocument(receipt, Target())
+        expectIo { stager.discardRecovery(candidate) }
+    }
+    @Test fun malformedCheckpointAndUnownedStageProtected() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        stager.stage(id, ::source, 3)
+        Files.write(root.resolve("$id.checkpoint"), "invalid".toByteArray())
+        Files.write(root.resolve("${UUID.randomUUID()}.stage"), byteArrayOf(1))
+        val inventory = stager.recoveryInventory()
+        assertTrue(inventory.candidates.isEmpty())
+        assertEquals(3, inventory.protectedEntries)
+    }
+    @Test fun canRecoverQuotaAfterLoweringLimit() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        stager.stage(id, { ByteArrayInputStream(ByteArray(300)) }, 300)
+        val lower = PrivateCopyStager(root, workspaceBytes = 1024)
+        expectIo { lower.stage(UUID.randomUUID(), { error("must not open") }, 300) }
+        lower.discardRecovery(lower.recoveryInventory().candidates.single())
+        assertEquals(300L, lower.stage(UUID.randomUUID(), { ByteArrayInputStream(ByteArray(300)) }, 300).evidence.bytes)
+    }
+    @Test fun interruptedDiscardCanBeReselectedFromCancellationRecord() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(UUID.randomUUID(), ::source, 3)
+        CopyCheckpointStore(root).advance(receipt.operationId, 2, CopyEvent.CANCEL)
+        val reopened = PrivateCopyStager(root)
+        val candidate = reopened.recoveryInventory().candidates.single()
+        assertEquals(CopyPhase.CANCELLED, candidate.checkpoint.progress.phase)
+        assertEquals(StageDiscardResult.REMOVED, reopened.discardRecovery(candidate))
+        assertTrue(reopened.recoveryInventory().candidates.isEmpty())
+        assertEquals(candidate.checkpoint, reopened.checkpoint(receipt.operationId))
+    }
+
+    @Test fun candidateWithUnexpectedPrivatePublicationIsProtected() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(UUID.randomUUID(), ::source, 3)
+        val candidate = stager.recoveryInventory().candidates.single()
+        Files.write(root.resolve("${receipt.operationId}.published"), byteArrayOf(9))
+        assertTrue(stager.recoveryInventory().candidates.isEmpty())
+        expectIo { stager.discardRecovery(candidate) }
+        assertTrue(Files.exists(root.resolve("${receipt.operationId}.stage")))
+    }
+
+    @Test fun cancelledInventoryOrDiscardHasNoEffect() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val id = UUID.randomUUID()
+        stager.stage(id, ::source, 3)
+        val candidate = stager.recoveryInventory().candidates.single()
+        expectIo { stager.recoveryInventory { true } }
+        expectIo { stager.discardRecovery(candidate) { true } }
+        assertTrue(Files.exists(root.resolve("$id.stage")))
+    }
+}

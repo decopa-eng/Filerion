@@ -391,6 +391,97 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /**
+     * Bounded metadata inventory, even when admission quota is exhausted.
+     * Never follows links, reads payloads or reconciles/changes a checkpoint.
+     * Unknown, invalid and ineligible entries remain protected.
+     */
+    @Synchronized
+    fun recoveryInventory(cancelled: () -> Boolean = { false }): RecoveryInventory {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            var count = 0
+            var regular = 0
+            var bytes = 0L
+            val candidates = ArrayList<RecoveryCandidate>()
+            Files.newDirectoryStream(directory).use { paths ->
+                for (path in paths) {
+                    if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                    if (++count > 4096) throw IOException("Recovery inventory exceeds scan bound")
+                    val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+                    if (!attrs.isRegularFile) continue
+                    regular++
+                    if (attrs.size() < 0 || attrs.size() > Long.MAX_VALUE - bytes) throw IOException("Inventory overflow")
+                    bytes += attrs.size()
+                    val name = path.fileName.toString()
+                    if (!name.endsWith(".stage")) continue
+                    val id = try { UUID.fromString(name.removeSuffix(".stage")) }
+                        catch (_: IllegalArgumentException) { continue }
+                    if (name != "$id.stage") continue
+                    val checkpoint = try { checkpoints.read(id) } catch (_: IOException) { continue }
+                    if (checkpoint != null && eligibleRecovery(checkpoint) &&
+                        checkpoint.evidence?.bytes == attrs.size() &&
+                        Files.notExists(publishedPath(id), LinkOption.NOFOLLOW_LINKS)) {
+                        candidates.add(RecoveryCandidate(checkpoint))
+                    }
+                }
+            }
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            return RecoveryInventory(bytes, regular, count - candidates.size,
+                candidates.sortedBy { it.checkpoint.id.toString() })
+        } finally {
+            staging = false
+        }
+    }
+
+    private fun eligibleRecovery(value: CopyCheckpoint): Boolean =
+        value.evidence != null && when (value.progress.phase) {
+            CopyPhase.VERIFIED -> value.revision == 2L && value.externalTargetSha256 == null
+            CopyPhase.CANCELLED -> value.revision == 3L && value.externalTargetSha256 == null
+            CopyPhase.COMMITTED -> value.revision == 4L && value.externalTargetSha256 != null
+            else -> false
+        }
+
+    /**
+     * Explicit disposal of a private recovery copy, not proof of source/target
+     * retention. A committed external record is historical only. User must accept
+     * losing this recovery copy. Preserve checkpoint and never touch provider URIs.
+     * Snapshot must still match and digest must pass. No uncertain/partial cleanup.
+     */
+    @Synchronized
+    fun discardRecovery(candidate: RecoveryCandidate,
+                        cancelled: () -> Boolean = { false }): StageDiscardResult {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val expected = candidate.checkpoint
+            val current = checkpoints.read(expected.id) ?: throw IOException("Missing recovery checkpoint")
+            if (current != expected || !eligibleRecovery(current)) throw IOException("Recovery selection changed")
+            val id = current.id
+            val evidence = requireNotNull(current.evidence)
+            if (!Files.notExists(publishedPath(id), LinkOption.NOFOLLOW_LINKS)) {
+                throw IOException("Private publication may exist")
+            }
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            val path = stagePath(id)
+            if (Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) {
+                if (current.progress.phase != CopyPhase.VERIFIED) return StageDiscardResult.ALREADY_ABSENT
+                throw IOException("Verified recovery copy missing")
+            }
+            verifyRetained(id, evidence, cancelled)
+            if (current.progress.phase == CopyPhase.VERIFIED &&
+                checkpoints.advance(id, current.revision, CopyEvent.CANCEL) == null) {
+                throw IOException("Recovery cancellation checkpoint rejected")
+            }
+            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            Files.delete(path)
+            return StageDiscardResult.REMOVED
+        } finally {
+            staging = false
+        }
+    }
+
     private fun verifyRetained(id: UUID, evidence: StagedCopyEvidence,
                                cancelled: () -> Boolean): StagedCopyEvidence =
         verifyPath(stagePath(id), evidence, cancelled)

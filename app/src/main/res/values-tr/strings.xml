@@ -66,4 +66,15 @@
     <string name="export_failed">Kopya doğrulanamadı. FILERION özgün dosyayı değiştirmedi; özel kopya veya eksik hedef kalmış olabilir.</string>
     <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
     <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
+    <string name="recovery_title">Özel kurtarma kopyaları</string>
+    <string name="recovery_summary">Özel dosyalar: %1$s · %2$d normal öğe · %3$d kaldırılması önerilmeyen öğe (işlem kayıtları dahil).</string>
+    <string name="recovery_none">Kaldırılabilecek kurtarma kopyası yok. Eksik veya belirsiz veriler korunur.</string>
+    <string name="recovery_row">%1$s · %2$s · %3$s</string>
+    <string name="recovery_committed">Aktarım doğrulanmış olarak kaydedildi</string>
+    <string name="recovery_unpublished">Aktarılmamış kurtarma kopyası</string>
+    <string name="recovery_remove">Özel kopyayı kaldır</string>
+    <string name="recovery_warning">%1$s kurtarma kopyası kaldırılsın mı? Yalnızca özel kopya kalıcı olarak kaldırılır; kaynak ve hedef değiştirilmez. Artık bu kurtarma kopyasına ihtiyacın olmadığından emin ol. Kaynak veya hedefin şu anda mevcut olduğu garanti edilmez.</string>
+    <string name="recovery_failed">Kurtarma işlemi doğrulanamadı. Saklanan kopyaları kontrol etmek için yenile.</string>
+    <string name="recovery_removed">Özel kurtarma kopyası kaldırıldı veya zaten yok. İşlem kaydı korundu.</string>
+    <string name="recovery_loading">Özel kurtarma kopyaları denetleniyor…</string>
 </resources>

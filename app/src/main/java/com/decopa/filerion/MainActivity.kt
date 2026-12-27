@@ -42,6 +42,9 @@ import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.ExportPickerSession
 import com.decopa.filerion.core.PrivateStageReceipt
+import com.decopa.filerion.core.RecoveryCandidate
+import com.decopa.filerion.core.RecoveryInventory
+import com.decopa.filerion.core.CopyPhase
 import com.decopa.filerion.storage.AppCopyWorkspace
 import com.decopa.filerion.storage.SafCopyImporter
 import com.decopa.filerion.storage.SafNewDocumentExporter
@@ -91,6 +94,7 @@ class MainActivity : Activity() {
                                      val sourceId: String, val mime: String)
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
     private var exportLoading = false
+    private var recoveryLoading = false
     private var exportNotice: Int? = null
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
@@ -117,7 +121,8 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         active = false
-        if (exportLoading) exportNotice = R.string.export_interrupted
+        if (recoveryLoading) exportNotice = R.string.recovery_failed
+        else if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
         result = null
         render()
@@ -138,6 +143,7 @@ class MainActivity : Activity() {
         previewLoading = false
         externalLoading = false
         exportLoading = false
+        recoveryLoading = false
         if (previous != null) {
             // Remote cancellation must not block the UI. If a provider stalls,
             // cancellation remains best effort; epoch invalidation is authoritative.
@@ -283,6 +289,83 @@ class MainActivity : Activity() {
             })
         }
         val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun manageRecovery(candidate: RecoveryCandidate? = null) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val inventory = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    if (candidate != null) stager.discardRecovery(candidate) { cancellation.isCanceled }
+                    stager.recoveryInventory { cancellation.isCanceled }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    recoveryLoading = false
+                    exportNotice = if (inventory == null) R.string.recovery_failed
+                        else if (candidate != null) R.string.recovery_removed else null
+                    render()
+                    if (inventory != null) showRecovery(inventory)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.recovery_failed
+            render()
+        }
+    }
+
+    private fun showRecovery(inventory: RecoveryInventory) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val summary = getString(R.string.recovery_summary,
+            android.text.format.Formatter.formatFileSize(this, inventory.regularBytes),
+            inventory.regularEntries, inventory.protectedEntries)
+        val builder = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
+            .setPositiveButton(android.R.string.ok, null)
+        val candidates = inventory.candidates
+        if (candidates.isEmpty()) {
+            builder.setMessage(summary + "\n\n" + getString(R.string.recovery_none))
+        } else {
+            val labels = candidates.map {
+                val state = if (it.checkpoint.progress.phase == CopyPhase.COMMITTED)
+                    R.string.recovery_committed else R.string.recovery_unpublished
+                getString(R.string.recovery_row, it.checkpoint.id.toString(),
+                    android.text.format.Formatter.formatFileSize(this, it.bytes), getString(state))
+            }.toTypedArray()
+            builder.setTitle(getString(R.string.recovery_title) + "\n" + summary)
+            builder.setItems(labels) { _, index -> confirmRecoveryDiscard(candidates[index]) }
+        }
+        propertiesDialog?.dismiss()
+        val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmRecoveryDiscard(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_remove)
+            .setMessage(getString(R.string.recovery_warning, candidate.checkpoint.id.toString()))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.recovery_remove) { _, _ -> manageRecovery(candidate) }
+            .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -577,7 +660,8 @@ class MainActivity : Activity() {
 
     private fun cancelCurrentRead() {
         if (!loading || !active) return
-        if (exportLoading) exportNotice = R.string.export_interrupted
+        if (recoveryLoading) exportNotice = R.string.recovery_failed
+        else if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
         // A preview can retain the observed listing, but an interrupted listing
         // has no complete current snapshot. Never dispatch a cancelled result.
@@ -680,6 +764,10 @@ class MainActivity : Activity() {
             })
         }
         column.addView(button(R.string.select_folder, !pickerOpen && !exportLoading && !exportSession.busy) { pick() })
+        column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
+        if (tree == null && loading && active) {
+            column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
+        }
         if (tree != null) {
             val actions = LinearLayout(this)
             actions.addView(button(R.string.refresh, !loading && active) { load() },
@@ -701,6 +789,7 @@ class MainActivity : Activity() {
         }
         val listing = result
         val status = when {
+            recoveryLoading -> getString(R.string.recovery_loading)
             exportLoading -> getString(R.string.export_loading)
             externalLoading -> getString(R.string.external_loading)
             previewLoading -> getString(R.string.preview_loading)
@@ -739,7 +828,9 @@ class MainActivity : Activity() {
                 if (result !== listing) return
                 val visible = EntryView.select(listing.entries, filter, order)
                 entryAdapter.replace(visible)
-                statusView.text = if (exportLoading) {
+                statusView.text = if (recoveryLoading) {
+                    getString(R.string.recovery_loading)
+                } else if (exportLoading) {
                     getString(R.string.export_loading)
                 } else if (externalLoading) {
                     getString(R.string.external_loading)

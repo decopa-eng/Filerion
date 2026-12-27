@@ -66,4 +66,15 @@
     <string name="export_failed">Copy not confirmed. Original unchanged by FILERION; a private copy or incomplete target may remain.</string>
     <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
     <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
+    <string name="recovery_title">Private recovery copies</string>
+    <string name="recovery_summary">Private files: %1$s · %2$d regular entries · %3$d entries not offered for removal (including journals).</string>
+    <string name="recovery_none">No eligible recovery copy. Incomplete or uncertain data is preserved.</string>
+    <string name="recovery_row">%1$s · %2$s · %3$s</string>
+    <string name="recovery_committed">Export recorded as verified</string>
+    <string name="recovery_unpublished">Unpublished recovery copy</string>
+    <string name="recovery_remove">Remove private copy</string>
+    <string name="recovery_warning">Remove recovery copy %1$s? This permanently removes only the private payload, not the source or destination. Check that you no longer need this recovery copy. Current source or destination availability is not guaranteed.</string>
+    <string name="recovery_failed">Recovery operation not confirmed. Refresh to check retained copies.</string>
+    <string name="recovery_removed">Private recovery copy removed or already absent. Operation record retained.</string>
+    <string name="recovery_loading">Checking private recovery copies…</string>
 </resources>
