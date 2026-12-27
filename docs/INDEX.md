@@ -304,3 +304,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Duplicate scan policy](../app/src/main/java/com/decopa/filerion/core/DuplicateScan.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt)
 - [WP-06 364-test evidence](quality/PROFESSIONAL-BUILD-52043093068.json)
+
+- [Storage analysis model](../app/src/main/java/com/decopa/filerion/core/StorageAnalysis.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/StorageAnalysisTest.kt)
+- [WP-06 377-test evidence](quality/PROFESSIONAL-BUILD-52043995076.json)
+
+- [Storage analysis local evidence](quality/STORAGE-ANALYSIS-LOCAL-20261227.json) and [reproducer](quality/probes/StorageHarness.kt)

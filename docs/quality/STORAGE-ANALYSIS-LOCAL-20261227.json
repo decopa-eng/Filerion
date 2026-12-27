@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-27",
+  "candidate": "9b916f4cd34ecfde66479e5acfc5c0c317a028bc",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "StorageAnalysis.kt": "dc6f7d918d78a8bfce9ce6058d0a5eb2eb20c856",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55",
+    "ExportPolicy.kt": "007583f93c80e421ed48b718e18e4b2381a96d29",
+    "DestinationNamePolicy.kt": "70410759b32942a3bd1f88ba9907006ebb17dea4"
+  },
+  "harness": "docs/quality/probes/StorageHarness.kt",
+  "harness_git_blob_sha": "ab4578f72295f29c533a75f0283bb827fe6b453d",
+  "command": "kotlinc StorageAnalysis.kt DirectoryListing.kt ExportPolicy.kt DestinationNamePolicy.kt StorageHarness.kt -include-runtime -d storage.jar && java -Xmx64m -jar storage.jar",
+  "assertions": 9003,
+  "failed": 0,
+  "stdout": "LOCAL_STORAGE_ASSERTIONS 9003 passed",
+  "scope": "1000 seeded synthetic snapshots up to 512 rows; independent category/count/sum/top-10 checks, unknown and empty sizes, Long.MAX_VALUE totals, invalid duplicate/oversized snapshots",
+  "limitations": [
+    "Four exact Git-blob-verified production sources; custom host harness, not canonical Android/JUnit build",
+    "No actual provider, disk allocation or Android UI tested",
+    "64 MiB heap cap is a test setting, not measured app RAM"
+  ]
+}

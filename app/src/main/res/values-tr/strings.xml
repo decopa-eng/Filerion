@@ -150,4 +150,17 @@
     <string name="duplicate_none">Başarıyla özeti alınan içeriklerde eşleşen grup bulunmadı.</string>
     <string name="duplicate_confirm">Yalnızca bu klasördeki yüklü dosyaları, filtre dışında kalanlar dahil, tara. Dosya başına 32 MiB, toplamda en fazla 128 MiB mantıksal içerik okuması. Uzak depolama veri aktarabilir. Dosyalar değiştirilmeyecek veya silinmeyecek.</string>
     <string name="duplicate_start">Salt okunur taramayı başlat</string>
+    <string name="storage_analysis">Depolama analizi</string>
+    <string name="storage_notice">Filtre dışındaki öğeler dahil yüklü klasör bilgileri. %1$d yüklü · %2$d dosya · %3$d klasör · %4$d bilinmeyen tür · %5$d bilinmeyen dosya boyutu · %6$d boş dosya. Bilinen beyan edilen boyut: %7$s. Alt klasörleri veya gerçek disk kullanımını kapsamaz. Türü bilinmeyen öğelerin boyutları hariçtir; uzun adlar kısaltılabilir.</string>
+    <string name="storage_exact_bytes">%1$s bayt</string>
+    <string name="storage_image">Görseller</string>
+    <string name="storage_video">Videolar</string>
+    <string name="storage_audio">Ses</string>
+    <string name="storage_archive">Arşivler</string>
+    <string name="storage_document">Belgeler ve kod</string>
+    <string name="storage_application">Android paketleri</string>
+    <string name="storage_other">Diğer dosyalar</string>
+    <string name="storage_bucket">%1$s · %2$d dosya · %3$s bilinen · %4$d bilinmeyen boyut</string>
+    <string name="storage_largest">Beyan edilen boyuta göre en büyük yüklü dosyalar (en fazla 10)</string>
+    <string name="storage_largest_row">%1$s · %2$s</string>
 </resources>

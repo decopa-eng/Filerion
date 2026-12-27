@@ -38,6 +38,8 @@ import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.DuplicateReport
+import com.decopa.filerion.core.StorageAnalysis
+import com.decopa.filerion.core.StorageKind
 import com.decopa.filerion.storage.SafDuplicateScanner
 import com.decopa.filerion.core.ExplorerPanes
 import com.decopa.filerion.core.PanePair
@@ -493,6 +495,60 @@ class MainActivity : Activity() {
             .setMessage(getString(R.string.recovery_warning, candidate.checkpoint.id.toString()))
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.recovery_remove) { _, _ -> manageRecovery(candidate) }
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val report = StorageAnalysis.analyze(snapshot) ?: return
+        fun size(value: java.math.BigInteger): String =
+            if (value.bitLength() <= 63)
+                android.text.format.Formatter.formatFileSize(this, value.toLong())
+            else getString(R.string.storage_exact_bytes, value.toString())
+        val notice = getString(R.string.storage_notice, report.loaded, report.files, report.folders,
+            report.unknownKind, report.unknownSizes, report.emptyFiles, size(report.knownBytes)) +
+            if (report.complete) "" else "\n" + getString(R.string.duplicate_partial)
+        val rows = ArrayList<String>()
+        for (bucket in report.buckets) {
+            val label = when (bucket.kind) {
+                StorageKind.IMAGE -> R.string.storage_image
+                StorageKind.VIDEO -> R.string.storage_video
+                StorageKind.AUDIO -> R.string.storage_audio
+                StorageKind.ARCHIVE -> R.string.storage_archive
+                StorageKind.DOCUMENT -> R.string.storage_document
+                StorageKind.APPLICATION -> R.string.storage_application
+                StorageKind.OTHER -> R.string.storage_other
+            }
+            rows.add(getString(R.string.storage_bucket, getString(label), bucket.files,
+                size(bucket.knownBytes), bucket.unknownSizes))
+        }
+        if (report.largest.isNotEmpty()) {
+            rows.add(getString(R.string.storage_largest))
+            for (entry in report.largest) {
+                val raw = DisplayLabel.safe(entry.displayName)
+                val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+                val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+                rows.add(getString(R.string.storage_largest_row, name,
+                    size(java.math.BigInteger.valueOf(requireNotNull(entry.sizeBytes)))))
+            }
+        }
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            addView(TextView(this@MainActivity).apply { text = notice })
+            for (row in rows) addView(TextView(this@MainActivity).apply {
+                text = row
+                setPadding(0, dp(6), 0, dp(6))
+            })
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.storage_analysis)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
@@ -1572,9 +1628,14 @@ class MainActivity : Activity() {
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             column.addView(search)
             column.addView(sort)
-            column.addView(button(R.string.duplicate_scan, canSelect) {
+            val analysisActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            analysisActions.addView(button(R.string.storage_analysis, canSelect) {
+                if (validListing()) showStorageAnalysis(listing)
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            analysisActions.addView(button(R.string.duplicate_scan, canSelect) {
                 if (validListing()) confirmDuplicateScan(listing)
-            })
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+            column.addView(analysisActions)
             column.addView(button(if (selecting) R.string.selection_exit else R.string.selection_start, canSelect) {
                 if (validListing()) {
                     if (selection.active(listing)) selection.end() else selection.begin(listing)

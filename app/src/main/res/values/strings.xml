@@ -150,4 +150,17 @@
     <string name="duplicate_none">No matching groups among the bytes successfully hashed.</string>
     <string name="duplicate_confirm">Scan only loaded files in this folder, including filtered-out items. Up to 128 MiB of logical content reads, with a 32 MiB per-file limit. Remote storage may transfer data. Files will not be changed or deleted.</string>
     <string name="duplicate_start">Start read-only scan</string>
+    <string name="storage_analysis">Storage analysis</string>
+    <string name="storage_notice">Loaded folder metadata, including filtered-out entries. %1$d loaded · %2$d files · %3$d folders · %4$d unknown type · %5$d unknown file size · %6$d empty files. Known declared size: %7$s. Not recursive or actual disk usage. Unknown-type sizes excluded; long names may be shortened.</string>
+    <string name="storage_exact_bytes">%1$s bytes</string>
+    <string name="storage_image">Images</string>
+    <string name="storage_video">Videos</string>
+    <string name="storage_audio">Audio</string>
+    <string name="storage_archive">Archives</string>
+    <string name="storage_document">Documents and code</string>
+    <string name="storage_application">Android packages</string>
+    <string name="storage_other">Other files</string>
+    <string name="storage_bucket">%1$s · %2$d files · %3$s known · %4$d unknown size</string>
+    <string name="storage_largest">Largest loaded files by declared size (up to 10)</string>
+    <string name="storage_largest_row">%1$s · %2$s</string>
 </resources>
