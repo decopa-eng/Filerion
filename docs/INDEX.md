@@ -499,3 +499,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SMB Android compilation](quality/SMB-ANDROID-COMPILE-52149487309.json)
 - [SMB effective graph and license review](../scripts/probe_smb_graph_license.py)
 - [SMB resolved graph and partial license review](quality/SMB-GRAPH-LICENSE-52150715112-PARTIAL.json)
+- [Successful SMB resolved graph and license observations](quality/SMB-GRAPH-LICENSE-52151486360.json)

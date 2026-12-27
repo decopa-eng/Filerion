@@ -1,0 +1,145 @@
+{
+  "run_id": 52151486360,
+  "job_id": 161263215343,
+  "conclusion": "success",
+  "commit": "b98a814f0a9481990b2def771c6f2dde4b418d23",
+  "graph_source_commit": "0c97a87a3c332d16c12bb84e47721b824ad1f222",
+  "graph_source_run": 52150715112,
+  "baseline_artifacts": 2,
+  "candidate_artifacts": 7,
+  "matched_exact_smb_artifacts": 5,
+  "slf4j_selected": "2.0.18",
+  "license_text_observations": 2,
+  "source_header_observations": 2,
+  "osv_queries": 7,
+  "matched_coordinates": 0,
+  "effective_graph_resolved": true,
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "notices": [
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "notices": [],
+      "source_archive": {
+        "sha256": "4a1c44c43d335d93f22d95c096e088bc4a4a11a45fd0f0df1d2e02a245708487",
+        "bytes": 34102,
+        "origin": "https://repo.maven.apache.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0-sources.jar"
+      },
+      "source_header_leads": [
+        {
+          "member": "com/hierynomus/asn1/types/ASN1TagClass.java",
+          "sha256": "cf8d16b9a528ae4f48c2e37f3279f2cfa54f129f621b8380c369fce8a44cb709",
+          "text": "/*\n *    Copyright 2016 Jeroen van Erp <jeroen@hierynomus.com>\n *\n *    Licensed under the Apache License, Version 2.0 (the \"License\");\n *    you may not use this file except in compliance with the License.\n *    You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n *    Unless required by applicable law or agreed to in writing, software\n *    distributed under the License is distributed on an \"AS IS\" BASIS,\n *    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n *    See the License for the specific language governing permissions and\n *    limitations under the License.\n */",
+          "occurrences": 31
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.hierynomus:smbj:0.15.0",
+      "notices": [],
+      "source_archive": {
+        "sha256": "725551143172e86e3323153870f327bd9aff9282923935f5245f817a3137608b",
+        "bytes": 471121,
+        "origin": "https://repo.maven.apache.org/maven2/com/hierynomus/smbj/0.15.0/smbj-0.15.0-sources.jar"
+      },
+      "source_header_leads": [
+        {
+          "member": "com/hierynomus/msdtyp/ace/AceTypes.java",
+          "sha256": "5856426b79e9c684d75f42e54870b720acea9e60f25021d9804bcab43efd8095",
+          "text": "/*\n * Copyright (C)2016 - SMBJ Contributors\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 357
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "notices": [],
+      "source_archive": {
+        "sha256": "cac49d28a65502b5b8c9fd433162e4a280f3f00d9fad52cf2aed0993e89d7840",
+        "bytes": 61798,
+        "origin": "https://repo.maven.apache.org/maven2/net/engio/mbassador/1.3.2/mbassador-1.3.2-sources.jar"
+      },
+      "source_header_leads": [],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "notices": [
+        {
+          "member": "META-INF/LICENSE.md",
+          "bytes": 1171,
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd",
+          "text": "MIT License (https://opensource.org/licenses/MIT)\n\nCopyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org).\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the \"Software\"), to deal in the Software without restriction,\nincluding without limitation the rights to use, copy, modify, merge, publish, distribute,\nsub license, and/or sell copies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions: The above copyright notice and this\npermission notice shall be included in all copies or substantial portions of the Software.\n\n**THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT\nNOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,\nDAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT\nOF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**\n",
+          "source_archive": false
+        }
+      ],
+      "source_archive": null,
+      "source_header_leads": [],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "notices": [
+        {
+          "member": "META-INF/LICENSE.txt",
+          "bytes": 1178,
+          "sha256": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc",
+          "text": "Copyright (c) 2004-2022 QOS.ch Sarl (Switzerland)\r\nAll rights reserved.\r\n\r\nPermission is hereby granted, free  of charge, to any person obtaining\r\na  copy  of this  software  and  associated  documentation files  (the\r\n\"Software\"), to  deal in  the Software without  restriction, including\r\nwithout limitation  the rights to  use, copy, modify,  merge, publish,\r\ndistribute,  sublicense, and/or sell  copies of  the Software,  and to\r\npermit persons to whom the Software  is furnished to do so, subject to\r\nthe following conditions:\r\n\r\nThe  above  copyright  notice  and  this permission  notice  shall  be\r\nincluded in all copies or substantial portions of the Software.\r\n\r\nTHE  SOFTWARE IS  PROVIDED  \"AS  IS\", WITHOUT  WARRANTY  OF ANY  KIND,\r\nEXPRESS OR  IMPLIED, INCLUDING  BUT NOT LIMITED  TO THE  WARRANTIES OF\r\nMERCHANTABILITY,    FITNESS    FOR    A   PARTICULAR    PURPOSE    AND\r\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\r\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\r\nOF CONTRACT, TORT OR OTHERWISE,  ARISING FROM, OUT OF OR IN CONNECTION\r\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\r\n\r\n\r\n\r\n",
+          "source_archive": false
+        }
+      ],
+      "source_archive": null,
+      "source_header_leads": [],
+      "license_clearance": false
+    }
+  ],
+  "parent": {
+    "coordinate": "org.slf4j:slf4j-parent:2.0.18",
+    "sha256": "0b3896bedad2c9ed9697edcbea1da0c54cd238a723583a81358a83bfb782e9fa",
+    "licenses": []
+  },
+  "advisories": [
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.hierynomus:smbj:0.15.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "advisories": []
+    }
+  ],
+  "mbassador_upstream_lead": {
+    "repository": "bennidi/mbassador",
+    "commit": "070182b2ddedf1611acd47704a3af24888c79d66",
+    "license_blob": "f8986b821616dfc06cf27dda307f4e4ab9f8ab74",
+    "source_pom_version": "1.3.3-SNAPSHOT",
+    "release_mapping": "not_verified",
+    "license_declared_by_exact_maven_pom": "MIT license"
+  },
+  "planning_run": 52151486312,
+  "planning_conclusion": "success"
+}
