@@ -46,7 +46,8 @@ internal class HttpsEndpoint private constructor(val host: String, val port: Int
      */
     fun resource(components: List<String>, collection: Boolean): URI? {
         if (components.size > 32 || components.isEmpty() && !collection) return null
-        if (components.any { '%' in it || DestinationNamePolicy.rejection(it) != null }) return null
+        if (components.any { DestinationNamePolicy.rejection(it) != null ||
+                '%' in java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFKC) }) return null
         val path = "/" + components.joinToString("/") + if (collection && components.isNotEmpty()) "/" else ""
         val uri = try {
             URI("https", null, host, if (port == 443) -1 else port, path, null, null)

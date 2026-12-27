@@ -78,6 +78,10 @@ class HttpsEndpointTest {
         assertNull(u.rawFragment)
     }
 
+    @Test fun compatibilityPercentCannotBecomeEncodedEscape() {
+        assertNull(endpoint().resource(listOf("％2e％2e"),false))
+    }
+
     @Test fun endpointLengthAndControlCharactersRejected() {
         assertNull(HttpsEndpoint.parse("https://"+"a".repeat(510)))
         assertNull(HttpsEndpoint.parse("https://nas.example\t"))

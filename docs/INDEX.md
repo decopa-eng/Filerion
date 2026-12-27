@@ -318,3 +318,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 07-A review: exact three production source blobs verified and compiled locally, 2853/2853 synthetic assertions passed with no network I/O. Reproducer docs/quality/probes/ConnectHarness.kt and evidence docs/quality/CONNECT-ENDPOINT-LOCAL-20261227.json. This establishes only local URI syntax and origin construction, not server identity, TLS, authorization or interoperability. Canonical 397-test Android CI and updated planning CI required.
 
 - [Connect endpoint local evidence](quality/CONNECT-ENDPOINT-LOCAL-20261227.json) and [reproducer](quality/probes/ConnectHarness.kt)
+
+- [Connect 397-test evidence](quality/CONNECT-BUILD-52045900200.json)
+- [Bounded HTTPS reader](../app/src/main/java/com/decopa/filerion/core/BoundedHttpsReader.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt)
