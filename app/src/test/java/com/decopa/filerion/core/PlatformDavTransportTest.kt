@@ -132,8 +132,6 @@ class PlatformDavTransportTest {
                 SSLContext.getInstance("TLS").apply { init(null,tm.trustManagers,null) })
         }
 
-    }
-
     private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/root/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/root/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
     private fun reply(status: String = "200 OK", headers: String, body: ByteArray): ByteArray =
         ("HTTP/1.1 $status\r\n$headers\r\n").toByteArray(StandardCharsets.US_ASCII)+body
