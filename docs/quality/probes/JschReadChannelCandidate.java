@@ -134,6 +134,9 @@ final class JschReadChannelCandidate implements AutoCloseable {
             s.setConfig("mac.s2c","hmac-sha2-256-etm@openssh.com");
             s.setConfig("compression.c2s","none");
             s.setConfig("compression.s2c","none");
+            // Do not send a preliminary none-auth request; only the explicitly
+            // selected public-key method is permitted.
+            s.setConfig("enable_auth_none","no");
             s.setConfig("PreferredAuthentications","publickey");
             s.setConfig("PubkeyAcceptedAlgorithms","ecdsa-sha2-nistp256");
             s.setConfig("MaxAuthTries","1");

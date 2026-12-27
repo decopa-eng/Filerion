@@ -441,3 +441,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SFTP HTTP 429 blocker](quality/SFTP-CANDIDATE-52134197385-FAILURE.json)
 - [SFTP read-only client policy](../app/src/main/java/com/decopa/filerion/core/SftpReadOnly.kt)
 - [Isolated read-only JSch channel candidate](../docs/quality/probes/JschReadChannelCandidate.java)
+- [612-test SFTP policy build](quality/CONNECT-BUILD-52134831984.json)
+- [SFTP loopback partial qualification and auth correction](quality/SFTP-CANDIDATE-52135530317-PARTIAL.json)

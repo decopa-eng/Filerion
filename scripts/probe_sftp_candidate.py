@@ -104,7 +104,12 @@ def main():
         host=folder/"host"
         for path in (key,host):
             run(["ssh-keygen","-q","-t","ecdsa","-b","256","-m","PEM","-N","","-f",str(path)])
-        authorized=folder/"authorized_keys"
+        # StrictModes checks every ancestor of AuthorizedKeysFile up to home.
+        # /tmp is world-writable; keep this generated authorization under the
+        # disposable runner's own home instead, without weakening StrictModes.
+        authdir=Path(cleanup.enter_context(tempfile.TemporaryDirectory(
+            prefix=".filerion-sftp-auth-",dir=Path.home())))
+        authorized=authdir/"authorized_keys"
         authorized.write_bytes(key.with_suffix(".pub").read_bytes())
         authorized.chmod(0o600)
         pub=host.with_suffix(".pub").read_text().split()
@@ -127,10 +132,11 @@ def main():
             "StrictModes yes","PermitEmptyPasswords no","DisableForwarding yes",
             "PermitTTY no","PermitUserEnvironment no","X11Forwarding no",
             "LoginGraceTime 10","MaxAuthTries 1","MaxSessions 1","MaxStartups 2",
-            "HostKeyAlgorithms ecdsa-sha2-nistp256","KexAlgorithms ecdh-sha2-nistp256",
+            "HostKeyAlgorithms ecdsa-sha2-nistp256","PubkeyAcceptedAlgorithms ecdsa-sha2-nistp256",
+            "KexAlgorithms ecdh-sha2-nistp256",
             "Ciphers aes128-gcm@openssh.com","MACs hmac-sha2-256-etm@openssh.com",
             "Subsystem sftp internal-sftp","ForceCommand internal-sftp -R",
-            "LogLevel ERROR",""
+            "LogLevel VERBOSE",""
         ]))
         run(["sudo","-n",str(sshd),"-t","-f",str(conf)])
         java=Path(os.environ["JAVA_HOME_21_X64"])/"bin"

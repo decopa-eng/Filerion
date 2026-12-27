@@ -1,0 +1,15 @@
+{
+  "run_id": 52135530317,
+  "job_id": 161212098534,
+  "commit": "24f126a107aacc42255986a6d9d7a5aab612c80b",
+  "conclusion": "failure",
+  "exact_artifact_hashes_verified": true,
+  "java_compilation": "passed",
+  "wrong_host_key": "rejected",
+  "positive_fixture": "failed",
+  "server_diagnostic": "maximum authentication attempts exceeded (preauth)",
+  "root_cause": "not yet proven; fixture authorized_keys under /tmp may fail StrictModes ancestor checks",
+  "correction": "move generated authorized_keys under private runner home directory, retain StrictModes and one authentication attempt, disable none auth, enable fixture-only verbose diagnostics",
+  "dependency_adoption": false,
+  "android_runtime": "not_run"
+}
