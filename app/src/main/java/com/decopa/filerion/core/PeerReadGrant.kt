@@ -34,7 +34,7 @@ internal class PeerReadGrant private constructor(
                   nowNanos: () -> Long = System::nanoTime): PeerReadGrant? {
             if (scope.bytes !in 0..MAX_BYTES || !HEX_DIGEST.matches(scope.sha256) ||
                 verifiedPeerFingerprint.size != SECRET_BYTES) return null
-            val issuedAt = nowNanos()
+            val issuedAt = try { nowNanos() } catch (_: Exception) { return null }
             val token = ByteArray(SECRET_BYTES)
             try {
                 SecureRandom().nextBytes(token)
@@ -61,15 +61,24 @@ internal class PeerReadGrant private constructor(
     private var transferClaimed = false
     private var failures = 0
     private var lastElapsed = 0L
+    private var samplingClock = false
 
     // All mutable state and redemption are synchronized. The monotonic difference
     // remains meaningful across nanoTime's signed wrap for this short lifetime.
     private fun live(): Boolean {
         if (closed) return false
-        val elapsed = try { nowNanos() - issuedAt } catch (_: Exception) {
+        // Trusted clock must be nonblocking and non-reentrant. A callback that
+        // reenters authority or closes it must never make the outer check pass.
+        if (samplingClock) {
             close()
             return false
         }
+        samplingClock = true
+        val elapsed = try { nowNanos() - issuedAt } catch (_: Exception) {
+            close()
+            return false
+        } finally { samplingClock = false }
+        if (closed) return false
         if (elapsed < lastElapsed || elapsed >= LIFETIME_NANOS) {
             close()
             return false

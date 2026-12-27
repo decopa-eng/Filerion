@@ -119,6 +119,46 @@ class PeerReceiveConsentTest {
         }
     }
 
+    @Test fun issuanceClockFailureAndReentrantSamplingNeverAuthorizeReceive() {
+        val root = temp.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        assertNull(PeerReceiveConsent.approve(session,scope,peer,stager) { error("fixture clock") })
+        lateinit var consent: PeerReceiveConsent
+        var reenter = false
+        consent = requireNotNull(PeerReceiveConsent.approve(session,scope,peer,stager) {
+            if (reenter) assertTrue(consent.transportCancelled())
+            time
+        })
+        consent.use {
+            reenter = true
+            denied { consent.receive(session,scope,peer,stager) { fail("Must not open") } }
+            reenter = false
+            assertTrue(consent.transportCancelled())
+            denied { receive(consent,stager) }
+        }
+        assertEquals(0L,Files.list(root).use { it.count() })
+    }
+
+    @Test fun closeDuringClaimClockSampleNeverOpensSource() {
+        val root = temp.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        lateinit var consent: PeerReceiveConsent
+        var revoke = false
+        consent = requireNotNull(PeerReceiveConsent.approve(session,scope,peer,stager) {
+            if (revoke) consent.close()
+            time
+        })
+        consent.use {
+            revoke = true
+            // Even a zero-valued fingerprint cannot match a cleared peer buffer.
+            denied { consent.receive(session,scope,ByteArray(32),stager) { fail("Must not open") } }
+            revoke = false
+            assertTrue(consent.transportCancelled())
+            denied { receive(consent,stager) }
+        }
+        assertEquals(0L,Files.list(root).use { it.count() })
+    }
+
     @Test fun wrongPrivateTargetConsumesApprovalWithoutCreatingAnyStage() {
         val approvedRoot = temp.newFolder().toPath()
         val wrongRoot = temp.newFolder().toPath()

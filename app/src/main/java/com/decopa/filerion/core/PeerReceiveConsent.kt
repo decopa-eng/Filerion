@@ -28,8 +28,9 @@ internal class PeerReceiveConsent private constructor(
             if (scope.bytes !in 0..PeerReadGrant.MAX_BYTES ||
                 !scope.sha256.matches(Regex("[0-9a-f]{64}")) ||
                 verifiedPeerFingerprint.size != 32) return null
+            val issuedAt = try { nowNanos() } catch (_: Exception) { return null }
             return PeerReceiveConsent(sessionId, scope, verifiedPeerFingerprint.copyOf(), approvedTarget,
-                nowNanos, nowNanos())
+                nowNanos, issuedAt)
         }
     }
 
@@ -38,13 +39,22 @@ internal class PeerReceiveConsent private constructor(
     private var revoked = false
     private var claimed = false
     private var lastElapsed = 0L
+    private var samplingClock = false
 
     private fun live(): Boolean {
         if (closed) return false
-        val elapsed = try { nowNanos() - issuedAt } catch (_: Exception) {
+        // Trusted clock must be nonblocking and non-reentrant. A callback that
+        // reenters authority or closes it must never make the outer check pass.
+        if (samplingClock) {
             close()
             return false
         }
+        samplingClock = true
+        val elapsed = try { nowNanos() - issuedAt } catch (_: Exception) {
+            close()
+            return false
+        } finally { samplingClock = false }
+        if (closed) return false
         if (elapsed < lastElapsed || elapsed >= PeerReadGrant.LIFETIME_NANOS) {
             close()
             return false

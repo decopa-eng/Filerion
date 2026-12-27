@@ -198,6 +198,42 @@ class PeerReadGrantTest {
         }
     }
 
+    @Test fun issuanceClockFailureAndReentrantSamplingFailClosed() {
+        assertNull(PeerReadGrant.issue(session,scope,peer,source) { error("fixture clock") })
+        lateinit var grant: PeerReadGrant
+        var reenter = false
+        grant = requireNotNull(PeerReadGrant.issue(session,scope,peer,source) {
+            if (reenter) assertNull(grant.takeToken())
+            time
+        })
+        grant.use {
+            reenter = true
+            assertNull(grant.takeToken())
+            reenter = false
+            assertTrue(grant.transportCancelled())
+            assertNull(grant.takeToken())
+        }
+    }
+
+    @Test fun closeDuringRedemptionClockSampleCannotMintLeaseWithClearedSecrets() {
+        lateinit var grant: PeerReadGrant
+        var revoke = false
+        grant = requireNotNull(PeerReadGrant.issue(session,scope,peer,source) {
+            if (revoke) grant.close()
+            time
+        })
+        grant.use {
+            val token = requireNotNull(grant.takeToken())
+            try {
+                revoke = true
+                assertNull(grant.redeem(session,scope,peer,token))
+                assertTrue(grant.transportCancelled())
+                revoke = false
+                assertNull(grant.redeem(session,scope,peer,token))
+            } finally { token.fill(0) }
+        }
+    }
+
     @Test fun separateGrantsRejectCrossReplayAndRedactDescriptions() {
         issue().use { first ->
             issue().use { second ->
