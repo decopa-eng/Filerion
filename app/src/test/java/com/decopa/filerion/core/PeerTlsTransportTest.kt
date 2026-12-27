@@ -32,7 +32,8 @@ class PeerTlsTransportTest {
 
     private data class Material(val client: SSLContext, val server: SSLContext,
                                 val noClientKey: SSLContext, val clientPin: ByteArray,
-                                val serverPin: ByteArray)
+                                val serverPin: ByteArray, val clientKeys: KeyStore,
+                                val serverKeys: KeyStore)
     private val material by lazy { material() }
 
     private fun keys(name: String): KeyStore {
@@ -75,7 +76,7 @@ class PeerTlsTransportTest {
             return SSLContext.getInstance("TLS").apply { init(km,tm.trustManagers,null) }
         }
         fun pin(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
-        return Material(context(client),context(server),context(null),pin(clientCert.encoded),pin(serverCert.encoded))
+        return Material(context(client),context(server),context(null),pin(clientCert.encoded),pin(serverCert.encoded),client,server)
     }
 
     private fun workspace() = PrivateCopyStager(temp.newFolder().toPath())
@@ -87,6 +88,56 @@ class PeerTlsTransportTest {
     private fun rejected(future: java.util.concurrent.Future<*>) {
         try { future.get(15,TimeUnit.SECONDS); fail("Expected TLS rejection") }
         catch (e: ExecutionException) { assertTrue(e.cause is IOException) }
+    }
+
+    @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
+        val m = material
+        val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate
+        val serverCert = m.serverKeys.getCertificate("server") as java.security.cert.X509Certificate
+        val client = PeerTlsContext.create(m.clientKeys,password,serverCert,m.serverPin)
+        val server = PeerTlsContext.create(m.serverKeys,password,clientCert,m.clientPin)
+        val pool = executor()
+        try {
+            (server.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket).use { listener ->
+                listener.soTimeout=5_000
+                val remote = pool.submit<Int> {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth = true
+                        socket.enabledProtocols = arrayOf("TLSv1.3")
+                        socket.soTimeout=5_000
+                        socket.startHandshake()
+                        assertEquals("TLSv1.3",socket.session.protocol)
+                        socket.inputStream.read()
+                    }
+                }
+                (client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket).use { socket ->
+                    socket.enabledProtocols = arrayOf("TLSv1.3")
+                    socket.soTimeout=5_000
+                    socket.startHandshake()
+                    socket.outputStream.write(42)
+                    socket.outputStream.flush()
+                    assertEquals(42,remote.get(10,TimeUnit.SECONDS).toInt())
+                }
+            }
+        } finally { pool.shutdownNow() }
+    }
+
+    @Test fun contextRejectsWrongPinSelfIdentityAndAmbiguousKeyInventory() {
+        val m = material
+        val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate
+        val serverCert = m.serverKeys.getCertificate("server") as java.security.cert.X509Certificate
+        fun denied(action: () -> Unit) {
+            try { action(); fail("Expected context rejection") } catch (_: IOException) {}
+        }
+        denied { PeerTlsContext.create(m.clientKeys,password,serverCert,m.clientPin) }
+        denied { PeerTlsContext.create(m.clientKeys,password,clientCert,m.clientPin) }
+        denied { PeerTlsContext.create(m.clientKeys,password,serverCert,ByteArray(31)) }
+        val wrongPassword = "wrong".toCharArray()
+        try {
+            denied { PeerTlsContext.create(m.clientKeys,wrongPassword,serverCert,m.serverPin) }
+        } finally { wrongPassword.fill(0) }
+        m.clientKeys.setCertificateEntry("extra",serverCert)
+        denied { PeerTlsContext.create(m.clientKeys,password,serverCert,m.serverPin) }
     }
 
     @Test fun mutuallyAuthenticatedPinnedTlsTransfersExactPrivateSnapshot() {
