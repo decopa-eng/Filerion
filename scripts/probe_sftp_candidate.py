@@ -22,6 +22,7 @@ from probe_patch_candidates import coordinates
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT/"docs/quality/CONNECT-REMOTE-PASSIVE-52132974410.json"
 PROBE = ROOT/"docs/quality/probes/JschSftpProbe.java"
+CARRIER = ROOT/"docs/quality/probes/JschReadChannelCandidate.java"
 COORD = "com.github.mwiede:jsch:2.28.9"
 
 def run(args, **kwargs):
@@ -134,7 +135,7 @@ def main():
         run(["sudo","-n",str(sshd),"-t","-f",str(conf)])
         java=Path(os.environ["JAVA_HOME_21_X64"])/"bin"
         classes=folder/"classes"; classes.mkdir()
-        run([str(java/"javac"),"-encoding","UTF-8","-cp",str(jar),"-d",str(classes),str(PROBE)])
+        run([str(java/"javac"),"-encoding","UTF-8","-cp",str(jar),"-d",str(classes),str(CARRIER),str(PROBE)])
         with (folder/"server.log").open("wb") as log:
             server=subprocess.Popen(["sudo","-n",str(sshd),"-D","-e","-f",str(conf)],
                                     stdin=subprocess.DEVNULL,stdout=log,stderr=log)

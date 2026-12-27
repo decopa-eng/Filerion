@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/probe_sftp_candidate.py'
       - 'docs/quality/probes/JschSftpProbe.java'
+      - 'docs/quality/probes/JschReadChannelCandidate.java'
       - '.github/workflows/sftp-candidate-review.yml'
   workflow_dispatch:
 
