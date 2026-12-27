@@ -271,6 +271,69 @@ class PeerTlsTransportTest {
         } finally { binding.close(); consent.close(); pool.shutdownNow() }
     }
 
+    @Test fun scopedLocalIdentityRejectsMismatchedKeyAndUnrelatedAlias() {
+        val m = material
+        val key = m.clientKeys.getKey("client",password) as java.security.PrivateKey
+        val cert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate
+        val other = m.serverKeys.getCertificate("server") as java.security.cert.X509Certificate
+        try { PeerLocalIdentity.create(key,other); fail("Mismatched key accepted") }
+        catch (_: IOException) {}
+        val identity = PeerLocalIdentity.create(key,cert)
+        val manager = identity.manager()
+        assertNull(manager.getPrivateKey("unrelated"))
+        assertNull(manager.getCertificateChain("unrelated"))
+        assertNull(manager.chooseClientAlias(arrayOf("EC"),null,null))
+        assertNull(manager.chooseServerAlias("RSA",arrayOf(other.issuerX500Principal),null))
+        val alias = requireNotNull(manager.chooseClientAlias(arrayOf("RSA"),null,null))
+        assertSame(key,manager.getPrivateKey(alias))
+        assertArrayEquals(cert.encoded,requireNotNull(manager.getCertificateChain(alias))[0].encoded)
+    }
+
+    @Test fun exactKeyHandleAndStoredTrustBuildMutualTlsContexts() {
+        val m = material
+        fun identity(keys: KeyStore, alias: String) = PeerLocalIdentity.create(
+            keys.getKey(alias,password) as java.security.PrivateKey,
+            keys.getCertificate(alias) as java.security.cert.X509Certificate)
+        fun binding(cert: java.security.cert.Certificate): PeerTrustStore.Binding {
+            val store = PeerTrustStore(temp.newFolder().toPath())
+            val der = cert.encoded
+            store.enroll(der,requireNotNull(PeerCertificateEnrollment.candidateFingerprint(der)))
+            return requireNotNull(store.bind())
+        }
+        val clientBinding = binding(m.serverKeys.getCertificate("server"))
+        val serverBinding = binding(m.clientKeys.getCertificate("client"))
+        val clientIdentity = identity(m.clientKeys,"client")
+        val serverIdentity = identity(m.serverKeys,"server")
+        val pool = executor()
+        try {
+            val client = PeerTlsContext.create(clientIdentity,clientBinding)
+            val server = PeerTlsContext.create(serverIdentity,serverBinding)
+            (server.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket).use { listener ->
+                listener.soTimeout=5_000
+                val remote = pool.submit<Int> {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth=true
+                        socket.enabledProtocols=arrayOf("TLSv1.3")
+                        socket.soTimeout=5_000
+                        socket.startHandshake()
+                        socket.inputStream.read()
+                    }
+                }
+                (client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket).use { socket ->
+                    socket.enabledProtocols=arrayOf("TLSv1.3")
+                    socket.soTimeout=5_000
+                    socket.startHandshake()
+                    socket.outputStream.write(42)
+                    socket.outputStream.flush()
+                    assertEquals(42,remote.get(10,TimeUnit.SECONDS).toInt())
+                }
+            }
+            clientBinding.close()
+            try { PeerTlsContext.create(clientIdentity,clientBinding); fail("Revoked binding accepted") }
+            catch (_: IOException) {}
+        } finally { clientBinding.close(); serverBinding.close(); pool.shutdownNow() }
+    }
+
     @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
         val m = material
         val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate

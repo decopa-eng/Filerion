@@ -17,6 +17,30 @@ import javax.net.ssl.TrustManagerFactory
  * No platform-wide trust change, trust-all manager or default CA fallback.
  */
 internal object PeerTlsContext {
+    /** Context for exactly one already validated local key handle and trust binding. */
+    fun create(identity: PeerLocalIdentity, binding: PeerTrustStore.Binding): SSLContext {
+        try {
+            if (binding.isRevoked()) throw IOException("Peer trust revoked")
+            val peer = PeerCertificateEnrollment.verify(binding.record.certificate.encoded,
+                binding.record.fingerprint()) ?: throw IOException("Enrolled certificate rejected")
+            if (PeerCertificateEnrollment.candidateFingerprint(identity.certificate.encoded) == null ||
+                MessageDigest.isEqual(identity.certificate.publicKey.encoded,peer.publicKey.encoded))
+                throw IOException("Local peer identity rejected")
+            val trust = KeyStore.getInstance(KeyStore.getDefaultType()).apply {
+                load(null,null)
+                setCertificateEntry("enrolled-peer",peer)
+            }
+            val tm = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).apply {
+                init(trust)
+            }
+            val context = SSLContext.getInstance("TLSv1.3").apply {
+                init(arrayOf(identity.manager()),tm.trustManagers,SecureRandom())
+            }
+            if (binding.isRevoked()) throw IOException("Peer trust revoked")
+            return context
+        } catch (_: Exception) { throw IOException("Peer TLS context rejected") }
+    }
+
     fun create(localKeys: KeyStore, keyPassword: CharArray, enrolledPeer: X509Certificate,
                expectedPeer: ByteArray): SSLContext {
         try {
