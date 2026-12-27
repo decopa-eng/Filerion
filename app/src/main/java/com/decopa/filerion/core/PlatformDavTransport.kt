@@ -37,7 +37,7 @@ internal class PlatformDavTransport(
         private const val MAX_LINE_BYTES = 8 * 1024
         private const val MAX_CHUNKS = 65_536
         private val TOKEN = Regex("[!#$%&'*+.^_\\x60|~0-9A-Za-z-]+")
-        private val STATUS = Regex("HTTP/1\\.[01] ([0-9]{3})(?: [\\x20-\\x7e]*)?")
+        private val STATUS = Regex("HTTP/1\\.1 ([0-9]{3})(?: [\\x20-\\x7e]*)?")
         private val HEX = Regex("[0-9A-Fa-f]{1,16}")
         private val AUTH = Regex("Basic [A-Za-z0-9+/]+={0,2}")
     }
@@ -175,7 +175,7 @@ internal class PlatformDavTransport(
 
     private fun checkUri(uri: URI) {
         if (uri.scheme != "https" || uri.host.isNullOrBlank() || uri.rawUserInfo != null ||
-            uri.rawQuery != null || uri.rawFragment != null || !uri.rawPath.startsWith("/") ||
+            uri.rawQuery != null || uri.rawFragment != null || uri.rawPath?.startsWith("/") != true ||
             uri.toASCIIString().length > 8192) reject()
     }
 

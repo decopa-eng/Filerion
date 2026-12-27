@@ -19,8 +19,6 @@ import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.TrustManagerFactory
 import org.junit.Assert.*
-import org.junit.BeforeClass
-import org.junit.ClassRule
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -96,12 +94,10 @@ class PlatformDavTransportTest {
         }
     }
 
-    private companion object {
-        @JvmField @ClassRule val classTemp = TemporaryFolder()
-        private lateinit var valid: Material
-        private lateinit var wrongHost: Material
+    private val valid by lazy { material(temp.root.toPath().resolve("valid"),false) }
+    private val wrongHost by lazy { material(temp.root.toPath().resolve("wrong"),true) }
 
-        private fun material(folder: Path, wrong: Boolean): Material {
+    private fun material(folder: Path, wrong: Boolean): Material {
             Files.createDirectories(folder)
             val store = folder.resolve("fixture.p12")
             val log = folder.resolve("keytool.log")
@@ -136,10 +132,6 @@ class PlatformDavTransportTest {
                 SSLContext.getInstance("TLS").apply { init(null,tm.trustManagers,null) })
         }
 
-        @BeforeClass @JvmStatic fun prepare() {
-            valid = material(classTemp.root.toPath().resolve("valid"),false)
-            wrongHost = material(classTemp.root.toPath().resolve("wrong"),true)
-        }
     }
 
     private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/root/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/root/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
@@ -150,7 +142,7 @@ class PlatformDavTransportTest {
     private fun transport() = PlatformDavTransport(valid.client.socketFactory as SSLSocketFactory)
     private fun entry(server: Server, bytes: Long = 3L): Pair<HttpsEndpoint,DavEntry> {
         val ep = server.endpoint()
-        val body = xml.toString(StandardCharsets.UTF_8).replace("<d:getcontentlength>3</d:getcontentlength>",
+        val body = String(xml,StandardCharsets.UTF_8).replace("<d:getcontentlength>3</d:getcontentlength>",
             "<d:getcontentlength>$bytes</d:getcontentlength>").toByteArray()
         return ep to WebDavListing.parse(ep,listOf("root"),body).entries.single()
     }
