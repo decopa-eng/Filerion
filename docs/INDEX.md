@@ -472,3 +472,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [FTPS scoped password carrier evidence](quality/FTPS-CANDIDATE-52141632154.json)
 - [FTPS UI compile failure and correction](quality/FTPS-ANDROID-52141632286-FAILURE.json)
 - [SMB connection approval](../app/src/main/java/com/decopa/filerion/core/SmbConnectionSpec.kt)
+- [SMBJ runtime dependency review](../scripts/probe_smb_runtime_candidates.py)
