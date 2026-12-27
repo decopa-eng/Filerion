@@ -5,16 +5,19 @@ import java.io.IOException
 /** Isolated trusted-LAN candidate. NTLMv2 is not independent server identity
  * verification. Explicit per-operation password and exact approved scope. */
 internal class SmbLanTransport private constructor(
-    val approvedSpec:SmbConnectionSpec,private val permitted:()->Boolean
+    val approvedSpec:SmbConnectionSpec,private val permitted:()->Boolean,
+    private val binder:SmbEncryptedTransportCandidate.SocketBinder
 ): SmbReadTransport {
     companion object {
-        fun create(origin:String,share:String,domain:String,account:String,folder:String,
-                   permitted:()->Boolean): SmbLanTransport? {
-            val spec=SmbConnectionSpec.create(origin,share,domain,account,folder) ?: return null
-            if(!SmbReadScopeCandidate.lanHost(spec.host)) return null
-            try { SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\")) }
-            catch(_:Exception) { return null }
-            return SmbLanTransport(spec,permitted)
+        fun validScope(spec:SmbConnectionSpec):Boolean {
+            if(!SmbReadScopeCandidate.lanHost(spec.host)) return false
+            return try { SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\")); true }
+            catch(_:Exception) { false }
+        }
+        fun create(spec:SmbConnectionSpec,permitted:()->Boolean,
+                   approval:SmbNetworkApproval): SmbLanTransport? {
+            if(!validScope(spec) || !approval.isCurrent()) return null
+            return SmbLanTransport(spec,permitted,approval)
         }
     }
     private val credential=ThreadLocal<CharArray>()
@@ -33,7 +36,7 @@ internal class SmbLanTransport private constructor(
         credential.remove()
         try {
             if(cancelled() || Thread.currentThread().isInterrupted || !permitted()) throw StagedCopy.Cancelled()
-            val adapter=SmbLoopbackTransport.createLan(spec,password,permitted)
+            val adapter=SmbLoopbackTransport.createLan(spec,password,permitted,binder)
                 ?: throw IOException("SMB candidate rejected")
             return adapter.use { it.open(spec,cancelled) }
         } finally { password.fill('\u0000') }

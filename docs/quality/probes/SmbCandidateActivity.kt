@@ -35,6 +35,7 @@ internal class SmbCandidateActivity : Activity() {
     private var permissionReturned = false
     private var browser: SmbBrowserSession? = null
     private var transport: SmbLanTransport? = null
+    private var networkApproval:SmbNetworkApproval? = null
     private var pending: SmbBrowserSession.Work? = null
     private var running = false
     private var dialog: AlertDialog? = null
@@ -43,6 +44,7 @@ internal class SmbCandidateActivity : Activity() {
 
     private fun permitted() = packageName == "com.decopa.filerion.smbtest" &&
         checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED &&
+        checkSelfPermission(Manifest.permission.ACCESS_NETWORK_STATE) == PackageManager.PERMISSION_GRANTED &&
         (android.os.Build.VERSION.SDK_INT < 37 ||
             checkSelfPermission(LocalNetworkAccess.PERMISSION) == PackageManager.PERMISSION_GRANTED)
 
@@ -106,8 +108,8 @@ internal class SmbCandidateActivity : Activity() {
     private fun choosePassword(work: SmbBrowserSession.Work?) {
         val owner=browser ?: return
         if(work==null) return
-        if(!active || !permitted() || pending!=null || running) {
-            owner.abandon(work); return
+        if(!active || !permitted() || networkApproval?.isCurrent()!=true || pending!=null || running) {
+            owner.abandon(work); render(); return
         }
         pending=work
         render()
@@ -129,7 +131,7 @@ internal class SmbCandidateActivity : Activity() {
                 val password=CharArray(input.text.length)
                 for(i in password.indices) password[i]=input.text[i]
                 input.text.clear()
-                if(!active || !permitted() || pending!==work ||
+                if(!active || !permitted() || networkApproval?.isCurrent()!=true || pending!==work ||
                     transport?.acceptsPassword(password)!=true) {
                     password.fill('\u0000')
                 } else {
@@ -149,7 +151,8 @@ internal class SmbCandidateActivity : Activity() {
     private fun dispatch(work: SmbBrowserSession.Work,password: CharArray) {
         val owner=browser
         val adapter=transport
-        if(!active || owner==null || adapter==null || pending!==work || running || !permitted()) {
+        if(!active || owner==null || adapter==null || pending!==work || running || !permitted() ||
+            networkApproval?.isCurrent()!=true) {
             password.fill('\u0000'); abandon(); return
         }
         running=true
@@ -164,6 +167,7 @@ internal class SmbCandidateActivity : Activity() {
                 runOnUiThread {
                     if(!active || browser!==owner || pending!==work) return@runOnUiThread
                     pending=null; running=false
+                    if(!permitted() || networkApproval?.isCurrent()!=true) owner.cancel()
                     val userCancelled=work.cancelled
                     val completed=if(ran) owner.finish(work) else owner.abandon(work)
                     notice=when(completed?.status) {
@@ -182,8 +186,14 @@ internal class SmbCandidateActivity : Activity() {
         }
     }
 
+    private fun releaseNetwork() {
+        networkApproval?.close(); networkApproval=null
+    }
+
     private fun prepare(adapter: SmbLanTransport) {
-        if (!active || running || browser!=null || !permitted()) return
+        if (!active || running || browser!=null || !permitted() || networkApproval?.isCurrent()!=true) {
+            releaseNetwork(); return
+        }
         running=true
         notice=getString(R.string.connect_working)
         render()
@@ -199,8 +209,9 @@ internal class SmbCandidateActivity : Activity() {
                         return@runOnUiThread
                     }
                     running=false
-                    if (prepared==null || !permitted()) {
+                    if (prepared==null || !permitted() || networkApproval?.isCurrent()!=true) {
                         prepared?.close()
+                        releaseNetwork()
                         notice=getString(R.string.smb_candidate_failed)
                         render()
                     } else {
@@ -212,6 +223,7 @@ internal class SmbCandidateActivity : Activity() {
             }
         } catch (_: RejectedExecutionException) {
             running=false
+            releaseNetwork()
             notice=getString(R.string.connect_busy)
             render()
         }
@@ -259,6 +271,11 @@ internal class SmbCandidateActivity : Activity() {
         line(getString(R.string.smb_candidate_title))
         line(getString(R.string.smb_candidate_notice))
         notice?.let { line(it) }
+        if(browser!=null && networkApproval?.isCurrent()!=true && !running) {
+            browser?.close(); browser=null; transport=null; pending=null; releaseNetwork()
+            notice=getString(R.string.smb_candidate_network_failed)
+            line(requireNotNull(notice))
+        }
         val current=browser
         if (!permitted()) {
             line(getString(R.string.connect_local_permission_notice))
@@ -273,19 +290,27 @@ internal class SmbCandidateActivity : Activity() {
             val folder=field(R.string.connect_folder,8192,"/")
             button(R.string.connect_validate) {
                 val context=applicationContext
-                val adapter=SmbLanTransport.create(origin.text.toString(),share.text.toString(),
-                    domain.text.toString(),account.text.toString(),folder.text.toString()) {
-                    active && context.packageName=="com.decopa.filerion.smbtest" &&
-                    context.checkSelfPermission(Manifest.permission.INTERNET)==PackageManager.PERMISSION_GRANTED &&
-                    (android.os.Build.VERSION.SDK_INT<37 ||
-                        context.checkSelfPermission(LocalNetworkAccess.PERMISSION)==PackageManager.PERMISSION_GRANTED)
+                val spec=SmbConnectionSpec.create(origin.text.toString(),share.text.toString(),
+                    domain.text.toString(),account.text.toString(),folder.text.toString())
+                if (spec==null || !SmbLanTransport.validScope(spec)) {
+                    origin.error=getString(R.string.connect_invalid); return@button
                 }
-                if (adapter==null) { origin.error=getString(R.string.connect_invalid); return@button }
-                val spec=adapter.approvedSpec
                 val detail="smb://"+spec.host+":"+spec.port+"/"+spec.share+"\n"+
                     spec.domain+" / "+spec.username+"\n"+"/"+spec.root.joinToString("/")
                 confirm(getString(R.string.smb_candidate_confirm)+"\n"+detail) {
-                    prepare(adapter)
+                    releaseNetwork()
+                    val approval=SmbNetworkApproval.capture(context,spec.host)
+                    if(approval==null) {
+                        notice=getString(R.string.smb_candidate_network_failed); render()
+                    } else {
+                        val adapter=SmbLanTransport.create(spec,{ active && permitted() && approval.isCurrent() },approval)
+                        if(adapter==null) {
+                            approval.close(); notice=getString(R.string.smb_candidate_failed); render()
+                        } else {
+                            networkApproval=approval
+                            prepare(adapter)
+                        }
+                    }
                 }
             }
         } else if (pending!=null || running) {
@@ -314,7 +339,7 @@ internal class SmbCandidateActivity : Activity() {
                 }
             }
             button(R.string.smb_candidate_disconnect) {
-                current.close(); browser=null; transport=null; notice=null; render()
+                current.close(); browser=null; transport=null; releaseNetwork(); notice=null; render()
             }
         }
         button(R.string.connect_close) { stopWork(); finish() }
@@ -323,6 +348,7 @@ internal class SmbCandidateActivity : Activity() {
 
     override fun onPause() {
         active=false
+        releaseNetwork()
         secret?.text?.clear()
         dialog?.dismiss(); dialog=null; secret=null
         if (!permissionPending) {
@@ -334,6 +360,7 @@ internal class SmbCandidateActivity : Activity() {
     }
 
     override fun onDestroy() {
+        releaseNetwork()
         stopWork()
         browser?.close(); browser=null; pending=null; transport=null
         super.onDestroy()

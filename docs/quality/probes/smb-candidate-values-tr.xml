@@ -12,3 +12,4 @@
     <string name="smb_candidate_skipped">Dışlanan kayıtlar: %1$d</string>
     <string name="smb_candidate_read">%1$s (%2$s bayt) için doğrulanmış özel kopya hazırlansın mı?</string>
     <string name="smb_candidate_disconnect">SMB oturumunu kapat</string>
+    <string name="smb_candidate_network_failed">Ağ onayı sona erdi. Sunucunun doğrudan bağlı olduğu güvenilen Wi-Fi veya Ethernet ağına bağlanıp yeniden onaylayın.</string>

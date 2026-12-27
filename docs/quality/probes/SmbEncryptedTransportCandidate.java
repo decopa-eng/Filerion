@@ -30,6 +30,8 @@ final class SmbEncryptedTransportCandidate
     private final int port;
     private final SmbReadScopeCandidate scope;
     private final BooleanSupplier cancelled;
+    interface SocketBinder { void bind(Socket socket) throws IOException; }
+    private final SocketBinder binder;
     private final AtomicBoolean claimed=new AtomicBoolean();
     private final Gate gate=new Gate();
     private volatile Channel channel;
@@ -39,11 +41,16 @@ final class SmbEncryptedTransportCandidate
         this(port,cancelled,new SmbReadScopeCandidate("Documents",""));
     }
     SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled,SmbReadScopeCandidate scope) {
-        if(scope==null || (port!=445 && (!scope.loopback() || port<1024)) || port>65535)
-            throw new IllegalArgumentException("SMB port");
+        this(port,cancelled,scope,null);
+    }
+    SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled,SmbReadScopeCandidate scope,SocketBinder binder) {
+        if(scope==null || (port!=445 && (!scope.loopback() || port<1024)) || port>65535 ||
+            (!scope.loopback() && binder==null))
+            throw new IllegalArgumentException("SMB endpoint/binding");
         this.port=port;
         this.scope=java.util.Objects.requireNonNull(scope);
         this.cancelled=java.util.Objects.requireNonNull(cancelled);
+        this.binder=binder;
     }
 
     SmbConfig config() {
@@ -246,6 +253,11 @@ final class SmbEncryptedTransportCandidate
                 check();
                 watchdog=new Thread(this::watch,"filerion-smb-candidate-watchdog");
                 watchdog.setDaemon(true); watchdog.start();
+                // Bind the still-unconnected raw socket to the exact approved
+                // Android Network before any connect; no default-network fallback.
+                if(binder!=null) binder.bind(raw);
+                if(raw.isConnected() || raw.isClosed()) throw denied();
+                check();
                 raw.connect(new InetSocketAddress(scope.address(),port),IO_MS);
                 raw.setSoTimeout(IO_MS); check();
                 reader=new Thread(this::receive,"filerion-smb-candidate-reader");

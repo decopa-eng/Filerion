@@ -18,7 +18,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * production enrollment or credential persistence. */
 internal class SmbLoopbackTransport private constructor(
     val approvedSpec: SmbConnectionSpec,private val supplied: CharArray,
-    private val permitted: ()->Boolean
+    private val permitted: ()->Boolean,
+    private val binder:SmbEncryptedTransportCandidate.SocketBinder?
 ): SmbReadTransport,AutoCloseable {
     companion object {
         fun create(spec: SmbConnectionSpec,password: CharArray): SmbLoopbackTransport? {
@@ -27,17 +28,18 @@ internal class SmbLoopbackTransport private constructor(
                     password.size !in 1..1024 || password.any { it.code !in 33..126 }) return null
                 // Enforce the stricter carrier's literal root and share policy.
                 SmbReadScopeCandidate(spec.share,spec.root.joinToString("\\"))
-                return SmbLoopbackTransport(spec,password.copyOf(),{ true })
+                return SmbLoopbackTransport(spec,password.copyOf(),{ true },null)
             } catch(_: Exception) { return null }
             finally { password.fill('\u0000') }
         }
         /** Used only by the isolated LAN UI with explicit foreground approval. */
-        fun createLan(spec:SmbConnectionSpec,password:CharArray,permitted:()->Boolean):SmbLoopbackTransport? {
+        fun createLan(spec:SmbConnectionSpec,password:CharArray,permitted:()->Boolean,
+                      binder:SmbEncryptedTransportCandidate.SocketBinder):SmbLoopbackTransport? {
             try {
                 if(!permitted() || !SmbReadScopeCandidate.lanHost(spec.host) || spec.port!=445 ||
                     password.size !in 1..1024 || password.any { it.code !in 33..126 }) return null
                 SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
-                return SmbLoopbackTransport(spec,password.copyOf(),permitted)
+                return SmbLoopbackTransport(spec,password.copyOf(),permitted,binder)
             } catch(_:Exception) { return null }
             finally { password.fill('\u0000') }
         }
@@ -65,7 +67,7 @@ internal class SmbLoopbackTransport private constructor(
         }
         fun stopped()=cancelled() || Thread.currentThread().isInterrupted || !permitted()
         val scope=SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
-        val factory=SmbEncryptedTransportCandidate(spec.port,{ stopped() },scope)
+        val factory=SmbEncryptedTransportCandidate(spec.port,{ stopped() },scope,binder)
         var client: SMBClient?=null
         var connection: Connection?=null
         var session: Session?=null

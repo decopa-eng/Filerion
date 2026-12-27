@@ -47,6 +47,18 @@ final class SmbReadScopeCandidate {
         try { return java.net.InetAddress.getByAddress(raw); }
         catch(java.net.UnknownHostException impossible) { return null; }
     }
+    /** Conservative directly attached unicast host, not own/network/broadcast.
+     * /31 and /32 links intentionally excluded for this LAN-only candidate. */
+    static boolean onLinkHost(java.net.InetAddress target,java.net.InetAddress local,int prefix) {
+        if(target==null || local==null || prefix<1 || prefix>30) return false;
+        byte[] a=target.getAddress(),b=local.getAddress();
+        if(a.length!=4 || b.length!=4) return false;
+        long x=0,y=0;
+        for(int i=0;i<4;i++) { x=(x<<8)|(a[i]&255); y=(y<<8)|(b[i]&255); }
+        long mask=(0xffffffffL<<(32-prefix))&0xffffffffL;
+        long network=y&mask,broadcast=network|(~mask&0xffffffffL);
+        return (x&mask)==network && x!=y && x!=network && x!=broadcast;
+    }
     static boolean lanHost(String host) {
         var a=numericAddress(host);
         return a!=null && !a.isLoopbackAddress();

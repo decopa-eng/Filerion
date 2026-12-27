@@ -519,3 +519,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [NTLM-only transport gate](quality/SMB-TRANSPORT-GATE-52158141128.json)
 - [NTLM-only Android graph and compile](quality/SMB-ANDROID-COMPILE-52158141117.json)
 - [Isolated SMB LAN browser](quality/probes/SmbCandidateActivity.kt)
+- [Successful SMB LAN UI package](quality/SMB-ANDROID-LAN-52160720132.json)
+- [SMB private IPv4 gate](quality/SMB-TRANSPORT-GATE-52160720163.json)
+- [SMB real server regression](quality/SMB-SERVER-52160720061.json)
+- [SMB Android compile](quality/SMB-ANDROID-COMPILE-52160720051.json)
+- [SMB network approval candidate](quality/probes/SmbNetworkApproval.kt)

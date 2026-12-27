@@ -12,3 +12,4 @@
     <string name="smb_candidate_skipped">Excluded entries: %1$d</string>
     <string name="smb_candidate_read">Prepare a verified private copy of %1$s (%2$s bytes)?</string>
     <string name="smb_candidate_disconnect">Close SMB session</string>
+    <string name="smb_candidate_network_failed">Network approval expired. Connect to the trusted Wi-Fi or Ethernet network with a directly attached server, then approve again.</string>

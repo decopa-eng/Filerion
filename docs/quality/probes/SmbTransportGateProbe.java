@@ -192,7 +192,12 @@ public final class SmbTransportGateProbe {
                     return peer.getInputStream().read()==-1;
                 }
             });
-            var factory=new SmbEncryptedTransportCandidate(listener.getLocalPort(),stop::get);
+            var bound=new java.util.concurrent.atomic.AtomicBoolean(false);
+            var factory=new SmbEncryptedTransportCandidate(listener.getLocalPort(),stop::get,
+                new SmbReadScopeCandidate("Documents",""),socket->{
+                    if(socket.isConnected() || socket.isClosed() || !bound.compareAndSet(false,true))
+                        throw new IOException("Binding order");
+                });
             var config=factory.config();
             var receiver=new com.hierynomus.protocol.transport.PacketReceiver<com.hierynomus.smb.SMBPacketData<?>>() {
                 @Override public void handle(com.hierynomus.smb.SMBPacketData<?> packet) { received.set(true); }
@@ -204,7 +209,7 @@ public final class SmbTransportGateProbe {
             try {
                 channel.connect(new java.net.InetSocketAddress("127.0.0.1",listener.getLocalPort()));
                 stop.set(true);
-                if(!eof.get(3,java.util.concurrent.TimeUnit.SECONDS) || received.get())
+                if(!bound.get() || !eof.get(3,java.util.concurrent.TimeUnit.SECONDS) || received.get())
                     throw new AssertionError("Socket cancellation failed");
             } finally { channel.disconnect(); }
             if(channel.isConnected()) throw new AssertionError("Transport still connected");
@@ -225,6 +230,17 @@ public final class SmbTransportGateProbe {
             if(SmbReadScopeCandidate.lanHost(host)) throw new AssertionError("Unapproved address");
         }
         var scope=new SmbReadScopeCandidate("192.168.1.10","Documents","files");
+        var own=SmbReadScopeCandidate.numericAddress("192.168.1.9");
+        if(!SmbReadScopeCandidate.onLinkHost(scope.address(),own,24) ||
+            SmbReadScopeCandidate.onLinkHost(SmbReadScopeCandidate.numericAddress("192.168.1.18"),own,28) ||
+            SmbReadScopeCandidate.onLinkHost(own,own,24) ||
+            SmbReadScopeCandidate.onLinkHost(SmbReadScopeCandidate.numericAddress("192.168.1.15"),own,28) ||
+            SmbReadScopeCandidate.onLinkHost(scope.address(),own,31))
+            throw new AssertionError("On-link prefix admission");
+        try {
+            new SmbEncryptedTransportCandidate(445,()->false,scope);
+            throw new AssertionError("Unbound LAN socket");
+        } catch(IllegalArgumentException expected) {}
         if(!scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.10",445),445) ||
             scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.11",445),445) ||
             scope.matches(java.net.InetSocketAddress.createUnresolved("192.168.1.10",1445),445))

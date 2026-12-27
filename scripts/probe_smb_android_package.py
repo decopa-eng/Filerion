@@ -66,9 +66,10 @@ def main():
         manifest=ET.parse(app/"src/main/AndroidManifest.xml").getroot()
         if any(x.tag.startswith("uses-permission") for x in manifest):
             raise ValueError("Baseline permission drift")
-        candidate_permissions=["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"] if lan_ui else []
+        candidate_permissions=["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK","android.permission.ACCESS_NETWORK_STATE"] if lan_ui else []
         if lan_ui:
             shutil.copy2(PROBES/"SmbLanTransport.kt",src/"SmbLanTransport.kt")
+            shutil.copy2(PROBES/"SmbNetworkApproval.kt",src/"SmbNetworkApproval.kt")
             shutil.copy2(PROBES/"SmbCandidateActivity.kt",src.parent/"SmbCandidateActivity.kt")
             manifest_path=app/"src/main/AndroidManifest.xml"
             original_manifest=manifest_path.read_text()
@@ -189,7 +190,7 @@ def main():
                 "Lcom/hierynomus/security/bc/BCSecurityProvider;",
                 "Lorg/bouncycastle/crypto/digests/MD4Digest;",
                 "Lorg/bouncycastle/crypto/modes/GCMBlockCipher;"}
-        if lan_ui: needed.update({"Lcom/decopa/filerion/core/SmbLanTransport;","Lcom/decopa/filerion/SmbCandidateActivity;"})
+        if lan_ui: needed.update({"Lcom/decopa/filerion/core/SmbLanTransport;","Lcom/decopa/filerion/core/SmbNetworkApproval;","Lcom/decopa/filerion/SmbCandidateActivity;"})
         bt=sdk/"build-tools/36.0.0"
         def inspect(label):
             apks=list((app/"build/outputs/apk/debug").glob("*.apk"))
