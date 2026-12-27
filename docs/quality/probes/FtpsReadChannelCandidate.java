@@ -25,6 +25,7 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
     private final long started=System.nanoTime();
     private final BooleanSupplier cancelled;
     private final AtomicBoolean stopped=new AtomicBoolean(),closed=new AtomicBoolean();
+    private final AtomicBoolean controlClaimed=new AtomicBoolean();
     private final Timer watchdog=new Timer("filerion-ftps-fixture-deadline",true);
     private final SSLContext context;
     private final Client client;
@@ -67,6 +68,30 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
             setConnectTimeout(IO_MS); setDefaultTimeout(IO_MS);
             setStrictReplyParsing(true); setStrictMultilineParsing(true);
             setControlEncoding("UTF-8");
+            // Publish the owned socket before connect; recheck after publication.
+            setSocketFactory(new javax.net.SocketFactory() {
+                @Override public Socket createSocket() throws IOException {
+                    check();
+                    if(!controlClaimed.compareAndSet(false,true))
+                        throw new IOException("Control socket already claimed");
+                    Socket raw=new Socket(Proxy.NO_PROXY);
+                    controlRaw=raw;
+                    check();
+                    return raw;
+                }
+                @Override public Socket createSocket(String host,int port) throws IOException {
+                    throw new IOException("Unexpected socket factory path");
+                }
+                @Override public Socket createSocket(String host,int port,InetAddress local,int localPort) throws IOException {
+                    throw new IOException("Unexpected socket factory path");
+                }
+                @Override public Socket createSocket(InetAddress host,int port) throws IOException {
+                    throw new IOException("Unexpected socket factory path");
+                }
+                @Override public Socket createSocket(InetAddress host,int port,InetAddress local,int localPort) throws IOException {
+                    throw new IOException("Unexpected socket factory path");
+                }
+            });
         }
         /** Both pre-TLS and protected control readers pass through this bound.
          * Retain the original reader so its read-ahead is not discarded.
@@ -74,7 +99,7 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
         @Override public int getReply() throws IOException {
             check();
             if (++replies>256) throw new IOException("FTPS reply count exceeded");
-            if(controlRaw==null) controlRaw=_socket_;
+            if(controlRaw==null) throw new IOException("Unowned control socket");
             BufferedReader source=_controlInput_;
             if (source==null) throw new IOException("Missing reply reader");
             _controlInput_=new BufferedReader(source,1) {
@@ -252,9 +277,13 @@ final class FtpsReadChannelCandidate implements AutoCloseable {
     void completeRead() throws IOException {
         check();
         if(!pending || streamOpen) throw new IOException("FTPS completion state");
-        int code=client.getReply();
-        if(code!=226 && code!=250) { abort(); throw new IOException("FTPS terminal reply rejected"); }
-        pending=false; check();
+        try {
+            int code=client.getReply();
+            if(code!=226 && code!=250) throw new IOException("FTPS terminal reply rejected");
+            pending=false; check();
+        } catch(IOException | RuntimeException failure) {
+            abort(); throw new IOException("FTPS completion rejected");
+        }
     }
     @Override public void close() throws IOException {
         if(!closed.compareAndSet(false,true)) return;

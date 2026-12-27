@@ -155,14 +155,15 @@ def main():
     if (os.environ.get("GITHUB_REPOSITORY"),os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT"))!=("decopa-eng/Filerion","refs/heads/main","github-hosted"):
         raise SystemExit("Designated disposable public runner only")
-    evidence=json.loads((ROOT/"docs/quality/CONNECT-REMOTE-PASSIVE-52132974410.json").read_text())
-    prior=next(r for r in evidence["records"] if r["coordinate"]==":".join(COORDS[0]))
+    evidence=json.loads((ROOT/"docs/quality/FTPS-CANDIDATE-52139929322.json").read_text())
+    if evidence["conclusion"]!="success": raise ValueError("Missing previous exact artifact evidence")
     with tempfile.TemporaryDirectory(prefix="filerion-ftps-") as temp:
         folder=Path(temp)
         rows=[]; jars=[]
         deadline=time.monotonic()+150
         for coord in COORDS:
-            jar,row=artifact(coord,folder,deadline,prior if coord==COORDS[0] else None)
+            prior=next(r for r in evidence["artifacts"] if r["coordinate"]==":".join(coord))
+            jar,row=artifact(coord,folder,deadline,prior)
             jars.append(str(jar)); rows.append(row)
             print("FTPS_ARTIFACT "+json.dumps(row),flush=True)
         advisory=osv(COORDS,time.monotonic()+40)
@@ -191,9 +192,9 @@ def main():
             raise
         print(output.stdout,flush=True)
         valid.finish(); invalid.finish()
-        if output.stdout.splitlines().count("FTPS_FIXTURE_RESULT 2/2")!=1: raise ValueError("Missing fixture result")
+        if output.stdout.splitlines().count("FTPS_FIXTURE_RESULT 3/3")!=1: raise ValueError("Missing fixture result")
         print("FTPS_CANDIDATE_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],
-            "fixture_checks":2,"scope":"JVM loopback explicit FTPS",
+            "fixture_checks":3,"scope":"JVM loopback explicit FTPS",
             "effective_graph_resolved":False,"publisher_trust_verified":False,
             "android_runtime":"not_run","dependency_adoption":False}),flush=True)
 

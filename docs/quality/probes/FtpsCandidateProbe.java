@@ -39,6 +39,37 @@ public final class FtpsCandidateProbe {
         return ctx;
     }
 
+    /** Cancel after TCP accept and before greeting; confirm actual peer EOF. */
+    private static void cancelledBeforeGreeting(SSLContext trust) throws Exception {
+        var accepted=new java.util.concurrent.CountDownLatch(1);
+        var cancelled=new java.util.concurrent.atomic.AtomicBoolean(false);
+        var pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+        try (var listener=new java.net.ServerSocket(0,1,InetAddress.getByAddress(new byte[]{127,0,0,1}))) {
+            listener.setSoTimeout(4000);
+            var server=pool.submit(()->{
+                try (Socket peer=listener.accept()) {
+                    peer.setSoTimeout(4000);
+                    accepted.countDown();
+                    return peer.getInputStream().read()==-1;
+                }
+            });
+            var client=pool.submit(()->{
+                try (var unexpected=FtpsReadChannelCandidate.open(trust,listener.getLocalPort(),cancelled::get)) {
+                    return false;
+                } catch (IOException expected) { return cancelled.get(); }
+            });
+            require(accepted.await(3,java.util.concurrent.TimeUnit.SECONDS),"TCP accept not observed");
+            cancelled.set(true);
+            require(client.get(3,java.util.concurrent.TimeUnit.SECONDS),"Cancelled connect not rejected");
+            require(server.get(3,java.util.concurrent.TimeUnit.SECONDS),"Control socket not closed");
+        } finally {
+            cancelled.set(true);
+            pool.shutdownNow();
+            require(pool.awaitTermination(5,java.util.concurrent.TimeUnit.SECONDS),"Fixture cleanup incomplete");
+        }
+        System.out.println("FTPS_FIXTURE cancellation_before_greeting passed");
+    }
+
     public static void main(String[] args) throws Exception {
         require(args.length==4,"Fixture argument count");
         SSLContext context=trust(args[2],args[3]);
@@ -67,6 +98,7 @@ public final class FtpsCandidateProbe {
             }
         }
         System.out.println("FTPS_FIXTURE different_trusted_data_leaf rejected");
-        System.out.println("FTPS_FIXTURE_RESULT 2/2");
+        cancelledBeforeGreeting(context);
+        System.out.println("FTPS_FIXTURE_RESULT 3/3");
     }
 }
