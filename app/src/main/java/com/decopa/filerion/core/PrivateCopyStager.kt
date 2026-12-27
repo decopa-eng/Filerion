@@ -494,6 +494,30 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Index an exact verified private copy, not the provider's live archive.
+     * Serialize with all workspace mutations and revalidate bytes on both sides.
+     * No new files, checkpoint transition or extraction.
+     */
+    @Synchronized
+    internal fun inspectZip(receipt: PrivateStageReceipt,
+                            cancelled: () -> Boolean = { false }): List<ZipMember> {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
+                current.evidence != receipt.evidence || receipt.evidence.bytes > ZipMetadataIndex.MAX_ARCHIVE)
+                throw IOException("ZIP stage receipt mismatch")
+            verifyRetained(id, receipt.evidence, cancelled)
+            val members = ZipMetadataIndex.readPrivate(stagePath(id), cancelled)
+            verifyRetained(id, receipt.evidence, cancelled)
+            return members
+        } finally {
+            staging = false
+        }
+    }
+
     private fun verifyRetained(id: UUID, evidence: StagedCopyEvidence,
                                cancelled: () -> Boolean): StagedCopyEvidence =
         verifyPath(stagePath(id), evidence, cancelled)

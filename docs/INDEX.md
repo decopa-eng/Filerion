@@ -282,3 +282,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [ZIP envelope feasibility evidence](quality/ZIP-ENVELOPE-LOCAL-20261227.json) and [reproducer](quality/probes/ZipEnvelopeProbe.kt)
 
 - [WP-05 314-test evidence](quality/EXPLORER-BUILD-52039927165.json)
+
+- [ZIP metadata index](../app/src/main/java/com/decopa/filerion/core/ZipMetadataIndex.kt) and [regressions](../app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt)
