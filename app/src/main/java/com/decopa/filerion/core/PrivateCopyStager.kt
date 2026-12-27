@@ -45,17 +45,32 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     fun stage(id: UUID, openSource: () -> InputStream, maxBytes: Long,
               expectedBytes: Long? = null, cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        return stageScoped(id, maxBytes, expectedBytes, cancelled) { consume ->
+            consume(openSource, cancelled)
+        }
+    }
+
+    /**
+     * Trusted synchronous source adapter. Its scope pre/post checks enclose the
+     * entire stream copy and readback, and must finish before VERIFIED persists.
+     * The consumer may be called exactly once, on the calling thread, and not retained.
+     */
+    @Synchronized
+    internal fun stageScoped(id: UUID, maxBytes: Long, expectedBytes: Long?,
+                             cancelled: () -> Boolean,
+                             withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
-            return stageOwned(id, openSource, maxBytes, expectedBytes, cancelled)
+            return stageOwned(id, maxBytes, expectedBytes, cancelled, withSource)
         } finally {
             staging = false
         }
     }
 
-    private fun stageOwned(id: UUID, openSource: () -> InputStream, maxBytes: Long,
-                           expectedBytes: Long?, cancelled: () -> Boolean): PrivateStageReceipt {
+    private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
+                           cancelled: () -> Boolean,
+                           withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
@@ -65,10 +80,32 @@ class PrivateCopyStager(private val directory: Path,
         val started = checkpoints.advance(id, 0, CopyEvent.START)
             ?: throw IOException("Cannot enter staging phase")
         val evidence = try {
-            StagedCopy.verify(openSource, { createStage(path) }, {
-                if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
-                Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-            }, maxBytes, expectedBytes, cancelled)
+            var captured: StagedCopyEvidence? = null
+            var invoked = false
+            var repeated = false
+            val owner = Thread.currentThread()
+            var accepting = true
+            try {
+                withSource { openSource, sourceCancelled ->
+                    if (Thread.currentThread() !== owner || !accepting) {
+                        throw IOException("Source adapter must be synchronous")
+                    }
+                    if (invoked) {
+                        repeated = true
+                        throw IOException("Source adapter repeated")
+                    }
+                    invoked = true
+                    captured = StagedCopy.verify(openSource, { createStage(path) }, {
+                        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
+                        Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
+                    }, maxBytes, expectedBytes) { cancelled() || sourceCancelled() }
+                }
+            } finally {
+                accepting = false
+            }
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (repeated) throw IOException("Source adapter repeated")
+            captured ?: throw IOException("Source adapter did not complete verification")
         } catch (failure: Exception) {
             // Never remove a stage or repeat an effect after an uncertain journal write.
             val event = if (failure is StagedCopy.Cancelled) CopyEvent.CANCEL else CopyEvent.FAIL

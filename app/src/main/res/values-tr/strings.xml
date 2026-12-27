@@ -56,4 +56,6 @@
     <string name="external_continue">Uygulama seç</string>
     <string name="external_loading">Dosya erişimi denetleniyor…</string>
     <string name="external_unavailable">Bu dosya başka bir uygulamada açılamıyor.</string>
+    <string name="cancel_read">Geçerli işlemi iptal et</string>
+    <string name="read_cancelled">İşlem iptal edildi. Yeniden denemek için yenile veya bir öğe seç.</string>
 </resources>

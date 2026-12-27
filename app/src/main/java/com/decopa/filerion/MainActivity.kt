@@ -423,6 +423,15 @@ class MainActivity : Activity() {
         load()
     }
 
+    private fun cancelCurrentRead() {
+        if (!loading || !active) return
+        cancelQuery()
+        // A preview can retain the observed listing, but an interrupted listing
+        // has no complete current snapshot. Never dispatch a cancelled result.
+        message = R.string.read_cancelled
+        render()
+    }
+
     private fun goBack() {
         val parent = trail.up()
         if (parent == null) closeTree() else {
@@ -516,6 +525,9 @@ class MainActivity : Activity() {
             actions.addView(button(R.string.close_folder) { closeTree() },
                 LinearLayout.LayoutParams(0, -2, 1f))
             column.addView(actions)
+            if (loading && active) {
+                column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
+            }
             if (trail.depth > 0) {
                 column.addView(button(R.string.parent_folder) { goBack() })
             }

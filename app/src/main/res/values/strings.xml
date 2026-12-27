@@ -56,4 +56,6 @@
     <string name="external_continue">Choose app</string>
     <string name="external_loading">Checking file access…</string>
     <string name="external_unavailable">Unable to open this file with another app.</string>
+    <string name="cancel_read">Cancel current operation</string>
+    <string name="read_cancelled">Operation cancelled. Refresh or select an entry to try again.</string>
 </resources>

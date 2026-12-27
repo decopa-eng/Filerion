@@ -204,3 +204,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-04 154-test evidence](quality/UNIVERSALFS-BUILD-52031596926.json)
 - [External viewer local policy evidence](quality/EXTERNAL-VIEW-LOCAL-20261227.json)
+
+- [Scoped SAF copy source](../app/src/main/java/com/decopa/filerion/storage/SafCopyImporter.kt) — source scope encloses private verification.
