@@ -479,3 +479,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [618-test SMB approval build](quality/CONNECT-BUILD-52142310593.json)
 - [SMBJ encrypted transport gate candidate](../docs/quality/probes/SmbEncryptedTransportCandidate.java)
 - [SMB transport gate fixture](../scripts/probe_smb_transport_gate.py)
+- [620-test SMB read policy build](quality/CONNECT-BUILD-52143221792.json)
+- [SMB synthetic transport gate qualification](quality/SMB-TRANSPORT-GATE-52144434864.json)
