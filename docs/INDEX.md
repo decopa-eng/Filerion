@@ -181,3 +181,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Private workspace admission](../app/src/main/java/com/decopa/filerion/core/WorkspaceQuota.kt) — bounded logical bytes and entries, no physical reservation.
 
 - [Stage evidence tests](../app/src/test/java/com/decopa/filerion/core/StageEvidenceTest.kt) — versioned evidence, historical read-only revalidation and negative cases.
+
+- [WP-04 97-test evidence](quality/UNIVERSALFS-BUILD-52030148791.json) — exact Android build, lint and host tests.
