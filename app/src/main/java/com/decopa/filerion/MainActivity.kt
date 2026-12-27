@@ -42,6 +42,13 @@ import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.ExportPickerSession
 import com.decopa.filerion.core.PrivateStageReceipt
+import com.decopa.filerion.core.TransferProgress
+import com.decopa.filerion.core.TransferPass
+import com.decopa.filerion.core.TransferSampler
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+import android.widget.ProgressBar
+import android.os.SystemClock
 import com.decopa.filerion.core.RecoveryCandidate
 import com.decopa.filerion.core.RecoveryInventory
 import com.decopa.filerion.core.CopyPhase
@@ -94,6 +101,34 @@ class MainActivity : Activity() {
                                      val sourceId: String, val mime: String)
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
     private var exportLoading = false
+    private var transferText: TextView? = null
+    private var transferBar: ProgressBar? = null
+
+    private fun transferObserver(token: Any): (TransferProgress) -> Unit {
+        val queued = AtomicBoolean(false)
+        val latest = AtomicReference<TransferProgress?>(null)
+        val sampler = TransferSampler(SystemClock::elapsedRealtime) { sample ->
+            latest.set(sample)
+            if (queued.compareAndSet(false, true)) {
+                runOnUiThread {
+                    queued.set(false)
+                    val currentSample = latest.getAndSet(null) ?: return@runOnUiThread
+                    if (!active || !epoch.isCurrent(token) || !exportLoading || recoveryLoading) return@runOnUiThread
+                    val phase = getString(if (currentSample.pass == TransferPass.COPY)
+                        R.string.transfer_copy else R.string.transfer_verify)
+                    val bytes = android.text.format.Formatter.formatFileSize(this, currentSample.bytes)
+                    val total = currentSample.total?.let { android.text.format.Formatter.formatFileSize(this, it) }
+                    transferText?.text = if (total == null) getString(R.string.transfer_unknown, phase, bytes)
+                        else getString(R.string.transfer_known, phase, bytes, total)
+                    transferBar?.apply {
+                        isIndeterminate = currentSample.percent == null
+                        currentSample.percent?.let { progress = it }
+                    }
+                }
+            }
+        }
+        return sampler::accept
+    }
     private var recoveryLoading = false
     private var exportNotice: Int? = null
 
@@ -401,12 +436,13 @@ class MainActivity : Activity() {
         exportNotice = null
         message = null
         render()
+        val observer = transferObserver(token)
         try {
             task = worker.submit {
                 val prepared = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = SafCopyImporter(applicationContext, stager).stage(selected,
-                        selectedTrail.currentId, entry, snapshot, UUID.randomUUID(), ExportPolicy.MAX_BYTES, cancellation)
+                        selectedTrail.currentId, entry, snapshot, UUID.randomUUID(), ExportPolicy.MAX_BYTES, cancellation, observer)
                     val request = SafNewDocumentExporter(applicationContext, stager).createIntent(entry.displayName, mime)
                     PendingExport(receipt, authority, entry.documentId, mime) to request
                 } catch (_: Exception) {
@@ -463,12 +499,13 @@ class MainActivity : Activity() {
         exportLoading = true
         exportNotice = null
         render()
+        val observer = transferObserver(token)
         try {
             task = worker.submit {
                 val completed = try {
                     SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
                         .exportCreated(pending.receipt, target, pending.authority, pending.sourceId,
-                            pending.mime, cancellation)
+                            pending.mime, cancellation, observer)
                     true
                 } catch (_: Exception) {
                     false
@@ -806,6 +843,16 @@ class MainActivity : Activity() {
             setPadding(0, dp(10), 0, dp(10))
         }
         column.addView(statusView)
+        transferText = null
+        transferBar = null
+        if (exportLoading && !recoveryLoading) {
+            transferText = text(getString(R.string.transfer_wait), 14f, muted).also { column.addView(it) }
+            transferBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                max = 100
+                isIndeterminate = true
+                contentDescription = getString(R.string.transfer_wait)
+            }.also { column.addView(it, LinearLayout.LayoutParams(-1, -2)) }
+        }
         if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
             val entryAdapter = EntryAdapter(emptyList())
             val list = ListView(this).apply {

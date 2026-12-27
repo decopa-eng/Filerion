@@ -77,4 +77,9 @@
     <string name="recovery_failed">Kurtarma işlemi doğrulanamadı. Saklanan kopyaları kontrol etmek için yenile.</string>
     <string name="recovery_removed">Özel kurtarma kopyası kaldırıldı veya zaten yok. İşlem kaydı korundu.</string>
     <string name="recovery_loading">Özel kurtarma kopyaları denetleniyor…</string>
+    <string name="transfer_wait">Veri bekleniyor…</string>
+    <string name="transfer_copy">Baytlar kopyalanıyor</string>
+    <string name="transfer_verify">Doğrulama için yeniden okunuyor</string>
+    <string name="transfer_unknown">%1$s · %2$s</string>
+    <string name="transfer_known">%1$s · %2$s / %3$s</string>
 </resources>

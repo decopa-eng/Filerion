@@ -229,3 +229,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Private recovery inventory tests](../app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt)
 
 - [WP-04 224-test evidence](quality/UNIVERSALFS-BUILD-52034256926.json)
+
+- [WP-04 232-test evidence](quality/UNIVERSALFS-BUILD-52034668720.json)
+- [Transfer progress](../app/src/main/java/com/decopa/filerion/core/TransferProgress.kt)

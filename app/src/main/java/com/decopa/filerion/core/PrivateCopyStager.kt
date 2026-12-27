@@ -59,18 +59,24 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     internal fun stageScoped(id: UUID, maxBytes: Long, expectedBytes: Long?,
                              cancelled: () -> Boolean,
-                             withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
+                             withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt =
+        stageScopedObserved(id, maxBytes, expectedBytes, cancelled, {}, withSource)
+
+    @Synchronized
+    internal fun stageScopedObserved(id: UUID, maxBytes: Long, expectedBytes: Long?,
+                                     cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
+                                     withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
-            return stageOwned(id, maxBytes, expectedBytes, cancelled, withSource)
+            return stageOwned(id, maxBytes, expectedBytes, cancelled, progress, withSource)
         } finally {
             staging = false
         }
     }
 
     private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
-                           cancelled: () -> Boolean,
+                           cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
                            withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
@@ -96,10 +102,10 @@ class PrivateCopyStager(private val directory: Path,
                         throw IOException("Source adapter repeated")
                     }
                     invoked = true
-                    captured = StagedCopy.verify(openSource, { createStage(path) }, {
+                    captured = StagedCopy.verifyObserved(openSource, { createStage(path) }, {
                         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
                         Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-                    }, maxBytes, expectedBytes) { cancelled() || sourceCancelled() }
+                    }, maxBytes, expectedBytes, progress) { cancelled() || sourceCancelled() }
                 }
             } finally {
                 accepting = false
@@ -281,7 +287,13 @@ class PrivateCopyStager(private val directory: Path,
      */
     @Synchronized
     internal fun exportNewDocument(receipt: PrivateStageReceipt, target: NewDocumentTarget,
-                                   cancelled: () -> Boolean = { false }): NewDocumentReceipt {
+                                   cancelled: () -> Boolean = { false }): NewDocumentReceipt =
+        exportNewDocumentObserved(receipt, target, {}, cancelled)
+
+    @Synchronized
+    internal fun exportNewDocumentObserved(receipt: PrivateStageReceipt, target: NewDocumentTarget,
+                                           progress: (TransferProgress) -> Unit,
+                                           cancelled: () -> Boolean): NewDocumentReceipt {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
@@ -302,10 +314,10 @@ class PrivateCopyStager(private val directory: Path,
             }
             try {
                 if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
-                val actual = StagedCopy.verify({
+                val actual = StagedCopy.verifyObserved({
                     Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
                 }, { target.openOutput() }, { target.openRead() },
-                    receipt.evidence.bytes, receipt.evidence.bytes, cancelled)
+                    receipt.evidence.bytes, receipt.evidence.bytes, progress, cancelled)
                 if (actual != receipt.evidence) throw IOException("Export content differs from receipt")
                 target.checkAfter(actual.bytes)
                 if (target.fingerprint != fingerprint) throw IOException("Target identity changed")

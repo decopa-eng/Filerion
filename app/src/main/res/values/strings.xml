@@ -77,4 +77,9 @@
     <string name="recovery_failed">Recovery operation not confirmed. Refresh to check retained copies.</string>
     <string name="recovery_removed">Private recovery copy removed or already absent. Operation record retained.</string>
     <string name="recovery_loading">Checking private recovery copies…</string>
+    <string name="transfer_wait">Waiting for data…</string>
+    <string name="transfer_copy">Copying bytes</string>
+    <string name="transfer_verify">Reading back for verification</string>
+    <string name="transfer_unknown">%1$s · %2$s</string>
+    <string name="transfer_known">%1$s · %2$s / %3$s</string>
 </resources>

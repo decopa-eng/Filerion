@@ -14,6 +14,7 @@ import com.decopa.filerion.core.NewDocumentTarget
 import com.decopa.filerion.core.NewDocumentReceipt
 import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
+import com.decopa.filerion.core.TransferProgress
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -37,7 +38,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
     }
 
     fun exportCreated(receipt: PrivateStageReceipt, result: Intent, sourceAuthority: String,
-                      sourceId: String, mime: String, cancellation: CancellationSignal): NewDocumentReceipt {
+                      sourceId: String, mime: String, cancellation: CancellationSignal,
+                      progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt {
         require(ExportPolicy.validMime(mime))
         require(sourceAuthority.isNotBlank() && sourceId.isNotBlank())
         val uri = result.data ?: throw IOException("Missing created document")
@@ -103,7 +105,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             }
             override fun checkAfter(expectedBytes: Long) = metadata(expectedBytes)
         }
-        return stager.exportNewDocument(receipt, target) { cancellation.isCanceled }
+        return stager.exportNewDocumentObserved(receipt, target, progress) { cancellation.isCanceled }
     }
 
 }

@@ -29,7 +29,8 @@ object StagedCopy {
     }
 
     private fun scan(input: InputStream, limit: Long, buffer: ByteArray,
-                     cancelled: () -> Boolean, output: OutputStream? = null): Pair<Long, ByteArray> {
+                     cancelled: () -> Boolean, output: OutputStream? = null,
+                     progress: (Long) -> Unit = {}): Pair<Long, ByteArray> {
         val digest = MessageDigest.getInstance("SHA-256")
         var count = 0L
         while (true) {
@@ -44,6 +45,7 @@ object StagedCopy {
             output?.write(buffer, 0, n)
             digest.update(buffer, 0, n)
             count += n
+            progress(count)
         }
         return count to digest.digest()
     }
@@ -72,6 +74,17 @@ object StagedCopy {
         maxBytes: Long,
         expectedBytes: Long? = null,
         cancelled: () -> Boolean = { false }
+    ): StagedCopyEvidence = verifyObserved(openSource, openStage, reopenStage, maxBytes,
+        expectedBytes, {}, cancelled)
+
+    internal fun verifyObserved(
+        openSource: () -> InputStream,
+        openStage: () -> OutputStream,
+        reopenStage: () -> InputStream,
+        maxBytes: Long,
+        expectedBytes: Long?,
+        progress: (TransferProgress) -> Unit,
+        cancelled: () -> Boolean
     ): StagedCopyEvidence {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
@@ -80,12 +93,18 @@ object StagedCopy {
         val (count, sourceHash) = openSource().use { input ->
             checkCancellation(cancelled)
             openStage().use { output ->
-                scan(input, expectedBytes ?: maxBytes, buffer, cancelled, output)
+                progress(TransferProgress(TransferPass.COPY, 0, expectedBytes))
+                scan(input, expectedBytes ?: maxBytes, buffer, cancelled, output) {
+                    progress(TransferProgress(TransferPass.COPY, it, expectedBytes))
+                }
             }
         }
         checkCancellation(cancelled)
         if (expectedBytes != null && count != expectedBytes) throw IOException("Source size changed")
-        val (actualCount, actualHash) = reopenStage().use { scan(it, count, buffer, cancelled) }
+        val (actualCount, actualHash) = reopenStage().use { input ->
+            progress(TransferProgress(TransferPass.READBACK, 0, count))
+            scan(input, count, buffer, cancelled) { progress(TransferProgress(TransferPass.READBACK, it, count)) }
+        }
         checkCancellation(cancelled)
         if (actualCount != count || !MessageDigest.isEqual(sourceHash, actualHash)) {
             throw IOException("Staging verification failed")
