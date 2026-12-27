@@ -208,3 +208,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Scoped SAF copy source](../app/src/main/java/com/decopa/filerion/storage/SafCopyImporter.kt) — source scope encloses private verification.
 
 - [Committed stage release tests](../app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt)
+
+- [WP-04 165-test evidence](quality/UNIVERSALFS-BUILD-52032026133.json)
+- [Destination name policy](../app/src/main/java/com/decopa/filerion/core/DestinationNamePolicy.kt)
+
+- [Destination-name local smoke evidence](quality/DESTINATION-NAME-LOCAL-20261227.json)
