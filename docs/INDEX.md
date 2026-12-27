@@ -331,3 +331,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Offline WebDAV listing parser](../app/src/main/java/com/decopa/filerion/core/WebDavListing.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/WebDavListingTest.kt)
 
 - [Connect 418-test and TLS evidence](quality/CONNECT-BUILD-52047317055.json)
+
+- [WebDAV PROPFIND contract](../app/src/main/java/com/decopa/filerion/core/DavFolderClient.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavFolderClientTest.kt)
+
+- [WebDAV local contract verification](quality/DAV-CONTRACT-LOCAL-20261227.json) and [reproducer](quality/probes/DavContractHarness.kt)
+- [Connect 432-test CI evidence including retry](quality/CONNECT-BUILD-52047760054.json)

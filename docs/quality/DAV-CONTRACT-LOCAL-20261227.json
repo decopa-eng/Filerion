@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-27",
+  "candidate": "844b392474a2c154991cbe1c58fc6c2b0925c1e8",
+  "environment": "Linux container; kotlinc-jvm; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "DavFolderClient.kt": "05870710272fd9d1d0e9c3ce1d18d8fc4e216183",
+    "WebDavListing.kt": "90976a805e3560dce017282ba8f927c2e62343f5",
+    "HttpsEndpoint.kt": "25c34e63053139588cee5d11de501be4d95ff661",
+    "DestinationNamePolicy.kt": "70410759b32942a3bd1f88ba9907006ebb17dea4",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55"
+  },
+  "harness": "docs/quality/probes/DavContractHarness.kt",
+  "harness_git_blob_sha": "80de3d1469e4d86dfca43b3f5d1540bd8c5a500d",
+  "command": "kotlinc DavFolderClient.kt WebDavListing.kt HttpsEndpoint.kt DestinationNamePolicy.kt DirectoryListing.kt DavContractHarness.kt -include-runtime -d dav.jar && java -Xmx64m -jar dav.jar",
+  "assertions": 1309,
+  "failed": 0,
+  "stdout": "LOCAL_DAV_ASSERTIONS 1309 passed",
+  "limitations": [
+    "Five exact Git-blob-verified production sources, injected synthetic transport only",
+    "Not canonical JUnit/Android CI; no actual PROPFIND network I/O, TLS or Android SAX tested",
+    "64 MiB JVM heap cap is not measured app RAM"
+  ]
+}

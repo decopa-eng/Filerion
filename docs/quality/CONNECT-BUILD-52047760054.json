@@ -1,0 +1,32 @@
+{
+  "run_id": 52047760054,
+  "run_attempt": 2,
+  "job_id": 160931932743,
+  "conclusion": "success",
+  "commit": "5760c5c1650ef8347073c3962885aa55c943da10",
+  "apk_sha256": "576c6dd2d79f5830399bf7425a5e816990eedc61dee7c3dc5df9340bcbf21d91",
+  "apk_bytes": 3327432,
+  "unit_tests": {
+    "tests": 432,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "previous_attempt": {
+    "attempt": 1,
+    "job_id": 160931318222,
+    "conclusion": "failure",
+    "stage": ":app:assembleDebug dependency resolution",
+    "cause": "Maven Central HTTP 429 resolving Kotlin Gradle plugin",
+    "unit_tests": "not_run"
+  },
+  "limitations": [
+    "Host JVM tests only, no Android provider/network runtime",
+    "No retained APK or release"
+  ]
+}

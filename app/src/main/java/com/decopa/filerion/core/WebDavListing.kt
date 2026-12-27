@@ -179,24 +179,27 @@ internal object WebDavListing {
                 var unavailable = false
                 var resourceType: Node? = null
                 var length: Node? = null
+                var typeSeen = false
+                var lengthSeen = false
                 for (propstat in props) {
                     propstat.container()
                     propstat.only("status", "prop")
                     val code = status(propstat.required("status"))
                     val prop = propstat.required("prop")
                     prop.container()
-                    if (code != 200) {
-                        if (code !in 400..599) reject()
-                        unavailable = true
-                        continue
-                    }
+                    if (code != 200 && code !in 400..599) reject()
+                    prop.only("resourcetype", "getcontentlength")
+                    if (prop.children.isEmpty()) reject()
                     prop.one("resourcetype")?.let {
-                        if (resourceType != null) reject()
-                        resourceType = it
+                        if (typeSeen) reject()
+                        typeSeen = true
+                        if (code == 200) resourceType = it else unavailable = true
                     }
                     prop.one("getcontentlength")?.let {
-                        if (length != null) reject()
-                        length = it
+                        if (lengthSeen) reject()
+                        lengthSeen = true
+                        if (code == 200) length = it
+                        else if (code != 404) unavailable = true
                     }
                 }
                 if (unavailable) {

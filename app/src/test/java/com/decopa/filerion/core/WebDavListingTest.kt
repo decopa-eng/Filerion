@@ -100,6 +100,20 @@ class WebDavListingTest {
         reject { parse(row("/root/"+"x".repeat(8193))) }
         reject { WebDavListing.parse(endpoint,listOf("root"),xml(self).copyOf(xml(self).size-3)) }
     }
+    @Test fun missingOptionalLengthDoesNotInvalidateCollectionOrFile() {
+        fun missingSize(href: String, folder: Boolean) = row(href,folder,null).replace("</d:response>",
+            "<d:propstat><d:prop><d:getcontentlength/></d:prop><d:status>HTTP/1.1 404 Not Found</d:status></d:propstat></d:response>")
+        val report = WebDavListing.parse(endpoint,listOf("root"),xml(missingSize("/root/",true),
+            missingSize("/root/sub/",true),missingSize("/root/a",false)))
+        assertTrue(report.complete)
+        assertEquals(2,report.entries.size)
+        assertTrue(report.entries.all { it.bytes == null })
+    }
+    @Test fun duplicatePropertyAcrossSuccessAndFailureRejected() {
+        val bad = row("/root/a").replace("</d:response>",
+            "<d:propstat><d:prop><d:getcontentlength/></d:prop><d:status>HTTP/1.1 404 Not Found</d:status></d:propstat></d:response>")
+        reject { parse(bad) }
+    }
     @Test fun xmlEscapeAndNumericReferenceAreDataNotMarkup() {
         val p = parse(row("/root/a&amp;b"),row("/root/%23x"))
         assertEquals(listOf("a&b","#x"),p.entries.map { it.name })
