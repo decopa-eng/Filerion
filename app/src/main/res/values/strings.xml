@@ -115,4 +115,13 @@
     <string name="zip_empty">Empty archive</string>
     <string name="zip_folder_row">Folder · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s declared / %3$s compressed</string>
+    <string name="draft_open">Text / code draft</string>
+    <string name="draft_notice">Temporary in-memory draft only. No saving, execution or source change. Closing or leaving this screen discards edits. UTF-8 · maximum 16,384 UTF-16 units.</string>
+    <string name="draft_unavailable">Draft unavailable. Complete, bounded UTF-8 text with supported MIME and safe characters is required.</string>
+    <string name="draft_check">Check draft</string>
+    <string name="draft_discard">Discard and close</string>
+    <string name="draft_unchecked">Draft not checked.</string>
+    <string name="draft_changed">Changed · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
+    <string name="draft_unchanged">Unchanged · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
+    <string name="draft_invalid">Draft contains unsupported characters or exceeds limits. Not saved.</string>
 </resources>

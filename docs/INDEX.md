@@ -288,3 +288,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [ZIP preview workspace](../app/src/main/java/com/decopa/filerion/core/ZipPreviewWorkspace.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt)
 
 - [WP-06 327-test evidence](quality/PROFESSIONAL-BUILD-52040972706.json)
+
+- [Bounded text draft model](../app/src/main/java/com/decopa/filerion/core/TextDraftPolicy.kt) and [regressions](../app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt)
+
+- [Text draft local evidence](quality/TEXT-DRAFT-LOCAL-20261227.json) and [reproducer](quality/probes/DraftHarness.kt)
+- [WP-06 335-test evidence](quality/PROFESSIONAL-BUILD-52041398074.json)

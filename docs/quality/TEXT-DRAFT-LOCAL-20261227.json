@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-27",
+  "candidate": "83adb23926dfce4eb116da1abe20445d56f6fb82",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "TextDraftPolicy.kt": "215dcc0e259c97925ec6829361d18668512f6fad",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55"
+  },
+  "harness": "docs/quality/probes/DraftHarness.kt",
+  "harness_git_blob_sha": "a5c9eaedf56d340bd031afc20513253d3447e53f",
+  "command": "kotlinc TextDraftPolicy.kt DirectoryListing.kt DraftHarness.kt -include-runtime -d draft.jar && java -Xmx64m -jar draft.jar",
+  "assertions": 5015,
+  "failed": 0,
+  "stdout": "LOCAL_DRAFT_ASSERTIONS 5015 passed",
+  "scope": "1000 seeded synthetic mixed Unicode/BOM/line-ending samples, exact lengths, independent regex line-count oracle, draft-change and size mismatch checks, invalid controls/surrogates, byte/character bounds and cancellation",
+  "limitations": [
+    "Two exact production core blobs compiled; custom local harness, not canonical JUnit/Android CI",
+    "No actual provider, Android editor, input method, persistence or save behavior exercised",
+    "64 MiB heap cap is a test setting, not device RAM measurement"
+  ]
+}

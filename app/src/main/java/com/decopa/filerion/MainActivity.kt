@@ -76,6 +76,9 @@ import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
+import com.decopa.filerion.core.TextDraft
+import com.decopa.filerion.core.TextDraftPolicy
+import com.decopa.filerion.storage.SafDraftReader
 import com.decopa.filerion.core.ZipPreviewPolicy
 import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.storage.AppZipPreview
@@ -390,10 +393,20 @@ class MainActivity : Activity() {
         if (ExternalViewPolicy.eligible(entry, snapshot)) {
             builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
         }
-        if (ExportPolicy.eligible(entry, snapshot)) {
-            builder.setView(Button(this).apply {
-                text = getString(R.string.export_copy)
-                setOnClickListener { confirmCopy(entry, snapshot) }
+        if (ExportPolicy.eligible(entry, snapshot) || TextDraftPolicy.eligible(entry, snapshot)) {
+            builder.setView(LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                if (TextDraftPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.draft_open)
+                    setOnClickListener {
+                        propertiesDialog?.dismiss()
+                        preview(entry, snapshot, mode = PreviewMode.DRAFT)
+                    }
+                })
+                if (ExportPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.export_copy)
+                    setOnClickListener { confirmCopy(entry, snapshot) }
+                })
             })
         }
         val dialog = builder.create()
@@ -634,13 +647,14 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val members: List<ZipMember>) : PreviewContent
+        data class Draft(val value: TextDraft) : PreviewContent
     }
 
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
@@ -651,6 +665,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
+            PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
         }
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot || !eligible) return
         val tabId = tabs.active?.id ?: return
@@ -668,6 +683,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
+            PreviewMode.DRAFT -> R.string.draft_unavailable
         }
         try {
             task = worker.submit {
@@ -682,6 +698,8 @@ class MainActivity : Activity() {
                             .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.ZIP -> PreviewContent.Zip(AppZipPreview.read(applicationContext,
                             selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.DRAFT -> PreviewContent.Draft(SafDraftReader(applicationContext)
+                            .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                     }
                 } catch (_: com.decopa.filerion.core.StagedCopy.Cancelled) {
                     failure = R.string.query_cancelled
@@ -691,6 +709,9 @@ class MainActivity : Activity() {
                     null
                 } catch (_: SecurityException) {
                     failure = R.string.access_denied
+                    null
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
                     null
                 } catch (_: java.io.IOException) {
                     null
@@ -715,6 +736,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
+                        is PreviewContent.Draft -> showDraft(preview.value)
                         null -> Unit
                     }
                 }
@@ -752,6 +774,63 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun showDraft(draft: TextDraft) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+        }
+        content.addView(TextView(this).apply { text = getString(R.string.draft_notice) })
+        val editor = EditText(this).apply {
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            typeface = Typeface.MONOSPACE
+            gravity = android.view.Gravity.TOP or android.view.Gravity.START
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter.LengthFilter(TextDraftPolicy.MAX_CHARS))
+            setText(draft.original)
+            contentDescription = getString(R.string.draft_open)
+        }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            text = getString(R.string.draft_unchecked)
+        }
+        content.addView(editor, LinearLayout.LayoutParams(-1, dp(240)))
+        content.addView(status)
+        editor.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                status.text = getString(R.string.draft_unchecked)
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.draft_open)
+            .setView(content)
+            .setPositiveButton(R.string.draft_check, null)
+            .setNegativeButton(R.string.draft_discard, null)
+            .setCancelable(false)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            editor.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            try {
+                val stats = draft.check(editor.text.toString())
+                status.text = getString(if (stats.changed) R.string.draft_changed else R.string.draft_unchanged,
+                    stats.chars, stats.bytes, stats.lines)
+            } catch (_: java.io.IOException) {
+                status.text = getString(R.string.draft_invalid)
+            }
+        }
     }
 
     private fun showZipPreview(members: List<ZipMember>) {

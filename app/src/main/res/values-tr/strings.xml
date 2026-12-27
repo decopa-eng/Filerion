@@ -115,4 +115,13 @@
     <string name="zip_empty">Boş arşiv</string>
     <string name="zip_folder_row">Klasör · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s beyan edilen / %3$s sıkıştırılmış</string>
+    <string name="draft_open">Metin / kod taslağı</string>
+    <string name="draft_notice">Yalnızca geçici bellek içi taslak. Kaydetme, çalıştırma veya kaynak değişikliği yok. Ekranı kapatmak ya da terk etmek değişiklikleri atar. UTF-8 · en fazla 16.384 UTF-16 birimi.</string>
+    <string name="draft_unavailable">Taslak açılamadı. Desteklenen MIME türünde, sınırlar içinde, güvenli karakterlerden oluşan eksiksiz UTF-8 metin gerekli.</string>
+    <string name="draft_check">Taslağı denetle</string>
+    <string name="draft_discard">At ve kapat</string>
+    <string name="draft_unchecked">Taslak denetlenmedi.</string>
+    <string name="draft_changed">Değişti · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
+    <string name="draft_unchanged">Değişmedi · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
+    <string name="draft_invalid">Taslak desteklenmeyen karakterler içeriyor veya sınırları aşıyor. Kaydedilmedi.</string>
 </resources>
