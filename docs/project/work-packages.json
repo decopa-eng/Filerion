@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "packages": [
     {
       "id": "WP-00",
@@ -58,20 +58,25 @@
       "id": "WP-04",
       "title": "UniversalFS + SafeCore",
       "exit": "Provider contract, journal, fail-closed mutations, fault-injection evidence before destructive UI",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-13"
       ],
-      "start_record": "docs/project/UNIVERSALFS-EXECUTION.md"
+      "start_record": "docs/project/UNIVERSALFS-EXECUTION.md",
+      "acceptance_record": "docs/project/WP04-SOFTWARE-REVIEW.md",
+      "accepted_commit": "8c0ff005de250cf6690e91627fa28b920af7059b",
+      "evidence_record": "docs/quality/UNIVERSALFS-BUILD-52036312361.json",
+      "acceptance_scope": "bounded SAF/new-document copy, private recovery and host contracts; no destructive provider, runtime or release qualification"
     },
     {
       "id": "WP-05",
       "title": "Core Explorer",
       "exit": "Read/navigation/search basics, permission flows, tabs/panes, copy/move UX; regression",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-04"
-      ]
+      ],
+      "start_record": "docs/project/CORE-EXPLORER-EXECUTION.md"
     },
     {
       "id": "WP-06",

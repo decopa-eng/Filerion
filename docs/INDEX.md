@@ -247,3 +247,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-04 254-test evidence](quality/UNIVERSALFS-BUILD-52035659630.json)
 - [Folder picker local verification](quality/PICKER-LOCAL-20261227.json) and [reproducer](quality/probes/PickerHarness.kt)
+
+- [WP-04 258-test evidence](quality/UNIVERSALFS-BUILD-52036312361.json)
+- [WP-05 Core Explorer execution](project/CORE-EXPLORER-EXECUTION.md)
+- [Explorer session probe](quality/probes/ExplorerSessionProbe.kt) and [host evidence](quality/EXPLORER-SESSION-LOCAL-20261227.json)

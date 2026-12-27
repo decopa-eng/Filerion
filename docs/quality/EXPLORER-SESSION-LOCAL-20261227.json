@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "base_commit": "c028927a55ff2818fac4f723844ae914d2dc7a91",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source_blobs": {
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55",
+    "FolderTrail.kt": "ab254f8c2ba7ab42873da1b1a113124d05effbb6"
+  },
+  "probe_path": "docs/quality/probes/ExplorerSessionProbe.kt",
+  "probe_git_blob_sha": "b00885af388110ff0e2f8a9141c1f515191f785f",
+  "command": "kotlinc DirectoryListing.kt FolderTrail.kt ExplorerSessionProbe.kt -include-runtime -d explorer.jar && java -jar explorer.jar",
+  "assertions": 59,
+  "failed": 0,
+  "stdout": "EXPLORER_PROBE_ASSERTIONS 59 passed",
+  "limitations": [
+    "Isolated host feasibility probe, not production code or canonical JUnit",
+    "Synthetic root identities; no actual Android grants, UI, provider IO or performance benchmark",
+    "Eight tabs is a proposed initial bound, not final UX limit"
+  ]
+}

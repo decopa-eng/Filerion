@@ -59,3 +59,11 @@ See [review and explicit decision](POST-FOUNDATION-REPLAN.md). WP-03 accepted at
 
 ### Execution ordering — FIL-DIR-006
 Prioritize implementation and available automated tests across the dependency DAG. Record final real-device and field qualification separately from software closure; do not defer safety prerequisites for an affected destructive capability or claim runtime/release acceptance. No change to immutable IDs or prior accepted gates.
+
+## Bounded software acceptance — 2026-12-27
+
+WP-04 accepted at exact source 8c0ff005de250cf6690e91627fa28b920af7059b: 258/258 host JVM tests passed, strict lint, signed debug APK and zero requested manifest permissions. Evidence: docs/quality/UNIVERSALFS-BUILD-52036312361.json. The previously defined 258-test quota gate passed; no need to add new prerequisites for already bounded software. The descendant picker correction (263 authored tests, CI 52036716998) is not part of this pinned acceptance; latest app source remains pending its own result. Do not broaden or integrate further production navigation changes until that result is reviewed.
+
+Acceptance covers scoped read-only SAF enumeration/navigation and preview, explicit new-document copy, bounded verification and private staging/recovery, journal and fail-closed contracts plus host fault tests. The exact source and historical observed results are pinned, not a guarantee of arbitrary provider behavior. No generic overwrite, move, delete, recursive mutation, conditional source deletion, power-loss durability, runtime/device, product-test or release acceptance. The 455 planned product tests are unchanged. Those affected capabilities require their own evidence. This is same-agent review, not independent assurance.
+
+WP-05 is now in_progress for bounded explorer development, with no destructive capability expansion. Initial feasibility probe passed 59/59 host assertions, outside the app and JUnit suite. See docs/project/CORE-EXPLORER-EXECUTION.md.
