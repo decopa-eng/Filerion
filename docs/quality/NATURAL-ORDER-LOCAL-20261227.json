@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-27",
+  "candidate": "c1b60bcde3f2c90792246e66718f00e684f52337",
+  "environment": "Linux container; kotlinc-jvm 1.9.0; OpenJDK 21.0.12.1",
+  "source": "app/src/main/java/com/decopa/filerion/core/NaturalNameOrder.kt",
+  "source_git_blob_sha": "04a2c430a910a5ae11b8cdd1ada54bd92f976fa3",
+  "harness": "docs/quality/probes/NaturalOrderHarness.kt",
+  "harness_git_blob_sha": "01f2ff9a3925642c78bdfadeca198b2598636df0",
+  "command": "kotlinc NaturalNameOrder.kt NaturalOrderHarness.kt -include-runtime -d natural.jar && java -Xmx128m -jar natural.jar",
+  "assertions": 29933,
+  "failed": 0,
+  "stdout": "LOCAL_NATURAL_ASSERTIONS 29933 passed",
+  "scope": "1000 seeded BigInteger comparisons, antisymmetry and transitivity over 24 mixed names in English and Turkish, locale text comparison, 512 alternating-run names up to 4096 characters, leading zeros",
+  "limitations": [
+    "Single exact production comparator source; not Android/JUnit, whole app, or ancestor/UI test",
+    "128 MiB JVM heap cap is a test setting, not measured application RAM or device performance",
+    "Local source copied and verified with git hash-object"
+  ]
+}

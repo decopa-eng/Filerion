@@ -261,3 +261,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Selection local evidence](quality/SELECTION-LOCAL-20261227.json) and [reproducer](quality/probes/SelectionHarness.kt)
 - [WP-05 275-test evidence](quality/EXPLORER-BUILD-52037659390.json)
+
+- [Natural ordering and path regression tests](../app/src/test/java/com/decopa/filerion/core/ExplorerNavigationOrderTest.kt)
+
+- [WP-05 285-test evidence](quality/EXPLORER-BUILD-52038197579.json)
+- [Natural ordering local evidence](quality/NATURAL-ORDER-LOCAL-20261227.json) and [reproducer](quality/probes/NaturalOrderHarness.kt)

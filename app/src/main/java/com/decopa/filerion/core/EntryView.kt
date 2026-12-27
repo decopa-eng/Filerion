@@ -1,6 +1,5 @@
 package com.decopa.filerion.core
 
-import java.text.Collator
 import java.util.Locale
 
 enum class EntryOrder { NAME_ASC, NAME_DESC, SIZE_DESC, MODIFIED_DESC }
@@ -11,9 +10,14 @@ object EntryView {
                locale: Locale = Locale.getDefault()): List<DirectoryEntry> {
         require(entries.size <= DirectoryListing.MAX_ENTRIES)
         val needle = query.take(256).trim().lowercase(locale)
-        val collator = Collator.getInstance(locale)
+        val visible = entries.filter {
+            needle.isEmpty() || DisplayLabel.safe(it.displayName).lowercase(locale).contains(needle)
+        }
+        val natural = NaturalNameOrder(locale)
+        val keys = java.util.IdentityHashMap<DirectoryEntry, String>(visible.size)
+        for (entry in visible) keys[entry] = natural.key(DisplayLabel.safe(entry.displayName))
         fun name(a: DirectoryEntry, b: DirectoryEntry): Int {
-            val cmp = collator.compare(a.displayName, b.displayName)
+            val cmp = natural.compare(requireNotNull(keys[a]), requireNotNull(keys[b]))
             return if (cmp != 0) cmp else a.documentId.compareTo(b.documentId)
         }
         fun descendingKnown(a: Long?, b: Long?): Int = when {
@@ -35,7 +39,6 @@ object EntryView {
                 if (primary != 0) primary else name(a, b)
             }
         }
-        return entries.filter { needle.isEmpty() || DisplayLabel.safe(it.displayName).lowercase(locale).contains(needle) }
-            .sortedWith(comparator)
+        return visible.sortedWith(comparator)
     }
 }

@@ -95,4 +95,8 @@
     <string name="clear_selection">Clear</string>
     <string name="selection_row_checked">✓ %1$s · selected</string>
     <string name="selection_row_unchecked">○ %1$s</string>
+    <string name="folder_path">Folder path · jump to ancestor</string>
+    <string name="path_button">Location: %1$s</string>
+    <string name="path_level">%1$d · %2$s</string>
+    <string name="path_current">%1$d · %2$s (current)</string>
 </resources>

@@ -730,6 +730,38 @@ class MainActivity : Activity() {
         load()
     }
 
+    private fun showFolderPath(expected: FolderTrail, tabId: Long) {
+        if (!active || pickerOpen || exportLoading || exportSession.busy ||
+            tabs.active?.id != tabId || trail !== expected) return
+        val names = listOf(getString(R.string.selected_root)) + expected.labels().map {
+            DisplayLabel.safe(it).take(80).ifBlank { getString(R.string.unknown_name) }
+        }
+        val labels = names.mapIndexed { depth, name ->
+            getString(if (depth == expected.depth) R.string.path_current else R.string.path_level,
+                depth, name)
+        }.toTypedArray()
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.folder_path)
+            .setItems(labels) { _, depth ->
+                if (active && !pickerOpen && !exportLoading && !exportSession.busy &&
+                    tabs.active?.id == tabId && trail === expected && depth != expected.depth) {
+                    val next = expected.ancestor(depth)
+                    if (next != null) {
+                        cancelQuery()
+                        tabs.navigate(next)
+                        result = null
+                        load()
+                    }
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
     private fun cancelCurrentRead() {
         if (!loading || !active) return
         if (recoveryLoading) exportNotice = R.string.recovery_failed
@@ -849,7 +881,7 @@ class MainActivity : Activity() {
         fun button(label: Int, enabled: Boolean = true, action: () -> Unit) = Button(this).apply {
             text = getString(label)
             isEnabled = enabled
-            setOnClickListener { action() }
+            setOnClickListener { if (renderIdentity === identity) action() }
         }
         folderPickerNotice?.let { notice ->
             column.addView(text(getString(notice), 14f, muted).apply {
@@ -877,7 +909,7 @@ class MainActivity : Activity() {
                     ellipsize = TextUtils.TruncateAt.END
                     contentDescription = getString(if (isSelected) R.string.tab_active else R.string.tab_label,
                         index + 1, label)
-                    setOnClickListener { switchTab(tab.id) }
+                    setOnClickListener { if (renderIdentity === identity) switchTab(tab.id) }
                     if (isSelected) activeButton = this
                 })
             }
@@ -911,11 +943,19 @@ class MainActivity : Activity() {
             if (trail.depth > 0) {
                 column.addView(button(R.string.parent_folder) { goBack() })
             }
-            val name = trail.currentName?.let(DisplayLabel::safe)?.ifBlank { null }
-            column.addView(text(name ?: getString(R.string.selected_root), 18f, foregroundColor, true).apply {
-                maxLines = 2
-                ellipsize = TextUtils.TruncateAt.END
-            })
+            val currentTab = tabs.active
+            if (currentTab != null) {
+                val name = currentTab.trail.currentName?.let(DisplayLabel::safe)?.ifBlank { null }
+                column.addView(Button(this).apply {
+                    text = getString(R.string.path_button, name ?: getString(R.string.selected_root))
+                    maxLines = 2
+                    ellipsize = TextUtils.TruncateAt.END
+                    isEnabled = navigationEnabled
+                    setOnClickListener {
+                        if (renderIdentity === identity) showFolderPath(currentTab.trail, currentTab.id)
+                    }
+                })
+            }
         }
         val listing = result
         val status = when {

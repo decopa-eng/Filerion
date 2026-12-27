@@ -95,4 +95,8 @@
     <string name="clear_selection">Temizle</string>
     <string name="selection_row_checked">✓ %1$s · seçili</string>
     <string name="selection_row_unchecked">○ %1$s</string>
+    <string name="folder_path">Klasör yolu · üst konuma geç</string>
+    <string name="path_button">Konum: %1$s</string>
+    <string name="path_level">%1$d · %2$s</string>
+    <string name="path_current">%1$d · %2$s (geçerli)</string>
 </resources>

@@ -14,7 +14,16 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
         return FolderTrail(frames + entry)
     }
 
-    fun up(): FolderTrail? = if (frames.isEmpty()) null else FolderTrail(frames.dropLast(1))
+    /** Display labels only; jumps resolve the retained opaque frame, never a typed path. */
+    fun labels(): List<String> = frames.map { it.displayName }
+
+    fun ancestor(depth: Int): FolderTrail? = when {
+        depth !in 0..this.depth -> null
+        depth == this.depth -> this
+        else -> FolderTrail(frames.take(depth))
+    }
+
+    fun up(): FolderTrail? = ancestor(depth - 1)
 
     companion object {
         const val MAX_DEPTH = 64
