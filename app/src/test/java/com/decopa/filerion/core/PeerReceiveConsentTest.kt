@@ -140,7 +140,7 @@ class PeerReceiveConsentTest {
             data.size.toLong(),data.size.toLong())
         val manifest = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
         val receiver = requireNotNull(PeerReceiveConsent.approve(session,manifest,peer,target) { time })
-        val sender = requireNotNull(PeerReadGrant.issue(session,manifest,peer) { time })
+        val sender = requireNotNull(PeerReadGrant.issue(session,manifest,peer,source) { time })
         receiver.use { consent ->
             sender.use { grant ->
                 val token = requireNotNull(grant.takeToken())

@@ -19,9 +19,9 @@ class PeerStageStreamTest {
         try { action() } catch (_: IOException) { return }
         fail("Expected rejected transfer")
     }
-    private fun grant(receipt: PrivateStageReceipt): PeerReadGrant =
+    private fun grant(receipt: PrivateStageReceipt, stager: PrivateCopyStager): PeerReadGrant =
         requireNotNull(PeerReadGrant.issue(session,
-            PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256),peer) { 100L })
+            PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256),peer,stager) { 100L })
 
     private fun lease(grant: PeerReadGrant, receipt: PrivateStageReceipt): PeerReadGrant.ReadLease {
         val token = requireNotNull(grant.takeToken())
@@ -39,7 +39,7 @@ class PeerStageStreamTest {
         val data = ByteArray(140_000) { (it % 251).toByte() }
         val receipt = stage(stager,data)
         val checkpoint = stager.checkpoint(receipt.operationId)
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             val output = ByteArrayOutputStream()
             stager.streamToPeer(receipt,lease,output)
@@ -56,7 +56,7 @@ class PeerStageStreamTest {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
         val first = stage(stager,"abc".toByteArray())
         val second = stage(stager,"abc".toByteArray())
-        grant(first).use { grant ->
+        grant(first,stager).use { grant ->
             val lease = lease(grant,first)
             val output = ByteArrayOutputStream()
             denied { stager.streamToPeer(second,lease,output) }
@@ -66,12 +66,31 @@ class PeerStageStreamTest {
         }
     }
 
+    @Test fun identicalStageInDifferentWorkspaceCannotUseApprovedLease() {
+        val approved = PrivateCopyStager(temp.newFolder().toPath())
+        val wrong = PrivateCopyStager(temp.newFolder().toPath())
+        val bytes = "abc".toByteArray()
+        val receipt = stage(approved,bytes)
+        val duplicate = wrong.stage(receipt.operationId,{ ByteArrayInputStream(bytes) },3,3)
+        assertEquals(receipt,duplicate)
+        grant(receipt,approved).use { grant ->
+            val lease = lease(grant,receipt)
+            val sink = ByteArrayOutputStream()
+            denied { wrong.streamToPeer(duplicate,lease,sink) }
+            assertFalse(lease.isActive())
+            denied { approved.streamToPeer(receipt,lease,sink) }
+            assertEquals(0,sink.size())
+        }
+        assertEquals(receipt,approved.revalidate(receipt.operationId))
+        assertEquals(duplicate,wrong.revalidate(duplicate.operationId))
+    }
+
     @Test fun tamperedStageFailsBeforeSendingAnyBytes() {
         val root = temp.newFolder().toPath()
         val stager = PrivateCopyStager(root)
         val receipt = stage(stager,"abc".toByteArray())
         Files.write(root.resolve("${receipt.operationId}.stage"),"xyz".toByteArray())
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             val output = ByteArrayOutputStream()
             denied { stager.streamToPeer(receipt,lease,output) }
@@ -84,7 +103,7 @@ class PeerStageStreamTest {
     @Test fun revokedLeaseCannotReadOrWrite() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
         val receipt = stage(stager,"abc".toByteArray())
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             grant.close()
             val output = ByteArrayOutputStream()
@@ -96,7 +115,7 @@ class PeerStageStreamTest {
     @Test fun revocationDuringSinkWriteStopsNextChunkAndClosesLease() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
         val receipt = stage(stager,ByteArray(150_000) { 1 })
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             val output = object : OutputStream() {
                 var count = 0
@@ -116,7 +135,7 @@ class PeerStageStreamTest {
     @Test fun failedSinkConsumesLeaseAndLeavesPrivateStageIntact() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
         val receipt = stage(stager,"abc".toByteArray())
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             val output = object : OutputStream() {
                 override fun write(value: Int) { throw IOException("Fixture sink failed") }
@@ -131,7 +150,7 @@ class PeerStageStreamTest {
     @Test fun emptySnapshotIsSupportedWithoutClosingCallerSink() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
         val receipt = stage(stager,ByteArray(0))
-        grant(receipt).use { grant ->
+        grant(receipt,stager).use { grant ->
             val lease = lease(grant,receipt)
             val output = object : ByteArrayOutputStream() {
                 var closed = false

@@ -106,6 +106,7 @@ internal object PeerTransferExchange {
                 ?: throw IOException("Peer send not authorized")
             token.fill(0)
             try {
+                if (!lease.authorizesSource(stager)) throw IOException("Peer source not authorized")
                 fun pending() = deadline.stopped() || !lease.isActive()
                 writeFrame(output,offer,::pending)
                 expect(input,offer,PeerTransferFrame.Kind.READY,::pending)

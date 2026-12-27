@@ -16,6 +16,7 @@ internal class PeerReadGrant private constructor(
     private val sessionId: UUID,
     private val scope: Scope,
     private val peer: ByteArray,
+    private val approvedSource: PrivateCopyStager,
     private var pendingToken: ByteArray?,
     private val tokenHash: ByteArray,
     private val nowNanos: () -> Long,
@@ -29,6 +30,7 @@ internal class PeerReadGrant private constructor(
         private val HEX_DIGEST = Regex("[0-9a-f]{64}")
 
         fun issue(sessionId: UUID, scope: Scope, verifiedPeerFingerprint: ByteArray,
+                  approvedSource: PrivateCopyStager,
                   nowNanos: () -> Long = System::nanoTime): PeerReadGrant? {
             if (scope.bytes !in 0..MAX_BYTES || !HEX_DIGEST.matches(scope.sha256) ||
                 verifiedPeerFingerprint.size != SECRET_BYTES) return null
@@ -36,7 +38,7 @@ internal class PeerReadGrant private constructor(
             val token = ByteArray(SECRET_BYTES)
             try {
                 SecureRandom().nextBytes(token)
-                return PeerReadGrant(sessionId, scope, verifiedPeerFingerprint.copyOf(),
+                return PeerReadGrant(sessionId, scope, verifiedPeerFingerprint.copyOf(), approvedSource,
                     token, digest(token), nowNanos, issuedAt)
             } catch (e: Exception) {
                 token.fill(0)
@@ -92,9 +94,15 @@ internal class PeerReadGrant private constructor(
         fun isActive(): Boolean = synchronized(this@PeerReadGrant) {
             activeLease === this && live()
         }
-        /** Exactly one transfer may claim this lease, for the original approved scope. */
-        internal fun claim(requested: Scope): Boolean = synchronized(this@PeerReadGrant) {
-            if (activeLease !== this || transferClaimed || requested != scope || !live()) false
+        /** Reject a different private workspace before disclosing an offer. */
+        internal fun authorizesSource(source: PrivateCopyStager): Boolean = synchronized(this@PeerReadGrant) {
+            if (activeLease !== this || !live()) false
+            else if (source !== approvedSource) { this@PeerReadGrant.close(); false }
+            else true
+        }
+        /** Exactly one transfer may claim this lease, for the original approved scope and source. */
+        internal fun claim(requested: Scope, source: PrivateCopyStager): Boolean = synchronized(this@PeerReadGrant) {
+            if (!authorizesSource(source) || transferClaimed || requested != scope) false
             else { transferClaimed = true; true }
         }
         /** Terminal success is distinct from owner revocation. */

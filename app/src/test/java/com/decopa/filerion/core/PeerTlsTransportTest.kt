@@ -361,7 +361,7 @@ class PeerTlsTransportTest {
         val data = ByteArray(70_000) { (it % 251).toByte() }
         val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
         val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
-        val grant = requireNotNull(PeerReadGrant.issue(session,scope,clientBinding.record.fingerprint()))
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,clientBinding.record.fingerprint(),source))
         val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,serverBinding.record.fingerprint(),target))
         val token = requireNotNull(grant.takeToken())
         val pool = executor()
@@ -473,7 +473,7 @@ class PeerTlsTransportTest {
         val data = ByteArray(140_000) { (it % 251).toByte() }
         val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
         val scope = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
-        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin))
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin,source))
         val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin,target))
         val token = requireNotNull(grant.takeToken())
         val pool = executor()
@@ -500,7 +500,7 @@ class PeerTlsTransportTest {
         val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(byteArrayOf(1)) },1,1)
         val scope = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
         val wrongPin = m.serverPin.copyOf().apply { this[0] = (this[0].toInt() xor 1).toByte() }
-        val grant = requireNotNull(PeerReadGrant.issue(session,scope,wrongPin))
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,wrongPin,source))
         val token = requireNotNull(grant.takeToken())
         val pool = executor()
         try {
@@ -551,7 +551,7 @@ class PeerTlsTransportTest {
         val source = workspace()
         val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(byteArrayOf(1)) },1,1)
         val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
-        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin))
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin,source))
         val token = requireNotNull(grant.takeToken())
         val offered = CountDownLatch(1)
         val pool = executor()
@@ -681,7 +681,7 @@ class PeerTlsTransportTest {
             val target = workspace()
             val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(ByteArray(0)) },0,0)
             val next = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
-            val grant = requireNotNull(PeerReadGrant.issue(session,next,m.serverPin))
+            val grant = requireNotNull(PeerReadGrant.issue(session,next,m.serverPin,source))
             val consent = requireNotNull(PeerReceiveConsent.approve(session,next,m.clientPin,target))
             val token = requireNotNull(grant.takeToken())
             try {

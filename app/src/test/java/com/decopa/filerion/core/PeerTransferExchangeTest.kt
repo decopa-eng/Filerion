@@ -29,8 +29,8 @@ class PeerTransferExchangeTest {
         requireNotNull(PeerTransferFrame.encode(offer.copy(kind=kind)))
     private fun approve(offer: PeerTransferFrame.Message, target: PrivateCopyStager) =
         requireNotNull(PeerReceiveConsent.approve(offer.session,offer.scope,peer,target))
-    private fun grant(offer: PeerTransferFrame.Message) =
-        requireNotNull(PeerReadGrant.issue(offer.session,offer.scope,peer))
+    private fun grant(offer: PeerTransferFrame.Message, source: PrivateCopyStager) =
+        requireNotNull(PeerReadGrant.issue(offer.session,offer.scope,peer,source))
     private fun denied(action: () -> Unit) {
         try { action() } catch (_: IOException) { return }
         fail("Expected rejected exchange")
@@ -42,7 +42,7 @@ class PeerTransferExchangeTest {
             val target = workspace()
             val original = stage(source,data)
             val offer = offer(original)
-            val grant = grant(offer)
+            val grant = grant(offer,source)
             val consent = approve(offer,target)
             val token = requireNotNull(grant.takeToken())
             val toReceiver = PipedInputStream(4096)
@@ -74,11 +74,32 @@ class PeerTransferExchangeTest {
         }
     }
 
+    @Test fun wrongSourceCannotDiscloseEvenOfferMetadata() {
+        val approved = workspace()
+        val wrong = workspace()
+        val bytes = "abc".toByteArray()
+        val receipt = stage(approved,bytes)
+        val duplicate = wrong.stage(receipt.operationId,{ ByteArrayInputStream(bytes) },3,3)
+        assertEquals(receipt,duplicate)
+        val offer = offer(receipt)
+        val grant = grant(offer,approved)
+        val token = requireNotNull(grant.takeToken())
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.send(session,duplicate,grant,token,peer,wrong,
+                ByteArrayInputStream(ByteArray(0)),output)
+        }
+        assertEquals(0,output.size())
+        assertTrue(token.all { it == 0.toByte() })
+        assertTrue(grant.transportCancelled())
+        assertEquals(receipt,approved.revalidate(receipt.operationId))
+    }
+
     @Test fun senderDoesNotSendBodyWithoutMatchingReady() {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
-        val grant = grant(offer)
+        val grant = grant(offer,source)
         val token = requireNotNull(grant.takeToken())
         val output = ByteArrayOutputStream()
         denied {
@@ -94,7 +115,7 @@ class PeerTransferExchangeTest {
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
         for (report in listOf(ByteArray(0),frame(offer.copy(session=UUID.randomUUID()),PeerTransferFrame.Kind.PRIVATE_VERIFIED))) {
-            val grant = grant(offer)
+            val grant = grant(offer,source)
             val token = requireNotNull(grant.takeToken())
             val output = ByteArrayOutputStream()
             denied {
@@ -173,7 +194,7 @@ class PeerTransferExchangeTest {
         val source = workspace()
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
-        val grant = grant(offer)
+        val grant = grant(offer,source)
         val token = requireNotNull(grant.takeToken())
         val output = ByteArrayOutputStream()
         denied {
@@ -227,7 +248,7 @@ class PeerTransferExchangeTest {
         val receipt = stage(source,"abc".toByteArray())
         val offer = offer(receipt)
         var time = 0L
-        val grant = requireNotNull(PeerReadGrant.issue(session,offer.scope,peer) { time })
+        val grant = requireNotNull(PeerReadGrant.issue(session,offer.scope,peer,source) { time })
         val token = requireNotNull(grant.takeToken())
         val input = object : ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.READY)+
             frame(offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED)) {

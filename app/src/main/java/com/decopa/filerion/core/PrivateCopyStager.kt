@@ -542,7 +542,7 @@ class PrivateCopyStager(private val directory: Path,
                                         confirm: () -> Unit) {
         if (staging) throw IOException("A staging operation is active")
         val scope = PeerReadGrant.Scope(receipt.operationId, receipt.evidence.bytes, receipt.evidence.sha256)
-        if (!lease.claim(scope)) throw IOException("Peer read not authorized")
+        if (!lease.claim(scope,this)) throw IOException("Peer read not authorized")
         staging = true
         try {
             fun stopped() = !lease.isActive() || cancelled()

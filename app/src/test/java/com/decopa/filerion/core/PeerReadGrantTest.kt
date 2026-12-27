@@ -6,13 +6,17 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.*
 import org.junit.Test
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 
 class PeerReadGrantTest {
+    @get:Rule val temp = TemporaryFolder()
+    private val source by lazy { PrivateCopyStager(temp.newFolder().toPath()) }
     private val session = UUID.randomUUID()
     private val scope = PeerReadGrant.Scope(UUID.randomUUID(),3,"a".repeat(64))
     private val peer = ByteArray(32) { 7 }
     private var time = 100L
-    private fun issue() = requireNotNull(PeerReadGrant.issue(session,scope,peer) { time })
+    private fun issue() = requireNotNull(PeerReadGrant.issue(session,scope,peer,source) { time })
 
     @Test fun tokenIsIssuedOnceAndRedeemedOnce() {
         issue().use { grant ->
@@ -92,10 +96,10 @@ class PeerReadGrantTest {
     }
 
     @Test fun invalidScopeAndPeerAreRejectedAndInputsAreNotRetainedByReference() {
-        assertNull(PeerReadGrant.issue(session,scope.copy(bytes=-1),peer))
-        assertNull(PeerReadGrant.issue(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer))
-        assertNull(PeerReadGrant.issue(session,scope.copy(sha256="invalid"),peer))
-        assertNull(PeerReadGrant.issue(session,scope,ByteArray(31)))
+        assertNull(PeerReadGrant.issue(session,scope.copy(bytes=-1),peer,source))
+        assertNull(PeerReadGrant.issue(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer,source))
+        assertNull(PeerReadGrant.issue(session,scope.copy(sha256="invalid"),peer,source))
+        assertNull(PeerReadGrant.issue(session,scope,ByteArray(31),source))
         val original = peer.copyOf()
         issue().use { grant ->
             val token = requireNotNull(grant.takeToken())
@@ -177,7 +181,7 @@ class PeerReadGrantTest {
 
     @Test fun clockFailureDuringActiveLeaseRevokesPermanently() {
         var broken = false
-        val grant = requireNotNull(PeerReadGrant.issue(session,scope,peer) {
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,peer,source) {
             if (broken) error("clock failed")
             time
         })
