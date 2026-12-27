@@ -10,11 +10,12 @@ import time
 from pathlib import Path
 from probe_toolchain import fetch, verify_sha
 from probe_sdk import properties, license_fingerprint
-from probe_connect_candidate import osv
+from probe_connect_candidate import osv, fetch as fetch_candidate, aar_leads, jar_leads, sha, CENTRAL, GOOGLE, LIMIT
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs/quality/CONNECT-PASSIVE-52049511447.json"
 TASK = ROOT / "docs/quality/probes/ConnectGraphProbe.gradle.kts"
+FIRST_GRAPH = ROOT / "docs/quality/CONNECT-GRAPH-52049919262-FAILURE.json"
 COORD = re.compile(r"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+")
 HASH = re.compile(r"[0-9a-f]{64}")
 
@@ -36,32 +37,79 @@ def validate(data):
         c = a["coordinate"]
         n = a["name"]
         if (not COORD.fullmatch(c) or not re.fullmatch(r"[A-Za-z0-9_.+-]+\.(?:jar|aar)",n)
-                or (c,n) in seen or not HASH.fullmatch(a["sha256"]) or not 0 < a["bytes"] <= 24_000_000):
+                or c not in nodes or (c,Path(n).suffix) in seen or not HASH.fullmatch(a["sha256"]) or not 0 < a["bytes"] <= 24_000_000):
             raise ValueError("Artifact metadata")
-        seen.add((c,n))
+        seen.add((c,Path(n).suffix))
     return data
 
 
+def artifact_key(a):
+    return a["coordinate"], Path(a["name"]).suffix[1:]
+
+
+def content_identity(a):
+    return a["bytes"], a["sha256"]
+
+
+def passive_index(records):
+    known = {}
+    for rec in records:
+        k = rec["coordinate"],rec["metadata"]["packaging"]
+        if k in known or k[1] not in ("jar","aar") or not COORD.fullmatch(k[0]):
+            raise ValueError("Passive identity")
+        known[k] = (rec["binary_bytes"],rec["binary_sha256"])
+    return known
+
+
 def delta(baseline,candidate,known):
-    old = {(a["coordinate"],a["name"]):a for a in baseline["artifacts"]}
-    new = {(a["coordinate"],a["name"]):a for a in candidate["artifacts"]}
+    old = {artifact_key(a):a for a in baseline["artifacts"]}
+    new = {artifact_key(a):a for a in candidate["artifacts"]}
     for k in old.keys() & new.keys():
-        if old[k] != new[k]:
+        if content_identity(old[k]) != content_identity(new[k]):
             raise ValueError("Unchanged coordinate artifact drift")
     checked = []
-    for a in candidate["artifacts"]:
-        if a["name"] in known:
-            if a["sha256"] != known[a["name"]]:
-                raise ValueError("Passive artifact hash mismatch")
-            checked.append(a["name"])
-    required = {"okhttp-android-5.5.1.aar","okio-jvm-3.18.1.jar","startup-runtime-1.2.0.aar"}
-    if not required <= set(checked) or any("okhttp-jvm-" in a["name"] for a in candidate["artifacts"]):
+    for k,a in new.items():
+        if k in known:
+            if content_identity(a) != known[k]:
+                raise ValueError("Passive artifact hash or length mismatch")
+            checked.append({"coordinate":k[0],"packaging":k[1],"resolved_name":a["name"]})
+    required = {
+        ("com.squareup.okhttp3:okhttp-android:5.5.1","aar"),
+        ("com.squareup.okio:okio-jvm:3.18.1","jar"),
+        ("androidx.startup:startup-runtime:1.2.0","aar"),
+        ("androidx.annotation:annotation-jvm:1.10.0","jar"),
+    }
+    if not required <= { (x["coordinate"],x["packaging"]) for x in checked } or any(
+            a["coordinate"].startswith("com.squareup.okhttp3:okhttp-jvm:") for a in candidate["artifacts"]):
         raise ValueError("Unexpected Android variant")
     return {"added_nodes":sorted(set(candidate["nodes"])-set(baseline["nodes"])),
             "removed_nodes":sorted(set(baseline["nodes"])-set(candidate["nodes"])),
             "added_artifacts":[new[k] for k in sorted(new.keys()-old.keys())],
             "removed_artifacts":[old[k] for k in sorted(old.keys()-new.keys())],
-            "matched_passive_files":sorted(checked)}
+            "matched_passive_files":sorted(checked,key=lambda x:x["coordinate"])}
+
+
+def inspect_remaining(candidate,known,folder):
+    # Re-fetch exact coordinates not in first passive inventory. No package execution.
+    result = []
+    deadline = time.monotonic()+120
+    for a in candidate["artifacts"]:
+        key = artifact_key(a)
+        if key in known:
+            continue
+        g,name,v = key[0].split(":")
+        ext = key[1]
+        base = GOOGLE if g.startswith("androidx.") else CENTRAL
+        origin = f"{base}/{g.replace('.','/')}/{name}/{v}/{name}-{v}.{ext}"
+        path = folder / ("selected."+ext)
+        data = fetch_candidate(origin,path,LIMIT,deadline)
+        if (len(data),sha(data)) != content_identity(a):
+            raise ValueError("Selected artifact differs from repository bytes")
+        leads = aar_leads(data,folder) if ext == "aar" else jar_leads(path)
+        result.append({"coordinate":key[0],"packaging":ext,"origin":origin,
+                       "sha256":sha(data),"bytes":len(data),"archive":leads,
+                       "publisher_signature_verified":False})
+    return result
 
 
 def self_test():
@@ -79,7 +127,24 @@ def self_test():
     reject(lambda: validate({**b,"artifacts":[{**a,"name":"../a.jar"}]}))
     reject(lambda: delta(b,{**b,"artifacts":[{**a,"sha256":"1"*64}]},{}))
     reject(lambda: delta(b,b,{}))
-    print("CONNECT_GRAPH_FIXTURES 6/6 passed",flush=True)
+    # Replay actual Gradle artifact alias, not an invented naming assumption.
+    evidence = json.loads(FIRST_GRAPH.read_text())
+    raw = json.loads(EVIDENCE.read_text())
+    old,new = [validate(g) for g in evidence["graphs"]]
+    known = passive_index(raw["records"])
+    change = delta(old,new,known)
+    assert len(change["matched_passive_files"]) == 4 and len(change["added_artifacts"]) == 5
+    assert any(a["resolved_name"]=="okhttp.aar" for a in change["matched_passive_files"])
+    changed = {**new,"artifacts":[{**a,"sha256":"1"*64} if a["name"]=="okhttp.aar" else a
+                                  for a in new["artifacts"]]}
+    reject(lambda: delta(old,changed,known))
+    swapped = {**new,"artifacts":[{**a,"coordinate":"com.squareup.okhttp3:okhttp-jvm:5.5.1"}
+                                  if a["name"]=="okhttp.aar" else a for a in new["artifacts"]]}
+    reject(lambda: delta(old,swapped,known))
+    reject(lambda: validate({**new,"artifacts":new["artifacts"]+[{
+        **new["artifacts"][0],"name":"another.jar"}]}))
+    reject(lambda: validate({**b,"artifacts":[{**a,"coordinate":"g:other:1"}]}))
+    print("CONNECT_GRAPH_FIXTURES 12/12 passed",flush=True)
 
 
 def main():
@@ -90,11 +155,7 @@ def main():
     observed = json.loads(EVIDENCE.read_text())
     if observed["commit"]!="7ae34a18b48957716873e39b7d2d365dbd181d8a" or observed["conclusion"]!="success" or len(observed["records"])!=6:
         raise ValueError("Unexpected passive evidence")
-    known = {}
-    for rec in observed["records"]:
-        _,a,v = rec["coordinate"].split(":")
-        ext = rec["metadata"]["packaging"]
-        known[f"{a}-{v}.{ext}"] = rec["binary_sha256"]
+    known = passive_index(observed["records"])
     profile = json.loads((ROOT/"docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p = profile["candidate_profiles"][0]
     if (p["id"],p["gradle"],p["agp"],p["kotlin"]) != ("TC-A","9.5.1","9.3.1","2.4.20"):
@@ -140,6 +201,8 @@ def main():
         candidate = resolve("candidate",'dependencies { add("implementation", "com.squareup.okhttp3:okhttp:5.5.1") }')
         change = delta(baseline,candidate,known)
         print("CONNECT_GRAPH_DELTA "+json.dumps(change),flush=True)
+        remaining = inspect_remaining(candidate,known,work)
+        print("CONNECT_SELECTED_INVENTORY "+json.dumps(remaining),flush=True)
         coords = sorted({c for c in candidate["nodes"] if COORD.fullmatch(c)} |
                         {a["coordinate"] for a in candidate["artifacts"]})
         if len(coords)>64:
@@ -150,7 +213,7 @@ def main():
         raise ValueError("SDK license state changed")
     print("CONNECT_GRAPH_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],
         "baseline_artifacts":len(baseline["artifacts"]),"candidate_artifacts":len(candidate["artifacts"]),
-        "matched_passive_files":len(change["matched_passive_files"]),"osv_queries":len(advisory),
+        "matched_passive_files":len(change["matched_passive_files"]),"remaining_artifacts_observed":len(remaining),"osv_queries":len(advisory),
         "matched_coordinates":sum(bool(x["advisories"]) for x in advisory),
         "publisher_trust_verified":False,"candidate_executed":False,"dependency_adoption":False}),flush=True)
 

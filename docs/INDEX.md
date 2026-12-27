@@ -345,3 +345,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Passive six-coordinate evidence](quality/CONNECT-PASSIVE-52049511447.json)
 - [Runtime graph probe](../scripts/probe_connect_graph.py) and [Gradle task](quality/probes/ConnectGraphProbe.gradle.kts)
+
+- [Observed Android graph and comparator failure](quality/CONNECT-GRAPH-52049919262-FAILURE.json)
