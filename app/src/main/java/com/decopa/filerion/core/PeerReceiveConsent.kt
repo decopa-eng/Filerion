@@ -33,6 +33,7 @@ internal class PeerReceiveConsent private constructor(
 
     private val operationId = UUID.randomUUID()
     private var closed = false
+    private var revoked = false
     private var claimed = false
     private var lastElapsed = 0L
 
@@ -100,17 +101,31 @@ internal class PeerReceiveConsent private constructor(
                 { stopped() || cancelled() },progress,withSource)
             if (stopped() || cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             confirm()
-            if (stopped() || cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (cancelled() || Thread.currentThread().isInterrupted || !finish()) throw StagedCopy.Cancelled()
             return receipt
         } finally {
-            close()
+            release()
         }
+    }
+
+    @Synchronized private fun finish(): Boolean {
+        if (!claimed || !live()) return false
+        release()
+        return true
+    }
+
+    /** Includes pre-claim expiry; normal terminal cleanup is not cancellation. */
+    @Synchronized internal fun transportCancelled(): Boolean = if (closed) revoked else !live()
+
+    @Synchronized internal fun release() {
+        closed = true
+        peer.fill(0)
     }
 
     /** Revocation is cooperative; transport owner also stops active I/O. */
     @Synchronized override fun close() {
-        closed = true
-        peer.fill(0)
+        if (!closed) revoked = true
+        release()
     }
 
     override fun toString(): String = "PeerReceiveConsent(redacted)"

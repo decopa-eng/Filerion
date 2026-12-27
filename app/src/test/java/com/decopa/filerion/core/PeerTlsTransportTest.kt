@@ -220,6 +220,80 @@ class PeerTlsTransportTest {
         } finally { pool.shutdownNow(); consent.close() }
     }
 
+    @Test fun directGrantRevocationClosesSocketWhileWaitingForReady() {
+        val m = material
+        val source = workspace()
+        val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(byteArrayOf(1)) },1,1)
+        val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin))
+        val token = requireNotNull(grant.takeToken())
+        val offered = CountDownLatch(1)
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val observer = pool.submit<Int> {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth=true
+                        socket.soTimeout=10_000
+                        socket.startHandshake()
+                        val offer = socket.inputStream.readNBytes(PeerTransferFrame.SIZE)
+                        assertEquals(PeerTransferFrame.Kind.OFFER,PeerTransferFrame.decode(offer)?.kind)
+                        offered.countDown()
+                        try { socket.inputStream.read() } catch (_: IOException) { -1 }
+                    }
+                }
+                val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                val sender = pool.submit {
+                    PeerTlsTransport.send(socket,m.serverPin,session,receipt,grant,token,source)
+                }
+                assertTrue(offered.await(10,TimeUnit.SECONDS))
+                grant.close()
+                try { sender.get(3,TimeUnit.SECONDS); fail("Expected revoked TLS send") }
+                catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }
+                assertTrue(socket.isClosed)
+                assertEquals(-1,observer.get(5,TimeUnit.SECONDS).toInt())
+                assertEquals(receipt,source.revalidate(receipt.operationId))
+                assertTrue(token.all { it == 0.toByte() })
+            }
+        } finally { grant.close(); token.fill(0); pool.shutdownNow() }
+    }
+
+    @Test fun originalConsentExpiryClosesSocketBeforeOfferArrives() {
+        val m = material
+        val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        val time = java.util.concurrent.atomic.AtomicLong(0)
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin,time::get))
+        val handshake = CountDownLatch(1)
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val observer = pool.submit {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth=true
+                        socket.soTimeout=10_000
+                        socket.startHandshake()
+                        handshake.countDown()
+                        try { socket.inputStream.read() } catch (_: IOException) {}
+                    }
+                }
+                val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                val targetRoot = temp.newFolder().toPath()
+                val target = PrivateCopyStager(targetRoot)
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receive(socket,m.serverPin,consent,target)
+                }
+                assertTrue(handshake.await(10,TimeUnit.SECONDS))
+                time.set(PeerReadGrant.LIFETIME_NANOS)
+                try { receiver.get(3,TimeUnit.SECONDS); fail("Expected expired TLS receive") }
+                catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }
+                assertTrue(socket.isClosed)
+                assertEquals(0L,Files.list(targetRoot).use { it.count() })
+                observer.get(5,TimeUnit.SECONDS)
+            }
+        } finally { consent.close(); pool.shutdownNow() }
+    }
+
     @Test fun cancellationClosesSocketWhileWaitingForPeerFrame() {
         val m = material
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,

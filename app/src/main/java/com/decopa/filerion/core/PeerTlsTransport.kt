@@ -29,24 +29,24 @@ internal object PeerTlsTransport {
              receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
              stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) {
         try {
-            run(socket,expectedPeer,cancelled) { fingerprint,stopped ->
+            run(socket,expectedPeer,{ grant.transportCancelled() || cancelled() }) { fingerprint,stopped ->
                 PeerTransferExchange.send(session,receipt,grant,token,fingerprint,
                     stager,socket.inputStream,socket.outputStream,stopped)
             }
         } finally {
             token.fill(0)
-            grant.close()
+            grant.release()
         }
     }
 
     fun receive(socket: SSLSocket, expectedPeer: ByteArray, consent: PeerReceiveConsent,
                 stager: PrivateCopyStager, cancelled: () -> Boolean = { false }): PrivateStageReceipt =
         try {
-            run(socket,expectedPeer,cancelled) { fingerprint,stopped ->
+            run(socket,expectedPeer,{ consent.transportCancelled() || cancelled() }) { fingerprint,stopped ->
                 PeerTransferExchange.receive(consent,fingerprint,stager,
                     socket.inputStream,socket.outputStream,stopped)
             }
-        } finally { consent.close() }
+        } finally { consent.release() }
 
     private fun <T> run(socket: SSLSocket, expectedPeer: ByteArray,
                         cancelled: () -> Boolean,

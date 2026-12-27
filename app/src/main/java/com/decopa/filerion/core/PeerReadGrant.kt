@@ -54,6 +54,7 @@ internal class PeerReadGrant private constructor(
     }
 
     private var closed = false
+    private var revoked = false
     private var activeLease: ReadLease? = null
     private var transferClaimed = false
     private var failures = 0
@@ -96,6 +97,16 @@ internal class PeerReadGrant private constructor(
             if (activeLease !== this || transferClaimed || requested != scope || !live()) false
             else { transferClaimed = true; true }
         }
+        /** Terminal success is distinct from owner revocation. */
+        internal fun finish(): Boolean = synchronized(this@PeerReadGrant) {
+            if (activeLease !== this || !transferClaimed || !live()) false
+            else { this@PeerReadGrant.release(); true }
+        }
+        internal fun release() {
+            synchronized(this@PeerReadGrant) {
+                if (activeLease === this) this@PeerReadGrant.release()
+            }
+        }
         override fun close() {
             synchronized(this@PeerReadGrant) {
                 if (activeLease === this) this@PeerReadGrant.close()
@@ -133,11 +144,21 @@ internal class PeerReadGrant private constructor(
         peer.fill(0)
     }
 
-    /** Call on user stop, backgrounding, permission/network/session change. */
-    @Synchronized override fun close() {
+    /** Poll from transport watchdog, including before token redemption.
+     * Ordinary exchange cleanup does not masquerade as user cancellation.
+     */
+    @Synchronized internal fun transportCancelled(): Boolean = if (closed) revoked else !live()
+
+    @Synchronized internal fun release() {
         closed = true
         activeLease = null
         clearSecrets()
+    }
+
+    /** Call on user stop, backgrounding, permission/network/session change. */
+    @Synchronized override fun close() {
+        if (!closed) revoked = true
+        release()
     }
 
     override fun toString(): String = "PeerReadGrant(redacted)"

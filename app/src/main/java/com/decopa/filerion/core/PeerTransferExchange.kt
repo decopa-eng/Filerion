@@ -105,7 +105,7 @@ internal object PeerTransferExchange {
             val lease = grant.redeem(session,scope,channelFingerprint,token)
                 ?: throw IOException("Peer send not authorized")
             token.fill(0)
-            lease.use {
+            try {
                 fun pending() = deadline.stopped() || !lease.isActive()
                 writeFrame(output,offer,::pending)
                 expect(input,offer,PeerTransferFrame.Kind.READY,::pending)
@@ -113,10 +113,12 @@ internal object PeerTransferExchange {
                     writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.BODY_END),::pending)
                     expect(input,offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED,::pending)
                 }
+            } finally {
+                lease.release()
             }
         } finally {
             token.fill(0)
-            grant.close()
+            grant.release()
         }
     }
 
@@ -138,7 +140,7 @@ internal object PeerTransferExchange {
                 expect(input,offer,PeerTransferFrame.Kind.BODY_END,::pending)
             }
         } finally {
-            consent.close()
+            consent.release()
         }
     }
 }

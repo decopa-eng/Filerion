@@ -558,9 +558,9 @@ class PrivateCopyStager(private val directory: Path,
             verifyRetained(id, receipt.evidence, ::stopped)
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             confirm()
-            if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (cancelled() || Thread.currentThread().isInterrupted || !lease.finish()) throw StagedCopy.Cancelled()
         } finally {
-            lease.close()
+            lease.release()
             staging = false
         }
     }
