@@ -1,0 +1,130 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.Path
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class ZipPreviewWorkspaceTest {
+    @get:Rule val temp = TemporaryFolder()
+    private fun archive(): ByteArray {
+        val bytes = ByteArrayOutputStream()
+        ZipOutputStream(bytes).use {
+            it.putNextEntry(ZipEntry("file.txt"))
+            it.write(byteArrayOf(1,2,3))
+            it.closeEntry()
+        }
+        return bytes.toByteArray()
+    }
+    private fun reject(action: () -> Unit) {
+        try { action() } catch (_: IOException) { return }
+        fail("Expected IOException")
+    }
+    private fun empty(root: Path) = Files.newDirectoryStream(root).use { !it.iterator().hasNext() }
+
+    @Test fun repeatedSuccessDoesNotLeavePayloadOrJournal() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        val bytes = archive()
+        repeat(3) {
+            assertEquals("file.txt",workspace.read({ ByteArrayInputStream(bytes) },bytes.size.toLong()).single().name)
+            assertTrue(empty(root))
+        }
+    }
+
+    @Test fun malformedArchiveAndSizeMismatchAreCleaned() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        reject { workspace.read({ ByteArrayInputStream(ByteArray(22)) },22) }
+        assertTrue(empty(root))
+        val bytes = archive()
+        reject { workspace.read({ ByteArrayInputStream(bytes) },bytes.size.toLong()+1) }
+        assertTrue(empty(root))
+    }
+
+    @Test fun cancelledCopyCleansOnlyItsOwnSlot() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        var cancelled = false
+        val bytes = archive()
+        reject {
+            workspace.read({ object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    val n = super.read(b,off,len)
+                    cancelled = true
+                    return n
+                }
+            } },null) { cancelled }
+        }
+        assertTrue(empty(root))
+    }
+
+    @Test fun staleDisposableSlotCanBeReclaimedButUnknownFileCannot() {
+        val root = temp.newFolder().toPath()
+        val slot = root.resolve("preview.zip")
+        Files.write(slot,byteArrayOf(9))
+        val unknown = Files.write(root.resolve("unknown"),byteArrayOf(7))
+        val workspace = ZipPreviewWorkspace(root)
+        reject { workspace.read({ error("Must not open") },null) }
+        assertArrayEquals(byteArrayOf(9),Files.readAllBytes(slot))
+        assertArrayEquals(byteArrayOf(7),Files.readAllBytes(unknown))
+        Files.delete(unknown)
+        assertEquals(1,workspace.read({ ByteArrayInputStream(archive()) },null).size)
+        assertTrue(empty(root))
+    }
+
+    @Test fun symlinkAndDirectoryInSlotNeverRemoved() {
+        val root = temp.newFolder().toPath()
+        val other = Files.write(temp.newFile().toPath(),byteArrayOf(7))
+        val slot = root.resolve("preview.zip")
+        Files.createSymbolicLink(slot,other)
+        val workspace = ZipPreviewWorkspace(root)
+        reject { workspace.read({ error("Must not open") },null) }
+        assertTrue(Files.isSymbolicLink(slot))
+        assertArrayEquals(byteArrayOf(7),Files.readAllBytes(other))
+        Files.delete(slot)
+        Files.createDirectory(slot)
+        reject { workspace.read({ error("Must not open") },null) }
+        assertTrue(Files.isDirectory(slot))
+    }
+
+    @Test fun rejectedSizeOrAlreadyCancelledNeverOpensSource() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        reject { workspace.read({ error("Must not open") },21) }
+        reject { workspace.read({ error("Must not open") },ZipMetadataIndex.MAX_ARCHIVE+1) }
+        reject { workspace.read({ error("Must not open") },null) { true } }
+        assertTrue(empty(root))
+    }
+
+    @Test fun reentrantReadIsDeniedWithoutReplacingActiveSlot() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        val bytes = archive()
+        assertEquals(1,workspace.read({
+            reject { workspace.read({ error("Must not open") },null) }
+            ByteArrayInputStream(bytes)
+        },null).size)
+        assertTrue(empty(root))
+    }
+
+    @Test fun policyRequiresExactObservedZipAndBoundedSize() {
+        val entry = DirectoryEntry("id","file.zip","application/zip",22,null)
+        val listing = DirectoryResult.Entries(listOf(entry),true)
+        assertTrue(ZipPreviewPolicy.eligible(entry,listing))
+        assertFalse(ZipPreviewPolicy.eligible(entry.copy(),listing))
+        for (other in listOf(entry.copy(mimeType="application/octet-stream"),
+            entry.copy(sizeBytes=21),entry.copy(sizeBytes=ZipMetadataIndex.MAX_ARCHIVE+1))) {
+            assertFalse(ZipPreviewPolicy.eligible(other,DirectoryResult.Entries(listOf(other),true)))
+        }
+        val unknown = entry.copy(sizeBytes=null,mimeType="application/x-zip-compressed")
+        assertTrue(ZipPreviewPolicy.eligible(unknown,DirectoryResult.Entries(listOf(unknown),false)))
+    }
+}

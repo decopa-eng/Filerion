@@ -76,6 +76,9 @@ import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
+import com.decopa.filerion.core.ZipPreviewPolicy
+import com.decopa.filerion.core.ZipMember
+import com.decopa.filerion.storage.AppZipPreview
 import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.SafTextReader
@@ -381,6 +384,8 @@ class MainActivity : Activity() {
             builder.setNeutralButton(R.string.preview_text) { _, _ -> preview(entry, snapshot) }
         } else if (ImagePreviewPolicy.eligible(entry, snapshot)) {
             builder.setNeutralButton(R.string.preview_image) { _, _ -> preview(entry, snapshot, mode = PreviewMode.IMAGE) }
+        } else if (ZipPreviewPolicy.eligible(entry, snapshot)) {
+            builder.setNeutralButton(R.string.preview_zip) { _, _ -> preview(entry, snapshot, mode = PreviewMode.ZIP) }
         }
         if (ExternalViewPolicy.eligible(entry, snapshot)) {
             builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
@@ -629,12 +634,13 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
+        data class Zip(val members: List<ZipMember>) : PreviewContent
     }
 
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
@@ -644,8 +650,10 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
+            PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
         }
-        if (!active || loading || pickerOpen || result !== snapshot || !eligible) return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot || !eligible) return
+        val tabId = tabs.active?.id ?: return
         val selectedTrail = trail
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -659,6 +667,7 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> R.string.preview_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
+            PreviewMode.ZIP -> R.string.zip_preview_unavailable
         }
         try {
             task = worker.submit {
@@ -671,7 +680,12 @@ class MainActivity : Activity() {
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
                             .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.ZIP -> PreviewContent.Zip(AppZipPreview.read(applicationContext,
+                            selected, selectedTrail.currentId, entry, snapshot, cancellation))
                     }
+                } catch (_: com.decopa.filerion.core.StagedCopy.Cancelled) {
+                    failure = R.string.query_cancelled
+                    null
                 } catch (_: android.os.OperationCanceledException) {
                     failure = R.string.query_cancelled
                     null
@@ -684,7 +698,7 @@ class MainActivity : Activity() {
                     null
                 }
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tree != selected ||
+                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId || tree != selected ||
                         trail !== selectedTrail || result !== snapshot) {
                         if (preview is PreviewContent.Image) preview.value.recycle()
                         return@runOnUiThread
@@ -700,6 +714,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
+                        is PreviewContent.Zip -> showZipPreview(preview.members)
                         null -> Unit
                     }
                 }
@@ -734,6 +749,42 @@ class MainActivity : Activity() {
             .setMessage(notice + "\n\n" + content)
             .setPositiveButton(android.R.string.ok, null)
             .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showZipPreview(members: List<ZipMember>) {
+        val notice = getString(R.string.zip_preview_notice, members.size)
+        val rows = members.map { member ->
+            val raw = DisplayLabel.safe(member.name)
+            val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+            val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+            if (member.directory) getString(R.string.zip_folder_row, name)
+            else getString(R.string.zip_file_row, name,
+                android.text.format.Formatter.formatFileSize(this, member.bytes),
+                android.text.format.Formatter.formatFileSize(this, member.compressedBytes))
+        }
+        propertiesDialog?.dismiss()
+        val builder = AlertDialog.Builder(this)
+            .setTitle(R.string.preview_zip)
+            .setPositiveButton(android.R.string.ok, null)
+        if (rows.isEmpty()) builder.setMessage(notice + "\n\n" + getString(R.string.zip_empty))
+        else {
+            // Bounded virtual list; no selectable member actions or extraction.
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                addView(TextView(this@MainActivity).apply { text = notice })
+                addView(ListView(this@MainActivity).apply {
+                    adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
+                    isClickable = false
+                    isLongClickable = false
+                }, LinearLayout.LayoutParams(-1, dp(280)))
+            }
+            builder.setView(content)
+        }
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()

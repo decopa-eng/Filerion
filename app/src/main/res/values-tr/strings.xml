@@ -42,7 +42,7 @@
     <string name="property_snapshot_notice">Yüklenen klasör listesindeki bilgiler; güncel bilgi için yenile. Klasör boyutları hesaplanmaz.</string>
     <string name="loaded_summary">Yüklenen: %1$d klasör · %2$d dosya · %3$d türü bilinmeyen · %4$s bilinen dosya boyutu · %5$d boyutu bilinmeyen dosya. Alt klasörler hariç.</string>
     <string name="preview_text">Metin önizleme</string>
-    <string name="preview_loading">Metin önizlemesi okunuyor…</string>
+    <string name="preview_loading">Önizleme okunuyor…</string>
     <string name="preview_unavailable">Metin önizlemesi kullanılamıyor. Yalnızca geçerli UTF-8 düz metin desteklenir.</string>
     <string name="preview_empty">Boş metin</string>
     <string name="preview_notice">Salt okunur metin önizlemesi. Sağlayıcıdaki içerik değişebilir.</string>
@@ -109,4 +109,10 @@
     <string name="pane_reading_peer">Diğer panel okunuyor · etkin listeyi kullanmak için iptal et</string>
     <string name="copy_selected">Seçili dosyayı kopyala…</string>
     <string name="export_peer_hint">Dosya seçici diğer panelde açılabilir. Hedefi kendin onayla; bu, oraya otomatik yazma izni değildir.</string>
+    <string name="preview_zip">ZIP içeriği</string>
+    <string name="zip_preview_unavailable">ZIP önizlemesi açılamadı. Arşiv sınırları aşıyor, desteklenmiyor veya bozuk olabilir ya da özel depolama kullanılamıyor olabilir.</string>
+    <string name="zip_preview_notice">%1$d öğe · yalnızca beyan edilen bilgiler. İçerik bütünlüğü denetlenmez, dosya çıkarılmaz. Uzun adlar görüntüleme için kısaltılır.</string>
+    <string name="zip_empty">Boş arşiv</string>
+    <string name="zip_folder_row">Klasör · %1$s</string>
+    <string name="zip_file_row">%1$s · %2$s beyan edilen / %3$s sıkıştırılmış</string>
 </resources>

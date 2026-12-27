@@ -284,3 +284,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-05 314-test evidence](quality/EXPLORER-BUILD-52039927165.json)
 
 - [ZIP metadata index](../app/src/main/java/com/decopa/filerion/core/ZipMetadataIndex.kt) and [regressions](../app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt)
+
+- [ZIP preview workspace](../app/src/main/java/com/decopa/filerion/core/ZipPreviewWorkspace.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt)
+
+- [WP-06 327-test evidence](quality/PROFESSIONAL-BUILD-52040972706.json)
