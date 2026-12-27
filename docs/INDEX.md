@@ -170,3 +170,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Foundation 30-test evidence](quality/FOUNDATION-BUILD-52017265260.json)
 
 - [WP-04 execution](project/UNIVERSALFS-EXECUTION.md) — read-only provider increment.
+
+- [WP-04 63-test evidence](quality/UNIVERSALFS-BUILD-52028944269.json) — exact Android build, lint and host tests.
+- [Bounded stream staging](../app/src/main/java/com/decopa/filerion/core/StagedCopy.kt) — verification-only, no provider authority.

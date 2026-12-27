@@ -56,3 +56,6 @@ Previous discovery handoff and global research blockers above are historical. [D
 
 ## Rev 3.0 — accepted bounded Foundation and G9
 See [review and explicit decision](POST-FOUNDATION-REPLAN.md). WP-03 accepted at pinned source 875e5cddb2d321b95f4df293d0d896347bddfdb0; WP-13 accepted for planning scope. Next WP-04 read-only provider contract/SAF and safe operation implementation, then WP-05 useful explorer. Preserve immutable IDs, DAG, critical fault protocols, existing acceptance controls, and all product test statuses. Defer only separable capability qualification; no destructive UI or release until relevant gates pass. Prefer a small original implementation, no speculative dependency or research cycles. Exact transition CI pending.
+
+### Execution ordering — FIL-DIR-006
+Prioritize implementation and available automated tests across the dependency DAG. Record final real-device and field qualification separately from software closure; do not defer safety prerequisites for an affected destructive capability or claim runtime/release acceptance. No change to immutable IDs or prior accepted gates.
