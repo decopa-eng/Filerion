@@ -1,0 +1,86 @@
+package com.decopa.filerion.core
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class HttpsEndpointTest {
+    private fun endpoint(s: String = "https://nas.example") = requireNotNull(HttpsEndpoint.parse(s))
+
+    @Test fun canonicalOriginAndDefaultPort() {
+        val a = endpoint("HTTPS://NAS.Example/")
+        assertEquals("nas.example",a.host)
+        assertEquals(443,a.port)
+        assertTrue(a.sameOrigin(endpoint("https://nas.example:443")))
+        assertFalse(a.sameOrigin(endpoint("https://nas.example:8443")))
+        assertFalse(a.sameOrigin(endpoint("https://other.example")))
+    }
+
+    @Test fun acceptsLocalDnsAndCanonicalIpv4WithoutResolution() {
+        assertEquals("nas",endpoint("https://nas").host)
+        assertEquals("192.168.1.20",endpoint("https://192.168.1.20:8443").host)
+        assertEquals(8443,endpoint("https://192.168.1.20:8443").port)
+    }
+
+    @Test fun rejectsPlaintextCredentialsAndDecoratedOrigins() {
+        for (bad in listOf("http://nas.example","ftp://nas.example","https://u:p@nas.example",
+            "https://nas.example/path","https://nas.example/?token=x","https://nas.example/#fragment",
+            "https://nas.example/%2f","https://nas.example\\evil"," https://nas.example",
+            "https://nas.example\n","https:opaque")) assertNull(bad,HttpsEndpoint.parse(bad))
+    }
+
+    @Test fun rejectsAmbiguousHostsAndPorts() {
+        for (bad in listOf("https://127.1","https://127.000.0.1","https://256.0.0.1",
+            "https://2130706433","https://0x7f000001","https://nas.example.",
+            "https://-nas.example","https://nas.example:","https://nas.example:0443",
+            "https://nas.example:0","https://nas.example:65536","https://nas.example:-1",
+            "https://[::1]","https://örnek.example")) assertNull(bad,HttpsEndpoint.parse(bad))
+    }
+
+    @Test fun resourceEncodesUnicodeAndSpacesWithoutOriginChange() {
+        val uri = requireNotNull(endpoint("https://nas.example:8443").resource(listOf("Türkçe dosya","a+b.txt"),false))
+        assertEquals("https",uri.scheme)
+        assertEquals("nas.example",uri.host)
+        assertEquals(8443,uri.port)
+        assertEquals("/Türkçe dosya/a+b.txt",uri.path)
+        assertEquals("https://nas.example:8443/T%C3%BCrk%C3%A7e%20dosya/a+b.txt",uri.toASCIIString())
+        assertNull(uri.rawQuery)
+        assertNull(uri.rawFragment)
+    }
+
+    @Test fun collectionAndFileSyntaxIsExplicit() {
+        val e = endpoint()
+        assertEquals("https://nas.example/",e.resource(emptyList(),true).toString())
+        assertEquals("/folder/",e.resource(listOf("folder"),true)?.path)
+        assertEquals("/folder",e.resource(listOf("folder"),false)?.path)
+        assertNull(e.resource(emptyList(),false))
+    }
+
+    @Test fun rejectsTraversalSeparatorsAndDoubleEncoding() {
+        val e = endpoint()
+        for (bad in listOf("",".","..","a/b","a\\b","%2e%2e","%252f","https://evil",
+            "a?b","a#b".replace("#","%23"),"a\u202e","／","CON")) {
+            assertNull(bad,e.resource(listOf("root",bad),false))
+        }
+    }
+
+    @Test fun pathDepthAndEncodedLengthAreBounded() {
+        val e = endpoint()
+        assertNotNull(e.resource(List(32) {"a"},true))
+        assertNull(e.resource(List(33) {"a"},true))
+        assertNull(e.resource(List(32) {"中".repeat(85)},true))
+        assertNull(e.resource(listOf("a".repeat(256)),false))
+    }
+
+    @Test fun hashCharacterIsEncodedNotAFragment() {
+        val u = requireNotNull(endpoint().resource(listOf("a#b"),false))
+        assertEquals("/a%23b",u.rawPath)
+        assertEquals("/a#b",u.path)
+        assertNull(u.rawFragment)
+    }
+
+    @Test fun endpointLengthAndControlCharactersRejected() {
+        assertNull(HttpsEndpoint.parse("https://"+"a".repeat(510)))
+        assertNull(HttpsEndpoint.parse("https://nas.example\t"))
+        assertNull(HttpsEndpoint.parse("https://nas.example%00"))
+    }
+}

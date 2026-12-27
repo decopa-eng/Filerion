@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-27",
+  "candidate": "3aa3ebcbf0fb8fc5df599b01db7463103d8b83e0",
+  "environment": "Linux container, kotlinc-jvm and OpenJDK host; no Android/network",
+  "source_blobs": {
+    "HttpsEndpoint.kt": "4b0ef5c80ea21749ad06f02873fa6d61b5f93593",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55",
+    "DestinationNamePolicy.kt": "70410759b32942a3bd1f88ba9907006ebb17dea4"
+  },
+  "harness": "docs/quality/probes/ConnectHarness.kt",
+  "harness_git_blob_sha": "25e30996ec53f6ecd22c5b579f477f1ef510363c",
+  "command": "kotlinc HttpsEndpoint.kt DestinationNamePolicy.kt DirectoryListing.kt ConnectHarness.kt -include-runtime -d connect.jar && java -Xmx64m -jar connect.jar",
+  "assertions": 2853,
+  "failed": 0,
+  "stdout": "LOCAL_CONNECT_ASSERTIONS 2853 passed",
+  "scope": "256 synthetic canonical IPv4 origin strings with five Unicode/reserved-character path cases per origin; origin/port consistency, traversal/ambiguous syntax rejection and encoded length/depth",
+  "limitations": [
+    "No sockets, DNS, credentials, TLS handshake, actual endpoint or network request",
+    "Three exact Git-blob-verified production sources; local custom host harness not canonical Android/JUnit CI",
+    "64 MiB heap cap is test configuration, not measured app RAM"
+  ]
+}

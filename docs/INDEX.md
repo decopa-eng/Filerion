@@ -309,3 +309,12 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-06 377-test evidence](quality/PROFESSIONAL-BUILD-52043995076.json)
 
 - [Storage analysis local evidence](quality/STORAGE-ANALYSIS-LOCAL-20261227.json) and [reproducer](quality/probes/StorageHarness.kt)
+
+- [WP-06 software review](project/WP06-SOFTWARE-REVIEW.md)
+- [WP-06 387-test evidence](quality/PROFESSIONAL-BUILD-52044969519.json)
+- [Connect execution](project/CONNECT-EXECUTION.md)
+- [HTTPS endpoint contract](../app/src/main/java/com/decopa/filerion/core/HttpsEndpoint.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/HttpsEndpointTest.kt)
+
+07-A review: exact three production source blobs verified and compiled locally, 2853/2853 synthetic assertions passed with no network I/O. Reproducer docs/quality/probes/ConnectHarness.kt and evidence docs/quality/CONNECT-ENDPOINT-LOCAL-20261227.json. This establishes only local URI syntax and origin construction, not server identity, TLS, authorization or interoperability. Canonical 397-test Android CI and updated planning CI required.
+
+- [Connect endpoint local evidence](quality/CONNECT-ENDPOINT-LOCAL-20261227.json) and [reproducer](quality/probes/ConnectHarness.kt)

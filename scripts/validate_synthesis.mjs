@@ -44,6 +44,13 @@ function validate(d){
    ck(explorer.acceptance_record==="docs/project/WP05-SOFTWARE-REVIEW.md"&&explorer.accepted_commit==="47507f4f8d1ebf00b2a7111a3cc2d0d68f2212ca"&&explorer.evidence_record==="docs/quality/EXPLORER-BUILD-52039927165.json"&&explorer.acceptance_scope==="bounded Core Explorer navigation, selection, panes and explicit empty-target copy UX; no destructive, runtime or release qualification","Explorer acceptance record");
    ck(xe?.commit===explorer.accepted_commit&&xe.run_id===52039927165&&xe.job_id===160906022078&&xe.conclusion==="success"&&xe.unit_tests?.tests===314&&xe.unit_tests.failures===0&&xe.unit_tests.errors===0&&xe.unit_tests.skipped===0&&xe.permissions===0&&xe.debug_signature_verified===true&&xe.device_runtime==="not_run"&&xe.release==="not_run"&&xe.dependency_adoption===false,"Explorer evidence");
  }
+ const professional=W.get("WP-06"),pe=d.professionalEvidence;
+ ck(W.get("WP-07").depends_on.includes("WP-04")&&W.get("WP-07").depends_on.includes("WP-05"),"Connect gate bypass");
+ if(professional.status==="accepted"){
+   ck(professional.acceptance_record==="docs/project/WP06-SOFTWARE-REVIEW.md"&&professional.accepted_commit==="be0a3180a5cf904b086ac96a0dc73c8a4cd52b96"&&professional.evidence_record==="docs/quality/PROFESSIONAL-BUILD-52044969519.json"&&professional.acceptance_scope==="bounded ZIP metadata/preview, draft save-copy, batch dry-run, current-folder duplicate and storage analysis; no destructive, runtime or release qualification","Professional Explorer acceptance record");
+   ck(pe?.commit===professional.accepted_commit&&pe.run_id===52044969519&&pe.job_id===160922287067&&pe.conclusion==="success"&&pe.unit_tests?.tests===387&&pe.unit_tests.failures===0&&pe.unit_tests.errors===0&&pe.unit_tests.skipped===0&&pe.permissions===0&&pe.debug_signature_verified===true&&pe.device_runtime==="not_run"&&pe.release==="not_run"&&pe.dependency_adoption===false,"Professional Explorer evidence");
+ }
+ if(W.get("WP-07").status==="in_progress")ck(W.get("WP-07").start_record==="docs/project/CONNECT-EXECUTION.md","Connect start record");
  for(const [id,w] of W){
    ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
    if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
@@ -90,7 +97,12 @@ function negative(d){
  ["wrong-explorer-evidence","Explorer evidence",x=>{x.explorerEvidence.commit="wrong"}],
  ["fabricated-explorer-device-pass","Explorer evidence",x=>{x.explorerEvidence.device_runtime="passed"}],
  ["unaccepted-explorer","unaccepted prerequisite WP-06",x=>{x.packages.packages.find(w=>w.id==="WP-05").status="in_progress"}],
- ["professional-explorer-gate-bypass","Professional Explorer gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-06").depends_on=["WP-04"]}]
+ ["professional-explorer-gate-bypass","Professional Explorer gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-06").depends_on=["WP-04"]}],
+ ["missing-professional-evidence","Professional Explorer acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-06").evidence_record}],
+ ["wrong-professional-evidence","Professional Explorer evidence",x=>{x.professionalEvidence.commit="wrong"}],
+ ["fabricated-professional-device-pass","Professional Explorer evidence",x=>{x.professionalEvidence.device_runtime="passed"}],
+ ["connect-gate-bypass","Connect gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-07").depends_on=["WP-05"]}],
+ ["connect-missing-start","Connect start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-07").start_record}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -105,7 +117,8 @@ const files={
   "topics": "docs/research/topics.json",
   "packages": "docs/project/work-packages.json",
   "safeCoreEvidence": "docs/quality/UNIVERSALFS-BUILD-52036312361.json",
-  "explorerEvidence": "docs/quality/EXPLORER-BUILD-52039927165.json"
+  "explorerEvidence": "docs/quality/EXPLORER-BUILD-52039927165.json",
+  "professionalEvidence": "docs/quality/PROFESSIONAL-BUILD-52044969519.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));
 console.log(JSON.stringify(validate(data)));

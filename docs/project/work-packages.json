@@ -1,5 +1,5 @@
 {
-  "revision": 10,
+  "revision": 11,
   "packages": [
     {
       "id": "WP-00",
@@ -86,21 +86,26 @@
       "id": "WP-06",
       "title": "Professional Explorer & DeepScan",
       "exit": "Archives, batch tools, preview/edit, exact duplicates, safe analysis/cleanup",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-05"
       ],
-      "start_record": "docs/project/PROFESSIONAL-EXPLORER-EXECUTION.md"
+      "start_record": "docs/project/PROFESSIONAL-EXPLORER-EXECUTION.md",
+      "acceptance_record": "docs/project/WP06-SOFTWARE-REVIEW.md",
+      "accepted_commit": "be0a3180a5cf904b086ac96a0dc73c8a4cd52b96",
+      "evidence_record": "docs/quality/PROFESSIONAL-BUILD-52044969519.json",
+      "acceptance_scope": "bounded ZIP metadata/preview, draft save-copy, batch dry-run, current-folder duplicate and storage analysis; no destructive, runtime or release qualification"
     },
     {
       "id": "WP-07",
       "title": "Connect",
       "exit": "Network adapters and discovery, transfer/server, authentication, interoperability",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-04",
         "WP-05"
-      ]
+      ],
+      "start_record": "docs/project/CONNECT-EXECUTION.md"
     },
     {
       "id": "WP-08",
