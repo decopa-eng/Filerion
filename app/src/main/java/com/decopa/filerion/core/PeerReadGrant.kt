@@ -1,0 +1,116 @@
+package com.decopa.filerion.core
+
+import java.security.MessageDigest
+import java.security.SecureRandom
+import java.util.UUID
+
+/**
+ * Unwired one-shot authorization for reading exactly one approved private snapshot.
+ * This is NOT peer authentication, proof of current content, or a network listener.
+ * A trusted future adapter must obtain the peer fingerprint from the authenticated
+ * channel, confirm the session/network is current, revalidate the approved snapshot,
+ * enforce read-only streaming, and stop in-flight work on revocation. No token may
+ * be logged, persisted, put in a URL, or sent over an unverified channel.
+ */
+internal class PeerReadGrant private constructor(
+    private val sessionId: UUID,
+    private val scope: Scope,
+    private val peer: ByteArray,
+    private var pendingToken: ByteArray?,
+    private val tokenHash: ByteArray,
+    private val nowNanos: () -> Long,
+    private val issuedAt: Long
+) : AutoCloseable {
+    companion object {
+        const val MAX_BYTES = 32L * 1024 * 1024
+        const val LIFETIME_NANOS = 120_000_000_000L
+        private const val MAX_FAILURES = 5
+        private const val SECRET_BYTES = 32
+        private val HEX_DIGEST = Regex("[0-9a-f]{64}")
+
+        fun issue(sessionId: UUID, scope: Scope, verifiedPeerFingerprint: ByteArray,
+                  nowNanos: () -> Long = System::nanoTime): PeerReadGrant? {
+            if (scope.bytes !in 0..MAX_BYTES || !HEX_DIGEST.matches(scope.sha256) ||
+                verifiedPeerFingerprint.size != SECRET_BYTES) return null
+            val issuedAt = nowNanos()
+            val token = ByteArray(SECRET_BYTES)
+            try {
+                SecureRandom().nextBytes(token)
+                return PeerReadGrant(sessionId, scope, verifiedPeerFingerprint.copyOf(),
+                    token, digest(token), nowNanos, issuedAt)
+            } catch (e: Exception) {
+                token.fill(0)
+                throw e
+            }
+        }
+
+        private fun digest(bytes: ByteArray): ByteArray =
+            MessageDigest.getInstance("SHA-256").digest(bytes)
+    }
+
+    /** Exact operation identity plus expected content. The adapter must revalidate it. */
+    internal data class Scope(val stageId: UUID, val bytes: Long, val sha256: String) {
+        override fun toString(): String = "PeerReadGrant.Scope(redacted)"
+    }
+
+    private var closed = false
+    private var failures = 0
+    private var lastElapsed = 0L
+
+    // All mutable state and redemption are synchronized. The monotonic difference
+    // remains meaningful across nanoTime's signed wrap for this short lifetime.
+    private fun live(): Boolean {
+        if (closed) return false
+        val elapsed = try { nowNanos() - issuedAt } catch (_: Exception) {
+            close()
+            return false
+        }
+        if (elapsed < lastElapsed || elapsed >= LIFETIME_NANOS) {
+            close()
+            return false
+        }
+        lastElapsed = elapsed
+        return true
+    }
+
+    /** Transfer ownership once; the caller must clear the returned buffer. */
+    @Synchronized fun takeToken(): ByteArray? {
+        if (!live()) return null
+        val token = pendingToken ?: return null
+        pendingToken = null
+        return token
+    }
+
+    /** One successful redemption only, for the exact read scope and peer.
+     * Caller supplies authenticated channel identity, not an untrusted request field.
+     * Input buffers remain caller-owned. A denial never extends the lifetime.
+     */
+    @Synchronized fun redeem(requestSessionId: UUID, requested: Scope,
+                             channelFingerprint: ByteArray, presentedToken: ByteArray): Boolean {
+        if (!live() || pendingToken != null) return false
+        val peerMatches = channelFingerprint.size == SECRET_BYTES &&
+            MessageDigest.isEqual(peer, channelFingerprint)
+        val tokenMatches = if (presentedToken.size != SECRET_BYTES) false else {
+            val candidate = digest(presentedToken)
+            try { MessageDigest.isEqual(tokenHash, candidate) }
+            finally { candidate.fill(0) }
+        }
+        if (requestSessionId != sessionId || requested != scope || !peerMatches || !tokenMatches) {
+            if (++failures >= MAX_FAILURES) close()
+            return false
+        }
+        close()
+        return true
+    }
+
+    /** Call on user stop, backgrounding, permission/network/session change. */
+    @Synchronized override fun close() {
+        closed = true
+        pendingToken?.fill(0)
+        pendingToken = null
+        tokenHash.fill(0)
+        peer.fill(0)
+    }
+
+    override fun toString(): String = "PeerReadGrant(redacted)"
+}
