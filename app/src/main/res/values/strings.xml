@@ -231,4 +231,5 @@
     <string name="peer_transfer_addresses">Available local IPv4 addresses (not device discovery)</string>
     <string name="peer_transfer_choose_address">Choose local address</string>
     <string name="peer_transfer_no_address">No eligible local IPv4 address. Connect to a local network and refresh.</string>
+    <string name="peer_transfer_stopped">Transfer stopped: approval expired, connection changed or cancellation was requested. A private recovery copy may remain.</string>
 </resources>

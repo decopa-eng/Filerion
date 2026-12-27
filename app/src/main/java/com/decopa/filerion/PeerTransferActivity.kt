@@ -74,7 +74,8 @@ internal class PeerTransferActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
-        if (!busy) render()
+        // Idle views are retained across app switches for manual card exchange.
+        // A paused active job is still cancelled and its Activity finishes.
     }
 
     private fun refresh() {
@@ -158,6 +159,7 @@ internal class PeerTransferActivity : Activity() {
                         throw IOException("Approval identity changed")
                     if (local !in expected.addresses || local !in PeerSocketOpening.availableLocalAddresses())
                         throw IOException("Selected local address unavailable")
+                    val link = PeerLocalLink(local)
                     val stager = AppCopyWorkspace.get(applicationContext)
                     work.check()
                     val prepared = if (receipt != null) {
@@ -173,11 +175,11 @@ internal class PeerTransferActivity : Activity() {
                         work.session.set(prepared)
                         work.check()
                         if (receipt != null) {
-                            prepared.executeConnect(InetSocketAddress(remote,port),local)
+                            prepared.executeConnect(InetSocketAddress(remote,port),local,link::stopped)
                             status = R.string.peer_transfer_sent
                         } else {
                             result = requireNotNull(prepared.executeAccept(
-                                InetSocketAddress(local,port),remote) {
+                                InetSocketAddress(local,port),remote,link::stopped) {
                                 runOnUiThread {
                                     if (active && job === work && !work.cancelled.get()) {
                                         notice = getString(R.string.peer_transfer_listening,port)
@@ -188,7 +190,7 @@ internal class PeerTransferActivity : Activity() {
                             status = R.string.connect_staged
                         }
                     }
-                } catch (_: StagedCopy.Cancelled) { status = R.string.connect_cancelled }
+                } catch (_: StagedCopy.Cancelled) { status = R.string.peer_transfer_stopped }
                 catch (_: Exception) { status = R.string.peer_transfer_failed }
                 finally { work.session.getAndSet(null)?.close() }
                 runOnUiThread {
@@ -348,8 +350,9 @@ internal class PeerTransferActivity : Activity() {
     }
 
     override fun onPause() {
-        active = false; screen = Any()
+        active = false
         dialog?.dismiss(); dialog = null
+        if (busy) screen = Any()
         job?.stop()
         // An idle public preview may survive a brief app switch for manual card
         // sharing. An active operation never continues in the background.

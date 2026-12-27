@@ -91,19 +91,30 @@ internal class PeerTransferSession private constructor(
         executeOwned { context, _ -> openSocket(context) }
 
     /** Explicit resolved local-network endpoint; no DNS or automatic retry. */
-    fun executeConnect(endpoint: InetSocketAddress, local: InetAddress? = null): PrivateStageReceipt? =
-        executeOwned { context, stopped -> PeerSocketOpening.connect(context,endpoint,local,stopped) }
+    fun executeConnect(endpoint: InetSocketAddress, local: InetAddress? = null,
+                       cancelled: () -> Boolean = { false }): PrivateStageReceipt? =
+        executeOwned(cancelled) { context, stopped -> PeerSocketOpening.connect(context,endpoint,local,stopped) }
 
     /** Explicit short-lived foreground listener. No wildcard or background service. */
     fun executeAccept(local: InetSocketAddress, expectedRemote: InetAddress,
+                      cancelled: () -> Boolean = { false },
                       onListening: (Int) -> Unit): PrivateStageReceipt? =
-        executeOwned { context, stopped -> PeerSocketOpening.accept(context,local,expectedRemote,stopped,onListening) }
+        executeOwned(cancelled) { context, stopped -> PeerSocketOpening.accept(context,local,expectedRemote,stopped,onListening) }
 
-    private fun executeOwned(openSocket: (SSLContext, () -> Boolean) -> SSLSocket): PrivateStageReceipt? {
+    private fun executeOwned(cancelled: () -> Boolean = { false },
+                             openSocket: (SSLContext, () -> Boolean) -> SSLSocket): PrivateStageReceipt? {
         if (!started.compareAndSet(false,true)) throw IOException("Peer session already used")
         var socket: SSLSocket? = null
         try {
-            fun stopped() = closed.get() || binding.isRevoked() || when (authority) {
+            // The external lifecycle/link callback must be thread-safe and
+            // nonblocking. Once cancelled (or failed) it cannot revive.
+            val aborted = AtomicBoolean(false)
+            fun externallyStopped(): Boolean {
+                if (aborted.get() || closed.get()) return true
+                if (try { cancelled() } catch (_: Exception) { true }) aborted.set(true)
+                return aborted.get() || closed.get()
+            }
+            fun stopped() = externallyStopped() || binding.isRevoked() || when (authority) {
                 is PeerReadGrant -> authority.transportCancelled()
                 is PeerReceiveConsent -> authority.transportCancelled()
                 else -> true
@@ -113,7 +124,7 @@ internal class PeerTransferSession private constructor(
             socket = connected
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             // Carrier owns the socket and closes the binding on every terminal path.
-            return exchange(connected, { closed.get() })
+            return exchange(connected, ::externallyStopped)
         } finally {
             try { socket?.close() } catch (_: Exception) {}
             close()

@@ -231,4 +231,5 @@
     <string name="peer_transfer_addresses">Kullanılabilir yerel IPv4 adresleri (cihaz keşfi değil)</string>
     <string name="peer_transfer_choose_address">Yerel adresi seç</string>
     <string name="peer_transfer_no_address">Uygun yerel IPv4 adresi yok. Yerel ağa bağlanıp yenileyin.</string>
+    <string name="peer_transfer_stopped">Aktarım durduruldu: onay süresi doldu, bağlantı değişti veya iptal istendi. Özel kurtarma kopyası kalabilir.</string>
 </resources>

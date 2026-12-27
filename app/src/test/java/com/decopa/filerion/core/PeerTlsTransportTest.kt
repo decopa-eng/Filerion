@@ -542,6 +542,14 @@ class PeerTlsTransportTest {
         try { failed.execute { throw IOException("Fixture connect failure") }; fail("Failure ignored") }
         catch (_: IOException) {}
         assertNotNull(store.bind()?.also { it.close() })
+        val stopped = PeerTransferSession.prepareSend(store,identity,m.serverPin,session,receipt,source)
+        try {
+            stopped.executeAccept(java.net.InetSocketAddress(loopback,0),loopback,{ true }) {
+                fail("Cancelled session opened listener")
+            }
+            fail("External cancellation ignored")
+        } catch (_: StagedCopy.Cancelled) {}
+        assertNotNull(store.bind()?.also { it.close() })
         val revoked = PeerTransferSession.prepareSend(store,identity,m.serverPin,session,receipt,source)
         assertTrue(store.forget(m.serverPin))
         try { revoked.execute { fail("Revoked approval opened socket"); error("unreachable") }; fail("Revoked approval accepted") }

@@ -129,7 +129,7 @@ internal class PeerPairingActivity : Activity() {
             setSingleLine(true)
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
             imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-            filters = arrayOf(InputFilter.LengthFilter(max))
+            filters = arrayOf(InputFilter.LengthFilter(max+1))
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
         }
         line(getString(R.string.peer_pairing_title))
@@ -198,12 +198,21 @@ internal class PeerPairingActivity : Activity() {
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })
     }
 
+    override fun onResume() {
+        super.onResume()
+        active.set(true)
+    }
+
     override fun onPause() {
         active.set(false)
         dialog?.dismiss()
         dialog = null
-        snapshot = null
-        finish()
+        // Idle pairing inputs and the public card remain available when the
+        // owner switches apps to copy text. Never resume a pending mutation.
+        if (busy) {
+            snapshot = null
+            finish()
+        }
         super.onPause()
     }
 }
