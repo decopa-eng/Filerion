@@ -8,7 +8,9 @@ import java.util.UUID
 internal enum class SmbNodeKind { DIRECTORY, FILE, OTHER }
 
 /** Observed session properties, supplied by a trusted adapter, not server
- * assertions alone. Required encryption covers both directions of all tree
+ * assertions alone. signingRequired denotes configured and negotiated signing
+ * policy, not a redundant signature on a session-mandatory AEAD frame.
+ * Required encryption covers both directions of all tree
  * and file operations; a negotiated capability or preference is insufficient.
  */
 internal data class SmbSessionSecurity(
@@ -58,7 +60,7 @@ internal interface SmbReadHandle : AutoCloseable {
  */
 internal interface SmbReadChannel : AutoCloseable {
     fun security(): SmbSessionSecurity
-    fun observe(path: String): SmbAttributes
+    fun observe(path: String,directory: Boolean): SmbAttributes
     fun list(path: String,visit: (String,SmbAttributes)->Unit)
     fun openRead(path: String): SmbReadHandle
 }
@@ -107,8 +109,8 @@ internal class SmbReadOnly(private val spec: SmbConnectionSpec,
         for(i in 0..parts.size) {
             check(cancelled)
             if(i>0) path=if(i==1) parts[0] else path+"\\"+parts[i-1]
-            val attrs=channel.observe(path)
             val kind=if(i==parts.size && !directory) SmbNodeKind.FILE else SmbNodeKind.DIRECTORY
+            val attrs=channel.observe(path,kind==SmbNodeKind.DIRECTORY)
             if(!attrs.valid() || attrs.kind!=kind || attrs.reparsePoint) reject()
             result=attrs
         }

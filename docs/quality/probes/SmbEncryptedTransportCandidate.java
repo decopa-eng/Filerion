@@ -38,7 +38,7 @@ final class SmbEncryptedTransportCandidate
         this(port,cancelled,new SmbReadScopeCandidate("Documents",""));
     }
     SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled,SmbReadScopeCandidate scope) {
-        if(port<1024 || port>65535) throw new IllegalArgumentException("Fixture port");
+        if((port!=445 && port<1024) || port>65535) throw new IllegalArgumentException("Fixture port");
         this.port=port;
         this.scope=java.util.Objects.requireNonNull(scope);
         this.cancelled=java.util.Objects.requireNonNull(cancelled);
@@ -122,6 +122,16 @@ final class SmbEncryptedTransportCandidate
         }
     }
 
+    boolean sealedSession(Session session) {
+        Channel owned=channel;
+        return owned!=null && session!=null && owned.isConnected() && owned.crypto!=null &&
+            session.getConnection()==owned.handlers.getReceiver() && gate.sealedFor(session.getSessionId());
+    }
+    void closeOwnedTransport() throws IOException {
+        Channel owned=channel;
+        if(owned!=null) owned.disconnect();
+    }
+
     static final class Gate {
         private boolean sealed,failed;
         private long sessionId;
@@ -131,6 +141,7 @@ final class SmbEncryptedTransportCandidate
         }
         synchronized void fail() { failed=true; }
         synchronized boolean failed() { return failed; }
+        synchronized boolean sealedFor(long id) { return sealed && !failed && sessionId==id; }
         synchronized boolean check(byte[] frame,boolean incoming) throws IOException {
             if(failed || !valid(frame,incoming)) { failed=true; throw denied(); }
             return sealed;

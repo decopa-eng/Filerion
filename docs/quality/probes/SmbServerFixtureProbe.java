@@ -30,8 +30,9 @@ public final class SmbServerFixtureProbe {
                 var connection=client.connect("127.0.0.1",1445)) {
                 System.out.println("SMB_SERVER_STAGE negotiated");
                 var auth=new AuthenticationContext(args[0],owned,"WORKGROUP");
-                var session=connection.authenticate(auth);
-                Arrays.fill(owned,'\0');
+                com.hierynomus.smbj.session.Session session;
+                try { session=connection.authenticate(auth); }
+                finally { Arrays.fill(owned,'\0'); Arrays.fill(auth.getPassword(),'\0'); }
                 System.out.println("SMB_SERVER_STAGE authentication_returned");
                 try(session) {
                     System.out.println(session.getSessionContext().isEncryptData()

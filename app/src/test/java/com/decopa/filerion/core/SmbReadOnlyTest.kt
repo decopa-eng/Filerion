@@ -32,11 +32,14 @@ class SmbReadOnlyTest {
             opens++
             return object: SmbReadChannel {
                 override fun security()=observedSecurity
-                override fun observe(path: String)=when(path) {
-                    "" -> directory
-                    "files" -> directory.copy(reparsePoint=reparse)
-                    "files\\payload.txt" -> file
-                    else -> throw IOException("Unexpected path")
+                override fun observe(path: String,directory: Boolean): SmbAttributes {
+                    assertEquals(path!="files\\payload.txt",directory)
+                    return when(path) {
+                        "" -> this@SmbReadOnlyTest.directory
+                        "files" -> this@SmbReadOnlyTest.directory.copy(reparsePoint=reparse)
+                        "files\\payload.txt" -> file
+                        else -> throw IOException("Unexpected path")
+                    }
                 }
                 override fun list(path: String,visit: (String,SmbAttributes)->Unit) {
                     assertEquals("files",path); lists++
@@ -90,6 +93,42 @@ class SmbReadOnlyTest {
         denied { client.list(emptyList()) }
         assertEquals(fixture.opens,fixture.closes)
     }
+    @Test fun browserRejectsStaleRowsAndLateCancellationDoesNotPublishReceipt() {
+        val fixture=Fixture()
+        val stager=PrivateCopyStager(temp.newFolder().toPath())
+        val browser=SmbBrowserSession(SmbReadOnly(spec,fixture,stager))
+        val initial=requireNotNull(browser.refresh())
+        assertNull(browser.refresh())
+        assertTrue(initial.run())
+        assertFalse(initial.run())
+        assertEquals(SmbBrowserSession.Status.LISTED,browser.finish(initial)?.status)
+        val old=requireNotNull(browser.current)
+        val next=requireNotNull(browser.refresh())
+        assertNull(browser.stage(old,old.entries.single()))
+        assertTrue(next.run())
+        assertEquals(SmbBrowserSession.Status.LISTED,browser.finish(next)?.status)
+        val current=requireNotNull(browser.current)
+        assertNull(browser.stage(old,old.entries.single()))
+        assertNull(browser.enter(current,current.entries.single()))
+        val work=requireNotNull(browser.stage(current,current.entries.single()))
+        assertNull(browser.current)
+        assertTrue(work.run())
+        assertTrue(browser.cancel())
+        val result=requireNotNull(browser.finish(work))
+        assertEquals(SmbBrowserSession.Status.CANCELLED,result.status)
+        assertNull(result.receipt)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(requireNotNull(result.operationId))?.progress?.phase)
+        val abandoned=requireNotNull(browser.refresh())
+        assertEquals(SmbBrowserSession.Status.CANCELLED,browser.abandon(abandoned)?.status)
+        assertFalse(abandoned.run())
+        val closing=requireNotNull(browser.refresh())
+        val opened=fixture.opens
+        browser.close()
+        assertTrue(closing.run())
+        assertEquals(opened,fixture.opens)
+        assertNull(browser.finish(closing))
+    }
+
     @Test fun exactListedFileRequiresUnchangedOwnedHandleAndSuccessfulClose() {
         val fixture=Fixture()
         val stager=PrivateCopyStager(temp.newFolder().toPath())

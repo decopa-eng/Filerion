@@ -489,3 +489,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Interrupted actual SMB3 fixture evidence](quality/SMB-SERVER-52146910237-FAILURE.json)
 - [Actual SMB fixture namespace failure](quality/SMB-SERVER-52147279063-FAILURE.json)
 - [SMB real negotiation and session admission failure](quality/SMB-SERVER-52147844088-FAILURE.json)
+- [Successful encrypted real SMB3 server fixture](quality/SMB-SERVER-52148429684.json)
+- [Successful SMB transport regression](quality/SMB-TRANSPORT-GATE-52148429431.json)
+- [SMB browser coordinator](../app/src/main/java/com/decopa/filerion/core/SmbBrowserSession.kt)
+- [SMB loopback Android bridge](../docs/quality/probes/SmbLoopbackTransport.kt)
