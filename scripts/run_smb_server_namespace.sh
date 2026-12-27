@@ -8,17 +8,21 @@ account=$2
 java=$3
 cp=$4
 host_net=$5
-stage=namespace
+stage=namespace_arguments
 trap 'printf "SMB_SERVER_STAGE failed_%s\n" "$stage"' ERR
 [[ "$base" =~ ^/tmp/filerion-smb-server-[A-Za-z0-9_]+$ ]]
 [[ "$account" =~ ^[a-z_][a-z0-9_-]{0,31}$ ]]
+stage=namespace_account
 test "$(id -u)" = 0
 test "$account" != root
 test "$(id -u "$account")" != 0
-test "$" = 1
+stage=namespace_pid
+test "$$" = 1
 test "$(cat /proc/1/comm)" = bash
+stage=namespace_network
 test "$(readlink /proc/self/ns/net)" != "$host_net"
 # Only loopback exists. No network interfaces or default route are added.
+stage=namespace_interfaces
 test "$(ip -o link show | wc -l)" -eq 1
 ip link set lo up
 test -z "$(ip route show)"
@@ -43,7 +47,7 @@ printf '%s\n%s\n' "$password" "$password" |
 testparm -s "$serverdir/smb.conf" >/dev/null 2>&1
 echo "SMB_SERVER_STAGE private_passdb"
 stage=listener
-smbd --foreground --no-process-group --configfile="$serverdir/smb.conf" \
+setsid smbd --foreground --no-process-group --configfile="$serverdir/smb.conf" \
   >"$serverdir/daemon.log" 2>&1 &
 server=$!
 for attempt in {1..40}; do

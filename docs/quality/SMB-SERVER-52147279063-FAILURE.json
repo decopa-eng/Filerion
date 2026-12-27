@@ -1,0 +1,18 @@
+{
+  "run_id": 52147279063,
+  "job_id": 161249761797,
+  "commit": "d217fcd885e0e4377766974e1c7fa24b53a99bd1",
+  "conclusion": "failure",
+  "samba_version": "4.19.5-Ubuntu",
+  "distro_install": "passed",
+  "system_service_start": "denied_by_policy",
+  "candidate_compile": "passed",
+  "last_stage": "failed_namespace",
+  "source_finding": "test \"$\" = 1 instead of test \"$$\" = 1",
+  "correction": "restore literal PID guard; separate stage diagnostics and daemon session",
+  "actual_smb_session": "not_verified",
+  "fixture_checks_passed": 0,
+  "planning_run": 52147279034,
+  "planning_conclusion": "success",
+  "dependency_adoption": false
+}
