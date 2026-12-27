@@ -374,3 +374,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [481-test Connect evidence](quality/CONNECT-BUILD-52055268939.json)
 - [Remote session coordinator](../app/src/main/java/com/decopa/filerion/core/DavSession.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt)
+
+- [491-test session coordinator evidence](quality/CONNECT-BUILD-52056143724.json)
+- [Platform WebDAV TLS transport](../app/src/main/java/com/decopa/filerion/core/PlatformDavTransport.kt) and [loopback TLS tests](../app/src/test/java/com/decopa/filerion/core/PlatformDavTransportTest.kt)
