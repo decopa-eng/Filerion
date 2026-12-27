@@ -183,3 +183,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Stage evidence tests](../app/src/test/java/com/decopa/filerion/core/StageEvidenceTest.kt) — versioned evidence, historical read-only revalidation and negative cases.
 
 - [WP-04 97-test evidence](quality/UNIVERSALFS-BUILD-52030148791.json) — exact Android build, lint and host tests.
+
+- [Verified private-stage discard tests](../app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt) — explicit receipt, tombstone, revalidation and restart.

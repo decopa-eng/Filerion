@@ -9,15 +9,19 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
+import java.nio.file.attribute.BasicFileAttributes
 import java.util.UUID
 
 data class PrivateStageReceipt(val operationId: UUID, val evidence: StagedCopyEvidence)
+
+enum class StageDiscardResult { REMOVED, ALREADY_ABSENT }
 
 /**
  * Single-owner staging inside a dedicated, trusted app-private directory.
  * Never pass a user-selected directory. Call off the UI thread; do not share
  * the directory with other instances/processes or callbacks that modify it.
- * No publish/delete API: a failed or interrupted stage is retained for review.
+ * No publication or user-file deletion API. Only explicitly discarded, evidence-matched
+ * private stages may be removed; unknown and incomplete files remain for review.
  * Each operation is admitted against the retained workspace's logical byte and entry bounds.
  */
 class PrivateCopyStager(private val directory: Path,
@@ -115,17 +119,62 @@ class PrivateCopyStager(private val directory: Path,
             if (current.progress.phase != CopyPhase.VERIFIED || evidence.bytes > workspaceBytes) {
                 throw IOException("Stage is not eligible for revalidation")
             }
-            val path = stagePath(id)
-            val verified = StagedCopy.revalidate({
-                val attrs = Files.readAttributes(path, java.nio.file.attribute.BasicFileAttributes::class.java,
-                    LinkOption.NOFOLLOW_LINKS)
-                if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
-                Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-            }, evidence, cancelled)
-            return PrivateStageReceipt(id, verified)
+            return PrivateStageReceipt(id, verifyRetained(id, evidence, cancelled))
         } finally {
             staging = false
         }
+    }
+
+    /**
+     * Explicitly discard a verified private stage, never a user file.
+     * The caller must authorize this exact operation/receipt on each call.
+     * Record cancellation before unlinking, so a failed journal write cannot remove
+     * the stage. A retry must recheck the receipt and bytes; absent means observed
+     * absence, not proof of deletion or power-loss durability. Keep the checkpoint
+     * as a tombstone to prevent reuse. Unknown, partial and uncertain-publication
+     * records are ineligible. Caller-provided exact receipt bounds the read even
+     * if the workspace quota has subsequently been lowered.
+     */
+    @Synchronized
+    fun discardVerified(receipt: PrivateStageReceipt,
+                        cancelled: () -> Boolean = { false }): StageDiscardResult {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.evidence != receipt.evidence) throw IOException("Discard receipt mismatch")
+            val verified = current.progress.phase == CopyPhase.VERIFIED && current.revision == 2L
+            val previouslyCancelled = current.progress.phase == CopyPhase.CANCELLED && current.revision == 3L
+            if (!verified && !previouslyCancelled) throw IOException("Stage not eligible for discard")
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            val path = stagePath(id)
+            if (Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) {
+                if (previouslyCancelled) return StageDiscardResult.ALREADY_ABSENT
+                throw IOException("Verified stage is missing")
+            }
+            verifyRetained(id, receipt.evidence, cancelled)
+            if (verified && checkpoints.advance(id, current.revision, CopyEvent.CANCEL) == null) {
+                throw IOException("Discard checkpoint rejected")
+            }
+            // No caller callbacks after the verified read and cancellation checkpoint.
+            // The dedicated workspace must remain single-owner for this path to be safe.
+            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            Files.delete(path)
+            return StageDiscardResult.REMOVED
+        } finally {
+            staging = false
+        }
+    }
+
+    private fun verifyRetained(id: UUID, evidence: StagedCopyEvidence,
+                               cancelled: () -> Boolean): StagedCopyEvidence {
+        val path = stagePath(id)
+        return StagedCopy.revalidate({
+            val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+            if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
+            Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
+        }, evidence, cancelled)
     }
 
     private fun createStage(path: Path): OutputStream {
