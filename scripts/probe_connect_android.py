@@ -49,6 +49,20 @@ def manifest_summary(root, guarded):
     return {"permissions":permissions,"components":components,"application":app.get(A+"name"),
             "cleartext":app.get(A+"usesCleartextTraffic")}
 
+def assert_graph(expected, actual, allow_startup_edge=False):
+    def artifacts(g):
+        return {artifact_key(a):content_identity(a) for a in g["artifacts"]}
+    def edges(g):
+        return sorted(json.dumps(e,sort_keys=True) for e in g["edges"])
+    desired=list(expected["edges"])
+    if allow_startup_edge:
+        desired.append({"from":"project::app","to":"androidx.startup:startup-runtime:1.2.0",
+                        "requested":"androidx.startup:startup-runtime:1.2.0","constraint":False})
+    if (set(actual["nodes"])!=set(expected["nodes"]) or
+            edges(actual)!=edges({"edges":desired}) or artifacts(actual)!=artifacts(expected)):
+        raise ValueError("Candidate graph drift")
+
+
 def self_test():
     raw=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><uses-permission android:name="android.permission.INTERNET"/><application><activity android:name=".MainActivity"/><provider android:name="{PROVIDER}" android:exported="false" android:authorities="{PKG}.androidx-startup"><meta-data android:name="{INITIALIZER}" android:value="androidx.startup"/></provider></application></manifest>'
     guarded=f'<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{PKG}"><application android:name=".ConnectProbeApplication" android:usesCleartextTraffic="false"><activity android:name=".MainActivity"/></application></manifest>'
@@ -65,7 +79,24 @@ def self_test():
     reject(guarded.replace('usesCleartextTraffic="false"','usesCleartextTraffic="true"'),True)
     reject(guarded.replace("<application",'<uses-permission android:name="android.permission.INTERNET"/><application'),True)
     reject(guarded.replace("</application>",'<service android:name=".Unexpected"/></application>'),True)
-    print("CONNECT_ANDROID_FIXTURES 7/7 passed",flush=True)
+    graph=json.loads((ROOT/"docs/quality/CONNECT-GRAPH-52050386951.json").read_text())
+    expected=validate(next(g for g in graph["graphs"] if g["scope"]=="candidate"))
+    assert_graph(expected,expected)
+    edge={"from":"project::app","to":"androidx.startup:startup-runtime:1.2.0",
+          "requested":"androidx.startup:startup-runtime:1.2.0","constraint":False}
+    explicit={**expected,"edges":expected["edges"]+[edge]}
+    assert_graph(expected,explicit,True)
+    def reject_graph(actual,flag):
+        try:
+            assert_graph(expected,actual,flag)
+        except ValueError:
+            return
+        raise AssertionError("Expected graph rejection")
+    reject_graph(explicit,False)
+    reject_graph(expected,True)
+    reject_graph({**explicit,"artifacts":[{**explicit["artifacts"][0],"sha256":"0"*64}]+
+                 explicit["artifacts"][1:]},True)
+    print("CONNECT_ANDROID_FIXTURES 12/12 passed",flush=True)
 
 def main():
     self_test()
@@ -106,22 +137,20 @@ def main():
         subprocess.run(["unzip","-q",str(dist),"-d",str(work)],check=True,timeout=60)
         cmd=[str(work/"gradle-9.5.1/bin/gradle"),"--no-daemon","--no-configuration-cache","--console=plain",
              "--project-dir",str(proj)]
-        proc=subprocess.run(cmd+[":app:connectGraphProbe"],env=env,stdin=subprocess.DEVNULL,
-                            capture_output=True,text=True,timeout=300)
-        if proc.returncode:
-            print(proc.stdout[-12000:],proc.stderr[-12000:],flush=True)
-            raise ValueError("Candidate graph resolution")
-        lines=[x for x in proc.stdout.splitlines() if x.startswith("CONNECT_GRAPH ")]
-        if len(lines)!=1:
-            raise ValueError("Graph output")
-        actual=validate(json.loads(lines[0].split(" ",1)[1]))
-        def artifacts(g):
-            return {artifact_key(a):content_identity(a) for a in g["artifacts"]}
-        def edges(g):
-            return sorted(json.dumps(e,sort_keys=True) for e in g["edges"])
-        if set(actual["nodes"])!=set(expected["nodes"]) or edges(actual)!=edges(expected) or artifacts(actual)!=artifacts(expected):
-            raise ValueError("Candidate graph drift")
-        print("CONNECT_ANDROID_GRAPH_MATCH "+json.dumps({"nodes":len(actual["nodes"]),"artifacts":len(actual["artifacts"])}),flush=True)
+        def check_graph(label, allow_startup_edge=False):
+            proc=subprocess.run(cmd+[":app:connectGraphProbe"],env=env,stdin=subprocess.DEVNULL,
+                                capture_output=True,text=True,timeout=300)
+            if proc.returncode:
+                print(proc.stdout[-12000:],proc.stderr[-12000:],flush=True)
+                raise ValueError("Candidate graph resolution")
+            lines=[x for x in proc.stdout.splitlines() if x.startswith("CONNECT_GRAPH ")]
+            if len(lines)!=1:
+                raise ValueError("Graph output")
+            actual=validate(json.loads(lines[0].split(" ",1)[1]))
+            assert_graph(expected,actual,allow_startup_edge)
+            print("CONNECT_ANDROID_GRAPH_MATCH "+json.dumps({"scope":label,"nodes":len(actual["nodes"]),
+                  "artifacts":len(actual["artifacts"]),"edges":len(actual["edges"])}),flush=True)
+        check_graph("raw")
         def run(task):
             subprocess.run(cmd+[task],env=env,stdin=subprocess.DEVNULL,check=True,timeout=300)
         def inspect(label,guarded):
@@ -168,6 +197,11 @@ def main():
             'class ConnectProbeApplication : Application() {\n'
             '    override fun onCreate() { super.onCreate(); OkHttp.initialize(applicationContext) }\n}\n')
         shutil.copy2(ROOT/"docs/quality/probes/OkHttpDavProbe.kt",src/"core/OkHttpDavProbe.kt")
+        # The manifest directly names the removal target. Make its existing runtime
+        # artifact visible on the compile classpath; no new runtime artifact allowed.
+        with build.open("a") as stream:
+            stream.write('\ndependencies { add("implementation", "androidx.startup:startup-runtime:1.2.0") }\n')
+        check_graph("guarded",True)
         guarded=inspect("guarded_candidate",True)
         run(":app:lintDebug")
     if license_fingerprint(sdk)!=before:

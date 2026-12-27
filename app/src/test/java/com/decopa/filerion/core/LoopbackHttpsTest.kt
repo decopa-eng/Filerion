@@ -31,7 +31,7 @@ class LoopbackHttpsTest {
         val folder = temp.newFolder().toPath()
         val store = folder.resolve("fixture.p12")
         val log = folder.resolve("keytool.log")
-        val exe = if (System.getProperty("os.name").startsWith("Windows", true)) "keytool.exe" else "keytool"
+        val exe = if (System.getProperty("os.name")?.startsWith("Windows", true) == true) "keytool.exe" else "keytool"
         val keytool = Path.of(System.getProperty("java.home"),"bin",exe).toString()
         val password = "fixture-only"
         val san = if (wrongHost) "dns:wrong.invalid" else "ip:127.0.0.1"

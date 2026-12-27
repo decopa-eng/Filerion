@@ -354,3 +354,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Host functional evidence](quality/CONNECT-FUNCTIONAL-52050905347.json)
 - [Candidate source origin evidence](quality/CONNECT-SOURCE-ORIGIN-20261227.json)
 - [Temporary Android packaging probe](../scripts/probe_connect_android.py)
+
+- [Android candidate packaging partial evidence and lint failure](quality/CONNECT-ANDROID-52051704392-FAILURE.json)

@@ -1,0 +1,68 @@
+{
+  "run_id": 52051704392,
+  "job_id": 160944044647,
+  "commit": "79053177d3b5b98dbb54bac2b5183363efd029df",
+  "conclusion": "failure",
+  "fixtures": {
+    "passed": 7,
+    "total": 7
+  },
+  "graph": {
+    "nodes": 11,
+    "artifacts": 7,
+    "matched": true
+  },
+  "packages": [
+    {
+      "scope": "raw_candidate",
+      "manifest": {
+        "permissions": [
+          "android.permission.INTERNET"
+        ],
+        "components": [
+          [
+            "activity",
+            "com.decopa.filerion.MainActivity"
+          ],
+          [
+            "provider",
+            "androidx.startup.InitializationProvider"
+          ]
+        ],
+        "application": null,
+        "cleartext": null
+      },
+      "apk_bytes": 4873879,
+      "apk_sha256": "70d249e7287e66a2d2da84cf66247ddd7ffec87101a458f53ec59e61bde64131",
+      "debug_signature_verified": true
+    },
+    {
+      "scope": "guarded_candidate",
+      "manifest": {
+        "permissions": [],
+        "components": [
+          [
+            "activity",
+            "com.decopa.filerion.MainActivity"
+          ]
+        ],
+        "application": "com.decopa.filerion.ConnectProbeApplication",
+        "cleartext": "false"
+      },
+      "apk_bytes": 5197914,
+      "apk_sha256": "a9d9adfa8100d7403ea231213e80d7b0b004d092d8276cc23ea35a67b7046148",
+      "debug_signature_verified": true
+    }
+  ],
+  "lint": {
+    "conclusion": "failure",
+    "issue": "MissingClass",
+    "target": "androidx.startup.InitializationProvider",
+    "location": "temporary app/src/main/AndroidManifest.xml:12"
+  },
+  "cause_status": "Hypothesis: direct manifest class reference is not visible to lint on compile classpath; awaiting correction validation",
+  "planning_run": 52051704410,
+  "planning_conclusion": "success",
+  "dependency_adoption": false,
+  "device_runtime": "not_run"
+}
