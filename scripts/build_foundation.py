@@ -13,6 +13,8 @@ from probe_toolchain import fetch, verify_sha
 from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
+# Update atomically whenever adding or removing production unit tests.
+EXPECTED_UNIT_TESTS = 532
 
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
@@ -52,8 +54,16 @@ def main():
                 totals={k:0 for k in ("tests","failures","errors","skipped")}
                 for file in results:
                     root=ET.parse(file).getroot()
-                    for k in totals: totals[k]+=int(root.attrib.get(k,"0"))
-                if totals["tests"]!=517 or any(totals[k] for k in ("failures","errors","skipped")):
+                    if root.tag != "testsuite":
+                        raise ValueError("Unexpected JUnit report root")
+                    for k in totals:
+                        value = int(root.attrib[k])
+                        if value < 0:
+                            raise ValueError("Negative JUnit result count")
+                        totals[k] += value
+                print("FOUNDATION_UNIT_TEST_OBSERVED "+json.dumps({
+                    "expected":EXPECTED_UNIT_TESTS, "reports":len(results), **totals}),flush=True)
+                if not results or totals["tests"]!=EXPECTED_UNIT_TESTS or any(totals[k] for k in ("failures","errors","skipped")):
                     raise ValueError("Missing or failing Foundation tests")
                 print("FOUNDATION_UNIT_TESTS "+json.dumps(totals),flush=True)
         apks=list((proj/"app/build/outputs/apk/debug").glob("*.apk"))

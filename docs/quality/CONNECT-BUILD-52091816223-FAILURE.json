@@ -1,0 +1,18 @@
+{
+  "run_id": 52091816223,
+  "job_id": 161072861314,
+  "commit": "06dd7d10318369127978a7370b36bcf5537659fe",
+  "conclusion": "failure",
+  "assemble_debug": "success",
+  "gradle_test_task": "success",
+  "unit_test_totals": "not_emitted",
+  "lint": "not_run",
+  "signature": "not_run",
+  "failure": "ValueError: Missing or failing Foundation tests",
+  "source_diagnosis": "Exact count guard still requires 517 after three new tests; actual observed totals unavailable.",
+  "correction": "Update current source expected count to 532; log observed totals before strict validation.",
+  "device_runtime": "not_run",
+  "dependency_adoption": false,
+  "planning_run": 52091816186,
+  "planning_conclusion": "success"
+}

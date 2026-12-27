@@ -390,3 +390,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Corrected 20-fixture Android candidate evidence](quality/CONNECT-ANDROID-52091205448.json)
 - [Scoped one-shot peer read grant](../app/src/main/java/com/decopa/filerion/core/PeerReadGrant.kt) and [host regressions](../app/src/test/java/com/decopa/filerion/core/PeerReadGrantTest.kt)
 - [Connect progress/dialog CI evidence](quality/CONNECT-BUILD-52091577669.json)
+- [Stale CI count guard failure and correction](quality/CONNECT-BUILD-52091816223-FAILURE.json)
