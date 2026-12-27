@@ -65,7 +65,7 @@ class PlatformDavTransportTest {
                         check(fields["content-type"] == "application/xml; charset=UTF-8")
                         val size = requireNotNull(fields["content-length"]).toInt()
                         val actual = input.readNBytes(size)
-                        check(actual.size == size && actual.contentEquals(expectedBody))
+                        check(actual.size == size && expectedBody != null && actual.contentEquals(expectedBody))
                     } else {
                         check("depth" !in fields && "content-length" !in fields)
                     }

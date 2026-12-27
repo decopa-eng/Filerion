@@ -21,8 +21,8 @@ import javax.net.ssl.SSLSocketFactory
  * global TLS changes, mutation verbs or connection reuse. Inject a fixture socket
  * factory only in host tests; production must use the default platform factory.
  *
- * Bounds application-visible headers/body and each blocking socket operation.
- * DNS resolution occurs before Socket.connect timeout applies and is not strictly bounded.
+ * Bounds application-visible headers/body, connect time and read waits. DNS resolution
+ * and socket writes are not strictly bounded by this API.
  */
 internal class PlatformDavTransport(
     private val socketFactory: SSLSocketFactory =
@@ -251,7 +251,7 @@ internal class PlatformDavTransport(
             if (status !in 200..299) reject()
             val responseHeaders = LinkedHashMap<String,String>()
             while (true) {
-                val line = readLine(input,check,MAX_LINE_BYTES,budget)
+                val line = readLine(input,::check,MAX_LINE_BYTES,budget)
                 if (line.isEmpty()) break
                 if (++budget.fields > MAX_HEADER_FIELDS) reject()
                 val colon = line.indexOf(':')
