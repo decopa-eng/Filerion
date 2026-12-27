@@ -493,3 +493,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Successful SMB transport regression](quality/SMB-TRANSPORT-GATE-52148429431.json)
 - [SMB browser coordinator](../app/src/main/java/com/decopa/filerion/core/SmbBrowserSession.kt)
 - [SMB loopback Android bridge](../docs/quality/probes/SmbLoopbackTransport.kt)
+- [621-test SMB browser build](quality/CONNECT-BUILD-52149487347.json)
+- [SMB real server regression](quality/SMB-SERVER-52149487365.json)
+- [SMB gate regression](quality/SMB-TRANSPORT-GATE-52149487353.json)
+- [SMB Android compilation](quality/SMB-ANDROID-COMPILE-52149487309.json)
+- [SMB effective graph and license review](../scripts/probe_smb_graph_license.py)
