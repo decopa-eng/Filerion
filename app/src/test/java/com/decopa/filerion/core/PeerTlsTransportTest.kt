@@ -294,6 +294,87 @@ class PeerTlsTransportTest {
         } finally { consent.close(); pool.shutdownNow() }
     }
 
+    @Test fun processCapacityRejectsThirdExchangeAndRecoversAfterCleanup() {
+        val m = material
+        val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        val pool = Executors.newFixedThreadPool(4) { task ->
+            Thread(task,"peer-capacity-fixture").apply { isDaemon = true }
+        }
+        val ready = CountDownLatch(2)
+        val stop = AtomicBoolean(false)
+        val consents = List(2) {
+            requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        }
+        val sockets = mutableListOf<SSLSocket>()
+        try {
+            listener().use { first ->
+                listener().use { second ->
+                    val observers = listOf(first,second).map { listener ->
+                        pool.submit {
+                            (listener.accept() as SSLSocket).use { socket ->
+                                socket.needClientAuth=true
+                                socket.soTimeout=10_000
+                                socket.startHandshake()
+                                ready.countDown()
+                                try { socket.inputStream.read() } catch (_: IOException) {}
+                            }
+                        }
+                    }
+                    val receivers = listOf(first,second).mapIndexed { i,listener ->
+                        val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                        sockets.add(socket)
+                        val target = workspace()
+                        pool.submit<PrivateStageReceipt> {
+                            PeerTlsTransport.receive(socket,m.serverPin,consents[i],target,stop::get)
+                        }
+                    }
+                    assertTrue(ready.await(10,TimeUnit.SECONDS))
+                    listener().use { third ->
+                        val socket = m.client.socketFactory.createSocket(loopback,third.localPort) as SSLSocket
+                        sockets.add(socket)
+                        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+                        try {
+                            PeerTlsTransport.receive(socket,m.serverPin,consent,workspace())
+                            fail("Expected capacity rejection")
+                        } catch (e: IOException) {
+                            assertEquals("Peer TLS capacity exhausted",e.message)
+                        } finally { consent.close() }
+                        assertTrue(socket.isClosed)
+                    }
+                    stop.set(true)
+                    for (receiver in receivers) rejected(receiver)
+                    for (observer in observers) observer.get(5,TimeUnit.SECONDS)
+                    assertTrue(sockets.all { it.isClosed })
+                }
+            }
+            // Both slots must be available for another authenticated exchange.
+            val source = workspace()
+            val target = workspace()
+            val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(ByteArray(0)) },0,0)
+            val next = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
+            val grant = requireNotNull(PeerReadGrant.issue(session,next,m.serverPin))
+            val consent = requireNotNull(PeerReceiveConsent.approve(session,next,m.clientPin))
+            val token = requireNotNull(grant.takeToken())
+            try {
+                listener().use { listener ->
+                    val receiver = pool.submit<PrivateStageReceipt> {
+                        PeerTlsTransport.receive(listener.accept() as SSLSocket,m.clientPin,consent,target)
+                    }
+                    val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                    sockets.add(socket)
+                    PeerTlsTransport.send(socket,m.serverPin,session,receipt,grant,token,source)
+                    assertEquals(receipt.evidence,receiver.get(15,TimeUnit.SECONDS).evidence)
+                }
+            } finally { grant.close(); consent.close(); token.fill(0) }
+        } finally {
+            stop.set(true)
+            for (consent in consents) consent.close()
+            for (socket in sockets) try { socket.close() } catch (_: IOException) {}
+            pool.shutdownNow()
+        }
+    }
+
     @Test fun cancellationClosesSocketWhileWaitingForPeerFrame() {
         val m = material
         val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,

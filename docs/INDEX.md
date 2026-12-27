@@ -405,3 +405,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Dedicated peer TLS context](../app/src/main/java/com/decopa/filerion/core/PeerTlsContext.kt)
 - [574-test peer TLS carrier CI evidence](quality/CONNECT-BUILD-52094541960.json)
 - [578-test compile failure and correction](quality/CONNECT-BUILD-52095035373-FAILURE.json)
+- [Earlier 580-test compilation failure](quality/CONNECT-BUILD-52095329819-FAILURE.json)

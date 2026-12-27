@@ -4,6 +4,7 @@ import java.io.IOException
 import java.security.MessageDigest
 import java.security.cert.X509Certificate
 import java.util.UUID
+import java.util.concurrent.Semaphore
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.net.ssl.SSLSocket
 
@@ -24,6 +25,8 @@ internal object PeerTlsTransport {
     private const val READ_TIMEOUT_MS = 15_000
     private const val WATCH_INTERVAL_MS = 50L
     private const val JOIN_MS = 1_000L
+    // Process-wide, no queue: at most two active connections/watchdogs.
+    private val slots = Semaphore(2)
 
     fun send(socket: SSLSocket, expectedPeer: ByteArray, session: UUID,
              receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
@@ -51,13 +54,17 @@ internal object PeerTlsTransport {
     private fun <T> run(socket: SSLSocket, expectedPeer: ByteArray,
                         cancelled: () -> Boolean,
                         exchange: (ByteArray, () -> Boolean) -> T): T {
-        val pin = expectedPeer.copyOf()
+        if (!slots.tryAcquire()) {
+            try { socket.close() } catch (_: Exception) {}
+            throw IOException("Peer TLS capacity exhausted")
+        }
         val done = AtomicBoolean(false)
         val aborted = AtomicBoolean(false)
         val owner = Thread.currentThread()
         val started = System.nanoTime()
         var watchdog: Thread? = null
         var actual: ByteArray? = null
+        var pin: ByteArray? = null
         fun stopped(): Boolean {
             if (aborted.get()) return true
             val stop = owner.isInterrupted ||
@@ -70,9 +77,11 @@ internal object PeerTlsTransport {
         fun closeSocket() { try { socket.close() } catch (_: Exception) {} }
         try {
             check()
-            if (pin.size != 32 || !socket.isConnected || socket.isClosed ||
+            if (expectedPeer.size != 32 || !socket.isConnected || socket.isClosed ||
                 "TLSv1.3" !in socket.supportedProtocols)
                 throw IOException("Peer TLS admission rejected")
+            val expected = expectedPeer.copyOf()
+            pin = expected
             socket.enabledProtocols = arrayOf("TLSv1.3")
             socket.soTimeout = READ_TIMEOUT_MS
             socket.setSoLinger(false,0)
@@ -102,7 +111,7 @@ internal object PeerTlsTransport {
             cert.checkValidity()
             val fingerprint = MessageDigest.getInstance("SHA-256").digest(cert.encoded)
             actual = fingerprint
-            if (!MessageDigest.isEqual(pin,fingerprint))
+            if (!MessageDigest.isEqual(expected,fingerprint))
                 throw IOException("Peer TLS identity rejected")
             check()
             val result = exchange(fingerprint,::stopped)
@@ -117,7 +126,10 @@ internal object PeerTlsTransport {
             closeSocket()
             try { watchdog?.join(JOIN_MS) } catch (_: InterruptedException) { owner.interrupt() }
             actual?.fill(0)
-            pin.fill(0)
+            pin?.fill(0)
+            // If the provider cannot stop its watchdog or close its socket,
+            // keep this admission spent rather than permitting unbounded workers.
+            if (watchdog?.isAlive != true && socket.isClosed) slots.release()
         }
     }
 }

@@ -1,0 +1,10 @@
+{
+  "run_id": 52095329819,
+  "job_id": 161083837810,
+  "commit": "019dd4074d204ce70f9c650366094b6a8325f54f",
+  "conclusion": "failure",
+  "unit_tests": "not_run",
+  "failure": "PeerTlsTransportTest.kt:138:40 Argument type mismatch: actual type is Int, but Char was expected.",
+  "correction_commit": "11d696a8d94f3e04e62aa30098b9faad1d4265f9",
+  "device_runtime": "not_run"
+}
