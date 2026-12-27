@@ -69,7 +69,30 @@ class PrivateCopyStager(private val directory: Path,
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
-            return stageOwned(id, maxBytes, expectedBytes, cancelled, progress, withSource)
+            return stageOwned(id, maxBytes, expectedBytes, cancelled, progress, withSource, null)
+        } finally {
+            staging = false
+        }
+    }
+
+    /**
+     * Receive a peer snapshot into a fresh private operation. The expected digest
+     * and length must come from an independently approved transfer manifest over
+     * an authenticated channel, not from the body being copied. The trusted source
+     * adapter must finish transport checks and closure before returning.
+     * No external publication or overwrite is granted.
+     */
+    @Synchronized
+    internal fun stagePeerSnapshot(id: UUID, approved: StagedCopyEvidence,
+                                   cancelled: () -> Boolean = { false },
+                                   progress: (TransferProgress) -> Unit = {},
+                                   withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        if (approved.bytes > PeerReadGrant.MAX_BYTES) throw IOException("Peer snapshot exceeds budget")
+        staging = true
+        try {
+            return stageOwned(id, PeerReadGrant.MAX_BYTES, approved.bytes, cancelled,
+                progress, withSource, approved)
         } finally {
             staging = false
         }
@@ -77,7 +100,8 @@ class PrivateCopyStager(private val directory: Path,
 
     private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
                            cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
-                           withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
+                           withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                           approvedEvidence: StagedCopyEvidence?): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
@@ -112,7 +136,10 @@ class PrivateCopyStager(private val directory: Path,
             }
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             if (repeated) throw IOException("Source adapter repeated")
-            captured ?: throw IOException("Source adapter did not complete verification")
+            val verified = captured ?: throw IOException("Source adapter did not complete verification")
+            if (approvedEvidence != null && approvedEvidence != verified)
+                throw IOException("Peer snapshot evidence mismatch")
+            verified
         } catch (failure: Exception) {
             // Never remove a stage or repeat an effect after an uncertain journal write.
             val event = if (failure is StagedCopy.Cancelled) CopyEvent.CANCEL else CopyEvent.FAIL
