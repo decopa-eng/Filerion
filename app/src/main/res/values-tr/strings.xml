@@ -206,7 +206,7 @@
     <string name="peer_pairing_invalid">Geçersiz kart, yerel kimlik veya eşleşmeyen parmak izi.</string>
     <string name="peer_pairing_confirm">Parmak izinin tamamını diğer cihazdan bağımsız olarak karşılaştırdığınızı onaylayın: %1$s</string>
     <string name="peer_transfer_title">Yerel dosya aktarımı</string>
-    <string name="peer_transfer_notice">Önce iki cihazı eşleştirin. En fazla 32 MiB boyutunda tek doğrulanmış özel kopyanın elle IPv4 aktarımı. Alınan dosyalar özel kurtarma alanında kalır. Harici dosya oluşturulmaz.</string>
+    <string name="peer_transfer_notice">Önce iki cihazı eşleştirin. En fazla 32 MiB boyutunda tek doğrulanmış özel kopyanın elle IPv4 aktarımı. Alınan dosyalar, yeni bir belgeyi açıkça kaydetmenize kadar özel kurtarma alanında kalır.</string>
     <string name="peer_transfer_pair_first">Yerel kimlik, güvenilen cihaz veya özel çalışma alanı kullanılamıyor. Cihaz eşleştirmesini kontrol edin.</string>
     <string name="peer_transfer_choose">Doğrulanmış özel kopyayı seç</string>
     <string name="peer_transfer_no_copies">Uygun doğrulanmış özel kopya yok. Önce dosya yöneticisinde özel kopya hazırlayın.</string>

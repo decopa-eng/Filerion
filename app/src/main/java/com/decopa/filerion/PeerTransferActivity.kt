@@ -70,6 +70,7 @@ internal class PeerTransferActivity : Activity() {
     private var received: Received? = null
     private val savePicker = ExportPickerSession<Received,Intent>()
     private var pickerOpen = false
+    private var pickerReturned = false
     private var notice: String? = null
     private var dialog: AlertDialog? = null
     private var job: Job? = null
@@ -95,13 +96,20 @@ internal class PeerTransferActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
-        savePicker.take()?.let { (copy,target) -> saveReceived(copy,target) }
+        val ready = savePicker.take()
+        if (ready != null) {
+            pickerReturned = false
+            saveReceived(ready.first,ready.second)
+        } else if (pickerReturned) {
+            pickerReturned = false
+            render()
+        }
         // Idle views are retained across app switches for manual card exchange.
         // A paused active job is still cancelled and its Activity finishes.
     }
 
     private fun refresh() {
-        if (!active || busy || !hasNetwork()) return
+        if (!active || busy || savePicker.busy || pickerOpen || !hasNetwork()) return
         busy = true; inventory = null; outgoing = null; notice = null
         render()
         try {
@@ -112,8 +120,10 @@ internal class PeerTransferActivity : Activity() {
                     val copies = AppCopyWorkspace.get(applicationContext).recoveryInventory().candidates
                         .filter { it.checkpoint.progress.phase == CopyPhase.VERIFIED && it.bytes <= PeerReadGrant.MAX_BYTES }
                         .map { PrivateStageReceipt(it.checkpoint.id,requireNotNull(it.checkpoint.evidence)) }
-                    Inventory(requireNotNull(PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded)),
-                        PeerTransferCard.hex(trusted.fingerprint()),copies,PeerSocketOpening.availableLocalAddresses())
+                    val localPin = requireNotNull(PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded))
+                    val peerPin = PeerTransferCard.hex(trusted.fingerprint())
+                    if (localPin == peerPin) throw IOException("Local and remote identities coincide")
+                    Inventory(localPin,peerPin,copies,PeerSocketOpening.availableLocalAddresses())
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active) return@runOnUiThread
@@ -260,6 +270,7 @@ internal class PeerTransferActivity : Activity() {
         if (requestCode != PICK_SAVE || !pickerOpen ||
             !savePicker.receive(if (resultCode == RESULT_OK) data else null)) return
         pickerOpen = false
+        pickerReturned = !active
         if (resultCode != RESULT_OK || data == null) notice = getString(R.string.export_picker_cancelled)
         if (active) {
             val ready = savePicker.take()
