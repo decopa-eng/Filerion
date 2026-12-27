@@ -135,7 +135,7 @@ class PeerTlsTransportTest {
         val wrongPassword = "wrong".toCharArray()
         try {
             denied { PeerTlsContext.create(m.clientKeys,wrongPassword,serverCert,m.serverPin) }
-        } finally { wrongPassword.fill(0) }
+        } finally { wrongPassword.fill('\u0000') }
         m.clientKeys.setCertificateEntry("extra",serverCert)
         denied { PeerTlsContext.create(m.clientKeys,password,serverCert,m.serverPin) }
     }

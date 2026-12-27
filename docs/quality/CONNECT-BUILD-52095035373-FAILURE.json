@@ -1,0 +1,16 @@
+{
+  "run_id": 52095035373,
+  "job_id": 161083111138,
+  "commit": "a3ec89edd8e478473d01d2f139085c54dc11b5fb",
+  "conclusion": "failure",
+  "assemble_debug": "success",
+  "unit_tests": "not_run",
+  "lint": "not_run",
+  "signature": "not_run",
+  "failure": "PeerTlsTransportTest.kt:138:40 Argument type mismatch: actual type is Int, but Char was expected.",
+  "correction": "wrongPassword.fill('\\u0000')",
+  "expected_current_tests": 580,
+  "device_runtime": "not_run",
+  "planning_run": 52095034987,
+  "planning_conclusion": "success"
+}
