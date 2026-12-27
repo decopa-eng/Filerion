@@ -18,9 +18,13 @@ data class PrivateStageReceipt(val operationId: UUID, val evidence: StagedCopyEv
  * Never pass a user-selected directory. Call off the UI thread; do not share
  * the directory with other instances/processes or callbacks that modify it.
  * No publish/delete API: a failed or interrupted stage is retained for review.
- * The byte limit is per operation, not an aggregate workspace quota.
+ * Each operation is admitted against the retained workspace's logical byte and entry bounds.
  */
-class PrivateCopyStager(private val directory: Path) {
+class PrivateCopyStager(private val directory: Path,
+                        workspaceBytes: Long = 512L * 1024 * 1024,
+                        workspaceEntries: Int = 1024) {
+    private val quota = WorkspaceQuota(workspaceBytes, workspaceEntries)
+    private var staging = false
     init {
         Files.createDirectories(directory)
         require(Files.isDirectory(directory, LinkOption.NOFOLLOW_LINKS))
@@ -32,10 +36,22 @@ class PrivateCopyStager(private val directory: Path) {
     @Synchronized
     fun stage(id: UUID, openSource: () -> InputStream, maxBytes: Long,
               expectedBytes: Long? = null, cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            return stageOwned(id, openSource, maxBytes, expectedBytes, cancelled)
+        } finally {
+            staging = false
+        }
+    }
+
+    private fun stageOwned(id: UUID, openSource: () -> InputStream, maxBytes: Long,
+                           expectedBytes: Long?, cancelled: () -> Boolean): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
         if (!Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Stage already exists or is inaccessible")
+        quota.admit(directory, expectedBytes ?: maxBytes)
         if (checkpoints.begin(id) == null) throw IOException("Operation already exists")
         val started = checkpoints.advance(id, 0, CopyEvent.START)
             ?: throw IOException("Cannot enter staging phase")
@@ -73,6 +89,7 @@ class PrivateCopyStager(private val directory: Path) {
      */
     @Synchronized
     fun recoverInterrupted(id: UUID): CopyCheckpoint? {
+        if (staging) throw IOException("A staging operation is active")
         val current = checkpoints.read(id) ?: return null
         return when (current.progress.phase) {
             CopyPhase.PLANNED, CopyPhase.STAGING, CopyPhase.VERIFIED, CopyPhase.PUBLISHING ->

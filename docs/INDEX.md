@@ -177,3 +177,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Private staging and checkpoint integration](../app/src/main/java/com/decopa/filerion/core/PrivateCopyStager.kt) — exclusive private files, no publication or replay.
 
 - [WP-04 76-test evidence](quality/UNIVERSALFS-BUILD-52029495133.json) — exact Android build, lint and host tests.
+
+- [Private workspace admission](../app/src/main/java/com/decopa/filerion/core/WorkspaceQuota.kt) — bounded logical bytes and entries, no physical reservation.
