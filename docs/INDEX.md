@@ -213,3 +213,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Destination name policy](../app/src/main/java/com/decopa/filerion/core/DestinationNamePolicy.kt)
 
 - [Destination-name local smoke evidence](quality/DESTINATION-NAME-LOCAL-20261227.json)
+
+- [WP-04 189-test evidence](quality/UNIVERSALFS-BUILD-52032994631.json)
