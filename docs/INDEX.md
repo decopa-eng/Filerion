@@ -215,3 +215,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Destination-name local smoke evidence](quality/DESTINATION-NAME-LOCAL-20261227.json)
 
 - [WP-04 189-test evidence](quality/UNIVERSALFS-BUILD-52032994631.json)
+
+- [Destination preflight](../app/src/main/java/com/decopa/filerion/core/DestinationPreflight.kt) and [read-only SAF inspection](../app/src/main/java/com/decopa/filerion/storage/SafDestinationInspector.kt)
+
+- [WP-04 201-test evidence](quality/UNIVERSALFS-BUILD-52033364290.json)
