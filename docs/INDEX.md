@@ -173,3 +173,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-04 63-test evidence](quality/UNIVERSALFS-BUILD-52028944269.json) — exact Android build, lint and host tests.
 - [Bounded stream staging](../app/src/main/java/com/decopa/filerion/core/StagedCopy.kt) — verification-only, no provider authority.
+
+- [Private staging and checkpoint integration](../app/src/main/java/com/decopa/filerion/core/PrivateCopyStager.kt) — exclusive private files, no publication or replay.
+
+- [WP-04 76-test evidence](quality/UNIVERSALFS-BUILD-52029495133.json) — exact Android build, lint and host tests.

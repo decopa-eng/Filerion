@@ -16,6 +16,7 @@ data class StagedCopyEvidence(val bytes: Long, val sha256: String)
  * provider-identity guarantee; never use this evidence alone to authorize deletion.
  */
 object StagedCopy {
+    class Cancelled : InterruptedIOException("Staging cancelled")
     private const val BUFFER_SIZE = 64 * 1024
 
     @Throws(IOException::class)
@@ -31,7 +32,7 @@ object StagedCopy {
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         fun checkCancellation() {
             if (cancelled() || Thread.currentThread().isInterrupted) {
-                throw InterruptedIOException("Staging cancelled")
+                throw Cancelled()
             }
         }
         val buffer = ByteArray(BUFFER_SIZE)
