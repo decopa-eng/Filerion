@@ -23,4 +23,12 @@
     <string name="parent_folder">Üst klasör</string>
     <string name="selected_root">Seçilen klasör</string>
     <string name="navigation_blocked">Bu klasöre mevcut listeden girilemiyor.</string>
+    <string name="search_current">Bu klasörde ara</string>
+    <string name="sort_by">Sıralama</string>
+    <string name="sort_name_asc">Ad A–Z</string>
+    <string name="sort_name_desc">Ad Z–A</string>
+    <string name="sort_size_desc">Boyut · büyükten küçüğe</string>
+    <string name="sort_modified_desc">Değiştirilme · yeniden eskiye</string>
+    <string name="filtered_count">%2$d öğeden %1$d eşleşme</string>
+    <string name="filtered_partial">Yüklenen %2$d öğeden %1$d eşleşme · liste eksik (sınır veya yükleme).</string>
 </resources>

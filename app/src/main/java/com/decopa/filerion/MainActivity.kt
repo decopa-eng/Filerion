@@ -11,11 +11,18 @@ import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
 import android.text.TextUtils
+import android.text.Editable
+import android.text.TextWatcher
+import android.text.InputFilter
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.BaseAdapter
 import android.widget.Button
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.ArrayAdapter
+import android.widget.AdapterView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
@@ -23,6 +30,8 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.EntryView
+import com.decopa.filerion.core.EntryOrder
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -45,6 +54,8 @@ class MainActivity : Activity() {
         ArrayBlockingQueue<Runnable>(1))
     private var tree: Uri? = null
     private var trail = FolderTrail.root()
+    private var filter = ""
+    private var order = EntryOrder.NAME_ASC
     private var result: DirectoryResult? = null
     private var loading = false
     private var pickerOpen = false
@@ -108,6 +119,7 @@ class MainActivity : Activity() {
         cancelQuery()
         tree = null
         trail = FolderTrail.root()
+        filter = ""
         result = null
         message = null
         pickerOpen = true
@@ -132,6 +144,7 @@ class MainActivity : Activity() {
         pickerOpen = false
         tree = null
         trail = FolderTrail.root()
+        filter = ""
         result = null
         if (resultCode == RESULT_OK) {
             val uri = data?.data
@@ -189,6 +202,7 @@ class MainActivity : Activity() {
         }
         cancelQuery()
         trail = next
+        filter = ""
         load()
     }
 
@@ -197,6 +211,7 @@ class MainActivity : Activity() {
         if (parent == null) closeTree() else {
             cancelQuery()
             trail = parent
+            filter = ""
             result = null
             if (active) load() else render()
         }
@@ -206,6 +221,7 @@ class MainActivity : Activity() {
         cancelQuery()
         tree = null
         trail = FolderTrail.root()
+        filter = ""
         result = null
         message = null
         render()
@@ -302,25 +318,85 @@ class MainActivity : Activity() {
             listing is DirectoryResult.Entries -> getString(R.string.entry_count, listing.entries.size)
             else -> getString(R.string.choose_prompt)
         }
-        column.addView(text(status, 15f, muted).apply {
+        val statusView = text(status, 15f, muted).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             setPadding(0, dp(10), 0, dp(10))
-        })
+        }
+        column.addView(statusView)
         if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
-            column.addView(ListView(this).apply {
-                adapter = EntryAdapter(listing.entries)
+            val entryAdapter = EntryAdapter(emptyList())
+            val list = ListView(this).apply {
+                adapter = entryAdapter
                 dividerHeight = dp(1)
                 setOnItemClickListener { _, _, position, _ ->
-                    listing.entries.getOrNull(position)?.let { enterFolder(it, listing) }
+                    entryAdapter.entryAt(position)?.let { enterFolder(it, listing) }
                 }
-            }, LinearLayout.LayoutParams(-1, 0, 1f))
+            }
+            fun updateVisible() {
+                if (result !== listing) return
+                val visible = EntryView.select(listing.entries, filter, order)
+                entryAdapter.replace(visible)
+                statusView.text = if (!listing.complete) {
+                    getString(R.string.filtered_partial, visible.size, listing.entries.size)
+                } else if (filter.isNotBlank()) {
+                    getString(R.string.filtered_count, visible.size, listing.entries.size)
+                } else {
+                    getString(R.string.entry_count, listing.entries.size)
+                }
+            }
+            val search = EditText(this).apply {
+                hint = getString(R.string.search_current)
+                contentDescription = getString(R.string.search_current)
+                setTextColor(foregroundColor)
+                setHintTextColor(muted)
+                setSingleLine(true)
+                inputType = android.text.InputType.TYPE_CLASS_TEXT
+                filters = arrayOf(InputFilter.LengthFilter(256))
+                setText(filter)
+                addTextChangedListener(object : TextWatcher {
+                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                        if (result !== listing) return
+                        filter = s?.toString().orEmpty()
+                        updateVisible()
+                    }
+                    override fun afterTextChanged(s: Editable?) = Unit
+                })
+            }
+            val sortLabels = listOf(R.string.sort_name_asc, R.string.sort_name_desc,
+                R.string.sort_size_desc, R.string.sort_modified_desc).map { getString(it) }
+            val sort = Spinner(this).apply {
+                contentDescription = getString(R.string.sort_by)
+                adapter = ArrayAdapter(this@MainActivity,
+                    android.R.layout.simple_spinner_item, sortLabels).apply {
+                    setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                }
+                setSelection(order.ordinal, false)
+                onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+                    override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                        if (result !== listing) return
+                        order = EntryOrder.entries[position]
+                        updateVisible()
+                    }
+                }
+            }
+            column.addView(search)
+            column.addView(sort)
+            column.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
+            updateVisible()
         }
         setContentView(column)
         column.requestApplyInsets()
         updateBackCallback()
     }
 
-    private inner class EntryAdapter(private val entries: List<DirectoryEntry>) : BaseAdapter() {
+    private inner class EntryAdapter(private var entries: List<DirectoryEntry>) : BaseAdapter() {
+        fun entryAt(position: Int): DirectoryEntry? = entries.getOrNull(position)
+        fun replace(next: List<DirectoryEntry>) {
+            entries = next
+            notifyDataSetChanged()
+        }
         override fun getCount() = entries.size
         override fun getItem(position: Int) = entries[position]
         override fun getItemId(position: Int) = position.toLong()
