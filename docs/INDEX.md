@@ -301,3 +301,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Batch copy preview policy](../app/src/main/java/com/decopa/filerion/core/BatchCopyPolicy.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt)
 
 - [WP-06 353-test evidence, including HTTP 429 retry](quality/PROFESSIONAL-BUILD-52042476853.json)
+
+- [Duplicate scan policy](../app/src/main/java/com/decopa/filerion/core/DuplicateScan.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt)
+- [WP-06 364-test evidence](quality/PROFESSIONAL-BUILD-52043093068.json)

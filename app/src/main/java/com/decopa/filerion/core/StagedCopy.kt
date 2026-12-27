@@ -61,6 +61,17 @@ object StagedCopy {
         return chars.concatToString()
     }
 
+    /** Bounded read-only hash of one exact-length stream, not stable object identity. */
+    internal fun hashExact(open: () -> InputStream, expectedBytes: Long, buffer: ByteArray,
+                           cancelled: () -> Boolean): StagedCopyEvidence {
+        require(expectedBytes >= 0 && buffer.size in 1..BUFFER_SIZE)
+        checkCancellation(cancelled)
+        val (count, hash) = open().use { scan(it, expectedBytes, buffer, cancelled) }
+        checkCancellation(cancelled)
+        if (count != expectedBytes) throw IOException("Source size changed")
+        return StagedCopyEvidence(count, hex(hash))
+    }
+
     /** Read-only comparison to historical evidence; never grants publication authority. */
     fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,
                    cancelled: () -> Boolean = { false }): StagedCopyEvidence {

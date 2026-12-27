@@ -37,6 +37,8 @@ import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
+import com.decopa.filerion.core.DuplicateReport
+import com.decopa.filerion.storage.SafDuplicateScanner
 import com.decopa.filerion.core.ExplorerPanes
 import com.decopa.filerion.core.PanePair
 import com.decopa.filerion.core.PaneObservation
@@ -121,6 +123,7 @@ class MainActivity : Activity() {
     private var result: DirectoryResult? = null
     private var loading = false
     private var previewLoading = false
+    private var scanLoading = false
     private var externalLoading = false
     private var pickerOpen = false
     private var folderPickerNotice: Int? = null
@@ -217,6 +220,7 @@ class MainActivity : Activity() {
         worker.purge()
         loading = false
         previewLoading = false
+        scanLoading = false
         externalLoading = false
         exportLoading = false
         recoveryLoading = false
@@ -490,6 +494,105 @@ class MainActivity : Activity() {
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.recovery_remove) { _, _ -> manageRecovery(candidate) }
             .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmDuplicateScan(snapshot: DirectoryResult.Entries) {
+        val tab = tabs.active ?: return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.duplicate_scan)
+            .setMessage(getString(R.string.duplicate_confirm))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.duplicate_start) { _, _ ->
+                if (tabs.active === tab && result === snapshot) scanDuplicates(snapshot)
+            }
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun scanDuplicates(snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        val tabId = tabs.active?.id ?: return
+        val selectedTrail = trail
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        scanLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var failure = R.string.duplicate_unavailable
+                val report = try {
+                    SafDuplicateScanner(applicationContext).scan(selected, selectedTrail.currentId, snapshot, cancellation)
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: java.io.IOException) {
+                    null
+                } catch (_: RuntimeException) {
+                    null
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    scanLoading = false
+                    message = if (report == null) failure else null
+                    render()
+                    if (report != null) showDuplicateReport(report)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.duplicate_unavailable
+            render()
+        }
+    }
+
+    private fun showDuplicateReport(report: DuplicateReport) {
+        val notice = getString(R.string.duplicate_notice, report.loaded, report.hashed,
+            report.uniqueSize, report.excluded, report.budgetSkipped, report.failed) +
+            if (report.listingComplete) "" else "\n" + getString(R.string.duplicate_partial)
+        val rows = report.groups.flatMapIndexed { index, group ->
+            listOf(getString(R.string.duplicate_group, index + 1, group.entries.size,
+                android.text.format.Formatter.formatFileSize(this, group.bytes))) +
+                group.entries.map { entry ->
+                    val raw = DisplayLabel.safe(entry.displayName)
+                    val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+                    if (raw.length > 240) raw.take(cut) + "…" else raw
+                }
+        }
+        propertiesDialog?.dismiss()
+        val builder = AlertDialog.Builder(this).setTitle(R.string.duplicate_scan)
+            .setPositiveButton(android.R.string.ok, null)
+        if (rows.isEmpty()) builder.setMessage(notice + "\n\n" + getString(R.string.duplicate_none))
+        else {
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+                addView(TextView(this@MainActivity).apply { text = notice })
+                addView(ListView(this@MainActivity).apply {
+                    adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
+                }, LinearLayout.LayoutParams(-1, dp(240)))
+            }
+            builder.setView(content)
+        }
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -1319,6 +1422,7 @@ class MainActivity : Activity() {
             recoveryLoading -> getString(R.string.recovery_loading)
             exportLoading -> getString(R.string.export_loading)
             externalLoading -> getString(R.string.external_loading)
+            scanLoading -> getString(R.string.duplicate_loading)
             previewLoading -> getString(R.string.preview_loading)
             loading && pair != null && listing != null -> getString(R.string.pane_reading_peer)
             loading -> getString(R.string.loading)
@@ -1399,6 +1503,8 @@ class MainActivity : Activity() {
                     getString(R.string.export_loading)
                 } else if (externalLoading) {
                     getString(R.string.external_loading)
+                } else if (scanLoading) {
+                    getString(R.string.duplicate_loading)
                 } else if (previewLoading) {
                     getString(R.string.preview_loading)
                 } else if (loading) {
@@ -1466,6 +1572,9 @@ class MainActivity : Activity() {
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             column.addView(search)
             column.addView(sort)
+            column.addView(button(R.string.duplicate_scan, canSelect) {
+                if (validListing()) confirmDuplicateScan(listing)
+            })
             column.addView(button(if (selecting) R.string.selection_exit else R.string.selection_start, canSelect) {
                 if (validListing()) {
                     if (selection.active(listing)) selection.end() else selection.begin(listing)

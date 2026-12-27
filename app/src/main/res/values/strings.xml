@@ -141,4 +141,13 @@
     <string name="batch_incomplete">Target listing incomplete</string>
     <string name="batch_target">Advisory target: tab %1$d · %2$s</string>
     <string name="batch_source_partial">Source listing is partial; only selected loaded items are counted.</string>
+    <string name="duplicate_scan">Find matching files</string>
+    <string name="duplicate_loading">Scanning loaded folder files…</string>
+    <string name="duplicate_unavailable">Scan unavailable or interrupted.</string>
+    <string name="duplicate_notice">Current folder only, including filtered-out loaded files. %1$d loaded · %2$d hashed · %3$d unique size · %4$d excluded · %5$d budget skipped · %6$d failed. Full SHA-256 matches of read bytes, not proof of stable identity. No files deleted.</string>
+    <string name="duplicate_partial">Folder listing is partial; results do not cover all files.</string>
+    <string name="duplicate_group">Group %1$d · %2$d files · %3$s each</string>
+    <string name="duplicate_none">No matching groups among the bytes successfully hashed.</string>
+    <string name="duplicate_confirm">Scan only loaded files in this folder, including filtered-out items. Up to 128 MiB of logical content reads, with a 32 MiB per-file limit. Remote storage may transfer data. Files will not be changed or deleted.</string>
+    <string name="duplicate_start">Start read-only scan</string>
 </resources>
