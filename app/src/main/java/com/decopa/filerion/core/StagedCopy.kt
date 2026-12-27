@@ -6,7 +6,12 @@ import java.io.InterruptedIOException
 import java.io.OutputStream
 import java.security.MessageDigest
 
-data class StagedCopyEvidence(val bytes: Long, val sha256: String)
+data class StagedCopyEvidence(val bytes: Long, val sha256: String) {
+    init {
+        require(bytes >= 0)
+        require(sha256.length == 64 && sha256.all { it in '0'..'9' || it in 'a'..'f' })
+    }
+}
 
 /**
  * Copies only into a caller-owned private staging object and verifies its reopened contents.
@@ -19,6 +24,46 @@ object StagedCopy {
     class Cancelled : InterruptedIOException("Staging cancelled")
     private const val BUFFER_SIZE = 64 * 1024
 
+    private fun checkCancellation(cancelled: () -> Boolean) {
+        if (cancelled() || Thread.currentThread().isInterrupted) throw Cancelled()
+    }
+
+    private fun scan(input: InputStream, limit: Long, buffer: ByteArray,
+                     cancelled: () -> Boolean, output: OutputStream? = null): Pair<Long, ByteArray> {
+        val digest = MessageDigest.getInstance("SHA-256")
+        var count = 0L
+        while (true) {
+            checkCancellation(cancelled)
+            val remaining = limit - count
+            val request = if (remaining >= buffer.size) buffer.size else remaining.toInt() + 1
+            val n = input.read(buffer, 0, request)
+            checkCancellation(cancelled)
+            if (n == -1) break
+            if (n <= 0 || n > request) throw IOException("Invalid stream progress")
+            if (n.toLong() > remaining) throw IOException("Size exceeds staging bound")
+            output?.write(buffer, 0, n)
+            digest.update(buffer, 0, n)
+            count += n
+        }
+        return count to digest.digest()
+    }
+
+    private fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it.toInt() and 0xff) }
+
+    /** Read-only comparison to historical evidence; never grants publication authority. */
+    fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,
+                   cancelled: () -> Boolean = { false }): StagedCopyEvidence {
+        checkCancellation(cancelled)
+        val (count, hash) = openStage().use {
+            scan(it, evidence.bytes, ByteArray(BUFFER_SIZE), cancelled)
+        }
+        checkCancellation(cancelled)
+        if (count != evidence.bytes || hex(hash) != evidence.sha256) {
+            throw IOException("Historical stage evidence mismatch")
+        }
+        return evidence
+    }
+
     @Throws(IOException::class)
     fun verify(
         openSource: () -> InputStream,
@@ -30,44 +75,21 @@ object StagedCopy {
     ): StagedCopyEvidence {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
-        fun checkCancellation() {
-            if (cancelled() || Thread.currentThread().isInterrupted) {
-                throw Cancelled()
-            }
-        }
         val buffer = ByteArray(BUFFER_SIZE)
-        fun scan(input: InputStream, limit: Long, output: OutputStream? = null): Pair<Long, ByteArray> {
-            val digest = MessageDigest.getInstance("SHA-256")
-            var count = 0L
-            while (true) {
-                checkCancellation()
-                val remaining = limit - count
-                val request = if (remaining >= buffer.size) buffer.size else remaining.toInt() + 1
-                val n = input.read(buffer, 0, request)
-                checkCancellation()
-                if (n == -1) break
-                if (n <= 0 || n > request) throw IOException("Invalid stream progress")
-                if (n.toLong() > remaining) throw IOException("Size exceeds staging bound")
-                output?.write(buffer, 0, n)
-                digest.update(buffer, 0, n)
-                count += n
-            }
-            return count to digest.digest()
-        }
-        checkCancellation()
+        checkCancellation(cancelled)
         val (count, sourceHash) = openSource().use { input ->
-            checkCancellation()
+            checkCancellation(cancelled)
             openStage().use { output ->
-                scan(input, expectedBytes ?: maxBytes, output)
+                scan(input, expectedBytes ?: maxBytes, buffer, cancelled, output)
             }
         }
-        checkCancellation()
+        checkCancellation(cancelled)
         if (expectedBytes != null && count != expectedBytes) throw IOException("Source size changed")
-        val (actualCount, actualHash) = reopenStage().use { scan(it, count) }
-        checkCancellation()
+        val (actualCount, actualHash) = reopenStage().use { scan(it, count, buffer, cancelled) }
+        checkCancellation(cancelled)
         if (actualCount != count || !MessageDigest.isEqual(sourceHash, actualHash)) {
             throw IOException("Staging verification failed")
         }
-        return StagedCopyEvidence(count, sourceHash.joinToString("") { "%02x".format(it.toInt() and 0xff) })
+        return StagedCopyEvidence(count, hex(sourceHash))
     }
 }

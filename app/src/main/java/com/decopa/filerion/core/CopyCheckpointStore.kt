@@ -10,8 +10,16 @@ import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
 import java.util.UUID
 
-data class CopyCheckpoint(val id: UUID, val revision: Long, val progress: CopyProgress) {
-    init { require(revision in 0..4) }
+data class CopyCheckpoint(val id: UUID, val revision: Long, val progress: CopyProgress,
+                          val evidence: StagedCopyEvidence? = null) {
+    init {
+        require(revision in 0..4)
+        require(evidence == null || (revision >= 2 && when (progress.phase) {
+            CopyPhase.VERIFIED, CopyPhase.PUBLISHING, CopyPhase.COMMITTED, CopyPhase.UNRESOLVED -> true
+            CopyPhase.CANCELLED, CopyPhase.FAILED -> revision == 3L
+            else -> false
+        }))
+    }
 }
 
 /**
@@ -47,14 +55,23 @@ class CopyCheckpointStore(private val directory: Path) {
             buffer.copyOf(count)
         }
         val fields = bytes.toString(Charsets.UTF_8).split('|')
-        if (fields.size != 4 || fields[0] != "1" || fields[1] != id.toString()) {
+        val legacy = fields.size == 4 && fields[0] == "1"
+        val withEvidence = fields.size == 6 && fields[0] == "2"
+        if ((!legacy && !withEvidence) || fields[1] != id.toString()) {
             throw IOException("Invalid checkpoint format or identity")
         }
         val revision = fields[2].toLongOrNull() ?: throw IOException("Invalid revision")
         val phase = CopyPhase.entries.firstOrNull { it.name == fields[3] }
             ?: throw IOException("Unknown checkpoint phase")
-        val value = try { CopyCheckpoint(id, revision, CopyProgress(phase)) }
-        catch (e: IllegalArgumentException) { throw IOException("Invalid checkpoint revision", e) }
+        val value = try {
+            val evidence = if (withEvidence) {
+                val size = fields[4].toLongOrNull() ?: throw IOException("Invalid evidence size")
+                StagedCopyEvidence(size, fields[5])
+            } else null
+            CopyCheckpoint(id, revision, CopyProgress(phase), evidence)
+        } catch (e: IllegalArgumentException) {
+            throw IOException("Invalid checkpoint evidence or revision", e)
+        }
         if (!validRevision(phase, revision) || !encode(value).contentEquals(bytes)) {
             throw IOException("Noncanonical or inconsistent checkpoint")
         }
@@ -72,7 +89,16 @@ class CopyCheckpointStore(private val directory: Path) {
         val current = read(id) ?: return null
         if (current.revision != expectedRevision) return null
         val next = current.progress.advance(event) ?: return null
-        return persist(CopyCheckpoint(id, current.revision + 1, next))
+        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence))
+    }
+
+    /** Atomically attach historical content evidence to the verified transition. */
+    @Synchronized
+    fun recordVerified(id: UUID, expectedRevision: Long, evidence: StagedCopyEvidence): CopyCheckpoint? {
+        val current = read(id) ?: return null
+        if (current.revision != expectedRevision || current.progress.phase != CopyPhase.STAGING) return null
+        val next = current.progress.advance(CopyEvent.VERIFY) ?: return null
+        return persist(CopyCheckpoint(id, current.revision + 1, next, evidence))
     }
 
     private fun validRevision(phase: CopyPhase, revision: Long): Boolean = when (phase) {
@@ -84,8 +110,13 @@ class CopyCheckpointStore(private val directory: Path) {
         CopyPhase.CANCELLED, CopyPhase.FAILED -> revision in 1L..3L
     }
 
-    private fun encode(value: CopyCheckpoint): ByteArray =
-        "1|${value.id}|${value.revision}|${value.progress.phase.name}".toByteArray(Charsets.UTF_8)
+    private fun encode(value: CopyCheckpoint): ByteArray {
+        val common = "${value.id}|${value.revision}|${value.progress.phase.name}"
+        val evidence = value.evidence
+        val record = if (evidence == null) "1|$common"
+            else "2|$common|${evidence.bytes}|${evidence.sha256}"
+        return record.toByteArray(Charsets.UTF_8)
+    }
 
     private fun persist(value: CopyCheckpoint): CopyCheckpoint {
         val path = target(value.id)

@@ -21,7 +21,7 @@ data class PrivateStageReceipt(val operationId: UUID, val evidence: StagedCopyEv
  * Each operation is admitted against the retained workspace's logical byte and entry bounds.
  */
 class PrivateCopyStager(private val directory: Path,
-                        workspaceBytes: Long = 512L * 1024 * 1024,
+                        private val workspaceBytes: Long = 512L * 1024 * 1024,
                         workspaceEntries: Int = 1024) {
     private val quota = WorkspaceQuota(workspaceBytes, workspaceEntries)
     private var staging = false
@@ -73,7 +73,7 @@ class PrivateCopyStager(private val directory: Path,
             throw failure
         }
         // If this write fails, preserve the stage and reconcile the journal later.
-        if (checkpoints.advance(id, started.revision, CopyEvent.VERIFY) == null) {
+        if (checkpoints.recordVerified(id, started.revision, evidence) == null) {
             throw IOException("Verification checkpoint rejected")
         }
         return PrivateStageReceipt(id, evidence)
@@ -84,7 +84,8 @@ class PrivateCopyStager(private val directory: Path,
 
     /**
      * Explicit restart reconciliation, with no file effects or automatic replay.
-     * A prior VERIFIED state is not fresh evidence: its digest is not persisted.
+     * A prior VERIFIED state is not fresh evidence. Explicit revalidate is read-only;
+     * this recovery method instead abandons the interrupted operation conservatively.
      * PUBLISHING can only become UNRESOLVED; this class cannot publish.
      */
     @Synchronized
@@ -96,6 +97,34 @@ class PrivateCopyStager(private val directory: Path,
                 checkpoints.advance(id, current.revision, CopyEvent.INTERRUPTED)
                     ?: throw IOException("Recovery checkpoint rejected")
             else -> current
+        }
+    }
+
+    /**
+     * Check retained bytes against the atomic historical checkpoint, including after restart.
+     * No mutation, source-version/durability proof, or authorization for publication/deletion.
+     * Legacy records without evidence and non-VERIFIED phases cannot be revalidated.
+     */
+    @Synchronized
+    fun revalidate(id: UUID, cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            val evidence = current.evidence ?: throw IOException("Missing historical evidence")
+            if (current.progress.phase != CopyPhase.VERIFIED || evidence.bytes > workspaceBytes) {
+                throw IOException("Stage is not eligible for revalidation")
+            }
+            val path = stagePath(id)
+            val verified = StagedCopy.revalidate({
+                val attrs = Files.readAttributes(path, java.nio.file.attribute.BasicFileAttributes::class.java,
+                    LinkOption.NOFOLLOW_LINKS)
+                if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
+                Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
+            }, evidence, cancelled)
+            return PrivateStageReceipt(id, verified)
+        } finally {
+            staging = false
         }
     }
 

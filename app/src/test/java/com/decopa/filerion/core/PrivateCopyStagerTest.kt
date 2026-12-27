@@ -27,7 +27,7 @@ class PrivateCopyStagerTest {
         assertEquals(3L, receipt.evidence.bytes)
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad", receipt.evidence.sha256)
         assertArrayEquals("abc".toByteArray(), Files.readAllBytes(root.resolve("$id.stage")))
-        assertEquals(CopyCheckpoint(id, 2, CopyProgress(CopyPhase.VERIFIED)), stager.checkpoint(id))
+        assertEquals(CopyCheckpoint(id, 2, CopyProgress(CopyPhase.VERIFIED), receipt.evidence), stager.checkpoint(id))
     }
 
     @Test fun duplicateOperationCannotReopenSourceOrOverwrite() {
