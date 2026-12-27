@@ -30,7 +30,18 @@ function validate(d){
  for(const id of ["explorer","archives","tools","expert","vault","backup","sync","intelligence","preview","search","tasks"])ck(!M.get(id)?.depends_on.some(k=>b.mutation.raw_adapter_ports.includes(k)),"raw adapter edge "+id);
  ck(same(W.get("WP-02").depends_on,["WP-01"])&&W.get("WP-03").depends_on.includes("WP-02")&&same(W.get("WP-13").depends_on,["WP-03"])&&W.get("WP-04").depends_on.includes("WP-13"),"replan edges");
  function anc(k,target){return W.get(k).depends_on.some(x=>x===target||anc(x,target))}for(let i=4;i<=12;i++)ck(anc("WP-"+String(i).padStart(2,"0"),"WP-13"),"gate bypass");
- ck(W.get("WP-01").status==="accepted"&&W.get("WP-02").status==="accepted"&&W.get("WP-02").acceptance_record==="docs/project/RESEARCH-REPLAN-DECISION.md"&&P.get("R-20").status==="accepted"&&P.get("R-20").closure_record==="docs/research/closures/R-20.md"&&W.get("WP-03").status==="accepted"&&W.get("WP-03").acceptance_record==="docs/project/FOUNDATION-EXECUTION.md"&&W.get("WP-03").accepted_commit==="875e5cddb2d321b95f4df293d0d896347bddfdb0"&&W.get("WP-03").evidence_record==="docs/quality/FOUNDATION-BUILD-52017265260.json"&&W.get("WP-13").status==="accepted"&&W.get("WP-13").acceptance_record==="docs/project/POST-FOUNDATION-REPLAN.md"&&W.get("WP-13").reviewed_commit===W.get("WP-03").accepted_commit&&W.get("WP-13").plan_revision==="3.0"&&W.get("WP-04").status==="in_progress"&&W.get("WP-04").start_record==="docs/project/UNIVERSALFS-EXECUTION.md"&&[...W.values()].filter(x=>x.status==="accepted").length===5,"planning phase gate");
+ ck(W.get("WP-01").status==="accepted"&&W.get("WP-02").status==="accepted"&&W.get("WP-02").acceptance_record==="docs/project/RESEARCH-REPLAN-DECISION.md"&&P.get("R-20").status==="accepted"&&P.get("R-20").closure_record==="docs/research/closures/R-20.md"&&W.get("WP-03").status==="accepted"&&W.get("WP-03").acceptance_record==="docs/project/FOUNDATION-EXECUTION.md"&&W.get("WP-03").accepted_commit==="875e5cddb2d321b95f4df293d0d896347bddfdb0"&&W.get("WP-03").evidence_record==="docs/quality/FOUNDATION-BUILD-52017265260.json"&&W.get("WP-13").status==="accepted"&&W.get("WP-13").acceptance_record==="docs/project/POST-FOUNDATION-REPLAN.md"&&W.get("WP-13").reviewed_commit===W.get("WP-03").accepted_commit&&W.get("WP-13").plan_revision==="3.0"&&W.get("WP-00").status==="accepted"&&W.get("WP-04").start_record==="docs/project/UNIVERSALFS-EXECUTION.md","planning phase gate");
+ const safe=W.get("WP-04"),e=d.safeCoreEvidence;
+ ck(["in_progress","accepted"].includes(safe.status),"SafeCore phase state");
+ if(safe.status==="accepted"){
+   ck(safe.acceptance_record==="docs/project/WP04-SOFTWARE-REVIEW.md"&&safe.accepted_commit==="8c0ff005de250cf6690e91627fa28b920af7059b"&&safe.evidence_record==="docs/quality/UNIVERSALFS-BUILD-52036312361.json"&&safe.acceptance_scope==="bounded SAF/new-document copy, private recovery and host contracts; no destructive provider, runtime or release qualification","SafeCore acceptance record");
+   ck(e?.commit===safe.accepted_commit&&e.run_id===52036312361&&e.job_id===160894955873&&e.conclusion==="success"&&e.unit_tests?.tests===258&&e.unit_tests.failures===0&&e.unit_tests.errors===0&&e.unit_tests.skipped===0&&e.permissions===0&&e.debug_signature_verified===true&&e.device_runtime==="not_run"&&e.release==="not_run"&&e.dependency_adoption===false,"SafeCore evidence");
+ }
+ ck(W.get("WP-05").depends_on.includes("WP-04"),"Explorer gate bypass");
+ for(const [id,w] of W){
+   ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
+   if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
+ }
  ck(same(P.get("R-20").depends_on,[...P.keys()].filter(k=>k!=="R-20"))&&[...P.values()].filter(x=>x.status==="accepted").length===21,"research gate");
  return {requirements:Q.size,tests:T.size,findings:F.size,areas:A.size,modules:M.size,critical:[...T.values()].filter(t=>t.kind==="critical_fault").length,context_only:[...Q.values()].filter(q=>!q.source_refs.length).length,topic_only:[...Q.values()].filter(q=>q.provenance.context_kind==="topic_only").length,product_tests_passed:0};
 }
@@ -63,7 +74,12 @@ function negative(d){
  ["wrong-foundation-revision","planning phase gate",x=>{x.packages.packages.find(w=>w.id==="WP-13").reviewed_commit="wrong"}],
  ["missing-test-text","test text",x=>{x.tests.tests[0].expected=""}],
  ["missing-replan-decision","planning phase gate",x=>{delete x.packages.packages.find(w=>w.id==="WP-02").acceptance_record}],
- ["unaccepted-research","planning phase gate",x=>{x.topics.topics.find(r=>r.id==="R-20").status="in_progress"}]
+ ["unaccepted-research","planning phase gate",x=>{x.topics.topics.find(r=>r.id==="R-20").status="in_progress"}],
+ ["missing-safecore-evidence","SafeCore acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-04").evidence_record}],
+ ["wrong-safecore-evidence","SafeCore evidence",x=>{x.safeCoreEvidence.commit="wrong"}],
+ ["fabricated-safecore-device-pass","SafeCore evidence",x=>{x.safeCoreEvidence.device_runtime="passed"}],
+ ["unaccepted-safecore","unaccepted prerequisite WP-05",x=>{x.packages.packages.find(w=>w.id==="WP-04").status="in_progress"}],
+ ["explorer-gate-bypass","Explorer gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-05").depends_on=["WP-13"]}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -76,7 +92,8 @@ const files={
   "findings": "docs/project/findings.json",
   "sources": "docs/research/sources.json",
   "topics": "docs/research/topics.json",
-  "packages": "docs/project/work-packages.json"
+  "packages": "docs/project/work-packages.json",
+  "safeCoreEvidence": "docs/quality/UNIVERSALFS-BUILD-52036312361.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));
 console.log(JSON.stringify(validate(data)));
