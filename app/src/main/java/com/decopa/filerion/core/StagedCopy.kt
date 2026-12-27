@@ -50,7 +50,16 @@ object StagedCopy {
         return count to digest.digest()
     }
 
-    private fun hex(bytes: ByteArray): String = bytes.joinToString("") { "%02x".format(it.toInt() and 0xff) }
+    private fun hex(bytes: ByteArray): String {
+        val alphabet = "0123456789abcdef"
+        val chars = CharArray(bytes.size * 2)
+        for (i in bytes.indices) {
+            val value = bytes[i].toInt() and 0xff
+            chars[i * 2] = alphabet[value ushr 4]
+            chars[i * 2 + 1] = alphabet[value and 15]
+        }
+        return chars.concatToString()
+    }
 
     /** Read-only comparison to historical evidence; never grants publication authority. */
     fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,

@@ -82,4 +82,5 @@
     <string name="transfer_verify">Reading back for verification</string>
     <string name="transfer_unknown">%1$s · %2$s</string>
     <string name="transfer_known">%1$s · %2$s / %3$s</string>
+    <string name="transfer_rate">%1$s · %2$s/s</string>
 </resources>

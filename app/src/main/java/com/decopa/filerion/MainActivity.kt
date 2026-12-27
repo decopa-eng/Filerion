@@ -45,6 +45,8 @@ import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.TransferPass
 import com.decopa.filerion.core.TransferSampler
+import com.decopa.filerion.core.TransferRate
+import com.decopa.filerion.core.TransferSample
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 import android.widget.ProgressBar
@@ -106,20 +108,26 @@ class MainActivity : Activity() {
 
     private fun transferObserver(token: Any): (TransferProgress) -> Unit {
         val queued = AtomicBoolean(false)
-        val latest = AtomicReference<TransferProgress?>(null)
+        val latest = AtomicReference<TransferSample?>(null)
+        val rate = TransferRate()
         val sampler = TransferSampler(SystemClock::elapsedRealtime) { sample ->
-            latest.set(sample)
+            latest.set(rate.observe(sample, SystemClock.elapsedRealtime()))
             if (queued.compareAndSet(false, true)) {
                 runOnUiThread {
                     queued.set(false)
-                    val currentSample = latest.getAndSet(null) ?: return@runOnUiThread
+                    val observed = latest.getAndSet(null) ?: return@runOnUiThread
+                    val currentSample = observed.progress
                     if (!active || !epoch.isCurrent(token) || !exportLoading || recoveryLoading) return@runOnUiThread
                     val phase = getString(if (currentSample.pass == TransferPass.COPY)
                         R.string.transfer_copy else R.string.transfer_verify)
                     val bytes = android.text.format.Formatter.formatFileSize(this, currentSample.bytes)
                     val total = currentSample.total?.let { android.text.format.Formatter.formatFileSize(this, it) }
-                    transferText?.text = if (total == null) getString(R.string.transfer_unknown, phase, bytes)
+                    val status = if (total == null) getString(R.string.transfer_unknown, phase, bytes)
                         else getString(R.string.transfer_known, phase, bytes, total)
+                    transferText?.text = observed.bytesPerSecond?.let {
+                        getString(R.string.transfer_rate, status,
+                            android.text.format.Formatter.formatFileSize(this, it))
+                    } ?: status
                     transferBar?.apply {
                         isIndeterminate = currentSample.percent == null
                         currentSample.percent?.let { progress = it }

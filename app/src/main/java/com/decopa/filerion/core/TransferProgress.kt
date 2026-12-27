@@ -25,3 +25,25 @@ internal class TransferSampler(private val nowMillis: () -> Long,
         }
     }
 }
+
+/** Observed average bytes per second between emitted samples of the same pass. */
+internal data class TransferSample(val progress: TransferProgress, val bytesPerSecond: Long?)
+
+internal class TransferRate {
+    private var previous: TransferProgress? = null
+    private var previousTime = 0L
+
+    fun observe(progress: TransferProgress, nowMillis: Long): TransferSample {
+        val old = previous
+        val oldTime = previousTime
+        previous = progress
+        previousTime = nowMillis
+        val rate = if (old == null || old.pass != progress.pass ||
+            progress.bytes < old.bytes || oldTime < 0 || nowMillis <= oldTime ||
+            nowMillis - oldTime < 250L) null else {
+            val value = (progress.bytes - old.bytes).toDouble() * 1000.0 / (nowMillis - oldTime)
+            if (value >= Long.MAX_VALUE.toDouble()) null else value.toLong()
+        }
+        return TransferSample(progress, rate)
+    }
+}

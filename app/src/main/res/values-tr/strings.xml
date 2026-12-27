@@ -82,4 +82,5 @@
     <string name="transfer_verify">Doğrulama için yeniden okunuyor</string>
     <string name="transfer_unknown">%1$s · %2$s</string>
     <string name="transfer_known">%1$s · %2$s / %3$s</string>
+    <string name="transfer_rate">%1$s · %2$s/sn</string>
 </resources>

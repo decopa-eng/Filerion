@@ -232,3 +232,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [WP-04 232-test evidence](quality/UNIVERSALFS-BUILD-52034668720.json)
 - [Transfer progress](../app/src/main/java/com/decopa/filerion/core/TransferProgress.kt)
+
+- [Transfer-rate regression tests](../app/src/test/java/com/decopa/filerion/core/TransferRateTest.kt)
+
+- [WP-04 243-test evidence](quality/UNIVERSALFS-BUILD-52035037804.json)
