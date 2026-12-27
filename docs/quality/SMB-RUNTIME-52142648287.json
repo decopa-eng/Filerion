@@ -1,0 +1,229 @@
+{
+  "run_id": 52142648287,
+  "job_id": 161234955915,
+  "conclusion": "success",
+  "commit": "ec683aff724ce47f6cbf3eacb67459f2cc1b46ec",
+  "observed": 4,
+  "requested": 4,
+  "direct_advisory_queries": 5,
+  "advisory_matches": 0,
+  "effective_graph_resolved": false,
+  "publisher_trust_verified": false,
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "records": [
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "origin": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18",
+      "pom_sha256": "6c2c7f2c02774cc2b7b619fbd2df7873cdad29718926e44754b87f70d1eb43cb",
+      "jar_sha256": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55",
+      "jar_bytes": 69982,
+      "license_declarations": [],
+      "literal_dependencies": [],
+      "parent": {
+        "groupId": "org.slf4j",
+        "artifactId": "slf4j-parent",
+        "version": "2.0.18"
+      },
+      "jar": {
+        "members": 71,
+        "license_notice_leads": [
+          {
+            "member": "META-INF/LICENSE.txt",
+            "bytes": 1178,
+            "sha256": "4e7f90c86ab51278228bce153122f1d8df30149d13ce9ef524c8444a84c32dcc"
+          }
+        ],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85.2/bcprov-jdk18on-1.85.2",
+      "pom_sha256": "774ffb514ef342d7e7543805944fec32e4da2c4292ba5d7d8560f05a65a7c2dd",
+      "jar_sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+      "jar_bytes": 10280518,
+      "license_declarations": [
+        {
+          "name": "Bouncy Castle Licence",
+          "url": "https://www.bouncycastle.org/licence.html"
+        }
+      ],
+      "literal_dependencies": [],
+      "parent": null,
+      "jar": {
+        "members": 7571,
+        "license_notice_leads": [
+          {
+            "member": "META-INF/LICENSE.md",
+            "bytes": 1171,
+            "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+          },
+          {
+            "member": "org/bouncycastle/LICENSE.class",
+            "bytes": 2001,
+            "sha256": "f9e6b01128a66b9887432db0397034793bcb1667770990c27fd4fd04ffc0c12a"
+          }
+        ],
+        "signature_markers": [
+          "META-INF/BCRSA204.RSA",
+          "META-INF/BCRSA204.SF"
+        ],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "origin": "https://repo.maven.apache.org/maven2/net/engio/mbassador/1.3.2/mbassador-1.3.2",
+      "pom_sha256": "fb4999fb26ab41bc6918a5e8b468e764a2b6f397cedd0394883b4f86abd11c43",
+      "jar_sha256": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67",
+      "jar_bytes": 98376,
+      "license_declarations": [
+        {
+          "name": "MIT license",
+          "url": "http://www.opensource.org/licenses/mit-license.php"
+        }
+      ],
+      "literal_dependencies": [
+        {
+          "groupId": "junit",
+          "artifactId": "junit",
+          "version": "4.12",
+          "scope": "test",
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "org.mockito",
+          "artifactId": "mockito-core",
+          "version": "1.10.19",
+          "scope": "test",
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "org.slf4j",
+          "artifactId": "slf4j-api",
+          "version": "1.7.5",
+          "scope": "test",
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "org.slf4j",
+          "artifactId": "slf4j-log4j12",
+          "version": "1.7.5",
+          "scope": "test",
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "javax.el",
+          "artifactId": "el-api",
+          "version": "2.2",
+          "scope": "provided",
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "de.odysseus.juel",
+          "artifactId": "juel-impl",
+          "version": "2.2.7",
+          "scope": "runtime",
+          "optional": "true",
+          "type": null
+        },
+        {
+          "groupId": "de.odysseus.juel",
+          "artifactId": "juel-spi",
+          "version": "2.2.7",
+          "scope": "runtime",
+          "optional": "true",
+          "type": null
+        }
+      ],
+      "parent": null,
+      "jar": {
+        "members": 117,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    },
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "origin": "https://repo.maven.apache.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0",
+      "pom_sha256": "c2e7f76d229f2a35e392922a23a53a0e3110e9e9877da7e71566d3baa33d07d2",
+      "jar_sha256": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5",
+      "jar_bytes": 67005,
+      "license_declarations": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "literal_dependencies": [
+        {
+          "groupId": "org.slf4j",
+          "artifactId": "slf4j-api",
+          "version": "1.7.13",
+          "scope": "runtime",
+          "optional": null,
+          "type": null
+        }
+      ],
+      "parent": null,
+      "jar": {
+        "members": 87,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    }
+  ],
+  "advisories": [
+    {
+      "coordinate": "com.hierynomus:smbj:0.15.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52142648355,
+  "planning_conclusion": "success"
+}

@@ -473,3 +473,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [FTPS UI compile failure and correction](quality/FTPS-ANDROID-52141632286-FAILURE.json)
 - [SMB connection approval](../app/src/main/java/com/decopa/filerion/core/SmbConnectionSpec.kt)
 - [SMBJ runtime dependency review](../scripts/probe_smb_runtime_candidates.py)
+- [Qualified FTPS LAN UI](quality/FTPS-ANDROID-52142310639.json)
+- [SMB runtime artifact observations](quality/SMB-RUNTIME-52142648287.json)
+- [SMB verified read-only policy](../app/src/main/java/com/decopa/filerion/core/SmbReadOnly.kt)
