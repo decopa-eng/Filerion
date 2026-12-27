@@ -220,7 +220,7 @@
     <string name="peer_transfer_share">Açık aktarım kartını alıcıya kopyalayın. Önce diğer cihazda alımı başlatın, ardından burada hemen Gönder düğmesine basın. Alıcı en fazla 15 saniye dinler.</string>
     <string name="peer_transfer_invalid">Geçersiz aktarım kartı, cihaz, yerel IPv4 adresi veya port (1024–65535).</string>
     <string name="peer_transfer_receive_confirm">Yalnızca özel kurtarma alanına alınsın mı? %1$s adresinde %2$s göndericisi için %3$d portu dinlenecek.</string>
-    <string name="peer_transfer_send_confirm">Bu özel kopya tam olarak %1$s:%2$d adresine gönderilsin mi?</string>
+    <string name="peer_transfer_send_confirm">Bu özel kopya %1$s adresinden tam olarak %2$s:%3$d adresine gönderilsin mi?</string>
     <string name="peer_transfer_listening">%1$d portunda eşleştirilmiş gönderici bekleniyor. Şimdi gönderimi başlatın.</string>
     <string name="peer_transfer_failed">Aktarım başarısız oldu veya zaman aşımına uğradı. Otomatik tekrar yok. Özel kurtarma kopyası kalabilir.</string>
     <string name="peer_transfer_sent">Eşleştirilmiş alıcı doğrulanmış özel kopyayı onayladı. Harici kaydetme doğrulanmadı.</string>
@@ -228,4 +228,7 @@
     <string name="peer_send_local_confirm">%1$s için doğrulanmış özel kopya hazırlansın mı? Bağlantı açılmadan önce aktarım ekranında ayrıca onay gerekecek.</string>
     <string name="recovery_save">Yeni dosya olarak kaydet…</string>
     <string name="recovery_save_warning">Doğrulanmış özel kopya %1$s. Kullanıcının seçtiği yeni belgeye kaydedin veya özel kopyayı ayrıca kaldırın. Özgün ad ve tür burada saklanmaz; seçicide istediğiniz adı belirleyin.</string>
+    <string name="peer_transfer_addresses">Kullanılabilir yerel IPv4 adresleri (cihaz keşfi değil)</string>
+    <string name="peer_transfer_choose_address">Yerel adresi seç</string>
+    <string name="peer_transfer_no_address">Uygun yerel IPv4 adresi yok. Yerel ağa bağlanıp yenileyin.</string>
 </resources>

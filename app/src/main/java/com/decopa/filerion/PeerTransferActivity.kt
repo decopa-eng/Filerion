@@ -39,7 +39,7 @@ internal class PeerTransferActivity : Activity() {
         const val EXTRA_COPY = "com.decopa.filerion.peer.COPY"
     }
     private data class Inventory(val local: String, val peer: String,
-                                 val copies: List<PrivateStageReceipt>)
+                                 val copies: List<PrivateStageReceipt>, val addresses: List<InetAddress>)
     private class Job {
         val cancelled = AtomicBoolean(false)
         val session = AtomicReference<PeerTransferSession?>(null)
@@ -90,7 +90,7 @@ internal class PeerTransferActivity : Activity() {
                         .filter { it.checkpoint.progress.phase == CopyPhase.VERIFIED && it.bytes <= PeerReadGrant.MAX_BYTES }
                         .map { PrivateStageReceipt(it.checkpoint.id,requireNotNull(it.checkpoint.evidence)) }
                     Inventory(requireNotNull(PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded)),
-                        PeerTransferCard.hex(trusted.fingerprint()),copies)
+                        PeerTransferCard.hex(trusted.fingerprint()),copies,PeerSocketOpening.availableLocalAddresses())
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active) return@runOnUiThread
@@ -134,7 +134,7 @@ internal class PeerTransferActivity : Activity() {
             preview.offer.scope.sha256,preview.sender,preview.recipient)
 
     private fun transfer(preview: PeerTransferCard.Preview, receipt: PrivateStageReceipt?,
-                         local: InetAddress?, remote: InetAddress, port: Int) {
+                         local: InetAddress, remote: InetAddress, port: Int) {
         val expected = inventory ?: return
         if (!active || busy || !hasNetwork()) return
         val work = Job()
@@ -156,6 +156,8 @@ internal class PeerTransferActivity : Activity() {
                         preview.sender != (if (sending) localPin else peerPin) ||
                         preview.recipient != (if (sending) peerPin else localPin))
                         throw IOException("Approval identity changed")
+                    if (local !in expected.addresses || local !in PeerSocketOpening.availableLocalAddresses())
+                        throw IOException("Selected local address unavailable")
                     val stager = AppCopyWorkspace.get(applicationContext)
                     work.check()
                     val prepared = if (receipt != null) {
@@ -171,11 +173,11 @@ internal class PeerTransferActivity : Activity() {
                         work.session.set(prepared)
                         work.check()
                         if (receipt != null) {
-                            prepared.executeConnect(InetSocketAddress(remote,port))
+                            prepared.executeConnect(InetSocketAddress(remote,port),local)
                             status = R.string.peer_transfer_sent
                         } else {
                             result = requireNotNull(prepared.executeAccept(
-                                InetSocketAddress(requireNotNull(local),port),remote) {
+                                InetSocketAddress(local,port),remote) {
                                 runOnUiThread {
                                     if (active && job === work && !work.cancelled.get()) {
                                         notice = getString(R.string.peer_transfer_listening,port)
@@ -236,6 +238,26 @@ internal class PeerTransferActivity : Activity() {
                 setOnClickListener { if (active && screen === owner) action() }
             })
         }
+        fun localField(current: Inventory): EditText {
+            val input = EditText(this).apply {
+                hint = getString(R.string.peer_transfer_local_ip)
+                setSingleLine(true); isSaveEnabled = false
+                inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                filters = arrayOf(InputFilter.LengthFilter(16))
+                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                if (current.addresses.size == 1) setText(current.addresses[0].hostAddress)
+            }
+            root.addView(input)
+            button(R.string.peer_transfer_choose_address,current.addresses.isNotEmpty()) {
+                dialog = AlertDialog.Builder(this).setTitle(R.string.peer_transfer_choose_address)
+                    .setItems(current.addresses.map { it.hostAddress ?: "" }.toTypedArray()) { _,which ->
+                        if (active && screen === owner && !busy)
+                            current.addresses.getOrNull(which)?.let { input.setText(it.hostAddress) }
+                    }.setNegativeButton(android.R.string.cancel,null).create().also { it.show() }
+            }
+            return input
+        }
         fun field(label: Int, limit: Int, initial: String = "") = EditText(this).apply {
             hint = getString(label); setText(initial)
             isSaveEnabled = false; setSingleLine(true)
@@ -261,6 +283,9 @@ internal class PeerTransferActivity : Activity() {
         else {
             line(getString(R.string.peer_pairing_enrolled))
             line(current.peer,true)
+            line(getString(R.string.peer_transfer_addresses),false)
+            if (current.addresses.isEmpty()) line(getString(R.string.peer_transfer_no_address))
+            else line(current.addresses.mapNotNull { it.hostAddress }.joinToString("\n"),true)
             button(R.string.refresh) { refresh() }
             val preview = outgoing
             if (preview == null) {
@@ -278,7 +303,7 @@ internal class PeerTransferActivity : Activity() {
                 if (current.copies.isEmpty()) line(getString(R.string.peer_transfer_no_copies))
                 line(getString(R.string.peer_transfer_receive))
                 val card = field(R.string.peer_transfer_card,PeerTransferCard.TEXT_SIZE)
-                val local = field(R.string.peer_transfer_local_ip,15)
+                val local = localField(current)
                 val remote = field(R.string.peer_transfer_remote_ip,15)
                 val port = field(R.string.peer_transfer_port,5,"47473")
                 button(R.string.peer_transfer_receive) {
@@ -287,7 +312,8 @@ internal class PeerTransferActivity : Activity() {
                     val sender = PeerTransferCard.address(remote.text.toString())
                     val number = PeerTransferCard.port(port.text.toString())
                     if (proposed == null || proposed.sender != current.peer || proposed.recipient != current.local ||
-                        address == null || sender == null || number == null) {
+                        address == null || address !in current.addresses ||
+                        sender == null || sender.isLoopbackAddress || number == null) {
                         notice = getString(R.string.peer_transfer_invalid); render()
                     } else confirm(describe(proposed)+"\n"+getString(R.string.peer_transfer_receive_confirm,
                         address.hostAddress ?: "",sender.hostAddress ?: "",number)) {
@@ -298,17 +324,20 @@ internal class PeerTransferActivity : Activity() {
                 line(describe(preview),true)
                 line(getString(R.string.peer_transfer_share))
                 line(requireNotNull(PeerTransferCard.encode(preview)),true)
+                val local = localField(current)
                 val remote = field(R.string.peer_transfer_remote_ip,15)
                 val port = field(R.string.peer_transfer_port,5,"47473")
                 button(R.string.peer_transfer_send) {
+                    val sourceAddress = PeerTransferCard.address(local.text.toString())
                     val address = PeerTransferCard.address(remote.text.toString())
                     val number = PeerTransferCard.port(port.text.toString())
                     val receipt = current.copies.firstOrNull { it.operationId == preview.offer.scope.stageId }
-                    if (address == null || number == null || receipt == null) {
+                    if (sourceAddress == null || sourceAddress !in current.addresses ||
+                        address == null || address.isLoopbackAddress || number == null || receipt == null) {
                         notice = getString(R.string.peer_transfer_invalid); render()
                     } else confirm(describe(preview)+"\n"+getString(R.string.peer_transfer_send_confirm,
-                        address.hostAddress ?: "",number)) {
-                        transfer(preview,receipt,null,address,number)
+                        sourceAddress.hostAddress ?: "",address.hostAddress ?: "",number)) {
+                        transfer(preview,receipt,sourceAddress,address,number)
                     }
                 }
                 button(android.R.string.cancel) { outgoing = null; render() }

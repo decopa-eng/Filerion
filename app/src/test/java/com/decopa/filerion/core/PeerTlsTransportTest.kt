@@ -421,7 +421,7 @@ class PeerTlsTransportTest {
                     port.complete(it)
                 }
             }
-            assertNull(sender.executeConnect(java.net.InetSocketAddress(loopback,port.get(5,TimeUnit.SECONDS))))
+            assertNull(sender.executeConnect(java.net.InetSocketAddress(loopback,port.get(5,TimeUnit.SECONDS)),loopback))
             val retained = requireNotNull(received.get(15,TimeUnit.SECONDS))
             assertEquals(receipt.evidence,retained.evidence)
             assertEquals(retained,target.revalidate(retained.operationId))
@@ -487,6 +487,12 @@ class PeerTlsTransportTest {
             try { PeerSocketOpening.connect(context,endpoint) { fail("Invalid endpoint reached socket opening"); false }
                 fail("Invalid endpoint accepted") } catch (_: IOException) {}
         }
+        try {
+            PeerSocketOpening.connect(context,java.net.InetSocketAddress(loopback,443),address(8,8,8,8)) {
+                fail("Invalid source reached socket opening"); false
+            }
+            fail("Invalid source accepted")
+        } catch (_: IOException) {}
         try {
             PeerSocketOpening.accept(context,java.net.InetSocketAddress(address(0,0,0,0),0),loopback,{ false }) {
                 fail("Wildcard listener opened")

@@ -91,8 +91,8 @@ internal class PeerTransferSession private constructor(
         executeOwned { context, _ -> openSocket(context) }
 
     /** Explicit resolved local-network endpoint; no DNS or automatic retry. */
-    fun executeConnect(endpoint: InetSocketAddress): PrivateStageReceipt? =
-        executeOwned { context, stopped -> PeerSocketOpening.connect(context,endpoint,stopped) }
+    fun executeConnect(endpoint: InetSocketAddress, local: InetAddress? = null): PrivateStageReceipt? =
+        executeOwned { context, stopped -> PeerSocketOpening.connect(context,endpoint,local,stopped) }
 
     /** Explicit short-lived foreground listener. No wildcard or background service. */
     fun executeAccept(local: InetSocketAddress, expectedRemote: InetAddress,

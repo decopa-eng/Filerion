@@ -4,6 +4,7 @@ import java.io.IOException
 import java.net.Inet4Address
 import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.NetworkInterface
 import java.net.SocketTimeoutException
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLServerSocket
@@ -30,22 +31,50 @@ internal object PeerSocketOpening {
             (first == 169 && second == 254)
     }
 
+    /** Local interface inventory only, no probing, DNS or discovery.
+     * Loopback remains available for host fixtures but is not offered to users.
+     * Fail closed on unavailable or excessive inventory rather than guessing.
+     */
+    fun availableLocalAddresses(): List<InetAddress> {
+        val interfaces = NetworkInterface.getNetworkInterfaces() ?: return emptyList()
+        val result = LinkedHashSet<InetAddress>()
+        var count = 0
+        var addresses = 0
+        while (interfaces.hasMoreElements()) {
+            if (++count > 64) throw IOException("Interface inventory exceeds bound")
+            val iface = interfaces.nextElement()
+            if (!iface.isUp || iface.isLoopback) continue
+            val entries = iface.inetAddresses
+            while (entries.hasMoreElements()) {
+                if (++addresses > 256) throw IOException("Address inventory exceeds bound")
+                val address = entries.nextElement()
+                if (!address.isLoopbackAddress && localAddress(address)) result.add(address)
+            }
+        }
+        if (result.size > 32) throw IOException("Too many local addresses")
+        return result.sortedBy { it.hostAddress }
+    }
+
     private fun check(stopped: () -> Boolean) {
         if (Thread.currentThread().isInterrupted || stopped()) throw StagedCopy.Cancelled()
     }
 
     fun connect(context: SSLContext, endpoint: InetSocketAddress,
-                stopped: () -> Boolean): SSLSocket {
+                local: InetAddress? = null, stopped: () -> Boolean): SSLSocket {
         val address = endpoint.address ?: throw IOException("Unresolved peer endpoint")
-        if (!localAddress(address) || endpoint.port !in 1..65535)
+        if (!localAddress(address) || endpoint.port !in 1..65535 ||
+            (local != null && (!localAddress(local) || local.isLoopbackAddress != address.isLoopbackAddress)))
             throw IOException("Peer endpoint rejected")
         check(stopped)
         val socket = context.socketFactory.createSocket() as SSLSocket
         try {
             socket.useClientMode = true
             socket.enabledProtocols = arrayOf("TLSv1.3")
+            if (local != null) socket.bind(InetSocketAddress(local,0))
             socket.connect(endpoint,CONNECT_MS)
             check(stopped)
+            if (local != null && socket.localAddress != local)
+                throw IOException("Local source address changed")
             return socket
         } catch (failure: Exception) {
             try { socket.close() } catch (_: Exception) {}

@@ -220,7 +220,7 @@
     <string name="peer_transfer_share">Copy the public transfer card to the receiver. Start receiving there, then promptly press Send here. The receiver listens for at most 15 seconds.</string>
     <string name="peer_transfer_invalid">Invalid transfer card, peer, local IPv4 address or port (1024–65535).</string>
     <string name="peer_transfer_receive_confirm">Receive into private recovery only? Listen on %1$s for sender %2$s, port %3$d.</string>
-    <string name="peer_transfer_send_confirm">Send this exact private copy to %1$s:%2$d?</string>
+    <string name="peer_transfer_send_confirm">Send this exact private copy from %1$s to %2$s:%3$d?</string>
     <string name="peer_transfer_listening">Waiting for paired sender on port %1$d. Start sending now.</string>
     <string name="peer_transfer_failed">Transfer failed or timed out. No automatic retry. A private recovery copy may remain.</string>
     <string name="peer_transfer_sent">Paired receiver acknowledged verified private staging. External saving is not confirmed.</string>
@@ -228,4 +228,7 @@
     <string name="peer_send_local_confirm">Prepare a verified private copy of %1$s? The transfer screen will require a separate approval before opening a connection.</string>
     <string name="recovery_save">Save as new file…</string>
     <string name="recovery_save_warning">Verified private copy %1$s. Save to a new user-selected document, or separately remove the private copy. Original name and type are not retained here; choose the desired name in the picker.</string>
+    <string name="peer_transfer_addresses">Available local IPv4 addresses (not device discovery)</string>
+    <string name="peer_transfer_choose_address">Choose local address</string>
+    <string name="peer_transfer_no_address">No eligible local IPv4 address. Connect to a local network and refresh.</string>
 </resources>
