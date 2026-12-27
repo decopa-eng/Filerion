@@ -1,6 +1,7 @@
 package com.decopa.filerion.core
 
 import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.security.MessageDigest
 import java.util.UUID
@@ -126,6 +127,13 @@ internal object PeerTransferCard {
             if (encode(preview) == text) preview else null
         } catch (_: IllegalArgumentException) { null }
     }
+
+    /** Ephemeral session label and untrusted numeric NSD routing hint. */
+    fun discoveryName(session: UUID): String = "Filerion-"+session.toString()
+
+    fun discoveryEndpoint(address: InetAddress, port: Int): InetSocketAddress? =
+        if (!address.isLoopbackAddress && PeerSocketOpening.localAddress(address) &&
+            port in 1024..65535) InetSocketAddress(address,port) else null
 
     /** Strict numeric IPv4 only; never resolve hostnames. */
     fun address(text: String): InetAddress? {

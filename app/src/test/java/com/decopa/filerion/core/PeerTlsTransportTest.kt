@@ -463,6 +463,12 @@ class PeerTlsTransportTest {
         assertEquals(47473,PeerTransferCard.port("47473"))
         assertNull(PeerTransferCard.port("65536"))
         assertNull(PeerTransferCard.port("08080"))
+        assertEquals("Filerion-"+session,PeerTransferCard.discoveryName(session))
+        assertNotEquals(PeerTransferCard.discoveryName(session),PeerTransferCard.discoveryName(named.offer.session))
+        val lan = InetAddress.getByAddress(byteArrayOf(192.toByte(),168.toByte(),1,2))
+        assertEquals(java.net.InetSocketAddress(lan,47473),PeerTransferCard.discoveryEndpoint(lan,47473))
+        assertNull(PeerTransferCard.discoveryEndpoint(loopback,47473))
+        assertNull(PeerTransferCard.discoveryEndpoint(lan,80))
     }
 
     @Test fun publicPairingCardRoundTripsWithoutGrantingTrust() {

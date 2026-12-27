@@ -238,4 +238,10 @@
     <string name="connect_local_permission_notice">Android 17, doğrudan yerel ağ bağlantıları için ayrı izin gerektirir. Yalnızca yerel dosya aktarımı veya yerel WebDAV sunucusu kullanacaksanız izin verin. Otomatik bağlantı başlatılmaz.</string>
     <string name="connect_local_permission_denied">Yerel ağ izni verilmedi. Yerel aktarımlar devre dışı; daha sonra sistem ayarlarından izin verebilirsiniz.</string>
     <string name="connect_local_permission_granted">Yerel ağ izni verildi. Bağlantıyı ayrıca onaylayın.</string>
+    <string name="peer_discovery_announce">Bekleyen bu aktarımı yerel ağda duyur</string>
+    <string name="peer_discovery_notice">Bekleme sırasında yalnızca geçici aktarım kimliği ve port duyurulur. Keşif, güven ilişkisi kurmaz.</string>
+    <string name="peer_discovery_find">Bekleyen alıcıyı bul</string>
+    <string name="peer_discovery_searching">Bu aktarım yerel ağda aranıyor…</string>
+    <string name="peer_discovery_found">Alıcı adresi bulundu. Adresi kontrol edip Gönder işlemini ayrıca onaylayın. Keşif, kimlik doğrulaması değildir.</string>
+    <string name="peer_discovery_not_found">Tek ve kesin bir bekleyen alıcı bulunamadı. Adresi elle girin.</string>
 </resources>

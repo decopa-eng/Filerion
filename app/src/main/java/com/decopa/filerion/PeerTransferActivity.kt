@@ -14,6 +14,7 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -62,6 +63,9 @@ internal class PeerTransferActivity : Activity() {
     private var screen = Any()
     private var inventory: Inventory? = null
     private var outgoing: PeerTransferCard.Preview? = null
+    private var sendLocal = ""
+    private var sendRemote = ""
+    private var sendPort = "47473"
     private var initialCopy: UUID? = null
     private var initialMetadata: PeerTransferCard.Metadata? = null
     private data class Received(val receipt: PrivateStageReceipt, val metadata: PeerTransferCard.Metadata?)
@@ -189,6 +193,9 @@ internal class PeerTransferActivity : Activity() {
                            metadata: PeerTransferCard.Metadata? = null) {
         val offer = PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
             PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256))
+        sendLocal = current.addresses.singleOrNull()?.hostAddress ?: ""
+        sendRemote = ""
+        sendPort = "47473"
         outgoing = if (metadata == null) PeerTransferCard.Preview(offer,current.local,current.peer)
             else requireNotNull(PeerTransferCard.named(offer,current.local,current.peer,metadata))
     }
@@ -198,8 +205,40 @@ internal class PeerTransferActivity : Activity() {
             preview.offer.scope.sha256,preview.sender,preview.recipient) +
             (preview.metadata?.let { "\n"+getString(R.string.peer_transfer_metadata,it.name,it.mime) } ?: "")
 
+    private fun findReceiver(preview: PeerTransferCard.Preview, local: InetAddress) {
+        if (!active || busy || outgoing !== preview || !hasNetwork() || !PeerDiscovery.supported()) return
+        val work = Job()
+        job = work; busy = true; notice = getString(R.string.peer_discovery_searching)
+        render()
+        try {
+            worker.execute {
+                val endpoint = try {
+                    work.check()
+                    val link = PeerLocalLink(local)
+                    PeerDiscovery.find(applicationContext,preview.offer.session) {
+                        work.cancelled.get() || link.stopped()
+                    }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || job !== work) return@runOnUiThread
+                    job = null; busy = false
+                    if (!work.cancelled.get() && endpoint != null) {
+                        sendRemote = endpoint.address.hostAddress ?: ""
+                        sendPort = endpoint.port.toString()
+                        notice = getString(R.string.peer_discovery_found)
+                    } else notice = getString(if (work.cancelled.get()) R.string.connect_cancelled
+                        else R.string.peer_discovery_not_found)
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            work.stop(); job = null; busy = false
+            notice = getString(R.string.connect_busy); render()
+        }
+    }
+
     private fun transfer(preview: PeerTransferCard.Preview, receipt: PrivateStageReceipt?,
-                         local: InetAddress, remote: InetAddress, port: Int) {
+                         local: InetAddress, remote: InetAddress, port: Int, advertise: Boolean = false) {
         val expected = inventory ?: return
         if (!active || busy || savePicker.busy || !hasNetwork()) return
         received = null
@@ -243,8 +282,12 @@ internal class PeerTransferActivity : Activity() {
                             prepared.executeConnect(InetSocketAddress(remote,port),local,link::stopped)
                             status = R.string.peer_transfer_sent
                         } else {
+                            val announcement: ((Int) -> AutoCloseable)? =
+                                if (advertise) { bound ->
+                                    PeerDiscovery.advertise(applicationContext,preview.offer.session,bound)
+                                } else null
                             result = requireNotNull(prepared.executeAccept(
-                                InetSocketAddress(local,port),remote,link::stopped) {
+                                InetSocketAddress(local,port),remote,link::stopped,announcement) {
                                 runOnUiThread {
                                     if (active && job === work && !work.cancelled.get()) {
                                         notice = getString(R.string.peer_transfer_listening,port)
@@ -450,6 +493,12 @@ internal class PeerTransferActivity : Activity() {
                 val local = localField(current)
                 val remote = field(R.string.peer_transfer_remote_ip,15)
                 val port = field(R.string.peer_transfer_port,5,"47473")
+                val announce = CheckBox(this).apply {
+                    text = getString(R.string.peer_discovery_announce)
+                    isSaveEnabled = false
+                    isEnabled = PeerDiscovery.supported()
+                }
+                if (PeerDiscovery.supported()) root.addView(announce)
                 button(R.string.peer_transfer_receive) {
                     val proposed = PeerTransferCard.decode(card.text.toString())
                     val address = PeerTransferCard.address(local.text.toString())
@@ -459,9 +508,12 @@ internal class PeerTransferActivity : Activity() {
                         address == null || address !in current.addresses ||
                         sender == null || sender.isLoopbackAddress || number == null) {
                         notice = getString(R.string.peer_transfer_invalid); render()
-                    } else confirm(describe(proposed)+"\n"+getString(R.string.peer_transfer_receive_confirm,
-                        address.hostAddress ?: "",sender.hostAddress ?: "",number)) {
-                        transfer(proposed,null,address,sender,number)
+                    } else {
+                        val advertise = announce.isChecked && PeerDiscovery.supported()
+                        val message = describe(proposed)+"\n"+getString(R.string.peer_transfer_receive_confirm,
+                            address.hostAddress ?: "",sender.hostAddress ?: "",number) +
+                            if (advertise) "\n"+getString(R.string.peer_discovery_notice) else ""
+                        confirm(message) { transfer(proposed,null,address,sender,number,advertise) }
                     }
                 }
             } else {
@@ -469,8 +521,20 @@ internal class PeerTransferActivity : Activity() {
                 line(getString(R.string.peer_transfer_share))
                 line(requireNotNull(PeerTransferCard.encode(preview)),true)
                 val local = localField(current)
-                val remote = field(R.string.peer_transfer_remote_ip,15)
-                val port = field(R.string.peer_transfer_port,5,"47473")
+                if (sendLocal.isNotEmpty()) local.setText(sendLocal)
+                val remote = field(R.string.peer_transfer_remote_ip,15,sendRemote)
+                val port = field(R.string.peer_transfer_port,5,sendPort)
+                if (PeerDiscovery.supported()) button(R.string.peer_discovery_find) {
+                    val selected = PeerTransferCard.address(local.text.toString())
+                    if (selected == null || selected !in current.addresses) {
+                        local.error = getString(R.string.peer_transfer_invalid)
+                    } else {
+                        sendLocal = local.text.toString()
+                        sendRemote = remote.text.toString()
+                        sendPort = port.text.toString()
+                        findReceiver(preview,selected)
+                    }
+                }
                 button(R.string.peer_transfer_send) {
                     val sourceAddress = PeerTransferCard.address(local.text.toString())
                     val address = PeerTransferCard.address(remote.text.toString())

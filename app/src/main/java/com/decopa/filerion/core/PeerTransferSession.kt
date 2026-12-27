@@ -98,8 +98,11 @@ internal class PeerTransferSession private constructor(
     /** Explicit short-lived foreground listener. No wildcard or background service. */
     fun executeAccept(local: InetSocketAddress, expectedRemote: InetAddress,
                       cancelled: () -> Boolean = { false },
+                      advertise: ((Int) -> AutoCloseable)? = null,
                       onListening: (Int) -> Unit): PrivateStageReceipt? =
-        executeOwned(cancelled) { context, stopped -> PeerSocketOpening.accept(context,local,expectedRemote,stopped,onListening) }
+        executeOwned(cancelled) { context, stopped ->
+            PeerSocketOpening.accept(context,local,expectedRemote,stopped,advertise,onListening)
+        }
 
     private fun executeOwned(cancelled: () -> Boolean = { false },
                              openSocket: (SSLContext, () -> Boolean) -> SSLSocket): PrivateStageReceipt? {

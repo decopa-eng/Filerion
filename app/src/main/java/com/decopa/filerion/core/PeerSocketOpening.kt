@@ -88,12 +88,19 @@ internal object PeerSocketOpening {
      * A mismatched remote address terminates the attempt; no second accept.
      */
     fun accept(context: SSLContext, local: InetSocketAddress, expectedRemote: InetAddress,
-               stopped: () -> Boolean, onListening: (Int) -> Unit): SSLSocket {
+               stopped: () -> Boolean, advertise: ((Int) -> AutoCloseable)? = null,
+               onListening: (Int) -> Unit): SSLSocket {
         val address = local.address ?: throw IOException("Unresolved local endpoint")
         if (!localAddress(address) || !localAddress(expectedRemote))
             throw IOException("Peer listener endpoint rejected")
         check(stopped)
         val listener = context.serverSocketFactory.createServerSocket() as SSLServerSocket
+        var announcement: AutoCloseable? = null
+        fun stopAnnouncement() {
+            val owned = announcement
+            announcement = null
+            try { owned?.close() } catch (_: Exception) {}
+        }
         try {
             listener.useClientMode = false
             listener.needClientAuth = true
@@ -101,6 +108,8 @@ internal object PeerSocketOpening {
             listener.bind(local,1)
             listener.soTimeout = POLL_MS
             val started = System.nanoTime()
+            check(stopped)
+            announcement = advertise?.invoke(listener.localPort)
             check(stopped)
             onListening(listener.localPort)
             while (true) {
@@ -115,6 +124,7 @@ internal object PeerSocketOpening {
                         socket.inetAddress != expectedRemote)
                         throw IOException("Peer connection rejected")
                     listener.close()
+                    stopAnnouncement()
                     return socket
                 } catch (failure: Exception) {
                     try { socket.close() } catch (_: Exception) {}
@@ -126,6 +136,7 @@ internal object PeerSocketOpening {
             throw IOException("Peer listener failed")
         } finally {
             try { listener.close() } catch (_: Exception) {}
+            stopAnnouncement()
         }
     }
 }

@@ -238,4 +238,10 @@
     <string name="connect_local_permission_notice">Android 17 requires separate permission for direct local-network connections. Grant it only if you intend to use local file transfer or a local WebDAV server. No connection starts automatically.</string>
     <string name="connect_local_permission_denied">Local network permission not granted. Local transfers are disabled; you can grant access later in system settings.</string>
     <string name="connect_local_permission_granted">Local network permission granted. Confirm the connection separately.</string>
+    <string name="peer_discovery_announce">Advertise this waiting transfer on the local network</string>
+    <string name="peer_discovery_notice">Only the temporary transfer ID and port are advertised while waiting. Discovery does not establish trust.</string>
+    <string name="peer_discovery_find">Find waiting receiver</string>
+    <string name="peer_discovery_searching">Searching for this transfer on the local network…</string>
+    <string name="peer_discovery_found">Receiver address found. Review the address and confirm Send separately. Discovery is not identity verification.</string>
+    <string name="peer_discovery_not_found">No unambiguous waiting receiver found. Enter the address manually.</string>
 </resources>
