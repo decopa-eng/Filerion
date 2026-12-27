@@ -135,8 +135,8 @@ class MainActivity : Activity() {
     private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
     private var propertiesDialog: AlertDialog? = null
-    private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String,
-                                     val sourceId: String, val mime: String)
+    private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String?,
+                                     val sourceId: String?, val mime: String)
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
     private var exportLoading = false
     private var transferText: TextView? = null
@@ -416,6 +416,10 @@ class MainActivity : Activity() {
                     text = getString(R.string.export_copy)
                     setOnClickListener { confirmCopy(entry, snapshot) }
                 })
+                if (ExportPolicy.eligible(entry, snapshot) && peerTransferAvailable()) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.peer_send_local)
+                    setOnClickListener { confirmCopy(entry, snapshot, peerTransfer = true) }
+                })
             })
         }
         val dialog = builder.create()
@@ -479,13 +483,78 @@ class MainActivity : Activity() {
                     android.text.format.Formatter.formatFileSize(this, it.bytes), getString(state))
             }.toTypedArray()
             builder.setTitle(getString(R.string.recovery_title) + "\n" + summary)
-            builder.setItems(labels) { _, index -> confirmRecoveryDiscard(candidates[index]) }
+            builder.setItems(labels) { _, index -> showRecoveryActions(candidates[index]) }
         }
         propertiesDialog?.dismiss()
         val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun showRecoveryActions(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        if (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED) {
+            confirmRecoveryDiscard(candidate)
+            return
+        }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
+            .setMessage(getString(R.string.recovery_save_warning,candidate.checkpoint.id.toString()))
+            .setPositiveButton(R.string.recovery_save) { _, _ -> prepareRecoveryExport(candidate) }
+            .setNeutralButton(R.string.recovery_remove) { _, _ -> confirmRecoveryDiscard(candidate) }
+            .setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun prepareRecoveryExport(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy ||
+            candidate.checkpoint.progress.phase != CopyPhase.VERIFIED) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val checkpoint = candidate.checkpoint
+                    if (stager.checkpoint(checkpoint.id) != checkpoint)
+                        throw java.io.IOException("Recovery selection changed")
+                    val receipt = stager.revalidate(checkpoint.id) { cancellation.isCanceled }
+                    if (receipt.evidence != checkpoint.evidence ||
+                        receipt.evidence.bytes > ExportPolicy.MAX_BYTES)
+                        throw java.io.IOException("Recovery receipt rejected")
+                    cancellation.throwIfCanceled()
+                    // Peer transfer carries no trusted filename or MIME. Choose a
+                    // new generic document; the user may rename it in the picker.
+                    val mime = "application/octet-stream"
+                    val request = SafNewDocumentExporter(applicationContext,stager)
+                        .createIntent("recovered-"+receipt.operationId+".bin",mime)
+                    PendingExport(receipt,null,null,mime) to request
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun confirmRecoveryDiscard(candidate: RecoveryCandidate) {
@@ -714,18 +783,24 @@ class MainActivity : Activity() {
         return peerPickerHint(id, pair, tabs.tabs.firstOrNull { it.id == peer }, passiveResult)
     }
 
-    private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+    private fun peerTransferAvailable(): Boolean =
+        packageName == "com.decopa.filerion.connecttest" &&
+            checkSelfPermission(android.Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+
+    private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries, peerTransfer: Boolean = false) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
             tree == null || !ExportPolicy.eligible(entry, snapshot)) return
-        val hint = copyHint()
-        val warning = getString(R.string.export_warning, DisplayLabel.safe(entry.displayName)) +
-            if (hint == null) "" else "\n\n" + getString(R.string.export_peer_hint)
+        if (peerTransfer && !peerTransferAvailable()) return
+        val hint = if (peerTransfer) null else copyHint()
+        val warning = if (peerTransfer) getString(R.string.peer_send_local_confirm, DisplayLabel.safe(entry.displayName))
+            else getString(R.string.export_warning, DisplayLabel.safe(entry.displayName)) +
+                if (hint == null) "" else "\n\n" + getString(R.string.export_peer_hint)
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.export_copy)
+            .setTitle(if (peerTransfer) R.string.peer_send_local else R.string.export_copy)
             .setMessage(warning)
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot, hint) }
+            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot, hint, peerTransfer) }
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
@@ -733,14 +808,15 @@ class MainActivity : Activity() {
     }
 
     private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
-                            proposedHint: ExplorerTab<Uri>?) {
+                            proposedHint: ExplorerTab<Uri>?, peerTransfer: Boolean = false) {
         val selected = tree ?: return
         val authority = selected.authority ?: return
         val mime = entry.mimeType ?: return
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
             !ExportPolicy.eligible(entry, snapshot)) return
         val selectedTrail = trail
-        val hint = proposedHint?.takeIf { it === copyHint() }
+        if (peerTransfer && !peerTransferAvailable()) return
+        val hint = if (peerTransfer) null else proposedHint?.takeIf { it === copyHint() }
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -757,12 +833,14 @@ class MainActivity : Activity() {
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = SafCopyImporter(applicationContext, stager).stage(selected,
                         selectedTrail.currentId, entry, snapshot, UUID.randomUUID(), ExportPolicy.MAX_BYTES, cancellation, observer)
-                    val exporter = SafNewDocumentExporter(applicationContext, stager)
-                    val initial = hint?.let {
-                        exporter.initialDirectory(it.root, it.trail.currentId, cancellation)
+                    val request = if (peerTransfer) null else {
+                        val exporter = SafNewDocumentExporter(applicationContext, stager)
+                        val initial = hint?.let {
+                            exporter.initialDirectory(it.root, it.trail.currentId, cancellation)
+                        }
+                        exporter.createIntent(entry.displayName, mime, initial)
                     }
                     cancellation.throwIfCanceled()
-                    val request = exporter.createIntent(entry.displayName, mime, initial)
                     PendingExport(receipt, authority, entry.documentId, mime) to request
                 } catch (_: Exception) {
                     null
@@ -777,7 +855,16 @@ class MainActivity : Activity() {
                     if (prepared == null) {
                         exportNotice = R.string.export_failed
                         render()
-                    } else launchExportPicker(prepared.first, prepared.second)
+                    } else if (peerTransfer) {
+                        if (peerTransferAvailable()) {
+                            // The extra is only a selection hint, not file or network authority.
+                            startActivity(Intent(this,PeerTransferActivity::class.java).putExtra(
+                                PeerTransferActivity.EXTRA_COPY,prepared.first.receipt.operationId.toString()))
+                        } else {
+                            exportNotice = R.string.connect_offline
+                            render()
+                        }
+                    } else launchExportPicker(prepared.first, requireNotNull(prepared.second))
                 }
             }
         } catch (_: RejectedExecutionException) {
@@ -822,9 +909,11 @@ class MainActivity : Activity() {
         try {
             task = worker.submit {
                 val completed = try {
-                    SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
-                        .exportCreated(pending.receipt, target, pending.authority, pending.sourceId,
-                            pending.mime, cancellation, observer)
+                    val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
+                    if (pending.authority == null && pending.sourceId == null)
+                        exporter.exportPrivateCreated(pending.receipt,target,pending.mime,cancellation,observer)
+                    else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
+                        requireNotNull(pending.sourceId),pending.mime,cancellation,observer)
                     true
                 } catch (_: Exception) {
                     false

@@ -36,6 +36,7 @@ import java.util.concurrent.atomic.AtomicReference
 internal class PeerTransferActivity : Activity() {
     companion object {
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
+        const val EXTRA_COPY = "com.decopa.filerion.peer.COPY"
     }
     private data class Inventory(val local: String, val peer: String,
                                  val copies: List<PrivateStageReceipt>)
@@ -51,6 +52,7 @@ internal class PeerTransferActivity : Activity() {
     private var screen = Any()
     private var inventory: Inventory? = null
     private var outgoing: PeerTransferCard.Preview? = null
+    private var initialCopy: UUID? = null
     private var notice: String? = null
     private var dialog: AlertDialog? = null
     private var job: Job? = null
@@ -62,6 +64,10 @@ internal class PeerTransferActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         active = true
+        initialCopy = intent.getStringExtra(EXTRA_COPY)?.let { raw ->
+            try { UUID.fromString(raw).takeIf { it.toString() == raw } } catch (_: IllegalArgumentException) { null }
+        }
+        intent.removeExtra(EXTRA_COPY)
         if (hasNetwork()) refresh() else render()
     }
 
@@ -90,6 +96,15 @@ internal class PeerTransferActivity : Activity() {
                     if (!active) return@runOnUiThread
                     busy = false; inventory = result
                     notice = if (result == null) getString(R.string.peer_transfer_pair_first) else null
+                    if (result != null) {
+                        val hint = initialCopy
+                        initialCopy = null
+                        if (hint != null) {
+                            val copy = result.copies.firstOrNull { it.operationId == hint }
+                            if (copy != null) selectCopy(result,copy)
+                            else notice = getString(R.string.peer_transfer_invalid)
+                        }
+                    }
                     render()
                 }
             }
@@ -105,6 +120,13 @@ internal class PeerTransferActivity : Activity() {
             .setPositiveButton(R.string.connect_continue) { _,_ ->
                 if (active && screen === owner && !busy && hasNetwork()) action()
             }.create().also { it.show() }
+    }
+
+    private fun selectCopy(current: Inventory, copy: PrivateStageReceipt) {
+        outgoing = PeerTransferCard.Preview(
+            PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
+                PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256)),
+            current.local,current.peer)
     }
 
     private fun describe(preview: PeerTransferCard.Preview): String =
@@ -248,10 +270,7 @@ internal class PeerTransferActivity : Activity() {
                         .setItems(labels) { _,which ->
                             if (active && screen === owner && !busy) {
                                 val copy = current.copies.getOrNull(which) ?: return@setItems
-                                outgoing = PeerTransferCard.Preview(
-                                    PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
-                                        PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256)),
-                                    current.local,current.peer)
+                                selectCopy(current,copy)
                                 render()
                             }
                         }.setNegativeButton(android.R.string.cancel,null).create().also { it.show() }

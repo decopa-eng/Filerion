@@ -69,8 +69,24 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
     fun exportCreated(receipt: PrivateStageReceipt, result: Intent, sourceAuthority: String,
                       sourceId: String, mime: String, cancellation: CancellationSignal,
                       progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt {
-        require(ExportPolicy.validMime(mime))
         require(sourceAuthority.isNotBlank() && sourceId.isNotBlank())
+        return exportCreatedInternal(receipt,result,sourceAuthority,sourceId,mime,cancellation,progress)
+    }
+
+    /** A verified app-private source has no external provider identity. Still
+     * requires the one-shot successful CREATE_DOCUMENT result and empty target.
+     * Never accepts an arbitrary pre-existing document or a remote filename. */
+    fun exportPrivateCreated(receipt: PrivateStageReceipt, result: Intent, mime: String,
+                             cancellation: CancellationSignal,
+                             progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
+        exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress)
+
+    private fun exportCreatedInternal(receipt: PrivateStageReceipt, result: Intent,
+                      sourceAuthority: String?, sourceId: String?, mime: String,
+                      cancellation: CancellationSignal,
+                      progress: (TransferProgress) -> Unit): NewDocumentReceipt {
+        require(ExportPolicy.validMime(mime))
+        require((sourceAuthority == null) == (sourceId == null))
         val uri = result.data ?: throw IOException("Missing created document")
         val authority = uri.authority ?: throw IOException("Missing document authority")
         if (uri.scheme != "content" || DocumentsContract.isTreeUri(uri) ||

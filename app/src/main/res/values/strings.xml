@@ -224,4 +224,8 @@
     <string name="peer_transfer_listening">Waiting for paired sender on port %1$d. Start sending now.</string>
     <string name="peer_transfer_failed">Transfer failed or timed out. No automatic retry. A private recovery copy may remain.</string>
     <string name="peer_transfer_sent">Paired receiver acknowledged verified private staging. External saving is not confirmed.</string>
+    <string name="peer_send_local">Send to paired device…</string>
+    <string name="peer_send_local_confirm">Prepare a verified private copy of %1$s? The transfer screen will require a separate approval before opening a connection.</string>
+    <string name="recovery_save">Save as new file…</string>
+    <string name="recovery_save_warning">Verified private copy %1$s. Save to a new user-selected document, or separately remove the private copy. Original name and type are not retained here; choose the desired name in the picker.</string>
 </resources>

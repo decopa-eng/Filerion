@@ -224,4 +224,8 @@
     <string name="peer_transfer_listening">%1$d portunda eşleştirilmiş gönderici bekleniyor. Şimdi gönderimi başlatın.</string>
     <string name="peer_transfer_failed">Aktarım başarısız oldu veya zaman aşımına uğradı. Otomatik tekrar yok. Özel kurtarma kopyası kalabilir.</string>
     <string name="peer_transfer_sent">Eşleştirilmiş alıcı doğrulanmış özel kopyayı onayladı. Harici kaydetme doğrulanmadı.</string>
+    <string name="peer_send_local">Eşleştirilmiş cihaza gönder…</string>
+    <string name="peer_send_local_confirm">%1$s için doğrulanmış özel kopya hazırlansın mı? Bağlantı açılmadan önce aktarım ekranında ayrıca onay gerekecek.</string>
+    <string name="recovery_save">Yeni dosya olarak kaydet…</string>
+    <string name="recovery_save_warning">Doğrulanmış özel kopya %1$s. Kullanıcının seçtiği yeni belgeye kaydedin veya özel kopyayı ayrıca kaldırın. Özgün ad ve tür burada saklanmaz; seçicide istediğiniz adı belirleyin.</string>
 </resources>
