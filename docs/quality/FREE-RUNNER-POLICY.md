@@ -18,3 +18,5 @@ RUN-039 [exact checkout](https://github.com/decopa-eng/Filerion/actions/runs/519
 RUN-043 evidence recorded; the new metadata-only vendor comparison adds a tenth reviewed standard public Ubuntu workflow to the allowlist. No paid fallback required; actual new policy CI pending.
 
 2026-12-27: twelfth reviewed workflow connect-candidate-review.yml: static standard public Ubuntu, exact main guard, contents read, ten-minute cap, no external actions or artifact uploads. Passive six-coordinate metadata/ZIP/advisory observations only; no candidate execution. Allowlist updated; planning/actual CI pending.
+
+2026-12-27: add thirteenth reviewed workflow connect-graph-review.yml, same static public main/contents-read/Ubuntu guard, 15-minute limit; temporary Gradle configuration and resolution only, no candidate code execution or artifact upload. Actual CI pending.

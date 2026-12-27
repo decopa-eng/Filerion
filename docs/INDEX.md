@@ -342,3 +342,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Passive candidate probe](../scripts/probe_connect_candidate.py)
 
 - [First passive probe failure and corrective action](quality/CONNECT-PASSIVE-52049268587-FAILURE.json)
+
+- [Passive six-coordinate evidence](quality/CONNECT-PASSIVE-52049511447.json)
+- [Runtime graph probe](../scripts/probe_connect_graph.py) and [Gradle task](quality/probes/ConnectGraphProbe.gradle.kts)

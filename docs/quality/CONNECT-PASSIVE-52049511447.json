@@ -1,0 +1,1158 @@
+{
+  "run_id": 52049511447,
+  "job_id": 160936965866,
+  "conclusion": "success",
+  "fixtures": {
+    "passed": 12,
+    "total": 12
+  },
+  "commit": "7ae34a18b48957716873e39b7d2d365dbd181d8a",
+  "coordinates": 6,
+  "osv_queries": 6,
+  "matched_coordinates": 0,
+  "effective_graph_resolved": false,
+  "publisher_trust_verified": false,
+  "binary_executed": false,
+  "dependency_adoption": false,
+  "records": [
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-android/5.5.1/okhttp-android-5.5.1",
+      "pom_sha256": "d9aa6a615a54146f08ce0e298b382e79ebe310161992040b07ed52ed29de8c3b",
+      "module_sha256": "67a1f222960668845bb00002aa63424ff804584000bde84f1269ae188184e496",
+      "binary_sha256": "ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1",
+      "binary_bytes": 949648,
+      "metadata": {
+        "packaging": "aar",
+        "literal_dependencies": [
+          {
+            "groupId": "org.jetbrains.kotlin",
+            "artifactId": "kotlin-stdlib",
+            "version": "2.1.21",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          },
+          {
+            "groupId": "com.squareup.okio",
+            "artifactId": "okio-jvm",
+            "version": "3.18.1",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          },
+          {
+            "groupId": "androidx.annotation",
+            "artifactId": "annotation-jvm",
+            "version": "1.10.0",
+            "scope": "runtime",
+            "type": null,
+            "optional": null
+          },
+          {
+            "groupId": "androidx.startup",
+            "artifactId": "startup-runtime",
+            "version": "1.2.0",
+            "scope": "runtime",
+            "type": null,
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://github.com/lysine-dev/okhttp",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "platform_publication",
+        "component": {
+          "url": "../../okhttp/5.5.1/okhttp-5.5.1.module",
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": "5.5.1",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        },
+        "root_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/5.5.1/okhttp-5.5.1.module",
+        "root_sha256": "1c5b0837a46d13aec4493b97066c896f0f8f26e5c6b3535bec4355bce2a8e1bb",
+        "root_backlinks": [
+          "androidApiElements-published",
+          "androidRuntimeElements-published",
+          "androidSourcesElements-published"
+        ]
+      },
+      "variants": [
+        {
+          "name": "androidApiElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "android",
+            "org.gradle.libraryelements": "aar",
+            "org.gradle.usage": "java-api",
+            "org.jetbrains.kotlin.platform.type": "androidJvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "com.squareup.okio",
+              "module": "okio",
+              "version": {
+                "requires": "3.18.1"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.2.21"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "androidRuntimeElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "android",
+            "org.gradle.libraryelements": "aar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "androidJvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "com.squareup.okio",
+              "module": "okio",
+              "version": {
+                "requires": "3.18.1"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.2.21"
+              }
+            },
+            {
+              "group": "androidx.annotation",
+              "module": "annotation",
+              "version": {
+                "requires": "1.10.0"
+              }
+            },
+            {
+              "group": "androidx.startup",
+              "module": "startup-runtime",
+              "version": {
+                "requires": "1.2.0"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "androidSourcesElements-published",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "android",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "androidJvm"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        }
+      ],
+      "archive": {
+        "members": 7,
+        "manifest_sha256": "41f35f6009b13844ffdef8bdcdd291738813d4182f10c500c2b03fb9dc4d43cb",
+        "manifest_text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    package=\"okhttp.okhttp3\" >\n\n    <uses-sdk android:minSdkVersion=\"21\" />\n\n    <uses-permission android:name=\"android.permission.INTERNET\" />\n\n    <application>\n        <provider\n            android:name=\"androidx.startup.InitializationProvider\"\n            android:authorities=\"${applicationId}.androidx-startup\"\n            android:exported=\"false\"\n            tools:node=\"merge\" >\n            <meta-data\n                android:name=\"okhttp3.internal.platform.PlatformInitializer\"\n                android:value=\"androidx.startup\" />\n        </provider>\n    </application>\n\n</manifest>",
+        "aar_metadata": "aarFormatVersion=1.0\naarMetadataVersion=1.0\nminCompileSdk=37\nminCompileSdkExtension=0\nminAndroidGradlePluginVersion=1.0.0\ncoreLibraryDesugaringEnabled=false\n",
+        "classes_sha256": "1dc59d283780d37a351698cc7b6f790fe8dab522c2a048541e625296bdf6e837",
+        "classes": {
+          "members": 426,
+          "license_notice_leads": [],
+          "signature_markers": [],
+          "nested_archive_count": 0,
+          "signature_verified": false,
+          "license_cleared": false
+        },
+        "extra_jars": [],
+        "native_members": [],
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-jvm/5.5.1/okhttp-jvm-5.5.1",
+      "pom_sha256": "146234d3d3554709dc77e99d25dcd74c6e1dc00d9a33aa55010090b566a7bfd2",
+      "module_sha256": "7050e29ffb6337322c1c73f29105cef67221c0234ebea869a127362a23be5023",
+      "binary_sha256": "4039527bd1f2e40b66e20b0e52c689cf56074b938ea02678141495f5160f1047",
+      "binary_bytes": 963622,
+      "metadata": {
+        "packaging": "jar",
+        "literal_dependencies": [
+          {
+            "groupId": "org.jetbrains.kotlin",
+            "artifactId": "kotlin-stdlib",
+            "version": "2.1.21",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          },
+          {
+            "groupId": "com.squareup.okio",
+            "artifactId": "okio-jvm",
+            "version": "3.18.1",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://github.com/lysine-dev/okhttp",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "platform_publication",
+        "component": {
+          "url": "../../okhttp/5.5.1/okhttp-5.5.1.module",
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": "5.5.1",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        },
+        "root_url": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/5.5.1/okhttp-5.5.1.module",
+        "root_sha256": "1c5b0837a46d13aec4493b97066c896f0f8f26e5c6b3535bec4355bce2a8e1bb",
+        "root_backlinks": [
+          "jvmApiElements-published",
+          "jvmRuntimeElements-published",
+          "jvmSourcesElements-published"
+        ]
+      },
+      "variants": [
+        {
+          "name": "jvmApiElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-api",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "com.squareup.okio",
+              "module": "okio",
+              "version": {
+                "requires": "3.18.1"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.2.21"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "jvmRuntimeElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "com.squareup.okio",
+              "module": "okio",
+              "version": {
+                "requires": "3.18.1"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.2.21"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "jvmSourcesElements-published",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        }
+      ],
+      "archive": {
+        "members": 419,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+      "origin": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.18.1/okio-jvm-3.18.1",
+      "pom_sha256": "6457712bf7dfdfa0d1b25a303600288c34a1ff8613d55c24c8c99bcc63301dd0",
+      "module_sha256": "3581865143cbe7556e1975be4c823834a7b775534de856d0b355c77af946027b",
+      "binary_sha256": "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be",
+      "binary_bytes": 392463,
+      "metadata": {
+        "packaging": "jar",
+        "literal_dependencies": [
+          {
+            "groupId": "org.jetbrains.kotlin",
+            "artifactId": "kotlin-stdlib",
+            "version": "2.1.21",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://github.com/lysine-dev/okio/",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "platform_publication",
+        "component": {
+          "url": "../../okio/3.18.1/okio-3.18.1.module",
+          "group": "com.squareup.okio",
+          "module": "okio",
+          "version": "3.18.1",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        },
+        "root_url": "https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.18.1/okio-3.18.1.module",
+        "root_sha256": "1616f212eabcb6c1c2d04ff5c80d9132c0e5f4e408c659d5ee47aef28ebc5d10",
+        "root_backlinks": [
+          "jvmApiElements-published",
+          "jvmRuntimeElements-published",
+          "jvmSourcesElements-published"
+        ]
+      },
+      "variants": [
+        {
+          "name": "jvmApiElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-api",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "jvmRuntimeElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.21"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "jvmSourcesElements-published",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        }
+      ],
+      "archive": {
+        "members": 126,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.1.21",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.1.21/kotlin-stdlib-2.1.21",
+      "pom_sha256": "c5524086ca3e49a67986df8fdccd66037baf5f3c5a358b76f9dd609bee7bb638",
+      "module_sha256": "0d3735043d68b7a5afb44d27de65f80a9d2b208462709c2edbb48fd5b395ad8a",
+      "binary_sha256": "263bdc679e1f62012db7b091796279b6d71cf36f4797a98ff1ace05835f201c8",
+      "binary_bytes": 1724058,
+      "metadata": {
+        "packaging": "jar",
+        "literal_dependencies": [
+          {
+            "groupId": "org.jetbrains",
+            "artifactId": "annotations",
+            "version": "13.0",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://github.com/JetBrains/kotlin",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "direct",
+        "component": {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": "2.1.21",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        }
+      },
+      "variants": [
+        {
+          "name": "jvmApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-api",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains",
+              "module": "annotations",
+              "version": {
+                "requires": "13.0"
+              }
+            }
+          ],
+          "dependencyConstraints": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-jdk7",
+              "version": {
+                "requires": "1.8.0"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-jdk8",
+              "version": {
+                "requires": "1.8.0"
+              }
+            }
+          ],
+          "available-at": null
+        },
+        {
+          "name": "jvmRuntimeElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains",
+              "module": "annotations",
+              "version": {
+                "requires": "13.0"
+              }
+            }
+          ],
+          "dependencyConstraints": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common",
+              "version": {
+                "requires": "2.1.21"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-jdk7",
+              "version": {
+                "requires": "1.8.0"
+              }
+            },
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-jdk8",
+              "version": {
+                "requires": "1.8.0"
+              }
+            }
+          ],
+          "available-at": null
+        },
+        {
+          "name": "jvmSourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "metadataApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-metadata",
+            "org.jetbrains.kotlin.platform.type": "common"
+          },
+          "dependencies": null,
+          "dependencyConstraints": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common",
+              "version": {
+                "requires": "2.1.21"
+              }
+            }
+          ],
+          "available-at": null
+        },
+        {
+          "name": "metadataSourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.platform.type": "common"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "nativeApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-api",
+            "org.jetbrains.kotlin.platform.type": "native"
+          },
+          "dependencies": null,
+          "dependencyConstraints": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib-common",
+              "version": {
+                "requires": "2.1.21"
+              }
+            }
+          ],
+          "available-at": null
+        },
+        {
+          "name": "jsApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-api",
+            "org.jetbrains.kotlin.js.compiler": "ir",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-js/2.1.21/kotlin-stdlib-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "jsRuntimeElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.js.compiler": "ir",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-js/2.1.21/kotlin-stdlib-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "jsSourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.js.compiler": "ir",
+            "org.jetbrains.kotlin.platform.type": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-js/2.1.21/kotlin-stdlib-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmJsApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-api",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-js/2.1.21/kotlin-stdlib-wasm-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmJsRuntimeElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-js/2.1.21/kotlin-stdlib-wasm-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmJsSourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "js"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-js/2.1.21/kotlin-stdlib-wasm-js-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-js",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmWasiApiElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-api",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "wasi"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-wasi/2.1.21/kotlin-stdlib-wasm-wasi-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-wasi",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmWasiRuntimeElements",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.klib.packaging": "packed",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "wasi"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-wasi/2.1.21/kotlin-stdlib-wasm-wasi-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-wasi",
+            "version": "2.1.21"
+          }
+        },
+        {
+          "name": "wasmWasiSourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "non-jvm",
+            "org.gradle.usage": "kotlin-runtime",
+            "org.jetbrains.kotlin.platform.type": "wasm",
+            "org.jetbrains.kotlin.wasm.target": "wasi"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": {
+            "url": "../../kotlin-stdlib-wasm-wasi/2.1.21/kotlin-stdlib-wasm-wasi-2.1.21.module",
+            "group": "org.jetbrains.kotlin",
+            "module": "kotlin-stdlib-wasm-wasi",
+            "version": "2.1.21"
+          }
+        }
+      ],
+      "archive": {
+        "members": 1014,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.10.0/annotation-jvm-1.10.0",
+      "pom_sha256": "5eece0903b4810aa1da85414dc4c2746046d878a543aa12dd4f1fe74171f7506",
+      "module_sha256": "42afca374194273e4067b937cfc447bd3c8c4fd441f41d44f954050dfd6106dd",
+      "binary_sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697",
+      "binary_bytes": 62171,
+      "metadata": {
+        "packaging": "jar",
+        "literal_dependencies": [
+          {
+            "groupId": "org.jetbrains.kotlin",
+            "artifactId": "kotlin-stdlib",
+            "version": "2.1.20",
+            "scope": "compile",
+            "type": null,
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://cs.android.com/androidx/platform/frameworks/support",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "platform_publication",
+        "component": {
+          "url": "../../annotation/1.10.0/annotation-1.10.0.module",
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": "1.10.0",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        },
+        "root_url": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.10.0/annotation-1.10.0.module",
+        "root_sha256": "5b2d4387f384e5913a4aec979a20ece13bb5ce992bc90a962dea1feea7fa89e9",
+        "root_backlinks": [
+          "jvmApiElements-published",
+          "jvmRuntimeElements-published",
+          "jvmSourcesElements-published"
+        ]
+      },
+      "variants": [
+        {
+          "name": "jvmApiElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-api",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.20"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "jvmRuntimeElements-published",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": [
+            {
+              "group": "org.jetbrains.kotlin",
+              "module": "kotlin-stdlib",
+              "version": {
+                "requires": "2.1.20"
+              }
+            }
+          ],
+          "dependencyConstraints": [
+            {
+              "group": "org.jetbrains.compose.annotation-internal",
+              "module": "annotation",
+              "version": {
+                "requires": "1.8.0"
+              },
+              "reason": "prevents symbols duplication"
+            }
+          ],
+          "available-at": null
+        },
+        {
+          "name": "jvmSourcesElements-published",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.jvm.environment": "standard-jvm",
+            "org.gradle.libraryelements": "jar",
+            "org.gradle.usage": "java-runtime",
+            "org.jetbrains.kotlin.platform.type": "jvm"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        }
+      ],
+      "archive": {
+        "members": 88,
+        "license_notice_leads": [
+          {
+            "member": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+            "bytes": 10175,
+            "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0"
+          }
+        ],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "androidx.startup:startup-runtime:1.2.0",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.2.0/startup-runtime-1.2.0",
+      "pom_sha256": "69594163d8bb148df97a9fbb5aa8a92486bb8961db5f73871b8a84122616593b",
+      "module_sha256": "39387ad16429950ac100a055bc7cc809b0ecef86da29c5b41f2fb0d2ff063c1c",
+      "binary_sha256": "f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2",
+      "binary_bytes": 24073,
+      "metadata": {
+        "packaging": "aar",
+        "literal_dependencies": [
+          {
+            "groupId": "androidx.annotation",
+            "artifactId": "annotation",
+            "version": "1.8.1",
+            "scope": "runtime",
+            "type": null,
+            "optional": null
+          },
+          {
+            "groupId": "androidx.tracing",
+            "artifactId": "tracing",
+            "version": "1.0.0",
+            "scope": "runtime",
+            "type": "aar",
+            "optional": null
+          }
+        ],
+        "license_declarations": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "scm": "https://cs.android.com/androidx/platform/frameworks/support",
+        "effective_graph_resolved": false
+      },
+      "publication": {
+        "kind": "direct",
+        "component": {
+          "group": "androidx.startup",
+          "module": "startup-runtime",
+          "version": "1.2.0",
+          "attributes": {
+            "org.gradle.status": "release"
+          }
+        }
+      },
+      "variants": [
+        {
+          "name": "sourcesElements",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.docstype": "sources",
+            "org.gradle.usage": "java-runtime"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "releaseVariantReleaseApiPublication",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.libraryelements": "aar",
+            "org.gradle.usage": "java-api"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "releaseVariantReleaseRuntimePublication",
+          "attributes": {
+            "org.gradle.category": "library",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.libraryelements": "aar",
+            "org.gradle.usage": "java-runtime"
+          },
+          "dependencies": [
+            {
+              "group": "androidx.annotation",
+              "module": "annotation",
+              "version": {
+                "requires": "1.8.1"
+              }
+            },
+            {
+              "group": "androidx.tracing",
+              "module": "tracing",
+              "version": {
+                "requires": "1.0.0"
+              }
+            }
+          ],
+          "dependencyConstraints": null,
+          "available-at": null
+        },
+        {
+          "name": "libraryVersionMetadata",
+          "attributes": {
+            "org.gradle.category": "documentation",
+            "org.gradle.dependency.bundling": "external",
+            "org.gradle.usage": "library-version-metadata"
+          },
+          "dependencies": null,
+          "dependencyConstraints": null,
+          "available-at": null
+        }
+      ],
+      "archive": {
+        "members": 16,
+        "manifest_sha256": "74b8da8c6eefa5447ba4259a8b8f024d13d1b6b12c538f94cb635faa12414dbd",
+        "manifest_text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--\n  ~ Copyright (C) 2020 The Android Open Source Project\n  ~\n  ~ Licensed under the Apache License, Version 2.0 (the \"License\");\n  ~ you may not use this file except in compliance with the License.\n  ~ You may obtain a copy of the License at\n  ~\n  ~      http://www.apache.org/licenses/LICENSE-2.0\n  ~\n  ~ Unless required by applicable law or agreed to in writing, software\n  ~ distributed under the License is distributed on an \"AS IS\" BASIS,\n  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n  ~ See the License for the specific language governing permissions and\n  ~ limitations under the License.\n-->\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    xmlns:tools=\"http://schemas.android.com/tools\"\n    package=\"androidx.startup\" >\n\n    <uses-sdk android:minSdkVersion=\"21\" />\n\n    <application>\n        <provider\n            android:name=\"androidx.startup.InitializationProvider\"\n            android:authorities=\"${applicationId}.androidx-startup\"\n            android:exported=\"false\"\n            tools:node=\"merge\" />\n    </application>\n\n</manifest>",
+        "aar_metadata": "aarFormatVersion=1.0\naarMetadataVersion=1.0\nminCompileSdk=34\nminCompileSdkExtension=0\nminAndroidGradlePluginVersion=1.0.0\ncoreLibraryDesugaringEnabled=false\n",
+        "classes_sha256": "c7049a3503ba8b9d68de20719a045b5dcc11f2a9086edb1d1b6cd9487d7cc5e6",
+        "classes": {
+          "members": 8,
+          "license_notice_leads": [],
+          "signature_markers": [],
+          "nested_archive_count": 0,
+          "signature_verified": false,
+          "license_cleared": false
+        },
+        "extra_jars": [
+          "lint.jar"
+        ],
+        "native_members": [],
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    }
+  ],
+  "advisory": [
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.1.21",
+      "advisories": []
+    },
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "androidx.startup:startup-runtime:1.2.0",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52049511438,
+  "planning_conclusion": "success",
+  "limitations": [
+    "Raw publication inventory, not resolved runtime graph",
+    "No trusted publisher signature or complete license clearance",
+    "No execution of candidate library or device network tests"
+  ]
+}
