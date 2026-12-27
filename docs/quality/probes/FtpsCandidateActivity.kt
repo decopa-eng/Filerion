@@ -130,7 +130,7 @@ internal class FtpsCandidateActivity : Activity() {
                 for(i in password.indices) password[i]=input.text[i]
                 input.text.clear()
                 if(!active || !permitted() || pending!==work ||
-                    !FtpsReadChannelCandidate.validCredential(transport?.approvedSpec?.username,password)) {
+                    transport?.acceptsPassword(password)!=true) {
                     password.fill('\u0000')
                 } else {
                     dispatched=true

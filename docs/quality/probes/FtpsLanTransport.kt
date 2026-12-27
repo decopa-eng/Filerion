@@ -21,6 +21,10 @@ internal class FtpsLanTransport private constructor(
     }
     private val credential=ThreadLocal<CharArray>()
 
+    /** UI preflight without exposing the package-private Java carrier. */
+    fun acceptsPassword(password: CharArray): Boolean =
+        FtpsReadChannelCandidate.validCredential(approvedSpec.username,password)
+
     /** Always consumes and clears the caller's password array. */
     fun execute(work: FtpsBrowserSession.Work,password: CharArray): Boolean {
         try {

@@ -126,6 +126,31 @@ class HttpsEndpointTest {
         assertEquals("FtpsConnectionSpec(redacted)",spec.toString())
     }
 
+    @Test fun smbApprovalSeparatesShareAndRejectsAdministrativeOrAmbiguousPaths() {
+        fun spec(origin: String="smb://NAS.Example", share: String="Documents",
+                 domain: String="WORKGROUP", user: String="reader", folder: String="/files") =
+            SmbConnectionSpec.create(origin,share,domain,user,folder)
+        val approved=requireNotNull(spec())
+        assertEquals("nas.example",approved.host)
+        assertEquals(445,approved.port)
+        assertEquals("Documents",approved.share)
+        assertEquals("files\\örnek.txt",approved.resource(listOf("örnek.txt"),false))
+        assertEquals("",spec(folder="/")?.resource(emptyList(),true))
+        assertNull(spec(folder="/")?.resource(emptyList(),false))
+        for (origin in listOf("smb1://nas.example","smb://u:p@nas.example","smb://nas.example/share",
+            "smb://nas.example:139","smb://nas.example:0445"))
+            assertNull(spec(origin=origin))
+        for (share in listOf("IPC$","ADMIN$","C$","hidden＄","a/b","a\\b",".."))
+            assertNull(spec(share=share))
+        for (path in listOf("..","a:b","a/b","a\\b","％2f","CON"))
+            assertNull(approved.resource(listOf(path),false))
+        assertNull(spec(user="guest"))
+        assertNull(spec(user="anonymous@domain"))
+        assertNull(spec(domain="a\\b"))
+        assertNull(spec(folder="/a//b"))
+        assertEquals("SmbConnectionSpec(redacted)",approved.toString())
+    }
+
     @Test fun endpointLengthAndControlCharactersRejected() {
         assertNull(HttpsEndpoint.parse("https://"+"a".repeat(510)))
         assertNull(HttpsEndpoint.parse("https://nas.example\t"))

@@ -1,0 +1,12 @@
+{
+  "run_id": 52141632286,
+  "job_id": 161231755141,
+  "commit": "44ac7f58f123b6c2ec6e495109a9bee90b8d4348",
+  "conclusion": "failure",
+  "failed_task": "compileDebugKotlin",
+  "finding": "package-private carrier access from activity",
+  "correction": "delegate UI validation through Kotlin transport instance",
+  "apk_qualification": "not_passed",
+  "device_runtime": "not_run",
+  "dependency_adoption": false
+}

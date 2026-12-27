@@ -470,3 +470,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [617-test FTPS session build](quality/CONNECT-BUILD-52140981250.json)
 - [FTPS control ownership Android package](quality/FTPS-ANDROID-52140981184.json)
 - [FTPS scoped password carrier evidence](quality/FTPS-CANDIDATE-52141632154.json)
+- [FTPS UI compile failure and correction](quality/FTPS-ANDROID-52141632286-FAILURE.json)
+- [SMB connection approval](../app/src/main/java/com/decopa/filerion/core/SmbConnectionSpec.kt)
