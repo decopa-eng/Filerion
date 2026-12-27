@@ -5,6 +5,9 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.format.Formatter
 import android.text.InputFilter
 import android.text.InputType
 import android.text.method.PasswordTransformationMethod
@@ -42,6 +45,34 @@ internal class ConnectActivity : Activity() {
     private var dialog: AlertDialog? = null
     private var notice: Int? = null
     private var screen = Any()
+    private val uiHandler = Handler(Looper.getMainLooper())
+    private var progressPoll: Runnable? = null
+
+    private fun stopProgress() {
+        progressPoll?.let { uiHandler.removeCallbacks(it) }
+        progressPoll = null
+    }
+
+    private fun watchProgress(owner: DavSession, identity: Any, label: TextView) {
+        val poll = object : Runnable {
+            override fun run() {
+                if (!active || session !== owner || screen !== identity || !owner.busy || owner.cancelling) return
+                val sample = owner.progress
+                if (sample != null) {
+                    val phase = getString(if (sample.pass == TransferPass.COPY) R.string.transfer_copy else R.string.transfer_verify)
+                    val bytes = Formatter.formatFileSize(this@ConnectActivity,sample.bytes)
+                    val total = sample.total
+                    val next = if (total == null) getString(R.string.transfer_unknown,phase,bytes)
+                        else getString(R.string.transfer_known,phase,bytes,Formatter.formatFileSize(this@ConnectActivity,total))
+                    if (label.text.toString() != next) label.text = next
+                    label.visibility = View.VISIBLE
+                }
+                uiHandler.postDelayed(this,250L)
+            }
+        }
+        progressPoll = poll
+        poll.run()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,6 +127,7 @@ internal class ConnectActivity : Activity() {
         checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
 
     private fun renderForm() {
+        stopProgress()
         screen = Any()
         val root = column()
         line(root,getString(R.string.connect_title))
@@ -185,25 +217,30 @@ internal class ConnectActivity : Activity() {
         inputs.addView(user)
         inputs.addView(pass)
         fun clearFields() { user.text.clear(); pass.text.clear() }
+        var submitted = false
         val d = AlertDialog.Builder(this).setTitle(R.string.connect_basic).setView(inputs)
-            .setNegativeButton(android.R.string.cancel) { _,_ ->
-                clearFields(); owner.abandon(work); if (active) renderSession()
-            }
+            .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (!active || session !== owner) {
-                    clearFields(); owner.abandon(work)
-                } else {
+                if (active && session === owner && !owner.cancelling) {
                     val u = CharArray(user.length()) { user.text[it] }
                     val p = CharArray(pass.length()) { pass.text[it] }
                     clearFields()
+                    submitted = true
                     dispatch(owner,work,u,p)
                 }
             }.create()
-        d.setOnCancelListener {
-            clearFields(); owner.abandon(work); if (active) renderSession()
+        // Every dismissal that does not dispatch releases the never-started ticket.
+        // Do not abandon a submitted ticket while its worker is being scheduled.
+        d.setOnDismissListener {
+            clearFields()
+            if (dialog === d) dialog = null
+            if (!submitted) {
+                owner.abandon(work)
+                if (active && session === owner) renderSession()
+            }
         }
-        d.setOnDismissListener { clearFields() }
         dialog = d
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         d.show()
         d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
@@ -238,6 +275,7 @@ internal class ConnectActivity : Activity() {
     }
 
     private fun renderSession() {
+        stopProgress()
         val owner = session ?: return
         screen = Any()
         val identity = screen
@@ -246,12 +284,17 @@ internal class ConnectActivity : Activity() {
         notice?.let { line(root,getString(it)) }
         button(root,R.string.refresh,!owner.busy) { owner.refresh()?.let { request(it) } }
         button(root,R.string.parent_folder,!owner.busy && owner.depth>0) { owner.up()?.let { request(it) } }
-        button(root,R.string.cancel_read,owner.busy) {
+        button(root,R.string.cancel_read,owner.busy && !owner.cancelling) {
             owner.cancel()
-            notice = R.string.connect_cancelled
+            notice = R.string.connect_cancelling
             renderSession()
         }
         button(root,R.string.connect_close) { finish() }
+        val progressLabel = TextView(this).apply {
+            textSize = 16f
+            visibility = View.GONE
+        }
+        root.addView(progressLabel)
         val view = owner.current
         if (view != null) {
             line(root,"/"+view.path.joinToString("/") { DisplayLabel.safe(it) })
@@ -282,10 +325,12 @@ internal class ConnectActivity : Activity() {
             },LinearLayout.LayoutParams(-1,0,1f))
         }
         setContentView(root)
+        if (owner.busy && !owner.cancelling) watchProgress(owner,identity,progressLabel)
     }
 
     override fun onPause() {
         active = false
+        stopProgress()
         screen = Any()
         dialog?.dismiss()
         dialog = null

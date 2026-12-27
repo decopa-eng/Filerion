@@ -1,0 +1,46 @@
+{
+  "run_id": 52091205448,
+  "job_id": 161070200168,
+  "commit": "143e9d12eea6352199e30a40c48b97ed7109d0a5",
+  "conclusion": "success",
+  "fixtures": {
+    "passed": 20,
+    "total": 20
+  },
+  "graphs": [
+    {
+      "scope": "raw",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 16
+    },
+    {
+      "scope": "guarded",
+      "nodes": 11,
+      "artifacts": 7,
+      "edges": 17
+    }
+  ],
+  "raw_apk": {
+    "bytes": 4987935,
+    "sha256": "b130ef36052264ce3ccca416aff80c64c8f5b51c04c20f4880acc1370dd4c7c0",
+    "permissions": [
+      "android.permission.INTERNET"
+    ],
+    "debug_signature_verified": true
+  },
+  "guarded_apk": {
+    "bytes": 5401806,
+    "sha256": "4513e8a38b49b246e13e1a92f9b85467ebe45274ee92ed9d13557f9b5ae9f5bd",
+    "permissions": [],
+    "startup_provider": false,
+    "debug_signature_verified": true
+  },
+  "manual_initialization_compiled": true,
+  "lint": "passed",
+  "device_runtime": "not_run",
+  "dependency_adoption": false,
+  "publisher_trust_verified": false,
+  "planning_run": 52091205473,
+  "planning_conclusion": "success"
+}

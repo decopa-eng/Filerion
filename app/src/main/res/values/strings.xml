@@ -188,4 +188,5 @@
     <string name="connect_copy">Copy to private recovery area</string>
     <string name="connect_copy_confirm">Read %1$s into the private recovery area? No external file will be created.</string>
     <string name="connect_unsupported">Only files with a known size up to 32 MiB can be copied here.</string>
+    <string name="connect_cancelling">Cancellation requested; waiting for the worker to close.</string>
 </resources>

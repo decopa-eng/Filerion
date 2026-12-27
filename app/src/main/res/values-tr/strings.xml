@@ -188,4 +188,5 @@
     <string name="connect_copy">Özel kurtarma alanına kopyala</string>
     <string name="connect_copy_confirm">%1$s özel kurtarma alanına okunsun mu? Harici dosya oluşturulmayacak.</string>
     <string name="connect_unsupported">Burada yalnızca boyutu bilinen, en fazla 32 MiB dosyalar kopyalanabilir.</string>
+    <string name="connect_cancelling">İptal istendi; işlemin kapanması bekleniyor.</string>
 </resources>
