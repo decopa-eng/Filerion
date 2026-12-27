@@ -477,3 +477,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SMB runtime artifact observations](quality/SMB-RUNTIME-52142648287.json)
 - [SMB verified read-only policy](../app/src/main/java/com/decopa/filerion/core/SmbReadOnly.kt)
 - [618-test SMB approval build](quality/CONNECT-BUILD-52142310593.json)
+- [SMBJ encrypted transport gate candidate](../docs/quality/probes/SmbEncryptedTransportCandidate.java)
+- [SMB transport gate fixture](../scripts/probe_smb_transport_gate.py)

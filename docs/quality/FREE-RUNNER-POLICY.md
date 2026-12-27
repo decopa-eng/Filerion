@@ -38,3 +38,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-27: twentieth reviewed workflow ftps-android-review.yml, same public-main/read-only standard Ubuntu guard, twenty-minute limit. Exact hash-pinned two local JARs, temporary APK, no runtime network permissions, install, device, release, upload, production dependency or repeat of host suite.
 
 2026-12-27: twenty-first reviewed workflow smb-runtime-review.yml, same public-main read-only standard Ubuntu guard, seven-minute timeout. Passive exact POM/JAR and advisory observation for four SMBJ runtime dependencies only; no dependency execution, installation, real SMB endpoint, paid resources or artifact upload.
+
+2026-12-27: twenty-second reviewed workflow smb-transport-gate-review.yml, existing public-main standard Ubuntu read-only guard, seven-minute limit. Fetch five previously hash-observed JARs into temporary directory, compile two candidate files and run synthetic frame/config checks only. No actual SMB server, external target, credentials, artifact upload or product dependency.
