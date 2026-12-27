@@ -417,17 +417,11 @@ class PeerTlsTransportTest {
         val pool = executor()
         try {
             val received = pool.submit<PrivateStageReceipt?> {
-                receiver.execute { context ->
-                    (context.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket).use { listener ->
-                        listener.soTimeout=5_000
-                        port.complete(listener.localPort)
-                        listener.accept() as SSLSocket
-                    }
+                receiver.executeAccept(java.net.InetSocketAddress(loopback,0),loopback) {
+                    port.complete(it)
                 }
             }
-            assertNull(sender.execute { context ->
-                context.socketFactory.createSocket(loopback,port.get(5,TimeUnit.SECONDS)) as SSLSocket
-            })
+            assertNull(sender.executeConnect(java.net.InetSocketAddress(loopback,port.get(5,TimeUnit.SECONDS))))
             val retained = requireNotNull(received.get(15,TimeUnit.SECONDS))
             assertEquals(receipt.evidence,retained.evidence)
             assertEquals(retained,target.revalidate(retained.operationId))
@@ -438,6 +432,46 @@ class PeerTlsTransportTest {
             assertNotNull(clientStore.bind()?.also { it.close() })
             assertNotNull(serverStore.bind()?.also { it.close() })
         } finally { sender.close(); receiver.close(); pool.shutdownNow() }
+    }
+
+    @Test fun numericEndpointPolicyRejectsPublicWildcardUnresolvedAndIpv6() {
+        fun address(vararg bytes: Int) = InetAddress.getByAddress(bytes.map { it.toByte() }.toByteArray())
+        for (valid in listOf(address(10,0,0,1),address(172,16,0,1),address(172,31,0,1),
+            address(192,168,1,1),address(169,254,1,1),loopback))
+            assertTrue(PeerSocketOpening.localAddress(valid))
+        for (invalid in listOf(address(0,0,0,0),address(8,8,8,8),address(172,32,0,1),
+            address(224,0,0,1),InetAddress.getByAddress(ByteArray(16))))
+            assertFalse(PeerSocketOpening.localAddress(invalid))
+        val context = SSLContext.getDefault()
+        for (endpoint in listOf(java.net.InetSocketAddress.createUnresolved("fixture.invalid",443),
+            java.net.InetSocketAddress(address(8,8,8,8),443),java.net.InetSocketAddress(loopback,0))) {
+            try { PeerSocketOpening.connect(context,endpoint) { fail("Invalid endpoint reached socket opening"); false }
+                fail("Invalid endpoint accepted") } catch (_: IOException) {}
+        }
+        try {
+            PeerSocketOpening.accept(context,java.net.InetSocketAddress(address(0,0,0,0),0),loopback,{ false }) {
+                fail("Wildcard listener opened")
+            }
+            fail("Wildcard bind accepted")
+        } catch (_: IOException) {}
+    }
+
+    @Test fun cancelledOneShotListenerClosesBoundPort() {
+        val stop = AtomicBoolean(false)
+        var port = 0
+        try {
+            PeerSocketOpening.accept(SSLContext.getDefault(),java.net.InetSocketAddress(loopback,0),
+                loopback,stop::get) { selected ->
+                port = selected
+                stop.set(true)
+            }
+            fail("Cancelled accept succeeded")
+        } catch (_: StagedCopy.Cancelled) {}
+        assertTrue(port > 0)
+        java.net.ServerSocket().use { probe ->
+            probe.bind(java.net.InetSocketAddress(loopback,port))
+            assertTrue(probe.isBound)
+        }
     }
 
     @Test fun preparedSessionRejectsWrongPeerExpiredApprovalAndConnectFailure() {

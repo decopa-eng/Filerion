@@ -1,6 +1,8 @@
 package com.decopa.filerion.core
 
 import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.security.MessageDigest
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
@@ -85,7 +87,19 @@ internal class PeerTransferSession private constructor(
     }
 
     /** One attempt. A null receipt means only a remote private-stage acknowledgement. */
-    fun execute(openSocket: (SSLContext) -> SSLSocket): PrivateStageReceipt? {
+    fun execute(openSocket: (SSLContext) -> SSLSocket): PrivateStageReceipt? =
+        executeOwned { context, _ -> openSocket(context) }
+
+    /** Explicit resolved local-network endpoint; no DNS or automatic retry. */
+    fun executeConnect(endpoint: InetSocketAddress): PrivateStageReceipt? =
+        executeOwned { context, stopped -> PeerSocketOpening.connect(context,endpoint,stopped) }
+
+    /** Explicit short-lived foreground listener. No wildcard or background service. */
+    fun executeAccept(local: InetSocketAddress, expectedRemote: InetAddress,
+                      onListening: (Int) -> Unit): PrivateStageReceipt? =
+        executeOwned { context, stopped -> PeerSocketOpening.accept(context,local,expectedRemote,stopped,onListening) }
+
+    private fun executeOwned(openSocket: (SSLContext, () -> Boolean) -> SSLSocket): PrivateStageReceipt? {
         if (!started.compareAndSet(false,true)) throw IOException("Peer session already used")
         var socket: SSLSocket? = null
         try {
@@ -95,7 +109,7 @@ internal class PeerTransferSession private constructor(
                 else -> true
             }
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            val connected = openSocket(context)
+            val connected = openSocket(context,::stopped)
             socket = connected
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             // Carrier owns the socket and closes the binding on every terminal path.
