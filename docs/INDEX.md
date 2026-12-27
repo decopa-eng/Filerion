@@ -435,3 +435,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Remote provider admission and execution order](project/CONNECT-REMOTE-ADMISSION.md)
 - [Exact remote provider passive evidence](quality/CONNECT-REMOTE-PASSIVE-52132974410.json)
 - [Discovery lint failure and correction](quality/CONNECT-DISCOVERY-LINT-FAILURE.json)
+- [JSch exact artifact and SFTP loopback fixture](../scripts/probe_sftp_candidate.py)

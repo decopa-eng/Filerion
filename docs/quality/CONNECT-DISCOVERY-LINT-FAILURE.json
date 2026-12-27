@@ -29,6 +29,21 @@
       "failed_task": "lintDebug",
       "finding": "WrongConstant: SdkExtensions.getExtensionVersion(33) requires named VERSION_CODES constant",
       "apk_qualification": "not_passed"
+    },
+    {
+      "commit": "74f6e91e951ef54446e3cf5768693d71a18fe607",
+      "run_id": 52132974392,
+      "job_id": 161203921773,
+      "conclusion": "failure",
+      "unit_tests": {
+        "tests": 610,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failed_task": "lintDebug",
+      "finding": "Same WrongConstant before named-constant correction",
+      "apk_qualification": "not_passed"
     }
   ],
   "correction": "Use Build.VERSION_CODES.TIRAMISU; no lint suppression or SDK downgrade.",

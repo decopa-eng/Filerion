@@ -1,0 +1,46 @@
+name: SFTP candidate review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/probe_sftp_candidate.py'
+      - 'docs/quality/probes/JschSftpProbe.java'
+      - '.github/workflows/sftp-candidate-review.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sftp-candidate-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  passive:
+    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = decopa-eng/Filerion
+          test "$GITHUB_SERVER_URL" = https://github.com
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git -c credential.helper= fetch --no-tags --depth=1 "https://github.com/decopa-eng/Filerion.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
+          printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
+      - name: Verify exact JSch inputs and isolated loopback SFTP
+        run: python3 -B scripts/probe_sftp_candidate.py
+      - name: Ensure tracked files unchanged
+        if: always()
+        run: git diff --exit-code HEAD --
