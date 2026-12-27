@@ -31,4 +31,15 @@
     <string name="sort_modified_desc">Değiştirilme · yeniden eskiye</string>
     <string name="filtered_count">%2$d öğeden %1$d eşleşme</string>
     <string name="filtered_partial">Yüklenen %2$d öğeden %1$d eşleşme · liste eksik (sınır veya yükleme).</string>
+    <string name="properties">Özellikler</string>
+    <string name="metadata_unknown">Bilinmiyor / kullanılamıyor</string>
+    <string name="kind_file">Dosya</string>
+    <string name="property_name">Ad: %1$s</string>
+    <string name="property_kind">Tür: %1$s</string>
+    <string name="property_mime">MIME türü: %1$s</string>
+    <string name="property_size">Dosya boyutu: %1$s</string>
+    <string name="property_bytes">%1$d bayt</string>
+    <string name="property_modified">Değiştirilme: %1$s</string>
+    <string name="property_snapshot_notice">Yüklenen klasör listesindeki bilgiler; güncel bilgi için yenile. Klasör boyutları hesaplanmaz.</string>
+    <string name="loaded_summary">Yüklenen: %1$d klasör · %2$d dosya · %3$d türü bilinmeyen · %4$s bilinen dosya boyutu · %5$d boyutu bilinmeyen dosya. Alt klasörler hariç.</string>
 </resources>

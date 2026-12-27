@@ -31,4 +31,15 @@
     <string name="sort_modified_desc">Modified · newest first</string>
     <string name="filtered_count">%1$d of %2$d entries</string>
     <string name="filtered_partial">%1$d of %2$d loaded entries · listing incomplete (limit or provider loading).</string>
+    <string name="properties">Properties</string>
+    <string name="metadata_unknown">Unknown / unavailable</string>
+    <string name="kind_file">File</string>
+    <string name="property_name">Name: %1$s</string>
+    <string name="property_kind">Type: %1$s</string>
+    <string name="property_mime">MIME type: %1$s</string>
+    <string name="property_size">File size: %1$s</string>
+    <string name="property_bytes">%1$d bytes</string>
+    <string name="property_modified">Modified: %1$s</string>
+    <string name="property_snapshot_notice">Metadata from the loaded folder listing; refresh for updated information. Folder sizes are not calculated.</string>
+    <string name="loaded_summary">Loaded: %1$d folders · %2$d files · %3$d unknown type · %4$s known file sizes · %5$d files without size. Not recursive.</string>
 </resources>

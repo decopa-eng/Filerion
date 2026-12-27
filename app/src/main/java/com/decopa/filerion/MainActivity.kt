@@ -2,6 +2,7 @@ package com.decopa.filerion
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
@@ -32,6 +33,9 @@ import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.EntryView
 import com.decopa.filerion.core.EntryOrder
+import com.decopa.filerion.core.EntryProperties
+import com.decopa.filerion.core.EntryKind
+import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -64,6 +68,7 @@ class MainActivity : Activity() {
     private var signal: CancellationSignal? = null
     private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
+    private var propertiesDialog: AlertDialog? = null
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density + 0.5f).toInt()
     private fun text(value: String, size: Float, color: Int, bold: Boolean = false) =
@@ -94,6 +99,8 @@ class MainActivity : Activity() {
     }
 
     private fun cancelQuery() {
+        propertiesDialog?.dismiss()
+        propertiesDialog = null
         epoch.invalidate()
         task?.cancel(true)
         // A cancelled provider may still finish late; its result cannot pass the epoch check.
@@ -190,6 +197,41 @@ class MainActivity : Activity() {
             message = R.string.provider_unavailable
             render()
         }
+    }
+
+    private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || result !== snapshot || tree == null) return
+        val properties = EntryProperties.from(entry, snapshot) ?: return
+        val unknown = getString(R.string.metadata_unknown)
+        val kind = getString(when (properties.kind) {
+            EntryKind.FOLDER -> R.string.folder
+            EntryKind.FILE -> R.string.kind_file
+            EntryKind.UNKNOWN -> R.string.metadata_unknown
+        })
+        val size = properties.bytes?.let {
+            getString(R.string.property_bytes, it)
+        } ?: unknown
+        val modified = properties.modifiedMillis?.let {
+            android.text.format.DateFormat.getDateFormat(this).format(java.util.Date(it)) + " " +
+                android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(it))
+        } ?: unknown
+        val description = listOf(
+            getString(R.string.property_name, properties.name),
+            getString(R.string.property_kind, kind),
+            getString(R.string.property_mime, properties.mime ?: unknown),
+            getString(R.string.property_size, size),
+            getString(R.string.property_modified, modified),
+            getString(R.string.property_snapshot_notice)
+        ).joinToString("\n\n")
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.properties)
+            .setMessage(description)
+            .setPositiveButton(android.R.string.ok, null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun enterFolder(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
@@ -329,7 +371,16 @@ class MainActivity : Activity() {
                 adapter = entryAdapter
                 dividerHeight = dp(1)
                 setOnItemClickListener { _, _, position, _ ->
-                    entryAdapter.entryAt(position)?.let { enterFolder(it, listing) }
+                    entryAdapter.entryAt(position)?.let {
+                        if (it.isDirectory) enterFolder(it, listing) else showProperties(it, listing)
+                    }
+                }
+                setOnItemLongClickListener { _, _, position, _ ->
+                    val entry = entryAdapter.entryAt(position)
+                    if (entry == null) false else {
+                        showProperties(entry, listing)
+                        true
+                    }
                 }
             }
             fun updateVisible() {
@@ -381,6 +432,12 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            val summary = FolderSummary.from(listing)
+            val knownSize = summary.knownFileBytes?.let {
+                android.text.format.Formatter.formatFileSize(this, it)
+            } ?: getString(R.string.metadata_unknown)
+            column.addView(text(getString(R.string.loaded_summary, summary.folders, summary.files,
+                summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             column.addView(search)
             column.addView(sort)
             column.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -400,8 +457,8 @@ class MainActivity : Activity() {
         override fun getCount() = entries.size
         override fun getItem(position: Int) = entries[position]
         override fun getItemId(position: Int) = position.toLong()
-        override fun areAllItemsEnabled() = false
-        override fun isEnabled(position: Int) = entries[position].isDirectory
+        override fun areAllItemsEnabled() = true
+        override fun isEnabled(position: Int) = position in entries.indices
         override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
             val row = convertView as? LinearLayout ?: LinearLayout(this@MainActivity).apply {
                 orientation = LinearLayout.VERTICAL
