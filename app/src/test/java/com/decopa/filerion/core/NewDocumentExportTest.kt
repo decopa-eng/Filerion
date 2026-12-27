@@ -1,0 +1,193 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.OutputStream
+import java.nio.file.Files
+import java.util.UUID
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class NewDocumentExportTest {
+    @get:Rule val temporary = TemporaryFolder()
+    private val id = UUID.fromString("11111111-2222-3333-4444-555555555555")
+    private val identity = "a".repeat(64)
+    private fun source() = ByteArrayInputStream("abc".toByteArray())
+    private fun expectIo(action: () -> Unit) {
+        try { action() } catch (_: IOException) { return }
+        throw AssertionError("Expected IOException")
+    }
+
+    private class Target(override var fingerprint: String) : NewDocumentTarget {
+        var bytes = byteArrayOf()
+        var opens = 0
+        var beforeOpen: () -> Unit = {}
+        var after: () -> Unit = {}
+        var corrupt = false
+        override fun checkEmpty() { if (bytes.isNotEmpty()) throw IOException("Not empty") }
+        override fun openOutput(): OutputStream {
+            beforeOpen()
+            checkEmpty()
+            opens++
+            return object : ByteArrayOutputStream() {
+                override fun close() { bytes = if (corrupt) byteArrayOf(1, 2, 3) else toByteArray() }
+            }
+        }
+        override fun openRead() = ByteArrayInputStream(bytes)
+        override fun checkAfter(expectedBytes: Long) {
+            if (bytes.size.toLong() != expectedBytes) throw IOException("Wrong size")
+            after()
+        }
+    }
+
+    @Test fun exactExportBindsTargetBeforeWritingAndPreservesStage() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity)
+        target.beforeOpen = {
+            assertEquals(CopyPhase.PUBLISHING, stager.checkpoint(id)?.progress?.phase)
+            assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)
+        }
+        assertEquals(NewDocumentReceipt(id, receipt.evidence, identity), stager.exportNewDocument(receipt, target))
+        assertArrayEquals("abc".toByteArray(), target.bytes)
+        assertArrayEquals(target.bytes, Files.readAllBytes(root.resolve("$id.stage")))
+        assertEquals(CopyCheckpoint(id, 4, CopyProgress(CopyPhase.COMMITTED), receipt.evidence, identity),
+            PrivateCopyStager(root).checkpoint(id))
+    }
+
+    @Test fun nonemptyTargetNeverOpened() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity).apply { bytes = "foreign".toByteArray() }
+        expectIo { stager.exportNewDocument(receipt, target) }
+        assertEquals(0, target.opens)
+        assertArrayEquals("foreign".toByteArray(), target.bytes)
+        assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
+    }
+
+    @Test fun corruptOutputIsUnresolvedAndCannotReplay() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity).apply { corrupt = true }
+        expectIo { stager.exportNewDocument(receipt, target) }
+        val reopened = PrivateCopyStager(root)
+        assertEquals(CopyPhase.UNRESOLVED, reopened.checkpoint(id)?.progress?.phase)
+        assertEquals(identity, reopened.checkpoint(id)?.externalTargetSha256)
+        expectIo { reopened.exportNewDocument(receipt, Target(identity)) }
+        expectIo { reopened.publishPrivate(receipt) }
+        expectIo { reopened.discardVerified(receipt) }
+    }
+
+    @Test fun postCheckFailureNeverConfirms() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity).apply { after = { throw IOException("Revoked") } }
+        expectIo { stager.exportNewDocument(receipt, target) }
+        assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)
+        assertArrayEquals("abc".toByteArray(), target.bytes)
+    }
+
+    @Test fun changedFingerprintAfterWriteNeverConfirms() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity)
+        target.after = { target.fingerprint = "b".repeat(64) }
+        expectIo { stager.exportNewDocument(receipt, target) }
+        assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)
+        assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)
+    }
+
+    @Test fun cancellationBeforeEffectLeavesStageVerified() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity)
+        expectIo { stager.exportNewDocument(receipt, target) { true } }
+        assertEquals(0, target.opens)
+        assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
+    }
+
+    @Test fun cancelledAfterWriteIsUnresolved() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity)
+        var cancelled = false
+        target.after = { cancelled = true }
+        expectIo { stager.exportNewDocument(receipt, target) { cancelled } }
+        assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)
+    }
+
+    @Test fun externalCommitCannotUsePrivatePublicationCleanup() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        stager.exportNewDocument(receipt, Target(identity))
+        Files.createLink(root.resolve("$id.published"), root.resolve("$id.stage"))
+        expectIo { stager.revalidatePublication(id) }
+        expectIo { stager.releasePublishedStage(PrivatePublicationReceipt(id, receipt.evidence)) }
+        assertTrue(Files.exists(root.resolve("$id.stage")))
+    }
+
+    @Test fun interruptedBoundExportKeepsFingerprintAndNoReplay() {
+        val root = temporary.newFolder().toPath()
+        val receipt = PrivateCopyStager(root).stage(id, ::source, 3)
+        CopyCheckpointStore(root).beginExternalPublication(id, 2, identity)
+        val reopened = PrivateCopyStager(root)
+        assertEquals(CopyPhase.UNRESOLVED, reopened.recoverInterrupted(id)?.progress?.phase)
+        assertEquals(identity, reopened.checkpoint(id)?.externalTargetSha256)
+        expectIo { reopened.exportNewDocument(receipt, Target(identity)) }
+    }
+
+    @Test fun badFingerprintAndReceiptDoNotOpenTarget() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, ::source, 3)
+        val invalid = Target("bad")
+        expectIo { stager.exportNewDocument(receipt, invalid) }
+        val target = Target(identity)
+        expectIo { stager.exportNewDocument(receipt.copy(evidence = receipt.evidence.copy(bytes = 2)), target) }
+        assertEquals(0, invalid.opens + target.opens)
+        assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
+    }
+
+    @Test fun outputOpenFailurePreservesBoundUncertainty() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        val target = Target(identity).apply { beforeOpen = { throw IOException("Connection lost") } }
+        expectIo { stager.exportNewDocument(receipt, target) }
+        assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)
+        assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)
+        assertArrayEquals("abc".toByteArray(), Files.readAllBytes(root.resolve("$id.stage")))
+    }
+
+    @Test fun malformedVersionThreeRecordsFailClosed() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        val path = root.resolve("$id.checkpoint")
+        val hash = receipt.evidence.sha256
+        for (record in listOf(
+            "3|$id|2|VERIFIED|3|$hash|$identity",
+            "3|$id|3|PUBLISHING|3|$hash|bad",
+            "3|$id|4|COMMITTED|3|$hash|${identity.uppercase()}",
+            "3|$id|4|COMMITTED|03|$hash|$identity",
+            "3|$id|3|COMMITTED|3|$hash|$identity"
+        )) {
+            Files.write(path, record.toByteArray())
+            expectIo { CopyCheckpointStore(root).read(id) }
+        }
+    }
+
+    @Test fun zeroByteExportIsVerifiedAndBound() {
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val receipt = stager.stage(id, { ByteArrayInputStream(byteArrayOf()) }, 0)
+        val target = Target(identity)
+        assertEquals(0L, stager.exportNewDocument(receipt, target).evidence.bytes)
+        assertEquals(1, target.opens)
+        assertEquals(CopyPhase.COMMITTED, stager.checkpoint(id)?.progress?.phase)
+    }
+}

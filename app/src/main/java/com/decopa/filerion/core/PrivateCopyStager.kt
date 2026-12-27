@@ -23,9 +23,10 @@ data class PrivatePublicationReceipt(val operationId: UUID, val evidence: Staged
  * Single-owner staging inside a dedicated, trusted app-private directory.
  * Never pass a user-selected directory. Call off the UI thread; do not share
  * the directory with other instances/processes or callbacks that modify it.
- * Publication is restricted to a deterministic new name inside the same private
- * workspace. No user-selected target or user-file deletion API. Unknown and
- * incomplete files remain for review.
+ * Private publication is restricted to a deterministic new name. An internal
+ * trusted new-document adapter also supports explicitly selected fresh exports.
+ * No arbitrary existing target or user-file deletion API. Unknown and incomplete
+ * files remain for review.
  * Each operation is admitted against the retained workspace's logical byte and entry bounds.
  */
 class PrivateCopyStager(private val directory: Path,
@@ -273,6 +274,64 @@ class PrivateCopyStager(private val directory: Path,
     }
 
     /**
+     * Export a verified private stage to a freshly created document supplied by
+     * a trusted adapter. The picker is a separate user-authorized creation effect.
+     * Persist exact destination binding before output, compare both stream passes
+     * to the historical stage receipt, and never retry/erase an uncertain target.
+     */
+    @Synchronized
+    internal fun exportNewDocument(receipt: PrivateStageReceipt, target: NewDocumentTarget,
+                                   cancelled: () -> Boolean = { false }): NewDocumentReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val id = receipt.operationId
+            val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
+            if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
+                current.evidence != receipt.evidence) throw IOException("Export receipt mismatch")
+            val fingerprint = target.fingerprint
+            if (fingerprint.length != 64 || fingerprint.any { it !in '0'..'9' && it !in 'a'..'f' }) {
+                throw IOException("Invalid target identity")
+            }
+            quota.admit(directory, 0)
+            verifyRetained(id, receipt.evidence, cancelled)
+            target.checkEmpty()
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (checkpoints.beginExternalPublication(id, current.revision, fingerprint) == null) {
+                throw IOException("Export checkpoint rejected")
+            }
+            try {
+                if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+                val actual = StagedCopy.verify({
+                    Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
+                }, { target.openOutput() }, { target.openRead() },
+                    receipt.evidence.bytes, receipt.evidence.bytes, cancelled)
+                if (actual != receipt.evidence) throw IOException("Export content differs from receipt")
+                target.checkAfter(actual.bytes)
+                if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                if (checkpoints.advance(id, 3, CopyEvent.CONFIRM) == null) {
+                    throw IOException("Export confirmation rejected")
+                }
+            } catch (failure: Exception) {
+                try {
+                    val observed = checkpoints.read(id)
+                    if (observed?.progress?.phase == CopyPhase.PUBLISHING &&
+                        checkpoints.advance(id, observed.revision, CopyEvent.FAIL) == null) {
+                        throw IOException("Export uncertainty checkpoint rejected")
+                    }
+                } catch (journalFailure: Exception) {
+                    failure.addSuppressed(journalFailure)
+                }
+                throw failure
+            }
+            return NewDocumentReceipt(id, receipt.evidence, fingerprint)
+        } finally {
+            staging = false
+        }
+    }
+
+    /**
      * Read-only check of an observed publication. Does not promote unresolved state
      * or imply current source identity, independent backup, or deletion authority.
      */
@@ -283,7 +342,8 @@ class PrivateCopyStager(private val directory: Path,
         try {
             val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
             val evidence = current.evidence ?: throw IOException("Missing historical evidence")
-            if (current.progress.phase != CopyPhase.COMMITTED || evidence.bytes > workspaceBytes) {
+            if (current.progress.phase != CopyPhase.COMMITTED || current.externalTargetSha256 != null ||
+                evidence.bytes > workspaceBytes) {
                 throw IOException("Publication is not eligible for revalidation")
             }
             return PrivatePublicationReceipt(id, verifyPath(publishedPath(id), evidence, cancelled))
@@ -309,6 +369,7 @@ class PrivateCopyStager(private val directory: Path,
             val id = receipt.operationId
             val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
             if (current.progress.phase != CopyPhase.COMMITTED || current.revision != 4L ||
+                current.externalTargetSha256 != null ||
                 current.evidence != receipt.evidence) throw IOException("Publication receipt mismatch")
             val target = publishedPath(id)
             val stage = stagePath(id)

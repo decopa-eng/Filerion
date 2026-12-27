@@ -11,9 +11,13 @@ import java.nio.file.StandardOpenOption
 import java.util.UUID
 
 data class CopyCheckpoint(val id: UUID, val revision: Long, val progress: CopyProgress,
-                          val evidence: StagedCopyEvidence? = null) {
+                          val evidence: StagedCopyEvidence? = null,
+                          val externalTargetSha256: String? = null) {
     init {
         require(revision in 0..4)
+        require(externalTargetSha256 == null || (evidence != null &&
+            progress.phase in setOf(CopyPhase.PUBLISHING, CopyPhase.COMMITTED, CopyPhase.UNRESOLVED) &&
+            externalTargetSha256.length == 64 && externalTargetSha256.all { it in '0'..'9' || it in 'a'..'f' }))
         require(evidence == null || (revision >= 2 && when (progress.phase) {
             CopyPhase.VERIFIED, CopyPhase.PUBLISHING, CopyPhase.COMMITTED, CopyPhase.UNRESOLVED -> true
             CopyPhase.CANCELLED, CopyPhase.FAILED -> revision == 3L
@@ -57,18 +61,19 @@ class CopyCheckpointStore(private val directory: Path) {
         val fields = bytes.toString(Charsets.UTF_8).split('|')
         val legacy = fields.size == 4 && fields[0] == "1"
         val withEvidence = fields.size == 6 && fields[0] == "2"
-        if ((!legacy && !withEvidence) || fields[1] != id.toString()) {
+        val withExternal = fields.size == 7 && fields[0] == "3"
+        if ((!legacy && !withEvidence && !withExternal) || fields[1] != id.toString()) {
             throw IOException("Invalid checkpoint format or identity")
         }
         val revision = fields[2].toLongOrNull() ?: throw IOException("Invalid revision")
         val phase = CopyPhase.entries.firstOrNull { it.name == fields[3] }
             ?: throw IOException("Unknown checkpoint phase")
         val value = try {
-            val evidence = if (withEvidence) {
+            val evidence = if (withEvidence || withExternal) {
                 val size = fields[4].toLongOrNull() ?: throw IOException("Invalid evidence size")
                 StagedCopyEvidence(size, fields[5])
             } else null
-            CopyCheckpoint(id, revision, CopyProgress(phase), evidence)
+            CopyCheckpoint(id, revision, CopyProgress(phase), evidence, if (withExternal) fields[6] else null)
         } catch (e: IllegalArgumentException) {
             throw IOException("Invalid checkpoint evidence or revision", e)
         }
@@ -89,7 +94,7 @@ class CopyCheckpointStore(private val directory: Path) {
         val current = read(id) ?: return null
         if (current.revision != expectedRevision) return null
         val next = current.progress.advance(event) ?: return null
-        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence))
+        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, current.externalTargetSha256))
     }
 
     /** Atomically attach historical content evidence to the verified transition. */
@@ -99,6 +104,16 @@ class CopyCheckpointStore(private val directory: Path) {
         if (current.revision != expectedRevision || current.progress.phase != CopyPhase.STAGING) return null
         val next = current.progress.advance(CopyEvent.VERIFY) ?: return null
         return persist(CopyCheckpoint(id, current.revision + 1, next, evidence))
+    }
+
+    /** Bind the exact external target fingerprint before any output stream is opened. */
+    @Synchronized
+    internal fun beginExternalPublication(id: UUID, expectedRevision: Long, targetSha256: String): CopyCheckpoint? {
+        val current = read(id) ?: return null
+        if (current.revision != expectedRevision || current.progress.phase != CopyPhase.VERIFIED ||
+            current.evidence == null || current.externalTargetSha256 != null) return null
+        val next = current.progress.advance(CopyEvent.BEGIN_PUBLISH) ?: return null
+        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, targetSha256))
     }
 
     private fun validRevision(phase: CopyPhase, revision: Long): Boolean = when (phase) {
@@ -113,8 +128,11 @@ class CopyCheckpointStore(private val directory: Path) {
     private fun encode(value: CopyCheckpoint): ByteArray {
         val common = "${value.id}|${value.revision}|${value.progress.phase.name}"
         val evidence = value.evidence
-        val record = if (evidence == null) "1|$common"
-            else "2|$common|${evidence.bytes}|${evidence.sha256}"
+        val record = when {
+            evidence == null -> "1|$common"
+            value.externalTargetSha256 != null -> "3|$common|${evidence.bytes}|${evidence.sha256}|${value.externalTargetSha256}"
+            else -> "2|$common|${evidence.bytes}|${evidence.sha256}"
+        }
         return record.toByteArray(Charsets.UTF_8)
     }
 
