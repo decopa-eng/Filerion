@@ -859,7 +859,9 @@ class MainActivity : Activity() {
                         if (peerTransferAvailable()) {
                             // The extra is only a selection hint, not file or network authority.
                             startActivity(Intent(this,PeerTransferActivity::class.java).putExtra(
-                                PeerTransferActivity.EXTRA_COPY,prepared.first.receipt.operationId.toString()))
+                                PeerTransferActivity.EXTRA_COPY,prepared.first.receipt.operationId.toString())
+                                .putExtra(PeerTransferActivity.EXTRA_NAME,entry.displayName)
+                                .putExtra(PeerTransferActivity.EXTRA_MIME,mime))
                         } else {
                             exportNotice = R.string.connect_offline
                             render()

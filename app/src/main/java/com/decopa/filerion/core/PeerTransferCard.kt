@@ -1,19 +1,35 @@
 package com.decopa.filerion.core
 
 import java.net.InetAddress
+import java.nio.ByteBuffer
+import java.security.MessageDigest
+import java.util.UUID
 import java.util.Base64
 
 /** A bounded, untrusted transfer preview. The card is not a signature,
  * authentication or a grant. Exact enrolled TLS identity and fresh consent
- * are required separately on both devices. No filename, path or token. */
+ * are required separately on both devices. V2 binds optional display name and
+ * declared MIME to the exact TLS offer session; no path, token or execution authority. */
 internal object PeerTransferCard {
     private const val PREFIX = "FILERION-TRANSFER-1:"
     private const val RAW = PeerTransferFrame.SIZE + 64
     const val TEXT_SIZE = 212
+    private const val NAMED_PREFIX = "FILERION-TRANSFER-2:"
+    private const val NAMED_HEADER = RAW + 16 + 4
+    const val MAX_TEXT = 920
     private val HEX = "0123456789abcdef"
 
+    data class Metadata(val name: String, val mime: String) {
+        override fun toString(): String = "PeerTransferCard.Metadata(redacted)"
+    }
+
+    fun metadata(name: String?, mime: String?): Metadata? =
+        if (name != null && mime != null && DestinationNamePolicy.rejection(name) == null &&
+            ExportPolicy.validMime(mime)) Metadata(name,mime) else null
+
     data class Preview(val offer: PeerTransferFrame.Message,
-                       val sender: String, val recipient: String) {
+                       val sender: String, val recipient: String,
+                       val metadata: Metadata? = null, val nonce: UUID? = null) {
         override fun toString(): String = "PeerTransferCard.Preview(redacted)"
     }
 
@@ -31,23 +47,82 @@ internal object PeerTransferCard {
         }
     }
 
+    /** Derive a fresh 128-bit session identifier from a random nonce and the
+     * complete named preview. The unchanged TLS OFFER frame authenticates that
+     * identifier; altering the card cannot preserve the sender's expected session.
+     * The card itself is public, not signed, and still needs explicit approval. */
+    private fun namedSession(preview: Preview, payload: ByteArray): UUID? {
+        val frame = PeerTransferFrame.encode(preview.offer.copy(session=UUID(0,0))) ?: return null
+        val sender = pin(preview.sender) ?: return null
+        val recipient = pin(preview.recipient) ?: return null
+        val digest = MessageDigest.getInstance("SHA-256")
+        digest.update(NAMED_PREFIX.toByteArray(Charsets.US_ASCII))
+        digest.update(frame); digest.update(sender); digest.update(recipient); digest.update(payload)
+        val value = ByteBuffer.wrap(digest.digest())
+        return UUID(value.long,value.long)
+    }
+
+    private fun namedPayload(preview: Preview): ByteArray? {
+        val data = preview.metadata ?: return null
+        val nonce = preview.nonce ?: return null
+        if (metadata(data.name,data.mime) != data) return null
+        val name = data.name.toByteArray(Charsets.UTF_8)
+        val mime = data.mime.toByteArray(Charsets.US_ASCII)
+        return ByteBuffer.allocate(20+name.size+mime.size)
+            .putLong(nonce.mostSignificantBits).putLong(nonce.leastSignificantBits)
+            .putShort(name.size.toShort()).putShort(mime.size.toShort()).put(name).put(mime).array()
+    }
+
+    fun named(offer: PeerTransferFrame.Message, sender: String, recipient: String,
+              data: Metadata): Preview? {
+        val preview = Preview(offer,sender,recipient,data,UUID.randomUUID())
+        val payload = namedPayload(preview) ?: return null
+        val session = namedSession(preview,payload) ?: return null
+        val result = preview.copy(offer=offer.copy(session=session))
+        return result.takeIf { encode(it) != null }
+    }
+
     fun encode(preview: Preview): String? {
         if (preview.offer.kind != PeerTransferFrame.Kind.OFFER ||
             preview.sender == preview.recipient) return null
         val sender = pin(preview.sender) ?: return null
         val recipient = pin(preview.recipient) ?: return null
         val frame = PeerTransferFrame.encode(preview.offer) ?: return null
-        return PREFIX + Base64.getEncoder().encodeToString(frame+sender+recipient)
+        if (preview.metadata == null && preview.nonce == null)
+            return PREFIX + Base64.getEncoder().encodeToString(frame+sender+recipient)
+        val payload = namedPayload(preview) ?: return null
+        if (namedSession(preview,payload) != preview.offer.session) return null
+        return (NAMED_PREFIX + Base64.getEncoder().encodeToString(frame+sender+recipient+payload))
+            .takeIf { it.length <= MAX_TEXT }
     }
 
     fun decode(text: String): Preview? {
-        if (text.length != TEXT_SIZE || !text.startsWith(PREFIX)) return null
+        val named = text.startsWith(NAMED_PREFIX)
+        if (named) {
+            if (text.length !in TEXT_SIZE+1..MAX_TEXT) return null
+        } else if (text.length != TEXT_SIZE || !text.startsWith(PREFIX)) return null
         return try {
-            val encoded = text.substring(PREFIX.length)
+            val encoded = text.substring(if (named) NAMED_PREFIX.length else PREFIX.length)
             val bytes = Base64.getDecoder().decode(encoded)
-            if (bytes.size != RAW || Base64.getEncoder().encodeToString(bytes) != encoded) return null
+            if ((!named && bytes.size != RAW) || (named && bytes.size !in NAMED_HEADER+4..NAMED_HEADER+511) ||
+                Base64.getEncoder().encodeToString(bytes) != encoded) return null
             val offer = PeerTransferFrame.decode(bytes.copyOfRange(0,PeerTransferFrame.SIZE)) ?: return null
-            val preview = Preview(offer,hex(bytes.copyOfRange(80,112)),hex(bytes.copyOfRange(112,144)))
+            val sender = hex(bytes.copyOfRange(80,112))
+            val recipient = hex(bytes.copyOfRange(112,144))
+            val preview = if (named) {
+                val buffer = ByteBuffer.wrap(bytes,RAW,bytes.size-RAW)
+                val nonce = UUID(buffer.long,buffer.long)
+                val nameSize = buffer.short.toInt() and 65535
+                val mimeSize = buffer.short.toInt() and 65535
+                if (nameSize !in 1..255 || mimeSize !in 3..256 ||
+                    buffer.remaining() != nameSize+mimeSize) return null
+                val name = ByteArray(nameSize); val mime = ByteArray(mimeSize)
+                buffer.get(name); buffer.get(mime)
+                val data = metadata(name.toString(Charsets.UTF_8),mime.toString(Charsets.US_ASCII)) ?: return null
+                if (!data.name.toByteArray(Charsets.UTF_8).contentEquals(name) ||
+                    !data.mime.toByteArray(Charsets.US_ASCII).contentEquals(mime)) return null
+                Preview(offer,sender,recipient,data,nonce)
+            } else Preview(offer,sender,recipient)
             if (encode(preview) == text) preview else null
         } catch (_: IllegalArgumentException) { null }
     }

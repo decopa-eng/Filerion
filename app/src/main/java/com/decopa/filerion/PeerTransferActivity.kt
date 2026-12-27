@@ -4,6 +4,9 @@ import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.pm.PackageManager
+import android.content.Intent
+import android.os.CancellationSignal
+import com.decopa.filerion.storage.SafNewDocumentExporter
 import android.os.Bundle
 import android.os.SystemClock
 import android.text.InputFilter
@@ -37,13 +40,22 @@ internal class PeerTransferActivity : Activity() {
     companion object {
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
         const val EXTRA_COPY = "com.decopa.filerion.peer.COPY"
+        const val EXTRA_NAME = "com.decopa.filerion.peer.NAME"
+        const val EXTRA_MIME = "com.decopa.filerion.peer.MIME"
+        private const val PICK_SAVE = 7201
+        private val cancellationWorker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
     private data class Inventory(val local: String, val peer: String,
                                  val copies: List<PrivateStageReceipt>, val addresses: List<InetAddress>)
     private class Job {
         val cancelled = AtomicBoolean(false)
         val session = AtomicReference<PeerTransferSession?>(null)
-        fun stop() { cancelled.set(true); session.get()?.close() }
+        val signal = CancellationSignal()
+        fun stop() {
+            cancelled.set(true); session.get()?.close()
+            try { cancellationWorker.execute { signal.cancel() } }
+            catch (_: RejectedExecutionException) { /* cancellation flag remains terminal */ }
+        }
         fun check() { if (cancelled.get() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled() }
     }
 
@@ -53,6 +65,11 @@ internal class PeerTransferActivity : Activity() {
     private var inventory: Inventory? = null
     private var outgoing: PeerTransferCard.Preview? = null
     private var initialCopy: UUID? = null
+    private var initialMetadata: PeerTransferCard.Metadata? = null
+    private data class Received(val receipt: PrivateStageReceipt, val metadata: PeerTransferCard.Metadata?)
+    private var received: Received? = null
+    private val savePicker = ExportPickerSession<Received,Intent>()
+    private var pickerOpen = false
     private var notice: String? = null
     private var dialog: AlertDialog? = null
     private var job: Job? = null
@@ -67,13 +84,18 @@ internal class PeerTransferActivity : Activity() {
         initialCopy = intent.getStringExtra(EXTRA_COPY)?.let { raw ->
             try { UUID.fromString(raw).takeIf { it.toString() == raw } } catch (_: IllegalArgumentException) { null }
         }
+        initialMetadata = if (initialCopy != null) PeerTransferCard.metadata(
+            intent.getStringExtra(EXTRA_NAME),intent.getStringExtra(EXTRA_MIME)) else null
         intent.removeExtra(EXTRA_COPY)
+        intent.removeExtra(EXTRA_NAME)
+        intent.removeExtra(EXTRA_MIME)
         if (hasNetwork()) refresh() else render()
     }
 
     override fun onResume() {
         super.onResume()
         active = true
+        savePicker.take()?.let { (copy,target) -> saveReceived(copy,target) }
         // Idle views are retained across app switches for manual card exchange.
         // A paused active job is still cancelled and its Activity finishes.
     }
@@ -102,8 +124,9 @@ internal class PeerTransferActivity : Activity() {
                         initialCopy = null
                         if (hint != null) {
                             val copy = result.copies.firstOrNull { it.operationId == hint }
-                            if (copy != null) selectCopy(result,copy)
+                            if (copy != null) selectCopy(result,copy,initialMetadata)
                             else notice = getString(R.string.peer_transfer_invalid)
+                            initialMetadata = null
                         }
                     }
                     render()
@@ -123,21 +146,24 @@ internal class PeerTransferActivity : Activity() {
             }.create().also { it.show() }
     }
 
-    private fun selectCopy(current: Inventory, copy: PrivateStageReceipt) {
-        outgoing = PeerTransferCard.Preview(
-            PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
-                PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256)),
-            current.local,current.peer)
+    private fun selectCopy(current: Inventory, copy: PrivateStageReceipt,
+                           metadata: PeerTransferCard.Metadata? = null) {
+        val offer = PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
+            PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256))
+        outgoing = if (metadata == null) PeerTransferCard.Preview(offer,current.local,current.peer)
+            else requireNotNull(PeerTransferCard.named(offer,current.local,current.peer,metadata))
     }
 
     private fun describe(preview: PeerTransferCard.Preview): String =
         getString(R.string.peer_transfer_manifest,preview.offer.scope.bytes.toString(),
-            preview.offer.scope.sha256,preview.sender,preview.recipient)
+            preview.offer.scope.sha256,preview.sender,preview.recipient) +
+            (preview.metadata?.let { "\n"+getString(R.string.peer_transfer_metadata,it.name,it.mime) } ?: "")
 
     private fun transfer(preview: PeerTransferCard.Preview, receipt: PrivateStageReceipt?,
                          local: InetAddress, remote: InetAddress, port: Int) {
         val expected = inventory ?: return
-        if (!active || busy || !hasNetwork()) return
+        if (!active || busy || savePicker.busy || !hasNetwork()) return
+        received = null
         val work = Job()
         job = work; busy = true; outgoing = null; notice = getString(R.string.connect_working)
         render()
@@ -196,8 +222,72 @@ internal class PeerTransferActivity : Activity() {
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
                     job = null; busy = false
+                    if (!work.cancelled.get() && status == R.string.connect_staged)
+                        result?.let { received = Received(it,preview.metadata) }
                     notice = if (work.cancelled.get()) getString(R.string.connect_cancelled)
                         else getString(status) + (result?.let { "\n"+it.operationId } ?: "")
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            work.stop(); job = null; busy = false
+            notice = getString(R.string.connect_busy); render()
+        }
+    }
+
+    /** A separate local save action, never automatic publication after receive. */
+    @Suppress("DEPRECATION")
+    private fun chooseSave(copy: Received) {
+        if (!active || busy || received !== copy || savePicker.busy) return
+        try {
+            val name = copy.metadata?.name ?: "recovered-"+copy.receipt.operationId+".bin"
+            val mime = copy.metadata?.mime ?: "application/octet-stream"
+            val request = SafNewDocumentExporter(applicationContext,AppCopyWorkspace.get(applicationContext))
+                .createIntent(name,mime)
+            if (!savePicker.begin(copy)) return
+            pickerOpen = true
+            startActivityForResult(request,PICK_SAVE)
+        } catch (_: Exception) {
+            pickerOpen = false; savePicker.clear()
+            notice = getString(R.string.export_failed)
+        }
+        render()
+    }
+
+    @Deprecated("Platform picker bridge; no additional dependency")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode,resultCode,data)
+        if (requestCode != PICK_SAVE || !pickerOpen ||
+            !savePicker.receive(if (resultCode == RESULT_OK) data else null)) return
+        pickerOpen = false
+        if (resultCode != RESULT_OK || data == null) notice = getString(R.string.export_picker_cancelled)
+        if (active) {
+            val ready = savePicker.take()
+            if (ready != null) saveReceived(ready.first,ready.second) else render()
+        }
+    }
+
+    private fun saveReceived(copy: Received, target: Intent) {
+        if (!active || busy || pickerOpen || received !== copy) return
+        val work = Job()
+        job = work; busy = true; notice = getString(R.string.connect_working)
+        render()
+        try {
+            worker.execute {
+                val saved = try {
+                    work.check()
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val mime = copy.metadata?.mime ?: "application/octet-stream"
+                    SafNewDocumentExporter(applicationContext,stager)
+                        .exportPrivateCreated(copy.receipt,target,mime,work.signal)
+                    true
+                } catch (_: Exception) { false }
+                runOnUiThread {
+                    if (!active || job !== work) return@runOnUiThread
+                    job = null; busy = false
+                    if (saved) received = null
+                    notice = getString(if (work.cancelled.get()) R.string.connect_cancelled
+                        else if (saved) R.string.export_completed else R.string.export_failed)
                     render()
                 }
             }
@@ -274,7 +364,9 @@ internal class PeerTransferActivity : Activity() {
         notice?.let { line(it,true) }
         val current = inventory
         if (!hasNetwork()) line(getString(R.string.connect_offline))
-        else if (busy) {
+        else if (pickerOpen || savePicker.busy) {
+            line(getString(R.string.connect_working))
+        } else if (busy) {
             line(getString(R.string.connect_working))
             job?.let { work ->
                 button(R.string.cancel_read,!work.cancelled.get()) {
@@ -285,6 +377,12 @@ internal class PeerTransferActivity : Activity() {
         else {
             line(getString(R.string.peer_pairing_enrolled))
             line(current.peer,true)
+            received?.let { copy ->
+                copy.metadata?.let { line(getString(R.string.peer_transfer_metadata,it.name,it.mime),true) }
+                button(R.string.recovery_save) {
+                    confirm(getString(R.string.peer_transfer_save_confirm)) { chooseSave(copy) }
+                }
+            }
             line(getString(R.string.peer_transfer_addresses),false)
             if (current.addresses.isEmpty()) line(getString(R.string.peer_transfer_no_address))
             else line(current.addresses.mapNotNull { it.hostAddress }.joinToString("\n"),true)
@@ -304,7 +402,7 @@ internal class PeerTransferActivity : Activity() {
                 }
                 if (current.copies.isEmpty()) line(getString(R.string.peer_transfer_no_copies))
                 line(getString(R.string.peer_transfer_receive))
-                val card = field(R.string.peer_transfer_card,PeerTransferCard.TEXT_SIZE)
+                val card = field(R.string.peer_transfer_card,PeerTransferCard.MAX_TEXT)
                 val local = localField(current)
                 val remote = field(R.string.peer_transfer_remote_ip,15)
                 val port = field(R.string.peer_transfer_port,5,"47473")
@@ -345,7 +443,7 @@ internal class PeerTransferActivity : Activity() {
                 button(android.R.string.cancel) { outgoing = null; render() }
             }
         }
-        button(R.string.connect_close) { job?.stop(); finish() }
+        button(R.string.connect_close) { savePicker.clear(); job?.stop(); finish() }
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })
     }
 

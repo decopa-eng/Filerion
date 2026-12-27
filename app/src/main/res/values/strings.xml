@@ -232,4 +232,6 @@
     <string name="peer_transfer_choose_address">Choose local address</string>
     <string name="peer_transfer_no_address">No eligible local IPv4 address. Connect to a local network and refresh.</string>
     <string name="peer_transfer_stopped">Transfer stopped: approval expired, connection changed or cancellation was requested. A private recovery copy may remain.</string>
+    <string name="peer_transfer_metadata">Suggested name: %1$s\nDeclared type: %2$s (not content verification)</string>
+    <string name="peer_transfer_save_confirm">Save this verified received copy as a new file? Review the suggested name and declared type. Choose the location in Android. No file is opened or executed.</string>
 </resources>

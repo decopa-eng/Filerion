@@ -232,4 +232,6 @@
     <string name="peer_transfer_choose_address">Yerel adresi seç</string>
     <string name="peer_transfer_no_address">Uygun yerel IPv4 adresi yok. Yerel ağa bağlanıp yenileyin.</string>
     <string name="peer_transfer_stopped">Aktarım durduruldu: onay süresi doldu, bağlantı değişti veya iptal istendi. Özel kurtarma kopyası kalabilir.</string>
+    <string name="peer_transfer_metadata">Önerilen ad: %1$s\nBildirilen tür: %2$s (içerik doğrulaması değildir)</string>
+    <string name="peer_transfer_save_confirm">Doğrulanmış gelen kopya yeni dosya olarak kaydedilsin mi? Önerilen adı ve bildirilen türü kontrol edin. Konumu Android seçicisinde belirleyin. Dosya açılmaz veya çalıştırılmaz.</string>
 </resources>
