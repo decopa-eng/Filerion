@@ -12,12 +12,17 @@ import java.util.concurrent.atomic.AtomicReference
  */
 internal class DavSession private constructor(
     private val endpoint: HttpsEndpoint, private val navigation: DavNavigation,
-    private val client: DavFolderClient, private val importer: DavFileImporter
+    private val client: DavFolderClient, private val importer: DavFileImporter,
+    private val authMode: DavAuthMode
 ) {
     companion object {
         fun start(endpoint: HttpsEndpoint, root: List<String>, client: DavFolderClient,
+                  importer: DavFileImporter, authMode: DavAuthMode = DavAuthMode.ANONYMOUS): DavSession? =
+            DavNavigation.start(endpoint,root)?.let { DavSession(endpoint,it,client,importer,authMode) }
+
+        fun start(spec: DavConnectionSpec, client: DavFolderClient,
                   importer: DavFileImporter): DavSession? =
-            DavNavigation.start(endpoint,root)?.let { DavSession(endpoint,it,client,importer) }
+            start(spec.endpoint,spec.root,client,importer,spec.authMode)
     }
 
     internal sealed interface Outcome {
@@ -32,6 +37,8 @@ internal class DavSession private constructor(
 
     internal class Work internal constructor(
         internal val load: DavNavigation.Load?, val operationId: UUID?,
+        val target: java.net.URI, val authMode: DavAuthMode,
+        private val makeCredential: (CharArray, CharArray) -> DavBasicCredential?,
         private val execute: (DavBasicCredential?, () -> Boolean, (TransferProgress) -> Unit) -> Outcome
     ) {
         private val started = AtomicBoolean(false)
@@ -53,6 +60,7 @@ internal class DavSession private constructor(
             fun stopped() = cancelled || Thread.currentThread().isInterrupted
             val outcome = try {
                 if (stopped()) Outcome.Cancelled
+                else if ((authMode == DavAuthMode.BASIC) != (credentialFactory != null)) Outcome.Failed
                 else {
                     val credential = credentialFactory?.invoke()
                     credential.use {
@@ -66,6 +74,28 @@ internal class DavSession private constructor(
             result.set(if (stopped()) Outcome.Cancelled else outcome)
             return true
         }
+
+        /** Worker takes exclusive ownership of these arrays on entry, and clears
+         * them even on cancellation, invalid credentials or duplicate dispatch.
+         * If the UI never dispatches this call, it must clear its own arrays.
+         */
+        fun runBasic(username: CharArray, password: CharArray): Boolean {
+            try {
+                return run {
+                    try {
+                        makeCredential(username,password) ?: throw java.io.IOException("Invalid credentials")
+                    } finally {
+                        username.fill('\u0000')
+                        password.fill('\u0000')
+                    }
+                }
+            } finally {
+                username.fill('\u0000')
+                password.fill('\u0000')
+            }
+        }
+
+        override fun toString(): String = "DavSession.Work(redacted)"
 
         /** Only the never-started ticket can be abandoned synchronously. */
         internal fun abandon(): Boolean {
@@ -87,7 +117,10 @@ internal class DavSession private constructor(
     private fun listing(start: () -> DavNavigation.Load?): Work? {
         if (closed || busy) return null
         val ticket = start() ?: return null
-        return Work(ticket,null) { credential, cancelled, _ ->
+        val target = requireNotNull(endpoint.resource(ticket.path,true))
+        return Work(ticket,null,target,authMode,{ user,pass ->
+            DavBasicCredential.create(endpoint,ticket.path,user,pass)
+        }) { credential, cancelled, _ ->
             Outcome.Listed(ticket.read(client,credential,cancelled))
         }.also { active = it }
     }
@@ -104,7 +137,9 @@ internal class DavSession private constructor(
     fun stage(view: DavNavigation.View, entry: DavEntry): Work? {
         if (!canStage(view,entry)) return null
         val id = UUID.randomUUID()
-        return Work(null,id) { credential, cancelled, progress ->
+        return Work(null,id,entry.resource,authMode,{ user,pass ->
+            DavBasicCredential.createForFile(endpoint,view.path+entry.name,user,pass)
+        }) { credential, cancelled, progress ->
             val receipt = if (credential == null)
                 importer.stage(endpoint,view.path,view.listing,entry,id,cancelled,progress)
             else importer.stageAuthenticated(endpoint,view.path,view.listing,entry,id,credential,cancelled,progress)

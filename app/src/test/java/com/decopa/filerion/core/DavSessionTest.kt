@@ -26,8 +26,9 @@ class DavSessionTest {
     private fun session(stager: PrivateCopyStager = PrivateCopyStager(temp.newFolder().toPath()),
                         listing: DavPropfindTransport = DavPropfindTransport { req,_ ->
                             DavPropfindResponse(req.uri,207,"application/xml",xml)
-                        }, file: DavFileTransport = DavFileTransport { req,_ -> response(req) }) =
-        requireNotNull(DavSession.start(ep,listOf("share"),DavFolderClient(listing),DavFileImporter(file,stager)))
+                        }, file: DavFileTransport = DavFileTransport { req,_ -> response(req) },
+                        authMode: DavAuthMode = DavAuthMode.ANONYMOUS) =
+        requireNotNull(DavSession.start(ep,listOf("share"),DavFolderClient(listing),DavFileImporter(file,stager),authMode))
     private fun loaded(s: DavSession): DavNavigation.View {
         val w = requireNotNull(s.refresh())
         assertTrue(w.run())
@@ -147,13 +148,13 @@ class DavSessionTest {
         val s = session(listing=DavPropfindTransport { _,_ ->
             calls.incrementAndGet()
             throw IOException("private URL")
-        })
+        },authMode=DavAuthMode.BASIC)
         val w = requireNotNull(s.refresh())
         assertTrue(w.run { throw IOException("private password") })
         assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)
         assertEquals(0,calls.get())
         val next = requireNotNull(s.refresh())
-        assertTrue(next.run())
+        assertTrue(next.runBasic("u".toCharArray(),"p".toCharArray()))
         assertEquals(DavSession.Status.FAILED,s.finish(next)?.status)
         assertEquals(1,calls.get())
     }
@@ -164,13 +165,80 @@ class DavSessionTest {
         val s = session(listing=DavPropfindTransport { req,_ ->
             assertEquals("Basic dTpw",req.takeBasicAuthorization())
             DavPropfindResponse(req.uri,207,"application/xml",xml)
-        })
+        },authMode=DavAuthMode.BASIC)
         val w = requireNotNull(s.refresh())
         assertTrue(w.run { calls.incrementAndGet(); cred })
         assertFalse(w.run { error("Must not call again") })
         assertEquals(1,calls.get())
         assertFalse(cred.tryClaim())
         assertEquals(DavSession.Status.LISTED,s.finish(w)?.status)
+    }
+
+    @Test fun basicSessionCannotSilentlyDowngradeToAnonymous() {
+        val calls = AtomicInteger()
+        val s = session(listing=DavPropfindTransport { _,_ -> calls.incrementAndGet(); error("Must not connect") },
+            authMode=DavAuthMode.BASIC)
+        val w = requireNotNull(s.refresh())
+        assertEquals(DavAuthMode.BASIC,w.authMode)
+        assertTrue(w.run())
+        assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)
+        assertNull(s.current)
+        assertEquals(0,calls.get())
+    }
+
+    @Test fun anonymousSessionRejectsCredentialFactoryWithoutInvokingIt() {
+        val calls = AtomicInteger()
+        val s = session(listing=DavPropfindTransport { _,_ -> calls.incrementAndGet(); error("Must not connect") })
+        val w = requireNotNull(s.refresh())
+        assertTrue(w.run { calls.incrementAndGet(); error("Must not create credential") })
+        assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)
+        assertEquals(0,calls.get())
+    }
+
+    @Test fun basicWorkBindsFolderAndFileAndClearsInput() {
+        val user = "u".toCharArray()
+        val pass = "p".toCharArray()
+        val s = session(listing=DavPropfindTransport { req,_ ->
+            assertArrayEquals(charArrayOf('\u0000'),user)
+            assertArrayEquals(charArrayOf('\u0000'),pass)
+            assertEquals("Basic dTpw",req.takeBasicAuthorization())
+            DavPropfindResponse(req.uri,207,"application/xml",xml)
+        },file=DavFileTransport { req,_ ->
+            assertEquals("Basic dTpw",req.takeBasicAuthorization())
+            response(req)
+        },authMode=DavAuthMode.BASIC)
+        val w = requireNotNull(s.refresh())
+        assertEquals("https://nas.example/share/",w.target.toASCIIString())
+        assertTrue(w.runBasic(user,pass))
+        assertArrayEquals(charArrayOf('\u0000'),user)
+        assertArrayEquals(charArrayOf('\u0000'),pass)
+        assertEquals(DavSession.Status.LISTED,s.finish(w)?.status)
+        val view = requireNotNull(s.current)
+        val file = requireNotNull(s.stage(view,view.listing.entries.single()))
+        assertEquals("https://nas.example/share/a",file.target.toASCIIString())
+        assertEquals("DavSession.Work(redacted)",file.toString())
+        assertTrue(file.runBasic("u".toCharArray(),"p".toCharArray()))
+        assertEquals(DavSession.Status.STAGED,s.finish(file)?.status)
+    }
+
+    @Test fun invalidCancelledAndDuplicateBasicDispatchClearInputs() {
+        val s = session(listing=DavPropfindTransport { _,_ -> error("Must not connect") },
+            authMode=DavAuthMode.BASIC)
+        fun cleared(w: DavSession.Work, expected: Boolean) {
+            val user = "u:invalid".toCharArray()
+            val pass = "secret".toCharArray()
+            assertEquals(expected,w.runBasic(user,pass))
+            assertTrue(user.all { it == '\u0000' })
+            assertTrue(pass.all { it == '\u0000' })
+        }
+        val first = requireNotNull(s.refresh())
+        cleared(first,true)
+        assertEquals(DavSession.Status.FAILED,s.finish(first)?.status)
+        cleared(first,false)
+        val next = requireNotNull(s.refresh())
+        assertTrue(s.cancel())
+        cleared(next,true)
+        assertEquals(DavSession.Status.CANCELLED,s.finish(next)?.status)
     }
 
     @Test fun runningCancellationKeepsSlotUntilWorkerReturns() {
