@@ -88,6 +88,11 @@ class PlatformDavTransportTest {
             check(finished.await(7,TimeUnit.SECONDS)) { "TLS fixture did not finish" }
             assertEquals(0,requests.get())
         }
+        fun diagnostic(): String {
+            finished.await(7,TimeUnit.SECONDS)
+            val error = failure.get()
+            return "requests=${requests.get()}, serverFailure=${error?.javaClass?.simpleName}:${error?.message}"
+        }
         override fun close() {
             try { listener.close() } catch (_: Exception) {}
             thread.join(2_000)
@@ -165,7 +170,8 @@ class PlatformDavTransportTest {
             val ep = server.endpoint()
             val credential = requireNotNull(DavBasicCredential.create(ep,listOf("root"),
                 "user".toCharArray(),"pass".toCharArray()))
-            val listing = DavFolderClient(transport()).listAuthenticated(ep,listOf("root"),credential)
+            val listing = try { DavFolderClient(transport()).listAuthenticated(ep,listOf("root"),credential) }
+                catch (e: IOException) { throw AssertionError("Authenticated PROPFIND failed: ${server.diagnostic()}; cause=${e.cause?.javaClass?.simpleName}:${e.cause?.message}",e) }
             assertEquals(1,listing.entries.size)
             assertEquals("a",listing.entries.single().name)
             assertTrue(listing.complete)
@@ -177,7 +183,8 @@ class PlatformDavTransportTest {
         val server = Server(valid.server,propReply(),"PROPFIND",null,
             DavPropfindRequest(java.net.URI("https://127.0.0.1/root/")).body())
         server.use {
-            val listing = DavFolderClient(transport()).list(server.endpoint(),listOf("root"))
+            val listing = try { DavFolderClient(transport()).list(server.endpoint(),listOf("root")) }
+                catch (e: IOException) { throw AssertionError("Anonymous PROPFIND failed: ${server.diagnostic()}; cause=${e.cause?.javaClass?.simpleName}:${e.cause?.message}",e) }
             assertEquals("a",listing.entries.single().name)
             server.requireRequest()
         }
@@ -195,8 +202,9 @@ class PlatformDavTransportTest {
             val id = UUID.randomUUID()
             val credential = requireNotNull(DavBasicCredential.createForFile(ep,listOf("root","a"),
                 "user".toCharArray(),"pass".toCharArray()))
-            val receipt = DavFileImporter(transport(),stager).stageAuthenticated(ep,listOf("root"),
-                DavListing(listOf(row),0),row,id,credential)
+            val receipt = try { DavFileImporter(transport(),stager).stageAuthenticated(ep,listOf("root"),
+                DavListing(listOf(row),0),row,id,credential) }
+                catch (e: IOException) { throw AssertionError("Authenticated GET failed: ${server.diagnostic()}; cause=${e.cause?.javaClass?.simpleName}:${e.cause?.message}",e) }
             assertEquals(body.size.toLong(),receipt.evidence.bytes)
             assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)
             assertArrayEquals(body,Files.readAllBytes(root.resolve("$id.stage")))
@@ -215,8 +223,9 @@ class PlatformDavTransportTest {
                 val root = temp.newFolder().toPath()
                 val stager = PrivateCopyStager(root)
                 val id = UUID.randomUUID()
-                val receipt = DavFileImporter(transport(),stager).stage(ep,listOf("root"),
-                    DavListing(listOf(row),0),row,id)
+                val receipt = try { DavFileImporter(transport(),stager).stage(ep,listOf("root"),
+                    DavListing(listOf(row),0),row,id) }
+                    catch (e: IOException) { throw AssertionError("GET failed: ${server.diagnostic()}; cause=${e.cause?.javaClass?.simpleName}:${e.cause?.message}",e) }
                 assertEquals(3L,receipt.evidence.bytes)
                 assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)
                 server.requireRequest()
