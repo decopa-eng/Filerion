@@ -153,6 +153,9 @@ internal class ConnectActivity : Activity() {
                     getString(R.string.connect_confirm,spec.rootUri.toASCIIString()),{ prepare(spec) })
             }
         }
+        button(root,R.string.peer_transfer_title,!preparing) {
+            startActivity(Intent(this,PeerTransferActivity::class.java))
+        }
         button(root,R.string.peer_pairing_title,!preparing) {
             startActivity(Intent(this,PeerPairingActivity::class.java))
         }

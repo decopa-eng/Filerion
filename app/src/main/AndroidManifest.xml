@@ -4,6 +4,7 @@
         android:supportsRtl="true" android:enableOnBackInvokedCallback="true">
         <activity android:name=".ConnectActivity" android:exported="false"/>
         <activity android:name=".PeerPairingActivity" android:exported="false"/>
+        <activity android:name=".PeerTransferActivity" android:exported="false"/>
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

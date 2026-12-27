@@ -434,6 +434,25 @@ class PeerTlsTransportTest {
         } finally { sender.close(); receiver.close(); pool.shutdownNow() }
     }
 
+    @Test fun manualTransferCardBindsBothPeersAndExactManifestWithoutNetwork() {
+        val offer = PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,session,
+            PeerReadGrant.Scope(UUID.randomUUID(),3,"a".repeat(64)))
+        val preview = PeerTransferCard.Preview(offer,"1".repeat(64),"2".repeat(64))
+        val card = requireNotNull(PeerTransferCard.encode(preview))
+        assertEquals(PeerTransferCard.TEXT_SIZE,card.length)
+        assertEquals(preview,PeerTransferCard.decode(card))
+        assertNull(PeerTransferCard.decode(card+" "))
+        assertNull(PeerTransferCard.encode(preview.copy(recipient=preview.sender)))
+        assertNull(PeerTransferCard.encode(preview.copy(offer=offer.copy(kind=PeerTransferFrame.Kind.READY))))
+        assertEquals(loopback,PeerTransferCard.address("127.0.0.1"))
+        assertNull(PeerTransferCard.address("127.00.0.1"))
+        assertNull(PeerTransferCard.address("8.8.8.8"))
+        assertNull(PeerTransferCard.address("localhost"))
+        assertEquals(47473,PeerTransferCard.port("47473"))
+        assertNull(PeerTransferCard.port("65536"))
+        assertNull(PeerTransferCard.port("08080"))
+    }
+
     @Test fun publicPairingCardRoundTripsWithoutGrantingTrust() {
         val m = material
         val der = m.serverKeys.getCertificate("server").encoded

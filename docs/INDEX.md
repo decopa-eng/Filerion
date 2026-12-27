@@ -423,3 +423,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [605-test prepared session CI evidence](quality/CONNECT-BUILD-52125480108.json)
 - [Local peer pairing screen](../app/src/main/java/com/decopa/filerion/PeerPairingActivity.kt)
 - [607-test explicit endpoint CI evidence](quality/CONNECT-BUILD-52126258119.json)
+- [608-test pairing UI CI evidence](quality/CONNECT-BUILD-52126938803.json)
+- [Manual peer transfer screen](../app/src/main/java/com/decopa/filerion/PeerTransferActivity.kt)

@@ -1,0 +1,311 @@
+package com.decopa.filerion
+
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.os.SystemClock
+import android.text.InputFilter
+import android.text.InputType
+import android.view.View
+import android.view.WindowInsets
+import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
+import android.widget.Button
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import com.decopa.filerion.core.*
+import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.AppPeerTrust
+import java.io.IOException
+import java.net.InetAddress
+import java.net.InetSocketAddress
+import java.util.UUID
+import java.util.concurrent.RejectedExecutionException
+import java.util.concurrent.SynchronousQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+
+/** First manual foreground transfer slice; isolated network-enabled candidate only.
+ * No discovery, external publication, path transfer or background listener. */
+internal class PeerTransferActivity : Activity() {
+    companion object {
+        private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
+    }
+    private data class Inventory(val local: String, val peer: String,
+                                 val copies: List<PrivateStageReceipt>)
+    private class Job {
+        val cancelled = AtomicBoolean(false)
+        val session = AtomicReference<PeerTransferSession?>(null)
+        fun stop() { cancelled.set(true); session.get()?.close() }
+        fun check() { if (cancelled.get() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled() }
+    }
+
+    private var active = false
+    private var busy = false
+    private var screen = Any()
+    private var inventory: Inventory? = null
+    private var outgoing: PeerTransferCard.Preview? = null
+    private var notice: String? = null
+    private var dialog: AlertDialog? = null
+    private var job: Job? = null
+
+    private fun hasNetwork() = packageName == "com.decopa.filerion.connecttest" &&
+        checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        active = true
+        if (hasNetwork()) refresh() else render()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        active = true
+        if (!busy) render()
+    }
+
+    private fun refresh() {
+        if (!active || busy || !hasNetwork()) return
+        busy = true; inventory = null; outgoing = null; notice = null
+        render()
+        try {
+            worker.execute {
+                val result = try {
+                    val local = AndroidPeerIdentity.load() ?: throw IOException("Missing identity")
+                    val trusted = AppPeerTrust.get(applicationContext).read() ?: throw IOException("Missing peer")
+                    val copies = AppCopyWorkspace.get(applicationContext).recoveryInventory().candidates
+                        .filter { it.checkpoint.progress.phase == CopyPhase.VERIFIED && it.bytes <= PeerReadGrant.MAX_BYTES }
+                        .map { PrivateStageReceipt(it.checkpoint.id,requireNotNull(it.checkpoint.evidence)) }
+                    Inventory(requireNotNull(PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded)),
+                        PeerTransferCard.hex(trusted.fingerprint()),copies)
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active) return@runOnUiThread
+                    busy = false; inventory = result
+                    notice = if (result == null) getString(R.string.peer_transfer_pair_first) else null
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            busy = false; notice = getString(R.string.connect_busy); render()
+        }
+    }
+
+    private fun confirm(message: String, action: () -> Unit) {
+        val owner = screen
+        dialog = AlertDialog.Builder(this).setTitle(R.string.peer_transfer_title)
+            .setMessage(message).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.connect_continue) { _,_ ->
+                if (active && screen === owner && !busy && hasNetwork()) action()
+            }.create().also { it.show() }
+    }
+
+    private fun describe(preview: PeerTransferCard.Preview): String =
+        getString(R.string.peer_transfer_manifest,preview.offer.scope.bytes.toString(),
+            preview.offer.scope.sha256,preview.sender,preview.recipient)
+
+    private fun transfer(preview: PeerTransferCard.Preview, receipt: PrivateStageReceipt?,
+                         local: InetAddress?, remote: InetAddress, port: Int) {
+        val expected = inventory ?: return
+        if (!active || busy || !hasNetwork()) return
+        val work = Job()
+        job = work; busy = true; outgoing = null; notice = getString(R.string.connect_working)
+        render()
+        try {
+            worker.execute {
+                var result: PrivateStageReceipt? = null
+                var status = R.string.peer_transfer_failed
+                try {
+                    work.check()
+                    val identity = AndroidPeerIdentity.load() ?: throw IOException("Missing identity")
+                    val store = AppPeerTrust.get(applicationContext)
+                    val trusted = store.read() ?: throw IOException("Missing peer")
+                    val localPin = PeerCertificateEnrollment.candidateFingerprint(identity.certificate.encoded)
+                    val peerPin = PeerTransferCard.hex(trusted.fingerprint())
+                    val sending = receipt != null
+                    if (localPin != expected.local || peerPin != expected.peer ||
+                        preview.sender != (if (sending) localPin else peerPin) ||
+                        preview.recipient != (if (sending) peerPin else localPin))
+                        throw IOException("Approval identity changed")
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    work.check()
+                    val prepared = if (receipt != null) {
+                        if (preview.offer.scope != PeerReadGrant.Scope(receipt.operationId,
+                            receipt.evidence.bytes,receipt.evidence.sha256)) throw IOException("Receipt changed")
+                        PeerTransferSession.prepareSend(store,identity,trusted.fingerprint(),
+                            preview.offer.session,receipt,stager,SystemClock::elapsedRealtimeNanos)
+                    } else {
+                        PeerTransferSession.prepareReceive(store,identity,trusted.fingerprint(),
+                            preview.offer.session,preview.offer.scope,stager,SystemClock::elapsedRealtimeNanos)
+                    }
+                    prepared.use {
+                        work.session.set(prepared)
+                        work.check()
+                        if (receipt != null) {
+                            prepared.executeConnect(InetSocketAddress(remote,port))
+                            status = R.string.peer_transfer_sent
+                        } else {
+                            result = requireNotNull(prepared.executeAccept(
+                                InetSocketAddress(requireNotNull(local),port),remote) {
+                                runOnUiThread {
+                                    if (active && job === work && !work.cancelled.get()) {
+                                        notice = getString(R.string.peer_transfer_listening,port)
+                                        render()
+                                    }
+                                }
+                            })
+                            status = R.string.connect_staged
+                        }
+                    }
+                } catch (_: StagedCopy.Cancelled) { status = R.string.connect_cancelled }
+                catch (_: Exception) { status = R.string.peer_transfer_failed }
+                finally { work.session.getAndSet(null)?.close() }
+                runOnUiThread {
+                    if (!active || job !== work) return@runOnUiThread
+                    job = null; busy = false
+                    notice = if (work.cancelled.get()) getString(R.string.connect_cancelled)
+                        else getString(status) + (result?.let { "\n"+it.operationId } ?: "")
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            work.stop(); job = null; busy = false
+            notice = getString(R.string.connect_busy); render()
+        }
+    }
+
+    private fun render() {
+        if (!active) return
+        screen = Any()
+        val owner = screen
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+            val pad = (16*resources.displayMetrics.density).toInt()
+            setOnApplyWindowInsetsListener { view,insets ->
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                    view.setPadding(bars.left+pad,bars.top+pad,bars.right+pad,bars.bottom+pad)
+                } else {
+                    @Suppress("DEPRECATION")
+                    view.setPadding(insets.systemWindowInsetLeft+pad,insets.systemWindowInsetTop+pad,
+                        insets.systemWindowInsetRight+pad,insets.systemWindowInsetBottom+pad)
+                }
+                insets
+            }
+        }
+        fun line(value: String, selectable: Boolean = false) {
+            root.addView(TextView(this).apply {
+                text = value; textSize = 16f; isSaveEnabled = false
+                if (selectable) setTextIsSelectable(true)
+            })
+        }
+        fun button(label: Int, enabled: Boolean = true, action: () -> Unit) {
+            root.addView(Button(this).apply {
+                text = getString(label); isEnabled = enabled
+                setOnClickListener { if (active && screen === owner) action() }
+            })
+        }
+        fun field(label: Int, limit: Int, initial: String = "") = EditText(this).apply {
+            hint = getString(label); setText(initial)
+            isSaveEnabled = false; setSingleLine(true)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter.LengthFilter(limit+1))
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+            root.addView(this)
+        }
+        line(getString(R.string.peer_transfer_title))
+        line(getString(R.string.peer_transfer_notice))
+        notice?.let { line(it,true) }
+        val current = inventory
+        if (!hasNetwork()) line(getString(R.string.connect_offline))
+        else if (busy) {
+            line(getString(R.string.connect_working))
+            job?.let { work ->
+                button(R.string.cancel_read,!work.cancelled.get()) {
+                    work.stop(); notice = getString(R.string.connect_cancelling); render()
+                }
+            }
+        } else if (current == null) button(R.string.refresh) { refresh() }
+        else {
+            line(getString(R.string.peer_pairing_enrolled))
+            line(current.peer,true)
+            button(R.string.refresh) { refresh() }
+            val preview = outgoing
+            if (preview == null) {
+                button(R.string.peer_transfer_choose,current.copies.isNotEmpty()) {
+                    val labels = current.copies.map { "${it.operationId} · ${it.evidence.bytes} B" }.toTypedArray()
+                    dialog = AlertDialog.Builder(this).setTitle(R.string.peer_transfer_choose)
+                        .setItems(labels) { _,which ->
+                            if (active && screen === owner && !busy) {
+                                val copy = current.copies.getOrNull(which) ?: return@setItems
+                                outgoing = PeerTransferCard.Preview(
+                                    PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,UUID.randomUUID(),
+                                        PeerReadGrant.Scope(copy.operationId,copy.evidence.bytes,copy.evidence.sha256)),
+                                    current.local,current.peer)
+                                render()
+                            }
+                        }.setNegativeButton(android.R.string.cancel,null).create().also { it.show() }
+                }
+                if (current.copies.isEmpty()) line(getString(R.string.peer_transfer_no_copies))
+                line(getString(R.string.peer_transfer_receive))
+                val card = field(R.string.peer_transfer_card,PeerTransferCard.TEXT_SIZE)
+                val local = field(R.string.peer_transfer_local_ip,15)
+                val remote = field(R.string.peer_transfer_remote_ip,15)
+                val port = field(R.string.peer_transfer_port,5,"47473")
+                button(R.string.peer_transfer_receive) {
+                    val proposed = PeerTransferCard.decode(card.text.toString())
+                    val address = PeerTransferCard.address(local.text.toString())
+                    val sender = PeerTransferCard.address(remote.text.toString())
+                    val number = PeerTransferCard.port(port.text.toString())
+                    if (proposed == null || proposed.sender != current.peer || proposed.recipient != current.local ||
+                        address == null || sender == null || number == null) {
+                        notice = getString(R.string.peer_transfer_invalid); render()
+                    } else confirm(describe(proposed)+"\n"+getString(R.string.peer_transfer_receive_confirm,
+                        address.hostAddress ?: "",sender.hostAddress ?: "",number)) {
+                        transfer(proposed,null,address,sender,number)
+                    }
+                }
+            } else {
+                line(describe(preview),true)
+                line(getString(R.string.peer_transfer_share))
+                line(requireNotNull(PeerTransferCard.encode(preview)),true)
+                val remote = field(R.string.peer_transfer_remote_ip,15)
+                val port = field(R.string.peer_transfer_port,5,"47473")
+                button(R.string.peer_transfer_send) {
+                    val address = PeerTransferCard.address(remote.text.toString())
+                    val number = PeerTransferCard.port(port.text.toString())
+                    val receipt = current.copies.firstOrNull { it.operationId == preview.offer.scope.stageId }
+                    if (address == null || number == null || receipt == null) {
+                        notice = getString(R.string.peer_transfer_invalid); render()
+                    } else confirm(describe(preview)+"\n"+getString(R.string.peer_transfer_send_confirm,
+                        address.hostAddress ?: "",number)) {
+                        transfer(preview,receipt,null,address,number)
+                    }
+                }
+                button(android.R.string.cancel) { outgoing = null; render() }
+            }
+        }
+        button(R.string.connect_close) { job?.stop(); finish() }
+        setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })
+    }
+
+    override fun onPause() {
+        active = false; screen = Any()
+        dialog?.dismiss(); dialog = null
+        job?.stop()
+        // An idle public preview may survive a brief app switch for manual card
+        // sharing. An active operation never continues in the background.
+        if (busy) finish()
+        super.onPause()
+    }
+}

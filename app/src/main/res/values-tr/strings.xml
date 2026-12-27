@@ -205,4 +205,23 @@
     <string name="peer_pairing_check">Cihazı denetle ve onayla</string>
     <string name="peer_pairing_invalid">Geçersiz kart, yerel kimlik veya eşleşmeyen parmak izi.</string>
     <string name="peer_pairing_confirm">Parmak izinin tamamını diğer cihazdan bağımsız olarak karşılaştırdığınızı onaylayın: %1$s</string>
+    <string name="peer_transfer_title">Yerel dosya aktarımı</string>
+    <string name="peer_transfer_notice">Önce iki cihazı eşleştirin. En fazla 32 MiB boyutunda tek doğrulanmış özel kopyanın elle IPv4 aktarımı. Alınan dosyalar özel kurtarma alanında kalır. Harici dosya oluşturulmaz.</string>
+    <string name="peer_transfer_pair_first">Yerel kimlik, güvenilen cihaz veya özel çalışma alanı kullanılamıyor. Cihaz eşleştirmesini kontrol edin.</string>
+    <string name="peer_transfer_choose">Doğrulanmış özel kopyayı seç</string>
+    <string name="peer_transfer_no_copies">Uygun doğrulanmış özel kopya yok. Önce dosya yöneticisinde özel kopya hazırlayın.</string>
+    <string name="peer_transfer_receive">Özel kopya al</string>
+    <string name="peer_transfer_send">Özel kopya gönder</string>
+    <string name="peer_transfer_card">Eşleştirilmiş göndericinin aktarım kartı</string>
+    <string name="peer_transfer_local_ip">Bu cihazın IPv4 adresi</string>
+    <string name="peer_transfer_remote_ip">Diğer cihazın IPv4 adresi</string>
+    <string name="peer_transfer_port">Her iki cihazda aynı port</string>
+    <string name="peer_transfer_manifest">Boyut: %1$s bayt\nSHA-256: %2$s\nGönderici: %3$s\nAlıcı: %4$s</string>
+    <string name="peer_transfer_share">Açık aktarım kartını alıcıya kopyalayın. Önce diğer cihazda alımı başlatın, ardından burada hemen Gönder düğmesine basın. Alıcı en fazla 15 saniye dinler.</string>
+    <string name="peer_transfer_invalid">Geçersiz aktarım kartı, cihaz, yerel IPv4 adresi veya port (1024–65535).</string>
+    <string name="peer_transfer_receive_confirm">Yalnızca özel kurtarma alanına alınsın mı? %1$s adresinde %2$s göndericisi için %3$d portu dinlenecek.</string>
+    <string name="peer_transfer_send_confirm">Bu özel kopya tam olarak %1$s:%2$d adresine gönderilsin mi?</string>
+    <string name="peer_transfer_listening">%1$d portunda eşleştirilmiş gönderici bekleniyor. Şimdi gönderimi başlatın.</string>
+    <string name="peer_transfer_failed">Aktarım başarısız oldu veya zaman aşımına uğradı. Otomatik tekrar yok. Özel kurtarma kopyası kalabilir.</string>
+    <string name="peer_transfer_sent">Eşleştirilmiş alıcı doğrulanmış özel kopyayı onayladı. Harici kaydetme doğrulanmadı.</string>
 </resources>
