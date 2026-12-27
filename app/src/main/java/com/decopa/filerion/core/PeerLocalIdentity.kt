@@ -50,10 +50,15 @@ internal class PeerLocalIdentity private constructor(
         }
     }
 
-    internal fun manager(): X509ExtendedKeyManager = object : X509ExtendedKeyManager() {
+    /** A revoked binding must not select or retrieve local credentials.
+     * TLS carrier separately interrupts already-started handshakes and I/O.
+     */
+    internal fun manager(binding: PeerTrustStore.Binding? = null): X509ExtendedKeyManager =
+        object : X509ExtendedKeyManager() {
+        private fun available(): Boolean = binding?.isRevoked() != true
         private val alias = "filerion-peer"
         private fun eligible(type: String?, issuers: Array<out Principal>?): Boolean =
-            type == certificate.publicKey.algorithm &&
+            available() && type == certificate.publicKey.algorithm &&
                 (issuers.isNullOrEmpty() || issuers.any { it == certificate.issuerX500Principal })
         private fun aliases(type: String?, issuers: Array<out Principal>?): Array<String>? =
             if (eligible(type,issuers)) arrayOf(alias) else null
@@ -73,9 +78,9 @@ internal class PeerLocalIdentity private constructor(
         override fun chooseEngineServerAlias(keyType: String?, issuers: Array<out Principal>?, engine: SSLEngine?) =
             if (eligible(keyType,issuers)) alias else null
         override fun getCertificateChain(alias: String?): Array<X509Certificate>? =
-            if (alias == this.alias) arrayOf(certificate) else null
+            if (available() && alias == this.alias) arrayOf(certificate) else null
         override fun getPrivateKey(alias: String?): PrivateKey? =
-            if (alias == this.alias) key else null
+            if (available() && alias == this.alias) key else null
     }
 
     override fun toString(): String = "PeerLocalIdentity(redacted)"

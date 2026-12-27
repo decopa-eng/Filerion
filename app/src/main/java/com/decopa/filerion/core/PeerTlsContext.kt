@@ -34,7 +34,7 @@ internal object PeerTlsContext {
                 init(trust)
             }
             val context = SSLContext.getInstance("TLSv1.3").apply {
-                init(arrayOf(identity.manager()),tm.trustManagers,SecureRandom())
+                init(arrayOf(identity.manager(binding)),tm.trustManagers,SecureRandom())
             }
             if (binding.isRevoked()) throw IOException("Peer trust revoked")
             return context

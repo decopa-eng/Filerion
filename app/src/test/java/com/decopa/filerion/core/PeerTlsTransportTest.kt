@@ -36,14 +36,16 @@ class PeerTlsTransportTest {
                                 val serverKeys: KeyStore)
     private val material by lazy { material() }
 
-    private fun keys(name: String, vararg extensions: String): KeyStore {
+    private fun keys(name: String, vararg extensions: String, ec: Boolean = false): KeyStore {
         val store = temp.root.toPath().resolve("$name.p12")
         val log = temp.root.toPath().resolve("$name.log")
         val exe = if (System.getProperty("os.name").startsWith("Windows",true)) "keytool.exe" else "keytool"
         val args = mutableListOf(Path.of(System.getProperty("java.home"),"bin",exe).toString(),
-            "-genkeypair","-alias",name,"-keyalg","RSA","-keysize","2048","-validity","2",
+            "-genkeypair","-alias",name,"-keyalg",if (ec) "EC" else "RSA",
+            "-validity","2",
             "-dname","CN=$name.invalid","-storetype","PKCS12","-keystore",store.toString(),
             "-storepass",String(password),"-keypass",String(password),"-noprompt")
+        args.addAll(if (ec) listOf("-groupname","secp256r1") else listOf("-keysize","2048"))
         for (extension in extensions) args.addAll(listOf("-ext",extension))
         val process = ProcessBuilder(args).redirectErrorStream(true).redirectOutput(log.toFile()).start()
         try {
@@ -332,6 +334,85 @@ class PeerTlsTransportTest {
             try { PeerTlsContext.create(clientIdentity,clientBinding); fail("Revoked binding accepted") }
             catch (_: IOException) {}
         } finally { clientBinding.close(); serverBinding.close(); pool.shutdownNow() }
+    }
+
+    @Test fun p256IdentityUsesExactEnrolledContextForMutualTlsTransfer() {
+        val clientKeys = keys("ec-client",ec=true)
+        val serverKeys = keys("ec-server",ec=true)
+        fun identity(keys: KeyStore, alias: String) = PeerLocalIdentity.create(
+            keys.getKey(alias,password) as java.security.PrivateKey,
+            keys.getCertificate(alias) as java.security.cert.X509Certificate)
+        val clientIdentity = identity(clientKeys,"ec-client")
+        val serverIdentity = identity(serverKeys,"ec-server")
+        fun storeFor(cert: java.security.cert.X509Certificate): PeerTrustStore {
+            val der = cert.encoded
+            // Synthetic fixture knows the certificate independently.
+            val hex = MessageDigest.getInstance("SHA-256").digest(der)
+                .joinToString("") { "%02x".format(it.toInt() and 255) }
+            return PeerTrustStore(temp.newFolder().toPath()).apply { enroll(der,hex) }
+        }
+        val clientStore = storeFor(serverIdentity.certificate)
+        val serverStore = storeFor(clientIdentity.certificate)
+        val clientBinding = requireNotNull(clientStore.bind())
+        val serverBinding = requireNotNull(serverStore.bind())
+        val source = workspace()
+        val target = workspace()
+        val data = ByteArray(70_000) { (it % 251).toByte() }
+        val receipt = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
+        val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,clientBinding.record.fingerprint()))
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,serverBinding.record.fingerprint()))
+        val token = requireNotNull(grant.takeToken())
+        val pool = executor()
+        try {
+            val client = PeerTlsContext.create(clientIdentity,clientBinding)
+            val server = PeerTlsContext.create(serverIdentity,serverBinding)
+            (server.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket).use { listener ->
+                listener.soTimeout=5_000
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receiveEnrolled(listener.accept() as SSLSocket,
+                        serverBinding,consent,target)
+                }
+                val socket = client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                PeerTlsTransport.sendEnrolled(socket,clientBinding,session,receipt,grant,token,source)
+                val retained = receiver.get(15,TimeUnit.SECONDS)
+                assertEquals(receipt.evidence,retained.evidence)
+                assertEquals(retained,target.revalidate(retained.operationId))
+                assertTrue(socket.isClosed)
+                assertTrue(clientBinding.isRevoked())
+                assertTrue(serverBinding.isRevoked())
+                assertTrue(token.all { it == 0.toByte() })
+            }
+        } finally {
+            clientBinding.close(); serverBinding.close(); grant.close(); consent.close()
+            token.fill(0); pool.shutdownNow()
+        }
+    }
+
+    @Test fun revokedBindingDisablesPreviouslyCreatedKeyManager() {
+        val m = material
+        val identity = PeerLocalIdentity.create(
+            m.clientKeys.getKey("client",password) as java.security.PrivateKey,
+            m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate)
+        val store = PeerTrustStore(temp.newFolder().toPath())
+        val der = m.serverKeys.getCertificate("server").encoded
+        val hex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        store.enroll(der,hex)
+        val binding = requireNotNull(store.bind())
+        try {
+            val manager = identity.manager(binding)
+            val alias = requireNotNull(manager.chooseClientAlias(arrayOf("RSA"),null,null))
+            assertNotNull(manager.getPrivateKey(alias))
+            assertTrue(store.forget(m.serverPin))
+            assertNull(manager.getClientAliases("RSA",null))
+            assertNull(manager.getServerAliases("RSA",null))
+            assertNull(manager.chooseClientAlias(arrayOf("RSA"),null,null))
+            assertNull(manager.chooseServerAlias("RSA",null,null))
+            assertNull(manager.chooseEngineClientAlias(arrayOf("RSA"),null,null))
+            assertNull(manager.chooseEngineServerAlias("RSA",null,null))
+            assertNull(manager.getCertificateChain(alias))
+            assertNull(manager.getPrivateKey(alias))
+        } finally { binding.close() }
     }
 
     @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
