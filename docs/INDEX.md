@@ -297,3 +297,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Draft export policy](../app/src/main/java/com/decopa/filerion/core/DraftExport.kt) and [regressions](../app/src/test/java/com/decopa/filerion/core/DraftExportTest.kt)
 
 - [WP-06 345-test evidence](quality/PROFESSIONAL-BUILD-52041955957.json)
+
+- [Batch copy preview policy](../app/src/main/java/com/decopa/filerion/core/BatchCopyPolicy.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt)
+
+- [WP-06 353-test evidence, including HTTP 429 retry](quality/PROFESSIONAL-BUILD-52042476853.json)

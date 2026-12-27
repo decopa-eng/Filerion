@@ -52,6 +52,13 @@ internal class ExplorerSelection {
         return ids
     }
 
+    /** Reject hidden, stale or cloned selections; return exact observed objects. */
+    fun selectedVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): List<DirectoryEntry>? {
+        val ids = visibleIds(visible, listing) ?: return null
+        if (!ids.containsAll(selected)) return null
+        return visible.filter { it.documentId in selected }
+    }
+
     /** Only a single selected object that is still visible may enter the copy flow. */
     fun singleVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): DirectoryEntry? {
         if (selected.size != 1) return null

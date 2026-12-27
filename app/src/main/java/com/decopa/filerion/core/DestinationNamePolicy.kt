@@ -24,7 +24,7 @@ object DestinationNamePolicy {
         (1..9).flatMap { listOf("COM$it", "LPT$it") }
 
     private fun compatibility(name: String): String = Normalizer.normalize(name, Normalizer.Form.NFKC)
-    private fun key(name: String): String =
+    internal fun key(name: String): String =
         compatibility(compatibility(name).uppercase(Locale.ROOT)).trimEnd(' ', '.')
 
     private fun forbidden(name: String): Boolean {

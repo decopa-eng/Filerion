@@ -128,4 +128,17 @@
     <string name="draft_export">Save copy…</string>
     <string name="draft_bad_name">Choose a valid portable name different from the source.</string>
     <string name="draft_restored">Preparation failed. Your draft is restored; nothing was automatically retried.</string>
+    <string name="batch_preview">Batch copy preview</string>
+    <string name="batch_notice">%1$d / %2$d appear available · %3$s. Snapshot only; no files copied and no write access verified. Names may be shortened for display.</string>
+    <string name="batch_budget">Available items exceed the proposed 128 MiB batch budget.</string>
+    <string name="batch_row">%1$s · %2$s</string>
+    <string name="batch_available">Available in snapshot</string>
+    <string name="batch_unsupported">Unsupported source, name or size</string>
+    <string name="batch_unknown_size">Unknown size</string>
+    <string name="batch_alias">Same document identity</string>
+    <string name="batch_target_conflict">Target name conflict</string>
+    <string name="batch_selection_conflict">Selected name conflict</string>
+    <string name="batch_incomplete">Target listing incomplete</string>
+    <string name="batch_target">Advisory target: tab %1$d · %2$s</string>
+    <string name="batch_source_partial">Source listing is partial; only selected loaded items are counted.</string>
 </resources>

@@ -35,6 +35,8 @@ import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
+import com.decopa.filerion.core.BatchCopyPolicy
+import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.ExplorerPanes
 import com.decopa.filerion.core.PanePair
 import com.decopa.filerion.core.PaneObservation
@@ -487,6 +489,59 @@ class MainActivity : Activity() {
             .setMessage(getString(R.string.recovery_warning, candidate.checkpoint.id.toString()))
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.recovery_remove) { _, _ -> manageRecovery(candidate) }
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showBatchPreview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
+        val activeTab = tabs.active ?: return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val peer = copyHint() ?: return
+        val observation = passiveResult?.takeIf { it.matches(peer) } ?: return
+        val target = observation.listing as? DirectoryResult.Entries ?: return
+        val chosen = selection.selectedVisible(visible, snapshot) ?: return
+        val authority = activeTab.root.authority ?: return
+        val targetAuthority = peer.root.authority ?: return
+        val plan = BatchCopyPolicy.plan(snapshot, chosen, target, authority == targetAuthority) ?: return
+        val rows = plan.rows.map { row ->
+            val status = when (row.status) {
+                BatchCopyStatus.AVAILABLE_IN_SNAPSHOT -> R.string.batch_available
+                BatchCopyStatus.UNSUPPORTED_SOURCE -> R.string.batch_unsupported
+                BatchCopyStatus.UNKNOWN_SIZE -> R.string.batch_unknown_size
+                BatchCopyStatus.SOURCE_ALIAS -> R.string.batch_alias
+                BatchCopyStatus.TARGET_CONFLICT -> R.string.batch_target_conflict
+                BatchCopyStatus.BATCH_CONFLICT -> R.string.batch_selection_conflict
+                BatchCopyStatus.TARGET_INCOMPLETE -> R.string.batch_incomplete
+            }
+            val raw = DisplayLabel.safe(row.source.displayName)
+            val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+            val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+            getString(R.string.batch_row, name, getString(status))
+        }
+        val available = plan.rows.count { it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT }
+        val size = android.text.format.Formatter.formatFileSize(this, plan.availableBytes)
+        val peerIndex = tabs.tabs.indexOfFirst { it.id == peer.id } + 1
+        val peerLabel = peer.trail.currentName?.let(DisplayLabel::safe)?.take(80)
+            ?.ifBlank { null } ?: getString(R.string.selected_root)
+        val notice = getString(R.string.batch_target, peerIndex, peerLabel) + "\n" +
+            getString(R.string.batch_notice, available, rows.size, size) +
+            (if (snapshot.complete) "" else "\n" + getString(R.string.batch_source_partial)) +
+            (if (plan.withinBudget) "" else "\n" + getString(R.string.batch_budget))
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(8), dp(12), dp(8))
+            addView(TextView(this@MainActivity).apply { text = notice })
+            addView(ListView(this@MainActivity).apply {
+                adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
+            }, LinearLayout.LayoutParams(-1, dp(240)))
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.batch_preview)
+            .setView(content)
+            .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
@@ -1299,6 +1354,7 @@ class MainActivity : Activity() {
             }
             val entryAdapter = EntryAdapter(emptyList(), listing)
             var copyButton: Button? = null
+            var batchButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
             fun validSelection() = validListing() && selection.active(listing)
@@ -1308,6 +1364,7 @@ class MainActivity : Activity() {
                     selection.singleVisible(entryAdapter.visible(), listing)?.let {
                         ExportPolicy.eligible(it, listing)
                     } == true
+                batchButton?.isEnabled = validSelection() && selection.count > 0 && copyHint() != null
                 entryAdapter.notifyDataSetChanged()
             }
             val list = ListView(this).apply {
@@ -1433,6 +1490,9 @@ class MainActivity : Activity() {
                             if (ExportPolicy.eligible(it, listing)) confirmCopy(it, listing)
                         }
                     }
+                }.also { selectionActions.addView(it) }
+                batchButton = button(R.string.batch_preview, false) {
+                    if (validSelection()) showBatchPreview(listing, entryAdapter.visible())
                 }.also { selectionActions.addView(it) }
                 column.addView(HorizontalScrollView(this).apply { addView(selectionActions) })
                 refreshSelection()
