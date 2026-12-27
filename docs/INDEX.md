@@ -199,3 +199,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Bounded static image policy](../app/src/main/java/com/decopa/filerion/core/ImagePreviewPolicy.kt)
 
 - [WP-04 142-test evidence](quality/UNIVERSALFS-BUILD-52031322918.json)
+
+- [External view MIME policy](../app/src/main/java/com/decopa/filerion/core/ExternalViewPolicy.kt)
+
+- [WP-04 154-test evidence](quality/UNIVERSALFS-BUILD-52031596926.json)
+- [External viewer local policy evidence](quality/EXTERNAL-VIEW-LOCAL-20261227.json)

@@ -38,9 +38,11 @@ import com.decopa.filerion.core.EntryOrder
 import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
+import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.TextPreview
+import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.core.ListingFailure
@@ -70,6 +72,7 @@ class MainActivity : Activity() {
     private var result: DirectoryResult? = null
     private var loading = false
     private var previewLoading = false
+    private var externalLoading = false
     private var pickerOpen = false
     private var message: Int? = null
     private var active = false
@@ -118,6 +121,7 @@ class MainActivity : Activity() {
         worker.purge()
         loading = false
         previewLoading = false
+        externalLoading = false
         if (previous != null) {
             // Remote cancellation must not block the UI. If a provider stalls,
             // cancellation remains best effort; epoch invalidation is authoritative.
@@ -240,7 +244,10 @@ class MainActivity : Activity() {
         if (PlainTextPreview.eligible(entry, snapshot)) {
             builder.setNeutralButton(R.string.preview_text) { _, _ -> preview(entry, snapshot) }
         } else if (ImagePreviewPolicy.eligible(entry, snapshot)) {
-            builder.setNeutralButton(R.string.preview_image) { _, _ -> preview(entry, snapshot, image = true) }
+            builder.setNeutralButton(R.string.preview_image) { _, _ -> preview(entry, snapshot, mode = PreviewMode.IMAGE) }
+        }
+        if (ExternalViewPolicy.eligible(entry, snapshot)) {
+            builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
         }
         val dialog = builder.create()
         propertiesDialog = dialog
@@ -248,15 +255,38 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
+    private fun confirmExternal(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || result !== snapshot || tree == null ||
+            !ExternalViewPolicy.eligible(entry, snapshot)) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.open_external)
+            .setMessage(getString(R.string.external_warning, DisplayLabel.safe(entry.displayName)))
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.external_continue) { _, _ ->
+                preview(entry, snapshot, mode = PreviewMode.EXTERNAL)
+            }.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL }
+
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
+        data class External(val intent: Intent) : PreviewContent
     }
 
-    private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries, image: Boolean = false) {
+    private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                        mode: PreviewMode = PreviewMode.TEXT) {
         val selected = tree ?: return
-        val eligible = if (image) ImagePreviewPolicy.eligible(entry, snapshot)
-            else PlainTextPreview.eligible(entry, snapshot)
+        val eligible = when (mode) {
+            PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
+            PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
+            PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
+        }
         if (!active || loading || pickerOpen || result !== snapshot || !eligible) return
         val selectedTrail = trail
         val token = epoch.begin()
@@ -264,17 +294,26 @@ class MainActivity : Activity() {
         signal = cancellation
         loading = true
         previewLoading = true
+        externalLoading = mode == PreviewMode.EXTERNAL
         message = null
         render()
-        val unavailable = if (image) R.string.image_preview_unavailable else R.string.preview_unavailable
+        val unavailable = when (mode) {
+            PreviewMode.TEXT -> R.string.preview_unavailable
+            PreviewMode.IMAGE -> R.string.image_preview_unavailable
+            PreviewMode.EXTERNAL -> R.string.external_unavailable
+        }
         try {
             task = worker.submit {
                 var failure = unavailable
                 val preview = try {
-                    if (image) PreviewContent.Image(SafImageReader(applicationContext)
-                        .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                    else PreviewContent.Text(SafTextReader(applicationContext)
-                        .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                    when (mode) {
+                        PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
+                            .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
+                            .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
+                            .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                    }
                 } catch (_: android.os.OperationCanceledException) {
                     failure = R.string.query_cancelled
                     null
@@ -294,6 +333,7 @@ class MainActivity : Activity() {
                     }
                     loading = false
                     previewLoading = false
+                    externalLoading = false
                     signal = null
                     task = null
                     message = if (preview == null) failure else null
@@ -301,6 +341,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value)
+                        is PreviewContent.External -> launchExternal(preview.intent)
                         null -> Unit
                     }
                 }
@@ -308,6 +349,20 @@ class MainActivity : Activity() {
         } catch (_: RejectedExecutionException) {
             cancelQuery()
             message = unavailable
+            render()
+        }
+    }
+
+    private fun launchExternal(intent: Intent) {
+        // This runs only in the current, active epoch after explicit confirmation.
+        // The platform owns chooser resolution and temporary grant lifetime.
+        try {
+            startActivity(Intent.createChooser(intent, getString(R.string.open_external)))
+        } catch (_: ActivityNotFoundException) {
+            message = R.string.external_unavailable
+            render()
+        } catch (_: SecurityException) {
+            message = R.string.access_denied
             render()
         }
     }
@@ -472,6 +527,7 @@ class MainActivity : Activity() {
         }
         val listing = result
         val status = when {
+            externalLoading -> getString(R.string.external_loading)
             previewLoading -> getString(R.string.preview_loading)
             loading -> getString(R.string.loading)
             message != null -> getString(requireNotNull(message))
@@ -508,7 +564,9 @@ class MainActivity : Activity() {
                 if (result !== listing) return
                 val visible = EntryView.select(listing.entries, filter, order)
                 entryAdapter.replace(visible)
-                statusView.text = if (previewLoading) {
+                statusView.text = if (externalLoading) {
+                    getString(R.string.external_loading)
+                } else if (previewLoading) {
                     getString(R.string.preview_loading)
                 } else if (message != null) {
                     getString(requireNotNull(message))

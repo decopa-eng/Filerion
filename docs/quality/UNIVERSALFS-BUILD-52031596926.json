@@ -1,0 +1,24 @@
+{
+  "run_id": 52031596926,
+  "job_id": 160879925799,
+  "conclusion": "success",
+  "commit": "ae96ee77885c797336381e7fcf4fcf0c1bedb1c4",
+  "apk_sha256": "64a3fa995e76633f1092ee07c48d70467613b218ab10962adb360981e30bb52a",
+  "apk_bytes": 2935780,
+  "unit_tests": {
+    "tests": 154,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "limitations": [
+    "Host JVM tests/debug build/lint only",
+    "No Android provider/UI runtime evidence",
+    "No retained APK or release"
+  ]
+}
