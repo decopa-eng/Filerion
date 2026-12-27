@@ -399,3 +399,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [539-test peer stream CI evidence](quality/CONNECT-BUILD-52093022122.json)
 - [Peer transfer frame contract tests](../app/src/test/java/com/decopa/filerion/core/PeerTransferFrameTest.kt)
 - [Bounded peer duplex exchange tests](../app/src/test/java/com/decopa/filerion/core/PeerTransferExchangeTest.kt)
+- [553-test peer receive and consent CI evidence](quality/CONNECT-BUILD-52093468974.json)
