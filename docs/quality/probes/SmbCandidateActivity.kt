@@ -155,6 +155,7 @@ internal class SmbCandidateActivity : Activity() {
             networkApproval?.isCurrent()!=true) {
             password.fill('\u0000'); abandon(); return
         }
+        val approval=networkApproval ?: run { password.fill('\u0000'); abandon(); return }
         running=true
         notice=getString(R.string.connect_working)
         render()
@@ -165,9 +166,12 @@ internal class SmbCandidateActivity : Activity() {
                 catch(_: Exception) {}
                 finally { password.fill('\u0000') }
                 runOnUiThread {
-                    if(!active || browser!==owner || pending!==work) return@runOnUiThread
+                    if(!active || browser!==owner || pending!==work || networkApproval!==approval)
+                        return@runOnUiThread
+                    if(!permitted() || !approval.isCurrent()) {
+                        retireNetwork(approval); return@runOnUiThread
+                    }
                     pending=null; running=false
-                    if(!permitted() || networkApproval?.isCurrent()!=true) owner.cancel()
                     val userCancelled=work.cancelled
                     val completed=if(ran) owner.finish(work) else owner.abandon(work)
                     notice=when(completed?.status) {
@@ -187,13 +191,32 @@ internal class SmbCandidateActivity : Activity() {
     }
 
     private fun releaseNetwork() {
-        networkApproval?.close(); networkApproval=null
+        val old=networkApproval
+        networkApproval=null
+        old?.close()
+    }
+
+    // Main-thread-only. A callback from a previous approval cannot retire
+    // a replacement session. Detach state before dismissing any dialog.
+    private fun retireNetwork(expected:SmbNetworkApproval) {
+        if(networkApproval!==expected) return
+        val operation=pending?.operationId
+        browser?.close(); browser=null; transport=null; pending=null
+        running=false
+        releaseNetwork()
+        secret?.text?.clear(); secret=null
+        val oldDialog=dialog; dialog=null
+        oldDialog?.dismiss()
+        notice=getString(R.string.smb_candidate_network_failed)+
+            (operation?.let { "\n"+getString(R.string.connect_cancelled)+" · "+it } ?: "")
+        if(active && !isFinishing) render()
     }
 
     private fun prepare(adapter: SmbLanTransport) {
         if (!active || running || browser!=null || !permitted() || networkApproval?.isCurrent()!=true) {
             releaseNetwork(); return
         }
+        val approval=networkApproval ?: return
         running=true
         notice=getString(R.string.connect_working)
         render()
@@ -204,12 +227,12 @@ internal class SmbCandidateActivity : Activity() {
                         AppCopyWorkspace.get(applicationContext)))
                 } catch (_: Exception) { null }
                 runOnUiThread {
-                    if (!active || isFinishing) {
+                    if (!active || isFinishing || networkApproval!==approval) {
                         prepared?.close()
                         return@runOnUiThread
                     }
                     running=false
-                    if (prepared==null || !permitted() || networkApproval?.isCurrent()!=true) {
+                    if (prepared==null || !permitted() || !approval.isCurrent()) {
                         prepared?.close()
                         releaseNetwork()
                         notice=getString(R.string.smb_candidate_failed)
@@ -271,10 +294,9 @@ internal class SmbCandidateActivity : Activity() {
         line(getString(R.string.smb_candidate_title))
         line(getString(R.string.smb_candidate_notice))
         notice?.let { line(it) }
-        if(browser!=null && networkApproval?.isCurrent()!=true && !running) {
-            browser?.close(); browser=null; transport=null; pending=null; releaseNetwork()
-            notice=getString(R.string.smb_candidate_network_failed)
-            line(requireNotNull(notice))
+        val approval=networkApproval
+        if(approval!=null && (!permitted() || !approval.isCurrent())) {
+            retireNetwork(approval); return
         }
         val current=browser
         if (!permitted()) {
@@ -299,7 +321,11 @@ internal class SmbCandidateActivity : Activity() {
                     spec.domain+" / "+spec.username+"\n"+"/"+spec.root.joinToString("/")
                 confirm(getString(R.string.smb_candidate_confirm)+"\n"+detail) {
                     releaseNetwork()
-                    val approval=SmbNetworkApproval.capture(context,spec.host)
+                    val approval=SmbNetworkApproval.capture(context,spec.host) { lost ->
+                        // Always enqueue: capture/check may run on main while
+                        // state is being installed. Never retire reentrantly.
+                        android.os.Handler(mainLooper).post { retireNetwork(lost) }
+                    }
                     if(approval==null) {
                         notice=getString(R.string.smb_candidate_network_failed); render()
                     } else {
@@ -339,7 +365,8 @@ internal class SmbCandidateActivity : Activity() {
                 }
             }
             button(R.string.smb_candidate_disconnect) {
-                current.close(); browser=null; transport=null; releaseNetwork(); notice=null; render()
+                current.close(); browser=null; transport=null; pending=null
+                releaseNetwork(); notice=null; render()
             }
         }
         button(R.string.connect_close) { stopWork(); finish() }
@@ -348,21 +375,22 @@ internal class SmbCandidateActivity : Activity() {
 
     override fun onPause() {
         active=false
+        stopWork()
+        browser?.close(); browser=null; transport=null; pending=null; running=false
         releaseNetwork()
         secret?.text?.clear()
         dialog?.dismiss(); dialog=null; secret=null
-        if (!permissionPending) {
-            stopWork()
-            browser?.close(); browser=null; transport=null; pending=null
-            finish()
-        }
+        if (!permissionPending) finish()
         super.onPause()
     }
 
     override fun onDestroy() {
-        releaseNetwork()
+        active=false
         stopWork()
-        browser?.close(); browser=null; pending=null; transport=null
+        browser?.close(); browser=null; pending=null; transport=null; running=false
+        releaseNetwork()
+        secret?.text?.clear(); secret=null
+        dialog?.dismiss(); dialog=null
         super.onDestroy()
     }
 }

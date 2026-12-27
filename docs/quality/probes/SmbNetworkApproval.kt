@@ -15,7 +15,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * reconnect, process-wide binding, or trust claim about the remote server. */
 internal class SmbNetworkApproval private constructor(
     private val manager:ConnectivityManager,private val network:Network,
-    private val target:InetAddress,private val snapshot:LinkKey
+    private val target:InetAddress,private val snapshot:LinkKey,
+    private val invalidated:(SmbNetworkApproval)->Unit
 ): AutoCloseable,SmbEncryptedTransportCandidate.SocketBinder {
     private data class LinkKey(val iface:String,val addresses:List<String>,val routes:List<String>)
     companion object {
@@ -44,7 +45,7 @@ internal class SmbNetworkApproval private constructor(
             return LinkKey(iface,links.map { it.toString() }.sorted(),
                 routes.map { it.toString() }.sorted())
         }
-        fun capture(context:Context,host:String):SmbNetworkApproval? {
+        fun capture(context:Context,host:String,invalidated:(SmbNetworkApproval)->Unit):SmbNetworkApproval? {
             var approval:SmbNetworkApproval?=null
             try {
                 if(!SmbReadScopeCandidate.lanHost(host)) return null
@@ -53,7 +54,7 @@ internal class SmbNetworkApproval private constructor(
                 val network=manager.activeNetwork ?: return null
                 if(!accepted(manager.getNetworkCapabilities(network))) return null
                 val snapshot=key(manager.getLinkProperties(network),target) ?: return null
-                val candidate=SmbNetworkApproval(manager,network,target,snapshot)
+                val candidate=SmbNetworkApproval(manager,network,target,snapshot,invalidated)
                 approval=candidate
                 manager.registerDefaultNetworkCallback(candidate.callback)
                 candidate.registered.set(true)
@@ -64,35 +65,45 @@ internal class SmbNetworkApproval private constructor(
     }
     private val dead=AtomicBoolean()
     private val registered=AtomicBoolean()
+    // Signal exactly once, on the detecting thread. Consumer posts to main
+    // and verifies approval identity; explicit close is silent.
+    private fun invalidate() {
+        if(dead.compareAndSet(false,true)) invalidated(this)
+    }
+    fun allows(host:String):Boolean =
+        SmbReadScopeCandidate.numericAddress(host)==target && isCurrent()
     private val callback=object:ConnectivityManager.NetworkCallback() {
-        override fun onAvailable(n:Network) { if(n!=network) dead.set(true) }
-        override fun onLost(n:Network) { if(n==network) dead.set(true) }
+        override fun onAvailable(n:Network) { if(n!=network) invalidate() }
+        override fun onLost(n:Network) { if(n==network) invalidate() }
+        override fun onBlockedStatusChanged(n:Network,blocked:Boolean) {
+            if(n!=network || blocked) invalidate()
+        }
         override fun onCapabilitiesChanged(n:Network,c:NetworkCapabilities) {
-            if(n!=network || !accepted(c)) dead.set(true)
+            if(n!=network || !accepted(c)) invalidate()
         }
         override fun onLinkPropertiesChanged(n:Network,p:LinkProperties) {
-            if(n!=network || key(p,target)!=snapshot) dead.set(true)
+            if(n!=network || key(p,target)!=snapshot) invalidate()
         }
     }
     fun isCurrent():Boolean {
         if(dead.get() || !registered.get()) return false
         try {
-            if(manager.activeNetwork!=network) dead.set(true)
-        } catch(_:Exception) { dead.set(true) }
+            if(manager.activeNetwork!=network) invalidate()
+        } catch(_:Exception) { invalidate() }
         return !dead.get()
     }
     private fun fullCheck():Boolean {
         if(!isCurrent()) return false
         try {
             if(!accepted(manager.getNetworkCapabilities(network)) ||
-                key(manager.getLinkProperties(network),target)!=snapshot) dead.set(true)
-        } catch(_:Exception) { dead.set(true) }
+                key(manager.getLinkProperties(network),target)!=snapshot) invalidate()
+        } catch(_:Exception) { invalidate() }
         return !dead.get()
     }
     override fun bind(socket:Socket) {
         if(socket.isConnected || socket.isClosed || !fullCheck()) throw IOException("SMB network approval expired")
         try { network.bindSocket(socket) }
-        catch(_:Exception) { dead.set(true); throw IOException("SMB network binding failed") }
+        catch(_:Exception) { invalidate(); throw IOException("SMB network binding failed") }
         if(!fullCheck()) throw IOException("SMB network approval expired")
     }
     override fun close() {

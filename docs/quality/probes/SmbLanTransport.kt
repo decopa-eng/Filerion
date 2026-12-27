@@ -16,7 +16,7 @@ internal class SmbLanTransport private constructor(
         }
         fun create(spec:SmbConnectionSpec,permitted:()->Boolean,
                    approval:SmbNetworkApproval): SmbLanTransport? {
-            if(!validScope(spec) || !approval.isCurrent()) return null
+            if(!validScope(spec) || !approval.allows(spec.host)) return null
             return SmbLanTransport(spec,permitted,approval)
         }
     }

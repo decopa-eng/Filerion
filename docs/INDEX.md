@@ -524,3 +524,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SMB real server regression](quality/SMB-SERVER-52160720061.json)
 - [SMB Android compile](quality/SMB-ANDROID-COMPILE-52160720051.json)
 - [SMB network approval candidate](quality/probes/SmbNetworkApproval.kt)
+- [Network-bound SMB LAN package](quality/SMB-ANDROID-LAN-52161839306.json)
+- [Network binder gate](quality/SMB-TRANSPORT-GATE-52161839437.json)
+- [Real server regression](quality/SMB-SERVER-52161839305.json)
+- [SMB Android compile and graph](quality/SMB-ANDROID-COMPILE-52161839353.json)
