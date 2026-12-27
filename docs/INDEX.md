@@ -504,3 +504,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Successful MBassador and BC provenance review](quality/SMB-PROVENANCE-52152605618.json)
 - [SMB notice source inventory](quality/SMB-NOTICE-INVENTORY.json)
 - [Official BC Maven signature verification](../scripts/probe_smb_publisher.py)
+- [BC official Maven signature evidence](quality/SMB-PUBLISHER-52153812055.json)
+- [BC 1.87 security upgrade candidate review](../scripts/probe_smb_bc_upgrade.py)

@@ -1,0 +1,41 @@
+{
+  "run_id": 52153812055,
+  "job_id": 161270699492,
+  "conclusion": "success",
+  "commit": "ed2d24bd9c07329c55b0ce509b61fc7b34b4ca79",
+  "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+  "key_origin": "https://downloads.bouncycastle.org/java/bc_maven_public_key.asc",
+  "key_sha256": "83f4a7e72c153de0bc37c151ab4e0437190a33ad73e7bbccdac6026d330704a0",
+  "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+  "signatures": [
+    {
+      "artifact": "jar",
+      "sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+      "signature_sha256": "4f640c5772b86d5765da2baccd6f72c65c549ed538e225015c5a39f6ccd4abea",
+      "signing_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "hash_algorithm": "10"
+    },
+    {
+      "artifact": "pom",
+      "sha256": "774ffb514ef342d7e7543805944fec32e4da2c4292ba5d7d8560f05a65a7c2dd",
+      "signature_sha256": "fbc87a7093b81b6a268e7c78b83581a05f0f2fb408e77ef42d8555e3da3ef5ab",
+      "signing_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "hash_algorithm": "10"
+    }
+  ],
+  "publisher_https_key_verified": true,
+  "independently_pinned_key": false,
+  "other_publishers_verified": false,
+  "notice_source_files": 8,
+  "apk": "not_built",
+  "dependency_adoption": false,
+  "notice_inventory": {
+    "artifacts": 5,
+    "files": 8,
+    "status": "source_bytes_verified_not_packaged"
+  },
+  "planning_run": 52153812056,
+  "planning_conclusion": "success"
+}
