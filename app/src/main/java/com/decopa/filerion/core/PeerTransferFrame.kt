@@ -19,7 +19,7 @@ internal object PeerTransferFrame {
     private val digestPattern = Regex("[0-9a-f]{64}")
     private const val HEX = "0123456789abcdef"
 
-    internal enum class Kind(val code: Int) { OFFER(1), PRIVATE_VERIFIED(2) }
+    internal enum class Kind(val code: Int) { OFFER(1), PRIVATE_VERIFIED(2), READY(3), BODY_END(4) }
 
     internal data class Message(val kind: Kind, val session: UUID, val scope: PeerReadGrant.Scope) {
         override fun toString(): String = "PeerTransferFrame.Message(redacted)"

@@ -32,7 +32,7 @@ class PeerTransferFrameTest {
     }
 
     @Test fun wrongMagicVersionTypeAndReservedBitsRejected() {
-        for ((offset,value) in listOf(0 to 0,3 to 0,4 to 2,5 to 0,5 to 3,6 to 1,7 to 1)) {
+        for ((offset,value) in listOf(0 to 0,3 to 0,4 to 2,5 to 0,5 to 5,6 to 1,7 to 1)) {
             val frame = encoded()
             frame[offset] = value.toByte()
             assertNull(PeerTransferFrame.decode(frame))

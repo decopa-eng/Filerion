@@ -1,0 +1,188 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.OutputStream
+import java.io.PipedInputStream
+import java.io.PipedOutputStream
+import java.util.UUID
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class PeerTransferExchangeTest {
+    @get:Rule val temp = TemporaryFolder()
+    private val session = UUID.randomUUID()
+    private val peer = ByteArray(32) { 3 }
+    private fun workspace() = PrivateCopyStager(temp.newFolder().toPath())
+    private fun stage(stager: PrivateCopyStager, bytes: ByteArray) =
+        stager.stage(UUID.randomUUID(),{ ByteArrayInputStream(bytes) },bytes.size.toLong(),bytes.size.toLong())
+    private fun scope(receipt: PrivateStageReceipt) =
+        PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
+    private fun offer(receipt: PrivateStageReceipt) =
+        PeerTransferFrame.Message(PeerTransferFrame.Kind.OFFER,session,scope(receipt))
+    private fun frame(offer: PeerTransferFrame.Message, kind: PeerTransferFrame.Kind) =
+        requireNotNull(PeerTransferFrame.encode(offer.copy(kind=kind)))
+    private fun approve(offer: PeerTransferFrame.Message) =
+        requireNotNull(PeerReceiveConsent.approve(offer.session,offer.scope,peer))
+    private fun grant(offer: PeerTransferFrame.Message) =
+        requireNotNull(PeerReadGrant.issue(offer.session,offer.scope,peer))
+    private fun denied(action: () -> Unit) {
+        try { action() } catch (_: IOException) { return }
+        fail("Expected rejected exchange")
+    }
+
+    @Test fun actualDuplexStreamCompletesBothSidesWithBoundedPipe() {
+        for (data in listOf(ByteArray(140_000) { (it % 251).toByte() },ByteArray(0))) {
+            val source = workspace()
+            val target = workspace()
+            val original = stage(source,data)
+            val offer = offer(original)
+            val grant = grant(offer)
+            val consent = approve(offer)
+            val token = requireNotNull(grant.takeToken())
+            val toReceiver = PipedInputStream(4096)
+            val senderOut = PipedOutputStream(toReceiver)
+            val toSender = PipedInputStream(4096)
+            val receiverOut = PipedOutputStream(toSender)
+            val executor = Executors.newFixedThreadPool(2) { task ->
+                Thread(task,"peer-fixture").apply { isDaemon = true }
+            }
+            try {
+                val receiver = executor.submit<PrivateStageReceipt> {
+                    PeerTransferExchange.receive(consent,peer,target,toReceiver,receiverOut)
+                }
+                val sender = executor.submit {
+                    PeerTransferExchange.send(session,original,grant,token,peer,source,toSender,senderOut)
+                }
+                sender.get(15,TimeUnit.SECONDS)
+                val result = receiver.get(15,TimeUnit.SECONDS)
+                assertEquals(original.evidence,result.evidence)
+                assertNotEquals(original.operationId,result.operationId)
+                assertEquals(original,source.revalidate(original.operationId))
+                assertEquals(result,target.revalidate(result.operationId))
+                assertTrue(token.all { it == 0.toByte() })
+            } finally {
+                toReceiver.close(); senderOut.close(); toSender.close(); receiverOut.close()
+                grant.close(); consent.close(); token.fill(0)
+                executor.shutdownNow()
+            }
+        }
+    }
+
+    @Test fun senderDoesNotSendBodyWithoutMatchingReady() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val grant = grant(offer)
+        val token = requireNotNull(grant.takeToken())
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.send(session,receipt,grant,token,peer,source,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED)),output)
+        }
+        assertArrayEquals(frame(offer,PeerTransferFrame.Kind.OFFER),output.toByteArray())
+        assertTrue(token.all { it == 0.toByte() })
+    }
+
+    @Test fun senderRejectsLostOrWrongVerificationReport() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        for (report in listOf(ByteArray(0),frame(offer.copy(session=UUID.randomUUID()),PeerTransferFrame.Kind.PRIVATE_VERIFIED))) {
+            val grant = grant(offer)
+            val token = requireNotNull(grant.takeToken())
+            val output = ByteArrayOutputStream()
+            denied {
+                PeerTransferExchange.send(session,receipt,grant,token,peer,source,
+                    ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.READY)+report),output)
+            }
+            assertArrayEquals(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
+                frame(offer,PeerTransferFrame.Kind.BODY_END),output.toByteArray())
+            assertEquals(receipt,source.revalidate(receipt.operationId))
+        }
+    }
+
+    @Test fun receiverRejectsMismatchBeforeReadyOrPrivateStage() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val target = workspace()
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.receive(approve(offer),peer,target,
+                ByteArrayInputStream(frame(offer.copy(session=UUID.randomUUID()),PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertEquals(0,output.size())
+    }
+
+    @Test fun receiverNeverAcknowledgesWrongDigestTruncatedOrExtraBody() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        for (body in listOf("xyz","ab","abcd")) {
+            val output = ByteArrayOutputStream()
+            denied {
+                PeerTransferExchange.receive(approve(offer),peer,workspace(),
+                    ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+body.toByteArray()+
+                        frame(offer,PeerTransferFrame.Kind.BODY_END)),output)
+            }
+            assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())
+        }
+    }
+
+    @Test fun receiverRequiresExactEndFrameBeforeAcknowledgement() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.receive(approve(offer),peer,workspace(),
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
+                    frame(offer,PeerTransferFrame.Kind.OFFER)),output)
+        }
+        assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())
+    }
+
+    @Test fun cancellationBeforeOfferDoesNotExposeMetadataOrKeepToken() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val grant = grant(offer)
+        val token = requireNotNull(grant.takeToken())
+        val output = ByteArrayOutputStream()
+        denied {
+            PeerTransferExchange.send(session,receipt,grant,token,peer,source,
+                ByteArrayInputStream(ByteArray(0)),output,cancelled={ true })
+        }
+        assertEquals(0,output.size())
+        assertTrue(token.all { it == 0.toByte() })
+    }
+
+    @Test fun lostAcknowledgementDoesNotEraseVerifiedReceiverStage() {
+        val source = workspace()
+        val receipt = stage(source,"abc".toByteArray())
+        val offer = offer(receipt)
+        val root = temp.newFolder().toPath()
+        val target = PrivateCopyStager(root)
+        val output = object : OutputStream() {
+            private var count = 0
+            override fun write(b: Int) { if (++count > PeerTransferFrame.SIZE) throw IOException("Fixture lost ACK") }
+        }
+        denied {
+            PeerTransferExchange.receive(approve(offer),peer,target,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.OFFER)+"abc".toByteArray()+
+                    frame(offer,PeerTransferFrame.Kind.BODY_END)),output)
+        }
+        val path = java.nio.file.Files.list(root).use { paths ->
+            paths.filter { it.fileName.toString().endsWith(".stage") }.findFirst().orElseThrow()
+        }
+        val id = UUID.fromString(path.fileName.toString().removeSuffix(".stage"))
+        assertEquals(CopyPhase.VERIFIED,target.checkpoint(id)?.progress?.phase)
+        assertEquals(receipt.evidence,target.revalidate(id).evidence)
+    }
+}
