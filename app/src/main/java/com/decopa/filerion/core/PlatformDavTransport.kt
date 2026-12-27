@@ -7,6 +7,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.InterruptedIOException
 import java.net.InetSocketAddress
+import java.net.Socket
 import java.net.URI
 import java.nio.charset.StandardCharsets
 import java.util.Locale
@@ -190,17 +191,23 @@ internal class PlatformDavTransport(
             if (nanoTime()-started >= TOTAL_TIMEOUT_NS)
                 throw InterruptedIOException("WebDAV operation timed out")
         }
+        var tcpSocket: Socket? = null
         var socket: SSLSocket? = null
         try {
             check()
-            val raw = socketFactory.createSocket()
-            val created = raw as? SSLSocket ?: run { raw.close(); reject() }
-            socket = created
-            created.tcpNoDelay = true
-            created.keepAlive = false
-            created.soTimeout = IO_TIMEOUT_MS
             val port = if (uri.port == -1) 443 else uri.port
-            created.connect(InetSocketAddress(uri.host,port),IO_TIMEOUT_MS)
+            val tcp = Socket()
+            tcpSocket = tcp
+            tcp.tcpNoDelay = true
+            tcp.keepAlive = false
+            tcp.soTimeout = IO_TIMEOUT_MS
+            tcp.connect(InetSocketAddress(uri.host,port),IO_TIMEOUT_MS)
+            // The layered overload binds the TLS peerHost to the exact DNS/IP
+            // authority; endpoint identification must not depend on a null peer host.
+            val created = socketFactory.createSocket(tcp,uri.host,port,true) as? SSLSocket ?: reject()
+            socket = created
+            tcpSocket = null
+            created.soTimeout = IO_TIMEOUT_MS
             val parameters = created.sslParameters
             parameters.endpointIdentificationAlgorithm = "HTTPS"
             val protocols = created.supportedProtocols.filter { it == "TLSv1.3" || it == "TLSv1.2" }
@@ -280,10 +287,12 @@ internal class PlatformDavTransport(
             return Wire(created,input,status,responseHeaders,framing,::check)
         } catch (e: InterruptedIOException) {
             try { socket?.close() } catch (_: Exception) {}
+            try { tcpSocket?.close() } catch (_: Exception) {}
             throw e
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             try { socket?.close() } catch (_: Exception) {}
-            throw IOException("WebDAV transport failed")
+            try { tcpSocket?.close() } catch (_: Exception) {}
+            throw IOException("WebDAV transport failed",e)
         }
     }
 

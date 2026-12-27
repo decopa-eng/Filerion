@@ -99,9 +99,9 @@ internal class DavFileImporter(private val transport: DavFileTransport,
             } catch (_: InterruptedIOException) {
                 check()
                 reject()
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 check()
-                reject()
+                throw IOException("WebDAV file import rejected",e)
             }
         }
     }

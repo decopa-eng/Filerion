@@ -78,9 +78,9 @@ internal class DavFolderClient(private val transport: DavPropfindTransport) {
         } catch (e: InterruptedIOException) {
             check()
             throw InterruptedIOException("WebDAV interrupted")
-        } catch (_: Exception) {
+        } catch (e: Exception) {
             check()
-            reject()
+            throw IOException("WebDAV listing request failed",e)
         }
     }
 }
