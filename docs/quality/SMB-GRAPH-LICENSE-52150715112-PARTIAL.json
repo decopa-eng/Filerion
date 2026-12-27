@@ -1,0 +1,221 @@
+{
+  "run_id": 52150715112,
+  "job_id": 161260752298,
+  "commit": "0c97a87a3c332d16c12bb84e47721b824ad1f222",
+  "conclusion": "failure",
+  "effective_graph_resolved": true,
+  "graph_stage": "passed",
+  "failure": "Parent identity; notice regex escaped literal dot incorrectly",
+  "graphs": [
+    {
+      "scope": "baseline",
+      "nodes": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        }
+      ]
+    },
+    {
+      "scope": "candidate",
+      "nodes": [
+        "com.hierynomus:asn-one:0.6.0",
+        "com.hierynomus:smbj:0.15.0",
+        "net.engio:mbassador:1.3.2",
+        "org.bouncycastle:bcprov-jdk18on:1.85.2",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "org.slf4j:slf4j-api:2.0.18",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        },
+        {
+          "from": "project::app",
+          "to": "com.hierynomus:smbj:0.15.0",
+          "requested": "com.hierynomus:smbj:0.15.0",
+          "constraint": false
+        },
+        {
+          "from": "com.hierynomus:smbj:0.15.0",
+          "to": "org.slf4j:slf4j-api:2.0.18",
+          "requested": "org.slf4j:slf4j-api:2.0.18",
+          "constraint": false
+        },
+        {
+          "from": "com.hierynomus:smbj:0.15.0",
+          "to": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+          "requested": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+          "constraint": false
+        },
+        {
+          "from": "com.hierynomus:smbj:0.15.0",
+          "to": "net.engio:mbassador:1.3.2",
+          "requested": "net.engio:mbassador:1.3.2",
+          "constraint": false
+        },
+        {
+          "from": "com.hierynomus:smbj:0.15.0",
+          "to": "com.hierynomus:asn-one:0.6.0",
+          "requested": "com.hierynomus:asn-one:0.6.0",
+          "constraint": false
+        },
+        {
+          "from": "com.hierynomus:asn-one:0.6.0",
+          "to": "org.slf4j:slf4j-api:2.0.18",
+          "requested": "org.slf4j:slf4j-api:1.7.13",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "com.hierynomus:asn-one:0.6.0",
+          "name": "asn-one-0.6.0.jar",
+          "bytes": 67005,
+          "sha256": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5"
+        },
+        {
+          "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+          "name": "bcprov-jdk18on-1.85.2.jar",
+          "bytes": 10280518,
+          "sha256": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        },
+        {
+          "coordinate": "net.engio:mbassador:1.3.2",
+          "name": "mbassador-1.3.2.jar",
+          "bytes": 98376,
+          "sha256": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67"
+        },
+        {
+          "coordinate": "org.slf4j:slf4j-api:2.0.18",
+          "name": "slf4j-api-2.0.18.jar",
+          "bytes": 69982,
+          "sha256": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55"
+        },
+        {
+          "coordinate": "com.hierynomus:smbj:0.15.0",
+          "name": "smbj-0.15.0.jar",
+          "bytes": 683808,
+          "sha256": "af60f2ada54e51e3c511bbff292af516f9cfc007630aa7a53ccc1409403800fe"
+        }
+      ]
+    }
+  ],
+  "source_archive_observations": [
+    {
+      "coordinate": "com.hierynomus:asn-one:0.6.0",
+      "notices": [],
+      "source_archive": {
+        "sha256": "4a1c44c43d335d93f22d95c096e088bc4a4a11a45fd0f0df1d2e02a245708487",
+        "bytes": 34102,
+        "origin": "https://repo.maven.apache.org/maven2/com/hierynomus/asn-one/0.6.0/asn-one-0.6.0-sources.jar"
+      },
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.hierynomus:smbj:0.15.0",
+      "notices": [],
+      "source_archive": {
+        "sha256": "725551143172e86e3323153870f327bd9aff9282923935f5245f817a3137608b",
+        "bytes": 471121,
+        "origin": "https://repo.maven.apache.org/maven2/com/hierynomus/smbj/0.15.0/smbj-0.15.0-sources.jar"
+      },
+      "license_clearance": false
+    },
+    {
+      "coordinate": "net.engio:mbassador:1.3.2",
+      "notices": [],
+      "source_archive": {
+        "sha256": "cac49d28a65502b5b8c9fd433162e4a280f3f00d9fad52cf2aed0993e89d7840",
+        "bytes": 61798,
+        "origin": "https://repo.maven.apache.org/maven2/net/engio/mbassador/1.3.2/mbassador-1.3.2-sources.jar"
+      },
+      "license_clearance": false
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "notices": [],
+      "source_archive": {
+        "sha256": "b37ac84b1d5435ab7b8d166c16ab9f75e09f68f8ec50479bae433939b241b03f",
+        "bytes": 5948221,
+        "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.85.2/bcprov-jdk18on-1.85.2-sources.jar"
+      },
+      "license_clearance": false
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.18",
+      "notices": [],
+      "source_archive": {
+        "sha256": "192e007cf7f2be41d40574e44521fc0b7ce55e01f13dbe0fa8707c8ae3329075",
+        "bytes": 77045,
+        "origin": "https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18-sources.jar"
+      },
+      "license_clearance": false
+    }
+  ],
+  "graph_input_git_blobs": {
+    "app/build.gradle.kts": "eb42e7e2b49f52255c29fcd9301dabd1f20f126b",
+    "settings.gradle.kts": "cbfd953090a03e7f77a6bca59b1d96f9d1420dfa",
+    "gradle.properties": "12a0eabe9c24c190c67e57db93aa17942b0f72a5",
+    "docs/quality/probes/ConnectGraphProbe.gradle.kts": "faa95e10e045d0d77c6daa1ccff9fd85ca40e5b9",
+    "scripts/probe_connect_graph.py": "75f72ae941de34c0120b003c064137b496773532",
+    "docs/research/TOOLCHAIN-SPIKE-PROFILES.json": "220698068954f0ac480f3491dccec7d7b5d26b97",
+    "docs/quality/CONNECT-REMOTE-PASSIVE-52132974410.json": "c128e2189a5abbbda97a6abe8ef17e65acc12e60",
+    "docs/quality/SMB-RUNTIME-52142648287.json": "5804a3917f200ef460e2705be991cc5e8681d9d4"
+  },
+  "license_clearance": false,
+  "publisher_trust_verified": false,
+  "dependency_adoption": false,
+  "planning_run": 52150715069,
+  "planning_conclusion": "success"
+}

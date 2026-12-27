@@ -39,8 +39,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Resolve exact SMB Android graph and observe license text
-        run: python3 -B scripts/probe_smb_graph_license.py
+      - name: Complete SMB license observations using unchanged verified graph
+        run: python3 -B scripts/probe_smb_graph_license.py --resume-observed-graph
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --
