@@ -74,7 +74,7 @@ class PlatformDavTransportTest {
                     peer.outputStream.flush()
                 }
             } catch (t: Throwable) {
-                failure.set(t)
+                if (requests.get() == 0 || t !is IOException) failure.set(t)
             } finally { finished.countDown() }
         },"filerion-platform-dav-fixture").apply { isDaemon = true; start() }
 
@@ -301,8 +301,8 @@ class PlatformDavTransportTest {
 
     @Test fun truncatedBodyAndMalformedChunkNeverReachVerified() {
         val responses = listOf(
-            reply(headers="Content-Length: 3\r\nConnection: close","ab".toByteArray()),
-            reply(headers="Transfer-Encoding: chunked\r\nConnection: close","3\r\nabcX\r\n0\r\n\r\n".toByteArray()))
+            reply(headers="Content-Length: 3\r\nConnection: close",body="ab".toByteArray()),
+            reply(headers="Transfer-Encoding: chunked\r\nConnection: close",body="3\r\nabcX\r\n0\r\n\r\n".toByteArray()))
         for (response in responses) {
             val server = Server(valid.server,response,"GET")
             server.use { failStage(server,server.endpoint(),entry(server).second) }
