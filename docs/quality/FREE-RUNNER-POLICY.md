@@ -22,3 +22,5 @@ RUN-043 evidence recorded; the new metadata-only vendor comparison adds a tenth 
 2026-12-27: add thirteenth reviewed workflow connect-graph-review.yml, same static public main/contents-read/Ubuntu guard, 15-minute limit; temporary Gradle configuration and resolution only, no candidate code execution or artifact upload. Actual CI pending.
 
 2026-12-27: add fourteenth reviewed workflow connect-functional-review.yml; standard public Ubuntu/main, contents read, 15-minute timeout, temporary host-only test classpath with pinned and hash-checked JARs, no app dependency or manifest mutation, no artifact uploads. Loopback test code only; no OS network isolation claim. Candidate not adopted.
+
+2026-12-27: add fifteenth reviewed workflow connect-android-review.yml, static public Ubuntu/main guard, contents read, 20-minute cap, temporary candidate packaging and lint, no installation, upload or production adoption. Verify dependency graph and raw/guarded permissions; actual CI pending.

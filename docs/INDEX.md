@@ -350,3 +350,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified runtime graph](quality/CONNECT-GRAPH-52050386951.json)
 - [Isolated host functional probe](../scripts/probe_connect_functional.py) and [candidate adapter](quality/probes/OkHttpDavProbe.kt)
+
+- [Host functional evidence](quality/CONNECT-FUNCTIONAL-52050905347.json)
+- [Candidate source origin evidence](quality/CONNECT-SOURCE-ORIGIN-20261227.json)
+- [Temporary Android packaging probe](../scripts/probe_connect_android.py)

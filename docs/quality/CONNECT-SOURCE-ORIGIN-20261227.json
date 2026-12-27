@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27",
+  "candidate": "DEP-015",
+  "repositories": [
+    {
+      "repository": "lysine-dev/okhttp",
+      "version": "5.5.1",
+      "tag": "parent-5.5.1",
+      "tag_sha": "eedbc6cb806f6386d693852e15e85a26c9075d21",
+      "commit": "be5151ac3b63d3db405b9dbb62632c36cc6a657e",
+      "tag_verification": {
+        "verified": false,
+        "reason": "unsigned"
+      },
+      "commit_verification": {
+        "verified": false,
+        "reason": "unsigned"
+      },
+      "license": {
+        "path": "LICENSE.txt",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "observed": "Apache-2.0 root text"
+      },
+      "root_notice_paths_not_found": [
+        "NOTICE",
+        "NOTICE.txt"
+      ],
+      "reviewed_files": [
+        {
+          "path": "okhttp/src/androidMain/kotlin/okhttp3/OkHttp.android.kt",
+          "blob": "7e4e2c147e553d154a8a8afdeee4a77c7ba1e650",
+          "finding": "Public initialize(Context) sets application context if absent; needed when initializer disabled; header Block 2025 Apache-2.0."
+        },
+        {
+          "path": "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/PlatformInitializer.kt",
+          "blob": "87f64133c3715792e53a813d524c2f3046b4f843",
+          "finding": "Startup assigns context and obtains platform; no initializer dependencies; header Block 2024 Apache-2.0."
+        },
+        {
+          "path": "okhttp/src/androidMain/kotlin/okhttp3/internal/platform/PlatformRegistry.kt",
+          "blob": "4c912f5e61c14ff12507d796b7b75fbe12348984",
+          "finding": "Platform selection enables Android logging, uses Android10Platform/AndroidPlatform; context belongs to ContextAwarePlatform; header Block 2024 Apache-2.0."
+        },
+        {
+          "path": "okhttp/src/jvmTest/resources/okhttp3/internal/publicsuffix/NOTICE",
+          "blob": "b125663d6f7849a498059467f177621241aaeb57",
+          "finding": "Tree entry only; exact contents and distribution applicability not reviewed."
+        }
+      ]
+    },
+    {
+      "repository": "lysine-dev/okio",
+      "version": "3.18.1",
+      "tag": "parent-3.18.1",
+      "tag_sha": "ac47b50ccb04afdeb13f979bfb4cf6310ed162b1",
+      "commit": "9f564fd76310120e35b4ffb94b62d6ab2a26207d",
+      "tag_verification": {
+        "verified": false,
+        "reason": "unsigned"
+      },
+      "license": {
+        "path": "LICENSE.txt",
+        "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+        "observed": "Apache-2.0 root text"
+      },
+      "root_notice_paths_not_found": [
+        "NOTICE",
+        "NOTICE.txt"
+      ]
+    }
+  ],
+  "references": [
+    "https://lysine.dev/okhttp/",
+    "https://developer.android.com/topic/libraries/app-startup"
+  ],
+  "limitations": [
+    "Repository tag identity is not source-to-binary reproducibility",
+    "Root license evidence does not clear all files, embedded resources or transitive notices",
+    "No publisher key trust or artifact signature verification",
+    "No adoption"
+  ]
+}

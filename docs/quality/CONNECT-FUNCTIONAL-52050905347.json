@@ -1,0 +1,38 @@
+{
+  "run_id": 52050905347,
+  "job_id": 160941476172,
+  "conclusion": "success",
+  "commit": "71b3ad6b4e0dd2158195d3fb7166e2d99124d882",
+  "tests": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": "JVM loopback fixture only",
+  "dependency_adoption": false,
+  "android_runtime": "not_run",
+  "publisher_trust_verified": false,
+  "inputs": [
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-jvm:5.5.1",
+      "sha256": "4039527bd1f2e40b66e20b0e52c689cf56074b938ea02678141495f5160f1047",
+      "bytes": 963622
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+      "sha256": "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be",
+      "bytes": 392463
+    }
+  ],
+  "planning_run": 52050905449,
+  "planning_conclusion": "success",
+  "limitations": [
+    "Seven separate host candidate tests, not added to 443 production tests",
+    "No Android variant or real device execution",
+    "No publisher signature verification or legal clearance"
+  ],
+  "warnings": [
+    "Nullable System.getProperty(\"os.name\") receiver in two test fixtures; nonfatal host compile warning."
+  ]
+}
