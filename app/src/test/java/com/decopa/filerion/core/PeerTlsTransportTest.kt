@@ -1,0 +1,205 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.net.InetAddress
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.KeyStore
+import java.security.MessageDigest
+import java.util.UUID
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ExecutionException
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.net.ssl.KeyManagerFactory
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLServerSocket
+import javax.net.ssl.SSLSocket
+import javax.net.ssl.TrustManagerFactory
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+/** Local synthetic certificates and loopback only; no global trust configuration. */
+class PeerTlsTransportTest {
+    @get:Rule val temp = TemporaryFolder()
+    private val session = UUID.randomUUID()
+    private val loopback = InetAddress.getByAddress(byteArrayOf(127,0,0,1))
+    private val password = "fixture-only".toCharArray()
+
+    private data class Material(val client: SSLContext, val server: SSLContext,
+                                val noClientKey: SSLContext, val clientPin: ByteArray,
+                                val serverPin: ByteArray)
+    private val material by lazy { material() }
+
+    private fun keys(name: String): KeyStore {
+        val store = temp.root.toPath().resolve("$name.p12")
+        val log = temp.root.toPath().resolve("$name.log")
+        val exe = if (System.getProperty("os.name").startsWith("Windows",true)) "keytool.exe" else "keytool"
+        val process = ProcessBuilder(Path.of(System.getProperty("java.home"),"bin",exe).toString(),
+            "-genkeypair","-alias",name,"-keyalg","RSA","-keysize","2048","-validity","2",
+            "-dname","CN=$name.invalid","-storetype","PKCS12","-keystore",store.toString(),
+            "-storepass",String(password),"-keypass",String(password),"-noprompt")
+            .redirectErrorStream(true).redirectOutput(log.toFile()).start()
+        try {
+            check(process.waitFor(30,TimeUnit.SECONDS) && process.exitValue()==0) { "Fixture keytool failed" }
+        } finally {
+            if (process.isAlive) { process.destroyForcibly(); process.waitFor(5,TimeUnit.SECONDS) }
+        }
+        return KeyStore.getInstance("PKCS12").apply {
+            Files.newInputStream(store).use { load(it,password) }
+        }
+    }
+
+    private fun material(): Material {
+        val client = keys("client")
+        val server = keys("server")
+        val clientCert = client.getCertificate("client")
+        val serverCert = server.getCertificate("server")
+        val trust = KeyStore.getInstance("PKCS12").apply {
+            load(null,null)
+            setCertificateEntry("client",clientCert)
+            setCertificateEntry("server",serverCert)
+        }
+        val tm = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
+        tm.init(trust)
+        fun context(keys: KeyStore?): SSLContext {
+            val km = keys?.let { keyStore ->
+                KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm()).apply {
+                    init(keyStore,password)
+                }.keyManagers
+            }
+            return SSLContext.getInstance("TLS").apply { init(km,tm.trustManagers,null) }
+        }
+        fun pin(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
+        return Material(context(client),context(server),context(null),pin(clientCert.encoded),pin(serverCert.encoded))
+    }
+
+    private fun workspace() = PrivateCopyStager(temp.newFolder().toPath())
+    private fun executor() = Executors.newFixedThreadPool(2) { task ->
+        Thread(task,"peer-tls-fixture").apply { isDaemon = true }
+    }
+    private fun listener() = (material.server.serverSocketFactory.createServerSocket(0,1,loopback) as SSLServerSocket)
+        .apply { soTimeout=5_000 }
+    private fun rejected(future: java.util.concurrent.Future<*>) {
+        try { future.get(15,TimeUnit.SECONDS); fail("Expected TLS rejection") }
+        catch (e: ExecutionException) { assertTrue(e.cause is IOException) }
+    }
+
+    @Test fun mutuallyAuthenticatedPinnedTlsTransfersExactPrivateSnapshot() {
+        val m = material
+        val source = workspace()
+        val target = workspace()
+        val data = ByteArray(140_000) { (it % 251).toByte() }
+        val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(data) },data.size.toLong(),data.size.toLong())
+        val scope = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,m.serverPin))
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin))
+        val token = requireNotNull(grant.takeToken())
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receive(listener.accept() as SSLSocket,m.clientPin,consent,target)
+                }
+                val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                PeerTlsTransport.send(socket,m.serverPin,session,original,grant,token,source)
+                assertTrue(socket.isClosed)
+                val receipt = receiver.get(15,TimeUnit.SECONDS)
+                assertEquals(original.evidence,receipt.evidence)
+                assertEquals(receipt,target.revalidate(receipt.operationId))
+                assertEquals(original,source.revalidate(original.operationId))
+                assertTrue(token.all { it == 0.toByte() })
+            }
+        } finally { pool.shutdownNow(); grant.close(); consent.close(); token.fill(0) }
+    }
+
+    @Test fun trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData() {
+        val m = material
+        val source = workspace()
+        val original = source.stage(UUID.randomUUID(),{ ByteArrayInputStream(byteArrayOf(1)) },1,1)
+        val scope = PeerReadGrant.Scope(original.operationId,original.evidence.bytes,original.evidence.sha256)
+        val wrongPin = m.serverPin.copyOf().apply { this[0] = (this[0].toInt() xor 1).toByte() }
+        val grant = requireNotNull(PeerReadGrant.issue(session,scope,wrongPin))
+        val token = requireNotNull(grant.takeToken())
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val observer = pool.submit<Int> {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth = true
+                        socket.soTimeout = 5_000
+                        socket.startHandshake()
+                        try { socket.inputStream.read() } catch (_: IOException) { -1 }
+                    }
+                }
+                val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                val sender = pool.submit { PeerTlsTransport.send(socket,wrongPin,session,original,grant,token,source) }
+                rejected(sender)
+                assertEquals(-1,observer.get(10,TimeUnit.SECONDS).toInt())
+                assertTrue(socket.isClosed)
+                assertTrue(token.all { it == 0.toByte() })
+            }
+        } finally { pool.shutdownNow(); grant.close(); token.fill(0) }
+    }
+
+    @Test fun missingClientCertificateRejectsBeforeReceiverStage() {
+        val m = material
+        val targetRoot = temp.newFolder().toPath()
+        val target = PrivateCopyStager(targetRoot)
+        val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.clientPin))
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receive(listener.accept() as SSLSocket,m.clientPin,consent,target)
+                }
+                (m.noClientKey.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket).use { socket ->
+                    socket.soTimeout=5_000
+                    try { socket.startHandshake(); socket.inputStream.read() } catch (_: IOException) {}
+                }
+                rejected(receiver)
+                assertEquals(0L,Files.list(targetRoot).use { it.count() })
+            }
+        } finally { pool.shutdownNow(); consent.close() }
+    }
+
+    @Test fun cancellationClosesSocketWhileWaitingForPeerFrame() {
+        val m = material
+        val scope = PeerReadGrant.Scope(UUID.randomUUID(),0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+        val consent = requireNotNull(PeerReceiveConsent.approve(session,scope,m.serverPin))
+        val stop = AtomicBoolean(false)
+        val handshake = CountDownLatch(1)
+        val pool = executor()
+        try {
+            listener().use { listener ->
+                val observer = pool.submit {
+                    (listener.accept() as SSLSocket).use { socket ->
+                        socket.needClientAuth=true
+                        socket.soTimeout=5_000
+                        socket.startHandshake()
+                        handshake.countDown()
+                        try { socket.inputStream.read() } catch (_: IOException) {}
+                    }
+                }
+                val socket = m.client.socketFactory.createSocket(loopback,listener.localPort) as SSLSocket
+                val target = workspace()
+                val receiver = pool.submit<PrivateStageReceipt> {
+                    PeerTlsTransport.receive(socket,m.serverPin,consent,target,stop::get)
+                }
+                assertTrue(handshake.await(10,TimeUnit.SECONDS))
+                stop.set(true)
+                try { receiver.get(3,TimeUnit.SECONDS); fail("Expected cancelled TLS exchange") }
+                catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }
+                assertTrue(socket.isClosed)
+                observer.get(5,TimeUnit.SECONDS)
+            }
+        } finally { stop.set(true); pool.shutdownNow(); consent.close() }
+    }
+}
