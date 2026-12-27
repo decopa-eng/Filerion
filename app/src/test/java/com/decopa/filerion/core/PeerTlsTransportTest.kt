@@ -90,6 +90,36 @@ class PeerTlsTransportTest {
         catch (e: ExecutionException) { assertTrue(e.cause is IOException) }
     }
 
+    @Test fun enrollmentRequiresExactDerAndIndependentlyVerifiedFullFingerprint() {
+        val m = material
+        val cert = m.serverKeys.getCertificate("server") as java.security.cert.X509Certificate
+        val der = cert.encoded
+        val hex = m.serverPin.joinToString("") { "%02x".format(it.toInt() and 255) }
+        assertEquals(hex,PeerCertificateEnrollment.candidateFingerprint(der))
+        val approved = requireNotNull(PeerCertificateEnrollment.approve(der,hex))
+        assertArrayEquals(cert.encoded,approved.encoded)
+        val wrong = (if (hex[0]=='0') "1" else "0")+hex.drop(1)
+        assertNull(PeerCertificateEnrollment.approve(der,wrong))
+        assertNull(PeerCertificateEnrollment.approve(der,hex.take(16)))
+        assertNull(PeerCertificateEnrollment.approve(der,hex.uppercase()))
+        val mutable = der.copyOf()
+        val retained = requireNotNull(PeerCertificateEnrollment.approve(mutable,hex))
+        mutable.fill(0)
+        assertArrayEquals(der,retained.encoded)
+    }
+
+    @Test fun enrollmentRejectsTrailingCertificatesMalformedAndOversizedInput() {
+        val cert = material.serverKeys.getCertificate("server")
+        val der = cert.encoded
+        for (invalid in listOf(ByteArray(0),byteArrayOf(1,2,3),der.copyOf(der.size-1),
+                der+byteArrayOf(0),der+der,ByteArray(PeerCertificateEnrollment.MAX_DER_BYTES+1))) {
+            val matching = MessageDigest.getInstance("SHA-256").digest(invalid)
+                .joinToString("") { "%02x".format(it.toInt() and 255) }
+            assertNull(PeerCertificateEnrollment.candidateFingerprint(invalid))
+            assertNull(PeerCertificateEnrollment.approve(invalid,matching))
+        }
+    }
+
     @Test fun enrolledContextsMutuallyAuthenticateWithoutDefaultTrust() {
         val m = material
         val clientCert = m.clientKeys.getCertificate("client") as java.security.cert.X509Certificate

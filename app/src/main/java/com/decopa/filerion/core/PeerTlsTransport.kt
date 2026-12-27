@@ -123,13 +123,26 @@ internal object PeerTlsTransport {
         } finally {
             done.set(true)
             watchdog?.interrupt()
-            closeSocket()
-            try { watchdog?.join(JOIN_MS) } catch (_: InterruptedException) { owner.interrupt() }
-            actual?.fill(0)
-            pin?.fill(0)
-            // If the provider cannot stop its watchdog or close its socket,
-            // keep this admission spent rather than permitting unbounded workers.
-            if (watchdog?.isAlive != true && socket.isClosed) slots.release()
+            // An already interrupted owner must still finish bounded cleanup.
+            var interrupted = Thread.interrupted()
+            try {
+                closeSocket()
+                val joinStarted = System.nanoTime()
+                val worker = watchdog
+                while (worker != null && worker.isAlive) {
+                    val remaining = JOIN_MS*1_000_000L - (System.nanoTime()-joinStarted)
+                    if (remaining <= 0L) break
+                    try {
+                        worker.join((remaining/1_000_000L).coerceAtLeast(1L))
+                    } catch (_: InterruptedException) { interrupted = true }
+                }
+                // If cleanup cannot be confirmed, keep the admission spent.
+                if (worker?.isAlive != true && socket.isClosed) slots.release()
+            } finally {
+                actual?.fill(0)
+                pin?.fill(0)
+                if (interrupted) owner.interrupt()
+            }
         }
     }
 }
