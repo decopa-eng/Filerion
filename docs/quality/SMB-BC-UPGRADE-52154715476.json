@@ -1,0 +1,98 @@
+{
+  "run_id": 52154715476,
+  "job_id": 161273604163,
+  "conclusion": "success",
+  "commit": "99b7fc0249a9ba2ac58fa576b2967b3dea09048d",
+  "coordinate": "org.bouncycastle:bcprov-jdk18on:1.87",
+  "previous_coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+  "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+  "pom_sha256": "5f47acac9808ce09227323c51fb0d2301b1a985bfb8fb8eefdfd3c0dd9825a0c",
+  "jar_bytes": 7337657,
+  "key_origin": "https://downloads.bouncycastle.org/java/bc_maven_public_key.asc",
+  "key_sha256": "83f4a7e72c153de0bc37c151ab4e0437190a33ad73e7bbccdac6026d330704a0",
+  "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+  "signatures": [
+    {
+      "artifact": "jar",
+      "sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+      "signature_sha256": "d1f85dc427ae4fc08874e1ff2a7d5513ad9442f1c640a9f4b963809d5287338f",
+      "signing_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "hash_algorithm": "10"
+    },
+    {
+      "artifact": "pom",
+      "sha256": "5f47acac9808ce09227323c51fb0d2301b1a985bfb8fb8eefdfd3c0dd9825a0c",
+      "signature_sha256": "adf507798e1dfab250da51ca7291c9ff76633656e352ad2f09185ed2a6beb94d",
+      "signing_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "primary_fingerprint": "7B121B76A7ED6CE6E60AD51784E913A8E3A748C0",
+      "hash_algorithm": "10"
+    }
+  ],
+  "publisher_key_continuity": true,
+  "independent_identity_pin": false,
+  "notice_files": 1,
+  "direct_advisory_matches": 0,
+  "effective_graph_resolved": false,
+  "runtime_qualification": "not_run",
+  "dependency_adoption": false,
+  "artifact": {
+    "coordinate": "org.bouncycastle:bcprov-jdk18on:1.87",
+    "origin": "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87",
+    "pom_sha256": "5f47acac9808ce09227323c51fb0d2301b1a985bfb8fb8eefdfd3c0dd9825a0c",
+    "jar_sha256": "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa",
+    "jar_bytes": 7337657,
+    "license_declarations": [
+      {
+        "name": "Bouncy Castle Licence",
+        "url": "https://www.bouncycastle.org/licence.html"
+      }
+    ],
+    "literal_dependencies": [],
+    "parent": null,
+    "jar": {
+      "members": 6229,
+      "license_notice_leads": [
+        {
+          "member": "META-INF/LICENSE.md",
+          "bytes": 1171,
+          "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd"
+        },
+        {
+          "member": "org/bouncycastle/LICENSE.class",
+          "bytes": 2001,
+          "sha256": "f9e6b01128a66b9887432db0397034793bcb1667770990c27fd4fd04ffc0c12a"
+        }
+      ],
+      "signature_markers": [
+        "META-INF/BCRSA204.RSA",
+        "META-INF/BCRSA204.SF"
+      ],
+      "nested_archive_count": 0,
+      "signature_verified": false,
+      "license_cleared": false
+    },
+    "effective_graph_resolved": false,
+    "publisher_trust_verified": false
+  },
+  "notices": [
+    {
+      "member": "META-INF/LICENSE.md",
+      "sha256": "0e01f1549c9022f406392ac2947d32223b7c2e977d21ea2f8c182fdeb4dae5fd",
+      "bytes": 1171,
+      "text": "MIT License (https://opensource.org/licenses/MIT)\n\nCopyright (c) 2000-2026 The Legion of the Bouncy Castle Inc. (https://www.bouncycastle.org).\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and\nassociated documentation files (the \"Software\"), to deal in the Software without restriction,\nincluding without limitation the rights to use, copy, modify, merge, publish, distribute,\nsub license, and/or sell copies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions: The above copyright notice and this\npermission notice shall be included in all copies or substantial portions of the Software.\n\n**THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT\nNOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,\nDAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT\nOF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**\n"
+    }
+  ],
+  "advisories": [
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.85.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.87",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52154715512,
+  "planning_conclusion": "success"
+}

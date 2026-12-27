@@ -13,9 +13,7 @@ from pathlib import Path
 from probe_connect_candidate import fetch, sha, LIMIT
 
 ROOT=Path(__file__).resolve().parents[1]
-COORDS={"com.hierynomus:smbj:0.15.0","org.slf4j:slf4j-api:2.0.18",
-        "org.bouncycastle:bcprov-jdk18on:1.85.2","net.engio:mbassador:1.3.2",
-        "com.hierynomus:asn-one:0.6.0"}
+from smb_candidate_inputs import candidate_rows
 
 def run(args,**kwargs):
     return subprocess.run(args,check=True,stdin=subprocess.DEVNULL,timeout=40,**kwargs)
@@ -24,11 +22,7 @@ def main():
     if (os.environ.get("GITHUB_REPOSITORY"),os.environ.get("GITHUB_REF"),
         os.environ.get("RUNNER_ENVIRONMENT"))!=("decopa-eng/Filerion","refs/heads/main","github-hosted"):
         raise SystemExit("Designated disposable public runner only")
-    root=json.loads((ROOT/"docs/quality/CONNECT-REMOTE-PASSIVE-52132974410.json").read_text())
-    deps=json.loads((ROOT/"docs/quality/SMB-RUNTIME-52142648287.json").read_text())
-    rows=[r for r in root["records"] if r["coordinate"]=="com.hierynomus:smbj:0.15.0"]+deps["records"]
-    if root["conclusion"]!="success" or deps["conclusion"]!="success" or len(rows)!=5 or {r["coordinate"] for r in rows}!=COORDS:
-        raise ValueError("Missing exact artifact observations")
+    rows=candidate_rows()
     with tempfile.TemporaryDirectory(prefix="filerion-smb-server-",dir="/tmp") as temp:
         folder=Path(temp); jars=[]; hashes={}
         deadline=time.monotonic()+220
