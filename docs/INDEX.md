@@ -347,3 +347,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Runtime graph probe](../scripts/probe_connect_graph.py) and [Gradle task](quality/probes/ConnectGraphProbe.gradle.kts)
 
 - [Observed Android graph and comparator failure](quality/CONNECT-GRAPH-52049919262-FAILURE.json)
+
+- [Verified runtime graph](quality/CONNECT-GRAPH-52050386951.json)
+- [Isolated host functional probe](../scripts/probe_connect_functional.py) and [candidate adapter](quality/probes/OkHttpDavProbe.kt)

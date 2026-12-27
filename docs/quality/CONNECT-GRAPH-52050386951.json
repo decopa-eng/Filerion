@@ -1,0 +1,393 @@
+{
+  "run_id": 52050386951,
+  "job_id": 160939794473,
+  "conclusion": "success",
+  "fixtures": {
+    "passed": 12,
+    "total": 12
+  },
+  "commit": "9ddfecf4509fce04ffe5e88fc188531ac55f116a",
+  "baseline_artifacts": 2,
+  "candidate_artifacts": 7,
+  "matched_passive_files": 4,
+  "remaining_artifacts_observed": 3,
+  "osv_queries": 10,
+  "matched_coordinates": 0,
+  "publisher_trust_verified": false,
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "graphs": [
+    {
+      "scope": "baseline",
+      "nodes": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        }
+      ]
+    },
+    {
+      "scope": "candidate",
+      "nodes": [
+        "androidx.annotation:annotation-jvm:1.10.0",
+        "androidx.annotation:annotation:1.10.0",
+        "androidx.startup:startup-runtime:1.2.0",
+        "androidx.tracing:tracing:1.0.0",
+        "com.squareup.okhttp3:okhttp-android:5.5.1",
+        "com.squareup.okhttp3:okhttp:5.5.1",
+        "com.squareup.okio:okio-jvm:3.18.1",
+        "com.squareup.okio:okio:3.18.1",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        },
+        {
+          "from": "project::app",
+          "to": "com.squareup.okhttp3:okhttp:5.5.1",
+          "requested": "com.squareup.okhttp3:okhttp:5.5.1",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp:5.5.1",
+          "to": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "requested": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.1.21",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "to": "com.squareup.okio:okio:3.18.1",
+          "requested": "com.squareup.okio:okio:3.18.1",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okio:okio:3.18.1",
+          "to": "com.squareup.okio:okio-jvm:3.18.1",
+          "requested": "com.squareup.okio:okio-jvm:3.18.1",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okio:okio-jvm:3.18.1",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.1.21",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.2.21",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "to": "androidx.annotation:annotation:1.10.0",
+          "requested": "androidx.annotation:annotation:1.10.0",
+          "constraint": false
+        },
+        {
+          "from": "androidx.annotation:annotation:1.10.0",
+          "to": "androidx.annotation:annotation-jvm:1.10.0",
+          "requested": "androidx.annotation:annotation-jvm:1.10.0",
+          "constraint": false
+        },
+        {
+          "from": "androidx.annotation:annotation-jvm:1.10.0",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.1.20",
+          "constraint": false
+        },
+        {
+          "from": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "to": "androidx.startup:startup-runtime:1.2.0",
+          "requested": "androidx.startup:startup-runtime:1.2.0",
+          "constraint": false
+        },
+        {
+          "from": "androidx.startup:startup-runtime:1.2.0",
+          "to": "androidx.annotation:annotation:1.10.0",
+          "requested": "androidx.annotation:annotation:1.8.1",
+          "constraint": false
+        },
+        {
+          "from": "androidx.startup:startup-runtime:1.2.0",
+          "to": "androidx.tracing:tracing:1.0.0",
+          "requested": "androidx.tracing:tracing:1.0.0",
+          "constraint": false
+        },
+        {
+          "from": "androidx.tracing:tracing:1.0.0",
+          "to": "androidx.annotation:annotation:1.10.0",
+          "requested": "androidx.annotation:annotation:1.1.0",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+          "name": "annotation-jvm-1.10.0.jar",
+          "bytes": 62171,
+          "sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697"
+        },
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        },
+        {
+          "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+          "name": "okhttp.aar",
+          "bytes": 949648,
+          "sha256": "ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1"
+        },
+        {
+          "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+          "name": "okio-jvm-3.18.1.jar",
+          "bytes": 392463,
+          "sha256": "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be"
+        },
+        {
+          "coordinate": "androidx.startup:startup-runtime:1.2.0",
+          "name": "startup-runtime-1.2.0.aar",
+          "bytes": 24073,
+          "sha256": "f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2"
+        },
+        {
+          "coordinate": "androidx.tracing:tracing:1.0.0",
+          "name": "tracing-1.0.0.aar",
+          "bytes": 4444,
+          "sha256": "07b8b6139665b884a162eccf97891ca50f7f56831233bf25168ae04f7b568612"
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "added_nodes": [
+      "androidx.annotation:annotation-jvm:1.10.0",
+      "androidx.annotation:annotation:1.10.0",
+      "androidx.startup:startup-runtime:1.2.0",
+      "androidx.tracing:tracing:1.0.0",
+      "com.squareup.okhttp3:okhttp-android:5.5.1",
+      "com.squareup.okhttp3:okhttp:5.5.1",
+      "com.squareup.okio:okio-jvm:3.18.1",
+      "com.squareup.okio:okio:3.18.1"
+    ],
+    "removed_nodes": [],
+    "added_artifacts": [
+      {
+        "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+        "name": "annotation-jvm-1.10.0.jar",
+        "bytes": 62171,
+        "sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697"
+      },
+      {
+        "coordinate": "androidx.startup:startup-runtime:1.2.0",
+        "name": "startup-runtime-1.2.0.aar",
+        "bytes": 24073,
+        "sha256": "f51d361d17b30b09cfb9e2aebf301d113f99437cbf462a066092795fb60eddd2"
+      },
+      {
+        "coordinate": "androidx.tracing:tracing:1.0.0",
+        "name": "tracing-1.0.0.aar",
+        "bytes": 4444,
+        "sha256": "07b8b6139665b884a162eccf97891ca50f7f56831233bf25168ae04f7b568612"
+      },
+      {
+        "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+        "name": "okhttp.aar",
+        "bytes": 949648,
+        "sha256": "ce00fd7751cf7e4f28ba73a0287b3cc0c62b8b83f038e428592eeef189513ee1"
+      },
+      {
+        "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+        "name": "okio-jvm-3.18.1.jar",
+        "bytes": 392463,
+        "sha256": "b97b640557a650d15411f2be29aef558c4e422a83653cb18ba494311dbed18be"
+      }
+    ],
+    "removed_artifacts": [],
+    "matched_passive_files": [
+      {
+        "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+        "packaging": "jar",
+        "resolved_name": "annotation-jvm-1.10.0.jar"
+      },
+      {
+        "coordinate": "androidx.startup:startup-runtime:1.2.0",
+        "packaging": "aar",
+        "resolved_name": "startup-runtime-1.2.0.aar"
+      },
+      {
+        "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+        "packaging": "aar",
+        "resolved_name": "okhttp.aar"
+      },
+      {
+        "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+        "packaging": "jar",
+        "resolved_name": "okio-jvm-3.18.1.jar"
+      }
+    ]
+  },
+  "remaining": [
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar",
+      "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "bytes": 17536,
+      "archive": {
+        "members": 45,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+      "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+      "bytes": 1853314,
+      "archive": {
+        "members": 1059,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "androidx.tracing:tracing:1.0.0",
+      "packaging": "aar",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.0.0/tracing-1.0.0.aar",
+      "sha256": "07b8b6139665b884a162eccf97891ca50f7f56831233bf25168ae04f7b568612",
+      "bytes": 4444,
+      "archive": {
+        "members": 4,
+        "manifest_sha256": "30bacf3cbc41f01f1b520952152a1538440fcf11aa03b8cf01709444d37e2483",
+        "manifest_text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--\n  ~ Copyright (C) 2020 The Android Open Source Project\n  ~\n  ~ Licensed under the Apache License, Version 2.0 (the \"License\");\n  ~ you may not use this file except in compliance with the License.\n  ~ You may obtain a copy of the License at\n  ~\n  ~      http://www.apache.org/licenses/LICENSE-2.0\n  ~\n  ~ Unless required by applicable law or agreed to in writing, software\n  ~ distributed under the License is distributed on an \"AS IS\" BASIS,\n  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n  ~ See the License for the specific language governing permissions and\n  ~ limitations under the License.\n-->\n<manifest xmlns:android=\"http://schemas.android.com/apk/res/android\"\n    package=\"androidx.tracing\" >\n\n    <uses-sdk\n        android:minSdkVersion=\"14\"\n        android:targetSdkVersion=\"30\" />\n\n</manifest>",
+        "aar_metadata": "aarFormatVersion=1.0\naarMetadataVersion=1.0\n",
+        "classes_sha256": "f14fa7864f1a61bb9a6e2fe9ffaf1f911f03a44ff5d06172b1ef84b3ec30a2d9",
+        "classes": {
+          "members": 4,
+          "license_notice_leads": [],
+          "signature_markers": [],
+          "nested_archive_count": 0,
+          "signature_verified": false,
+          "license_cleared": false
+        },
+        "extra_jars": [],
+        "native_members": [],
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    }
+  ],
+  "advisory": [
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "androidx.annotation:annotation:1.10.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "androidx.startup:startup-runtime:1.2.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "androidx.tracing:tracing:1.0.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp-android:5.5.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp:5.5.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okio:okio-jvm:3.18.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.squareup.okio:okio:3.18.1",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52050386945,
+  "planning_conclusion": "success",
+  "limitations": [
+    "Runtime graph resolution and same-repository byte comparison only",
+    "No publisher signature or complete license clearance",
+    "No Android runtime or candidate execution"
+  ]
+}
