@@ -19,14 +19,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * and session setup; once sealed, exact-session encrypted transforms only.
  * Before forwarding sealed frames, independently inspect their authenticated
  * plaintext using the negotiated SMBJ AEAD implementation. The library still
- * performs its normal incoming validation. No claim of read-only CREATE mask
- * enforcement or no-follow path containment at this transport layer.
+ * performs its normal incoming validation. Scope also constrains tree and
+ * serialized CREATE requests. Ancestor containment is not atomic.
  */
 final class SmbEncryptedTransportCandidate
         implements TransportLayerFactory<SMBPacketData<?>,SMBPacket<?,?>> {
     private static final int MAX_FRAME=1024*1024, IO_MS=5000;
     private static final long DEADLINE_NANOS=30_000_000_000L;
     private final int port;
+    private final SmbReadScopeCandidate scope;
     private final BooleanSupplier cancelled;
     private final AtomicBoolean claimed=new AtomicBoolean();
     private final Gate gate=new Gate();
@@ -34,8 +35,12 @@ final class SmbEncryptedTransportCandidate
 
     SmbEncryptedTransportCandidate(int port) { this(port,()->false); }
     SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled) {
+        this(port,cancelled,new SmbReadScopeCandidate("Documents",""));
+    }
+    SmbEncryptedTransportCandidate(int port,BooleanSupplier cancelled,SmbReadScopeCandidate scope) {
         if(port<1024 || port>65535) throw new IllegalArgumentException("Fixture port");
         this.port=port;
+        this.scope=java.util.Objects.requireNonNull(scope);
         this.cancelled=java.util.Objects.requireNonNull(cancelled);
     }
 
@@ -74,7 +79,7 @@ final class SmbEncryptedTransportCandidate
             if(cipher!=SMB3EncryptionCipher.AES_128_GCM && cipher!=SMB3EncryptionCipher.AES_128_CCM)
                 throw denied();
             owned.crypto=new Crypto(owned.config,cipher,session.getSessionId(),
-                session.getSessionContext().getEncryptionKey(),session.getSessionContext().getDecryptionKey());
+                session.getSessionContext().getEncryptionKey(),session.getSessionContext().getDecryptionKey(),scope);
             gate.seal(session.getSessionId());
             owned.check();
         } catch(Exception failure) { owned.abort(); throw denied(); }
@@ -89,9 +94,11 @@ final class SmbEncryptedTransportCandidate
         private final SMB3EncryptionCipher cipher;
         private final long sessionId;
         private final SecretKey sending,receiving;
-        Crypto(SmbConfig config,SMB3EncryptionCipher cipher,long sessionId,SecretKey sending,SecretKey receiving) {
+        private final SmbReadScopeCandidate scope;
+        Crypto(SmbConfig config,SMB3EncryptionCipher cipher,long sessionId,SecretKey sending,SecretKey receiving,
+               SmbReadScopeCandidate scope) {
             this.config=config; this.cipher=cipher; this.sessionId=sessionId;
-            this.sending=sending; this.receiving=receiving;
+            this.sending=sending; this.receiving=receiving; this.scope=java.util.Objects.requireNonNull(scope);
         }
         void verify(byte[] frame,boolean incoming) throws IOException {
             byte[] plaintext=null;
@@ -102,6 +109,7 @@ final class SmbEncryptedTransportCandidate
                     incoming?receiving:sending);
                 if(plaintext.length!=frame.length-52 ||
                     !Gate.validPlaintext(plaintext,sessionId,incoming)) throw denied();
+                scope.verify(plaintext,incoming);
             } catch(Exception failure) { throw denied(); }
             finally { if(plaintext!=null) Arrays.fill(plaintext,(byte)0); }
         }

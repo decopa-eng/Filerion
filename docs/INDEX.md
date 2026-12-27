@@ -482,3 +482,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [620-test SMB read policy build](quality/CONNECT-BUILD-52143221792.json)
 - [SMB synthetic transport gate qualification](quality/SMB-TRANSPORT-GATE-52144434864.json)
 - [SMB authenticated inner frame and cancellation evidence](quality/SMB-TRANSPORT-GATE-52145171980.json)
+- [SMB read-only wire scope](../docs/quality/probes/SmbReadScopeCandidate.java)
+- [SMB local resolver candidate](../docs/quality/probes/SmbScopedDiskCandidate.java)

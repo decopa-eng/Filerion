@@ -70,13 +70,72 @@ public final class SmbTransportGateProbe {
         System.arraycopy(result,plaintext.length,frame,4,16);
         return frame;
     }
+    private static byte[] treeRequest(String share) {
+        byte[] name=("\\\\127.0.0.1\\"+share).getBytes(java.nio.charset.StandardCharsets.UTF_16LE);
+        byte[] a=java.util.Arrays.copyOf(plain(3,false),72+name.length);
+        var b=ByteBuffer.wrap(a).order(ByteOrder.LITTLE_ENDIAN);
+        b.putLong(40,SESSION); b.putLong(24,17); b.putShort(64,(short)9);
+        b.putShort(68,(short)72); b.putShort(70,(short)name.length);
+        System.arraycopy(name,0,a,72,name.length);
+        return a;
+    }
+    private static byte[] treeReply() {
+        byte[] a=java.util.Arrays.copyOf(plain(3,true),80);
+        var b=ByteBuffer.wrap(a).order(ByteOrder.LITTLE_ENDIAN);
+        b.putLong(40,SESSION); b.putLong(24,17); b.putInt(36,7);
+        b.putShort(64,(short)16); a[66]=1;
+        return a;
+    }
+    private static SmbReadScopeCandidate boundScope() throws Exception {
+        var scope=new SmbReadScopeCandidate("Documents","files");
+        scope.verify(treeRequest("Documents"),false);
+        scope.verify(treeReply(),true);
+        return scope;
+    }
+    private static byte[] create(String path,boolean directory) {
+        byte[] name=path.getBytes(java.nio.charset.StandardCharsets.UTF_16LE);
+        byte[] a=java.util.Arrays.copyOf(plain(5,false),120+Math.max(1,name.length));
+        var b=ByteBuffer.wrap(a).order(ByteOrder.LITTLE_ENDIAN);
+        b.putLong(40,SESSION); b.putInt(36,7);
+        b.putShort(64,(short)57); b.putInt(68,1);
+        b.putInt(88,0x81); b.putInt(96,1); b.putInt(100,1);
+        b.putInt(104,0x200000|(directory?1:0x40));
+        b.putShort(108,(short)120); b.putShort(110,(short)name.length);
+        System.arraycopy(name,0,a,120,name.length);
+        return a;
+    }
+    private static void scopedCreate() throws Exception {
+        var scope=boundScope();
+        scope.verify(create("",true),false);
+        scope.verify(create("files",true),false);
+        scope.verify(create("files\\payload.txt",false),false);
+        for(int offset:new int[]{88,100,104,116}) {
+            var isolated=boundScope();
+            byte[] unsafe=create("files\\payload.txt",false);
+            unsafe[offset]^=2;
+            denied(()->isolated.verify(unsafe,false));
+            denied(()->isolated.verify(create("files\\payload.txt",false),false));
+        }
+        for(String path:new String[]{"outside.txt","files\\..\\payload.txt","files\\link:stream"}) {
+            var isolated=boundScope();
+            denied(()->isolated.verify(create(path,false),false));
+        }
+        var other=new SmbReadScopeCandidate("Documents","files");
+        denied(()->other.verify(treeRequest("Other"),false));
+        var reused=boundScope();
+        denied(()->reused.verify(treeRequest("Documents"),false));
+        var wrongTree=boundScope();
+        byte[] wrong=create("files\\payload.txt",false); wrong[36]=8;
+        denied(()->wrongTree.verify(wrong,false));
+        System.out.println("SMB_GATE exact_share_read_only_create passed");
+    }
     private static void cryptographicGate() throws Exception {
         var config=new SmbEncryptedTransportCandidate(1445).config();
         var key=new javax.crypto.spec.SecretKeySpec(new byte[16],"AES");
         var crypto=new SmbEncryptedTransportCandidate.Crypto(config,
-            com.hierynomus.mssmb2.SMB3EncryptionCipher.AES_128_GCM,SESSION,key,key);
+            com.hierynomus.mssmb2.SMB3EncryptionCipher.AES_128_GCM,SESSION,key,key,boundScope());
         byte[] valid=plain(8,true);
-        ByteBuffer.wrap(valid).order(ByteOrder.LITTLE_ENDIAN).putLong(40,SESSION);
+        ByteBuffer.wrap(valid).order(ByteOrder.LITTLE_ENDIAN).putLong(40,SESSION).putInt(36,7);
         byte[] frame=encrypted(valid,key);
         crypto.verify(frame,true);
         byte[] badTag=frame.clone(); badTag[4]^=1;
@@ -95,7 +154,7 @@ public final class SmbTransportGateProbe {
         byte[] forbidden=encrypted(write,key);
         denied(()->crypto.verify(forbidden,true));
         byte[] request=plain(8,false);
-        ByteBuffer.wrap(request).order(ByteOrder.LITTLE_ENDIAN).putLong(40,SESSION);
+        ByteBuffer.wrap(request).order(ByteOrder.LITTLE_ENDIAN).putLong(40,SESSION).putInt(36,7);
         crypto.verify(encrypted(request,key),false);
         denied(()->crypto.verify(frame,false));
         System.out.println("SMB_GATE authenticated_plaintext_semantics passed");
@@ -138,7 +197,7 @@ public final class SmbTransportGateProbe {
 
     public static void main(String[] args) throws Exception {
         if(args.length!=0) throw new AssertionError("Unexpected arguments");
-        admission(); bounds(); cryptographicGate(); cancellation();
-        System.out.println("SMB_GATE_RESULT 4/4");
+        admission(); bounds(); cryptographicGate(); cancellation(); scopedCreate();
+        System.out.println("SMB_GATE_RESULT 5/5");
     }
 }

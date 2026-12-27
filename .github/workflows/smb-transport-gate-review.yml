@@ -7,6 +7,8 @@ on:
       - 'scripts/probe_smb_transport_gate.py'
       - 'docs/quality/probes/SmbEncryptedTransportCandidate.java'
       - 'docs/quality/probes/SmbTransportGateProbe.java'
+      - 'docs/quality/probes/SmbReadScopeCandidate.java'
+      - 'docs/quality/probes/SmbScopedDiskCandidate.java'
       - '.github/workflows/smb-transport-gate-review.yml'
   workflow_dispatch:
 
