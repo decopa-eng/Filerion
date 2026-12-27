@@ -8,7 +8,7 @@
     <string name="loading">Klasör yükleniyor…</string>
     <string name="choose_prompt">Android dosya seçicisini kullanarak bir klasör seç.</string>
     <string name="picker_unavailable">Sistem klasör seçicisi kullanılamıyor.</string>
-    <string name="picker_cancelled">Klasör seçilmedi.</string>
+    <string name="picker_cancelled">Klasör seçimi iptal edildi. Varsa önceki konum korundu.</string>
     <string name="access_denied">Okuma erişimi yok. Klasörü yeniden seç.</string>
     <string name="query_cancelled">Listeleme iptal edildi.</string>
     <string name="provider_unavailable">Klasör sağlayıcısı kullanılamıyor. Yenilemeyi dene.</string>

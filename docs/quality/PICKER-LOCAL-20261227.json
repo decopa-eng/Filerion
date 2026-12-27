@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "candidate": "7c79d84f18f8281cceb05efe02ff1caa1f50813a",
+  "environment": "Linux container, kotlinc-jvm 1.9.0, OpenJDK 21.0.12.1",
+  "sources": {
+    "FolderPickerPolicy.kt": "65525a6de56a46aab6b5205a5faf2a2b9f98d6a3",
+    "FolderTrail.kt": "ab254f8c2ba7ab42873da1b1a113124d05effbb6",
+    "DirectoryListing.kt": "3a4377250082bd1e5d679a2e6f3c3c96a2766f55"
+  },
+  "harness": "docs/quality/probes/PickerHarness.kt",
+  "harness_git_blob_sha": "a0508c3ac2e7002e79c9a6b58c3fa9a0900b942a",
+  "command": "kotlinc FolderPickerPolicy.kt FolderTrail.kt DirectoryListing.kt PickerHarness.kt -include-runtime -d picker.jar && java -jar picker.jar",
+  "assertions": 162,
+  "failed": 0,
+  "stdout": "LOCAL_PICKER_ASSERTIONS 162 passed",
+  "limitations": [
+    "Custom host smoke test, not canonical JUnit/Android CI",
+    "No actual picker lifecycle, grant or provider behavior tested"
+  ]
+}

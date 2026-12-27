@@ -33,6 +33,11 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.FolderSelection
+import com.decopa.filerion.core.FolderPickerPolicy
+import android.provider.DocumentsContract
+import android.content.pm.PackageManager
+import android.os.Process
 import com.decopa.filerion.core.EntryView
 import com.decopa.filerion.core.EntryOrder
 import com.decopa.filerion.core.EntryProperties
@@ -93,6 +98,7 @@ class MainActivity : Activity() {
     private var previewLoading = false
     private var externalLoading = false
     private var pickerOpen = false
+    private var folderPickerNotice: Int? = null
     private var message: Int? = null
     private var active = false
     private var signal: CancellationSignal? = null
@@ -202,11 +208,11 @@ class MainActivity : Activity() {
     private fun pick() {
         if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
-        tree = null
-        trail = FolderTrail.root()
-        filter = ""
+        // Keep the existing root/trail/filter until a valid replacement is accepted.
+        // The old listing is never reused after the picker.
         result = null
         message = null
+        folderPickerNotice = null
         pickerOpen = true
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
@@ -214,13 +220,23 @@ class MainActivity : Activity() {
             }, PICK_TREE)
         } catch (_: ActivityNotFoundException) {
             pickerOpen = false
-            message = R.string.picker_unavailable
+            folderPickerNotice = R.string.picker_unavailable
         } catch (_: SecurityException) {
             pickerOpen = false
-            message = R.string.access_denied
+            folderPickerNotice = R.string.access_denied
         }
-        render()
+        if (!pickerOpen && active && tree != null) load() else render()
     }
+
+    private fun isGrantedTree(uri: Uri): Boolean = try {
+        uri.scheme == "content" && !uri.authority.isNullOrBlank() &&
+            DocumentsContract.isTreeUri(uri) &&
+            DocumentsContract.getTreeDocumentId(uri).let { it.isNotBlank() && it.length <= 4096 } &&
+            uri == DocumentsContract.buildTreeDocumentUri(requireNotNull(uri.authority),
+                DocumentsContract.getTreeDocumentId(uri)) &&
+            checkUriPermission(uri, Process.myPid(), Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+    } catch (_: RuntimeException) { false }
 
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -232,27 +248,26 @@ class MainActivity : Activity() {
             if (resultCode != RESULT_OK || data == null) exportNotice = R.string.export_picker_cancelled
             if (active) {
                 val ready = exportSession.take()
-                if (ready != null) performExport(ready.first, ready.second) else render()
+                if (ready != null) performExport(ready.first, ready.second)
+                else if (tree != null && result == null) load() else render()
             } else render()
             return
         }
         if (requestCode != PICK_TREE || !pickerOpen || exportSession.busy) return
         pickerOpen = false
-        tree = null
-        trail = FolderTrail.root()
-        filter = ""
         result = null
-        if (resultCode == RESULT_OK) {
-            val uri = data?.data
-            val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
-            if (uri != null && readGranted) {
-                tree = uri
+        val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
+        when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, data?.data,
+            readGranted, ::isGrantedTree)) {
+            is FolderSelection.Selected -> {
+                tree = selection.root
+                trail = FolderTrail.root()
+                filter = ""
                 message = null
-            } else {
-                message = R.string.access_denied
+                folderPickerNotice = null
             }
-        } else {
-            message = R.string.picker_cancelled
+            FolderSelection.Cancelled -> folderPickerNotice = R.string.picker_cancelled
+            FolderSelection.Denied -> folderPickerNotice = R.string.access_denied
         }
         if (active && tree != null) load() else render()
     }
@@ -735,6 +750,7 @@ class MainActivity : Activity() {
         filter = ""
         result = null
         message = null
+        folderPickerNotice = null
         render()
     }
 
@@ -802,6 +818,11 @@ class MainActivity : Activity() {
             text = getString(label)
             isEnabled = enabled
             setOnClickListener { action() }
+        }
+        folderPickerNotice?.let { notice ->
+            column.addView(text(getString(notice), 14f, muted).apply {
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            })
         }
         exportNotice?.let { notice ->
             column.addView(text(getString(notice), 14f, muted).apply {

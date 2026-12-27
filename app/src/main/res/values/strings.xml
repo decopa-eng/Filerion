@@ -8,7 +8,7 @@
     <string name="loading">Loading folder…</string>
     <string name="choose_prompt">Choose a folder using the Android file picker.</string>
     <string name="picker_unavailable">The system folder picker is unavailable.</string>
-    <string name="picker_cancelled">No folder selected.</string>
+    <string name="picker_cancelled">Folder selection cancelled. Previous location kept if available.</string>
     <string name="access_denied">Read access unavailable. Select the folder again.</string>
     <string name="query_cancelled">Listing cancelled.</string>
     <string name="provider_unavailable">The folder provider is unavailable. Try refreshing.</string>

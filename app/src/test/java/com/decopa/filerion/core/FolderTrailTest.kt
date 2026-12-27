@@ -30,6 +30,12 @@ class FolderTrailTest {
     @Test fun unknownEntryCannotBeEntered() {
         assertNull(FolderTrail.root().enter(folder("foreign"), listing(folder("visible"))))
     }
+    @Test fun equalButUnobservedObjectCannotReuseSnapshotIdentity() {
+        val observed = folder("a")
+        assertNull(FolderTrail.root().enter(observed.copy(), listing(observed)))
+        assertNotNull(FolderTrail.root().enter(observed, listing(observed)))
+    }
+
     @Test fun changedMetadataCannotReuseSnapshotIdentity() {
         assertNull(FolderTrail.root().enter(folder("a", "changed"), listing(folder("a"))))
     }

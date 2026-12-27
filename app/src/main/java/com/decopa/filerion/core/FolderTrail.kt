@@ -10,7 +10,7 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
 
     fun enter(entry: DirectoryEntry, listing: DirectoryResult.Entries): FolderTrail? {
         if (!entry.isDirectory || depth >= MAX_DEPTH || entry.documentId in ancestorIds ||
-            listing.entries.none { it == entry }) return null
+            listing.entries.none { it === entry }) return null
         return FolderTrail(frames + entry)
     }
 

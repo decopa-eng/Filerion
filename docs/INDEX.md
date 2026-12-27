@@ -242,3 +242,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-04 249-test evidence](quality/UNIVERSALFS-BUILD-52035401241.json)
 
 - [Quota local verification](quality/QUOTA-LOCAL-20261227.json) and [reproducer](quality/probes/QuotaHarness.kt)
+
+- [Folder selection policy regression tests](../app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt)
+
+- [WP-04 254-test evidence](quality/UNIVERSALFS-BUILD-52035659630.json)
+- [Folder picker local verification](quality/PICKER-LOCAL-20261227.json) and [reproducer](quality/probes/PickerHarness.kt)
