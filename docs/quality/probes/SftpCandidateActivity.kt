@@ -180,7 +180,7 @@ internal class SftpCandidateActivity : Activity() {
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.connect_continue) { _,_ ->
                 val chars=CharArray(input.text.length)
-                input.text.getChars(0,chars.size,chars,0)
+                for (i in chars.indices) chars[i]=input.text[i]
                 input.text.clear()
                 val bytes=try {
                     val encoded=Charsets.UTF_8.newEncoder().encode(CharBuffer.wrap(chars))

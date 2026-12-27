@@ -1,0 +1,12 @@
+{
+  "run_id": 52137428438,
+  "job_id": 161218206710,
+  "commit": "24de02557907f0ef76524fab6dff39ee2f9e5508",
+  "conclusion": "failure",
+  "failed_task": "compileDebugKotlin",
+  "finding": "SftpCandidateActivity.kt:183:28 Unresolved reference 'getChars'",
+  "correction": "Copy directly into existing owned CharArray using indexed access",
+  "apk_qualification": "not_passed",
+  "android_runtime": "not_run",
+  "dependency_adoption": false
+}

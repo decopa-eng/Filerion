@@ -450,3 +450,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated LAN SFTP user interface](../docs/quality/probes/SftpCandidateActivity.kt)
 - [613-test SFTP browser build](quality/CONNECT-BUILD-52136624111.json)
 - [Updated SFTP carrier loopback evidence](quality/SFTP-CANDIDATE-52137428483.json)
+- [LAN SFTP UI compile failure and correction](quality/SFTP-ANDROID-52137428438-FAILURE.json)
