@@ -394,3 +394,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Peer private snapshot streaming tests](../app/src/test/java/com/decopa/filerion/core/PeerStageStreamTest.kt)
 - [Earlier 528-test wrapper failure](quality/CONNECT-BUILD-52092160158-FAILURE.json)
 - [Approved-digest peer snapshot receiving tests](../app/src/test/java/com/decopa/filerion/core/PeerSnapshotReceiveTest.kt)
+- [532-test lease and corrected CI gate evidence](quality/CONNECT-BUILD-52092539227.json)
