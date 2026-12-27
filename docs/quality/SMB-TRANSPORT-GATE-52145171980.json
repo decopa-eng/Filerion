@@ -1,0 +1,28 @@
+{
+  "run_id": 52145171980,
+  "job_id": 161243015635,
+  "conclusion": "success",
+  "commit": "b5a9c6f9ad54cf71b4d1ed737f6909df36c02baf",
+  "fixture_checks": 4,
+  "jar_sha256": {
+    "com.hierynomus:smbj:0.15.0": "af60f2ada54e51e3c511bbff292af516f9cfc007630aa7a53ccc1409403800fe",
+    "org.slf4j:slf4j-api:2.0.18": "44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55",
+    "org.bouncycastle:bcprov-jdk18on:1.85.2": "986b0fb92ec10e0c66b43e036ce0077e6150cfaecd1db9fb92b56672e157afe5",
+    "net.engio:mbassador:1.3.2": "469e2e9c68271eadaff12483bbb1abc640ea9973af7fa0519250e04f503aca67",
+    "com.hierynomus:asn-one:0.6.0": "e4f70fd92849b52240048b8ebace0c9a17d3bb7b9c882b3c7778cec3458495f5"
+  },
+  "scope": "synthetic frame gate, authenticated plaintext and silent TCP cancellation",
+  "actual_smb_session": "not_run",
+  "cryptographic_validation": "synthetic_aes128_gcm_only",
+  "publisher_trust_verified": false,
+  "effective_graph_resolved": false,
+  "dependency_adoption": false,
+  "checks": {
+    "authenticated_transform_only": "passed_synthetic",
+    "bounded_direct_tcp_and_config": "passed_synthetic",
+    "authenticated_plaintext_semantics": "passed_synthetic_aes128_gcm",
+    "silent_socket_cancellation": "passed_loopback_tcp_eof"
+  },
+  "planning_run": 52145171960,
+  "planning_conclusion": "success"
+}
