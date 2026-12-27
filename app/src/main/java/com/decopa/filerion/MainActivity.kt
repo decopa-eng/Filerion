@@ -33,6 +33,8 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.ExplorerTabs
+import android.widget.HorizontalScrollView
 import com.decopa.filerion.core.FolderSelection
 import com.decopa.filerion.core.FolderPickerPolicy
 import android.provider.DocumentsContract
@@ -89,10 +91,12 @@ class MainActivity : Activity() {
         ArrayBlockingQueue<Runnable>(1))
     private val cancellationWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
         ArrayBlockingQueue<Runnable>(1))
-    private var tree: Uri? = null
-    private var trail = FolderTrail.root()
-    private var filter = ""
-    private var order = EntryOrder.NAME_ASC
+    private val tabs = ExplorerTabs<Uri>()
+    private val tree: Uri? get() = tabs.active?.root
+    private val trail: FolderTrail get() = tabs.active?.trail ?: FolderTrail.root()
+    private val filter: String get() = tabs.active?.filter.orEmpty()
+    private val order: EntryOrder get() = tabs.active?.order ?: EntryOrder.NAME_ASC
+    private var openNewTab = false
     private var result: DirectoryResult? = null
     private var loading = false
     private var previewLoading = false
@@ -205,9 +209,11 @@ class MainActivity : Activity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun pick() {
-        if (pickerOpen || exportLoading || exportSession.busy) return
+    private fun pick(newTab: Boolean = false) {
+        if (!active || pickerOpen || exportLoading || exportSession.busy ||
+            (newTab && !tabs.canOpen)) return
         cancelQuery()
+        openNewTab = newTab
         // Keep the existing root/trail/filter until a valid replacement is accepted.
         // The old listing is never reused after the picker.
         result = null
@@ -225,6 +231,7 @@ class MainActivity : Activity() {
             pickerOpen = false
             folderPickerNotice = R.string.access_denied
         }
+        if (!pickerOpen) openNewTab = false
         if (!pickerOpen && active && tree != null) load() else render()
     }
 
@@ -255,16 +262,16 @@ class MainActivity : Activity() {
         }
         if (requestCode != PICK_TREE || !pickerOpen || exportSession.busy) return
         pickerOpen = false
+        val createTab = openNewTab
+        openNewTab = false
         result = null
         val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
         when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, data?.data,
             readGranted, ::isGrantedTree)) {
             is FolderSelection.Selected -> {
-                tree = selection.root
-                trail = FolderTrail.root()
-                filter = ""
+                val changed = if (createTab) tabs.open(selection.root) else tabs.replaceRoot(selection.root)
                 message = null
-                folderPickerNotice = null
+                folderPickerNotice = if (changed) null else R.string.tab_limit
             }
             FolderSelection.Cancelled -> folderPickerNotice = R.string.picker_cancelled
             FolderSelection.Denied -> folderPickerNotice = R.string.access_denied
@@ -276,6 +283,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         if (!active || loading || pickerOpen || exportSession.busy) return
         val selectedTrail = trail
+        val tabId = tabs.active?.id ?: return
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -288,7 +296,8 @@ class MainActivity : Activity() {
             task = worker.submit {
                 val listing = reader.list(selected, cancellation, selectedTrail.currentId, selectedTrail.parentId)
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tree != selected || trail !== selectedTrail) return@runOnUiThread
+                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                        tree != selected || trail !== selectedTrail) return@runOnUiThread
                     loading = false
                     signal = null
                     task = null
@@ -713,8 +722,7 @@ class MainActivity : Activity() {
             return
         }
         cancelQuery()
-        trail = next
-        filter = ""
+        tabs.navigate(next)
         load()
     }
 
@@ -735,8 +743,7 @@ class MainActivity : Activity() {
         val parent = trail.up()
         if (parent == null) closeTree() else {
             cancelQuery()
-            trail = parent
-            filter = ""
+            tabs.navigate(parent)
             result = null
             if (active) load() else render()
         }
@@ -745,13 +752,22 @@ class MainActivity : Activity() {
     private fun closeTree() {
         if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
-        tree = null
-        trail = FolderTrail.root()
-        filter = ""
+        tabs.active?.id?.let { tabs.close(it) }
         result = null
         message = null
         folderPickerNotice = null
-        render()
+        if (active && tree != null) load() else render()
+    }
+
+    private fun switchTab(id: Long) {
+        if (!active || pickerOpen || exportLoading || exportSession.busy ||
+            tabs.active?.id == id || tabs.tabs.none { it.id == id }) return
+        cancelQuery()
+        if (!tabs.switch(id)) return
+        result = null
+        message = null
+        folderPickerNotice = null
+        load()
     }
 
     @SuppressLint("GestureBackNavigation")
@@ -777,6 +793,8 @@ class MainActivity : Activity() {
         active = false
         exportSession.clear()
         cancelQuery()
+        tabs.clear()
+        result = null
         worker.shutdownNow()
         cancellationWorker.shutdown()
         removeBackCallback?.invoke()
@@ -829,7 +847,39 @@ class MainActivity : Activity() {
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             })
         }
-        column.addView(button(R.string.select_folder, !pickerOpen && !exportLoading && !exportSession.busy) { pick() })
+        val navigationEnabled = active && !pickerOpen && !exportLoading && !exportSession.busy
+        val openTabs = tabs.tabs
+        if (openTabs.isNotEmpty()) {
+            val tabRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            var activeButton: Button? = null
+            for ((index, tab) in openTabs.withIndex()) {
+                val label = tab.trail.currentName?.let(DisplayLabel::safe)?.take(40)
+                    ?.ifBlank { null } ?: getString(R.string.selected_root)
+                tabRow.addView(Button(this).apply {
+                    text = getString(R.string.tab_label, index + 1, label)
+                    isSelected = tab.id == tabs.active?.id
+                    isEnabled = navigationEnabled && !isSelected
+                    maxLines = 1
+                    ellipsize = TextUtils.TruncateAt.END
+                    contentDescription = getString(if (isSelected) R.string.tab_active else R.string.tab_label,
+                        index + 1, label)
+                    setOnClickListener { switchTab(tab.id) }
+                    if (isSelected) activeButton = this
+                })
+            }
+            column.addView(HorizontalScrollView(this).apply {
+                isFillViewport = false
+                addView(tabRow)
+                val scroll = this
+                post { activeButton?.let { scroll.scrollTo(it.left, 0) } }
+            }, LinearLayout.LayoutParams(-1, -2))
+        }
+        val pickerRow = LinearLayout(this)
+        pickerRow.addView(button(R.string.select_folder, navigationEnabled) { pick() },
+            LinearLayout.LayoutParams(0, -2, 1f))
+        pickerRow.addView(button(R.string.new_tab, navigationEnabled && tabs.canOpen) { pick(newTab = true) },
+            LinearLayout.LayoutParams(0, -2, 1f))
+        column.addView(pickerRow)
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
         if (tree == null && loading && active) {
             column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
@@ -838,7 +888,7 @@ class MainActivity : Activity() {
             val actions = LinearLayout(this)
             actions.addView(button(R.string.refresh, !loading && active) { load() },
                 LinearLayout.LayoutParams(0, -2, 1f))
-            actions.addView(button(R.string.close_folder, !pickerOpen && !exportLoading && !exportSession.busy) { closeTree() },
+            actions.addView(button(R.string.close_tab, !pickerOpen && !exportLoading && !exportSession.busy) { closeTree() },
                 LinearLayout.LayoutParams(0, -2, 1f))
             column.addView(actions)
             if (loading && active) {
@@ -935,7 +985,7 @@ class MainActivity : Activity() {
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                         if (result !== listing) return
-                        filter = s?.toString().orEmpty()
+                        tabs.setFilter(s?.toString().orEmpty())
                         updateVisible()
                     }
                     override fun afterTextChanged(s: Editable?) = Unit
@@ -954,7 +1004,7 @@ class MainActivity : Activity() {
                     override fun onNothingSelected(parent: AdapterView<*>?) = Unit
                     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                         if (result !== listing) return
-                        order = EntryOrder.entries[position]
+                        tabs.setOrder(EntryOrder.entries[position])
                         updateVisible()
                     }
                 }

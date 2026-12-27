@@ -4,7 +4,6 @@
     <string name="read_only_notice">Geliştirme önizlemesi · seçili klasöre erişim ve yeni dosyaya kopyalama</string>
     <string name="select_folder">Klasör seç</string>
     <string name="refresh">Yenile</string>
-    <string name="close_folder">Klasörü kapat</string>
     <string name="loading">Klasör yükleniyor…</string>
     <string name="choose_prompt">Android dosya seçicisini kullanarak bir klasör seç.</string>
     <string name="picker_unavailable">Sistem klasör seçicisi kullanılamıyor.</string>
@@ -83,4 +82,9 @@
     <string name="transfer_unknown">%1$s · %2$s</string>
     <string name="transfer_known">%1$s · %2$s / %3$s</string>
     <string name="transfer_rate">%1$s · %2$s/sn</string>
+    <string name="new_tab">Yeni sekme</string>
+    <string name="close_tab">Sekmeyi kapat</string>
+    <string name="tab_label">Sekme %1$d · %2$s</string>
+    <string name="tab_active">Etkin sekme %1$d · %2$s</string>
+    <string name="tab_limit">Sekme sınırına ulaşıldı.</string>
 </resources>

@@ -4,7 +4,6 @@
     <string name="read_only_notice">Development preview · scoped browsing and new-file copies</string>
     <string name="select_folder">Select folder</string>
     <string name="refresh">Refresh</string>
-    <string name="close_folder">Close folder</string>
     <string name="loading">Loading folder…</string>
     <string name="choose_prompt">Choose a folder using the Android file picker.</string>
     <string name="picker_unavailable">The system folder picker is unavailable.</string>
@@ -83,4 +82,9 @@
     <string name="transfer_unknown">%1$s · %2$s</string>
     <string name="transfer_known">%1$s · %2$s / %3$s</string>
     <string name="transfer_rate">%1$s · %2$s/s</string>
+    <string name="new_tab">New tab</string>
+    <string name="close_tab">Close tab</string>
+    <string name="tab_label">Tab %1$d · %2$s</string>
+    <string name="tab_active">Active tab %1$d · %2$s</string>
+    <string name="tab_limit">Tab limit reached.</string>
 </resources>

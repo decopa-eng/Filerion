@@ -251,3 +251,8 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-04 258-test evidence](quality/UNIVERSALFS-BUILD-52036312361.json)
 - [WP-05 Core Explorer execution](project/CORE-EXPLORER-EXECUTION.md)
 - [Explorer session probe](quality/probes/ExplorerSessionProbe.kt) and [host evidence](quality/EXPLORER-SESSION-LOCAL-20261227.json)
+
+- [WP-04 263-test evidence](quality/UNIVERSALFS-BUILD-52036716998.json)
+- [Explorer tabs state](../app/src/main/java/com/decopa/filerion/core/ExplorerTabs.kt) and [tests](../app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt)
+
+- [Production tab core local smoke evidence](quality/TABS-LOCAL-20261227.json) and [reproducer](quality/probes/TabsHarness.kt)

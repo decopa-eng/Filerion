@@ -1,0 +1,136 @@
+package com.decopa.filerion.core
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class ExplorerTabsTest {
+    @Test fun emptyStateAndFirstRoot() {
+        val tabs = ExplorerTabs<String>()
+        assertNull(tabs.active)
+        assertTrue(tabs.tabs.isEmpty())
+        assertTrue(tabs.replaceRoot("root"))
+        assertEquals("root", tabs.active?.root)
+        assertEquals(0, tabs.active?.trail?.depth)
+    }
+
+    @Test fun separateTabContextsPreserved() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val a = tabs.active!!.id
+        val folder = DirectoryEntry("child", "Child", "vnd.android.document/directory", null, null)
+        val trail = requireNotNull(FolderTrail.root().enter(folder, DirectoryResult.Entries(listOf(folder), true)))
+        tabs.navigate(trail)
+        tabs.setFilter("query")
+        tabs.setOrder(EntryOrder.SIZE_DESC)
+        tabs.open("b")
+        assertEquals("", tabs.active?.filter)
+        assertEquals(EntryOrder.NAME_ASC, tabs.active?.order)
+        assertTrue(tabs.switch(a))
+        assertSame(trail, tabs.active?.trail)
+        assertEquals("query", tabs.active?.filter)
+        assertEquals(EntryOrder.SIZE_DESC, tabs.active?.order)
+    }
+
+    @Test fun equalRootsHaveDistinctTabIdentities() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val first = tabs.active!!.id
+        tabs.open("a")
+        assertNotEquals(first, tabs.active!!.id)
+        assertEquals(2, tabs.tabs.size)
+    }
+
+    @Test fun replaceResetsContextAndRejectsOldId() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val old = tabs.active!!.id
+        tabs.setFilter("old")
+        tabs.setOrder(EntryOrder.MODIFIED_DESC)
+        assertTrue(tabs.replaceRoot("a"))
+        assertFalse(tabs.switch(old))
+        assertEquals("", tabs.active?.filter)
+        assertEquals(EntryOrder.NAME_ASC, tabs.active?.order)
+        assertEquals(1, tabs.tabs.size)
+    }
+
+    @Test fun capacityDoesNotEvictExistingTabs() {
+        val tabs = ExplorerTabs<Int>()
+        repeat(ExplorerTabs.MAX_TABS) { assertTrue(tabs.open(it)) }
+        val before = tabs.tabs
+        assertFalse(tabs.canOpen)
+        assertFalse(tabs.open(100))
+        assertEquals(before, tabs.tabs)
+        assertTrue(tabs.replaceRoot(100))
+        assertEquals(ExplorerTabs.MAX_TABS, tabs.tabs.size)
+    }
+
+    @Test fun closeActiveSelectsAdjacentTab() {
+        val tabs = ExplorerTabs<String>()
+        listOf("a","b","c").forEach { tabs.open(it) }
+        val b = tabs.tabs[1].id
+        tabs.switch(b)
+        tabs.close(b)
+        assertEquals("c", tabs.active?.root)
+        tabs.close(tabs.active!!.id)
+        assertEquals("a", tabs.active?.root)
+        tabs.close(tabs.active!!.id)
+        assertNull(tabs.active)
+    }
+
+    @Test fun closeInactivePreservesActiveContext() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val old = tabs.active!!.id
+        tabs.open("b")
+        val active = tabs.active
+        tabs.close(old)
+        assertSame(active, tabs.active)
+    }
+
+    @Test fun unknownIdsHaveNoEffect() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val active = tabs.active
+        assertFalse(tabs.switch(-1))
+        assertFalse(tabs.close(-1))
+        assertSame(active, tabs.active)
+    }
+
+    @Test fun navigationResetsFilterButNotOrder() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        tabs.setFilter("x")
+        tabs.setOrder(EntryOrder.NAME_DESC)
+        tabs.navigate(FolderTrail.root())
+        assertEquals("", tabs.active?.filter)
+        assertEquals(EntryOrder.NAME_DESC, tabs.active?.order)
+    }
+
+    @Test fun filterBoundAndSnapshotIsolation() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val before = tabs.tabs
+        tabs.setFilter("x".repeat(400))
+        assertEquals(256, tabs.active?.filter?.length)
+        assertEquals("", before.single().filter)
+    }
+
+    @Test fun clearAndReopenNeverReuseIds() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("a")
+        val id = tabs.active!!.id
+        tabs.clear()
+        assertNull(tabs.active)
+        tabs.open("a")
+        assertTrue(tabs.active!!.id > id)
+    }
+
+    @Test fun emptyUpdatesDoNotCreateImplicitRoot() {
+        val tabs = ExplorerTabs<String>()
+        tabs.navigate(FolderTrail.root())
+        tabs.setFilter("a")
+        tabs.setOrder(EntryOrder.SIZE_DESC)
+        assertNull(tabs.active)
+        assertTrue(tabs.tabs.isEmpty())
+    }
+}
