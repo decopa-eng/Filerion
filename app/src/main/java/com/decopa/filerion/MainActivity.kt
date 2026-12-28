@@ -1620,14 +1620,26 @@ class MainActivity : Activity() {
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
             fun validSelection() = validListing() && selection.active(listing)
-            fun refreshSelection() {
-                selectionStatus.text = getString(R.string.selection_count, selection.count)
-                copyButton?.isEnabled = validSelection() &&
+            fun refreshSelection(redraw: Boolean = true) {
+                val summary = selection.summarizeVisible(entryAdapter.visible(),listing)
+                selectionStatus.text = if (summary == null) {
+                    getString(R.string.selection_summary_unavailable)
+                } else if (summary.count == 0) {
+                    getString(R.string.selection_count,0)
+                } else {
+                    val bytes = if (summary.knownFileBytes.bitLength() <= 63)
+                        android.text.format.Formatter.formatFileSize(this,summary.knownFileBytes.toLong())
+                    else getString(R.string.storage_exact_bytes,summary.knownFileBytes.toString())
+                    getString(R.string.selection_count,summary.count) + "\n" +
+                        getString(R.string.selection_details,summary.files,summary.folders,
+                            summary.unknownKind,bytes,summary.unknownFileSizes)
+                }
+                copyButton?.isEnabled = validSelection() && summary?.count == 1 &&
                     selection.singleVisible(entryAdapter.visible(), listing)?.let {
                         ExportPolicy.eligible(it, listing)
                     } == true
-                batchButton?.isEnabled = validSelection() && selection.count > 0 && copyHint() != null
-                entryAdapter.notifyDataSetChanged()
+                batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
+                if (redraw) entryAdapter.notifyDataSetChanged()
             }
             val list = ListView(this).apply {
                 adapter = entryAdapter
@@ -1656,7 +1668,7 @@ class MainActivity : Activity() {
                 val visible = preparedEntries.select(filter, order, type)
                 entryAdapter.replace(visible)
                 clearFiltersButton?.isEnabled = validListing() && (filter.isNotEmpty() || type != EntryFilter.ALL)
-                if (selecting) refreshSelection()
+                if (selecting) refreshSelection(redraw = false)
                 statusView.text = if (recoveryLoading) {
                     getString(R.string.recovery_loading)
                 } else if (exportLoading) {
@@ -1694,10 +1706,7 @@ class MainActivity : Activity() {
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                         if (!validListing()) return
                         val next = s?.toString().orEmpty()
-                        if (filter != next && selection.active(listing)) {
-                            selection.clear(listing)
-                            refreshSelection()
-                        }
+                        if (filter != next && selection.active(listing)) selection.clear(listing)
                         tabs.setFilter(next)
                         updateVisible()
                     }
@@ -1727,6 +1736,7 @@ class MainActivity : Activity() {
                     override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                         if (!validListing()) return
                         val next = EntryOrder.entries.getOrNull(position) ?: return
+                        if (next == order) return
                         tabs.setOrder(next)
                         updateVisible()
                     }

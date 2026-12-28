@@ -262,4 +262,6 @@
     <string name="sort_size_asc">Size · smallest first</string>
     <string name="sort_modified_asc">Modified · oldest first</string>
     <string name="filter_clear">Clear filters</string>
+    <string name="selection_details">%1$d files · %2$d folders · %3$d unknown types\nKnown file sizes: %4$s · %5$d files without size · excludes folder contents and unknown types</string>
+    <string name="selection_summary_unavailable">Selection no longer matches the loaded items</string>
 </resources>

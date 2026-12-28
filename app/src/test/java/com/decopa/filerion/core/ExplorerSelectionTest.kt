@@ -141,4 +141,31 @@ class ExplorerSelectionTest {
         assertFalse(s.toggle(e,l))
         assertFalse(s.active(l))
     }
+
+    @Test fun selectionSummaryIsExactVisibleOnlyAndNeverRecursive() {
+        val s=ExplorerSelection()
+        val huge=file("huge").copy(sizeBytes=Long.MAX_VALUE)
+        val another=file("another").copy(sizeBytes=Long.MAX_VALUE)
+        val missing=file("missing").copy(sizeBytes=null)
+        val zero=file("zero").copy(sizeBytes=0)
+        val folder=DirectoryEntry("folder","folder","vnd.android.document/directory",999,null)
+        val unknown=file("unknown").copy(mimeType=null,sizeBytes=777)
+        val invalid=file("invalid").copy(mimeType="invalid mime",sizeBytes=888)
+        val l=listing(huge,another,missing,zero,folder,unknown,invalid,complete=false)
+        assertNull(s.summarizeVisible(l.entries,l))
+        assertTrue(s.begin(l))
+        assertEquals(SelectionSummary(0,0,0,0,0,java.math.BigInteger.ZERO),
+            s.summarizeVisible(l.entries,l))
+        assertTrue(s.selectVisible(l.entries,l))
+        val total=java.math.BigInteger.valueOf(Long.MAX_VALUE).multiply(java.math.BigInteger.TWO)
+        assertEquals(SelectionSummary(7,1,4,2,1,total),s.summarizeVisible(l.entries,l))
+        assertNull(s.summarizeVisible(l.entries.drop(1),l))
+        assertNull(s.summarizeVisible(l.entries.map { it.copy() },l))
+        assertNull(s.summarizeVisible(l.entries,l.copy()))
+        assertTrue(s.toggle(huge,l))
+        assertEquals(java.math.BigInteger.valueOf(Long.MAX_VALUE),
+            s.summarizeVisible(l.entries,l)?.knownFileBytes)
+        assertTrue(s.clear(l))
+        assertEquals(0,s.summarizeVisible(l.entries,l)?.count)
+    }
 }

@@ -1,5 +1,12 @@
 package com.decopa.filerion.core
 
+import java.math.BigInteger
+
+/** Selected visible metadata only: no recursive size or transfer authority. */
+internal data class SelectionSummary(val count: Int, val folders: Int, val files: Int,
+                                     val unknownKind: Int, val unknownFileSizes: Int,
+                                     val knownFileBytes: BigInteger)
+
 /** Main-thread selection of observed objects, not permission or a file-operation plan. */
 internal class ExplorerSelection {
     private var snapshot: DirectoryResult.Entries? = null
@@ -57,6 +64,30 @@ internal class ExplorerSelection {
         val ids = visibleIds(visible, listing) ?: return null
         if (!ids.containsAll(selected)) return null
         return visible.filter { it.documentId in selected }
+    }
+
+    /** Summarize only the exact currently visible selected objects.
+     * Unknown types and folder contents are excluded from the byte total.
+     * BigInteger preserves exact sums even for hostile maximum-size metadata. */
+    fun summarizeVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): SelectionSummary? {
+        val chosen = selectedVisible(visible,listing) ?: return null
+        var folders = 0
+        var files = 0
+        var unknownKind = 0
+        var unknownSizes = 0
+        var bytes = BigInteger.ZERO
+        for (entry in chosen) {
+            when {
+                entry.isDirectory -> folders++
+                StorageAnalysis.kindOf(entry) == null -> unknownKind++
+                else -> {
+                    files++
+                    val size = entry.sizeBytes
+                    if (size == null) unknownSizes++ else bytes = bytes.add(BigInteger.valueOf(size))
+                }
+            }
+        }
+        return SelectionSummary(chosen.size,folders,files,unknownKind,unknownSizes,bytes)
     }
 
     /** Only a single selected object that is still visible may enter the copy flow. */

@@ -262,4 +262,6 @@
     <string name="sort_size_asc">Boyut · küçükten büyüğe</string>
     <string name="sort_modified_asc">Değiştirilme · eskiden yeniye</string>
     <string name="filter_clear">Filtreleri temizle</string>
+    <string name="selection_details">%1$d dosya · %2$d klasör · %3$d bilinmeyen tür\nBilinen dosya boyutları: %4$s · %5$d boyutu bilinmeyen dosya · klasör içerikleri ve bilinmeyen türler hariç</string>
+    <string name="selection_summary_unavailable">Seçim artık yüklenen öğelerle eşleşmiyor</string>
 </resources>

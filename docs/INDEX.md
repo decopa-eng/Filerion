@@ -591,3 +591,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault alternative dependency route](project/VAULT-DEPENDENCY-ALTERNATIVES.md)
 - [Foundation 655 test evidence](quality/VAULT-BUILD-52232168977.json)
 - [Vault inventory Tink regression evidence](quality/VAULT-INVENTORY-INTEGRATION-52232168899.json)
+- [Explorer type filter Foundation evidence](quality/EXPLORER-BUILD-52232731439.json)
