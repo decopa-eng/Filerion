@@ -1,0 +1,71 @@
+{
+  "review_date": "2026-12-28",
+  "status": "partial_not_cleared",
+  "graph_run": 52221546696,
+  "root_license_sources": [
+    {
+      "repo": "tink-crypto/tink-java",
+      "commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
+      "path": "LICENSE",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "spdx": "Apache-2.0",
+      "retained_path": "docs/research/notices/vault/APACHE-2.0.txt"
+    },
+    {
+      "repo": "google/gson",
+      "commit": "686fad782d969d8f15c7581a5435a208b810caa7",
+      "path": "LICENSE",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "spdx": "Apache-2.0",
+      "retained_path": "docs/research/notices/vault/APACHE-2.0.txt"
+    },
+    {
+      "repo": "google/error-prone",
+      "commit": "d6539d63084b7f366a58bdcafbb889cf897b5297",
+      "path": "COPYING",
+      "git_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "spdx": "Apache-2.0",
+      "retained_path": "docs/research/notices/vault/APACHE-2.0.txt"
+    },
+    {
+      "repo": "protocolbuffers/protobuf",
+      "commit": "6e1998413a5bca7c058b85999667893f167434bc",
+      "path": "LICENSE",
+      "git_blob": "19b305b00060a774a9180fb916c14b49edb2008f",
+      "spdx": "BSD-3-Clause",
+      "retained_path": "docs/research/notices/vault/PROTOBUF-BSD-3-CLAUSE.txt"
+    }
+  ],
+  "exact_source_header_observation": {
+    "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+    "source_sha256": "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b",
+    "member": "javax/annotation/concurrent/GuardedBy.java",
+    "occurrences": 4,
+    "license": "CC-BY-2.5",
+    "header_sha256": "126a1126efb3c2ec7abe38fbb520ca6459525ac353bf0b259d78d759cc75b58e",
+    "attribution_lead": "docs/research/notices/vault/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt",
+    "legalcode": "https://creativecommons.org/licenses/by/2.5/legalcode",
+    "resolution": "additional attribution/license obligations; exact class inclusion and alternative runtime exclusion not yet established"
+  },
+  "embedded_dependency": {
+    "upstream_commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
+    "build_path": "BUILD.bazel",
+    "build_blob": "07f550d41674cd12fc38324cd48d7f80ac320582",
+    "module_path": "MODULE.bazel",
+    "module_blob": "37c19c893559c99d13c296a44169ebf96cfcd8c8",
+    "rule_path": "tools/gen_maven_jar_rules.bzl",
+    "rule_blob": "7b8bbd9c96ea8bf3e0cb538f9bd1d1cbd8d87721",
+    "shaded_package": "com.google.protobuf",
+    "pinned_version": "33.6",
+    "maven_version": "4.33.6",
+    "license": "BSD-3-Clause",
+    "binary_membership_pending": true
+  },
+  "androidx_release": "https://developer.android.com/jetpack/androidx/releases/annotation#1.8.2",
+  "androidx_exact_source_archive_verified": true,
+  "androidx_exact_release_commit_verified": false,
+  "jsr305_exact_upstream_tag_verified": false,
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "dependency_adoption": false
+}

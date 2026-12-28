@@ -66,3 +66,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-28: vault-streaming-fixture.yml public-main standard Ubuntu read-only ten-minute cap. Exact five observed JARs, local synthetic generated data only, bounded Java heap/time, no annotation processing or user data, no network endpoint beyond dependency fetch, no APK, upload or adoption.
 
 2026-12-28: vault-streaming-adapter.yml reviewed public-main read-only standard Ubuntu guard, twenty-minute cap. Five exact observed candidate JARs; isolated temporary Android Gradle compile and one synthetic JUnit class (three checks). No APK, install, release, upload or production dependency.
+
+2026-12-28: vault-notice-review.yml reviewed public-main read-only hosted Ubuntu, ten-minute cap, passive exact source/binary archives and embedded advisory only; no build, candidate execution, install or upload.
