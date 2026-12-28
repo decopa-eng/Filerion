@@ -17,10 +17,62 @@ ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
 EXPECTED_UNIT_TESTS = 725
 
+# Reject removal of either explicit transfer exclusion, including future
+# credential/device-protected domains. Build/lint and packaged manifest checks
+# complement this source policy guard; they are not an actual OS restore test.
+BACKUP_DOMAINS = {"root","file","database","sharedpref","external",
+                  "device_root","device_file","device_database","device_sharedpref"}
+
+def check_backup_policy(project):
+    main = project/"app/src/main"
+    app = ET.parse(main/"AndroidManifest.xml").getroot().find("application")
+    ns = "{http://schemas.android.com/apk/res/android}"
+    if app is None or any(app.get(ns+name)!=value for name,value in {
+            "allowBackup":"false", "fullBackupContent":"@xml/backup_rules",
+            "dataExtractionRules":"@xml/data_extraction_rules"}.items()) or app.get(ns+"backupAgent") is not None:
+        raise ValueError("Unexpected backup manifest policy")
+    def exclusions(node):
+        if node.attrib or len(node)!=len(BACKUP_DOMAINS) or any(
+                child.tag!="exclude" or set(child.attrib)!={"domain","path"} or
+                child.get("path")!="." or len(child) for child in node):
+            raise ValueError("Unexpected backup rule")
+        if {child.get("domain") for child in node}!=BACKUP_DOMAINS:
+            raise ValueError("Incomplete backup exclusions")
+    legacy = ET.parse(main/"res/xml/backup_rules.xml").getroot()
+    modern = ET.parse(main/"res/xml/data_extraction_rules.xml").getroot()
+    if legacy.tag!="full-backup-content" or modern.tag!="data-extraction-rules" or modern.attrib or [
+            child.tag for child in modern]!=["cloud-backup","device-transfer"]:
+        raise ValueError("Unexpected backup rule root or transfer modes")
+    exclusions(legacy)
+    for mode in modern:
+        exclusions(mode)
+    # Alternate resource qualifiers must not silently replace either policy.
+    for name in ("backup_rules.xml","data_extraction_rules.xml"):
+        if list((main/"res").glob("xml-*/"+name)):
+            raise ValueError("Unreviewed alternate backup rules")
+    print("FOUNDATION_BACKUP_SOURCE "+json.dumps({"allow_backup":False,
+        "legacy_excluded_domains":sorted(BACKUP_DOMAINS),"cloud_excluded_domains":sorted(BACKUP_DOMAINS),
+        "device_transfer_excluded_domains":sorted(BACKUP_DOMAINS),"cross_platform_opt_in":False,
+        "device_restore":"not_run"}),flush=True)
+
+def check_packaged_backup(sdk,apk):
+    xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",
+        str(apk),"AndroidManifest.xml"],text=True,timeout=30)
+    if not re.search(r'android:allowBackup(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
+        raise ValueError("Packaged allowBackup is not false")
+    for name in ("fullBackupContent","dataExtractionRules"):
+        if not re.search(r'android:'+name+r'(?:\([^)]*\))?=@0x[0-9a-fA-F]+\b',xmltree):
+            raise ValueError("Packaged backup rules missing: "+name)
+    if re.search(r'android:backupAgent(?:\([^)]*\))?=',xmltree):
+        raise ValueError("Unexpected packaged backup agent")
+    print("FOUNDATION_BACKUP_MANIFEST "+json.dumps({"allow_backup":False,
+        "rule_references_present":True,"device_restore":"not_run"}),flush=True)
+
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
             os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
+    check_backup_policy(ROOT)
     profile = json.loads((ROOT/"docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p = profile["candidate_profiles"][0]
     if (p["id"], p["gradle"], p["agp"], p["kotlin"]) != ("TC-A","9.5.1","9.3.1","2.4.20"):
@@ -98,6 +150,7 @@ def main():
         badging=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","badging",str(apk)],text=True,timeout=30)
         if "package: name='com.decopa.filerion'" not in badging or "sdkVersion:'29'" not in badging or any(line.startswith("uses-permission") for line in badging.splitlines()):
             raise ValueError("Unexpected APK identity or permissions")
+        check_packaged_backup(sdk,apk)
         subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
@@ -139,6 +192,7 @@ def main():
         connect=[part for part in blocks if '="com.decopa.filerion.ConnectActivity"' in part]
         if len(connect)!=1 or not re.search(r'android:exported(?:\([^)]*\))?=\(type 0x12\)0x0\b',connect[0]):
             raise ValueError("Connect candidate activity export setting")
+        check_packaged_backup(sdk,apk)
         subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
