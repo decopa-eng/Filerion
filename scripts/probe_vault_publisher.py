@@ -2,6 +2,8 @@
 """Verify exact candidate JAR and source signatures against scoped public keys.
 No keyserver lookup, trust-on-first-use, candidate execution, or adoption."""
 import json
+import base64
+import hashlib
 import os
 import re
 import subprocess
@@ -70,6 +72,67 @@ def verify(home,sig,artifact,signer,primary):
             "historical_observation_only":bool(scoped and not accepted)}
 
 
+def primary_packet_fingerprint(raw):
+    # OpenPGP v4 public-key packet fingerprint (SHA-1 mandated by its
+    # identifier format, not a permitted artifact signature digest).
+    # This is a diagnostic identifier, not a certification check.
+    text=raw.decode("ascii")
+    lines=text.splitlines()
+    if not lines or lines[0]!="-----BEGIN PGP PUBLIC KEY BLOCK-----":
+        raise ValueError("Public armor header")
+    start=lines.index("")+1
+    body=[]
+    for line in lines[start:]:
+        if line.startswith("=") or line.startswith("-----END "):
+            break
+        body.append(line)
+    packet=base64.b64decode("".join(body),validate=True)
+    if len(packet)<4 or packet[0]!=0x99:
+        raise ValueError("Unexpected public packet header")
+    size=int.from_bytes(packet[1:3],"big")
+    if size<6 or len(packet)<3+size or packet[3]!=4:
+        raise ValueError("Unexpected v4 public packet")
+    return hashlib.sha1(packet[:3+size]).hexdigest().upper()
+
+
+def inspect_key(home,key,primary,signer):
+    # --show-keys inspects the supplied file rather than selecting a key
+    # by a fingerprint from an imported keyring. In particular it records
+    # the primary and subkey identities even if import rejects certifications.
+    shown=gpg(home,["--with-colons","--fingerprint","--fingerprint",
+                    "--show-keys",str(key)])
+    def parse(output):
+        result=[]
+        kind=None
+        for line in output.splitlines():
+            fields=line.split(":")
+            if fields[0] in ("pub","sub"):
+                kind=fields[0]
+            elif fields[0]=="fpr" and len(fields)>9 and kind:
+                if FPR.fullmatch(fields[9]):
+                    result.append({"kind":kind,"fingerprint":fields[9]})
+                kind=None
+        return result
+    before=parse(shown.stdout)
+    imported=gpg(home,["--import",str(key)])
+    listed=gpg(home,["--with-colons","--fingerprint","--fingerprint","--list-keys"])
+    after=parse(listed.stdout)
+    def scoped(keys):
+        return ([x["fingerprint"] for x in keys if x["kind"]=="pub"]==[primary]
+                and signer in [x["fingerprint"] for x in keys])
+    diagnostics={"packet_fingerprint":primary_packet_fingerprint(key.read_bytes()),
+                 "show_exit":shown.returncode,"shown_fingerprints":before,
+                 "import_exit":imported.returncode,
+                 "import_status":[x.split()[1] for x in imported.stdout.splitlines()
+                                  if x.startswith("[GNUPG:] ") and len(x.split())>1],
+                 "list_exit":listed.returncode,"imported_fingerprints":after,
+                 "show_stderr":shown.stderr[-1200:],"import_stderr":imported.stderr[-1200:],
+                 "list_stderr":listed.stderr[-1200:]}
+    ok=(diagnostics["packet_fingerprint"]==primary and shown.returncode==0 and
+        imported.returncode==0 and listed.returncode==0 and scoped(before) and scoped(after))
+    return ok,diagnostics
+
+
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"),os.environ.get("GITHUB_REF"),os.environ.get("RUNNER_ENVIRONMENT"))!=(
         "decopa-eng/Filerion","refs/heads/main","github-hosted"):
@@ -83,37 +146,38 @@ def main():
         {r["coordinate"] for r in graph["records"]}!=EXPECTED):
         raise ValueError("Evidence mismatch")
     previous={r["coordinate"]:r for r in prior["records"]}
-    deadline=time.monotonic()+430
+    previous_run=json.loads((ROOT/"docs/quality/VAULT-PUBLISHER-52230953851.json").read_text())
+    if previous_run["run_id"]!=52230953851 or previous_run["verified_binary_and_source_pairs"]!=0:
+        raise ValueError("Previous publisher observation")
+    old={x["coordinate"]:x for x in previous_run["artifacts"]}
+    if set(old)!=EXPECTED:
+        raise ValueError("Previous publisher inventory")
+    deadline=time.monotonic()+300
     results=[]
     with tempfile.TemporaryDirectory(prefix="filerion-vault-publisher-") as tmp:
         work=Path(tmp)
         for i,row in enumerate(graph["records"]):
             coordinate=row["coordinate"]
-            if coordinate not in SCOPES and coordinate!=AX:
-                results.append({"coordinate":coordinate,"status":"not_attempted_no_full_issuer_fingerprint"})
+            if coordinate not in SCOPES:
+                # Preserve the strict rejected AndroidX historical signatures
+                # and unresolved JSR305 without redundant retrieval.
+                results.append(old[coordinate])
                 continue
             signer,name=SCOPES.get(coordinate,(AX_SIGNER,"androidx"))
             primary=AX_PRIMARY if coordinate==AX else signer
             if previous[coordinate]["detached_signature"]["issuer_fingerprints"]!=[signer]:
                 raise ValueError("Issuer evidence drift")
             home=work/("gnupg-"+name);home.mkdir(mode=0o700)
+            diagnostics=None
             try:
                 key=work/(name+".asc")
-                if coordinate==AX:
-                    raw=read_google_key(key)
-                else:
-                    raw=(ROOT/"docs/research/vault-publisher-keys"/(name+".asc")).read_bytes()
-                    if not 0<len(raw)<=65536:
-                        raise ValueError("Public key bound")
-                    key.write_bytes(raw)
-                imported=gpg(home,["--import",str(key)])
-                if imported.returncode:
-                    raise ValueError("Public key import failed")
-                listed=gpg(home,["--with-colons","--list-keys",primary])
-                fingerprints=[x.split(":")[9] for x in listed.stdout.splitlines()
-                              if x.startswith("fpr:") and len(x.split(":"))>9]
-                if listed.returncode or not fingerprints or fingerprints[0]!=primary or signer not in fingerprints:
-                    raise ValueError("Public key fingerprint mismatch")
+                raw=(ROOT/"docs/research/vault-publisher-keys"/(name+".asc")).read_bytes()
+                if not 0<len(raw)<=65536:
+                    raise ValueError("Public key bound")
+                key.write_bytes(raw)
+                ok,diagnostics=inspect_key(home,key,primary,signer)
+                if not ok:
+                    raise ValueError("Public key certification/import/listing not accepted")
                 observations=[]
                 for suffix,expected_hash,expected_size in [
                     (".jar",row["sha256"],row["bytes"]),
@@ -135,15 +199,16 @@ def main():
                         "signature_sha256":sha(signed),**verify(home,sig,artifact,signer,primary)})
                 item={"coordinate":coordinate,"status":"observed","key_sha256":sha(raw),
                       "signer":signer,"primary":primary,"observations":observations,
+                      "key_diagnostics":diagnostics,
                       "both_signatures_verified":len(observations)==2 and all(x.get("signature_verified") for x in observations)}
             except (ValueError,subprocess.TimeoutExpired) as exc:
                 item={"coordinate":coordinate,"status":"unavailable_or_rejected","reason":str(exc)[:200],
-                      "both_signatures_verified":False}
+                      "key_diagnostics":diagnostics,"both_signatures_verified":False}
             results.append(item)
             print("VAULT_PUBLISHER_ARTIFACT "+json.dumps(item),flush=True)
     print("VAULT_PUBLISHER_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"artifacts":results,
         "verified_binary_and_source_pairs":sum(x.get("both_signatures_verified",False) for x in results),
-        "full_closure":False,"license_clearance":False,"dependency_adoption":False,
+        "reused_publisher_run":52230953851,"full_closure":False,"license_clearance":False,"dependency_adoption":False,
         "candidate_executed":False}),flush=True)
 
 

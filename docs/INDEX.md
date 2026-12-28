@@ -585,3 +585,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Scoped Vault publisher trust evidence](quality/VAULT-PUBLISHER-TRUST-LEADS.json)
 - [Vault creation Foundation evidence](quality/VAULT-BUILD-52229940607.json)
 - [Vault actual Tink append integration evidence](quality/VAULT-APPEND-INTEGRATION-52230433384.json)
+- [Vault authenticated append Foundation evidence](quality/VAULT-BUILD-52230433415.json)
+- [Vault publisher signature observation](quality/VAULT-PUBLISHER-52230953851.json)
