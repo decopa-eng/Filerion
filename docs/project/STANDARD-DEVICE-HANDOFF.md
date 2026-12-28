@@ -122,3 +122,5 @@ TST-378 candidate: open explicit scoped SRT preview on synthetic UTF-8 fixture; 
 TST-378 follow-up candidate: choose explicit Windows-1254 with synthetic Turkish legacy SRT, compare displayed text/encoding label, wrong UTF-8 selection and UTF-8 BOM conflict reject, prefix disclosure unchanged. No automatic fallback, actual device not_run.
 
 Candidate WP11-D properties: on small screen and large font inspect long metadata, scroll to every admitted action, verify stale dialog or revoked scope cannot start work. SRT missing separator fails, numeric dialogue remains literal; actual device not_run.
+
+TST-339 candidate: verify explicitly assigned complete set, then use merge/save on matching result without reassigning; mismatch cannot merge from result, revocation/navigation/stale dialog prevents launch, changed source must fail normal reread. Generic suggested merged.bin; actual target remains user-selected. Actual device not_run.
