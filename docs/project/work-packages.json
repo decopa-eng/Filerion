@@ -1,5 +1,5 @@
 {
-  "revision": 14,
+  "revision": 15,
   "packages": [
     {
       "id": "WP-00",
@@ -129,11 +129,12 @@
       "id": "WP-09",
       "title": "Cloud & Sync",
       "exit": "Provider semantics, OAuth, conflict/deletion protections and restore",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-07",
         "WP-08"
-      ]
+      ],
+      "start_record": "docs/project/SYNC-EXECUTION.md"
     },
     {
       "id": "WP-10",
