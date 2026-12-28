@@ -4,23 +4,33 @@ import java.io.IOException
 import java.io.InputStream
 
 /** Explicit local SubRip subset. Preview only: no playback, active markup, track
- * discovery, external fetch, legacy encoding guessing or content persistence. */
+ * discovery, external fetch, encoding guessing or content persistence. */
 internal object SubtitlePreview {
     const val MAX_CUES = 256
     private val mimes = setOf("application/x-subrip","text/srt","text/plain","application/octet-stream")
-    data class Observation(val cues: Int, val text: String, val prefixOnly: Boolean)
+    enum class Encoding { UTF8, WINDOWS1254 }
+    data class Observation(val cues: Int, val text: String, val prefixOnly: Boolean,
+                           val encoding: Encoding)
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.displayName.endsWith(".srt",ignoreCase=true) && entry.mimeType in mimes &&
             FileChecksum.eligible(entry,listing) && entry.sizeBytes != 0L
 
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
-                     open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation {
+                     open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation =
+        readWithEncoding(entry,listing,observedSize,Encoding.UTF8,open,cancelled)
+
+    fun readWithEncoding(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
+                         encoding: Encoding, open: () -> InputStream,
+                         cancelled: () -> Boolean = { false }): Observation {
         if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
             (observedSize != null && observedSize !in 1L..FileChecksum.MAX_BYTES))
             throw IOException("Unsupported subtitle request")
-        val preview = PlainTextPreview.readObserved(open,observedSize,cancelled)
-        return parse(preview,cancelled)
+        val preview = when (encoding) {
+            Encoding.UTF8 -> PlainTextPreview.readObserved(open,observedSize,cancelled)
+            Encoding.WINDOWS1254 -> PlainTextPreview.readWindows1254Observed(open,observedSize,cancelled)
+        }
+        return parse(preview,encoding,cancelled)
     }
 
     private fun time(text: String, offset: Int): Long {
@@ -42,17 +52,30 @@ internal object SubtitlePreview {
         return ((hours*60L+minutes)*60+seconds)*1000+number(9,3)
     }
 
-    private fun parse(preview: TextPreview, cancelled: () -> Boolean): Observation {
+    private fun parse(preview: TextPreview, encoding: Encoding, cancelled: () -> Boolean): Observation {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
         check()
-        val normalized = preview.text.replace("\r\n","\n").replace('\r','\n')
-        // A clipped cue is never displayed as a complete cue.
+        // Drop a trailing CR on a clipped prefix: it may be half of CRLF.
+        val observed = if (preview.truncated && preview.text.endsWith('\r'))
+            preview.text.dropLast(1) else preview.text
+        val normalized = observed.replace("\r\n","\n").replace('\r','\n')
+        // Only a fully terminated blank line proves the preceding cue is
+        // complete. A clipped line that merely starts with whitespace is not
+        // a separator. Match the parser's whitespace-only separator rule.
         val input = if (preview.truncated) {
-            val end = normalized.lastIndexOf("\n\n")
-            if (end < 0) throw IOException("No complete subtitle cue in prefix")
-            normalized.substring(0,end)
+            var lineStart = 0
+            var boundary = -1
+            for (i in normalized.indices) {
+                if (normalized[i] == '\n') {
+                    if ((lineStart until i).all { normalized[it].isWhitespace() })
+                        boundary = lineStart
+                    lineStart = i+1
+                }
+            }
+            if (boundary <= 0) throw IOException("No complete subtitle cue in prefix")
+            normalized.substring(0,boundary)
         } else normalized
         val lines = input.split('\n')
         val output = StringBuilder(input.length)
@@ -63,7 +86,7 @@ internal object SubtitlePreview {
         blanks()
         while (cursor < lines.size) {
             check()
-            if (count == MAX_CUES) return Observation(count,output.toString(),true)
+            if (count == MAX_CUES) return Observation(count,output.toString(),true,encoding)
             val index = lines[cursor++]
             if (index != (count+1).toString() || cursor >= lines.size)
                 throw IOException("Unsupported subtitle sequence")
@@ -85,6 +108,6 @@ internal object SubtitlePreview {
         }
         check()
         if (count == 0) throw IOException("No subtitle cues")
-        return Observation(count,output.toString(),preview.truncated)
+        return Observation(count,output.toString(),preview.truncated,encoding)
     }
 }

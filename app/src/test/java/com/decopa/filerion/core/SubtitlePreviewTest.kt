@@ -20,7 +20,27 @@ class SubtitlePreviewTest {
         val value = "\uFEFF"+cue.replace("\n","\r\n")+"\r\n\r\n2\r\n00:00:02,000 --> 00:00:04,000\r\nhttps://example.invalid\r\n"
         val result = read(value,value.toByteArray().size.toLong())
         assertEquals(2,result.cues)
+        assertEquals(SubtitlePreview.Encoding.UTF8,result.encoding)
         assertFalse(result.prefixOnly)
+        val legacyText = "1\n00:00:01,000 --> 00:00:02,500\nTürkçe: ğüşİıöç <b>metin</b>"
+        val legacyBytes = legacyText.toByteArray(java.nio.charset.Charset.forName("windows-1254"))
+        fun legacy(bytes: ByteArray, size: Long? = bytes.size.toLong()) =
+            SubtitlePreview.readWithEncoding(row,listing,size,SubtitlePreview.Encoding.WINDOWS1254,
+                { ByteArrayInputStream(bytes) })
+        val legacyResult = legacy(legacyBytes)
+        assertEquals(SubtitlePreview.Encoding.WINDOWS1254,legacyResult.encoding)
+        assertEquals(legacyText,legacyResult.text)
+        assertFalse(legacyResult.prefixOnly)
+        rejects { SubtitlePreview.readObserved(row,listing,legacyBytes.size.toLong(),
+            { ByteArrayInputStream(legacyBytes) }) }
+        rejects { legacy(("\uFEFF"+cue).toByteArray()) }
+        rejects { legacy(legacyBytes+byteArrayOf(0)) }
+        rejects { legacy(legacyBytes,legacyBytes.size.toLong()+1) }
+        val legacyPrefix = legacy((legacyText+"\n\n2\n00:00:03,000 --> 00:00:04,000\n"+
+            "ş".repeat(PlainTextPreview.MAX_CHARS)).toByteArray(java.nio.charset.Charset.forName("windows-1254")))
+        assertEquals(1,legacyPrefix.cues)
+        assertEquals(legacyText,legacyPrefix.text)
+        assertTrue(legacyPrefix.prefixOnly)
         assertTrue(result.text.contains("Türkçe <b>metin</b>"))
         assertTrue(result.text.contains("https://example.invalid"))
         assertFalse(result.text.contains('\r'))
@@ -52,6 +72,14 @@ class SubtitlePreviewTest {
         assertEquals(1,prefix.cues)
         assertTrue(prefix.prefixOnly)
         assertEquals(cue,prefix.text)
+        val spaced = read(cue+"\n \t\n2\n00:00:03,000 --> 00:00:04,000\n"+
+            "x".repeat(PlainTextPreview.MAX_CHARS))
+        assertEquals(cue,spaced.text)
+        assertTrue(spaced.prefixOnly)
+        // A truncated CR at the cap cannot establish a complete blank line.
+        val head = "1\n00:00:01,000 --> 00:00:02,500\n"
+        val edge = head+"x".repeat(PlainTextPreview.MAX_CHARS-head.length-2)+"\n\r"
+        rejects { read(edge+"\n2\n00:00:03,000 --> 00:00:04,000\ny") }
         rejects { read("x".repeat(PlainTextPreview.MAX_CHARS+1)) }
         val many = (1..300).joinToString("\n\n") { "$it\n00:00:00,000 --> 00:00:01,000\nx" }
         val bounded = read(many)

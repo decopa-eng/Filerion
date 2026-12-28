@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 147,
+  "unmatched_count": 146,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -148,7 +148,6 @@
         "TST-374",
         "TST-376",
         "TST-377",
-        "TST-378",
         "TST-380",
         "TST-381",
         "TST-382",
@@ -409,7 +408,9 @@
     "ids": [
       "TST-378"
     ],
-    "scope": "Integrated bounded UTF-8 SRT read-only development source; 772 exact CI pending; no product status promotion.",
-    "remaining": "Exact changed-source CI, legacy encoding, media synchronization/track selection and actual UI/provider."
+    "scope": "Exact UTF-8 SRT source passed 772/772; narrow partial host evidence linked.",
+    "remaining": "Changed-source CI, actual UI/provider/charset behavior and media synchronization/track selection; all product statuses unchanged.",
+    "follow_up": "Explicit Windows-1254 and fully terminated blank-line prefix refinement integrated; 772 expected, exact CI pending.",
+    "evidence": "docs/quality/SUBTITLE-UTF8-BUILD-52379789907.json"
   }
 }

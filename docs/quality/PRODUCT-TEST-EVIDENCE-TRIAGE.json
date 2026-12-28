@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 215,
+    "direct_partial_host": 216,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 147,
+    "unmatched_direct_evidence": 146,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2549,6 +2549,22 @@
       "host_run": 52376408694,
       "host_evidence": "docs/quality/SPLIT-MERGE-SELECTION-PROGRESS-BUILD-52376408694.json",
       "method_index": "docs/quality/JUNIT-METHODS-52376408694.json"
+    },
+    {
+      "key": "subtitle_utf8_preview_exact",
+      "name": "SubtitlePreviewTest",
+      "blob_sha": "e3b5a66bea2ea35ea7c1a1f6cbe5cd201f26d9e2",
+      "methods": [
+        "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+        "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+      ],
+      "covered": "Explicit scoped UTF-8 SRT row admission, exact length/close/cancel, BOM, Turkish text and literal markup/URL, timing and malformed syntax, bounded complete cue prefix.",
+      "gap": "Actual provider/UI, legacy encoding, track selection, media synchronization and physical acceptance not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SubtitlePreviewTest.kt",
+      "app_source": "ae6edaaff27b87b9c5fe63ab9bc35e4c55bf580c",
+      "host_run": 52379789907,
+      "host_evidence": "docs/quality/SUBTITLE-UTF8-BUILD-52379789907.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52379789907.json"
     }
   ],
   "rows": [
@@ -13845,11 +13861,27 @@
         "FLR-29"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "subtitle_utf8_preview_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact UTF-8 evidence; obtain changed-source Windows-1254/boundary CI, actual Android UI and media track/encoding/sync acceptance.",
+      "host_method_refs": [
+        {
+          "group": "subtitle_utf8_preview_exact",
+          "methods": [
+            "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+            "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+          ],
+          "registry_steps": [
+            "Select tracks and subtitle; test encoding and timing; inspect render and network."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, legacy encoding, track selection, media synchronization and physical acceptance not qualified."
+        }
+      ]
     },
     {
       "id": "TST-379",
@@ -17074,6 +17106,25 @@
       "note": "770/770 exact selection/progress extended methods linked to TST-339 only; separate canonical tool-input evidence harness integrated, unchanged application tests expected.",
       "method_index": "docs/quality/JUNIT-METHODS-52376408694.json",
       "rows_with_method_subsets": 220,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "ae6edaaff27b87b9c5fe63ab9bc35e4c55bf580c",
+      "previous_counts": {
+        "direct_partial_host": 215,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 147,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "subtitle_utf8_preview_exact"
+      ],
+      "note": "772/772 exact UTF-8 SRT preview linked to TST-378 partial host only; explicit legacy and boundary candidate integrated.",
+      "method_index": "docs/quality/JUNIT-METHODS-52379789907.json",
+      "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }
   ]
