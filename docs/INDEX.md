@@ -750,3 +750,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Exact runtime POM/source evidence](quality/RUNTIME-LICENSE-SOURCES-52408343297.json) — two historical binary identities, two original POMs, two source archives, two pinned Kotlin source matches; no clearance.
 
 - [Annotations attribution and Kotlin scan failure](quality/RUNTIME-ATTRIBUTION-PARTIAL-52409640340.json) — exact partial evidence; Kotlin-only correction required.
+
+- [Successful Kotlin attribution retry](quality/RUNTIME-ATTRIBUTION-KOTLIN-52410532458.json) — exact bounded source evidence.
+- [Draft third-party notices](quality/runtime-license-preparation/DRAFT-THIRD-PARTY-NOTICES.md) — 19 observed lines, three original license texts and four source-level origin leads; no distribution clearance.

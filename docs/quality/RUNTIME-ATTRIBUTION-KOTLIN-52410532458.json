@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-29",
+  "commit": "e8b406d674fdabc6a5f9e365193913cf12edb23d",
+  "run_id": 52410532458,
+  "job_id": 162121184115,
+  "conclusion": "success",
+  "planning_run": 52410532408,
+  "planning_conclusion": "success",
+  "record": {
+    "commit": "e8b406d674fdabc6a5f9e365193913cf12edb23d",
+    "run_id": "52410532458",
+    "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+    "source_sha256": "9a2ce1266925b3cb0ff361392b91c3e288d3e78ca0961bb39e33e27aa6d1749a",
+    "source_bytes": 767009,
+    "prior_run": 52408343297,
+    "inventory": {
+      "source_files": 416,
+      "uncompressed_bytes_read": 3086878,
+      "empty_source_entries": 0,
+      "prefix_only_entries": 10,
+      "incomplete_headers": 0,
+      "marker_files_in_inspected_bytes": 4,
+      "marker_examples_truncated": false,
+      "scope": "leading comments and markers in first 64 KiB per source entry",
+      "files_without_selected_leading_lines": 3,
+      "attribution_lines": [
+        {
+          "line": "Copyright (c) 2007-present, Stephen Colebourne & Michael Nascimento Santos",
+          "file_count": 1,
+          "example_entry": "commonMain/kotlin/time/Instant.kt"
+        },
+        {
+          "line": "Copyright 2007 Google Inc.",
+          "file_count": 2,
+          "example_entry": "commonMain/kotlin/collections/AbstractList.kt"
+        },
+        {
+          "line": "Copyright 2010-2015 JetBrains s.r.o.",
+          "file_count": 2,
+          "example_entry": "jvmMain/kotlin/reflect/KDeclarationContainer.kt"
+        },
+        {
+          "line": "Copyright 2010-2016 JetBrains s.r.o.",
+          "file_count": 1,
+          "example_entry": "jvmMain/kotlin/reflect/KVisibility.kt"
+        },
+        {
+          "line": "Copyright 2010-2017 JetBrains s.r.o.",
+          "file_count": 3,
+          "example_entry": "jvmMain/jdk8/kotlin/collections/Collections.kt"
+        },
+        {
+          "line": "Copyright 2010-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license",
+          "file_count": 1,
+          "example_entry": "commonMain/kotlin/experimental/ExperimentalNativeApi.kt"
+        },
+        {
+          "line": "Copyright 2010-2018 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 133,
+          "example_entry": "commonMain/kotlin/SequencesH.kt"
+        },
+        {
+          "line": "Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 19,
+          "example_entry": "commonMain/kotlin/collections/UArraySorting.kt"
+        },
+        {
+          "line": "Copyright 2010-2020 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 46,
+          "example_entry": "commonMain/kotlin/Comparator.kt"
+        },
+        {
+          "line": "Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 26,
+          "example_entry": "commonMain/kotlin/CharCode.kt"
+        },
+        {
+          "line": "Copyright 2010-2022 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 25,
+          "example_entry": "commonMain/kotlin/AutoCloseable.kt"
+        },
+        {
+          "line": "Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 22,
+          "example_entry": "commonMain/generated/_OneToManyTitlecaseMappings.kt"
+        },
+        {
+          "line": "Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 77,
+          "example_entry": "commonMain/kotlin/Annotation.kt"
+        },
+        {
+          "line": "Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 30,
+          "example_entry": "commonMain/kotlin/Collections.kt"
+        },
+        {
+          "line": "Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.",
+          "file_count": 28,
+          "example_entry": "commonMain/generated/_Arrays.kt"
+        }
+      ],
+      "additional_marker_leads": [
+        {
+          "entry": "commonMain/kotlin/collections/AbstractList.kt",
+          "markers": [
+            "gwt"
+          ]
+        },
+        {
+          "entry": "commonMain/kotlin/collections/AbstractMap.kt",
+          "markers": [
+            "gwt"
+          ]
+        },
+        {
+          "entry": "commonMain/kotlin/time/Instant.kt",
+          "markers": [
+            "threeten",
+            "colebourne"
+          ]
+        },
+        {
+          "entry": "jvmMain/kotlin/util/UnsignedJVM.kt",
+          "markers": [
+            "guava"
+          ]
+        }
+      ],
+      "complete_license_audit": false
+    },
+    "publisher_trust_verified": false,
+    "license_clearance": false,
+    "release": "not_run"
+  },
+  "scope": {
+    "source_archives": 1,
+    "binary_downloads": 0,
+    "pom_downloads": 0,
+    "reused_annotations_run": 52409640340,
+    "build": "not_run",
+    "artifact_execution": "not_run",
+    "artifacts_retained": false,
+    "release": "not_run"
+  },
+  "annotations_partial_evidence": "docs/quality/RUNTIME-ATTRIBUTION-PARTIAL-52409640340.json",
+  "combined_summary": {
+    "source_files": 432,
+    "distinct_attribution_lines": 19,
+    "kotlin_prefix_only_entries": 10,
+    "kotlin_files_without_selected_leading_lines": 3,
+    "group_counts_may_overlap": true,
+    "complete_license_audit": false
+  },
+  "artifacts_retained": false,
+  "assessment": "Kotlin-only bounded retry succeeded; original Annotations record reused from failed overall workflow. Header observations, not full license audit or proof of binary/APK inclusion."
+}

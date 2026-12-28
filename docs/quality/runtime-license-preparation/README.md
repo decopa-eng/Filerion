@@ -41,7 +41,7 @@ A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime
 
 [Exact passive CI evidence](../RUNTIME-LICENSE-SOURCES-52408343297.json) resolves the previous direct POM/source retrieval blocker. Both downloaded JARs match historical fingerprints and both POMs declare Apache 2.0. Source archive fingerprints are recorded. The Kotlin MathJVM.kt and UnsignedJVM.kt entries match their exact upstream source blobs; collections/time classes and both facades occur in the observed JAR. Annotations has 16 selected Java sources with Apache and copyright header leads. These observations strengthen the draft source attribution, but do not establish full source audit, independent publisher verification, build equivalence, or exact APK inclusion. The additional Kotlin source-level license leads remain applicable review items despite the POM declaration. No distribution or app license decision. No Android build repeated.
 
-The existing passive workflow now targets the narrower [pinned-source attribution probe](../../../scripts/probe_runtime_attribution.py). Its observations are pending CI; no binary or POM re-download is required.
+The existing passive workflow targets the narrower [pinned-source attribution probe](../../../scripts/probe_runtime_attribution.py). The Kotlin-only corrected retry succeeded; no binary or POM re-download was required.
 
 ## Annotations 13.0 source attribution (observed partial run)
 
@@ -52,4 +52,8 @@ The exact source archive yielded the following distinct leading copyright lines,
 - Copyright 2000-2013 JetBrains s.r.o. (2 files)
 - Copyright 2006 Sascha Weinreuter (6 files)
 
-Kotlin-only bounded prefix retry pending. No release or license clearance.
+Kotlin-only bounded prefix retry succeeded: [exact evidence](../RUNTIME-ATTRIBUTION-KOTLIN-52410532458.json). All observed lines and the four pinned upstream origins are consolidated in the [draft third-party notices](DRAFT-THIRD-PARTY-NOTICES.md). This is not release or license clearance.
+
+## Bounded attribution completion
+
+Across both exact archives, 432 Java/Kotlin entries were inspected and 19 distinct copyright lines observed. Kotlin had 10 prefix-only entries and 3 without selected leading lines. Counts of files per copyright line can overlap. The three prepared license texts were rechecked against their upstream Git blob IDs. Further repeated scans are not needed for this draft; full applicability, notice completeness and authorized delivery remain open.
