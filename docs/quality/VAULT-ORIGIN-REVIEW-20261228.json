@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "status": "partial_not_cleared",
+  "androidx": {
+    "release": "https://developer.android.com/jetpack/androidx/releases/annotation#1.8.2",
+    "release_date": "2024-08-07",
+    "release_range": "https://android.googlesource.com/platform/frameworks/support/+log/1c31837541924de174f7b1b14106bc9bc29a0080..5a50de555336ab8cf837fd0ddd32febb2cc85f74/annotation",
+    "release_end_commit": "5a50de555336ab8cf837fd0ddd32febb2cc85f74",
+    "mirror": "https://github.com/androidx/androidx",
+    "license_path": "LICENSE.txt",
+    "license_blob": "e454a52586f29b8ce8a6799163eac1f875e9ac01",
+    "license_text_path": "docs/research/ANDROIDX-ANNOTATION-1.8.2-LICENSE-LEAD.txt",
+    "source_archive_to_commit_exact_match": "not_run"
+  },
+  "jsr305": {
+    "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+    "prior_version": "3.0.1",
+    "prior_commit": "5fc13043eaf606570bc3723affc8e02e8df50410",
+    "prior_license_path": "findbugs/licenses/LICENSE-jsr305.txt",
+    "prior_license_blob": "29fae787373c932c554ba36a247ae35b235ad7d6",
+    "prior_license_text_path": "docs/research/JSR305-3.0.1-BSD-LICENSE-LEAD.txt",
+    "discussion": "https://github.com/findbugsproject/findbugs/issues/128",
+    "observation": "Earlier FindBugs distribution identifies reference implementation as New BSD; exact 3.0.2 Maven POM claims Apache-2.0 and four exact source headers CC-BY-2.5. Not an exact 3.0.2 license resolution.",
+    "diagnostic_r8": "zero defined JSR305 classes in prior diagnostic DEX; no final distribution exclusion claim"
+  },
+  "tink": {
+    "commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
+    "config_path": "src/main/java/com/google/crypto/tink/streamingaead/StreamingAeadConfig2026.java",
+    "config_blob": "981372b69300dfdbeddbac03cded8510388a1de2",
+    "legacy_config_blob": "03fbff1aefd1e9a360278bfb2b754c018b045839",
+    "keyset_api": "getPrimitive(Configuration, Class)",
+    "decision": "Use explicit configuration; same key material, parameters and AAD; legacy cross-read required; do not use restricted low-level single-key API."
+  },
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "dependency_adoption": false
+}

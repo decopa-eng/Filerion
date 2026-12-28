@@ -3,18 +3,18 @@ package com.decopa.filerion.core
 import com.google.crypto.tink.AccessesPartialKey
 import com.google.crypto.tink.InsecureSecretKeyAccess
 import com.google.crypto.tink.KeysetHandle
-import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.StreamingAead
 import com.google.crypto.tink.streamingaead.AesGcmHkdfStreamingKey
 import com.google.crypto.tink.streamingaead.AesGcmHkdfStreamingParameters
-import com.google.crypto.tink.streamingaead.StreamingAeadConfig
+import com.google.crypto.tink.streamingaead.StreamingAeadConfig2026
 import com.google.crypto.tink.util.SecretBytes
 import java.io.InputStream
 import java.io.OutputStream
 
 /** Isolated candidate, not a production dependency or admitted storage format.
  * Import only an already authorized random 32-byte vault data key. No key
- * persistence, password input, fallback, or claim of provider memory erasure. */
+ * persistence, password input, fallback, or claim of provider memory erasure.
+ * Use the explicit release-scoped configuration, not the mutable global registry. */
 internal class TinkVaultObjectCipherCandidate private constructor(
     private val primitive: StreamingAead
 ) : VaultObjectCipher {
@@ -32,7 +32,6 @@ internal class TinkVaultObjectCipherCandidate private constructor(
             require(dataKey.size == 32)
             val owned = dataKey.copyOf()
             try {
-                StreamingAeadConfig.register()
                 val parameters = AesGcmHkdfStreamingParameters.builder()
                     .setKeySizeBytes(32)
                     .setDerivedAesGcmKeySizeBytes(16)
@@ -45,7 +44,7 @@ internal class TinkVaultObjectCipherCandidate private constructor(
                     .addEntry(KeysetHandle.importKey(key).withRandomId().makePrimary())
                     .build()
                 return TinkVaultObjectCipherCandidate(
-                    handle.getPrimitive(RegistryConfiguration.get(), StreamingAead::class.java))
+                    handle.getPrimitive(StreamingAeadConfig2026.get(), StreamingAead::class.java))
             } finally { owned.fill(0) }
         }
     }

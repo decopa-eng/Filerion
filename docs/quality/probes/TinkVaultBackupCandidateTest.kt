@@ -1,5 +1,15 @@
 package com.decopa.filerion.core
 
+import com.google.crypto.tink.AccessesPartialKey
+import com.google.crypto.tink.InsecureSecretKeyAccess
+import com.google.crypto.tink.KeysetHandle
+import com.google.crypto.tink.RegistryConfiguration
+import com.google.crypto.tink.StreamingAead
+import com.google.crypto.tink.streamingaead.AesGcmHkdfStreamingKey
+import com.google.crypto.tink.streamingaead.AesGcmHkdfStreamingParameters
+import com.google.crypto.tink.streamingaead.StreamingAeadConfig
+import com.google.crypto.tink.util.SecretBytes
+import java.io.ByteArrayOutputStream
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -143,5 +153,41 @@ class TinkVaultBackupCandidateTest {
             reject("trailing",original+byteArrayOf(0))
             assertArrayEquals(original,Files.readAllBytes(backup.file))
         }
+    }
+
+    /** Compatibility with the previous candidate, not a production format
+     * admission. Keep legacy registration confined to this test. */
+    @AccessesPartialKey
+    private fun legacy(key: ByteArray): StreamingAead {
+        StreamingAeadConfig.register()
+        val params = AesGcmHkdfStreamingParameters.builder()
+            .setKeySizeBytes(32).setDerivedAesGcmKeySizeBytes(16)
+            .setHkdfHashType(AesGcmHkdfStreamingParameters.HashType.SHA256)
+            .setCiphertextSegmentSizeBytes(4096).build()
+        val imported = AesGcmHkdfStreamingKey.create(params,
+            SecretBytes.copyFrom(key,InsecureSecretKeyAccess.get()))
+        val handle = KeysetHandle.newBuilder()
+            .addEntry(KeysetHandle.importKey(imported).withRandomId().makePrimary()).build()
+        return handle.getPrimitive(RegistryConfiguration.get(),StreamingAead::class.java)
+    }
+
+    @Test fun scopedConfigurationInteroperatesWithPreviousRegistryCandidate() {
+        val key = ByteArray(32).also { SecureRandom().nextBytes(it) }
+        val data = ByteArray(8193) { (it xor (it ushr 8)).toByte() }
+        val aad = VaultObjectContext(UUID.randomUUID(),1,UUID.randomUUID(),1,data.size.toLong()).aad()
+        try {
+            val scoped = TinkVaultObjectCipherCandidate.fromDataKey(key)
+            val scopedBytes = ByteArrayOutputStream().also { out ->
+                scoped.encrypting(out,aad).use { it.write(data) }
+            }.toByteArray()
+            val previous = legacy(key)
+            val legacyBytes = ByteArrayOutputStream().also { out ->
+                previous.newEncryptingStream(out,aad).use { it.write(data) }
+            }.toByteArray()
+            assertArrayEquals(data,previous.newDecryptingStream(ByteArrayInputStream(scopedBytes),aad)
+                .use { it.readBytes() })
+            assertArrayEquals(data,scoped.decrypting(ByteArrayInputStream(legacyBytes),aad)
+                .use { it.readBytes() })
+        } finally { key.fill(0); data.fill(0) }
     }
 }

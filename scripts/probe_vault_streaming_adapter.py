@@ -99,7 +99,7 @@ def main():
         root = ET.parse(reports[0]).getroot()
         observed = {k:int(root.attrib.get(k,"0")) for k in ("tests","failures","errors","skipped")}
         if root.attrib.get("name") != TEST or observed != {
-                "tests":2,"failures":0,"errors":0,"skipped":0}:
+                "tests":3,"failures":0,"errors":0,"skipped":0}:
             raise ValueError("Candidate test mismatch")
         if list((app/"build/outputs").rglob("*.apk")):
             raise ValueError("Unexpected APK output")
@@ -108,6 +108,7 @@ def main():
         print("VAULT_BACKUP_INTEGRATION_RESULT "+json.dumps({
             "commit":os.environ["GITHUB_SHA"],"jar_sha256":hashes,
             "test_class":TEST,**observed,"segment_bytes":4096,
+            "configuration":"StreamingAeadConfig2026","legacy_interop":"passed",
             "android_compile":"passed","apk":"not_built","android_runtime":"not_run",
             "dependency_adoption":False,"license_clearance":False,
             "publisher_trust_verified":False

@@ -569,3 +569,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault R8 package diagnostic evidence](quality/VAULT-PACKAGE-52226697826.json)
 - [Read-only Vault backup inspection](../app/src/main/java/com/decopa/filerion/core/VaultBackupInspection.kt)
 - [Vault device binding Foundation evidence](quality/VAULT-BUILD-52225791291.json)
+- [Vault inspection Foundation evidence](quality/VAULT-BUILD-52227222929.json)
+- [Vault backup regression](quality/VAULT-BACKUP-INTEGRATION-52227222940.json)
+- [Vault exact-source origin review](quality/VAULT-ORIGIN-REVIEW-20261228.json)
