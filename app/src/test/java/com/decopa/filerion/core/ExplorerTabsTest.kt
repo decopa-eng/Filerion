@@ -116,7 +116,9 @@ class ExplorerTabsTest {
         tabs.open("a")
         val before = tabs.tabs
         tabs.setFilter("x".repeat(400))
-        assertEquals(256, tabs.active?.filter?.length)
+        assertEquals(EntryView.MAX_QUERY_CHARS+1, tabs.active?.filter?.length)
+        assertTrue(EntryView.select(listOf(DirectoryEntry("id","x".repeat(256),"text/plain",null,null)),
+            requireNotNull(tabs.active).filter,EntryOrder.NAME_ASC).isEmpty())
         assertEquals("", before.single().filter)
     }
 

@@ -2438,6 +2438,8 @@ class MainActivity : Activity() {
                     getString(if (pair != null) R.string.pane_reading_peer else R.string.loading)
                 } else if (message != null) {
                     getString(requireNotNull(message))
+                } else if (filter.length > EntryView.MAX_QUERY_CHARS) {
+                    getString(R.string.search_too_long)
                 } else if (!listing.complete) {
                     getString(R.string.filtered_partial, visible.size, listing.entries.size)
                 } else if (filter.isNotBlank() || type != EntryFilter.ALL) {
@@ -2453,9 +2455,16 @@ class MainActivity : Activity() {
                 setTextColor(foregroundColor)
                 setHintTextColor(muted)
                 setSingleLine(true)
-                inputType = android.text.InputType.TYPE_CLASS_TEXT
-                filters = arrayOf(InputFilter.LengthFilter(256))
+                inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                    android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                isSaveEnabled = false
+                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+                imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                // Restore the bounded invalid marker verbatim before enabling paste admission.
                 setText(filter)
+                filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                    EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+                })
                 addTextChangedListener(object : TextWatcher {
                     override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
                     override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -2634,7 +2643,9 @@ class MainActivity : Activity() {
                 when (other) {
                     is DirectoryResult.Entries -> {
                         val visible = EntryView.select(other.entries, peer.filter, peer.order, type = peer.type)
-                        secondary.addView(text(getString(if (other.complete) R.string.pane_count
+                        secondary.addView(text(if (peer.filter.length > EntryView.MAX_QUERY_CHARS)
+                            getString(R.string.search_too_long)
+                        else getString(if (other.complete) R.string.pane_count
                             else R.string.pane_partial, visible.size, other.entries.size), 12f, muted))
                         if (visible.isNotEmpty()) {
                             secondary.addView(ListView(this).apply {

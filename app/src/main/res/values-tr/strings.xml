@@ -22,6 +22,7 @@
     <string name="parent_folder">Üst klasör</string>
     <string name="selected_root">Seçilen klasör</string>
     <string name="navigation_blocked">Bu klasöre mevcut listeden girilemiyor.</string>
+    <string name="search_too_long">Arama çok uzun (en fazla 256 karakter). Aramayı temizleyin veya kısaltın; sonuç hesaplanmadı.</string>
     <string name="search_current">Bu klasörde ara</string>
     <string name="sort_by">Sıralama</string>
     <string name="sort_name_asc">Ad A–Z</string>

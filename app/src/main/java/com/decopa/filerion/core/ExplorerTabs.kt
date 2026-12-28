@@ -57,7 +57,7 @@ internal class ExplorerTabs<T : Any> {
     }
 
     fun navigate(trail: FolderTrail) = update { it.copy(trail = trail, filter = "", type = EntryFilter.ALL) }
-    fun setFilter(filter: String) = update { it.copy(filter = filter.take(256)) }
+    fun setFilter(filter: String) = update { it.copy(filter = EntryView.boundedQuery(filter)) }
     fun setType(type: EntryFilter) = update { it.copy(type = type) }
     fun setOrder(order: EntryOrder) = update { it.copy(order = order) }
     fun showCategory(kind: StorageKind) = update { it.copy(filter = "", type = EntryFilter.fromStorageKind(kind)) }

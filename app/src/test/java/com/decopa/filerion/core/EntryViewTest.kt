@@ -37,6 +37,22 @@ class EntryViewTest {
         assertSame(a,result[0]); assertSame(b,result[1])
         assertEquals(listOf(b,a),rows)
     }
+    @Test fun oversizedQueryNeverSearchesTruncatedPrefixAndRecoveryIsExplicit() {
+        val name = "a".repeat(EntryView.MAX_QUERY_CHARS)
+        val row = e("id",name)
+        val rows = listOf(row)
+        val prepared = EntryView.Prepared(rows,Locale.ENGLISH)
+        assertSame(row,view(rows,name).single())
+        assertTrue(view(rows,name+"b").isEmpty())
+        assertTrue(prepared.select(name+"b",EntryOrder.NAME_ASC).isEmpty())
+        val invalid = name + requireNotNull(EntryView.overflowReplacement(name.length,Int.MAX_VALUE))
+        assertEquals(EntryView.MAX_QUERY_CHARS+1,invalid.length)
+        assertTrue(prepared.select(invalid,EntryOrder.NAME_ASC).isEmpty())
+        assertSame(row,prepared.select(name,EntryOrder.NAME_ASC).single())
+        assertNull(EntryView.overflowReplacement(0,EntryView.MAX_QUERY_CHARS))
+        assertEquals(EntryView.MAX_QUERY_CHARS+1,
+            requireNotNull(EntryView.overflowReplacement(0,Int.MAX_VALUE)).length)
+    }
     @Test fun noMatchReturnsEmpty() {
         assertTrue(view(listOf(e("a","abc")), "xyz").isEmpty())
     }

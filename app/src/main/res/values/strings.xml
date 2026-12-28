@@ -22,6 +22,7 @@
     <string name="parent_folder">Parent folder</string>
     <string name="selected_root">Selected folder</string>
     <string name="navigation_blocked">This folder cannot be entered from the current listing.</string>
+    <string name="search_too_long">Search too long (maximum 256 characters). Clear or shorten the query; no results are evaluated.</string>
     <string name="search_current">Search this folder</string>
     <string name="sort_by">Sort by</string>
     <string name="sort_name_asc">Name A–Z</string>

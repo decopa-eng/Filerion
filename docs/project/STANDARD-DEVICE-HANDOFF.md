@@ -40,3 +40,5 @@ Manifest ambiguity (D3/TST-337): include same-name, case-equivalent and compatib
 Selected-row cleanup review (D6/TST-051): explicitly select synthetic files, folder, unknown metadata and colliding names. Check exclusion reasons, selected-only declared logical total, partial-list exclusion, no automatic selection, delete action, protected status or reclaimed capacity claim. Actual cache/protection classification and alias-aware cleanup not admitted.
 
 Exact child address (D1/TST-252): use synthetic sibling folders with percent and Unicode names; open exact observed child, jump ancestor, reject path/URI, same-name aliases, partial listing and stale dialog. Revoke grant before opening and confirm existing loader denies. No arbitrary path resolution or grant expansion; actual device not_run.
+
+Literal search overflow (D2/TST-285): paste a query longer than 256 UTF-16 units whose prefix matches a synthetic filename. Verify explicit invalid state and no results, including passive pane, then clear or shorten and verify normal literal matching. No actual IME privacy compliance, regex, saved-query or content-search acceptance.

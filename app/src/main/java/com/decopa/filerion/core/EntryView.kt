@@ -41,6 +41,17 @@ enum class EntryFilter { ALL, FOLDERS, FILES, IMAGE, VIDEO, AUDIO, ARCHIVE, DOCU
 
 /** In-memory presentation of the already bounded listing; no additional provider IO. */
 object EntryView {
+    const val MAX_QUERY_CHARS = 256
+
+    /** One extra visible unit retains the invalid state; never search a truncated prefix. */
+    internal fun boundedQuery(query: String): String = query.take(MAX_QUERY_CHARS + 1)
+
+    internal fun overflowReplacement(remaining: Int, inserted: Int): String? {
+        require(remaining in 0..MAX_QUERY_CHARS+1 && inserted >= 0)
+        if (inserted <= MAX_QUERY_CHARS-remaining) return null
+        return "…".repeat(MAX_QUERY_CHARS+1-remaining)
+    }
+
     fun select(entries: List<DirectoryEntry>, query: String, order: EntryOrder,
                locale: Locale = Locale.getDefault(), type: EntryFilter = EntryFilter.ALL): List<DirectoryEntry> {
         require(entries.size <= DirectoryListing.MAX_ENTRIES)
@@ -73,7 +84,8 @@ object EntryView {
 
     private fun filtered(entries: List<DirectoryEntry>, query: String, locale: Locale,
                          type: EntryFilter): List<DirectoryEntry> {
-        val needle = query.take(256).trim().lowercase(locale)
+        if (query.length > MAX_QUERY_CHARS) return emptyList()
+        val needle = query.trim().lowercase(locale)
         return entries.filter {
             type.matches(it) && (needle.isEmpty() || DisplayLabel.safe(it.displayName).lowercase(locale).contains(needle))
         }
