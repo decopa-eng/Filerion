@@ -17594,6 +17594,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52393531270.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f4dbf9eb086e6e4b6a64e228ccd258b3f6296286",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact 772/772 and 2+5 synthetic network policy checks passed. No new product host group; CSV candidate integrated, exact 774 CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52395738017.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
     }
   ]
 }

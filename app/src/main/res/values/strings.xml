@@ -480,4 +480,7 @@
     <string name="subtitle_preview_unavailable">Subtitle preview unavailable: unsupported encoding, syntax, scope or preview limits.</string>
     <string name="subtitle_preview_utf8">SRT preview (UTF-8)</string>
     <string name="subtitle_preview_windows1254">SRT preview (Windows-1254, Turkish)</string>
+    <string name="csv_preview_title">CSV table preview</string>
+    <string name="csv_preview_notice">%1$d rows, %2$d columns. Bounded UTF-8 comma-separated text; no assumed header. Cells are quoted; line breaks and tabs are escaped. Formulas and links are not executed.</string>
+    <string name="csv_preview_unavailable">CSV preview unavailable: encoding, syntax, scope or size limit.</string>
 </resources>

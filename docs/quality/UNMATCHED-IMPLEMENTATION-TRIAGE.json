@@ -415,5 +415,12 @@
     "next_candidate": "Exact missing separator and scrollable properties source passed 772/772; separator partial host linked, properties compile/lint only.",
     "follow_up_evidence": "docs/quality/SUBTITLE-LEGACY-BUILD-52381773636.json",
     "separator_evidence": "docs/quality/SUBTITLE-PROPERTIES-BUILD-52383712425.json"
+  },
+  "csv_preview_slice": {
+    "ids": [
+      "TST-382"
+    ],
+    "scope": "Integrated bounded literal UTF-8 CSV development source; 774 exact CI pending; no product status promotion.",
+    "remaining": "Exact changed-source CI, actual provider/UI and other document representations; all product statuses unchanged."
   }
 }

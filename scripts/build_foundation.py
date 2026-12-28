@@ -16,7 +16,7 @@ from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
-EXPECTED_UNIT_TESTS = 772
+EXPECTED_UNIT_TESTS = 774
 
 # Reject removal of either explicit transfer exclusion, including future
 # credential/device-protected domains. Build/lint and packaged manifest checks

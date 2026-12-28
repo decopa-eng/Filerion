@@ -282,3 +282,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [772/772 signer evidence](APK-SIGNER-EVIDENCE-BUILD-52392029140.json) and [method index](JUNIT-METHODS-52392029140.json) verified; no new host group, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Packaged identity changed-harness CI required.
 
 2026-12-29: [772/772 packaged identity](APK-IDENTITY-BUILD-52393531270.json) and [method index](JUNIT-METHODS-52393531270.json) verified; no new host group, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Network policy override changed-harness CI required.
+
+2026-12-29: [772/772 network policy](APK-NETWORK-POLICY-BUILD-52395738017.json) and [method index](JUNIT-METHODS-52395738017.json) verified; no new host group, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. CSV changed-source CI required.
