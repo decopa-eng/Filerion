@@ -622,3 +622,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [SQLite header inspector Foundation evidence](quality/EXPERT-BUILD-52264887739.json)
 - [APK archive inspector Foundation evidence](quality/EXPERT-BUILD-52265864513.json)
 - [Git HEAD inspector Foundation evidence](quality/EXPERT-BUILD-52266715969.json)
+- [Automation preview Foundation evidence](quality/EXPERT-BUILD-52267570504.json)
+- [Measured debug package-size baseline and next experiment](quality/PACKAGE-SIZE-BASELINE.md)
