@@ -1,0 +1,101 @@
+{
+  "commit": "e31f015e88d294cd566e8242d1b1baaea045e168",
+  "apk_sha256": "1de80dae31c52cba1bcc449c805f9d383e898e08d395134a016f7801689b690f",
+  "apk_bytes": 4218432,
+  "unit_tests": {
+    "tests": 696,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "app_source": "b3334b23d829bdc82cf94932f12be0471ef89539",
+  "run_id": 52289232767,
+  "job_id": 161708366160,
+  "conclusion": "success",
+  "unit_test_reports": 83,
+  "lint": "passed",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "tasks": [
+    {
+      "task": ":app:assembleDebug",
+      "result": "success"
+    },
+    {
+      "task": ":app:testDebugUnitTest",
+      "result": "success"
+    },
+    {
+      "task": ":app:lintDebug",
+      "result": "success"
+    }
+  ],
+  "connect_candidate": {
+    "commit": "e31f015e88d294cd566e8242d1b1baaea045e168",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "ebb1958d84805a1d83e0553dcb0aa9a4b56cdae0045445535e9333a6368e7c4e",
+    "apk_bytes": 4218556,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "planning_run": 52289232832,
+  "planning_conclusion": "success",
+  "followup_planning_run": 52289449578,
+  "followup_planning_conclusion": "success",
+  "source_comparison": {
+    "base": "b3334b23d829bdc82cf94932f12be0471ef89539",
+    "head": "e31f015e88d294cd566e8242d1b1baaea045e168",
+    "total_commits": 8,
+    "changed_paths": [
+      ".github/workflows/gradle-security-update.yml",
+      ".github/workflows/patched-gradle-graph.yml",
+      ".github/workflows/standard-build-review.yml",
+      ".github/workflows/standard-runtime-review.yml",
+      "PROJECT-STATE.md",
+      "docs/INDEX.md",
+      "docs/project/GRADLE-DEVELOPMENT-DECISION.md",
+      "docs/project/QUALIFICATION-EXECUTION.md",
+      "docs/project/WORK-LOG.md",
+      "docs/project/WP11-QUALIFICATION-REMAINING.md",
+      "docs/quality/FREE-RUNNER-POLICY.md",
+      "docs/quality/GRADLE-DISTRIBUTION-SECURITY.md",
+      "docs/quality/GRADLE-SECURITY-52285672861.json",
+      "docs/quality/PATCHED-GRADLE-GRAPH-52287893680.json",
+      "docs/quality/QUALIFICATION-BUILD-52274602448.json",
+      "docs/quality/STANDARD-BUILD-52280820640-FAILURE.json",
+      "docs/quality/STANDARD-BUILD-52282668084.json",
+      "docs/quality/STANDARD-RUNTIME-52276982708.json",
+      "docs/quality/probes/StandardBuildGraphProbe.gradle.kts",
+      "scripts/build_foundation.py",
+      "scripts/check_free_runners.py",
+      "scripts/probe_gradle_security_update.py",
+      "scripts/probe_patched_gradle_graph.py",
+      "scripts/probe_standard_build_graph.py",
+      "scripts/probe_standard_runtime_graph.py"
+    ],
+    "application_paths_changed": false
+  },
+  "artifact_retained": false,
+  "artifact_delivery": "not_run",
+  "release_toolchain_accepted": false,
+  "publisher_trust_verified": false
+}

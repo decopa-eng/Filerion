@@ -645,3 +645,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Patched Gradle dependency graph comparison](../scripts/probe_patched_gradle_graph.py)
 - [Patched Gradle dependency comparison evidence](quality/PATCHED-GRADLE-GRAPH-52287893680.json)
 - [Development Gradle security exception](project/GRADLE-DEVELOPMENT-DECISION.md)
+
+- [Canonical patched development build evidence](quality/DEVELOPMENT-BUILD-52289232767.json)
+- [Standard device handoff and bounded product-test references](project/STANDARD-DEVICE-HANDOFF.md)
