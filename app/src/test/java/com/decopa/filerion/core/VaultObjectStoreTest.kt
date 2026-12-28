@@ -151,4 +151,68 @@ class VaultObjectStoreTest {
             assertEquals(2, reads)
         } finally { key.fill(0) }
     }
+
+    private fun manifestStem(id: VaultManifestId) =
+        "${id.vault}.${id.generation}.${id.sequence}.${id.id}"
+
+    @Test fun exclusiveManifestPublicationAndHistoricalRead() {
+        val root = temp.root.toPath().resolve("manifest-store")
+        val store = VaultObjectStore(root, 4096, 16)
+        val ctx = context()
+        val a = store.seal(ctx, 8, FixtureCipher(), ::input)
+        val b = store.seal(ctx.copy(revision = 2), 8, FixtureCipher(), ::input)
+        val id = VaultManifestId(ctx.vault, ctx.generation, 1, UUID.randomUUID())
+        val next = id.copy(sequence = 2, id = UUID.randomUUID())
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        try {
+            assertEquals(id, store.publishManifest(id, key, listOf(a), FixtureCipher(), 4))
+            val old = root.resolve(manifestStem(id) + ".manifest")
+            val original = Files.readAllBytes(old)
+            assertEquals(VaultManifest.encodedSize(1), original.size)
+            assertFalse(Files.exists(root.resolve(manifestStem(id) + ".manifest.pending")))
+            denied { store.publishManifest(id, key, listOf(b), FixtureCipher(), 4) }
+            assertArrayEquals(original, Files.readAllBytes(old))
+            assertEquals(next, store.publishManifest(next, key, listOf(b), FixtureCipher(), 4))
+            val reopened = VaultObjectStore(root, 4096, 16)
+            assertEquals(listOf(a), reopened.openManifest(id, key, FixtureCipher(), 4))
+            assertEquals(listOf(b), reopened.openManifest(next, key, FixtureCipher(), 4))
+            Files.write(old, original.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() })
+            denied { reopened.openManifest(id, key, FixtureCipher(), 4) }
+            assertEquals(listOf(b), reopened.openManifest(next, key, FixtureCipher(), 4))
+        } finally { key.fill(0) }
+    }
+
+    @Test fun manifestFailurePreservesPendingAndNeverAuthorizesIt() {
+        val root = temp.newFolder().toPath()
+        val store = VaultObjectStore(root, 4096, 16)
+        val ctx = context()
+        val a = store.seal(ctx, 8, FixtureCipher(), ::input)
+        val id = VaultManifestId(ctx.vault, ctx.generation, 1, UUID.randomUUID())
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val pending = root.resolve(manifestStem(id) + ".manifest.pending")
+        val final = root.resolve(manifestStem(id) + ".manifest")
+        try {
+            denied { store.publishManifest(id, key, listOf(a), FixtureCipher(), 3) }
+            assertFalse(Files.exists(pending))
+            denied { store.publishManifest(id, key, listOf(a), FixtureCipher(true), 4) }
+            assertTrue(Files.isRegularFile(pending))
+            assertFalse(Files.exists(final))
+            val bytes = Files.readAllBytes(pending)
+            denied { store.openManifest(id, key, FixtureCipher(), 4) }
+            denied { store.publishManifest(id, key, listOf(a), FixtureCipher(), 4) }
+            assertArrayEquals(bytes, Files.readAllBytes(pending))
+            val next = id.copy(id = UUID.randomUUID())
+            try {
+                store.publishManifest(next, key, listOf(a), FixtureCipher(), 4) { true }
+                fail("Expected cancellation")
+            } catch (_: StagedCopy.Cancelled) { }
+            assertFalse(Files.exists(root.resolve(manifestStem(next) + ".manifest.pending")))
+            // No symlink or oversized snapshot accepted even with correct identity.
+            Files.createSymbolicLink(final, pending)
+            denied { store.openManifest(id, key, FixtureCipher(), 4) }
+            Files.delete(final)
+            Files.write(final, ByteArray(VaultManifest.MAX_BYTES + 1))
+            denied { store.openManifest(id, key, FixtureCipher(), 4) }
+        } finally { key.fill(0) }
+    }
 }

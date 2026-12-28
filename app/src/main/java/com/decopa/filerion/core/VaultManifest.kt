@@ -36,6 +36,11 @@ internal object VaultManifest {
     private const val HEADER = 4 + 1 + 16 + 8 + 8 + 16
     private const val MAX_PLAIN = 4 + MAX_ENTRIES * ENTRY
     internal const val MAX_BYTES = HEADER + IV + MAX_PLAIN + TAG
+    internal fun encodedSize(entries: Int): Int {
+        require(entries in 0..MAX_ENTRIES)
+        return HEADER + IV + 4 + entries * ENTRY + TAG
+    }
+
     private val keyDomain = "FILERION/vault-manifest-key/v1".toByteArray(Charsets.US_ASCII)
 
     private fun rejected() = GeneralSecurityException("Vault manifest unavailable")

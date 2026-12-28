@@ -166,28 +166,143 @@ internal class VaultObjectStore(
         active = true
         try {
             check(cancelled)
-            val entries = VaultManifest.open(expected, dataKey, encoded)
-            if (entries.size > maxEntries) throw rejected()
-            var remaining = maxVerifyBytes
-            for (entry in entries) {
+            verifyEntries(VaultManifest.open(expected, dataKey, encoded), cipher,
+                maxVerifyBytes, cancelled)
+        } finally { active = false }
+    }
+
+    private fun verifyEntries(entries: List<VaultStoredObject>, cipher: VaultObjectCipher,
+                              maxVerifyBytes: Long, cancelled: () -> Boolean): List<VaultStoredObject> {
+        if (entries.size > maxEntries || maxVerifyBytes < 0 ||
+            maxVerifyBytes > maxStoredBytes) throw rejected()
+        var remaining = maxVerifyBytes
+        for (entry in entries) {
+            check(cancelled)
+            if (entry.ciphertextBytes > remaining) throw rejected()
+            remaining -= entry.ciphertextBytes
+        }
+        if (entries.isNotEmpty() && !Files.isDirectory(directory, NOFOLLOW_LINKS))
+            throw rejected()
+        for (entry in entries) {
+            check(cancelled)
+            val path = directory.resolve(stem(entry.context) + ".object")
+            if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                Files.size(path) != entry.ciphertextBytes) throw rejected()
+            VaultObjectStreams.verifyStored(entry, cipher,
+                { Files.newInputStream(path, NOFOLLOW_LINKS) }, cancelled)
+            if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                Files.size(path) != entry.ciphertextBytes) throw rejected()
+        }
+        check(cancelled)
+        return entries
+    }
+
+    private fun manifestStem(id: VaultManifestId) =
+        "${id.vault}.${id.generation}.${id.sequence}.${id.id}"
+
+    /** Bounded exact read; never allocate from an untrusted file length. */
+    private fun readManifest(path: Path, cancelled: () -> Boolean): ByteArray {
+        check(cancelled)
+        if (!Files.isRegularFile(path, NOFOLLOW_LINKS)) throw rejected()
+        val size = Files.size(path)
+        if (size !in 1L..VaultManifest.MAX_BYTES.toLong()) throw rejected()
+        val bytes = ByteArray(size.toInt())
+        Files.newInputStream(path, NOFOLLOW_LINKS).use { input ->
+            var offset = 0
+            while (offset < bytes.size) {
                 check(cancelled)
-                if (entry.ciphertextBytes > remaining) throw rejected()
+                val n = input.read(bytes, offset, bytes.size - offset)
+                if (n <= 0 || n > bytes.size - offset) throw rejected()
+                offset += n
+            }
+            if (input.read() != -1) throw rejected()
+        }
+        check(cancelled)
+        return bytes
+    }
+
+    /** Publish an explicitly authorized snapshot with a fresh ID, in the
+     * same owner/lock/quota as objects. Reserve the pending name before
+     * sealing so a failed seal cannot be retried under that identity.
+     * Reopen exact ciphertext, authenticate and verify all members before
+     * exclusive link. Never replace old snapshots or select a latest one.
+     * No directory fsync, rollback protection or source-removal authority. */
+    @Synchronized
+    fun publishManifest(id: VaultManifestId, dataKey: ByteArray,
+                        entries: List<VaultStoredObject>, cipher: VaultObjectCipher,
+                        maxVerifyBytes: Long, cancelled: () -> Boolean = { false }): VaultManifestId = checked {
+        if (active || dataKey.size != 32 || entries.size > VaultManifest.MAX_ENTRIES ||
+            entries.size > maxEntries || maxVerifyBytes < 0 ||
+            maxVerifyBytes > maxStoredBytes) throw rejected()
+        active = true
+        val ownedKey = dataKey.copyOf()
+        try {
+            check(cancelled)
+            val snapshot = entries.toList()
+            if (snapshot.size > VaultManifest.MAX_ENTRIES || snapshot.size > maxEntries)
+                throw rejected()
+            var remaining = maxVerifyBytes
+            val identities = HashSet<java.util.UUID>()
+            for (entry in snapshot) {
+                check(cancelled)
+                if (entry.context.vault != id.vault || entry.context.generation != id.generation ||
+                    !identities.add(entry.context.objectId) || entry.ciphertextBytes > remaining)
+                    throw rejected()
                 remaining -= entry.ciphertextBytes
             }
-            if (entries.isNotEmpty() && !Files.isDirectory(directory, NOFOLLOW_LINKS))
-                throw rejected()
-            for (entry in entries) {
-                check(cancelled)
-                val path = directory.resolve(stem(entry.context) + ".object")
-                if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
-                    Files.size(path) != entry.ciphertextBytes) throw rejected()
-                VaultObjectStreams.verifyStored(entry, cipher,
-                    { Files.newInputStream(path, NOFOLLOW_LINKS) }, cancelled)
-                if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
-                    Files.size(path) != entry.ciphertextBytes) throw rejected()
+            initialize()
+            val stem = manifestStem(id)
+            val pending = directory.resolve(stem + ".manifest.pending")
+            val target = directory.resolve(stem + ".manifest")
+            vacant(pending)
+            vacant(target)
+            // Exact v1 encoded size (including header, IV, count and tag).
+            // Obtain it from the codec to avoid duplicating wire constants.
+            val size = VaultManifest.encodedSize(snapshot.size)
+            admit(size.toLong(), cancelled)
+            val encoded = FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
+                val bytes = VaultManifest.seal(id, ownedKey, snapshot)
+                if (bytes.size != size) throw rejected()
+                val buffer = java.nio.ByteBuffer.wrap(bytes)
+                while (buffer.hasRemaining()) {
+                    check(cancelled)
+                    if (channel.write(buffer) <= 0) throw rejected()
+                }
+                channel.force(true)
+                bytes
             }
+            val observed = readManifest(pending, cancelled)
+            if (!observed.contentEquals(encoded)) throw rejected()
+            val verified = verifyEntries(VaultManifest.open(id, ownedKey, observed),
+                cipher, maxVerifyBytes, cancelled)
+            if (verified != snapshot.sortedBy { it.context.objectId }) throw rejected()
             check(cancelled)
-            entries
+            Files.createLink(target, pending)
+            if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
+                !Files.isSameFile(target, pending) || Files.size(target) != size.toLong())
+                throw rejected()
+            Files.delete(pending)
+            id
+        } finally {
+            ownedKey.fill(0)
+            active = false
+        }
+    }
+
+    /** Open only the explicitly expected final manifest name. Pending and
+     * unrelated snapshots cannot be selected implicitly; authentic historical
+     * snapshots remain readable. Full object verification, no plaintext output. */
+    @Synchronized
+    fun openManifest(expected: VaultManifestId, dataKey: ByteArray, cipher: VaultObjectCipher,
+                     maxVerifyBytes: Long, cancelled: () -> Boolean = { false }): List<VaultStoredObject> = checked {
+        if (active || maxVerifyBytes < 0 || maxVerifyBytes > maxStoredBytes) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+            val encoded = readManifest(directory.resolve(manifestStem(expected) + ".manifest"), cancelled)
+            verifyEntries(VaultManifest.open(expected, dataKey, encoded), cipher,
+                maxVerifyBytes, cancelled)
         } finally { active = false }
     }
 }
