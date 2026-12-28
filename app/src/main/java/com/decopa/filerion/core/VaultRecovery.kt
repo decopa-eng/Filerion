@@ -73,19 +73,29 @@ internal object VaultRecovery {
             .put(envelope).array()
     }
 
-    private fun envelope(expected: VaultRecoveryId, encoded: ByteArray): ByteArray {
+    private data class Parsed(val identity: VaultRecoveryId, val sealed: ByteArray)
+
+    private fun parse(encoded: ByteArray): Parsed {
         if (encoded.size != RECORD_BYTES) throw rejected()
         val b = ByteBuffer.wrap(encoded.copyOf())
         if (b.int != MAGIC || b.get() != VERSION) throw rejected()
         val vault = UUID(b.long, b.long)
         val generation = b.long
         val id = UUID(b.long, b.long)
-        if (vault != expected.vault || generation != expected.generation || id != expected.id)
-            throw rejected()
+        if (generation <= 0) throw rejected()
         val sealed = ByteArray(VaultKeyWrap.SIZE)
         b.get(sealed)
         if (!VaultKeyWrap.hasShape(sealed)) throw rejected()
-        return sealed
+        return Parsed(VaultRecoveryId(vault, generation, id), sealed)
+    }
+
+    /** Untrusted display metadata only; neither authentication nor freshness. */
+    fun inspect(encoded: ByteArray): VaultRecoveryId = checked { parse(encoded).identity }
+
+    private fun envelope(expected: VaultRecoveryId, encoded: ByteArray): ByteArray {
+        val parsed = parse(encoded)
+        if (parsed.identity != expected) throw rejected()
+        return parsed.sealed
     }
 
     /** Explicit creation from an already authorized plaintext data key. */
