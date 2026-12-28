@@ -216,3 +216,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [737/737 displayed-text search build](PREVIEW-FIND-BUILD-52329325036.json) and [method index](JUNIT-METHODS-52329325036.json). TST-012/287 narrow displayed-text assertions; no mixed fixture, file-wide/indexed/regex/OCR or actual Android acceptance. 205 rows with method subsets; 162 unmatched. All 455 not_run. Known-length preview correction awaits exact 738 CI.
 
 2026-12-28: [738/738 text length build](TEXT-LENGTH-BUILD-52330253669.json) and [method index](JUNIT-METHODS-52330253669.json). TST-287 additional bounded length assertion linked; all 455 not_run. HEX and encoded image length refinements authored, 740 expected; actual device/provider acceptance separate.
+
+2026-12-28: [740/740 HEX/image length build](HEX-IMAGE-LENGTH-BUILD-52332394693.json) and [method index](JUNIT-METHODS-52332394693.json). Updated existing image/HEX exact method groups, no actual decode/orientation/seek or provider proof. All 455 not_run. Shared SAF metadata revalidation awaits 741-test CI.

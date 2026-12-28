@@ -2120,6 +2120,42 @@
       "host_run": 52330253669,
       "host_evidence": "docs/quality/TEXT-LENGTH-BUILD-52330253669.json",
       "method_index": "docs/quality/JUNIT-METHODS-52330253669.json"
+    },
+    {
+      "key": "image_length_exact",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "b0fe6cb3e5b78add35a3c37df9d55a59b854150b",
+      "methods": [
+        "rejectsExcessiveDimensionsAndPixelCount",
+        "decoderOutputMustMatchPlanAndAllocationBound",
+        "oversizedStreamBoundedAndClosed",
+        "temporaryEncodedBufferClearedOnSuccessErrorAndCancellation",
+        "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
+      ],
+      "covered": "Bounded image admission, allocation and stream cleanup; known encoded length mismatch rejects before decoding and wipes buffer.",
+      "gap": "No actual Android decode/orientation, provider version, revocation or measured memory.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+      "app_source": "221575c7878fcfc4b4ad2eff0fc68ea08a822ce5",
+      "host_run": 52332394693,
+      "host_evidence": "docs/quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52332394693.json"
+    },
+    {
+      "key": "binary_length_exact",
+      "name": "BinaryPreviewTest",
+      "blob_sha": "185145b8ab7ab94d4b0216b7fcf80f3728e377cd",
+      "methods": [
+        "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+        "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult",
+        "knownLengthMustMatchObservedBoundedPrefix"
+      ],
+      "covered": "Bounded HEX prefix, explicit truncation, stream cleanup, and known length versus min(declared, cap+1).",
+      "gap": "No arbitrary seek, actual remote read, provider version or device behavior.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+      "app_source": "221575c7878fcfc4b4ad2eff0fc68ea08a822ce5",
+      "host_run": 52332394693,
+      "host_evidence": "docs/quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52332394693.json"
     }
   ],
   "rows": [
@@ -3996,7 +4032,7 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_scope_exact"
+        "image_length_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4005,7 +4041,7 @@
       "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
       "host_method_refs": [
         {
-          "group": "image_scope_exact",
+          "group": "image_length_exact",
           "methods": [
             "rejectsExcessiveDimensionsAndPixelCount",
             "decoderOutputMustMatchPlanAndAllocationBound",
@@ -4257,17 +4293,18 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "binary_prefix_exact"
+        "binary_length_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
       "host_method_refs": [
         {
-          "group": "binary_prefix_exact",
+          "group": "binary_length_exact",
           "methods": [
             "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
-            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult",
+            "knownLengthMustMatchObservedBoundedPrefix"
           ],
           "registry_steps": [
             "Bounded hex range reads and offset arithmetic; seek limitations visible."
@@ -5187,7 +5224,7 @@
         "staged_copy_exact",
         "byte_budget_exact",
         "duplicate_denial_exact",
-        "image_scope_exact",
+        "image_length_exact",
         "directory_bound_exact",
         "folder_trail_exact",
         "workspace_quota_exact"
@@ -5233,7 +5270,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "image_scope_exact",
+          "group": "image_length_exact",
           "methods": [
             "rejectsExcessiveDimensionsAndPixelCount",
             "decoderOutputMustMatchPlanAndAllocationBound",
@@ -12730,19 +12767,20 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_scope_exact"
+        "image_length_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
       "host_method_refs": [
         {
-          "group": "image_scope_exact",
+          "group": "image_length_exact",
           "methods": [
             "rejectsExcessiveDimensionsAndPixelCount",
             "decoderOutputMustMatchPlanAndAllocationBound",
             "oversizedStreamBoundedAndClosed",
-            "temporaryEncodedBufferClearedOnSuccessErrorAndCancellation"
+            "temporaryEncodedBufferClearedOnSuccessErrorAndCancellation",
+            "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
           ],
           "registry_steps": [
             "Preview each fixture with decode limits; compare displayed orientation and original digest."
@@ -13086,17 +13124,18 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "binary_prefix_exact"
+        "binary_length_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
       "host_method_refs": [
         {
-          "group": "binary_prefix_exact",
+          "group": "binary_length_exact",
           "methods": [
             "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
-            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult",
+            "knownLengthMustMatchObservedBoundedPrefix"
           ],
           "registry_steps": [
             "Inspect boundary ranges; request invalid offsets; change source between pages."
@@ -15577,6 +15616,26 @@
       ],
       "note": "738 exact text length methods passed; additional narrow TST-287 assertion. No product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52330253669.json",
+      "rows_with_method_subsets": 205,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2b43951fbade6cdcfde6ba6d3707e916d347aaa2",
+      "previous_counts": {
+        "direct_partial_host": 200,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 162,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "image_length_exact",
+        "binary_length_exact"
+      ],
+      "note": "740 exact image and HEX length methods passed. Updated narrow method subsets on existing rows; no device or product pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52332394693.json",
       "rows_with_method_subsets": 205,
       "remaining_provisional_links": 0
     }

@@ -685,4 +685,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (737)](quality/JUNIT-METHODS-52329325036.json)
 - [Verified text preview length (738 host tests)](quality/TEXT-LENGTH-BUILD-52330253669.json)
 - [Observed method identities and outcomes (738)](quality/JUNIT-METHODS-52330253669.json)
+- [Verified HEX/image length build (740 host tests)](quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json)
+- [Observed method identities and outcomes (740)](quality/JUNIT-METHODS-52332394693.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

@@ -1,10 +1,10 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-28
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `04e1098792e26fa5feff3af1cc24ed65c2cb8d63` (738/738); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `221575c7878fcfc4b4ad2eff0fc68ea08a822ce5` (740/740); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
 
-- [Latest verified standard Android build](../quality/TEXT-LENGTH-BUILD-52330253669.json): 738/738, 90 reports, signed 4355513-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52330253669.json). Text length consistency host verified; HEX and image length correction awaits 740 CI; actual device acceptance not_run, no retained APK.
+- [Latest verified standard Android build](../quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json): 740/740, 90 reports, signed 4357373-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52332394693.json). HEX/image length checks verified; shared SAF metadata awaits 741 CI; actual device acceptance not_run, no retained APK.
 - [Historical literal search bounds standard Android build](../quality/SEARCH-OVERFLOW-BUILD-52324807768.json): 734/734, 89 reports, signed 4341165-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52324807768.json). Literal overflow host verified; no actual device acceptance or retained APK.
 - [Historical child-name navigation standard Android build](../quality/CHILD-ADDRESS-BUILD-52323570301.json): 733/733, 89 reports, signed 4339757-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52323570301.json). Child name resolution host verified; no actual device acceptance or retained APK.
 - [Historical cleanup review standard Android build](../quality/CLEANUP-REVIEW-BUILD-52322125329.json): 731/731, 88 reports, signed 4328541-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52322125329.json). Selected-row review verified at host; no reclaim, device restore or retained APK.
@@ -35,7 +35,7 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 | SQLite snapshot and backup retention | FIND-053, FIND-120 | Header inspection only for SQLite; no live snapshot consistency claim or automatic deletion of last recoverable backup. |
 | Journal and durability | FIND-060 | Retain uncertain checkpoints and require explicit review; host atomic record and digest evidence is not external provider durability. |
 
-Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 738 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
+Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 740 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
 
 ## Remaining execution order
 
