@@ -618,3 +618,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Sync checkpoint preview integration evidence](quality/SYNC-BUILD-52261616480.json)
 - [Final sync document comparison evidence](quality/SYNC-BUILD-52262391889.json)
 - [WP-10 Expert tools execution](project/EXPERT-EXECUTION.md)
+- [HEX inspector Foundation evidence](quality/EXPERT-BUILD-52263995126.json)
