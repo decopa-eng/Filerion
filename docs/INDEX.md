@@ -572,3 +572,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault inspection Foundation evidence](quality/VAULT-BUILD-52227222929.json)
 - [Vault backup regression](quality/VAULT-BACKUP-INTEGRATION-52227222940.json)
 - [Vault exact-source origin review](quality/VAULT-ORIGIN-REVIEW-20261228.json)
+- [Clean R8 APK physical byte accounting](quality/VAULT-PACKAGE-52227532016.json)
