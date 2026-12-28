@@ -540,3 +540,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Recovery handoff build evidence](quality/VAULT-BUILD-52172054304.json)
 - [Vault recovery file integration evidence](quality/VAULT-BUILD-52219109304.json)
 - [Vault streaming candidate probe](../scripts/probe_vault_streaming_candidate.py)
+- [Tink passive artifact observations](quality/VAULT-TINK-PASSIVE-52221290903.json)
+- [Tink Android graph review](../scripts/probe_vault_streaming_graph.py)

@@ -60,3 +60,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-27: existing isolated SMB LAN UI package review now expects ACCESS_NETWORK_STATE in addition to INTERNET/ACCESS_LOCAL_NETWORK, solely for exact foreground network approval, no CI LAN connection, install, upload or release; standard app unchanged.
 
 2026-12-28: thirtieth reviewed workflow vault-streaming-review.yml, same public-main read-only standard Ubuntu guard, seven-minute cap. Passive exact Tink Android and JVM 1.24.0 POM/JAR inventory and direct OSV only, no execution, package, upload, install, release or dependency adoption.
+
+2026-12-28: reviewed vault-streaming-graph-review.yml, existing public-main read-only Ubuntu guard, fifteen-minute cap. Resolve baseline and exact Android Tink runtime graph in disposable temporary Gradle copy; inspect selected artifact hashes, source/notice leads and all selected OSV coordinates. No candidate execution, APK, device, upload or adoption.

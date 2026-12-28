@@ -1,0 +1,174 @@
+{
+  "run_id": 52221290903,
+  "job_id": 161487582133,
+  "conclusion": "success",
+  "commit": "143e39cbaa40109ce20abfbd219d1d7ec831d795",
+  "observed": 2,
+  "requested": 2,
+  "direct_advisory_queries": 2,
+  "advisory_matches": 0,
+  "effective_graph_resolved": false,
+  "publisher_trust_verified": false,
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "records": [
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink-android/1.24.0/tink-android-1.24.0",
+      "pom_sha256": "ccaabd3e92984057efbe19ed02db93affbfa2770111a36b82eb9893b72093546",
+      "jar_sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+      "jar_bytes": 3508938,
+      "license_declarations": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "literal_dependencies": [
+        {
+          "groupId": "androidx.annotation",
+          "artifactId": "annotation-jvm",
+          "version": "${androidx_annotation.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.code.findbugs",
+          "artifactId": "jsr305",
+          "version": "${jsr305.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.code.gson",
+          "artifactId": "gson",
+          "version": "${gson.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.errorprone",
+          "artifactId": "error_prone_annotations",
+          "version": "${error_prone_annotations.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        }
+      ],
+      "parent": {
+        "groupId": "org.sonatype.oss",
+        "artifactId": "oss-parent",
+        "version": "7"
+      },
+      "jar": {
+        "members": 2037,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink:1.24.0",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.24.0/tink-1.24.0",
+      "pom_sha256": "0b2bf071a1f09a8132d29396e22b6bb69a5064885cfcd14ab615d6a8bbd4eae0",
+      "jar_sha256": "463bb0cddc8131379c4f87d8185a0314f651286c28e52a8dea5df206d8a3e175",
+      "jar_bytes": 2976935,
+      "license_declarations": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "literal_dependencies": [
+        {
+          "groupId": "com.google.code.findbugs",
+          "artifactId": "jsr305",
+          "version": "${jsr305.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.code.gson",
+          "artifactId": "gson",
+          "version": "${gson.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.errorprone",
+          "artifactId": "error_prone_annotations",
+          "version": "${error_prone_annotations.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "com.google.http-client",
+          "artifactId": "google-http-client",
+          "version": "${google-http-client.version}",
+          "scope": null,
+          "optional": "true",
+          "type": null
+        },
+        {
+          "groupId": "com.google.protobuf",
+          "artifactId": "protobuf-java",
+          "version": "${protobuf-java.version}",
+          "scope": null,
+          "optional": null,
+          "type": null
+        },
+        {
+          "groupId": "org.conscrypt",
+          "artifactId": "conscrypt-openjdk-uber",
+          "version": "${conscrypt.version}",
+          "scope": null,
+          "optional": "true",
+          "type": null
+        }
+      ],
+      "parent": {
+        "groupId": "org.sonatype.oss",
+        "artifactId": "oss-parent",
+        "version": "7"
+      },
+      "jar": {
+        "members": 1470,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "effective_graph_resolved": false,
+      "publisher_trust_verified": false,
+      "status": "observed"
+    }
+  ],
+  "advisory": [
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink:1.24.0",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52221291081,
+  "planning_conclusion": "success",
+  "upstream_tag": "v1.24.0",
+  "upstream_commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
+  "upstream_root_license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+  "streaming_interface_blob": "96d2e63840d1b77812409e189bac35d6e3a4df3e"
+}
