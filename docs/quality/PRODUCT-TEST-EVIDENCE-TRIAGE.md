@@ -262,3 +262,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [769/769 source binding](SPLIT-MERGE-SOURCE-BINDING-BUILD-52373609159.json) and [method index](JUNIT-METHODS-52373609159.json) verified; TST-339 partial host only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. Integrated UI and request-code changes require exact 770 CI.
 
 2026-12-28: [770/770 merge UI build](SPLIT-MERGE-UI-BUILD-52374726987.json) and [method index](JUNIT-METHODS-52374726987.json) verified; TST-339 partial host only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. Selection/progress changed-source CI required.
+
+2026-12-28: [770/770 selection/progress](SPLIT-MERGE-SELECTION-PROGRESS-BUILD-52376408694.json) and [method index](JUNIT-METHODS-52376408694.json) verified; TST-339 partial host only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. Tool-input evidence harness requires changed-harness CI; no release promotion.

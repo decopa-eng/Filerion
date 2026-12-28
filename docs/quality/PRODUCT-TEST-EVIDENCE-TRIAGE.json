@@ -2519,6 +2519,36 @@
       "host_run": 52374726987,
       "host_evidence": "docs/quality/SPLIT-MERGE-UI-BUILD-52374726987.json",
       "method_index": "docs/quality/JUNIT-METHODS-52374726987.json"
+    },
+    {
+      "key": "split_import_index_exact",
+      "name": "SplitMergeTest",
+      "blob_sha": "296019cc42ca9462cd31a0671a505ef74ee1be20",
+      "methods": [
+        "orderedImportedSetRequiresUniqueExactRowsAndWholeDigestAfterAllScopeChecks"
+      ],
+      "covered": "Existing ordered set assertions plus exact reference membership, unknown length, wrong type/size, ambiguous triple ID, stale manifest, incomplete and 512/513 row boundary.",
+      "gap": "Actual provider, visible label selection and mapping UI, stable snapshot and device performance unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SplitMergeTest.kt",
+      "app_source": "e3b729aa0f7d41563d8926e32cbea6adb39f1973",
+      "host_run": 52376408694,
+      "host_evidence": "docs/quality/SPLIT-MERGE-SELECTION-PROGRESS-BUILD-52376408694.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52376408694.json"
+    },
+    {
+      "key": "split_merge_progress_exact",
+      "name": "ScopedObservedLengthTest",
+      "blob_sha": "06d89ec1f51e35a66d54317781491bfb1ba2eaad",
+      "methods": [
+        "orderedMergeUsesExistingJournalAndNeverVerifiesCorruptOrLateDeniedOutput"
+      ],
+      "covered": "Existing journal merge and fault assertions plus ordered aggregate COPY and READBACK byte counts, no readback after late scope denial.",
+      "gap": "Actual provider/picker, UI progress timing, physical low space and durability remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ScopedObservedLengthTest.kt",
+      "app_source": "e3b729aa0f7d41563d8926e32cbea6adb39f1973",
+      "host_run": 52376408694,
+      "host_evidence": "docs/quality/SPLIT-MERGE-SELECTION-PROGRESS-BUILD-52376408694.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52376408694.json"
     }
   ],
   "rows": [
@@ -12591,14 +12621,16 @@
         "split_import_set_check_exact",
         "split_private_merge_journal_exact",
         "split_merge_source_binding_exact",
-        "split_merge_picker_request_identity_exact"
+        "split_merge_picker_request_identity_exact",
+        "split_import_index_exact",
+        "split_merge_progress_exact"
       ],
       "device_scenarios": [
         "D3",
         "D4"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact split, manifest, ordered set, journal merge, bound publication and request-code host evidence; selection/progress changed-source CI and actual provider/picker, restart and physical acceptance remain.",
+      "next_action": "Reuse exact split/merge, bound publication, request-code and selection/progress host evidence. Actual provider/picker, restart, resource measurement and physical acceptance remain.",
       "host_method_refs": [
         {
           "group": "split_plan_exact",
@@ -12702,6 +12734,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual Android result delivery, lifecycle, provider identity/hidden aliases, source grant loss and physical acceptance remain unqualified."
+        },
+        {
+          "group": "split_import_index_exact",
+          "methods": [
+            "orderedImportedSetRequiresUniqueExactRowsAndWholeDigestAfterAllScopeChecks"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider, visible label selection and mapping UI, stable snapshot and device performance unqualified."
+        },
+        {
+          "group": "split_merge_progress_exact",
+          "methods": [
+            "orderedMergeUsesExistingJournalAndNeverVerifiesCorruptOrLateDeniedOutput"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/picker, UI progress timing, physical low space and durability remain unqualified."
         }
       ]
     },
@@ -16999,6 +17053,26 @@
       ],
       "note": "770/770 exact integrated merge UI build and request-code host method linked to TST-339 only; selection/progress candidate integrated, exact changed-source 770 CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52374726987.json",
+      "rows_with_method_subsets": 220,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "e3b729aa0f7d41563d8926e32cbea6adb39f1973",
+      "previous_counts": {
+        "direct_partial_host": 215,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 147,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "split_import_index_exact",
+        "split_merge_progress_exact"
+      ],
+      "note": "770/770 exact selection/progress extended methods linked to TST-339 only; separate canonical tool-input evidence harness integrated, unchanged application tests expected.",
+      "method_index": "docs/quality/JUNIT-METHODS-52376408694.json",
       "rows_with_method_subsets": 220,
       "remaining_provisional_links": 0
     }
