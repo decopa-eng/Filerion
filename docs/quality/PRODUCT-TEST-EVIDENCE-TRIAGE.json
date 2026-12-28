@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 197,
+    "direct_partial_host": 198,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 165,
+    "unmatched_direct_evidence": 164,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2043,6 +2043,37 @@
       "host_run": 52323570301,
       "host_evidence": "docs/quality/CHILD-ADDRESS-BUILD-52323570301.json",
       "method_index": "docs/quality/JUNIT-METHODS-52323570301.json"
+    },
+    {
+      "key": "literal_search_bound_exact",
+      "name": "EntryViewTest",
+      "blob_sha": "b57ded8f7245261021174d60edb824d9ee14fff5",
+      "methods": [
+        "searchIsCaseInsensitiveAndLiteral",
+        "oversizedQueryNeverSearchesTruncatedPrefixAndRecoveryIsExplicit"
+      ],
+      "covered": "Literal metacharacters/case and oversized input invalidation, no prefix match, explicit recovery.",
+      "gap": "No regex, FTS, saved-query persistence/export, real IME behavior or OS grant lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryViewTest.kt",
+      "app_source": "031223dc438991dd2969f1feacc9a8813c181135",
+      "host_run": 52324807768,
+      "host_evidence": "docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52324807768.json"
+    },
+    {
+      "key": "tab_query_bound_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "c7f8b5740257e4cdd8a5c8043a27d9d781977390",
+      "methods": [
+        "filterBoundAndSnapshotIsolation"
+      ],
+      "covered": "Oversized tab query retained as bounded invalid state rather than valid truncated prefix.",
+      "gap": "No regex, FTS, saved-query persistence/export, real IME behavior or OS grant lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "031223dc438991dd2969f1feacc9a8813c181135",
+      "host_run": 52324807768,
+      "host_evidence": "docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52324807768.json"
     }
   ],
   "rows": [
@@ -10323,11 +10354,41 @@
         "FLR-06"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "literal_search_bound_exact",
+        "tab_query_bound_exact"
+      ],
+      "device_scenarios": [
+        "D2"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact literal search bounds; newer observed-denial cleanup requires its own CI and device acceptance.",
+      "host_method_refs": [
+        {
+          "group": "literal_search_bound_exact",
+          "methods": [
+            "searchIsCaseInsensitiveAndLiteral",
+            "oversizedQueryNeverSearchesTruncatedPrefixAndRecoveryIsExplicit"
+          ],
+          "registry_steps": [
+            "Run literal/regex variants; cancel expensive query; restart saved query; revoke scope and inspect export."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Literal bounded query only; regex, saved-query/revoke/export and actual IME behavior not qualified."
+        },
+        {
+          "group": "tab_query_bound_exact",
+          "methods": [
+            "filterBoundAndSnapshotIsolation"
+          ],
+          "registry_steps": [
+            "Run literal/regex variants; cancel expensive query; restart saved query; revoke scope and inspect export."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Literal bounded query only; regex, saved-query/revoke/export and actual IME behavior not qualified."
+        }
+      ]
     },
     {
       "id": "TST-286",
@@ -15323,6 +15384,26 @@
       "note": "733 exact child address source methods passed. TST-252 narrow partial host evidence. No device/product pass.",
       "method_index": "docs/quality/JUNIT-METHODS-52323570301.json",
       "rows_with_method_subsets": 202,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "9d8f7512568cf379baf709ab0bad57d82b18e3ac",
+      "previous_counts": {
+        "direct_partial_host": 197,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 165,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "literal_search_bound_exact",
+        "tab_query_bound_exact"
+      ],
+      "note": "734 exact methods passed. TST-285 narrow literal query bounds; no regex or saved-query acceptance. Observed-denial filter cleanup separately pending.",
+      "method_index": "docs/quality/JUNIT-METHODS-52324807768.json",
+      "rows_with_method_subsets": 203,
       "remaining_provisional_links": 0
     }
   ]

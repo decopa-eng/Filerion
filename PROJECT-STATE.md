@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `031223dc438991dd2969f1feacc9a8813c181135`, 734/734, 89 reports, zero failures/errors/skips, signed standard debug APK 4341165 bytes, zero permissions. [Build](docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json) and [method index](docs/quality/JUNIT-METHODS-52324807768.json); no retained APK. Literal overflow host methods passed; no real IME or device acceptance. Current application source `9d8f7512568cf379baf709ab0bad57d82b18e3ac` clears query/type on exact observed denied active/passive tabs without changing unrelated contexts; 735 expected, workflows 52325939961 in_progress/none; 52325939881 completed/success at observation. No proactive OS revoke notification claim.
+
+455 proposed product IDs remain not_run; 198 direct partial host candidates, 203 with explicit method subsets, 164 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe denied-tab cleanup CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — denial filter correction authored
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8`, 733/733, 89 reports, zero failures/errors/skips, signed standard debug APK 4339757 bytes, zero permissions. [Build](docs/quality/CHILD-ADDRESS-BUILD-52323570301.json) and [method index](docs/quality/JUNIT-METHODS-52323570301.json); no retained APK. Exact child-name host methods passed; actual device navigation and provider freshness not_run. Current application source `031223dc438991dd2969f1feacc9a8813c181135` corrects oversized literal search invalid state and requests no IME personalized learning/autofill; 734 expected, workflows 52324807768 in_progress/none; 52324807872 completed/success at observation. New denial correction: clear query and type filters only on the exact observed denied tab (active or passive), preserve trail/order and unrelated tabs, reject stale tab instances. One focused host regression authored; 735 expected, new exact CI required. No regex/content search, real IME compliance or proactive OS revoke notification claim.
 
 455 proposed product IDs remain not_run; 197 direct partial host candidates, 202 with explicit method subsets, 165 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe literal search correction CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — literal search CI pending
 
@@ -1051,3 +1057,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52325235726 passed. Literal-search Foundation 52324807768 in progress at initial observation. Source review found denied listings cleared but retained per-tab query/type. Clear only the exact denied tab context on active list/read denial and passive pane list denial, reconstruct passive failure observation for updated tab, preserve unrelated tabs, trail/order and stale-instance guard. One targeted host test covers inactive and active exact context, stale replacements and no cross-tab change; 735 expected. No automatic revocation listener, persistence or full device/privacy acceptance. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52324807768/job161828433403 passed 734/734, 89 reports and unique method identities; TST-285 literal query bound assertions linked, 164 unmatched. Exact denied-tab filter cleanup 735-test CI 52325939961 in_progress/none; 52325939881 completed/success. No extra Android run or product promotion. WP-11 in progress.

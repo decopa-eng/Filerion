@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 165,
+  "unmatched_count": 164,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -17,7 +17,6 @@
         "TST-067",
         "TST-259",
         "TST-260",
-        "TST-285",
         "TST-286",
         "TST-287",
         "TST-291",
@@ -269,7 +268,16 @@
     "ids": [
       "TST-285"
     ],
-    "scope": "Literal oversized query correction authored at 031223dc438991dd2969f1feacc9a8813c181135; 734-test Foundation 52324807768 pending",
+    "scope": "Literal query bounds exact 734-source host evidence passed",
+    "evidence": "docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json",
     "remaining": "No regex, FTS, saved-query, real IME or provider acceptance."
+  },
+  "denial_filter_slice": {
+    "ids": [
+      "TST-092",
+      "TST-285"
+    ],
+    "scope": "Exact denied-tab filter cleanup authored at 9d8f7512568cf379baf709ab0bad57d82b18e3ac; Foundation 52325939961 pending",
+    "remaining": "No proactive revoke notification or actual device acceptance."
   }
 }
