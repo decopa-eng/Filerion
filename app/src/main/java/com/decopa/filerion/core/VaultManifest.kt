@@ -54,6 +54,16 @@ internal object VaultManifest {
         .putLong(id.generation).putLong(id.sequence)
         .putLong(id.id.mostSignificantBits).putLong(id.id.leastSignificantBits).array()
 
+    /** Structural preview only, never authenticated or a trusted latest pointer. */
+    fun inspect(encoded: ByteArray): VaultManifestId = checked {
+        if (encoded.size !in encodedSize(0)..MAX_BYTES ||
+            (encoded.size - encodedSize(0)) % ENTRY != 0) throw rejected()
+        val input = ByteBuffer.wrap(encoded)
+        if (input.int != MAGIC || input.get() != VERSION) throw rejected()
+        VaultManifestId(UUID(input.long, input.long), input.long, input.long,
+            UUID(input.long, input.long))
+    }
+
     private fun derived(dataKey: ByteArray, header: ByteArray): ByteArray {
         if (dataKey.size != 32) throw rejected()
         val mac = Mac.getInstance("HmacSHA256")

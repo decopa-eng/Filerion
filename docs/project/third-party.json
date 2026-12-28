@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "components": [
     {
       "id": "DEP-001",
@@ -249,7 +249,8 @@
       "candidate_backup_integration_evidence": "docs/quality/VAULT-BACKUP-INTEGRATION-52225351918.json",
       "candidate_notice_leads": "docs/quality/VAULT-NOTICE-LEADS.json",
       "candidate_notice_inventory": "docs/quality/VAULT-NOTICE-52226280316.json",
-      "candidate_backup_regression_evidence": "docs/quality/VAULT-BACKUP-INTEGRATION-52225791330.json"
+      "candidate_backup_regression_evidence": "docs/quality/VAULT-BACKUP-INTEGRATION-52225791330.json",
+      "candidate_package_evidence": "docs/quality/VAULT-PACKAGE-52226697826.json"
     },
     {
       "id": "DEP-013",

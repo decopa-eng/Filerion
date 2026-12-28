@@ -1,0 +1,83 @@
+{
+  "run_id": 52226697826,
+  "job_id": 161504860492,
+  "conclusion": "success",
+  "commit": "0da9b67daf09a1ba0efb4f944269b458c01fec37",
+  "jar_sha256": {
+    "androidx.annotation:annotation-jvm:1.8.2": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6",
+    "com.google.code.findbugs:jsr305:3.0.2": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+    "com.google.code.gson:gson:2.13.2": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+    "com.google.crypto.tink:tink-android:1.24.0": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+    "com.google.errorprone:error_prone_annotations:2.41.0": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+  },
+  "variants": [
+    {
+      "variant": "unminified",
+      "apk_bytes": 7771636,
+      "apk_sha256": "f172f358d1c0e86be4b24b3ab430292cd1c2f912ea1c6e6b501320c5175339da",
+      "dex_bytes": 7700012,
+      "dex_compressed_bytes": 7700012,
+      "defined_classes": 5758,
+      "candidate_class_counts": {
+        "tink": 2964,
+        "protobuf": 579,
+        "gson": 224,
+        "jsr305": 35,
+        "androidx_annotation": 75,
+        "errorprone": 29
+      },
+      "jsr305_concurrent_classes": [
+        "javax/annotation/concurrent/GuardedBy",
+        "javax/annotation/concurrent/Immutable",
+        "javax/annotation/concurrent/NotThreadSafe",
+        "javax/annotation/concurrent/ThreadSafe"
+      ],
+      "notice_lead_sha256": {
+        "assets/vault-notice-leads/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+        "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt": "3e497f6f2b8fb7a8b7562cc7e788cce0b1a12bb77d18ecb69dd7e1b33c8d7b47"
+      },
+      "permissions": 0,
+      "debug_signature_verified": true,
+      "minified": false,
+      "obfuscation": false
+    },
+    {
+      "variant": "r8_diagnostic",
+      "apk_bytes": 7771346,
+      "apk_sha256": "a6b36129cac7f98b8577109e11fa1cc5a97be562fdf1f3dda5e2f4f03dc50ca9",
+      "dex_bytes": 1113348,
+      "dex_compressed_bytes": 1113348,
+      "defined_classes": 1116,
+      "candidate_class_counts": {
+        "tink": 374,
+        "protobuf": 137,
+        "gson": 0,
+        "jsr305": 0,
+        "androidx_annotation": 1,
+        "errorprone": 0
+      },
+      "jsr305_concurrent_classes": [],
+      "notice_lead_sha256": {
+        "assets/vault-notice-leads/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+        "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt": "3e497f6f2b8fb7a8b7562cc7e788cce0b1a12bb77d18ecb69dd7e1b33c8d7b47"
+      },
+      "permissions": 0,
+      "debug_signature_verified": true,
+      "minified": true,
+      "obfuscation": false
+    }
+  ],
+  "apk_bytes_saved": 290,
+  "distribution": "not_authorized",
+  "android_runtime": "not_run",
+  "release": "not_run",
+  "license_clearance": false,
+  "publisher_trust_verified": false,
+  "dependency_adoption": false,
+  "planning_run": 52226697802,
+  "planning_conclusion": "success",
+  "apk_size_acceptance": false,
+  "reason": "non-DEX or packaging discrepancy requires investigation"
+}

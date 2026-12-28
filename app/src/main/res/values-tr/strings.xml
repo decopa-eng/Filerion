@@ -244,4 +244,14 @@
     <string name="peer_discovery_searching">Bu aktarım yerel ağda aranıyor…</string>
     <string name="peer_discovery_found">Alıcı adresi bulundu. Adresi kontrol edip Gönder işlemini ayrıca onaylayın. Keşif, kimlik doğrulaması değildir.</string>
     <string name="peer_discovery_not_found">Tek ve kesin bir bekleyen alıcı bulunamadı. Adresi elle girin.</string>
+    <string name="vault_inspect_title">Kasa yedeğini incele</string>
+    <string name="vault_inspect_notice">Yalnızca geliştirme biçimi. En fazla 2 GiB, salt okunur kontrol. Geri yükleme veya kilit açma yapılmaz. Kurtarma kodunu girmeden önce bildirilen kimlikleri kontrol edin. Envanter ve şifreli içerik özetleri doğrulanır; nesnelerin şifresi çözülmez ve güncellik kanıtlanmaz.</string>
+    <string name="vault_inspect_choose">Şifreli yedeği seç</string>
+    <string name="vault_inspect_identity">Dosyadan okunan doğrulanmamış kimlikler:\nKasa: %1$s\nNesil: %2$s\nAnlık kayıt sırası: %3$s\nAnlık kayıt: %4$s\nKurtarma: %5$s</string>
+    <string name="vault_inspect_code">Kurtarma kodu (71 karakter)</string>
+    <string name="vault_inspect_verify">Bu yedeği kontrol et</string>
+    <string name="vault_inspect_result">Doğrulanan envanter ve şifreli içerik eşleşti: %1$d nesne, %2$s okundu. Nesne şifre çözümü, geri yükleme ve güncellik doğrulanmadı.</string>
+    <string name="vault_inspect_working">Seçilen yedek okunuyor…</string>
+    <string name="vault_inspect_failed">Yedek kontrolü başarısız oldu, kesildi veya sınırı aştı. Hiçbir kasa değiştirilmedi.</string>
+    <string name="vault_inspect_busy">Başka bir okuma henüz bitmedi. Bitince tekrar deneyin.</string>
 </resources>

@@ -1,0 +1,131 @@
+package com.decopa.filerion.core
+
+import java.io.IOException
+import java.io.InputStream
+import java.nio.ByteBuffer
+import java.security.GeneralSecurityException
+import java.security.MessageDigest
+
+/** A read-only candidate backup inspection. The preview is untrusted until
+ * code authentication; even a successful check proves only the observed
+ * ciphertext matches the authenticated inventory, not object AEAD validity,
+ * freshness, restoration, durable storage, or authority to change a vault. */
+internal object VaultBackupInspection {
+    internal const val MAX_BYTES = 2L * 1024 * 1024 * 1024
+    internal data class Preview(val manifest: VaultManifestId, val recovery: VaultRecoveryId,
+                                val prefixSha256: String)
+    internal data class Result(val objects: Int, val checkedBytes: Long)
+    private data class Prefix(val preview: Preview, val record: ByteArray, val manifest: ByteArray,
+                              val bytes: Long)
+
+    private fun rejected() = IOException("Vault backup inspection unavailable")
+    private inline fun <T> checked(action: () -> T): T = try { action() }
+    catch (failure: StagedCopy.Cancelled) { throw failure }
+    catch (_: IOException) { throw rejected() }
+    catch (_: GeneralSecurityException) { throw rejected() }
+    catch (_: RuntimeException) { throw rejected() }
+
+    private fun check(cancelled: () -> Boolean) {
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+    }
+
+    private fun read(input: InputStream, size: Int, cancelled: () -> Boolean): ByteArray {
+        val bytes = ByteArray(size)
+        var offset = 0
+        while (offset < size) {
+            check(cancelled)
+            val n = input.read(bytes, offset, size - offset)
+            check(cancelled)
+            if (n <= 0 || n > size - offset) throw rejected()
+            offset += n
+        }
+        return bytes
+    }
+
+    private fun hex(bytes: ByteArray): String {
+        val alphabet = "0123456789abcdef"
+        return CharArray(bytes.size * 2).also { chars ->
+            for (i in bytes.indices) {
+                val value = bytes[i].toInt() and 255
+                chars[i * 2] = alphabet[value ushr 4]
+                chars[i * 2 + 1] = alphabet[value and 15]
+            }
+        }.concatToString()
+    }
+
+    private fun prefix(input: InputStream, limit: Long, cancelled: () -> Boolean): Prefix {
+        if (limit !in 1..MAX_BYTES || limit < VaultBackup.HEADER_BYTES) throw rejected()
+        val raw = read(input, VaultBackup.HEADER_BYTES, cancelled)
+        val h = ByteBuffer.wrap(raw)
+        if (h.int != VaultBackup.MAGIC || h.get() != VaultBackup.VERSION) throw rejected()
+        val size = h.int
+        if (size !in VaultManifest.encodedSize(0)..VaultManifest.MAX_BYTES) throw rejected()
+        val bytes = raw.size.toLong() + VaultRecovery.RECORD_BYTES + size
+        if (bytes > limit) throw rejected()
+        val record = read(input, VaultRecovery.RECORD_BYTES, cancelled)
+        val manifest = read(input, size, cancelled)
+        val recovery = VaultRecovery.inspect(record)
+        val id = VaultManifest.inspect(manifest)
+        if (recovery.vault != id.vault || recovery.generation != id.generation) throw rejected()
+        val hash = MessageDigest.getInstance("SHA-256")
+        hash.update(raw)
+        hash.update(record)
+        hash.update(manifest)
+        return Prefix(Preview(id, recovery, hex(hash.digest())), record, manifest, bytes)
+    }
+
+    fun inspect(open: () -> InputStream, cancelled: () -> Boolean = { false }): Preview = checked {
+        check(cancelled)
+        val result = open().use { prefix(it, MAX_BYTES, cancelled).preview }
+        check(cancelled)
+        result
+    }
+
+    /** Reopen the selected source and require the exact reviewed prefix.
+     * The caller owns the code buffer, which is consumed on every exit. */
+    fun verify(expected: Preview, entered: CharArray, limit: Long, open: () -> InputStream,
+               cancelled: () -> Boolean = { false }): Result {
+        try {
+            return checked {
+                check(cancelled)
+                val result = open().use { input ->
+                    val p = prefix(input, limit, cancelled)
+                    if (p.preview != expected) throw rejected()
+                    val secret = VaultRecoveryCode.decode(entered) ?: throw rejected()
+                    val key = try { VaultRecovery.open(expected.recovery, p.record, secret) }
+                    finally { secret.fill(0); entered.fill('\u0000') }
+                    val entries = try { VaultManifest.open(expected.manifest, key, p.manifest) }
+                    finally { key.fill(0) }
+                    var remaining = limit - p.bytes
+                    for (entry in entries) {
+                        check(cancelled)
+                        if (entry.ciphertextBytes > remaining) throw rejected()
+                        remaining -= entry.ciphertextBytes
+                    }
+                    val buffer = ByteArray(64 * 1024)
+                    try {
+                        for (entry in entries) {
+                            val digest = MessageDigest.getInstance("SHA-256")
+                            var left = entry.ciphertextBytes
+                            while (left > 0) {
+                                check(cancelled)
+                                val request = minOf(left, buffer.size.toLong()).toInt()
+                                val n = input.read(buffer, 0, request)
+                                check(cancelled)
+                                if (n <= 0 || n > request) throw rejected()
+                                digest.update(buffer, 0, n)
+                                left -= n
+                            }
+                            if (hex(digest.digest()) != entry.evidence.sha256) throw rejected()
+                        }
+                        check(cancelled)
+                        if (input.read() != -1) throw rejected()
+                    } finally { buffer.fill(0) }
+                    Result(entries.size, limit - remaining)
+                }
+                check(cancelled)
+                result
+            }
+        } finally { entered.fill('\u0000') }
+    }
+}
