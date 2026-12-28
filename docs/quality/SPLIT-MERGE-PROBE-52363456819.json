@@ -1,0 +1,45 @@
+{
+  "commit": "8b8c7b333ac97d0782ff915a032b3af5282a311f",
+  "candidate": "a9e3cba6d19a33229d2d6c627c22cb8823041bf7",
+  "blobs": {
+    "app/src/main/java/com/decopa/filerion/core/SplitMerge.kt": "6c43bd6e2549eb03566a10566a005bc6cbbab0df",
+    "app/src/test/java/com/decopa/filerion/core/SplitMergeTest.kt": "85e00fa4ead44c57ba72d932f956ee74accb9d69"
+  },
+  "run_id": "52363456819",
+  "gradle": "9.9.4",
+  "kotlin": "2.4.20",
+  "tests": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "exactRoundTripIncludesEmptyAndUnevenFinalPart",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "rejectsCorruptionTruncationExcessReadbackAndCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages",
+      "status": "passed"
+    }
+  ],
+  "scope": "isolated targeted host class only",
+  "integration": "not_run",
+  "android_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "date": "2026-12-28",
+  "job_id": 161961064373,
+  "conclusion": "success",
+  "planning_run": 52363456874,
+  "planning_conclusion": "success",
+  "artifacts_retained": false
+}

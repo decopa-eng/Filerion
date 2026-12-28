@@ -45,9 +45,12 @@ import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.FileChecksum
+import com.decopa.filerion.core.SplitManifestPreview
+import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
+import com.decopa.filerion.storage.SafSplitManifestReader
 import com.decopa.filerion.core.StorageAnalysis
 import com.decopa.filerion.core.SubtreeAnalysis
 import com.decopa.filerion.core.DirectoryListing
@@ -548,6 +551,10 @@ class MainActivity : Activity() {
                 if (FileChecksum.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.checksum_title)
                     setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
+                })
+                if (SplitManifestPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.split_manifest_title)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_MANIFEST) } }
                 })
                 if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.git_head_title)
@@ -1646,12 +1653,13 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
+        data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1668,6 +1676,7 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
+            PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
@@ -1691,6 +1700,7 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> R.string.preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
+            PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
@@ -1707,6 +1717,8 @@ class MainActivity : Activity() {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.SPLIT_MANIFEST -> PreviewContent.SplitManifest(SafSplitManifestReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
@@ -1773,6 +1785,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.SplitManifest -> showSplitManifest(preview.value)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2028,6 +2041,30 @@ class MainActivity : Activity() {
             render()
             if (active && tabs.active?.id == tabId && result === snapshot) onPreparationFailed()
         }
+    }
+
+    private fun showSplitManifest(manifest: SplitMerge.Manifest) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.split_manifest_notice,manifest.parts.size,manifest.bytes)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                text = SplitMerge.encode(manifest)
+                typeface = Typeface.MONOSPACE
+                textDirection = View.TEXT_DIRECTION_LTR
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.split_manifest_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showChecksum(evidence: StagedCopyEvidence, entry: DirectoryEntry,
