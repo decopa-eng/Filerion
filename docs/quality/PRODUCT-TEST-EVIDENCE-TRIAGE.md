@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 203 |
-| full_scope_feature_gated | 50 |
-| unmatched_direct_evidence | 161 |
+| direct_partial_host | 205 |
+| full_scope_feature_gated | 51 |
+| unmatched_direct_evidence | 158 |
 | device_scenario_partial | 5 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -95,3 +95,13 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **DavSessionTest** (dav_session): Missing Basic credentials never fall back to anonymous; cancellation suppresses receipt but retains private verified stage; closed/stale session rejects start/result. Residual: Synthetic transport session; no real profile/account switch, OS permission, network retry budget or provider persistence. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt).
 - **DavNavigationTest** (dav_navigation): Partial listing admits only exact known-size bounded observed file; stale navigation and duplicate results rejected. Residual: No real remote disconnect/version/cursor or full coverage claim. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt).
 - **ZipPreviewWorkspaceTest** (zip_workspace): Cancelled or malformed ZIP metadata workspace read cleans its own staging slot; mismatched length rejected; symlink and foreign directory preserved. Residual: No extraction/output quotas, process death or disk-full; metadata staging only. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt).
+
+## Explorer assertion audit and batch rename result — 2026-12-28
+
+[712/712 build](BATCH-RENAME-BUILD-52302361374.json) and [712 unique passed methods](JUNIT-METHODS-52302361374.json) observed at exact 43c9eabd8b3b95e372fd1acf7f0360c4a505792e. Reviewed 26 registry rows against actual method assertions; removed 29 broad associations (notably name search is not extension selection). 61 rows now carry explicit method subsets; remaining historical group associations are provisional and must not be counted as individually verified requirements. All 455 not_run. TST-293 is execution-gated; preview is not execution.
+
+- EntryViewTest (explorer_search_exact): Literal search, Turkish case, raw object identity, loaded-list bound, declared MIME category filtering, deterministic order and prepared cache isolation. Residual: No advanced query, paging/cancellation, persistent index, UI rendering, extension matching or Android revoke. [Exact source](https://github.com/decopa-eng/Filerion/blob/43c9eabd8b3b95e372fd1acf7f0360c4a505792e/app/src/test/java/com/decopa/filerion/core/EntryViewTest.kt).
+- ExplorerSelectionTest (explorer_selection_exact): Exact observed selection and stale identity guards, visible inversion and range, separate final ASCII extension and declared MIME, no hidden/unknown matches. Residual: No device rendering, permissions, provider paging or filesystem mutation. [Exact source](https://github.com/decopa-eng/Filerion/blob/43c9eabd8b3b95e372fd1acf7f0360c4a505792e/app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt).
+- ExplorerTabsTest (explorer_tabs_exact): In-memory tab context survives switching; replacement rejects old ID, navigation resets filter and retains order. Residual: No persistent restoration, view-layout persistence, profile revoke, mount identity or transfer commit. [Exact source](https://github.com/decopa-eng/Filerion/blob/43c9eabd8b3b95e372fd1acf7f0360c4a505792e/app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt).
+- ExplorerPanesTest (explorer_panes_exact): Stable pair across focus changes; stale context rejected; side-by-side boundary 600dp. Residual: No actual window resize/focus/keyboard/accessibility, destination commit or rotation. [Exact source](https://github.com/decopa-eng/Filerion/blob/43c9eabd8b3b95e372fd1acf7f0360c4a505792e/app/src/test/java/com/decopa/filerion/core/ExplorerPanesTest.kt).
+- BatchRenamePolicyTest (batch_rename_exact): Deterministic literal name mapping independent of selection ordering, existing/batch/equivalent collisions, invalid/partial/stale input rejection; original objects unchanged. Residual: No provider-specific rename, locale variation test, stale external version, real filesystem rename/rollback, or UI acceptance. [Exact source](https://github.com/decopa-eng/Filerion/blob/43c9eabd8b3b95e372fd1acf7f0360c4a505792e/app/src/test/java/com/decopa/filerion/core/BatchRenamePolicyTest.kt).

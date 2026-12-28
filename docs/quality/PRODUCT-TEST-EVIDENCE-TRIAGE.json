@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 203,
-    "full_scope_feature_gated": 50,
-    "unmatched_direct_evidence": 161,
+    "direct_partial_host": 205,
+    "full_scope_feature_gated": 51,
+    "unmatched_direct_evidence": 158,
     "device_scenario_partial": 5,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -890,6 +890,108 @@
       "host_run": 52301350804,
       "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
       "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "explorer_search_exact",
+      "name": "EntryViewTest",
+      "blob_sha": "756199b8dc8ed620e4358c6c55ba3bca30f0aa7e",
+      "methods": [
+        "searchIsCaseInsensitiveAndLiteral",
+        "turkishDottedCase",
+        "identicalNamesPreserveDistinctOriginalEntries",
+        "displayedControlReplacementIsSearchable",
+        "oversizedListingRejected",
+        "foldersFirstInBothNameOrders",
+        "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache",
+        "typeFilterUsesDeclaredMimeAndCombinesWithSearchAndOrdering"
+      ],
+      "covered": "Literal search, Turkish case, raw object identity, loaded-list bound, declared MIME category filtering, deterministic order and prepared cache isolation.",
+      "gap": "No advanced query, paging/cancellation, persistent index, UI rendering, extension matching or Android revoke.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryViewTest.kt",
+      "app_source": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "host_run": 52302361374,
+      "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "key": "explorer_selection_exact",
+      "name": "ExplorerSelectionTest",
+      "blob_sha": "1ad81c502c74ac7a2649492e6a2d8419d31ba097",
+      "methods": [
+        "toggleUsesExactObservedObject",
+        "equalButDifferentSnapshotCannotChangeSelection",
+        "visibleOnlySelectionOnPartialListing",
+        "inverseRemovesHiddenSelection",
+        "rebindClearsSameIdAcrossRoots",
+        "fullBoundSelectionAndInverse",
+        "filterClearAndEndInvalidatePreviousActions",
+        "rangeSelectsOnlyVisibleItemsInEitherDirection",
+        "rangeOrderChangesAndExplicitResetNeverUseOldAnchor",
+        "changedVisibleSubsetInvalidatesHiddenRangeAnchor",
+        "extensionMatchUsesFinalRawSuffixNotMimeAndOnlyVisibleFiles",
+        "mimeMatchIsExactCaseInsensitiveAndIndependentOfSuffix",
+        "matchingRejectsStaleScopeAndUnsupportedSuffixWithoutChangingSelection"
+      ],
+      "covered": "Exact observed selection and stale identity guards, visible inversion and range, separate final ASCII extension and declared MIME, no hidden/unknown matches.",
+      "gap": "No device rendering, permissions, provider paging or filesystem mutation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt",
+      "app_source": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "host_run": 52302361374,
+      "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "key": "explorer_tabs_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "95f6de7c77bef7e173cd0596d04bd9539cbe1b90",
+      "methods": [
+        "separateTabContextsPreserved",
+        "replaceResetsContextAndRejectsOldId",
+        "navigationResetsFilterButNotOrder",
+        "clearAndReopenNeverReuseIds"
+      ],
+      "covered": "In-memory tab context survives switching; replacement rejects old ID, navigation resets filter and retains order.",
+      "gap": "No persistent restoration, view-layout persistence, profile revoke, mount identity or transfer commit.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "host_run": 52302361374,
+      "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "key": "explorer_panes_exact",
+      "name": "ExplorerPanesTest",
+      "blob_sha": "4acd21ae001069296c74bdd90910adabbb3c2f62",
+      "methods": [
+        "activatesTwoExistingTabsAndStableSlots",
+        "observationRejectsChangedContextEvenWithSameRootAndId",
+        "responsiveBoundary"
+      ],
+      "covered": "Stable pair across focus changes; stale context rejected; side-by-side boundary 600dp.",
+      "gap": "No actual window resize/focus/keyboard/accessibility, destination commit or rotation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerPanesTest.kt",
+      "app_source": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "host_run": 52302361374,
+      "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "key": "batch_rename_exact",
+      "name": "BatchRenamePolicyTest",
+      "blob_sha": "00940057b78ea581dcc8db8c63bb5ce786210f42",
+      "methods": [
+        "deterministicLiteralMappingPreservesOriginalAndIgnoresSelectionOrder",
+        "collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+        "partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit",
+        "invalidScopeAndExpansionBoundsRejectWithoutMutation"
+      ],
+      "covered": "Deterministic literal name mapping independent of selection ordering, existing/batch/equivalent collisions, invalid/partial/stale input rejection; original objects unchanged.",
+      "gap": "No provider-specific rename, locale variation test, stale external version, real filesystem rename/rollback, or UI acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BatchRenamePolicyTest.kt",
+      "app_source": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "host_run": 52302361374,
+      "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
     }
   ],
   "rows": [
@@ -925,12 +1027,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "selection",
-        "export_handoff"
+        "export_handoff",
+        "explorer_selection_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "toggleUsesExactObservedObject",
+            "equalButDifferentSnapshotCannotChangeSelection"
+          ],
+          "registry_steps": [
+            "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-003",
@@ -1112,13 +1227,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "explorer_search_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "searchIsCaseInsensitiveAndLiteral",
+            "turkishDottedCase",
+            "identicalNamesPreserveDistinctOriginalEntries",
+            "typeFilterUsesDeclaredMimeAndCombinesWithSearchAndOrdering"
+          ],
+          "registry_steps": [
+            "Literal scoped name/metadata search, raw identity independent of locale."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-012",
@@ -1148,14 +1278,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "selection",
-        "tabs"
+        "explorer_tabs_exact",
+        "explorer_panes_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_tabs_exact",
+          "methods": [
+            "separateTabContextsPreserved",
+            "replaceResetsContextAndRejectsOldId"
+          ],
+          "registry_steps": [
+            "Restore tabs/dual pane by stable identity; destination fixed despite focus change."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "activatesTwoExistingTabsAndStableSlots"
+          ],
+          "registry_steps": [
+            "Restore tabs/dual pane by stable identity; destination fixed despite focus change."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-014",
@@ -1169,13 +1322,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "panes"
+        "explorer_panes_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "responsiveBoundary"
+          ],
+          "registry_steps": [
+            "Adaptive panes, keyboard and drag/drop; denied target visibly blocked."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-015",
@@ -1187,11 +1352,27 @@
         "FLR-08"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "batch_rename_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "batch_rename_exact",
+          "methods": [
+            "collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+            "partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit",
+            "invalidScopeAndExpansionBoundsRejectWithoutMutation"
+          ],
+          "registry_steps": [
+            "Preview target-specific batch rename collisions and revalidate stale plans."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-016",
@@ -2535,13 +2716,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "tabs",
         "folder_trail",
-        "request_epoch"
+        "request_epoch",
+        "explorer_tabs_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_tabs_exact",
+          "methods": [
+            "replaceResetsContextAndRejectsOldId",
+            "navigationResetsFilterButNotOrder",
+            "clearAndReopenNeverReuseIds"
+          ],
+          "registry_steps": [
+            "Typed scoped routes, valid restoration; stale URI never redirects."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-084",
@@ -2936,14 +3131,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search",
-        "request_epoch"
+        "request_epoch",
+        "explorer_search_exact"
       ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "turkishDottedCase",
+            "identicalNamesPreserveDistinctOriginalEntries"
+          ],
+          "registry_steps": [
+            "TR/EN, plural/number/RTL; raw filename independent of display."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-106",
@@ -3831,14 +4039,27 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "picker",
-        "tabs",
-        "request_epoch"
+        "request_epoch",
+        "explorer_tabs_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_tabs_exact",
+          "methods": [
+            "replaceResetsContextAndRejectsOldId",
+            "clearAndReopenNeverReuseIds"
+          ],
+          "registry_steps": [
+            "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-155",
@@ -4006,13 +4227,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "explorer_search_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "searchIsCaseInsensitiveAndLiteral",
+            "turkishDottedCase",
+            "identicalNamesPreserveDistinctOriginalEntries"
+          ],
+          "registry_steps": [
+            "Keep raw identity independent of search keys; define exact, locale-aware and approximate modes; short-query fallback; host SQLite probe recorded, Android matrix pending."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-163",
@@ -4076,14 +4311,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "panes"
+        "explorer_panes_exact"
       ],
       "device_scenarios": [
         "D2",
         "D5"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "responsiveBoundary"
+          ],
+          "registry_steps": [
+            "Semantics, focus order, keyboard actions, adaptive window handling and automated plus manual assistive tests."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-167",
@@ -4462,11 +4709,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "explorer_search_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "searchIsCaseInsensitiveAndLiteral",
+            "turkishDottedCase",
+            "oversizedListingRejected"
+          ],
+          "registry_steps": [
+            "Use separate literal and advanced query modes, parameter binding, scope filter and bounded search; test locale and revocation, purge sensitive derivative data."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-189",
@@ -4596,15 +4857,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search",
         "entry_properties",
-        "request_epoch"
+        "request_epoch",
+        "explorer_search_exact"
       ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "identicalNamesPreserveDistinctOriginalEntries",
+            "displayedControlReplacementIsSearchable"
+          ],
+          "registry_steps": [
+            "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-197",
@@ -4618,14 +4892,38 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "selection",
-        "panes"
+        "explorer_selection_exact",
+        "explorer_panes_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "toggleUsesExactObservedObject",
+            "equalButDifferentSnapshotCannotChangeSelection",
+            "rebindClearsSameIdAcrossRoots"
+          ],
+          "registry_steps": [
+            "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "observationRejectsChangedContextEvenWithSameRootAndId"
+          ],
+          "registry_steps": [
+            "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-198",
@@ -5666,11 +5964,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "tabs"
+        "explorer_tabs_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_tabs_exact",
+          "methods": [
+            "separateTabContextsPreserved"
+          ],
+          "registry_steps": [
+            "Save different view layouts, reopen and revoke one profile."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-254",
@@ -5684,13 +5994,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "explorer_search_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "foldersFirstInBothNameOrders",
+            "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache"
+          ],
+          "registry_steps": [
+            "Sort ascending/descending, refresh pages and restore selection."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-255",
@@ -5704,14 +6027,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "visible_range",
-        "metadata_selection"
+        "explorer_selection_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "rangeSelectsOnlyVisibleItemsInEitherDirection",
+            "rangeOrderChangesAndExplicitResetNeverUseOldAnchor",
+            "changedVisibleSubsetInvalidatesHiddenRangeAnchor"
+          ],
+          "registry_steps": [
+            "Select range, change order, invalidate anchor."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-256",
@@ -5725,11 +6061,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "selection"
+        "explorer_selection_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "visibleOnlySelectionOnPartialListing",
+            "inverseRemovesHiddenSelection",
+            "fullBoundSelectionAndInverse"
+          ],
+          "registry_steps": [
+            "Invert in visible scope and attempt whole-folder inverse before and after completion."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-257",
@@ -5743,14 +6093,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search",
-        "metadata_selection"
+        "explorer_selection_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "extensionMatchUsesFinalRawSuffixNotMimeAndOnlyVisibleFiles",
+            "mimeMatchIsExactCaseInsensitiveAndIndependentOfSuffix",
+            "matchingRejectsStaleScopeAndUnsupportedSuffixWithoutChangingSelection"
+          ],
+          "registry_steps": [
+            "Select by extension and MIME separately, inspect result and change scope."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-258",
@@ -6229,13 +6592,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search",
-        "selection",
-        "directory_listing"
+        "directory_listing",
+        "explorer_search_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "oversizedListingRejected",
+            "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache"
+          ],
+          "registry_steps": [
+            "Search with bounded result/page limits; cancel and start new query; inject partial page, duplicate and timeout."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-285",
@@ -6297,11 +6672,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "tabs"
+        "explorer_tabs_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_tabs_exact",
+          "methods": [
+            "separateTabContextsPreserved",
+            "replaceResetsContextAndRejectsOldId",
+            "clearAndReopenNeverReuseIds"
+          ],
+          "registry_steps": [
+            "Save workspace; restart; remount different volume; revoke grant; switch tabs and try unresolved navigation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-289",
@@ -6315,11 +6704,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "panes"
+        "explorer_panes_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "activatesTwoExistingTabsAndStableSlots",
+            "observationRejectsChangedContextEvenWithSameRootAndId"
+          ],
+          "registry_steps": [
+            "Prepare transfer; switch pane and rotate; confirm; replace target and retry stale intent."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-290",
@@ -6333,14 +6735,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "panes"
+        "explorer_panes_exact"
       ],
       "device_scenarios": [
         "D2",
         "D5"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "activatesTwoExistingTabsAndStableSlots",
+            "responsiveBoundary"
+          ],
+          "registry_steps": [
+            "Resize repeatedly; switch pane by keyboard; invoke accessible alternative; check focus and confirmation after rotation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-291",
@@ -6368,11 +6783,26 @@
         "FLR-08"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "batch_rename_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "batch_rename_exact",
+          "methods": [
+            "deterministicLiteralMappingPreservesOriginalAndIgnoresSelectionOrder",
+            "invalidScopeAndExpansionBoundsRejectWithoutMutation"
+          ],
+          "registry_steps": [
+            "Generate preview twice; reorder list; change locale; compare confirmed mapping and inspect filesystem."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-293",
@@ -6384,11 +6814,12 @@
         "FLR-08"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not run execution acceptance until capability-specific SafeCore/provider implementation exists.",
+      "scope_gap": "Real rename execution and journaled cycle recovery are not implemented; preview-only feature has no mutation authority."
     },
     {
       "id": "TST-294",
@@ -8875,11 +9306,23 @@
       "product_status": "not_run",
       "classification": "physical_measurement",
       "host_evidence_groups": [
-        "panes"
+        "explorer_panes_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Defer to final matched device/candidate measurement; no host substitute."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_panes_exact",
+          "methods": [
+            "responsiveBoundary"
+          ],
+          "registry_steps": [
+            "Exercise resize and font scaling; traverse focus order; compare action semantics."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-426",
@@ -9268,11 +9711,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "explorer_search_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "identicalNamesPreserveDistinctOriginalEntries",
+            "displayedControlReplacementIsSearchable"
+          ],
+          "registry_steps": [
+            "Validate resource schema and render formatting fixtures; compare stable raw filename identity."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-449",
@@ -9286,12 +9742,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search",
-        "request_epoch"
+        "request_epoch",
+        "explorer_search_exact",
+        "explorer_selection_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "host_method_refs": [
+        {
+          "group": "explorer_search_exact",
+          "methods": [
+            "identicalNamesPreserveDistinctOriginalEntries",
+            "displayedControlReplacementIsSearchable"
+          ],
+          "registry_steps": [
+            "Render fixture names and accessibility labels; select matching visible rows."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "explorer_selection_exact",
+          "methods": [
+            "toggleUsesExactObservedObject",
+            "visibleOnlySelectionOnPartialListing"
+          ],
+          "registry_steps": [
+            "Render fixture names and accessibility labels; select matching visible rows."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-450",
@@ -9400,7 +9881,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative source assertion triage; top-level app_source and host_run identify historical default groups; groups may override both with their own exact evidence. No individual JUnit XML retained, no full product promotions. Phase context is navigation.",
+  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -9568,6 +10049,58 @@
         "TST-211",
         "TST-213"
       ]
+    },
+    {
+      "commit": "6c0cbd3ba19b558ba70af474cd42c84e7b74cec0",
+      "previous_counts": {
+        "direct_partial_host": 203,
+        "full_scope_feature_gated": 50,
+        "unmatched_direct_evidence": 161,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "explorer_search_exact",
+        "explorer_selection_exact",
+        "explorer_tabs_exact",
+        "explorer_panes_exact",
+        "batch_rename_exact"
+      ],
+      "note": "Reconciled 26 Explorer/rename rows against exact registry steps and observed source methods. Removed coarse cross-feature links; retained remaining historical associations as provisional. Full product status not_run.",
+      "method_index": "docs/quality/JUNIT-METHODS-52302361374.json",
+      "reviewed_rows": [
+        "TST-002",
+        "TST-011",
+        "TST-013",
+        "TST-014",
+        "TST-083",
+        "TST-105",
+        "TST-154",
+        "TST-162",
+        "TST-166",
+        "TST-188",
+        "TST-196",
+        "TST-197",
+        "TST-253",
+        "TST-254",
+        "TST-255",
+        "TST-256",
+        "TST-257",
+        "TST-284",
+        "TST-288",
+        "TST-289",
+        "TST-290",
+        "TST-425",
+        "TST-448",
+        "TST-449",
+        "TST-015",
+        "TST-292"
+      ],
+      "removed_coarse_links": 29,
+      "method_links": 63,
+      "rows_with_method_subsets": 61
     }
   ]
 }

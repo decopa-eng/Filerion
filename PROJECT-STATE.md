@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest verified build and assertion audit (2026-12-28):** 43c9eab passed 712/712, 84 reports and all 712 method identities retained; signed zero-permission standard APK 4266256 bytes. [Build](docs/quality/BATCH-RENAME-BUILD-52302361374.json), [method index](docs/quality/JUNIT-METHODS-52302361374.json). 26 Explorer/rename registry rows reviewed, 61 rows have explicit method subsets; broader historical associations provisional. All 455 product statuses not_run. WP-11 remains active.
+
 **Latest exact method evidence review (2026-12-28):** 708/708 verified baseline 5b37d53; eight additional security/recovery/ZIP groups with per-ID method subsets from retained observed index. 203/455 direct partial host, 161 unmatched. Batch rename 43c9eab 712-test CI pending at observation; no additional Android run or app change. WP-11 in progress.
 
 **Latest verified application build (2026-12-28):** 5b37d53, 708/708 and 708 unique method outcomes retained, 83 reports, lint and debug signature; [build](docs/quality/DRAFT-REPLACE-BUILD-52301350804.json) and [method index](docs/quality/JUNIT-METHODS-52301350804.json). Current 43c9eab batch rename preview 712-test CI pending; historical 455-ID triage now 188 direct partial host. No device/release/product promotion.
@@ -790,3 +792,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52302617406 on 7aeed36 passed. Reviewed batch rename preview core and UI; no mutation path, full rename execution remains excluded. Foundation 52302361374 still in_progress. Reused exact passed method identities for eight additional groups on 5b37d53: vault recovery/export/snapshot/key wrap/key lifecycle, peer TLS trust/revoke, DAV session/navigation and ZIP workspace. Per-ID method subsets recorded, 15 new direct partial IDs; no full scenario acceptance or new host runs. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Foundation 52302361374/job161752132117 success on 43c9eabd8b3b95e372fd1acf7f0360c4a505792e, 712/712, 84 reports, 29 chunks, zero failures/errors/skips, standard/Connect assemble/lint/signatures verified, no retained APK. Corrected 29 broad Explorer group references across 26 rows, linked exact source assertions, TST-293 explicitly execution-gated; no product status promotion. No additional Android run or app change. WP-11 in progress, WP-12 pending.
