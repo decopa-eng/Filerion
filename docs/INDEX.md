@@ -643,3 +643,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated Gradle security-update diagnostic](../scripts/probe_gradle_security_update.py)
 - [Successful Gradle security-update diagnostic](quality/GRADLE-SECURITY-52285672861.json)
 - [Patched Gradle dependency graph comparison](../scripts/probe_patched_gradle_graph.py)
+- [Patched Gradle dependency comparison evidence](quality/PATCHED-GRADLE-GRAPH-52287893680.json)
+- [Development Gradle security exception](project/GRADLE-DEVELOPMENT-DECISION.md)

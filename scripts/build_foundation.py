@@ -24,6 +24,22 @@ def main():
     p = profile["candidate_profiles"][0]
     if (p["id"], p["gradle"], p["agp"], p["kotlin"]) != ("TC-A","9.5.1","9.3.1","2.4.20"):
         raise ValueError("Unexpected evaluation profile")
+    # Bounded security exception: the historical research profile is immutable.
+    # No silent fallback to the affected distribution.
+    security = json.loads((ROOT/"docs/quality/GRADLE-SECURITY-52285672861.json").read_text())
+    graph = json.loads((ROOT/"docs/quality/PATCHED-GRADLE-GRAPH-52287893680.json").read_text())
+    version = "9.9.4"
+    checksum = "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
+    if (security["conclusion"] != "success" or security["gradle"] != version or
+        security["gradle_zip_sha256_verified"] != checksum or
+        security["agp"] != p["agp"] or security["kotlin"] != p["kotlin"] or
+        graph["conclusion"] != "success" or graph["gradle"] != version or
+        graph["app_source"] != security["app_source"] or
+        not graph["runtime_graph_and_artifacts_equal"] or graph["matched_coordinates"] != 0):
+        raise ValueError("Missing development security exception evidence")
+    print("FOUNDATION_TOOLCHAIN " + json.dumps({"gradle":version,"sha256_expected":checksum,
+          "agp":p["agp"],"kotlin":p["kotlin"],"documented_full_kgp_support":False,
+          "scope":"development_only","release":"not_run"}),flush=True)
     sdk = Path(os.environ["ANDROID_HOME"])
     jar = sdk/"platforms/android-37.0/android.jar"
     if properties(jar.parent/"source.properties").get("Pkg.Revision")!="2":
@@ -41,10 +57,10 @@ def main():
         env = {**os.environ,"JAVA_HOME":java,"PATH":java+"/bin:"+os.environ["PATH"],
                "GRADLE_USER_HOME":str(work/"gradle-home")}
         dist=work/"gradle.zip"
-        fetch("https://services.gradle.org/distributions/gradle-9.5.1-bin.zip",dist,250_000_000,180)
-        verify_sha(dist,p["gradle_bin_sha256_expected"])
+        fetch(f"https://services.gradle.org/distributions/gradle-{version}-bin.zip",dist,250_000_000,180)
+        verify_sha(dist,checksum)
         subprocess.run(["unzip","-q",str(dist),"-d",str(work)],check=True,timeout=60)
-        cmd=[str(work/"gradle-9.5.1/bin/gradle"),"--no-daemon","--console=plain","--stacktrace",
+        cmd=[str(work/f"gradle-{version}/bin/gradle"),"--no-daemon","--console=plain","--stacktrace",
              "--project-dir",str(proj),"--write-verification-metadata","sha256"]
         for task in (":app:assembleDebug",":app:testDebugUnitTest",":app:lintDebug"):
             subprocess.run(cmd+[task],env=env,stdin=subprocess.DEVNULL,check=True,timeout=420)
