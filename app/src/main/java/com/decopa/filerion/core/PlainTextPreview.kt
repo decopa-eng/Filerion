@@ -6,10 +6,12 @@ import java.io.InterruptedIOException
 import java.nio.ByteBuffer
 import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
+import java.nio.charset.Charset
 
 data class TextPreview(val text: String, val truncated: Boolean)
 
-/** Bounded UTF-8 plain text only; no HTML, sniffing, execution or persistent cache. */
+/** Bounded plain text; UTF-8 default, explicit subtitle-only legacy path.
+ * No HTML interpretation, encoding guessing, execution or persistent cache. */
 object PlainTextPreview {
     const val MAX_BYTES = 64 * 1024
     const val MAX_CHARS = 8192
@@ -23,7 +25,16 @@ object PlainTextPreview {
     /** A declared length is a consistency check, not a content/version proof.
      * Read one extra byte at the cap even if the provider declares less. */
     internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
-                              cancelled: () -> Boolean = { false }): TextPreview {
+                              cancelled: () -> Boolean = { false }): TextPreview =
+        readDecoded(open,expectedBytes,Charsets.UTF_8,cancelled)
+
+    /** Explicit subtitle-only compatibility path. Never auto-fallback from UTF-8. */
+    internal fun readWindows1254Observed(open: () -> InputStream, expectedBytes: Long?,
+                                         cancelled: () -> Boolean): TextPreview =
+        readDecoded(open,expectedBytes,Charset.forName("windows-1254"),cancelled)
+
+    private fun readDecoded(open: () -> InputStream, expectedBytes: Long?, charset: Charset,
+                            cancelled: () -> Boolean): TextPreview {
         if (expectedBytes != null && expectedBytes < 0) throw IOException("Invalid preview length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Preview cancelled")
@@ -47,10 +58,13 @@ object PlainTextPreview {
             if (expectedBytes != null && count.toLong() != minOf(expectedBytes, buffer.size.toLong()))
                 throw IOException("Preview length changed")
             val truncated = count > MAX_BYTES
+            if (charset != Charsets.UTF_8 && count >= 3 &&
+                (buffer[0].toInt() and 255) == 0xef && (buffer[1].toInt() and 255) == 0xbb &&
+                (buffer[2].toInt() and 255) == 0xbf) throw IOException("UTF-8 BOM in legacy text")
             val input = ByteBuffer.wrap(buffer, 0, minOf(count, MAX_BYTES))
             val chars = CharBuffer.allocate(minOf(count, MAX_BYTES))
             try {
-                val decoder = Charsets.UTF_8.newDecoder()
+                val decoder = charset.newDecoder()
                     .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
                 val decoded = decoder.decode(input, chars, !truncated)
                 if (decoded.isError) decoded.throwException()

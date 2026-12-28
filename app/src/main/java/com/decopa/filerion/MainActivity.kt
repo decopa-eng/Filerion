@@ -585,8 +585,12 @@ class MainActivity : Activity() {
                     setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_MANIFEST) } }
                 })
                 if (SubtitlePreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.subtitle_preview_title)
+                    text = getString(R.string.subtitle_preview_utf8)
                     setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE) } }
+                })
+                if (SubtitlePreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.subtitle_preview_windows1254)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE_WINDOWS1254) } }
                 })
                 if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.git_head_title)
@@ -1698,7 +1702,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, SUBTITLE, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1730,7 +1734,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
-            PreviewMode.SUBTITLE -> SubtitlePreview.eligible(entry,snapshot)
+            PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
@@ -1764,7 +1768,7 @@ class MainActivity : Activity() {
         render()
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
-            PreviewMode.SUBTITLE -> R.string.subtitle_preview_unavailable
+            PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
@@ -1786,8 +1790,11 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                        PreviewMode.SUBTITLE -> PreviewContent.Subtitle(SafSubtitleReader(applicationContext)
-                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 ->
+                            PreviewContent.Subtitle(SafSubtitleReader(applicationContext)
+                                .read(selected,selectedTrail.currentId,entry,snapshot,cancellation,
+                                    if (mode == PreviewMode.SUBTITLE) SubtitlePreview.Encoding.UTF8
+                                    else SubtitlePreview.Encoding.WINDOWS1254))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SPLIT_SET_CHECK -> {
@@ -1915,7 +1922,11 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.subtitle_preview_notice,value.cues) + "\n\n" +
+                val encodingLabel = when (value.encoding) {
+                    SubtitlePreview.Encoding.UTF8 -> "UTF-8"
+                    SubtitlePreview.Encoding.WINDOWS1254 -> "Windows-1254"
+                }
+                text = getString(R.string.subtitle_preview_notice,value.cues,encodingLabel) + "\n\n" +
                     getString(if (value.prefixOnly) R.string.subtitle_preview_prefix else R.string.subtitle_preview_complete)
                 isSaveEnabled = false
             })

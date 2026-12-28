@@ -12,10 +12,11 @@ internal class SafSubtitleReader(context: Context) {
     private val scoped = SafScopedReader(context)
 
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
-             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SubtitlePreview.Observation {
+             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
+             encoding: SubtitlePreview.Encoding): SubtitlePreview.Observation {
         if (!SubtitlePreview.eligible(entry,snapshot)) throw IOException("Unsupported subtitle preview")
         return scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
-            SubtitlePreview.readObserved(entry,snapshot,size,open,stopped)
+            SubtitlePreview.readWithEncoding(entry,snapshot,size,encoding,open,stopped)
         }
     }
 }

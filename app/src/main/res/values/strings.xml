@@ -474,8 +474,10 @@
     <string name="folder_shortcuts_cleared">Tab shortcuts cleared; no files changed.</string>
     <string name="folder_shortcut_unavailable">Shortcut unavailable or changed; removed. Open the folder again to save a new shortcut.</string>
     <string name="subtitle_preview_title">Subtitle preview (SRT)</string>
-    <string name="subtitle_preview_notice">%1$d complete cues in the preview. UTF-8, sequential cue numbers and standard timestamps only. Text is shown literally; no playback or link actions.</string>
+    <string name="subtitle_preview_notice">%1$d complete cues in the preview. Selected encoding: %2$s. No automatic encoding detection. Sequential cue numbers and standard timestamps only. Text is shown literally; no playback or link actions.</string>
     <string name="subtitle_preview_prefix">Bounded prefix only. Remaining cues have not been checked.</string>
     <string name="subtitle_preview_complete">The observed file fits this preview subset. Timing against a video has not been checked.</string>
     <string name="subtitle_preview_unavailable">Subtitle preview unavailable: unsupported encoding, syntax, scope or preview limits.</string>
+    <string name="subtitle_preview_utf8">SRT preview (UTF-8)</string>
+    <string name="subtitle_preview_windows1254">SRT preview (Windows-1254, Turkish)</string>
 </resources>

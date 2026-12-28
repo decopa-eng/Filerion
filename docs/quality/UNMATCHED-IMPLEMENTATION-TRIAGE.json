@@ -410,6 +410,7 @@
       "TST-378"
     ],
     "scope": "Integrated bounded UTF-8 SRT read-only development source; 772 exact CI pending; no product status promotion.",
-    "remaining": "Exact changed-source CI, legacy encoding, media synchronization/track selection and actual UI/provider."
+    "remaining": "Exact changed-source CI, legacy encoding, media synchronization/track selection and actual UI/provider.",
+    "follow_up": "Explicit Windows-1254 preview candidate, UTF-8 unchanged, existing method extended; 772 expected, no device pass."
   }
 }

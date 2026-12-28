@@ -118,3 +118,5 @@ D3/D4 picker request identity: after cancel/failure and a fresh export launch, d
 D3/D4 TST-339 selection/progress candidate: complete-list exact unique rows only; duplicate/truncated label choices remain excluded. Observe aggregate private write and readback phase, full byte count is not success; late failure must not launch picker. Actual device not_run.
 
 TST-378 candidate: open explicit scoped SRT preview on synthetic UTF-8 fixture; verify timecodes and literal markup/URLs, prefix disclosure for long file, invalid encoding/syntax/denial/cancellation explicit. No playback or legacy encoding support claimed; actual device not_run.
+
+TST-378 follow-up candidate: choose explicit Windows-1254 with synthetic Turkish legacy SRT, compare displayed text/encoding label, wrong UTF-8 selection and UTF-8 BOM conflict reject, prefix disclosure unchanged. No automatic fallback, actual device not_run.
