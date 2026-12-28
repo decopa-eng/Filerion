@@ -206,7 +206,7 @@
     <string name="peer_pairing_invalid">Invalid card, local identity or fingerprint mismatch.</string>
     <string name="peer_pairing_confirm">Confirm you independently compared the complete fingerprint on the other device: %1$s</string>
     <string name="peer_transfer_title">Local file transfer</string>
-    <string name="peer_transfer_notice">Pair both devices first. Manual IPv4 transfer of one verified private copy, up to 32 MiB. Received files stay in private recovery until you explicitly save a new document.</string>
+    <string name="peer_transfer_notice">Pair both devices first. Manual IPv4 transfer of one verified private copy, up to 32 MiB, within the selected local subnet. Received files stay in private recovery until you explicitly save a new document.</string>
     <string name="peer_transfer_pair_first">Local identity, trusted peer or private workspace unavailable. Check device pairing.</string>
     <string name="peer_transfer_choose">Choose verified private copy</string>
     <string name="peer_transfer_no_copies">No eligible verified private copies. First prepare a private copy in the file manager.</string>
@@ -273,4 +273,5 @@
     <string name="peer_transfer_saved_for_later">Private copy kept. Open Recovery to inspect or save it later.</string>
     <string name="peer_transfer_recheck_recovery">Save was not confirmed. Check the destination and inspect the retained private copy in Recovery before another attempt.</string>
     <string name="peer_transfer_progress_notice">Body progress excludes connection setup and final acknowledgement. A full bar does not confirm transfer completion.</string>
+    <string name="peer_transfer_recovery_id">Recovery ID: %1$s</string>
 </resources>

@@ -598,3 +598,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Connect offline save Foundation evidence](quality/CONNECT-BUILD-52243141091.json)
 - [Connect receipt and cancellation Foundation evidence](quality/CONNECT-BUILD-52244217792.json)
 - [Connect local save progress Foundation evidence](quality/CONNECT-BUILD-52244905309.json)
+- [Connect actual transfer progress Foundation and isolated APK evidence](quality/CONNECT-BUILD-52246195163.json)
+- [Vault shared-core regression](quality/VAULT-SHARED-CORE-52246195213.json)

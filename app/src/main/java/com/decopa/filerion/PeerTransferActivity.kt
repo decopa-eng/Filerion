@@ -235,6 +235,8 @@ internal class PeerTransferActivity : Activity() {
                     val link = PeerLocalLink(local)
                     PeerDiscovery.find(applicationContext,preview.offer.session) {
                         work.cancelled.get() || !hasNetwork() || link.stopped()
+                    }?.takeIf { endpoint ->
+                        !link.stopped() && endpoint.address?.let(link::admitsRemote) == true
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
@@ -284,6 +286,7 @@ internal class PeerTransferActivity : Activity() {
                     if (local !in expected.addresses || local !in PeerSocketOpening.availableLocalAddresses())
                         throw IOException("Selected local address unavailable")
                     val link = PeerLocalLink(local)
+                    if (!link.admitsRemote(remote)) throw IOException("Peer outside selected local subnet")
                     fun stopped() = work.cancelled.get() || !hasNetwork() || link.stopped()
                     val stager = AppCopyWorkspace.get(applicationContext)
                     work.check()
@@ -438,7 +441,13 @@ internal class PeerTransferActivity : Activity() {
                     // or target. Reinspect via Recovery, never retry this UI's
                     // old receipt on a fresh destination.
                     saveUnconfirmed = !saved
-                    if (saved) received = null
+                    if (saved) {
+                        received = null
+                        // A committed receipt is no longer an eligible
+                        // verified-stage source; refresh before any new offer.
+                        inventory = null
+                        outgoing = null
+                    }
                     // Confirmed publication takes precedence over a late
                     // stop request. An unconfirmed target may still remain.
                     notice = getString(if (saved) R.string.export_completed
@@ -525,6 +534,7 @@ internal class PeerTransferActivity : Activity() {
         // must not require a network grant, peer presence or fresh inventory.
         if (!busy && !pickerOpen && !savePicker.busy) received?.let { copy ->
             copy.metadata?.let { line(getString(R.string.peer_transfer_metadata,it.name,it.mime),true) }
+            line(getString(R.string.peer_transfer_recovery_id,copy.receipt.operationId.toString()),true)
             line(getString(R.string.peer_transfer_local_save))
             if (saveUnconfirmed) line(getString(R.string.peer_transfer_recheck_recovery))
             else button(R.string.recovery_save) {
@@ -535,6 +545,8 @@ internal class PeerTransferActivity : Activity() {
                     if (received === copy) {
                         received = null
                         saveUnconfirmed = false
+                        inventory = null
+                        outgoing = null
                         notice = getString(R.string.peer_transfer_saved_for_later)
                         render()
                     }
