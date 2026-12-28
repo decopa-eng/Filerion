@@ -1,0 +1,82 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.io.InputStream
+import java.io.OutputStream
+import java.nio.file.Files
+import java.util.UUID
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
+
+class VaultObjectStoreTest {
+    @get:Rule val temp = TemporaryFolder()
+
+    /** Synthetic framing only, NOT encryption. The real Tink candidate is
+     * exercised independently; these tests cover filesystem orchestration. */
+    private class FixtureCipher(private val failRead: Boolean = false) : VaultObjectCipher {
+        override fun encrypting(sink: OutputStream, aad: ByteArray): OutputStream {
+            sink.write(42)
+            return sink
+        }
+        override fun decrypting(source: InputStream, aad: ByteArray): InputStream {
+            if (failRead || source.read() != 42) throw IOException("fixture read")
+            return source
+        }
+    }
+
+    private fun context() = VaultObjectContext(UUID.randomUUID(), 1, UUID.randomUUID(), 1, 3)
+    private fun stem(ctx: VaultObjectContext) = "${ctx.vault}.${ctx.generation}.${ctx.objectId}.${ctx.revision}"
+    private fun input() = ByteArrayInputStream(byteArrayOf(1, 2, 3))
+    private fun denied(action: () -> Unit) {
+        try { action(); fail("Unexpected publication") }
+        catch (e: IOException) { assertEquals("Vault object store unavailable", e.message); assertNull(e.cause) }
+    }
+
+    @Test fun verifiedExclusivePublicationAndConservativeQuota() {
+        val root = temp.root.toPath().resolve("objects")
+        val ctx = context()
+        val store = VaultObjectStore(root, 20, 8)
+        val receipt = store.seal(ctx, 8, FixtureCipher(), ::input)
+        val target = root.resolve(stem(ctx) + ".object")
+        assertEquals(VaultStoredObject(ctx, 4), receipt)
+        assertArrayEquals(byteArrayOf(42, 1, 2, 3), Files.readAllBytes(target))
+        assertFalse(Files.exists(root.resolve(stem(ctx) + ".pending")))
+        // A fresh owner cannot replace a prior object even if length matches.
+        denied { VaultObjectStore(root, 20, 8).seal(ctx, 8, FixtureCipher(),
+            { error("Must not open source") }) }
+        val second = ctx.copy(revision = 2)
+        assertEquals(4L, store.seal(second, 8, FixtureCipher(), ::input).ciphertextBytes)
+        denied { store.seal(ctx.copy(revision = 3), 8, FixtureCipher(),
+            { error("Quota must precede source") }) }
+        assertArrayEquals(byteArrayOf(42, 1, 2, 3), Files.readAllBytes(target))
+    }
+
+    @Test fun failedAndInterruptedStagesNeverPublishOrReplace() {
+        val root = temp.newFolder().toPath()
+        val ctx = context()
+        val store = VaultObjectStore(root, 1024, 8)
+        val pending = root.resolve(stem(ctx) + ".pending")
+        val target = root.resolve(stem(ctx) + ".object")
+        denied { store.seal(ctx, 8, FixtureCipher(true), ::input) }
+        assertTrue(Files.isRegularFile(pending))
+        assertFalse(Files.exists(target))
+        val preserved = Files.readAllBytes(pending)
+        denied { store.seal(ctx, 8, FixtureCipher(), { error("Must not retry") }) }
+        assertArrayEquals(preserved, Files.readAllBytes(pending))
+        val next = ctx.copy(revision = 2)
+        val other = root.resolve(stem(next) + ".object")
+        Files.createSymbolicLink(other, pending)
+        denied { store.seal(next, 8, FixtureCipher(), { error("Must not follow symlink") }) }
+        assertTrue(Files.isSymbolicLink(other))
+        val cancelled = ctx.copy(revision = 3)
+        try {
+            store.seal(cancelled, 8, FixtureCipher(), { error("Must not open") }, { true })
+            fail("Expected cancellation")
+        } catch (_: StagedCopy.Cancelled) { }
+        assertFalse(Files.exists(root.resolve(stem(cancelled) + ".object")))
+        assertFalse(Files.exists(root.resolve(stem(cancelled) + ".pending")))
+    }
+}
