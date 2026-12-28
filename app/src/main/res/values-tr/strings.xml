@@ -229,6 +229,11 @@
     <string name="cleanup_name">Kapsam dışı: desteklenmeyen ad</string>
     <string name="cleanup_ambiguous">Kapsam dışı: belirsiz ad</string>
     <string name="cleanup_incomplete">Kapsam dışı: eksik liste</string>
+    <string name="subtree_title">Alt klasörleri dahil et</string>
+    <string name="subtree_notice">Seçili klasör ve gözlemlenen alt klasörlerin bilgilerini oku. Sınırlar: %1$d klasör sorgusu, %2$d öğe, %3$d ek seviye, %4$d saniyelik sorgular arası zaman bütçesi (sağlayıcı çağrısı daha uzun sürebilir). Dosya içeriği okunmaz, yazma veya fiziksel alan tahmini yapılmaz. Belirsiz kimlik veya erişim reddi raporu geçersiz kılar.</string>
+    <string name="subtree_result">%1$d klasör sorgulandı · %2$d öğe · %3$d dosya · %4$d alt klasör · %5$d bilinmeyen tür · %6$d bilinmeyen dosya boyutu. Bilinen beyan edilen mantıksal boyut: %7$s.</string>
+    <string name="subtree_observed">Gözlemlenen tarama sınırlar içinde tamamlandı. Sağlayıcı değişiklikleri ve fiziksel eş kimlikler bilinmiyor; atomik anlık görüntü veya disk kullanımı değildir.</string>
+    <string name="subtree_partial">Kısmi tarama: sınıra veya eksik listeye ulaşıldı. Tüm klasörün toplamı değildir.</string>
     <string name="storage_analysis">Depolama analizi</string>
     <string name="storage_notice">Filtre dışındaki öğeler dahil yüklü klasör bilgileri. %1$d yüklü · %2$d dosya · %3$d klasör · %4$d bilinmeyen tür · %5$d bilinmeyen dosya boyutu · %6$d boş dosya. Bilinen beyan edilen boyut: %7$s. Alt klasörleri veya gerçek disk kullanımını kapsamaz. Türü bilinmeyen öğelerin boyutları hariçtir; uzun adlar kısaltılabilir.</string>
     <string name="storage_exact_bytes">%1$s bayt</string>

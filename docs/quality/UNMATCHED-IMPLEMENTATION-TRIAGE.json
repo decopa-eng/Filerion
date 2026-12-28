@@ -345,5 +345,12 @@
     "scope": "Reused exact passed epoch and loaded duplicate scan methods without new tests",
     "evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
     "remaining": "Actual Android rapid refresh, queue scheduling, provider generation, recursive scan and measured memory."
+  },
+  "subtree_slice": {
+    "ids": [
+      "TST-353"
+    ],
+    "scope": "Bounded subtree metadata analysis authored, 745 expected",
+    "remaining": "No atomic generation, physical alias proof, hard provider timeout or actual Android grant/cancellation acceptance."
   }
 }

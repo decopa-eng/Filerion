@@ -229,6 +229,11 @@
     <string name="cleanup_name">Excluded: unsupported name</string>
     <string name="cleanup_ambiguous">Excluded: ambiguous name</string>
     <string name="cleanup_incomplete">Excluded: incomplete listing</string>
+    <string name="subtree_title">Include subfolders</string>
+    <string name="subtree_notice">Read metadata within the selected folder and its observed descendants. Limits: %1$d folder queries, %2$d entries, %3$d additional levels, %4$d-second cooperative time budget (a provider call may take longer). No file contents, writes or physical allocation estimate. Ambiguous identities or denied scope invalidate the report.</string>
+    <string name="subtree_result">%1$d folders queried · %2$d entries · %3$d files · %4$d subfolders · %5$d unknown type · %6$d unknown file size. Known declared logical size: %7$s.</string>
+    <string name="subtree_observed">Observed traversal finished within limits. Provider changes and physical aliases remain unknown; not an atomic snapshot or disk usage.</string>
+    <string name="subtree_partial">Partial traversal: a limit or incomplete listing was reached. Not a whole-folder total.</string>
     <string name="storage_analysis">Storage analysis</string>
     <string name="storage_notice">Loaded folder metadata, including filtered-out entries. %1$d loaded · %2$d files · %3$d folders · %4$d unknown type · %5$d unknown file size · %6$d empty files. Known declared size: %7$s. Not recursive or actual disk usage. Unknown-type sizes excluded; long names may be shortened.</string>
     <string name="storage_exact_bytes">%1$s bytes</string>

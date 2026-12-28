@@ -47,6 +47,8 @@ import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.core.StorageAnalysis
+import com.decopa.filerion.core.SubtreeAnalysis
+import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.CleanupReview
 import com.decopa.filerion.core.NameSimilarity
 import com.decopa.filerion.core.AutomationPreview
@@ -873,6 +875,15 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(8), dp(12), dp(8))
             addView(TextView(this@MainActivity).apply { text = notice })
             addView(Button(this@MainActivity).apply {
+                setText(R.string.subtree_title)
+                isAllCaps = false
+                setOnClickListener {
+                    if (!current()) return@setOnClickListener
+                    dialog.dismiss()
+                    confirmSubtreeAnalysis(snapshot)
+                }
+            })
+            addView(Button(this@MainActivity).apply {
                 setText(R.string.similarity_title)
                 isAllCaps = false
                 setOnClickListener {
@@ -928,6 +939,96 @@ class MainActivity : Activity() {
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
             .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmSubtreeAnalysis(snapshot: DirectoryResult.Entries) {
+        val tab = tabs.active ?: return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.subtree_title)
+            .setMessage(getString(R.string.subtree_notice,SubtreeAnalysis.MAX_FOLDERS,
+                DirectoryListing.MAX_ENTRIES,SubtreeAnalysis.MAX_DEPTH,SubtreeAnalysis.MAX_MILLIS/1000))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.duplicate_start) { _,_ ->
+                if (tabs.active === tab && result === snapshot) scanSubtree(snapshot)
+            }.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun scanSubtree(snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        val tab = tabs.active ?: return
+        val selectedTrail = trail
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        scanLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var failure = R.string.duplicate_unavailable
+                val report = try {
+                    val reader = SafRootReader(applicationContext)
+                    val start = SystemClock.elapsedRealtime()
+                    val scanned = SubtreeAnalysis.scan(selectedTrail,{ cancellation.isCanceled },
+                        { SystemClock.elapsedRealtime()-start >= SubtreeAnalysis.MAX_MILLIS }) { folder ->
+                        reader.list(selected,cancellation,folder.currentId,folder.parentId)
+                    }
+                    cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Scope denied")
+                    scanned
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
+                } catch (_: java.io.IOException) {
+                    null
+                } catch (_: RuntimeException) {
+                    null
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    scanLoading = false
+                    message = if (report == null) failure else null
+                    if (report == null && failure == R.string.access_denied) clearDeniedListing()
+                    render()
+                    if (report != null) showSubtreeReport(report)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.duplicate_unavailable
+            render()
+        }
+    }
+
+    private fun showSubtreeReport(report: SubtreeAnalysis.Report) {
+        val storage = report.storage
+        val description = getString(R.string.subtree_result,report.queriedFolders,storage.loaded,
+            storage.files,storage.folders,storage.unknownKind,storage.unknownSizes,
+            formatKnownBytes(storage.knownBytes)) + "\n\n" +
+            getString(if (storage.complete) R.string.subtree_observed else R.string.subtree_partial)
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.subtree_title)
+            .setMessage(description).setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
