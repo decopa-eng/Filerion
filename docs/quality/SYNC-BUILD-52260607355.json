@@ -1,0 +1,23 @@
+{
+  "run_id": 52260607355,
+  "job_id": 161613250292,
+  "conclusion": "success",
+  "commit": "b812f8e3cb1a91a83920f66a33f38fcd96ac9ea2",
+  "apk_sha256": "4ccb9dda7046084fb3bb0bad2883639e36df83a1d8a1ef3cf06d8ba34d23ab69",
+  "apk_bytes": 4143224,
+  "unit_tests": {
+    "tests": 679,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "unit_test_reports": 77,
+  "lint": "passed",
+  "planning_run": 52260607302,
+  "planning_conclusion": "success"
+}
