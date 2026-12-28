@@ -45,8 +45,23 @@ class TextDraftPolicyTest {
     @Test fun unknownSizeRequiresActualCompleteRead() {
         val bytes = "hello".toByteArray()
         assertEquals("hello",TextDraftPolicy.read({ ByteArrayInputStream(bytes) },null).original)
-        reject { TextDraftPolicy.read({ ByteArrayInputStream(bytes) },4) }
-        reject { TextDraftPolicy.read({ ByteArrayInputStream(bytes) },6) }
+        for (expected in listOf(0L,4L,5L,6L,null)) {
+            var captured: ByteArray? = null
+            var closed = false
+            val stream = object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    captured = b
+                    return super.read(b,off,len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            if (expected == null || expected == 5L)
+                assertEquals("hello",TextDraftPolicy.read({ stream },expected).original)
+            else reject { TextDraftPolicy.read({ stream },expected) }
+            assertTrue(closed)
+            assertEquals((expected?.toInt() ?: TextDraftPolicy.MAX_BYTES)+1,requireNotNull(captured).size)
+            assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+        }
     }
     @Test fun rejectsMalformedUtf8AndUnpairedSurrogate() {
         reject { TextDraftPolicy.read({ ByteArrayInputStream(byteArrayOf(0xc3.toByte())) },null) }

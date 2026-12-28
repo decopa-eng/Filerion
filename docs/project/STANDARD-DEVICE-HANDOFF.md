@@ -126,3 +126,5 @@ Candidate WP11-D properties: on small screen and large font inspect long metadat
 TST-339 candidate: verify explicitly assigned complete set, then use merge/save on matching result without reassigning; mismatch cannot merge from result, revocation/navigation/stale dialog prevents launch, changed source must fail normal reread. Generic suggested merged.bin; actual target remains user-selected. Actual device not_run.
 
 D3 candidate: compare known small and unknown-size image/text/SRT input; over/under-declared lengths and cancellation must fail as before. Host buffer-length checks are not device PSS measurement; actual device not_run.
+
+D3 candidate: known small complete draft/checksum and selected part must preserve exact contents, digest, EOF excess rejection and cancellation/close checks with shorter scratch. Unknown size stays bounded; no process RAM or physical measurement claim.

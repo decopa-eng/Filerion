@@ -222,11 +222,26 @@ class SplitMergeTest {
                    index: Int = 1, open: () -> java.io.InputStream = { ByteArrayInputStream(payload) },
                    cancelled: () -> Boolean = { false }): Boolean =
             SplitManifestImport.verifyPartObserved(manifestEntry,selected,scope,observed,manifest,index,open,cancelled)
-        check(verify())
+        var captured: ByteArray? = null
+        check(verify(open={ object : ByteArrayInputStream(byteArrayOf(4,5,6)) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                captured = b
+                return super.read(b,off,len)
+            }
+        } }))
+        check(requireNotNull(captured).size == 4)
+        check(requireNotNull(captured).all { it == 0.toByte() })
         check(!verify(payload=byteArrayOf(4,5,9)))
         check(!verify(index=0))
         rejected { verify(payload=byteArrayOf(4,5)) }
-        rejected { verify(payload=byteArrayOf(4,5,6,7)) }
+        rejected { verify(open={ object : ByteArrayInputStream(byteArrayOf(4,5,6,7)) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                captured = b
+                return super.read(b,off,len)
+            }
+        } }) }
+        check(requireNotNull(captured).size == 4)
+        check(requireNotNull(captured).all { it == 0.toByte() })
         rejected { verify(observed=2,open={ error("opened") }) }
         rejected { verify(selected=part.copy(),open={ error("opened") }) }
         rejected { verify(scope=listing.copy(complete=false),open={ error("opened") }) }

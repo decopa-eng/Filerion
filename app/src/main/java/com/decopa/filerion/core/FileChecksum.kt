@@ -26,7 +26,10 @@ internal object FileChecksum {
         if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
             (observedSize != null && observedSize !in 0L..MAX_BYTES))
             throw IOException("Unsupported checksum request")
-        val buffer = ByteArray(64 * 1024)
+        // Exact-length scans need at most the known size plus one EOF probe.
+        // Keep the original chunk limit for large or unknown-size sources.
+        val capacity = minOf(64 * 1024L,(observedSize ?: MAX_BYTES)+1).toInt()
+        val buffer = ByteArray(capacity)
         try {
             val size = observedSize
             return if (size == null) StagedCopy.hashBounded(open,MAX_BYTES,buffer,cancelled)
