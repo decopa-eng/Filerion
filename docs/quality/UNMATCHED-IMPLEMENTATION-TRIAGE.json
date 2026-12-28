@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 159,
+  "unmatched_count": 158,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -22,7 +22,6 @@
         "TST-297",
         "TST-298",
         "TST-339",
-        "TST-353",
         "TST-357",
         "TST-364",
         "TST-396"
@@ -350,7 +349,8 @@
     "ids": [
       "TST-353"
     ],
-    "scope": "Bounded subtree metadata analysis authored, 745 expected",
+    "scope": "745 exact initial bounded walk methods passed; cap-boundary identity refinement authored",
+    "evidence": "docs/quality/SUBTREE-ANALYSIS-BUILD-52345057934.json",
     "remaining": "No atomic generation, physical alias proof, hard provider timeout or actual Android grant/cancellation acceptance."
   }
 }

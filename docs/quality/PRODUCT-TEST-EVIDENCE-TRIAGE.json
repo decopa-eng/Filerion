@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 203,
+    "direct_partial_host": 204,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 159,
+    "unmatched_direct_evidence": 158,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2235,6 +2235,22 @@
       "host_run": 52338950004,
       "host_evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
       "method_index": "docs/quality/JUNIT-METHODS-52338950004.json"
+    },
+    {
+      "key": "subtree_analysis_exact",
+      "name": "SubtreeAnalysisTest",
+      "blob_sha": "8349d320d83f8f58ee3f1f6f3c00d86b0504d57e",
+      "methods": [
+        "nestedTotalsAndBudgetsNeverClaimMoreThanObserved",
+        "duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport"
+      ],
+      "covered": "Bounded nested metadata totals, depth/query/entry/time limits, explicit partial reports, duplicate/cyclic identities in retained rows, denial and cancellation reject prior report.",
+      "gap": "Historical initial implementation; identity checks after global retention cap need refinement. No physical alias proof, atomic generation, actual provider grant lifecycle or hard timeout.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SubtreeAnalysisTest.kt",
+      "app_source": "79ac787d960dded48521ad81d4f7ae9c066e109c",
+      "host_run": 52345057934,
+      "host_evidence": "docs/quality/SUBTREE-ANALYSIS-BUILD-52345057934.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52345057934.json"
     }
   ],
   "rows": [
@@ -12524,11 +12540,29 @@
         "FLR-23"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "subtree_analysis_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse verified bounded traversal assertions; verify cap-boundary refinement and actual provider lifecycle separately.",
+      "host_method_refs": [
+        {
+          "group": "subtree_analysis_exact",
+          "methods": [
+            "nestedTotalsAndBudgetsNeverClaimMoreThanObserved",
+            "duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport"
+          ],
+          "registry_steps": [
+            "Scan with depth/time/entry budget; inject loop and duplicate; revoke grant and resume."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Bounded metadata walk with retained-row duplicate rejection; identity checks beyond retention cap under refinement, physical aliases and actual provider revoke/resume unqualified."
+        }
+      ]
     },
     {
       "id": "TST-354",
@@ -15945,6 +15979,25 @@
       "note": "743 exact methods passed. TST-259 fixed bytes and existing export sentinel/cancel assertions; TST-355 existing epoch and bounded scan assertions reused. No new test or full product pass.",
       "method_index": "docs/quality/JUNIT-METHODS-52338950004.json",
       "rows_with_method_subsets": 208,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "79ac787d960dded48521ad81d4f7ae9c066e109c",
+      "previous_counts": {
+        "direct_partial_host": 203,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 159,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "subtree_analysis_exact"
+      ],
+      "note": "745 exact methods passed; TST-353 narrow initial traversal evidence. Subsequent cap-boundary refinement requires exact CI.",
+      "method_index": "docs/quality/JUNIT-METHODS-52345057934.json",
+      "rows_with_method_subsets": 209,
       "remaining_provisional_links": 0
     }
   ]

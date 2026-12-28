@@ -61,6 +61,14 @@ class SubtreeAnalysisTest {
         }
         rejected { scan { trail -> if (trail.depth == 0) listing(folder("a"),file("same")) else listing(file("same")) } }
         rejected { scan { listing(folder("a")) } }
+        // The final row is beyond the global retained cap but already observed.
+        // It must invalidate the entire report, not disappear behind clipping.
+        rejected {
+            scan { trail ->
+                if (trail.depth == 0) listing(folder("a"),file("same"))
+                else DirectoryResult.Entries(List(511) { file("f"+it) } + file("same"),true)
+            }
+        }
         try {
             scan { trail ->
                 if (trail.depth == 0) listing(folder("a"),file("root"))

@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 203 |
+| direct_partial_host | 204 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 159 |
+| unmatched_direct_evidence | 158 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -224,3 +224,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [742/742 bounded edit build](BOUNDED-EDIT-BUILD-52337132988.json) and [method index](JUNIT-METHODS-52337132988.json). TST-292/385/386 narrow pure admission assertion linked; real Android InputFilter/IME unqualified. TST-259 inert template preparation added, 743 expected; all 455 not_run.
 
 2026-12-28: [743/743 fixed template build](TEXT-TEMPLATE-BUILD-52338950004.json) and [method index](JUNIT-METHODS-52338950004.json). TST-259 exact template bytes and existing export sentinel/cancel guard; TST-355 existing request epoch/cancel/one-buffer/denial assertions. 208 method-subset rows, 159 unmatched. No actual provider/rapid-refresh UI or full product acceptance. All 455 not_run; no new unit test or Android run.
+
+2026-12-28: [745/745 initial subtree build](SUBTREE-ANALYSIS-BUILD-52345057934.json) and [method index](JUNIT-METHODS-52345057934.json). TST-353 bounded traversal partial host evidence; 209 method-subset rows, 158 unmatched, all 455 not_run. Cap-boundary identity check refined using the existing regression; exact new CI required (745 unchanged).

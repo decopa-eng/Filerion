@@ -693,4 +693,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (742)](quality/JUNIT-METHODS-52337132988.json)
 - [Verified fixed text templates (743 host tests)](quality/TEXT-TEMPLATE-BUILD-52338950004.json)
 - [Observed method identities and outcomes (743)](quality/JUNIT-METHODS-52338950004.json)
+- [Verified initial subtree analysis (745 host tests)](quality/SUBTREE-ANALYSIS-BUILD-52345057934.json)
+- [Observed method identities and outcomes (745)](quality/JUNIT-METHODS-52345057934.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

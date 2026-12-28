@@ -40,12 +40,16 @@ internal object SubtreeAnalysis {
             queried++
             if (listing.entries.size > DirectoryListing.MAX_ENTRIES)
                 throw IOException("Invalid listing")
+            // A clipped report must not hide an identity conflict already returned
+            // by the provider. Validate the bounded page before retaining its prefix.
             for (entry in listing.entries) {
-                if (rows.size == DirectoryListing.MAX_ENTRIES) {
-                    complete = false
-                    break
-                }
+                check()
                 if (!seen.add(entry.documentId)) throw IOException("Ambiguous or cyclic identity")
+            }
+            val remaining = DirectoryListing.MAX_ENTRIES - rows.size
+            val clipped = listing.entries.size > remaining
+            for (entry in listing.entries.take(remaining)) {
+                check()
                 rows.add(entry)
                 if (entry.isDirectory) {
                     if (folder.depth-start.depth >= MAX_DEPTH || folder.depth >= FolderTrail.MAX_DEPTH) {
@@ -56,7 +60,7 @@ internal object SubtreeAnalysis {
                     }
                 }
             }
-            if (!listing.complete || timedOut()) {
+            if (clipped || !listing.complete || timedOut()) {
                 complete = false
                 break
             }
