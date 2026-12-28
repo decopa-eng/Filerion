@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 199,
+    "direct_partial_host": 198,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 163,
+    "unmatched_direct_evidence": 164,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1487,6 +1487,131 @@
       "host_run": 52308292629,
       "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
       "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "picker_policy_exact",
+      "name": "FolderPickerPolicyTest",
+      "blob_sha": "68b0a22021ed9f15cf4e721fa7b6e693f427718f",
+      "methods": [
+        "cancelledResultCannotReplaceCurrentRootOrInvokeValidation",
+        "absentCandidateOrGrantIsDeniedWithoutValidation",
+        "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+      ],
+      "covered": "Synthetic picker cancellation, missing grant/candidate, failed current validation denied.",
+      "gap": "No OS picker lifecycle, restart, actual revoke or alternate provider path.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "read_scope_exact",
+      "name": "ReadAccessTest",
+      "blob_sha": "2332ef90387c5a05920004914895bd905c04ef26",
+      "methods": [
+        "validRead",
+        "foreignProfile",
+        "foreignRoot",
+        "revokedGrant",
+        "expiredGrant",
+        "unknownCapability",
+        "missingIdentity",
+        "replacedObject"
+      ],
+      "covered": "Pure scope/profile/root, grant generation/expiry, unknown capability and object generation decisions.",
+      "gap": "No Android private space, cross-profile intent, actual provider call or notifications.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ReadAccessTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "directory_bound_exact",
+      "name": "DirectoryListingTest",
+      "blob_sha": "6796ff4445b1d565142bc4cb93d688500dd0121b",
+      "methods": [
+        "duplicateIdentityFailsClosed",
+        "limitUsesOneExtraRowAndReportsPartial",
+        "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+      ],
+      "covered": "Duplicate ID denied, one extra row proves partial, cancellation prevents complete empty result.",
+      "gap": "No actual paging, timeout, cursor extras, provider identity or Android grant lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "properties_exact",
+      "name": "EntryPropertiesTest",
+      "blob_sha": "8184f80444460c01f52eceec40d2e3f6a5c9a675",
+      "methods": [
+        "unobservedOrEqualButForeignSnapshotRejected",
+        "sanitizesDisplayFieldsWithoutExposingIdentity",
+        "partialListingNeverClaimsCompleteSummary"
+      ],
+      "covered": "Exact observed entry, sanitized display fields and partial logical summary.",
+      "gap": "No allocated/free storage, actual UI or aggregate cancellation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "folder_trail_exact",
+      "name": "FolderTrailTest",
+      "blob_sha": "869fe76cd1556d0268e10f5974a87aa22fe9e8b1",
+      "methods": [
+        "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+        "ancestorCycleRejected",
+        "depthBoundEnforced"
+      ],
+      "covered": "Observed exact entry required, cycle and depth denied.",
+      "gap": "No provider permission, history persistence or device breadcrumb UI.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "request_epoch_exact",
+      "name": "RequestEpochTest",
+      "blob_sha": "5c135e0343d960f6bee0487d4e449035a163a5d8",
+      "methods": [
+        "newRequestInvalidatesOldResult",
+        "displayLabelNeutralizesControlAndBidiOverrides",
+        "displaySanitizationDoesNotAlterProviderIdentity"
+      ],
+      "covered": "Pure request generation and display-only control/bidi sanitization; raw identity unchanged.",
+      "gap": "No provider notifications, process restart, localization or accessibility render.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "destination_admission_exact",
+      "name": "DestinationPreflightTest",
+      "blob_sha": "0b611a8e04bcd76733a8019d89bf1c32420eadf8",
+      "methods": [
+        "advertisedCreationIsNotExclusiveEvidence",
+        "independentReadAndWriteGrantsRequired",
+        "incompleteListingCannotAuthorizeAttempt",
+        "changedIdentityRejectsEvenQualifiedContract"
+      ],
+      "covered": "Pure admission rejects unqualified exclusivity, missing read/write, partial listings, changed identity.",
+      "gap": "No actual provider write/overwrite, exclusive creation, atomicity, durability or resume.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt",
+      "app_source": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "host_run": 52308292629,
+      "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
     }
   ],
   "rows": [
@@ -1502,13 +1627,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "folder_trail"
+        "folder_trail_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "folder_trail_exact",
+          "methods": [
+            "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+            "ancestorCycleRejected",
+            "depthBoundEnforced"
+          ],
+          "registry_steps": [
+            "Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-002",
@@ -1554,13 +1693,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing"
+        "directory_bound_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "duplicateIdentityFailsClosed",
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+          ],
+          "registry_steps": [
+            "Enumerate local/SAF/MediaStore with typed identity and bounded paging; expose partial/denied."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-004",
@@ -1574,14 +1727,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker",
-        "request_epoch"
+        "picker_policy_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "picker_policy_exact",
+          "methods": [
+            "absentCandidateOrGrantIsDeniedWithoutValidation",
+            "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+          ],
+          "registry_steps": [
+            "Invalidate session on detach/revoke; require current identity/grant on reconnect."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "newRequestInvalidatesOldResult"
+          ],
+          "registry_steps": [
+            "Invalidate session on detach/revoke; require current identity/grant on reconnect."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-005",
@@ -1595,17 +1771,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight",
         "export_handoff",
         "private_publication",
         "export_exact",
-        "staged_copy_exact"
+        "staged_copy_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -1624,6 +1800,19 @@
             "sourceOverBudgetNeverWritesPastLimit",
             "sameLengthCorruptionFails",
             "cancellationDuringReadbackCannotProduceEvidence"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "independentReadAndWriteGrantsRequired",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Stage bounded copy, verify representation/length/content; protect existing destination."
@@ -2373,17 +2562,32 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "scoped_stage_exact",
           "methods": [
             "revokedScopeAfterCopyNeverBecomesVerified"
+          ],
+          "registry_steps": [
+            "Broker least privilege/profile grants; deny locked/revoked scope."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "validRead",
+            "foreignProfile",
+            "foreignRoot",
+            "revokedGrant",
+            "expiredGrant",
+            "unknownCapability"
           ],
           "registry_steps": [
             "Broker least privilege/profile grants; deny locked/revoked scope."
@@ -2702,12 +2906,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "entry_properties",
-        "storage_metrics_exact"
+        "storage_metrics_exact",
+        "properties_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "storage_metrics_exact",
@@ -2716,6 +2920,16 @@
             "kindsAndKnownBytesAccountForEveryLoadedRow",
             "unknownAndZeroSizeAreNotConfused",
             "overflowDoesNotWrapOrLoseDeclaredBytes"
+          ],
+          "registry_steps": [
+            "Report logical/allocated/free separately and label unknown coverage."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "properties_exact",
+          "methods": [
+            "partialListingNeverClaimsCompleteSummary"
           ],
           "registry_steps": [
             "Report logical/allocated/free separately and label unknown coverage."
@@ -3574,13 +3788,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "folder_trail",
-        "request_epoch",
-        "explorer_tabs_exact"
+        "explorer_tabs_exact",
+        "folder_trail_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_tabs_exact",
@@ -3588,6 +3802,27 @@
             "replaceResetsContextAndRejectsOldId",
             "navigationResetsFilterButNotOrder",
             "clearAndReopenNeverReuseIds"
+          ],
+          "registry_steps": [
+            "Typed scoped routes, valid restoration; stale URI never redirects."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "folder_trail_exact",
+          "methods": [
+            "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+            "ancestorCycleRejected"
+          ],
+          "registry_steps": [
+            "Typed scoped routes, valid restoration; stale URI never redirects."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "newRequestInvalidatesOldResult"
           ],
           "registry_steps": [
             "Typed scoped routes, valid restoration; stale URI never redirects."
@@ -3626,13 +3861,49 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access",
-        "directory_listing",
-        "entry_properties"
+        "read_scope_exact",
+        "directory_bound_exact",
+        "properties_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "revokedGrant",
+            "unknownCapability",
+            "missingIdentity",
+            "replacedObject"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "duplicateIdentityFailsClosed",
+            "limitUsesOneExtraRowAndReportsPartial"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "properties_exact",
+          "methods": [
+            "unobservedOrEqualButForeignSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-086",
@@ -3736,13 +4007,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access",
-        "destination_preflight",
-        "external_view_exact"
+        "external_view_exact",
+        "read_scope_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "external_view_exact",
@@ -3750,6 +4021,33 @@
             "noUnknownWildcardOrGenericBinaryGrant",
             "executableAndActiveWebMimeNotAdmitted",
             "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Default-deny exports/parsers/network; explicit scoped authority."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "foreignProfile",
+            "foreignRoot",
+            "unknownCapability",
+            "missingIdentity",
+            "replacedObject"
+          ],
+          "registry_steps": [
+            "Default-deny exports/parsers/network; explicit scoped authority."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "independentReadAndWriteGrantsRequired",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Default-deny exports/parsers/network; explicit scoped authority."
@@ -3786,19 +4084,53 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker",
-        "read_access",
-        "destination_preflight",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "picker_policy_exact",
+        "read_scope_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "scoped_stage_exact",
           "methods": [
             "revokedScopeAfterCopyNeverBecomesVerified"
+          ],
+          "registry_steps": [
+            "Current grant source/scope/profile and OS-specific permissions."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "picker_policy_exact",
+          "methods": [
+            "absentCandidateOrGrantIsDeniedWithoutValidation",
+            "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+          ],
+          "registry_steps": [
+            "Current grant source/scope/profile and OS-specific permissions."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "foreignProfile",
+            "foreignRoot",
+            "revokedGrant",
+            "expiredGrant"
+          ],
+          "registry_steps": [
+            "Current grant source/scope/profile and OS-specific permissions."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "independentReadAndWriteGrantsRequired"
           ],
           "registry_steps": [
             "Current grant source/scope/profile and OS-specific permissions."
@@ -3819,15 +4151,15 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access",
-        "request_epoch",
         "dav_session",
         "scoped_stage_exact",
-        "duplicate_denial_exact"
+        "duplicate_denial_exact",
+        "read_scope_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "dav_session",
@@ -3856,6 +4188,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "Simulated explicit denial aborts current scan; no queued notification order, actual OS revoke or derivative lifecycle proof."
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "revokedGrant",
+            "expiredGrant",
+            "replacedObject"
+          ],
+          "registry_steps": [
+            "Invalidate queued tasks/derivatives on revoke; no cached authority."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "newRequestInvalidatesOldResult"
+          ],
+          "registry_steps": [
+            "Invalidate queued tasks/derivatives on revoke; no cached authority."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -3871,17 +4225,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing",
-        "folder_trail",
         "workspace_quota",
         "staged_copy_exact",
         "byte_budget_exact",
         "duplicate_denial_exact",
-        "image_policy_exact"
+        "image_policy_exact",
+        "directory_bound_exact",
+        "folder_trail_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "staged_copy_exact",
@@ -3925,6 +4279,27 @@
             "rejectsExcessiveDimensionsAndPixelCount",
             "decoderOutputMustMatchPlanAndAllocationBound",
             "oversizedStreamBoundedAndClosed"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "folder_trail_exact",
+          "methods": [
+            "depthBoundEnforced"
           ],
           "registry_steps": [
             "Shared bounded budgets, cancellation/backpressure."
@@ -4150,20 +4525,31 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "request_epoch",
-        "explorer_search_exact"
+        "explorer_search_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_search_exact",
           "methods": [
             "turkishDottedCase",
             "identicalNamesPreserveDistinctOriginalEntries"
+          ],
+          "registry_steps": [
+            "TR/EN, plural/number/RTL; raw filename independent of display."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "displayLabelNeutralizesControlAndBidiOverrides",
+            "displaySanitizationDoesNotAlterProviderIdentity"
           ],
           "registry_steps": [
             "TR/EN, plural/number/RTL; raw filename independent of display."
@@ -4184,13 +4570,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "request_epoch"
+        "request_epoch_exact"
       ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "displayLabelNeutralizesControlAndBidiOverrides",
+            "displaySanitizationDoesNotAlterProviderIdentity"
+          ],
+          "registry_steps": [
+            "Directional isolation and explicit ambiguous extension; pseudo-locale/TalkBack."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-107",
@@ -4220,11 +4619,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight"
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
+          ],
+          "registry_steps": [
+            "Revalidate mutation; flags not completeness/durability."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-109",
@@ -4460,11 +4873,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight"
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt"
+          ],
+          "registry_steps": [
+            "Expose actual provider atomicity, resume, trash and metadata semantics; unknown never success."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-121",
@@ -4785,11 +5211,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access"
+        "read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "foreignProfile",
+            "foreignRoot"
+          ],
+          "registry_steps": [
+            "Test separate profile, denied intent, locked private space and no metadata leakage; SRC-034/035."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-140",
@@ -4903,13 +5342,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker"
+        "picker_policy_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "picker_policy_exact",
+          "methods": [
+            "cancelledResultCannotReplaceCurrentRootOrInvokeValidation",
+            "absentCandidateOrGrantIsDeniedWithoutValidation",
+            "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+          ],
+          "registry_steps": [
+            "Typed found, confirmed absent, denied, unavailable, conflict and unknown states; destructive operations fail closed."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-146",
@@ -5014,13 +5467,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing"
+        "directory_bound_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "duplicateIdentityFailsClosed",
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+          ],
+          "registry_steps": [
+            "Bounded listing, cancellation, paging where supported and overflow rescan."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-149",
@@ -5145,21 +5612,43 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker",
-        "request_epoch",
-        "explorer_tabs_exact"
+        "explorer_tabs_exact",
+        "picker_policy_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_tabs_exact",
           "methods": [
             "replaceResetsContextAndRejectsOldId",
             "clearAndReopenNeverReuseIds"
+          ],
+          "registry_steps": [
+            "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "picker_policy_exact",
+          "methods": [
+            "cancelledResultCannotReplaceCurrentRootOrInvokeValidation",
+            "absentCandidateOrGrantIsDeniedWithoutValidation",
+            "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+          ],
+          "registry_steps": [
+            "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "newRequestInvalidatesOldResult"
           ],
           "registry_steps": [
             "Replace identity from successful response, invalidate cache, reconcile persisted grants and pending tasks; never silently reuse stale URI."
@@ -6096,11 +6585,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight"
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "independentReadAndWriteGrantsRequired",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
+          ],
+          "registry_steps": [
+            "Tri-state capability plus reason, freshness and provider/object scope; revalidate for mutations; virtual exports explicitly labeled, typed errors distinct from absence."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-195",
@@ -6130,21 +6634,42 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "entry_properties",
-        "request_epoch",
-        "explorer_search_exact"
+        "explorer_search_exact",
+        "properties_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_search_exact",
           "methods": [
             "identicalNamesPreserveDistinctOriginalEntries",
             "displayedControlReplacementIsSearchable"
+          ],
+          "registry_steps": [
+            "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "properties_exact",
+          "methods": [
+            "sanitizesDisplayFieldsWithoutExposingIdentity"
+          ],
+          "registry_steps": [
+            "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "displayLabelNeutralizesControlAndBidiOverrides",
+            "displaySanitizationDoesNotAlterProviderIdentity"
           ],
           "registry_steps": [
             "Preserve raw name; directional isolation, explicit filename/extension display for ambiguous content, localized plural/number formats and stable action IDs; test RTL, Turkish, pseudo locales, long names and accessibility."
@@ -6326,17 +6851,29 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight",
-        "batch_copy_exact"
+        "batch_copy_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
           "methods": [
             "incompleteTargetNeverAdmitsAvailableRow"
+          ],
+          "registry_steps": [
+            "Separate unavailable/unsupported/unknown from confirmed absence; no destructive create/replace on ambiguous lookup."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Separate unavailable/unsupported/unknown from confirmed absence; no destructive create/replace on ambiguous lookup."
@@ -6421,12 +6958,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing",
-        "destination_preflight"
+        "directory_bound_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "duplicateIdentityFailsClosed",
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+          ],
+          "registry_steps": [
+            "Record scope, capability freshness and evidence; unavailable is distinct from empty, never infer completeness from provider flags."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt"
+          ],
+          "registry_steps": [
+            "Record scope, capability freshness and evidence; unavailable is distinct from empty, never infer completeness from provider flags."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-206",
@@ -6440,14 +7002,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight",
         "draft_export_exact",
         "batch_copy_exact",
-        "destination_name_exact"
+        "destination_name_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "draft_export_exact",
@@ -6478,6 +7040,18 @@
             "partialOrOversizedListingCannotProveAvailability",
             "canonicalCaseAndCompatibilityCollisions",
             "boundedSuggestionsDoNotTruncateOrOverwrite"
+          ],
+          "registry_steps": [
+            "Preserve original names, preview target-specific invalid/collision candidates, require explicit rename/skip, revalidate actual provider and no-replace semantics; do not infer identity from normalization."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Preserve original names, preview target-specific invalid/collision candidates, require explicit rename/skip, revalidate actual provider and no-replace semantics; do not infer identity from normalization."
@@ -7264,19 +7838,31 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight",
         "published_stage",
-        "batch_copy_exact"
+        "batch_copy_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
           "methods": [
             "sameAuthorityIdentityWinsEvenIfNameChanged",
             "incompleteTargetNeverAdmitsAvailableRow"
+          ],
+          "registry_steps": [
+            "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
@@ -7297,14 +7883,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing",
-        "destination_preflight",
         "batch_copy_exact",
-        "destination_name_exact"
+        "destination_name_exact",
+        "directory_bound_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
@@ -7320,6 +7906,27 @@
           "group": "destination_name_exact",
           "methods": [
             "partialOrOversizedListingCannotProveAvailability"
+          ],
+          "registry_steps": [
+            "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+          ],
+          "registry_steps": [
+            "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "incompleteListingCannotAuthorizeAttempt"
           ],
           "registry_steps": [
             "Treat EXTRA_LOADING, error, timeout, cursor reset and partial grants as incomplete; requery within bounds; no recursive parent removal or inferred deletion."
@@ -7761,13 +8368,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "entry_properties"
+        "properties_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "properties_exact",
+          "methods": [
+            "unobservedOrEqualButForeignSnapshotRejected",
+            "partialListingNeverClaimsCompleteSummary"
+          ],
+          "registry_steps": [
+            "Open properties, request bounded aggregate and cancel."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-263",
@@ -7880,13 +8500,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker"
+        "picker_policy_exact"
       ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "picker_policy_exact",
+          "methods": [
+            "absentCandidateOrGrantIsDeniedWithoutValidation",
+            "invalidOrRevokedTreeCannotReplaceCurrentRoot"
+          ],
+          "registry_steps": [
+            "Restart, attempt mutation under read-only, revoke and resolve old URI."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-270",
@@ -7914,13 +8547,12 @@
         "FLR-02"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "picker"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Actual picker variants and alternate path access not exercised by synthetic picker return policy.",
+      "host_method_refs": []
     },
     {
       "id": "TST-272",
@@ -7950,11 +8582,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight"
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "changedIdentityRejectsEvenQualifiedContract"
+          ],
+          "registry_steps": [
+            "Inspect flags, plan overwrite, change capability and resume."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-274",
@@ -8033,13 +8678,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "destination_preflight",
         "batch_copy_exact",
-        "destination_name_exact"
+        "destination_name_exact",
+        "destination_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
@@ -8059,6 +8704,18 @@
             "partialOrOversizedListingCannotProveAvailability",
             "canonicalCaseAndCompatibilityCollisions",
             "boundedSuggestionsDoNotTruncateOrOverwrite"
+          ],
+          "registry_steps": [
+            "Preview rename/copy against each target capability and explicit conflict choice."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "destination_admission_exact",
+          "methods": [
+            "advertisedCreationIsNotExclusiveEvidence",
+            "incompleteListingCannotAuthorizeAttempt",
+            "changedIdentityRejectsEvenQualifiedContract"
           ],
           "registry_steps": [
             "Preview rename/copy against each target capability and explicit conflict choice."
@@ -8207,18 +8864,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing",
-        "explorer_search_exact"
+        "explorer_search_exact",
+        "directory_bound_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_search_exact",
           "methods": [
             "oversizedListingRejected",
             "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache"
+          ],
+          "registry_steps": [
+            "Search with bounded result/page limits; cancel and start new query; inject partial page, duplicate and timeout."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "duplicateIdentityFailsClosed",
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
           ],
           "registry_steps": [
             "Search with bounded result/page limits; cancel and start new query; inject partial page, duplicate and timeout."
@@ -8530,14 +9199,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "entry_properties",
-        "storage_metrics_exact"
+        "storage_metrics_exact",
+        "properties_exact"
       ],
       "device_scenarios": [
         "D6"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "storage_metrics_exact",
@@ -8545,6 +9214,17 @@
             "emptyAndPartialListing",
             "kindsAndKnownBytesAccountForEveryLoadedRow",
             "duplicateIdentityAndOversizedSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Build summaries; interrupt enumeration; revoke provider and refresh; compare exact known identities."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "properties_exact",
+          "methods": [
+            "unobservedOrEqualButForeignSnapshotRejected",
+            "partialListingNeverClaimsCompleteSummary"
           ],
           "registry_steps": [
             "Build summaries; interrupt enumeration; revoke provider and refresh; compare exact known identities."
@@ -9271,11 +9951,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access"
+        "read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "validRead",
+            "foreignProfile",
+            "revokedGrant",
+            "expiredGrant",
+            "unknownCapability",
+            "replacedObject"
+          ],
+          "registry_steps": [
+            "Request allowed/denied operations; revoke during listing and before commit; resume stale task; inspect actual state."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-333",
@@ -9711,12 +10408,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "directory_listing",
-        "storage_metrics_exact"
+        "storage_metrics_exact",
+        "directory_bound_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "storage_metrics_exact",
@@ -9726,6 +10423,17 @@
             "unknownAndZeroSizeAreNotConfused",
             "overflowDoesNotWrapOrLoseDeclaredBytes",
             "duplicateIdentityAndOversizedSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Scan fixture and compare typed metrics; interrupt enumeration; inspect partial coverage."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "directory_bound_exact",
+          "methods": [
+            "limitUsesOneExtraRowAndReportsPartial",
+            "cancellationDuringEmptyLookaheadDoesNotReportComplete"
           ],
           "registry_steps": [
             "Scan fixture and compare typed metrics; interrupt enumeration; inspect partial coverage."
@@ -11433,11 +12141,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access"
+        "read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "host_method_refs": [
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "validRead",
+            "foreignProfile",
+            "foreignRoot",
+            "expiredGrant",
+            "unknownCapability"
+          ],
+          "registry_steps": [
+            "Issue synthetic grants; compare operations; expire and switch profiles."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-435",
@@ -11451,18 +12175,29 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "read_access",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "scoped_stage_exact",
           "methods": [
             "revokedScopeAfterCopyNeverBecomesVerified",
             "retainedCallbackCannotPerformLateEffect"
+          ],
+          "registry_steps": [
+            "Revoke; deliver notifications out of order; attempt old-generation access and commit."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "revokedGrant",
+            "replacedObject"
           ],
           "registry_steps": [
             "Revoke; deliver notifications out of order; attempt old-generation access and commit."
@@ -11731,13 +12466,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "request_epoch",
         "explorer_search_exact",
-        "explorer_selection_exact"
+        "explorer_selection_exact",
+        "request_epoch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_search_exact",
@@ -11755,6 +12490,17 @@
           "methods": [
             "toggleUsesExactObservedObject",
             "visibleOnlySelectionOnPartialListing"
+          ],
+          "registry_steps": [
+            "Render fixture names and accessibility labels; select matching visible rows."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "request_epoch_exact",
+          "methods": [
+            "displayLabelNeutralizesControlAndBidiOverrides",
+            "displaySanitizationDoesNotAlterProviderIdentity"
           ],
           "registry_steps": [
             "Render fixture names and accessibility labels; select matching visible rows."
@@ -12353,6 +13099,76 @@
         "TST-387"
       ],
       "rows_with_method_subsets": 139,
+      "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "commit": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "previous_counts": {
+        "direct_partial_host": 199,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 163,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "picker_policy_exact",
+        "read_scope_exact",
+        "directory_bound_exact",
+        "properties_exact",
+        "folder_trail_exact",
+        "request_epoch_exact",
+        "destination_admission_exact"
+      ],
+      "note": "39 scope/picker/listing/destination registry rows reviewed against exact 719-source test assertions. Actual platform behavior remains separate. Removed unsupported picker-variant association.",
+      "reviewed_rows": [
+        "TST-001",
+        "TST-003",
+        "TST-004",
+        "TST-005",
+        "TST-035",
+        "TST-045",
+        "TST-083",
+        "TST-085",
+        "TST-089",
+        "TST-091",
+        "TST-092",
+        "TST-093",
+        "TST-105",
+        "TST-106",
+        "TST-108",
+        "TST-120",
+        "TST-139",
+        "TST-145",
+        "TST-148",
+        "TST-154",
+        "TST-194",
+        "TST-196",
+        "TST-202",
+        "TST-205",
+        "TST-206",
+        "TST-243",
+        "TST-244",
+        "TST-262",
+        "TST-269",
+        "TST-271",
+        "TST-273",
+        "TST-277",
+        "TST-284",
+        "TST-299",
+        "TST-332",
+        "TST-352",
+        "TST-434",
+        "TST-435",
+        "TST-449"
+      ],
+      "removed_coarse_links": 52,
+      "method_links": 129,
+      "demoted_rows": [
+        "TST-271"
+      ],
+      "rows_with_method_subsets": 156,
       "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
     }
   ]

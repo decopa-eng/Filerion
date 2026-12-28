@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 199 |
+| direct_partial_host | 198 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 163 |
+| unmatched_direct_evidence | 164 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -154,3 +154,15 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **ZipMetadataIndexTest** (zip_metadata_exact): Classic ZIP metadata rejects unsafe/ambiguous names, unsupported encryption/method/ZIP64 and symlink; private payload unchanged. Residual: No extraction, CRC authentication, other formats, actual target or output quota. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt).
 - **BatchCopyPolicyTest** (batch_copy_exact): Read-only target conflict, exact same-authority ID, incomplete coverage and aggregate budget. Residual: No hardlink alias inference, provider commit, actual move/copy execution or revalidation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt).
 - **DestinationNamePolicyTest** (destination_name_exact): Portable raw name rejection, conservative compatibility collisions, incomplete listing not available, bounded suggestions. Residual: No target-specific provider semantics or reserved exclusive creation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/DestinationNamePolicyTest.kt).
+
+## Scope, picker, listing and destination assertion audit — 2026-12-28
+
+39 rows reviewed against exact 719-source methods; 52 coarse links replaced with 129 references. 156 rows now carry explicit method subsets. TST-271 no longer counted as direct partial host. Abstract scope and picker return policies are not actual platform permissions or provider mutation evidence. All 455 remain not_run.
+
+- **FolderPickerPolicyTest** (picker_policy_exact): Synthetic picker cancellation, missing grant/candidate, failed current validation denied. Residual: No OS picker lifecycle, restart, actual revoke or alternate provider path. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt).
+- **ReadAccessTest** (read_scope_exact): Pure scope/profile/root, grant generation/expiry, unknown capability and object generation decisions. Residual: No Android private space, cross-profile intent, actual provider call or notifications. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/ReadAccessTest.kt).
+- **DirectoryListingTest** (directory_bound_exact): Duplicate ID denied, one extra row proves partial, cancellation prevents complete empty result. Residual: No actual paging, timeout, cursor extras, provider identity or Android grant lifecycle. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt).
+- **EntryPropertiesTest** (properties_exact): Exact observed entry, sanitized display fields and partial logical summary. Residual: No allocated/free storage, actual UI or aggregate cancellation. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt).
+- **FolderTrailTest** (folder_trail_exact): Observed exact entry required, cycle and depth denied. Residual: No provider permission, history persistence or device breadcrumb UI. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt).
+- **RequestEpochTest** (request_epoch_exact): Pure request generation and display-only control/bidi sanitization; raw identity unchanged. Residual: No provider notifications, process restart, localization or accessibility render. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt).
+- **DestinationPreflightTest** (destination_admission_exact): Pure admission rejects unqualified exclusivity, missing read/write, partial listings, changed identity. Residual: No actual provider write/overwrite, exclusive creation, atomicity, durability or resume. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt).
