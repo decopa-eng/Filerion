@@ -393,6 +393,7 @@
     ],
     "scope": "Initial exact 757 host suite, foreground reference history only",
     "evidence": "docs/quality/RECENT-PREVIEWS-BUILD-52359982821.json",
-    "remaining": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
+    "remaining": "Pure host methods and compile/lint only; actual Android callbacks, same-ID/identical metadata reuse, persistent history, profile/vault and export/import not qualified.",
+    "follow_up_evidence": "docs/quality/RECENT-PREVIEW-RECONCILIATION-BUILD-52360435943.json"
   }
 }

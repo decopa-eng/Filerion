@@ -727,3 +727,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified initial foreground recent previews (757 host tests)](quality/RECENT-PREVIEWS-BUILD-52359982821.json)
 - [Observed method identities and outcomes (757)](quality/JUNIT-METHODS-52359982821.json)
+
+- [Verified recent preview reconciliation (757 host tests)](quality/RECENT-PREVIEW-RECONCILIATION-BUILD-52360435943.json)
+- [Observed method identities and outcomes (757)](quality/JUNIT-METHODS-52360435943.json)
+- [Isolated split/merge targeted probe](project/SPLIT-MERGE-PROBE.md)

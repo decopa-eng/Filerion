@@ -82,3 +82,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-28: 40th reviewed workflow gradle-security-update.yml, public-main read-only free hosted Ubuntu, 20-minute cap; exact source isolated Gradle 9.9.4 diagnostic and tool input inventory; no upload/install/adoption.
 
 2026-12-28: 41st reviewed workflow patched-gradle-graph.yml, free public-main read-only hosted Ubuntu, 15-minute cap; four selected resolution scopes with differential advisory queries, no APK or test build/adoption.
+
+2026-12-28: 42nd reviewed workflow split-merge-integrity-review.yml, existing exact public-main/read-only standard Ubuntu guard, 20-minute cap. Fetch immutable isolated candidate commit, verify two exact Git blobs and copy only those sources into temporary canonical Gradle project; run one JUnit class (three methods), no full Android suite, APK, install, upload, production dependency or adoption. Local compiler timeouts justify hosted verification. Existing Gradle 9.9.4 development exception applies, no release toolchain claim.

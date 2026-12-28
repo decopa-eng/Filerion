@@ -2364,6 +2364,22 @@
       "host_run": 52359982821,
       "host_evidence": "docs/quality/RECENT-PREVIEWS-BUILD-52359982821.json",
       "method_index": "docs/quality/JUNIT-METHODS-52359982821.json"
+    },
+    {
+      "key": "recent_previews_reconciliation_exact",
+      "name": "RecentPreviewsTest",
+      "blob_sha": "106a492c88448b8bd90b292f36555d683f75cb81",
+      "methods": [
+        "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+        "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+      ],
+      "covered": "Default-off bounded foreground reference controls; exact tab/trail; incomplete, duplicate, changed, missing or failed listing invalidates observed reference; learned metadata becomes binding; fresh row identity only.",
+      "gap": "Pure host methods and compile/lint only; actual Android callbacks, same-ID/identical metadata reuse, persistent history, profile/vault and export/import not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecentPreviewsTest.kt",
+      "app_source": "52f9812726c939927924e33640b5d13bd9bb95b6",
+      "host_run": 52360435943,
+      "host_evidence": "docs/quality/RECENT-PREVIEW-RECONCILIATION-BUILD-52360435943.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52360435943.json"
     }
   ],
   "rows": [
@@ -2986,7 +3002,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recent_previews_initial_exact"
+        "recent_previews_initial_exact",
+        "recent_previews_reconciliation_exact"
       ],
       "device_scenarios": [
         "D2",
@@ -3006,6 +3023,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
+        },
+        {
+          "group": "recent_previews_reconciliation_exact",
+          "methods": [
+            "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Explicit nonsecret export and private history; revoke hides derivatives."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure host methods and compile/lint only; actual Android callbacks, same-ID/identical metadata reuse, persistent history, profile/vault and export/import not qualified."
         }
       ]
     },
@@ -11271,7 +11300,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recent_previews_initial_exact"
+        "recent_previews_initial_exact",
+        "recent_previews_reconciliation_exact"
       ],
       "device_scenarios": [
         "D2",
@@ -11291,6 +11321,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
+        },
+        {
+          "group": "recent_previews_reconciliation_exact",
+          "methods": [
+            "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Open files in enabled/disabled modes; revoke; restart; clear history and inspect storage."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure host methods and compile/lint only; actual Android callbacks, same-ID/identical metadata reuse, persistent history, profile/vault and export/import not qualified."
         }
       ]
     },
@@ -16528,6 +16570,25 @@
       ],
       "note": "757/757 exact initial recent preview CI. TST-018/297 partial host only; later observation invalidation awaiting exact CI; separate split/merge branch not merged.",
       "method_index": "docs/quality/JUNIT-METHODS-52359982821.json",
+      "rows_with_method_subsets": 219,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "52f9812726c939927924e33640b5d13bd9bb95b6",
+      "previous_counts": {
+        "direct_partial_host": 214,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 148,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "recent_previews_reconciliation_exact"
+      ],
+      "note": "757/757 exact expanded reconciliation evidence; no new product promotion. Isolated REQ-339 compiler probe only, no main app changes.",
+      "method_index": "docs/quality/JUNIT-METHODS-52360435943.json",
       "rows_with_method_subsets": 219,
       "remaining_provisional_links": 0
     }
