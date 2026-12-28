@@ -125,11 +125,30 @@ class PlainTextPreviewTest {
         fun observed(bytes: ByteArray, expected: Long?): TextPreview =
             PlainTextPreview.readObserved({ ByteArrayInputStream(bytes) },expected)
         val small = "abc".toByteArray()
-        assertEquals(TextPreview("abc",false),observed(small,3))
+        var borrowed: ByteArray? = null
+        val exact = PlainTextPreview.readObserved({ object : ByteArrayInputStream(small) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                borrowed = b
+                return super.read(b,off,len)
+            }
+        } },3)
+        assertEquals(TextPreview("abc",false),exact)
+        assertEquals(4,requireNotNull(borrowed).size)
+        assertTrue(requireNotNull(borrowed).all { it == 0.toByte() })
         assertEquals(TextPreview("abc",false),observed(small,null))
         assertEquals(TextPreview("",false),observed(byteArrayOf(),0))
-        for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE))
-            expectIo { observed(small,wrong) }
+        for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE)) {
+            var captured: ByteArray? = null
+            expectIo { PlainTextPreview.readObserved({ object : ByteArrayInputStream(small) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    captured = b
+                    return super.read(b,off,len)
+                }
+            } },wrong) }
+            assertEquals(wrong.coerceAtMost(PlainTextPreview.MAX_BYTES.toLong()).toInt()+1,
+                requireNotNull(captured).size)
+            assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+        }
         val cap = PlainTextPreview.MAX_BYTES
         val prefix = ByteArray(cap+1) { 97 }
         assertTrue(observed(prefix,Long.MAX_VALUE).truncated)

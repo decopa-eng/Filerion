@@ -46,7 +46,10 @@ object ImagePreviewPolicy {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Image preview cancelled")
         }
         check()
-        val bytes = ByteArray(MAX_BYTES + 1)
+        // Known size is already range-checked. Keep a sentinel for detecting
+        // excess data, but do not allocate 4 MiB for a small known-size image.
+        val capacity = (expectedBytes?.toInt() ?: MAX_BYTES) + 1
+        val bytes = ByteArray(capacity)
         try {
             var count = 0
             open().use { input ->
