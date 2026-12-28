@@ -574,3 +574,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault exact-source origin review](quality/VAULT-ORIGIN-REVIEW-20261228.json)
 - [Clean R8 APK physical byte accounting](quality/VAULT-PACKAGE-52227532016.json)
 - [Scoped Tink adapter interoperability evidence](quality/VAULT-SCOPED-ADAPTER-52228106213.json)
+- [Scoped Tink clean APK accounting](quality/VAULT-PACKAGE-52228106172.json)

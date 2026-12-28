@@ -1,0 +1,488 @@
+{
+  "run_id": 52228106172,
+  "job_id": 161509378257,
+  "conclusion": "success",
+  "commit": "b452d7d3ebdbde62dc7df8283110d9e51ba783a4",
+  "jar_sha256": {
+    "androidx.annotation:annotation-jvm:1.8.2": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6",
+    "com.google.code.findbugs:jsr305:3.0.2": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+    "com.google.code.gson:gson:2.13.2": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+    "com.google.crypto.tink:tink-android:1.24.0": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+    "com.google.errorprone:error_prone_annotations:2.41.0": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+  },
+  "variants": [
+    {
+      "variant": "unminified",
+      "apk_bytes": 7804584,
+      "apk_sha256": "b020981828c613cc017e7cf798ea277e75f96623c648956d95a5e420e828b7c3",
+      "dex_bytes": 7730468,
+      "dex_compressed_bytes": 7730468,
+      "defined_classes": 5781,
+      "candidate_class_counts": {
+        "tink": 2964,
+        "protobuf": 579,
+        "gson": 224,
+        "jsr305": 35,
+        "androidx_annotation": 75,
+        "errorprone": 29
+      },
+      "jsr305_concurrent_classes": [
+        "javax/annotation/concurrent/GuardedBy",
+        "javax/annotation/concurrent/Immutable",
+        "javax/annotation/concurrent/NotThreadSafe",
+        "javax/annotation/concurrent/ThreadSafe"
+      ],
+      "notice_lead_sha256": {
+        "assets/vault-notice-leads/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+        "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt": "3e497f6f2b8fb7a8b7562cc7e788cce0b1a12bb77d18ecb69dd7e1b33c8d7b47"
+      },
+      "permissions": 0,
+      "debug_signature_verified": true,
+      "minified": false,
+      "obfuscation": false,
+      "zip_accounting": {
+        "total_bytes": 7804584,
+        "member_payload_bytes": 7797521,
+        "local_header_bytes": 1310,
+        "inter_member_gap_bytes": 4096,
+        "central_directory_and_tail_bytes": 1657,
+        "central_offset": 7802927,
+        "payload_by_group": {
+          "assets": 5506,
+          "dex": 7730468,
+          "meta_inf": 51,
+          "other": 13413,
+          "resources": 48083
+        },
+        "largest_gaps": [
+          {
+            "offset": 7798831,
+            "bytes": 4096
+          }
+        ],
+        "nested_archives": []
+      }
+    },
+    {
+      "variant": "r8_diagnostic",
+      "apk_bytes": 1192806,
+      "apk_sha256": "7879c60e365d7fbec83c999759552cd51e6b47ac2fdf50741ae6e9050be14066",
+      "dex_bytes": 1119200,
+      "dex_compressed_bytes": 1119200,
+      "defined_classes": 1122,
+      "candidate_class_counts": {
+        "tink": 359,
+        "protobuf": 137,
+        "gson": 0,
+        "jsr305": 0,
+        "androidx_annotation": 1,
+        "errorprone": 0
+      },
+      "jsr305_concurrent_classes": [],
+      "notice_lead_sha256": {
+        "assets/vault-notice-leads/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+        "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt": "3e497f6f2b8fb7a8b7562cc7e788cce0b1a12bb77d18ecb69dd7e1b33c8d7b47"
+      },
+      "permissions": 0,
+      "debug_signature_verified": true,
+      "minified": true,
+      "obfuscation": false,
+      "zip_accounting": {
+        "total_bytes": 1192806,
+        "member_payload_bytes": 1186253,
+        "local_header_bytes": 1090,
+        "inter_member_gap_bytes": 4096,
+        "central_directory_and_tail_bytes": 1367,
+        "central_offset": 1191439,
+        "payload_by_group": {
+          "assets": 5506,
+          "dex": 1119200,
+          "meta_inf": 51,
+          "other": 13413,
+          "resources": 48083
+        },
+        "largest_gaps": [
+          {
+            "offset": 1187343,
+            "bytes": 4096
+          }
+        ],
+        "nested_archives": []
+      }
+    }
+  ],
+  "apk_bytes_saved": 6611778,
+  "byte_delta": {
+    "member_payload_bytes": 6611268,
+    "local_header_bytes": 220,
+    "inter_member_gap_bytes": 0,
+    "central_directory_and_tail_bytes": 290,
+    "dex_payload_bytes": 6611268,
+    "non_dex_payload_bytes": 0
+  },
+  "clean_build_outputs": true,
+  "independent_apk_snapshots": true,
+  "distribution": "not_authorized",
+  "android_runtime": "not_run",
+  "release": "not_run",
+  "license_clearance": false,
+  "publisher_trust_verified": false,
+  "dependency_adoption": false,
+  "accounting_records": [
+    {
+      "variant": "unminified",
+      "apk_sha256": "b020981828c613cc017e7cf798ea277e75f96623c648956d95a5e420e828b7c3",
+      "total_bytes": 7804584,
+      "member_payload_bytes": 7797521,
+      "local_header_bytes": 1310,
+      "inter_member_gap_bytes": 4096,
+      "central_directory_and_tail_bytes": 1657,
+      "central_offset": 7802927,
+      "payload_by_group": {
+        "assets": 5506,
+        "dex": 7730468,
+        "meta_inf": 51,
+        "other": 13413,
+        "resources": 48083
+      },
+      "largest_gaps": [
+        {
+          "offset": 7798831,
+          "bytes": 4096
+        }
+      ],
+      "members": [
+        {
+          "name": "META-INF/com/android/build/gradle/app-metadata.properties",
+          "compressed_bytes": 51,
+          "uncompressed_bytes": 56,
+          "method": 8,
+          "local_offset": 0,
+          "local_header_bytes": 87
+        },
+        {
+          "name": "classes.dex",
+          "compressed_bytes": 6491232,
+          "uncompressed_bytes": 6491232,
+          "method": 0,
+          "local_offset": 138,
+          "local_header_bytes": 42
+        },
+        {
+          "name": "classes2.dex",
+          "compressed_bytes": 11004,
+          "uncompressed_bytes": 11004,
+          "method": 0,
+          "local_offset": 6491412,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "classes3.dex",
+          "compressed_bytes": 769776,
+          "uncompressed_bytes": 769776,
+          "method": 0,
+          "local_offset": 6502460,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "classes4.dex",
+          "compressed_bytes": 62952,
+          "uncompressed_bytes": 62952,
+          "method": 0,
+          "local_offset": 7272280,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "classes5.dex",
+          "compressed_bytes": 302564,
+          "uncompressed_bytes": 302564,
+          "method": 0,
+          "local_offset": 7335276,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "classes6.dex",
+          "compressed_bytes": 92940,
+          "uncompressed_bytes": 92940,
+          "method": 0,
+          "local_offset": 7637884,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "assets/vault-notice-leads/APACHE-2.0.txt",
+          "compressed_bytes": 4430,
+          "uncompressed_bytes": 11358,
+          "method": 8,
+          "local_offset": 7730868,
+          "local_header_bytes": 70
+        },
+        {
+          "name": "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt",
+          "compressed_bytes": 145,
+          "uncompressed_bytes": 188,
+          "method": 8,
+          "local_offset": 7735368,
+          "local_header_bytes": 93
+        },
+        {
+          "name": "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt",
+          "compressed_bytes": 931,
+          "uncompressed_bytes": 1732,
+          "method": 8,
+          "local_offset": 7735606,
+          "local_header_bytes": 81
+        },
+        {
+          "name": "AndroidManifest.xml",
+          "compressed_bytes": 988,
+          "uncompressed_bytes": 3080,
+          "method": 8,
+          "local_offset": 7736618,
+          "local_header_bytes": 49
+        },
+        {
+          "name": "res/drawable/ic_filerion.xml",
+          "compressed_bytes": 363,
+          "uncompressed_bytes": 752,
+          "method": 8,
+          "local_offset": 7737655,
+          "local_header_bytes": 58
+        },
+        {
+          "name": "resources.arsc",
+          "compressed_bytes": 47720,
+          "uncompressed_bytes": 47720,
+          "method": 0,
+          "local_offset": 7738076,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "kotlin/annotation/annotation.kotlin_builtins",
+          "compressed_bytes": 542,
+          "uncompressed_bytes": 1022,
+          "method": 8,
+          "local_offset": 7785840,
+          "local_header_bytes": 74
+        },
+        {
+          "name": "kotlin/collections/collections.kotlin_builtins",
+          "compressed_bytes": 1890,
+          "uncompressed_bytes": 8625,
+          "method": 8,
+          "local_offset": 7786456,
+          "local_header_bytes": 76
+        },
+        {
+          "name": "kotlin/concurrent/atomics/atomics.kotlin_builtins",
+          "compressed_bytes": 1111,
+          "uncompressed_bytes": 2882,
+          "method": 8,
+          "local_offset": 7788422,
+          "local_header_bytes": 79
+        },
+        {
+          "name": "kotlin/coroutines/coroutines.kotlin_builtins",
+          "compressed_bytes": 118,
+          "uncompressed_bytes": 139,
+          "method": 8,
+          "local_offset": 7789612,
+          "local_header_bytes": 74
+        },
+        {
+          "name": "kotlin/internal/internal.kotlin_builtins",
+          "compressed_bytes": 359,
+          "uncompressed_bytes": 596,
+          "method": 8,
+          "local_offset": 7789804,
+          "local_header_bytes": 70
+        },
+        {
+          "name": "kotlin/kotlin.kotlin_builtins",
+          "compressed_bytes": 5578,
+          "uncompressed_bytes": 31531,
+          "method": 8,
+          "local_offset": 7790233,
+          "local_header_bytes": 59
+        },
+        {
+          "name": "kotlin/ranges/ranges.kotlin_builtins",
+          "compressed_bytes": 1380,
+          "uncompressed_bytes": 4353,
+          "method": 8,
+          "local_offset": 7795870,
+          "local_header_bytes": 66
+        },
+        {
+          "name": "kotlin/reflect/reflect.kotlin_builtins",
+          "compressed_bytes": 1447,
+          "uncompressed_bytes": 4859,
+          "method": 8,
+          "local_offset": 7797316,
+          "local_header_bytes": 68
+        }
+      ],
+      "nested_archives": []
+    },
+    {
+      "variant": "r8_diagnostic",
+      "apk_sha256": "7879c60e365d7fbec83c999759552cd51e6b47ac2fdf50741ae6e9050be14066",
+      "total_bytes": 1192806,
+      "member_payload_bytes": 1186253,
+      "local_header_bytes": 1090,
+      "inter_member_gap_bytes": 4096,
+      "central_directory_and_tail_bytes": 1367,
+      "central_offset": 1191439,
+      "payload_by_group": {
+        "assets": 5506,
+        "dex": 1119200,
+        "meta_inf": 51,
+        "other": 13413,
+        "resources": 48083
+      },
+      "largest_gaps": [
+        {
+          "offset": 1187343,
+          "bytes": 4096
+        }
+      ],
+      "members": [
+        {
+          "name": "META-INF/com/android/build/gradle/app-metadata.properties",
+          "compressed_bytes": 51,
+          "uncompressed_bytes": 56,
+          "method": 8,
+          "local_offset": 0,
+          "local_header_bytes": 87
+        },
+        {
+          "name": "classes.dex",
+          "compressed_bytes": 1119200,
+          "uncompressed_bytes": 1119200,
+          "method": 0,
+          "local_offset": 138,
+          "local_header_bytes": 42
+        },
+        {
+          "name": "assets/vault-notice-leads/APACHE-2.0.txt",
+          "compressed_bytes": 4430,
+          "uncompressed_bytes": 11358,
+          "method": 8,
+          "local_offset": 1119380,
+          "local_header_bytes": 70
+        },
+        {
+          "name": "assets/vault-notice-leads/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt",
+          "compressed_bytes": 145,
+          "uncompressed_bytes": 188,
+          "method": 8,
+          "local_offset": 1123880,
+          "local_header_bytes": 93
+        },
+        {
+          "name": "assets/vault-notice-leads/PROTOBUF-BSD-3-CLAUSE.txt",
+          "compressed_bytes": 931,
+          "uncompressed_bytes": 1732,
+          "method": 8,
+          "local_offset": 1124118,
+          "local_header_bytes": 81
+        },
+        {
+          "name": "AndroidManifest.xml",
+          "compressed_bytes": 988,
+          "uncompressed_bytes": 3080,
+          "method": 8,
+          "local_offset": 1125130,
+          "local_header_bytes": 49
+        },
+        {
+          "name": "res/drawable/ic_filerion.xml",
+          "compressed_bytes": 363,
+          "uncompressed_bytes": 752,
+          "method": 8,
+          "local_offset": 1126167,
+          "local_header_bytes": 58
+        },
+        {
+          "name": "resources.arsc",
+          "compressed_bytes": 47720,
+          "uncompressed_bytes": 47720,
+          "method": 0,
+          "local_offset": 1126588,
+          "local_header_bytes": 44
+        },
+        {
+          "name": "kotlin/annotation/annotation.kotlin_builtins",
+          "compressed_bytes": 542,
+          "uncompressed_bytes": 1022,
+          "method": 8,
+          "local_offset": 1174352,
+          "local_header_bytes": 74
+        },
+        {
+          "name": "kotlin/collections/collections.kotlin_builtins",
+          "compressed_bytes": 1890,
+          "uncompressed_bytes": 8625,
+          "method": 8,
+          "local_offset": 1174968,
+          "local_header_bytes": 76
+        },
+        {
+          "name": "kotlin/concurrent/atomics/atomics.kotlin_builtins",
+          "compressed_bytes": 1111,
+          "uncompressed_bytes": 2882,
+          "method": 8,
+          "local_offset": 1176934,
+          "local_header_bytes": 79
+        },
+        {
+          "name": "kotlin/coroutines/coroutines.kotlin_builtins",
+          "compressed_bytes": 118,
+          "uncompressed_bytes": 139,
+          "method": 8,
+          "local_offset": 1178124,
+          "local_header_bytes": 74
+        },
+        {
+          "name": "kotlin/internal/internal.kotlin_builtins",
+          "compressed_bytes": 359,
+          "uncompressed_bytes": 596,
+          "method": 8,
+          "local_offset": 1178316,
+          "local_header_bytes": 70
+        },
+        {
+          "name": "kotlin/kotlin.kotlin_builtins",
+          "compressed_bytes": 5578,
+          "uncompressed_bytes": 31531,
+          "method": 8,
+          "local_offset": 1178745,
+          "local_header_bytes": 59
+        },
+        {
+          "name": "kotlin/ranges/ranges.kotlin_builtins",
+          "compressed_bytes": 1380,
+          "uncompressed_bytes": 4353,
+          "method": 8,
+          "local_offset": 1184382,
+          "local_header_bytes": 66
+        },
+        {
+          "name": "kotlin/reflect/reflect.kotlin_builtins",
+          "compressed_bytes": 1447,
+          "uncompressed_bytes": 4859,
+          "method": 8,
+          "local_offset": 1185828,
+          "local_header_bytes": 68
+        }
+      ],
+      "nested_archives": []
+    }
+  ],
+  "planning_run": 52228106406,
+  "planning_conclusion": "success",
+  "diagnostic_size_accounting": "passed",
+  "production_size_acceptance": false,
+  "additional_apk_bytes_saved_vs_legacy_clean": 15872
+}
