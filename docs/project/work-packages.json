@@ -1,5 +1,5 @@
 {
-  "revision": 16,
+  "revision": 17,
   "packages": [
     {
       "id": "WP-00",
@@ -144,18 +144,22 @@
       "id": "WP-10",
       "title": "Expert tools",
       "exit": "APK/Git/HEX/SQLite/automation/root as approved and feasible",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-05",
         "WP-08"
       ],
-      "start_record": "docs/project/EXPERT-EXECUTION.md"
+      "start_record": "docs/project/EXPERT-EXECUTION.md",
+      "accepted_commit": "485e40389920d4d6fd70edd52a855a072ba6dd9b",
+      "evidence_record": "docs/quality/EXPERT-BUILD-52268494488.json",
+      "acceptance_record": "docs/project/WP10-SOFTWARE-REVIEW.md",
+      "acceptance_scope": "bounded read-only HEX, SQLite main-file header, APK archive layout, selected Git HEAD and metadata-only rule previews; no full binary/database/package/repository editing, signature validation, installer, automation execution, root/ADB, device or release qualification"
     },
     {
       "id": "WP-11",
       "title": "Integrated optimization & qualification",
       "exit": "Physical device matrix, security, data integrity, accessibility, migrations, signing and release evidence",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-04",
         "WP-05",
@@ -164,7 +168,8 @@
         "WP-08",
         "WP-09",
         "WP-10"
-      ]
+      ],
+      "start_record": "docs/project/QUALIFICATION-EXECUTION.md"
     },
     {
       "id": "WP-12",

@@ -76,6 +76,15 @@ function validate(d){
    ck(candidate?.commit===sync.accepted_commit&&candidate.package==="com.decopa.filerion.connecttest"&&same(candidate.permissions,["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"])&&candidate.lint==="passed"&&candidate.debug_signature_verified===true&&candidate.device_runtime==="not_run"&&candidate.release==="not_run"&&candidate.dependency_adoption===false,"Sync candidate boundary");
  }
  if(["in_progress","accepted"].includes(expert.status))ck(expert.start_record==="docs/project/EXPERT-EXECUTION.md","Expert start record");
+ const qe=W.get("WP-11"),ee=d.expertEvidence;
+ ck(same(qe.depends_on,["WP-04","WP-05","WP-06","WP-07","WP-08","WP-09","WP-10"])&&same(W.get("WP-12").depends_on,["WP-11"]),"Qualification gate bypass");
+ if(expert.status==="accepted"){
+   ck(expert.acceptance_record==="docs/project/WP10-SOFTWARE-REVIEW.md"&&expert.accepted_commit==="485e40389920d4d6fd70edd52a855a072ba6dd9b"&&expert.evidence_record==="docs/quality/EXPERT-BUILD-52268494488.json"&&expert.acceptance_scope==="bounded read-only HEX, SQLite main-file header, APK archive layout, selected Git HEAD and metadata-only rule previews; no full binary/database/package/repository editing, signature validation, installer, automation execution, root/ADB, device or release qualification","Expert acceptance record");
+   ck(ee?.commit===expert.accepted_commit&&ee.run_id===52268494488&&ee.job_id===161640620015&&ee.conclusion==="success"&&ee.unit_tests?.tests===693&&ee.unit_tests.failures===0&&ee.unit_tests.errors===0&&ee.unit_tests.skipped===0&&ee.unit_test_reports===83&&ee.permissions===0&&ee.debug_signature_verified===true&&ee.lint==="passed"&&ee.device_runtime==="not_run"&&ee.release==="not_run"&&ee.dependency_adoption===false&&ee.planning_run===52268494580&&ee.planning_conclusion==="success","Expert evidence");
+   const candidate=ee.connect_candidate;
+   ck(candidate?.commit===expert.accepted_commit&&candidate.package==="com.decopa.filerion.connecttest"&&same(candidate.permissions,["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"])&&candidate.lint==="passed"&&candidate.debug_signature_verified===true&&candidate.device_runtime==="not_run"&&candidate.release==="not_run"&&candidate.dependency_adoption===false,"Expert candidate boundary");
+ }
+ if(["in_progress","accepted"].includes(qe.status))ck(qe.start_record==="docs/project/QUALIFICATION-EXECUTION.md","Qualification start record");
  for(const [id,w] of W){
    ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
    if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
@@ -143,7 +152,12 @@ function negative(d){
  ["sync-missing-evidence","Sync acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-09").evidence_record}],
  ["sync-fabricated-device-pass","Sync evidence",x=>{x.syncEvidence.device_runtime="passed"}],
  ["sync-candidate-adoption","Sync candidate boundary",x=>{x.syncEvidence.connect_candidate.dependency_adoption=true}],
- ["expert-missing-start","Expert start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-10").start_record}]
+ ["expert-missing-start","Expert start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-10").start_record}],
+ ["expert-missing-evidence","Expert acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-10").evidence_record}],
+ ["expert-fabricated-device-pass","Expert evidence",x=>{x.expertEvidence.device_runtime="passed"}],
+ ["expert-candidate-adoption","Expert candidate boundary",x=>{x.expertEvidence.connect_candidate.dependency_adoption=true}],
+ ["qualification-gate-bypass","Qualification gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-11").depends_on.pop()}],
+ ["qualification-missing-start","Qualification start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-11").start_record}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -165,6 +179,7 @@ const files={
   "vaultAdapter": "docs/quality/VAULT-SHARED-CORE-52246195213.json",
   "vaultPublisher": "docs/quality/VAULT-PUBLISHER-52231489453.json",
   "syncEvidence": "docs/quality/SYNC-BUILD-52262391889.json",
+  "expertEvidence": "docs/quality/EXPERT-BUILD-52268494488.json",
   "thirdParty": "docs/project/third-party.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));

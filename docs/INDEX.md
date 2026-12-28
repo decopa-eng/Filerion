@@ -624,3 +624,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Git HEAD inspector Foundation evidence](quality/EXPERT-BUILD-52266715969.json)
 - [Automation preview Foundation evidence](quality/EXPERT-BUILD-52267570504.json)
 - [Measured debug package-size baseline and next experiment](quality/PACKAGE-SIZE-BASELINE.md)
+- [WP-10 bounded software review](project/WP10-SOFTWARE-REVIEW.md)
+- [Final Expert tools Foundation evidence](quality/EXPERT-BUILD-52268494488.json)
+- [WP-11 qualification execution](project/QUALIFICATION-EXECUTION.md)
