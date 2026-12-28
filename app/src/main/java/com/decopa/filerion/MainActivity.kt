@@ -83,6 +83,7 @@ import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.ExportPickerSession
+import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.MergeSourceExclusion
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
@@ -186,6 +187,7 @@ class MainActivity : Activity() {
         }
     }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
+    private var exportRequestCodes = ExportRequestCodes()
     private var exportLoading = false
     private var transferText: TextView? = null
     private var transferBar: ProgressBar? = null
@@ -235,7 +237,15 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        exportRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
+            EXPORT_NEXT_CODE,ExportRequestCodes.FIRST) ?: ExportRequestCodes.FIRST)
         render()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        // No receipt, URI, source identity, or pending picker is restored.
+        outState.putInt(EXPORT_NEXT_CODE,exportRequestCodes.nextUnused)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -334,7 +344,8 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == PICK_EXPORT) {
+        if (ExportRequestCodes.isExportCode(requestCode)) {
+            if (!exportRequestCodes.consume(requestCode)) return
             val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
             if (!accepted) return
             pickerOpen = false
@@ -1597,10 +1608,18 @@ class MainActivity : Activity() {
             render()
             return
         }
+        val requestCode = exportRequestCodes.allocate()
+        if (requestCode == null) {
+            exportSession.clear()
+            exportNotice = R.string.export_interrupted
+            render()
+            return
+        }
         pickerOpen = true
         try {
-            startActivityForResult(request, PICK_EXPORT)
+            startActivityForResult(request, requestCode)
         } catch (_: RuntimeException) {
+            exportRequestCodes.clear()
             exportSession.clear()
             pickerOpen = false
             exportNotice = R.string.export_failed
@@ -3248,6 +3267,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        exportRequestCodes.clear()
         exportSession.clear()
         cancelQuery()
         folderShortcuts.clear()
@@ -3827,6 +3847,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val PICK_TREE = 101
-        private const val PICK_EXPORT = 102
+        private const val EXPORT_NEXT_CODE = "filerion.export.next_code"
     }
 }

@@ -43,6 +43,33 @@ class NewDocumentExportTest {
         }
     }
 
+    @Test fun exportRequestCodesRejectOldResultsAcrossCancellationLaunchFailureAndRecreation() {
+        val codes = ExportRequestCodes()
+        val first = requireNotNull(codes.allocate())
+        assertNull(codes.allocate())
+        assertFalse(codes.consume(first+1))
+        assertTrue(codes.consume(first))
+        assertFalse(codes.consume(first))
+        val second = requireNotNull(codes.allocate())
+        assertNotEquals(first,second)
+        assertFalse(codes.consume(first))
+        codes.clear() // launch failure
+        val third = requireNotNull(codes.allocate())
+        assertFalse(codes.consume(second))
+        val recreated = ExportRequestCodes(codes.nextUnused)
+        assertFalse(recreated.consume(third)) // no pending authority restored
+        val fourth = requireNotNull(recreated.allocate())
+        assertFalse(recreated.consume(third))
+        assertTrue(recreated.consume(fourth))
+        val boundary = ExportRequestCodes(ExportRequestCodes.LAST)
+        assertEquals(ExportRequestCodes.LAST,requireNotNull(boundary.allocate()))
+        boundary.clear()
+        assertNull(boundary.allocate())
+        assertNull(ExportRequestCodes(boundary.nextUnused).allocate())
+        assertNull(ExportRequestCodes(-1).allocate())
+        assertFalse(ExportRequestCodes.isExportCode(101))
+    }
+
     @Test fun mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding() {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)

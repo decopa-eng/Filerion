@@ -112,3 +112,5 @@ D3/TST-339 internal journal merge not exposed to UI; no provider publication tes
 D3/D4 TST-339 source binding candidate: reject manifest and every explicit input identity as target; restart without live set must not authorize generic export of a bound stage. Existing explicit discard only; actual device not_run, UI merge not enabled.
 
 D3/D4 TST-339 merge UI candidate: assign all distinct parts, explicitly merge, change manifest after review to suppress staging/picker, corrupt/revoke/cancel input or low quota to suppress picker, select fresh empty document only; reject any known source/manifest target, revoke original root before/during return, cancel picker or rotate/restart and confirm no replay or generic recovery export. Verify exact output digest and unchanged source bytes; actual device/provider not_run.
+
+D3/D4 picker request identity: after cancel/failure and a fresh export launch, deliver a stale earlier request result and require it not to consume the current session. Recreation retains only a bounded high-water code, no restored pending authority. Actual Android not_run.
