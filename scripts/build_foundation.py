@@ -8,6 +8,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import zipfile
 import xml.etree.ElementTree as ET
 from junit_evidence import collect as collect_junit_evidence
 from pathlib import Path
@@ -33,7 +34,7 @@ SDK_INPUTS = ("platforms/android-37.0/android.jar","build-tools/36.0.0/aapt",
               "build-tools/36.0.0/lib/d8.jar")
 TOOL_INPUT_LIMIT = 256 * 1024 * 1024
 
-def tool_file(root, relative):
+def tool_file(root, relative, inspect=None):
     resolved = (root/relative).resolve(strict=True)
     external = not resolved.is_relative_to(root)
     if external and relative != "lib/security/cacerts":
@@ -57,6 +58,7 @@ def tool_file(root, relative):
             if count > attrs.st_size:
                 raise ValueError("Installed tool input grew: "+relative)
             digest.update(block)
+        details = inspect(stream,count,digest.hexdigest()) if inspect is not None else None
         if identity(os.fstat(stream.fileno())) != identity(attrs):
             raise ValueError("Installed tool input changed while reading: "+relative)
     after = resolved.stat()
@@ -64,8 +66,11 @@ def tool_file(root, relative):
         raise ValueError("Installed tool input changed: "+relative)
     if (root/relative).resolve(strict=True) != resolved:
         raise ValueError("Installed tool input link changed: "+relative)
-    return {"path":relative,"bytes":count,"sha256_observed":digest.hexdigest(),
-            "external_link":external}
+    record = {"path":relative,"bytes":count,"sha256_observed":digest.hexdigest(),
+              "external_link":external}
+    if inspect is not None:
+        record["inspection"] = details
+    return record
 
 def observe_tool_inputs(java, sdk, historical):
     java = Path(java).resolve(strict=True)
@@ -118,6 +123,43 @@ RUNTIME_JARS = {
     "org.jetbrains.kotlin:kotlin-stdlib:2.4.20": "kotlin-stdlib-2.4.20.jar",
 }
 
+def embedded_notice_inventory(stream, count, sha256, expected):
+    # Inspect the same descriptor only after its complete historical hash
+    # and size match. No extraction, raw text, or archive paths are emitted.
+    if count != expected["bytes"] or sha256 != expected["sha256"]:
+        raise ValueError("Runtime cached JAR differs: "+expected["coordinate"])
+    stream.seek(0)
+    pattern = re.compile(
+        r"(?:META-INF/(?:licenses?/)?|)(?:LICENSE|NOTICE|COPYING|COPYRIGHT)"
+        r"(?:[._-][A-Za-z0-9._-]{1,64})?", re.IGNORECASE | re.ASCII)
+    records = []
+    total = 0
+    seen = set()
+    with zipfile.ZipFile(stream) as jar:
+        entries = jar.infolist()
+        if len(entries) > 16384:
+            raise ValueError("Runtime JAR entry inventory exceeds bound")
+        for item in entries:
+            if item.is_dir() or not pattern.fullmatch(item.filename):
+                continue
+            name = item.filename
+            key = name.lower()
+            if key in seen or len(records) >= 16:
+                raise ValueError("Ambiguous or excessive embedded notice entries")
+            if not 0 <= item.file_size <= 128 * 1024 or total+item.file_size > 512 * 1024:
+                raise ValueError("Embedded notice exceeds bound")
+            seen.add(key)
+            with jar.open(item) as notice:
+                data = notice.read(item.file_size+1)
+                if len(data) != item.file_size or notice.read(1):
+                    raise ValueError("Embedded notice length mismatch")
+            total += len(data)
+            records.append({"entry":name,"bytes":len(data),
+                            "sha256":hashlib.sha256(data).hexdigest()})
+    return {"entries":sorted(records,key=lambda item:item["entry"]),
+            "status":"observed_entries" if records else "no_matching_entry",
+            "scope":"embedded conventional license/notice filenames only"}
+
 def check_runtime_inputs(project, gradle_home, graph):
     historical = graph["runtime_graph"]["artifacts"]
     expected = {item["coordinate"]: item for item in historical}
@@ -166,11 +208,13 @@ def check_runtime_inputs(project, gradle_home, graph):
         if len(files) != 1 or not re.fullmatch(r"[0-9a-f]{40}",files[0].parent.name):
             raise ValueError("Missing or ambiguous runtime cached JAR: "+coordinate)
         relative = files[0].relative_to(cache).as_posix()
-        record = tool_file(cache,relative)
+        record = tool_file(cache,relative,
+            lambda stream,count,sha: embedded_notice_inventory(stream,count,sha,old))
         if record["bytes"] != old["bytes"] or record["sha256_observed"] != old["sha256"]:
             raise ValueError("Runtime cached JAR differs: "+coordinate)
         observed.append({"coordinate":coordinate,"name":name,"bytes":record["bytes"],
-                         "sha256":record["sha256_observed"],"metadata_matches":True})
+                         "sha256":record["sha256_observed"],"metadata_matches":True,
+                         "embedded_notice_inventory":record["inspection"]})
     return observed
 
 def check_backup_policy(project):

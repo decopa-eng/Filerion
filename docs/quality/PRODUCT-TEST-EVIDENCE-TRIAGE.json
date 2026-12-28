@@ -17710,6 +17710,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52399677064.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "bc5d6dd9771cb98640f4cc9e07aa8e10b7fccc5d",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact 774/774 selected runtime JAR evidence and packaged checks passed. No new product host group; bounded embedded notice inventory integrated, exact changed-harness CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52401075335.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
     }
   ]
 }
