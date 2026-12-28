@@ -2708,6 +2708,22 @@
       "host_run": 52397376891,
       "host_evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json",
       "method_index": "docs/quality/JUNIT-METHODS-52397376891.json"
+    },
+    {
+      "key": "csv_preview_semicolon_exact",
+      "name": "CsvPreviewTest",
+      "blob_sha": "333cdc61adc19f2ddcd43106bcc0b93be3ab054e",
+      "methods": [
+        "completeCsvPreservesQuotedCellsWithoutExecutingContent",
+        "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable"
+      ],
+      "covered": "Prior bounded complete UTF-8 comma CSV plus explicit semicolon separator, decimal comma literal, quoted delimiter and escaped quote, empty trailing field, wrong-dialect syntax rejection, ragged rows and column limit.",
+      "gap": "Actual provider/UI and source digest comparison, fidelity of other representations (Office/PDF/JSON), physical acceptance remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CsvPreviewTest.kt",
+      "app_source": "e9243588baba11c30e0ab3fa4ac0f91d28dce29c",
+      "host_run": 52399677064,
+      "host_evidence": "docs/quality/CSV-SEMICOLON-BUILD-52399677064.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52399677064.json"
     }
   ],
   "rows": [
@@ -14279,14 +14295,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "csv_preview_comma_exact"
+        "csv_preview_comma_exact",
+        "csv_preview_semicolon_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact comma CSV host evidence; obtain semicolon changed-source CI and actual provider/UI, fidelity label and source digest comparison; other document representations remain unqualified.",
+      "next_action": "Reuse exact comma and semicolon CSV host evidence; actual provider/UI, fidelity label, source digest comparison and other document representations remain unqualified.",
       "host_method_refs": [
         {
           "group": "csv_preview_comma_exact",
+          "methods": [
+            "completeCsvPreservesQuotedCellsWithoutExecutingContent",
+            "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI and source digest comparison, fidelity of other representations (Office/PDF/JSON), physical acceptance remain unqualified."
+        },
+        {
+          "group": "csv_preview_semicolon_exact",
           "methods": [
             "completeCsvPreservesQuotedCellsWithoutExecutingContent",
             "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable"
@@ -17660,6 +17689,25 @@
       ],
       "note": "774/774 exact comma CSV methods linked to TST-382 partial host only; explicit semicolon candidate integrated; changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52397376891.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "e9243588baba11c30e0ab3fa4ac0f91d28dce29c",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "csv_preview_semicolon_exact"
+      ],
+      "note": "774/774 exact explicit semicolon CSV methods linked to TST-382 partial only; selected runtime JAR evidence harness integrated, exact changed-harness CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52399677064.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
     }

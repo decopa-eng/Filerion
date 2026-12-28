@@ -420,8 +420,9 @@
       "TST-382"
     ],
     "scope": "Exact comma UTF-8 CSV passed 774/774; narrow partial host evidence linked.",
-    "remaining": "Changed-source CI, actual UI/provider and source digest comparison, other document representations; all product statuses unchanged.",
-    "follow_up": "Explicit semicolon dialect integrated; 774 expected; exact CI pending.",
-    "evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json"
+    "remaining": "Actual UI/provider and source digest comparison, other document representations; all product statuses unchanged.",
+    "follow_up": "Exact explicit semicolon CSV passed 774/774; narrow partial host linked.",
+    "evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json",
+    "follow_up_evidence": "docs/quality/CSV-SEMICOLON-BUILD-52399677064.json"
   }
 }
