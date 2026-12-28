@@ -33,6 +33,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.FolderShortcuts
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
@@ -141,6 +142,7 @@ class MainActivity : Activity() {
     private val cancellationWorker = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS,
         ArrayBlockingQueue<Runnable>(1))
     private val tabs = ExplorerTabs<Uri>()
+    private val folderShortcuts = FolderShortcuts()
     private val selection = ExplorerSelection()
     private val panes = ExplorerPanes()
     private var passiveResult: PaneObservation<Uri>? = null
@@ -229,6 +231,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         active = false
+        folderShortcuts.clear()
         if (recoveryLoading) exportNotice = R.string.recovery_failed
         else if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
@@ -238,7 +241,7 @@ class MainActivity : Activity() {
     }
 
     private fun clearDeniedListing() {
-        tabs.active?.let { tabs.clearDeniedFilters(it) }
+        tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
         selection.end()
         passiveResult = null
         result = null
@@ -334,6 +337,7 @@ class MainActivity : Activity() {
         when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, data?.data,
             readGranted, ::isGrantedTree)) {
             is FolderSelection.Selected -> {
+                if (!createTab) tabs.active?.let { folderShortcuts.clearTab(it.id) }
                 val changed = if (createTab) tabs.open(selection.root) else tabs.replaceRoot(selection.root)
                 message = null
                 folderPickerNotice = if (changed) null else R.string.tab_limit
@@ -371,7 +375,7 @@ class MainActivity : Activity() {
                         if (active && epoch.isCurrent(token) && tabs.active?.id == tabId &&
                             tree == selected && trail === selectedTrail) {
                             if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
-                                tabs.active?.let { tabs.clearDeniedFilters(it) }
+                                tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
                             result = listing
                             render()
                         }
@@ -387,15 +391,16 @@ class MainActivity : Activity() {
                     signal = null
                     task = null
                     if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
-                        tabs.active?.let { tabs.clearDeniedFilters(it) }
+                        tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
                     result = listing
                     passiveResult = other?.takeIf { read ->
                         panePair()?.other(tabId) == read.tab.id &&
                             read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
                     }?.let { read ->
-                        if (read.listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                        if (read.listing == DirectoryResult.Failure(ListingFailure.DENIED)) {
+                            folderShortcuts.clearTab(read.tab.id)
                             tabs.clearDeniedFilters(read.tab)?.let { PaneObservation(it,read.listing) }
-                        else read
+                        } else read
                     }
                     render()
                 }
@@ -2357,7 +2362,12 @@ class MainActivity : Activity() {
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
-        if (!loading && snapshot != null) builder.setNeutralButton(R.string.address_title,null)
+        if (!loading && snapshot != null) {
+            builder.setNeutralButton(R.string.address_title,null)
+            builder.setPositiveButton(R.string.folder_shortcuts_title) { _,_ ->
+                showFolderShortcuts(expected,tabId,snapshot)
+            }
+        }
         val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
@@ -2368,6 +2378,123 @@ class MainActivity : Activity() {
                 tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
             dialog.dismiss()
             showChildAddress(expected,tabId,snapshot)
+        }
+    }
+
+    private fun showFolderShortcuts(expected: FolderTrail, tabId: Long, snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        fun current(): Boolean {
+            if (!active || loading || pickerOpen || exportSession.busy ||
+                tabs.active?.id != tabId || tree != selected || trail !== expected || result !== snapshot) return false
+            if (!isGrantedTree(selected)) {
+                clearDeniedListing()
+                message = R.string.access_denied
+                render()
+                return false
+            }
+            return true
+        }
+        if (!current()) return
+        val saved = folderShortcuts.items(tabId)
+        propertiesDialog?.dismiss()
+        val builder = AlertDialog.Builder(this).setTitle(R.string.folder_shortcuts_title)
+            .setNegativeButton(android.R.string.cancel,null)
+        if (saved.isEmpty()) builder.setMessage(R.string.folder_shortcuts_notice)
+        else builder.setItems(saved.map { shortcut ->
+            shortcut.trail.labels().joinToString(" / ") {
+                DisplayLabel.safe(it).take(60).ifBlank { getString(R.string.unknown_name) }
+            }
+        }.toTypedArray()) { _, index ->
+            val shortcut = saved.getOrNull(index)
+            if (current() && shortcut != null && folderShortcuts.contains(shortcut))
+                openFolderShortcut(shortcut,expected,snapshot)
+        }
+        if (expected.depth in 1..FolderShortcuts.MAX_DEPTH)
+            builder.setPositiveButton(if (folderShortcuts.has(tabId,expected))
+                R.string.folder_shortcut_remove else R.string.folder_shortcut_add) { _,_ ->
+                if (current()) {
+                    message = when (folderShortcuts.toggle(tabId,expected)) {
+                        FolderShortcuts.Change.ADDED -> R.string.folder_shortcut_saved
+                        FolderShortcuts.Change.REMOVED -> R.string.folder_shortcut_removed
+                        FolderShortcuts.Change.LIMIT, FolderShortcuts.Change.UNSUPPORTED -> R.string.folder_shortcut_limit
+                    }
+                    render()
+                }
+            }
+        if (saved.isNotEmpty()) builder.setNeutralButton(R.string.folder_shortcut_clear) { _,_ ->
+            if (current()) {
+                folderShortcuts.clearTab(tabId)
+                message = R.string.folder_shortcuts_cleared
+                render()
+            }
+        }
+        val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun openFolderShortcut(shortcut: FolderShortcuts.Shortcut, expected: FolderTrail,
+                                   snapshot: DirectoryResult.Entries) {
+        val selected = tree ?: return
+        val tabId = tabs.active?.id ?: return
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
+            trail !== expected || shortcut.tabId != tabId || !folderShortcuts.contains(shortcut)) return
+        selection.end()
+        passiveResult = null
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var failure = R.string.folder_shortcut_unavailable
+                val observed = try {
+                    val reader = SafRootReader(applicationContext)
+                    val start = SystemClock.elapsedRealtime()
+                    val fresh = FolderShortcuts.reobserve(shortcut,{ cancellation.isCanceled },
+                        { SystemClock.elapsedRealtime()-start >= FolderShortcuts.MAX_MILLIS }) { parent ->
+                        reader.list(selected,cancellation,parent.currentId,parent.parentId)
+                    }
+                    cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Shortcut scope denied")
+                    fresh
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
+                } catch (_: java.io.IOException) { null }
+                catch (_: RuntimeException) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                        tree != selected || trail !== expected || result !== snapshot ||
+                        !folderShortcuts.contains(shortcut)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    if (observed != null) {
+                        tabs.navigate(observed)
+                        result = null
+                        load()
+                    } else {
+                        if (failure == R.string.access_denied) clearDeniedListing()
+                        else if (failure != R.string.query_cancelled) folderShortcuts.remove(shortcut)
+                        message = failure
+                        render()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.provider_unavailable
+            render()
         }
     }
 
@@ -2462,7 +2589,7 @@ class MainActivity : Activity() {
     private fun closeTree() {
         if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
-        tabs.active?.id?.let { tabs.close(it) }
+        tabs.active?.id?.let { folderShortcuts.clearTab(it); tabs.close(it) }
         result = null
         message = null
         folderPickerNotice = null
@@ -2532,6 +2659,7 @@ class MainActivity : Activity() {
         active = false
         exportSession.clear()
         cancelQuery()
+        folderShortcuts.clear()
         tabs.clear()
         result = null
         worker.shutdownNow()

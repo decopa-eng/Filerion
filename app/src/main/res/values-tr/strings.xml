@@ -422,4 +422,14 @@
     <string name="automation_incomplete">Klasör listesi eksik. Kural sonucu oluşturulmadı.</string>
     <string name="automation_invalid">Klasör üst verileri belirsiz veya desteklenen sınırı aşıyor.</string>
     <string name="automation_quota">İnceleme 32 dosyayı veya 128 MiB sınırını aşıyor. Kısmi sonuç oluşturulmadı.</string>
+    <string name="folder_shortcuts_title">Oturum kısayolları</string>
+    <string name="folder_shortcuts_notice">Uygulama ön plandayken bu sekmedeki klasörlere hızlı dönmek için kısayol kaydedin. En fazla 16 kısayol ve 16 klasör düzeyi; yeniden açarken her üst klasör denetlenir. Eksik veya değişmiş klasörler açılmaz. Uygulama arka plana geçince kısayollar temizlenir. Erişim izni saklanmaz, dosyalar değişmez.</string>
+    <string name="folder_shortcut_add">Geçerli klasörü kaydet</string>
+    <string name="folder_shortcut_remove">Geçerli kısayolu kaldır</string>
+    <string name="folder_shortcut_clear">Sekme kısayollarını temizle</string>
+    <string name="folder_shortcut_saved">Klasör kısayolu bu ön plan oturumu için kaydedildi.</string>
+    <string name="folder_shortcut_removed">Klasör kısayolu kaldırıldı.</string>
+    <string name="folder_shortcut_limit">Kısayol sınırına ulaşıldı (16 kısayol, 16 düzey).</string>
+    <string name="folder_shortcuts_cleared">Sekme kısayolları temizlendi; dosyalar değiştirilmedi.</string>
+    <string name="folder_shortcut_unavailable">Kısayol erişilemiyor veya değişmiş; kaldırıldı. Yeni kısayol için klasörü tekrar açın.</string>
 </resources>

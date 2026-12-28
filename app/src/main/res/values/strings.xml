@@ -422,4 +422,14 @@
     <string name="automation_incomplete">Folder listing is incomplete. No rule result.</string>
     <string name="automation_invalid">Folder metadata is ambiguous or exceeds the supported bound.</string>
     <string name="automation_quota">Review exceeds 32 files or 128 MiB. No partial result was produced.</string>
+    <string name="folder_shortcuts_title">Foreground shortcuts</string>
+    <string name="folder_shortcuts_notice">Save a folder in this tab for quick return while the app stays in the foreground. Up to 16 shortcuts and 16 folder levels; reopening rechecks each parent. Incomplete or changed folders are not reopened. Shortcuts are cleared when the app leaves the foreground. No stored grant or file change.</string>
+    <string name="folder_shortcut_add">Save current folder</string>
+    <string name="folder_shortcut_remove">Remove current shortcut</string>
+    <string name="folder_shortcut_clear">Clear tab shortcuts</string>
+    <string name="folder_shortcut_saved">Folder shortcut saved for this foreground session.</string>
+    <string name="folder_shortcut_removed">Folder shortcut removed.</string>
+    <string name="folder_shortcut_limit">Shortcut limit reached (16 shortcuts, 16 levels).</string>
+    <string name="folder_shortcuts_cleared">Tab shortcuts cleared; no files changed.</string>
+    <string name="folder_shortcut_unavailable">Shortcut unavailable or changed; removed. Open the folder again to save a new shortcut.</string>
 </resources>

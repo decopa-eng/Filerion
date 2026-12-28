@@ -17,6 +17,12 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
     /** Display labels only; jumps resolve the retained opaque frame, never a typed path. */
     fun labels(): List<String> = frames.map { it.displayName }
 
+    internal fun frameAt(index: Int): DirectoryEntry? = frames.getOrNull(index)
+    internal fun sameIdentityPath(other: FolderTrail): Boolean =
+        frames.size == other.frames.size && frames.indices.all {
+            frames[it].documentId == other.frames[it].documentId
+        }
+
     fun ancestor(depth: Int): FolderTrail? = when {
         depth !in 0..this.depth -> null
         depth == this.depth -> this
