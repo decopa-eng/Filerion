@@ -609,3 +609,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Latest Vault Foundation evidence](quality/VAULT-BUILD-52254709151.json)
 - [WP-09 Cloud & Sync execution](project/SYNC-EXECUTION.md)
 - [Sync comparison Foundation evidence](quality/SYNC-BUILD-52256787842.json)
+- [Sync checkpoint Foundation evidence](quality/SYNC-BUILD-52257972170.json)
