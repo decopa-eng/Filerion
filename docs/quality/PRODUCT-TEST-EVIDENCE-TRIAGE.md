@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 198 |
+| direct_partial_host | 200 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 164 |
+| unmatched_direct_evidence | 162 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -212,3 +212,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [734/734 literal search overflow build](SEARCH-OVERFLOW-BUILD-52324807768.json) and [method index](JUNIT-METHODS-52324807768.json). TST-285 narrow literal query bound assertions; no regex/saved-query/IME acceptance. 203 rows with methods, 164 unmatched. All 455 not_run. Observed-denial filter cleanup awaits 735 CI.
 
 2026-12-28: [735/735 denied-tab filter build](DENIED-TAB-FILTER-BUILD-52325939961.json) and [method index](JUNIT-METHODS-52325939961.json). TST-092/285 exact tab cleanup linked; all 455 not_run, 203 rows with method subsets. Compact layout correction awaits exact build; actual Android permission/measurement/focus unqualified.
+
+2026-12-28: [737/737 displayed-text search build](PREVIEW-FIND-BUILD-52329325036.json) and [method index](JUNIT-METHODS-52329325036.json). TST-012/287 narrow displayed-text assertions; no mixed fixture, file-wide/indexed/regex/OCR or actual Android acceptance. 205 rows with method subsets; 162 unmatched. All 455 not_run. Known-length preview correction awaits exact 738 CI.

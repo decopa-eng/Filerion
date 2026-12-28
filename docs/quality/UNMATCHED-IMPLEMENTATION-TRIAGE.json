@@ -3,14 +3,13 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 164,
+  "unmatched_count": 162,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
       "key": "user_facing_local",
       "next_action": "Prioritize bounded, read-only or separately staged user features. Current slice TST-049/360 filename heuristic authored; no content similarity or automatic deletion.",
       "ids": [
-        "TST-012",
         "TST-017",
         "TST-018",
         "TST-057",
@@ -18,7 +17,6 @@
         "TST-259",
         "TST-260",
         "TST-286",
-        "TST-287",
         "TST-291",
         "TST-295",
         "TST-296",
@@ -294,7 +292,15 @@
       "TST-012",
       "TST-287"
     ],
-    "scope": "Literal case-sensitive search of bounded displayed text only; authored, exact 737-test CI required",
+    "scope": "Exact 737-source displayed-text literal search host evidence passed",
+    "evidence": "docs/quality/PREVIEW-FIND-BUILD-52329325036.json",
     "remaining": "No file-wide/indexed/regex/OCR search, unsupported-file coverage, actual UI or revocation lifecycle."
+  },
+  "preview_length_slice": {
+    "ids": [
+      "TST-287"
+    ],
+    "scope": "Known declared length consistency correction authored at 04e1098792e26fa5feff3af1cc24ed65c2cb8d63; exact Foundation 52330253669 pending",
+    "remaining": "No stable-version proof, actual provider behavior or full search acceptance."
   }
 }
