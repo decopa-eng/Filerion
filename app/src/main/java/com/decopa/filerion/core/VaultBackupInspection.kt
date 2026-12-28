@@ -85,7 +85,13 @@ internal object VaultBackupInspection {
     /** Reopen the selected source and require the exact reviewed prefix.
      * The caller owns the code buffer, which is consumed on every exit. */
     fun verify(expected: Preview, entered: CharArray, limit: Long, open: () -> InputStream,
-               cancelled: () -> Boolean = { false }): Result {
+               cancelled: () -> Boolean = { false }): Result =
+        verifyObserved(expected,entered,limit,open,cancelled) {}
+
+    /** Counts bytes from the authenticated expected framing, not provider
+     * metadata. A full count still requires object hashes, EOF and close. */
+    fun verifyObserved(expected: Preview, entered: CharArray, limit: Long, open: () -> InputStream,
+                       cancelled: () -> Boolean, progress: (TransferProgress) -> Unit): Result {
         try {
             return checked {
                 check(cancelled)
@@ -107,6 +113,10 @@ internal object VaultBackupInspection {
                         // The ciphertext budget also bounds this sum.
                         declaredPlaintext += entry.context.plaintextBytes
                     }
+                    val total = limit - remaining
+                    var observed = p.bytes
+                    check(cancelled)
+                    progress(TransferProgress(TransferPass.READBACK,observed,total))
                     val buffer = ByteArray(64 * 1024)
                     try {
                         for (entry in entries) {
@@ -120,13 +130,16 @@ internal object VaultBackupInspection {
                                 if (n <= 0 || n > request) throw rejected()
                                 digest.update(buffer, 0, n)
                                 left -= n
+                                observed += n
+                                progress(TransferProgress(TransferPass.READBACK,observed,total))
+                                check(cancelled)
                             }
                             if (hex(digest.digest()) != entry.evidence.sha256) throw rejected()
                         }
                         check(cancelled)
                         if (input.read() != -1) throw rejected()
                     } finally { buffer.fill(0) }
-                    Result(entries.size, limit - remaining, declaredPlaintext)
+                    Result(entries.size, total, declaredPlaintext)
                 }
                 check(cancelled)
                 result

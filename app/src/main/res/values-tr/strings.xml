@@ -274,4 +274,8 @@
     <string name="peer_transfer_recheck_recovery">Kaydetme doğrulanmadı. Yeni bir denemeden önce hedefi ve Kurtarma bölümündeki özel kopyayı kontrol edin.</string>
     <string name="peer_transfer_progress_notice">Veri ilerlemesi bağlantı hazırlığını ve son onayı içermez. Çubuğun dolması aktarımın tamamlandığını doğrulamaz.</string>
     <string name="peer_transfer_recovery_id">Kurtarma kimliği: %1$s</string>
+    <string name="vault_inspect_stop">Kontrolü durdur</string>
+    <string name="vault_inspect_stopping">Mevcut sağlayıcı okuması sonuçlandığında durduruluyor…</string>
+    <string name="vault_inspect_stopped">Kontrol durduruldu. Hiçbir kasa değiştirilmedi.</string>
+    <string name="vault_inspect_progress_notice">İlerleme çubuğunun dolması başarılı kontrol anlamına gelmez. Şifreli içerik özetleri, dosya sonu ve başarılı kapatma da doğrulanmalıdır.</string>
 </resources>

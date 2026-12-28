@@ -47,8 +47,14 @@ class VaultBackupInspectionTest {
         })
         assertTrue(observed < bytes.size)
         val code = VaultRecoveryCode.encode(secret)
-        val result = VaultBackupInspection.verify(p,code,bytes.size.toLong(),{ ByteArrayInputStream(bytes) })
+        val samples=mutableListOf<TransferProgress>()
+        val result = VaultBackupInspection.verifyObserved(p,code,bytes.size.toLong()+100,
+            { ByteArrayInputStream(bytes) },{ false },{ samples.add(it) })
         assertEquals(VaultBackupInspection.Result(1,bytes.size.toLong(),7),result)
+        assertEquals(observed.toLong(),samples.first().bytes)
+        assertEquals(bytes.size.toLong(),samples.last().bytes)
+        assertTrue(samples.all { it.pass==TransferPass.READBACK && it.total==bytes.size.toLong() })
+        assertTrue(samples.zipWithNext().all { (a,b) -> a.bytes < b.bytes })
         assertTrue(code.all { it == '\u0000' })
     }
 
@@ -76,6 +82,33 @@ class VaultBackupInspectionTest {
             VaultBackupInspection.verify(p,code,bytes.size.toLong(),{ error("Must not open") },{ true })
             fail("Expected cancellation")
         } catch (_: StagedCopy.Cancelled) { }
+        assertTrue(code.all { it == '\u0000' })
+    }
+
+    @Test fun observedProgressRequiresAuthenticatedPrefixAndCanStopBeforeEof() = fixture { bytes, secret ->
+        val p = VaultBackupInspection.inspect({ ByteArrayInputStream(bytes) })
+        val wrong = VaultRecoveryCode.encode(secret).also { it[0]=if (it[0]=='A') 'B' else 'A' }
+        denied {
+            VaultBackupInspection.verifyObserved(p,wrong,bytes.size.toLong(),
+                { ByteArrayInputStream(bytes) },{ false },{ error("Unauthenticated progress") })
+        }
+        assertTrue(wrong.all { it == '\u0000' })
+        val code=VaultRecoveryCode.encode(secret)
+        var stopped=false
+        var closed=false
+        var eofRead=false
+        try {
+            VaultBackupInspection.verifyObserved(p,code,bytes.size.toLong(),{
+                object : ByteArrayInputStream(bytes) {
+                    override fun read(): Int { eofRead=true; return super.read() }
+                    override fun close() { closed=true; super.close() }
+                }
+            },{ stopped },{ if (it.bytes==it.total) stopped=true })
+            fail("Full byte count is not successful verification")
+        } catch (_: StagedCopy.Cancelled) { }
+        assertTrue(stopped)
+        assertTrue(closed)
+        assertFalse(eofRead)
         assertTrue(code.all { it == '\u0000' })
     }
 }

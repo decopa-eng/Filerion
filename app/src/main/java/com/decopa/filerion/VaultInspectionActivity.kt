@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Process
+import android.os.SystemClock
 import android.provider.DocumentsContract
 import android.text.InputFilter
 import android.text.InputType
@@ -16,10 +17,13 @@ import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.VaultBackupInspection
 import com.decopa.filerion.core.VaultRecoveryCode
+import com.decopa.filerion.core.TransferProgress
+import com.decopa.filerion.core.TransferSampler
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.RejectedExecutionException
@@ -27,6 +31,7 @@ import java.util.concurrent.SynchronousQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /** Foreground read-only check; no persisted permission, code, key, restore
  * or content export. At most one provider read across Activity instances. */
@@ -46,6 +51,8 @@ internal class VaultInspectionActivity : Activity() {
     private var notice: Int? = null
     private var code: EditText? = null
     private var screen = Any()
+    private var progressText: TextView? = null
+    private var progressBar: ProgressBar? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -124,7 +131,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
-        dispatch(null, { cancelled -> VaultBackupInspection.inspect({ open(uri) }, cancelled) }) {
+        dispatch(null, { cancelled, _ -> VaultBackupInspection.inspect({ open(uri) }, cancelled) }) {
             selected = uri
             preview = it
         }
@@ -136,13 +143,25 @@ internal class VaultInspectionActivity : Activity() {
             return
         }
         result = null
-        dispatch(entered, { cancelled ->
-            VaultBackupInspection.verify(expected, entered, VaultBackupInspection.MAX_BYTES,
-                { open(uri) }, cancelled)
+        dispatch(entered, { cancelled, progress ->
+            VaultBackupInspection.verifyObserved(expected, entered, VaultBackupInspection.MAX_BYTES,
+                { open(uri) }, cancelled, progress)
         }) { result = it }
     }
 
-    private fun <T> dispatch(entered: CharArray?, action: (() -> Boolean) -> T,
+    private fun showProgress(sample: TransferProgress) {
+        val total = sample.total ?: return
+        progressText?.text = getString(R.string.transfer_known,getString(R.string.transfer_verify),
+            android.text.format.Formatter.formatFileSize(this,sample.bytes),
+            android.text.format.Formatter.formatFileSize(this,total))
+        progressBar?.apply {
+            isIndeterminate = false
+            progress = sample.percent ?: 0
+        }
+    }
+
+    private fun <T> dispatch(entered: CharArray?,
+                             action: (() -> Boolean, (TransferProgress) -> Unit) -> T,
                              accept: (T) -> Unit) {
         val token = AtomicBoolean(false)
         job = token
@@ -150,14 +169,28 @@ internal class VaultInspectionActivity : Activity() {
         render()
         try {
             worker.execute {
-                val observed = try { action { token.get() } }
+                val queued = AtomicBoolean(false)
+                val latest = AtomicReference<TransferProgress?>(null)
+                val sampler = TransferSampler(SystemClock::elapsedRealtime) { sample ->
+                    latest.set(sample)
+                    if (queued.compareAndSet(false,true)) runOnUiThread {
+                        queued.set(false)
+                        val current = latest.getAndSet(null) ?: return@runOnUiThread
+                        if (active && job === token && !token.get()) showProgress(current)
+                    }
+                }
+                val observed = try { action(token::get,sampler::accept) }
                 catch (_: Exception) { null }
                 finally { entered?.fill('\u0000') }
                 runOnUiThread {
-                    if (!active || job !== token || token.get()) return@runOnUiThread
+                    if (!active || job !== token) return@runOnUiThread
                     job = null
-                    notice = if (observed == null) R.string.vault_inspect_failed else null
-                    if (observed != null) accept(observed)
+                    notice = when {
+                        token.get() -> R.string.vault_inspect_stopped
+                        observed == null -> R.string.vault_inspect_failed
+                        else -> null
+                    }
+                    if (!token.get() && observed != null) accept(observed)
                     render()
                 }
             }
@@ -172,6 +205,8 @@ internal class VaultInspectionActivity : Activity() {
     private fun render() {
         code?.text?.clear()
         code = null
+        progressText = null
+        progressBar = null
         screen = Any()
         val identity = screen
         val column = LinearLayout(this).apply {
@@ -235,6 +270,25 @@ internal class VaultInspectionActivity : Activity() {
             android.text.format.Formatter.formatFileSize(this,it.checkedBytes),
             android.text.format.Formatter.formatFileSize(this,it.declaredPlaintextBytes))) }
         notice?.let { line(getString(it)) }
+        job?.let { running ->
+            if (!running.get()) {
+                progressText = TextView(this).apply {
+                    isSaveEnabled = false
+                }.also { column.addView(it) }
+                progressBar = ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {
+                    isSaveEnabled = false
+                    isIndeterminate = true
+                    max = 100
+                }.also { column.addView(it) }
+                line(getString(R.string.vault_inspect_progress_notice))
+            }
+            button(R.string.vault_inspect_stop,!running.get()) {
+                if (job === running && running.compareAndSet(false,true)) {
+                    notice = R.string.vault_inspect_stopping
+                    render()
+                }
+            }
+        }
         button(android.R.string.cancel, true) { finish() }
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(column) })
     }

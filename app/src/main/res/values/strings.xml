@@ -274,4 +274,8 @@
     <string name="peer_transfer_recheck_recovery">Save was not confirmed. Check the destination and inspect the retained private copy in Recovery before another attempt.</string>
     <string name="peer_transfer_progress_notice">Body progress excludes connection setup and final acknowledgement. A full bar does not confirm transfer completion.</string>
     <string name="peer_transfer_recovery_id">Recovery ID: %1$s</string>
+    <string name="vault_inspect_stop">Stop check</string>
+    <string name="vault_inspect_stopping">Stopping when the current provider read returns…</string>
+    <string name="vault_inspect_stopped">Check stopped. No vault was changed.</string>
+    <string name="vault_inspect_progress_notice">A full progress bar is not a successful check. The check still requires all ciphertext hashes, end of file and successful close.</string>
 </resources>
