@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 214 |
+| direct_partial_host | 215 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 148 |
+| unmatched_direct_evidence | 147 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -246,3 +246,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [757/757 initial recent previews](RECENT-PREVIEWS-BUILD-52359982821.json) and [method index](JUNIT-METHODS-52359982821.json) verified; TST-018/297 partial host only, 219 method-subset rows, 148 unmatched, all 455 not_run. Actual lifecycle/persistence/export and later listing-delivery reconciliation not qualified. Isolated split/merge branch not merged or tested successfully.
 
 2026-12-28: [757/757 exact recent preview reconciliation](RECENT-PREVIEW-RECONCILIATION-BUILD-52360435943.json) and [method index](JUNIT-METHODS-52360435943.json) verified; TST-018/297 expanded pure invalidation assertions linked, 219 method-subset rows, 148 unmatched, all 455 not_run. No actual provider identity or persistent history qualification.
+
+2026-12-28: [761/761 integrated split plan](SPLIT-PLAN-BUILD-52364263289.json) and [method index](JUNIT-METHODS-52364263289.json) verified; TST-339 partial synthetic integrity and read-only plan only, 220 method-subset rows, 147 unmatched, all 455 not_run. Selected-part export and expected-evidence journal refinement need exact CI; no product acceptance.

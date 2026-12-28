@@ -45,6 +45,31 @@ class ScopedObservedLengthTest {
         } }
         assertEquals(CopyPhase.FAILED,stager.checkpoint(oversized)?.progress?.phase)
     }
+    @Test fun expectedDigestMustMatchBeforeVerifiedCheckpoint() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val approved = StagedCopyEvidence(3,"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+        fun stage(id: UUID, text: String, failAfter: Boolean = false) =
+            stager.stageScopedExpectedEvidence(id,3,approved,{ false }) { consume ->
+                consume({ ByteArrayInputStream(text.toByteArray()) },{ false })
+                if (failAfter) throw IOException("Scope changed")
+            }
+        val ok = UUID.randomUUID()
+        assertEquals(approved,stage(ok,"abc").evidence)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(ok)?.progress?.phase)
+        for ((text,late) in listOf("abd" to false,"abc" to true)) {
+            val id = UUID.randomUUID()
+            rejects { stage(id,text,late) }
+            assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
+            assertNull(stager.checkpoint(id)?.evidence)
+            assertArrayEquals(text.toByteArray(),java.nio.file.Files.readAllBytes(root.resolve("$id.stage")))
+            rejects { stager.revalidate(id) }
+        }
+        val over = UUID.randomUUID()
+        rejects { stager.stageScopedExpectedEvidence(over,2,approved,{ false }) { error("Must not open") } }
+        assertNull(stager.checkpoint(over))
+    }
+
     @Test fun gitWholeReadRequiresExactObservedLength() {
         val head = "ref: refs/heads/main\n".toByteArray()
         fun read(size: Long?) = GitHeadPreview.readObserved({ ByteArrayInputStream(head) },size)

@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "commit": "2b998514bc0d304fa9ff0972faf58c0d726bc54e",
+  "run_id": 52364263289,
+  "job_id": 161963796988,
+  "conclusion": "success",
+  "planning_run": 52364263276,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 761,
+    "reports": 98,
+    "tests": 761,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "2b998514bc0d304fa9ff0972faf58c0d726bc54e",
+    "apk_sha256": "7713c9b0c35c10d90eb2ca356a75bfafa1282ec398a8724c9a37900afc39d723",
+    "apk_bytes": 4495185,
+    "unit_tests": {
+      "tests": 761,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "2b998514bc0d304fa9ff0972faf58c0d726bc54e",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "c9748aaae695938e8cf008da4e5e6fd0e91b73f2281de0ab8e117f4f45aef639",
+    "apk_bytes": 4495305,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52364263289.json",
+  "method_count": 761,
+  "method_chunks": 31,
+  "scope": "Exact integrated split integrity core and read-only split plan. Four host methods, compile/lint/static guards; no selected-part export, actual provider, journal integration, multi-part publication or device acceptance."
+}

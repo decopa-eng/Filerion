@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 214,
+    "direct_partial_host": 215,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 148,
+    "unmatched_direct_evidence": 147,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2380,6 +2380,24 @@
       "host_run": 52360435943,
       "host_evidence": "docs/quality/RECENT-PREVIEW-RECONCILIATION-BUILD-52360435943.json",
       "method_index": "docs/quality/JUNIT-METHODS-52360435943.json"
+    },
+    {
+      "key": "split_plan_exact",
+      "name": "SplitMergeTest",
+      "blob_sha": "568d2f3c0ac0ee3169150d69e04d5f0843d0669e",
+      "methods": [
+        "exactRoundTripIncludesEmptyAndUnevenFinalPart",
+        "rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages",
+        "rejectsCorruptionTruncationExcessReadbackAndCancellation",
+        "readOnlyPlanMatchesVerifiedSplitAndRejectsChangedScopeOrLength"
+      ],
+      "covered": "Synthetic split/merge byte integrity, exact lengths/digests, malformed and reordered manifest rejection, short/excess/corrupt input, readback, cancellation, read-only plan equality and observed-size/snapshot checks.",
+      "gap": "No actual Android provider, selected-part staging/export, quota/low-space or restart, multi-part transaction/publication and target conflict qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SplitMergeTest.kt",
+      "app_source": "2b998514bc0d304fa9ff0972faf58c0d726bc54e",
+      "host_run": 52364263289,
+      "host_evidence": "docs/quality/SPLIT-PLAN-BUILD-52364263289.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52364263289.json"
     }
   ],
   "rows": [
@@ -12442,11 +12460,32 @@
         "FLR-19"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "split_plan_exact"
+      ],
+      "device_scenarios": [
+        "D3",
+        "D4"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact synthetic integrity and read-only plan assertions only; selected-part journal/export and actual provider, restart, low capacity, target conflict and multi-part acceptance remain.",
+      "host_method_refs": [
+        {
+          "group": "split_plan_exact",
+          "methods": [
+            "exactRoundTripIncludesEmptyAndUnevenFinalPart",
+            "rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages",
+            "rejectsCorruptionTruncationExcessReadbackAndCancellation",
+            "readOnlyPlanMatchesVerifiedSplitAndRejectsChangedScopeOrLength"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android provider, selected-part staging/export, quota/low-space or restart, multi-part transaction/publication and target conflict qualification."
+        }
+      ]
     },
     {
       "id": "TST-340",
@@ -16590,6 +16629,25 @@
       "note": "757/757 exact expanded reconciliation evidence; no new product promotion. Isolated REQ-339 compiler probe only, no main app changes.",
       "method_index": "docs/quality/JUNIT-METHODS-52360435943.json",
       "rows_with_method_subsets": 219,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2b998514bc0d304fa9ff0972faf58c0d726bc54e",
+      "previous_counts": {
+        "direct_partial_host": 214,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 148,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "split_plan_exact"
+      ],
+      "note": "761/761 exact integrated read-only split plan; TST-339 partial synthetic evidence only; no product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52364263289.json",
+      "rows_with_method_subsets": 220,
       "remaining_provisional_links": 0
     }
   ]

@@ -733,3 +733,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Isolated split/merge targeted probe](project/SPLIT-MERGE-PROBE.md)
 
 - [Exact isolated split/merge probe (3 host methods)](quality/SPLIT-MERGE-PROBE-52363456819.json)
+
+- [Verified split plan (761 host tests)](quality/SPLIT-PLAN-BUILD-52364263289.json)
+- [Observed method identities and outcomes (761)](quality/JUNIT-METHODS-52364263289.json)

@@ -108,6 +108,24 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Stage bytes against an independently reviewed expected digest. The
+     * adapter must complete its scope checks before VERIFIED can persist. */
+    @Synchronized
+    internal fun stageScopedExpectedEvidence(id: UUID, maxBytes: Long,
+                                             approved: StagedCopyEvidence,
+                                             cancelled: () -> Boolean,
+                                             withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        if (maxBytes < 0 || approved.bytes > maxBytes) throw IOException("Expected evidence exceeds budget")
+        staging = true
+        try {
+            return stageOwned(id,maxBytes,approved.bytes,cancelled,{},
+                { consume -> withSource { open, stopped -> consume(open,stopped,approved.bytes) } },approved)
+        } finally {
+            staging = false
+        }
+    }
+
     private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
                            cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
                            withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit,
@@ -157,7 +175,7 @@ class PrivateCopyStager(private val directory: Path,
             if (repeated) throw IOException("Source adapter repeated")
             val verified = captured ?: throw IOException("Source adapter did not complete verification")
             if (approvedEvidence != null && approvedEvidence != verified)
-                throw IOException("Peer snapshot evidence mismatch")
+                throw IOException("Approved stage evidence mismatch")
             verified
         } catch (failure: Exception) {
             // Never remove a stage or repeat an effect after an uncertain journal write.

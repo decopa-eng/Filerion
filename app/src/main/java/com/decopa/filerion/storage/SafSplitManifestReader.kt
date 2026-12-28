@@ -11,7 +11,6 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.StagedCopyEvidence
 import java.io.ByteArrayInputStream
-import java.io.IOException
 import java.util.UUID
 
 internal class SafSplitManifestReader(context: Context) {
@@ -25,16 +24,13 @@ internal class SafSplitManifestReader(context: Context) {
         val part = SplitManifestPreview.selectedPart(entry,snapshot,manifest,index)
         val payload = ByteArray(part.bytes.toInt())
         try {
-            val receipt = stager.stageScoped(id,SplitManifestPreview.PART_BYTES,part.bytes,
-                { cancellation.isCanceled }) { consume ->
+            return stager.stageScopedExpectedEvidence(id,SplitManifestPreview.PART_BYTES,
+                StagedCopyEvidence(part.bytes,part.sha256),{ cancellation.isCanceled }) { consume ->
                 scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
                     SplitManifestPreview.captureObserved(entry,snapshot,size,manifest,index,payload,open,stopped)
                     consume({ ByteArrayInputStream(payload) },stopped)
                 }
             }
-            if (receipt.evidence != StagedCopyEvidence(part.bytes,part.sha256))
-                throw IOException("Selected stage evidence mismatch")
-            return receipt
         } finally { payload.fill(0) }
     }
 
