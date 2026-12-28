@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "status": "scoped_trust_anchors_identified_not_verified",
+  "upstream_repository": "https://android.googlesource.com/platform/frameworks/support",
+  "mirror": "https://github.com/androidx/androidx",
+  "commit": "b3fac68c14e7348afc85091e31f10d220272567d",
+  "metadata_path": "gradle/verification-metadata.xml",
+  "metadata_blob": "55a065affc7bf058ba082c996498c01b33d1dedc",
+  "keyring_path": "gradle/verification-keyring.keys",
+  "keyring_blob": "d7b83bd205c2aff2df92c740069f3994f1c0649f",
+  "scope": [
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "signer": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+      "primary": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+      "key_file": "docs/research/vault-publisher-keys/tink.asc",
+      "trust_entry": "<trusted-key id=\"73976c9c39c1479b84e2641a5a68a2249128e2c6\" group=\"com.google.crypto.tink\" name=\"tink-android\" />"
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "signer": "C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7",
+      "primary": "C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7",
+      "key_file": "docs/research/vault-publisher-keys/gson.asc",
+      "trust_entry": "<trusted-key id=\"c7be5bcc9fec15518cfda882b0f3710fa64900e7\">\n            <trusting group=\"com.google.auto\"/>\n            <trusting group=\"com.google.auto.service\"/>\n            <trusting group=\"com.google.auto.value\"/>\n            <trusting group=\"com.google.code.gson\"/>\n         </trusted-key>"
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+      "signer": "EE0CA873074092F806F59B65D364ABAA39A47320",
+      "primary": "EE0CA873074092F806F59B65D364ABAA39A47320",
+      "key_file": "docs/research/vault-publisher-keys/errorprone.asc",
+      "trust_entry": "<trusted-key id=\"ee0ca873074092f806f59b65d364abaa39a47320\" group=\"com.google.errorprone\"/>"
+    }
+  ],
+  "androidx": {
+    "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+    "signer": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2",
+    "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+    "key_url": "https://dl.google.com/linux/linux_signing_key.pub",
+    "trust_source": "https://developer.android.com/jetpack/getting-started",
+    "historical_scope_source": "https://android.googlesource.com/platform/frameworks/support/+/5d77b9cd3da9d784800c208aa90668c63dd285fc^!/",
+    "expiry": "evaluate current GPG status; no backdated clock or expired key override"
+  },
+  "jsr305": {
+    "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+    "status": "not_verified_no_full_issuer_fingerprint",
+    "reason": "Do not infer signer from historical key list or short ID"
+  },
+  "publisher_trust_verified": false,
+  "dependency_adoption": false
+}

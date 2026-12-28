@@ -582,3 +582,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Residual source review failed observation](quality/VAULT-ORIGIN-52229560844-FAILURE.json)
 - [Vault creation ceremony](../app/src/main/java/com/decopa/filerion/core/VaultCreation.kt)
 - [Residual Vault origin evidence](quality/VAULT-ORIGIN-RESIDUAL-52229940619.json)
+- [Scoped Vault publisher trust evidence](quality/VAULT-PUBLISHER-TRUST-LEADS.json)
