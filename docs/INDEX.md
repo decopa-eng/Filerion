@@ -648,3 +648,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Canonical patched development build evidence](quality/DEVELOPMENT-BUILD-52289232767.json)
 - [Standard device handoff and bounded product-test references](project/STANDARD-DEVICE-HANDOFF.md)
+
+- [Product-test evidence triage (455 stable IDs)](quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md)
+- [Machine-readable per-ID evidence triage](quality/PRODUCT-TEST-EVIDENCE-TRIAGE.json)
