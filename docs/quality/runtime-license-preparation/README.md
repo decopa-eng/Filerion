@@ -32,3 +32,7 @@ The inventory separately lists JS, Native, Wasm, compiler and test paths; do not
 - Assemble and check the final recipient-facing notice package and verify its inclusion in the actual owner-approved delivery channel. No APK or recipient-facing bundle was distributed. Do not confuse a prepared text with evidence that a recipient received it.
 
 See [version-specific evidence](../RUNTIME-LICENSE-EVIDENCE-2026-12-29.md) and [exact CI](../PACKAGED-NOTICE-COMPARISON-BUILD-52404479835.json). TST-119/TST-241, publisher trust, licensing clearance, actual device acceptance and release remain open.
+
+## Exact artifact follow-up
+
+A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime_license_sources.py) observes the two exact Central JAR/POM/source triples after historical binary digest verification. The direct POM and source retrieval is pending actual CI; no license clearance or source-to-binary equivalence is inferred.
