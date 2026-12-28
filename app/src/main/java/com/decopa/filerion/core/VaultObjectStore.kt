@@ -585,4 +585,49 @@ internal class VaultObjectStore(
         val entries = VaultManifest.open(expected, key, encoded)
         return verifyEntries(entries, cipherFactory(key), maxVerifyBytes, cancelled)
     }
+
+    /** Explicit foreground small-object read from an independently approved
+     * binding and exact receipt. Reauthenticate the device record and manifest,
+     * require exact membership, then authenticate just the selected object.
+     * Not a whole-vault integrity claim. No plaintext file, session or export.
+     * Caller owns and must clear the returned array. */
+    @Synchronized
+    fun readBoundObject(binding: VaultSnapshotBinding, expected: VaultStoredObject,
+                        records: VaultDeviceRecordStore,
+                        cipherFactory: (ByteArray) -> VaultObjectCipher,
+                        maxPlaintextBytes: Int,
+                        cancelled: () -> Boolean = { false }): ByteArray = checked {
+        if (active || expected.context.vault != binding.manifest.vault ||
+            expected.context.generation != binding.manifest.generation ||
+            maxPlaintextBytes !in 0..VaultObjectStreams.MAX_PREVIEW_BYTES ||
+            expected.context.plaintextBytes > maxPlaintextBytes ||
+            expected.ciphertextBytes > VaultObjectStreams.MAX_PREVIEW_CIPHERTEXT_BYTES ||
+            expected.ciphertextBytes > maxStoredBytes) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            val key = records.open(binding.slot)
+            try {
+                check(cancelled)
+                if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+                val encoded = readManifest(directory.resolve(manifestStem(binding.manifest) + ".manifest"), cancelled)
+                val entries = VaultManifest.open(binding.manifest, key, encoded)
+                if (entries.size > maxEntries || expected !in entries) throw rejected()
+                val path = directory.resolve(stem(expected.context) + ".object")
+                if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                    Files.size(path) != expected.ciphertextBytes) throw rejected()
+                check(cancelled)
+                val plain = VaultObjectStreams.readSmallStored(expected, cipherFactory(key),
+                    maxPlaintextBytes, { Files.newInputStream(path, NOFOLLOW_LINKS) }, cancelled)
+                var transferred = false
+                try {
+                    check(cancelled)
+                    if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                        Files.size(path) != expected.ciphertextBytes) throw rejected()
+                    transferred = true
+                    plain
+                } finally { if (!transferred) plain.fill(0) }
+            } finally { key.fill(0) }
+        } finally { active = false }
+    }
 }

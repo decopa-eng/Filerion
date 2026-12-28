@@ -440,4 +440,46 @@ class VaultObjectStoreTest {
             }
         } finally { key.fill(0) }
     }
+
+    @Test fun smallBoundReadRequiresExactMembershipAndCompleteCiphertext() {
+        val root = temp.newFolder().toPath()
+        val backend = BindingKeys()
+        val records = VaultDeviceRecordStore(temp.root.toPath().resolve("preview-records"),
+            VaultDeviceKeys(backend))
+        val store = VaultObjectStore(root,4096,16)
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val slot = VaultDeviceSlot(ctx.vault,ctx.generation,UUID.randomUUID())
+        try {
+            val a = store.seal(ctx,8,FixtureCipher(),::input)
+            val empty = store.seal(ctx.copy(objectId=UUID.randomUUID(),plaintextBytes=0),8,
+                FixtureCipher(),{ ByteArrayInputStream(ByteArray(0)) })
+            val orphan = store.seal(ctx.copy(revision=2),8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(a,empty),FixtureCipher(),5)
+            records.provision(slot,key)
+            val binding = VaultSnapshotBinding(id,slot)
+            fun read(entry: VaultStoredObject = a, limit: Int = 3) =
+                store.readBoundObject(binding,entry,records,
+                    { recovered -> assertArrayEquals(key,recovered); FixtureCipher() },limit)
+            denied { read(orphan) }
+            denied { read(a,2) }
+            denied { read(a,VaultObjectStreams.MAX_PREVIEW_BYTES+1) }
+            denied { read(a.copy(evidence=StagedCopyEvidence(4,"0".repeat(64)))) }
+            val opened = read()
+            try { assertArrayEquals(byteArrayOf(1,2,3),opened) } finally { opened.fill(0) }
+            assertEquals(0,read(empty,0).size)
+            // A corrupt unrelated member must not cause a complete rescan on
+            // this explicitly selected read. The whole-vault check still fails.
+            val emptyPath = root.resolve(stem(empty.context)+".object")
+            Files.write(emptyPath,byteArrayOf(99))
+            val selected = read()
+            try { assertArrayEquals(byteArrayOf(1,2,3),selected) } finally { selected.fill(0) }
+            denied { store.openBoundSnapshot(binding,records,{ FixtureCipher() },5) }
+            val path = root.resolve(stem(ctx)+".object")
+            Files.write(path,byteArrayOf(42,1,2,9))
+            denied { read() }
+            assertEquals(1,backend.creates)
+        } finally { key.fill(0) }
+    }
 }

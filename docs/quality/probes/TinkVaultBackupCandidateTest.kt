@@ -119,6 +119,28 @@ class TinkVaultBackupCandidateTest {
                 val independent = TinkVaultObjectCipherCandidate.fromDataKey(recovered)
                 val reopened = VaultObjectStore(root, quota, 32)
                 assertEquals(entries, reopened.openManifest(backup.id,recovered,independent,backup.objectBytes))
+                // Real Tink: read only after complete final authentication,
+                // including empty and multi-segment content.
+                for (entry in entries) {
+                    val path = objectPath(root,entry.context)
+                    val plain = VaultObjectStreams.readSmallStored(entry,independent,
+                        VaultObjectStreams.MAX_PREVIEW_BYTES,{ Files.newInputStream(path) })
+                    try {
+                        assertArrayEquals(ByteArray(entry.context.plaintextBytes.toInt()) {
+                            (it xor (it ushr 8)).toByte()
+                        },plain)
+                    } finally { plain.fill(0) }
+                    val corrupted = Files.readAllBytes(path).also {
+                        it[it.lastIndex] = (it.last().toInt() xor 1).toByte()
+                    }
+                    try {
+                        VaultObjectStreams.readSmallStored(entry,independent,
+                            VaultObjectStreams.MAX_PREVIEW_BYTES,{ ByteArrayInputStream(corrupted) }).fill(0)
+                        fail("Tampered preview must not return plaintext")
+                    } catch (e: IOException) {
+                        assertEquals("Vault object unavailable",e.message)
+                    }
+                }
             } finally { recovered.fill(0) }
             val repeat = VaultRecoveryCode.encode(backup.secret)
             denied { store.restoreBackup(backup.id,backup.recovery,repeat,backup.size,

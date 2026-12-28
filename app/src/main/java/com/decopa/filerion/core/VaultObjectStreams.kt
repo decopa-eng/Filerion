@@ -51,6 +51,8 @@ internal interface VaultEncryptedStage {
  * guarantees. No replay protection, durability or source-removal authority. */
 internal object VaultObjectStreams {
     private const val BUFFER = 64 * 1024
+    internal const val MAX_PREVIEW_BYTES = 256 * 1024
+    internal const val MAX_PREVIEW_CIPHERTEXT_BYTES = 512L * 1024
     private fun rejected() = IOException("Vault object unavailable")
 
     private inline fun <T> checked(action: () -> T): T = try {
@@ -182,11 +184,11 @@ internal object VaultObjectStreams {
      * the encrypted hash/count cover bytes actually consumed by the adapter. */
     private fun readback(context: VaultObjectContext, limit: Long, cipher: VaultObjectCipher,
                          openCiphertext: () -> InputStream, buffer: ByteArray,
-                         cancelled: () -> Boolean): Pair<ByteArray, StagedCopyEvidence> =
+                         cancelled: () -> Boolean, output: OutputStream? = null): Pair<ByteArray, StagedCopyEvidence> =
         openCiphertext().use { raw ->
             val bounded = BoundedSource(raw, limit)
             val plainDigest = cipher.decrypting(bounded, context.aad()).use { decrypted ->
-                scan(decrypted, context.plaintextBytes, buffer, cancelled)
+                scan(decrypted, context.plaintextBytes, buffer, cancelled, output)
             }
             check(cancelled)
             plainDigest to bounded.evidence()
@@ -206,5 +208,47 @@ internal object VaultObjectStreams {
             check(cancelled)
             if (observed.second != expected.evidence) throw rejected()
         } finally { buffer.fill(0) }
+    }
+
+    /** Explicit small-object plaintext read. No streaming prefix escapes, no
+     * disk cache, no publication. Exact length, full authenticated EOF,
+     * ciphertext evidence and successful close before returning owned bytes.
+     * Caller must wipe the returned array on every exit. */
+    fun readSmallStored(expected: VaultStoredObject, cipher: VaultObjectCipher,
+                        maxPlaintextBytes: Int, openCiphertext: () -> InputStream,
+                        cancelled: () -> Boolean = { false }): ByteArray = checked {
+        if (maxPlaintextBytes !in 0..MAX_PREVIEW_BYTES ||
+            expected.context.plaintextBytes > maxPlaintextBytes ||
+            expected.ciphertextBytes > MAX_PREVIEW_CIPHERTEXT_BYTES) throw rejected()
+        check(cancelled)
+        val buffer = ByteArray(BUFFER)
+        val result = ByteArray(expected.context.plaintextBytes.toInt())
+        var transferred = false
+        try {
+            var position = 0
+            val output = object : OutputStream() {
+                override fun write(b: Int) {
+                    if (position >= result.size) throw rejected()
+                    result[position++] = b.toByte()
+                }
+                override fun write(b: ByteArray, off: Int, len: Int) {
+                    if (off < 0 || len < 0 || off > b.size - len ||
+                        len > result.size - position) throw rejected()
+                    b.copyInto(result, position, off, off + len)
+                    position += len
+                }
+            }
+            val observed = readback(expected.context, expected.ciphertextBytes, cipher,
+                openCiphertext, buffer, cancelled, output)
+            try {
+                check(cancelled)
+                if (position != result.size || observed.second != expected.evidence) throw rejected()
+                transferred = true
+                result
+            } finally { observed.first.fill(0) }
+        } finally {
+            buffer.fill(0)
+            if (!transferred) result.fill(0)
+        }
     }
 }
