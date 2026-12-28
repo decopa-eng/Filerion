@@ -136,3 +136,5 @@ WP11-C/D candidate: record verified debug certificate SHA-256 directly from exis
 WP11-C/D candidate: record exact package/version/min and target SDK/debug/launcher/permissions and six-activity export surface from existing packaged APK checks. No service/receiver/provider/alias admitted; no additional manifest dump. Actual Android launch and device behavior remain unqualified.
 
 WP11-C/D candidate: reject packaged application networkSecurityConfig override in current no-config contract; synthetic parser mutations are not actual device network acceptance.
+
+TST-382 candidate: scoped synthetic CSV with Turkish UTF-8, quoted commas/doubled quotes, empty cells and literal formulas. Malformed or over-limit input has no partial table. No conversion, Office/PDF/JSON or formula capability claim. Actual device not_run.

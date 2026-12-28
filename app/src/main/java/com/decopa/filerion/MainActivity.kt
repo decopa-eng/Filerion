@@ -105,6 +105,7 @@ import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.SubtitlePreview
+import com.decopa.filerion.core.CsvPreview
 import com.decopa.filerion.core.PreviewFind
 import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
@@ -129,6 +130,7 @@ import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.ImageObservation
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafSubtitleReader
+import com.decopa.filerion.storage.SafCsvReader
 import com.decopa.filerion.storage.SafBinaryReader
 import com.decopa.filerion.storage.SafSqliteHeaderReader
 import com.decopa.filerion.storage.SafGitHeadReader
@@ -578,6 +580,10 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
+            if (CsvPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.csv_preview_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CSV) } }
+            })
             if (canChecksum) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.checksum_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
@@ -1708,7 +1714,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, CSV, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1719,6 +1725,7 @@ class MainActivity : Activity() {
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Subtitle(val value: SubtitlePreview.Observation) : PreviewContent
+        data class Csv(val value: CsvPreview.Observation) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
@@ -1740,6 +1747,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
+            PreviewMode.CSV -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
@@ -1774,6 +1782,7 @@ class MainActivity : Activity() {
         render()
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
+            PreviewMode.CSV -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
@@ -1796,6 +1805,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.CSV -> PreviewContent.Csv(SafCsvReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 ->
                             PreviewContent.Subtitle(SafSubtitleReader(applicationContext)
                                 .read(selected,selectedTrail.currentId,entry,snapshot,cancellation,
@@ -1883,6 +1894,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
+                        is PreviewContent.Csv -> showCsvPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -1921,6 +1933,32 @@ class MainActivity : Activity() {
             clearDeniedListing()
             render()
         }
+    }
+
+    private fun showCsvPreview(value: CsvPreview.Observation) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.csv_preview_notice,value.rows.size,value.columns)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                text = value.rows.mapIndexed { index, row ->
+                    (index+1).toString()+": " + row.joinToString(" | ") { CsvPreview.displayCell(it) }
+                }.joinToString("\n\n")
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.csv_preview_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showSubtitlePreview(value: SubtitlePreview.Observation) {
