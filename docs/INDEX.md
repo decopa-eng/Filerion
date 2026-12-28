@@ -576,3 +576,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Scoped Tink adapter interoperability evidence](quality/VAULT-SCOPED-ADAPTER-52228106213.json)
 - [Scoped Tink clean APK accounting](quality/VAULT-PACKAGE-52228106172.json)
 - [Real Tink bounded preview evidence](quality/VAULT-PREVIEW-INTEGRATION-52228629745.json)
+- [Exact published source mapping](quality/VAULT-ORIGIN-52229154319.json)
+- [Bounded Vault preview Foundation evidence](quality/VAULT-BUILD-52228629769.json)
+- [Historical JSR305 reference implementation BSD license](research/JSR305-HISTORICAL-RI-BSD-LICENSE.txt)

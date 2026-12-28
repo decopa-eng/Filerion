@@ -40,7 +40,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Compare published source files and inspect detached signature leads
+      - name: Resolve AndroidX source paths and inspect Tink residual files
         run: python3 -B scripts/probe_vault_origin.py
       - name: Ensure tracked files unchanged
         if: always()
