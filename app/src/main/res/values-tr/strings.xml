@@ -481,6 +481,8 @@
     <string name="subtitle_preview_utf8">SRT önizleme (UTF-8)</string>
     <string name="subtitle_preview_windows1254">SRT önizleme (Windows-1254, Türkçe)</string>
     <string name="csv_preview_title">CSV tablo önizleme</string>
-    <string name="csv_preview_notice">%1$d satır, %2$d sütun. Sınırlı UTF-8, virgülle ayrılmış metin; başlık varsayılmaz. Hücreler tırnak içinde, satır sonları ve sekmeler kaçış işaretleriyle gösterilir. Formüller ve bağlantılar çalıştırılmaz.</string>
+    <string name="csv_preview_notice">%1$d satır, %2$d sütun. Seçilen ayırıcı: %3$s. Sınırlı UTF-8; başlık veya ayırıcı otomatik belirlenmez. Hücreler tırnak içinde, satır sonları ve sekmeler kaçış işaretleriyle gösterilir. Güvensiz kontrol ve biçim karakterleri gösterimde değiştirilebilir. Formüller ve bağlantılar çalıştırılmaz.</string>
     <string name="csv_preview_unavailable">CSV önizleme kullanılamıyor: kodlama, sözdizimi, erişim kapsamı veya boyut sınırı.</string>
+    <string name="csv_preview_comma">CSV önizleme (virgül)</string>
+    <string name="csv_preview_semicolon">CSV önizleme (noktalı virgül)</string>
 </resources>

@@ -580,10 +580,16 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
-            if (CsvPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                text = getString(R.string.csv_preview_title)
-                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CSV) } }
-            })
+            if (CsvPreview.eligible(entry,snapshot)) {
+                addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.csv_preview_comma)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CSV) } }
+                })
+                addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.csv_preview_semicolon)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CSV_SEMICOLON) } }
+                })
+            }
             if (canChecksum) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.checksum_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
@@ -1714,7 +1720,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, CSV, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1747,7 +1753,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
-            PreviewMode.CSV -> CsvPreview.eligible(entry,snapshot)
+            PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
@@ -1782,7 +1788,7 @@ class MainActivity : Activity() {
         render()
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
-            PreviewMode.CSV -> R.string.csv_preview_unavailable
+            PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
@@ -1805,8 +1811,11 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                        PreviewMode.CSV -> PreviewContent.Csv(SafCsvReader(applicationContext)
-                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.CSV, PreviewMode.CSV_SEMICOLON ->
+                            PreviewContent.Csv(SafCsvReader(applicationContext)
+                                .read(selected,selectedTrail.currentId,entry,snapshot,cancellation,
+                                    if (mode == PreviewMode.CSV) CsvPreview.Separator.COMMA
+                                    else CsvPreview.Separator.SEMICOLON))
                         PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 ->
                             PreviewContent.Subtitle(SafSubtitleReader(applicationContext)
                                 .read(selected,selectedTrail.currentId,entry,snapshot,cancellation,
@@ -1941,7 +1950,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.csv_preview_notice,value.rows.size,value.columns)
+                text = getString(R.string.csv_preview_notice,value.rows.size,value.columns,
+                    value.separator.character.toString())
                 isSaveEnabled = false
             })
             addView(TextView(this@MainActivity).apply {

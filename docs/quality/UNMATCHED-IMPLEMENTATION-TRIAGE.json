@@ -421,6 +421,7 @@
       "TST-382"
     ],
     "scope": "Integrated bounded literal UTF-8 CSV development source; 774 exact CI pending; no product status promotion.",
-    "remaining": "Exact changed-source CI, actual provider/UI and other document representations; all product statuses unchanged."
+    "remaining": "Exact changed-source CI, actual provider/UI and other document representations; all product statuses unchanged.",
+    "follow_up": "Explicit semicolon dialect candidate; comma default preserved, same two methods extended, 774 expected; no CI or product acceptance yet."
   }
 }

@@ -11,10 +11,11 @@ import java.io.IOException
 internal class SafCsvReader(context: Context) {
     private val scoped = SafScopedReader(context)
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
-             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): CsvPreview.Observation {
+             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
+             separator: CsvPreview.Separator): CsvPreview.Observation {
         if (!CsvPreview.eligible(entry,snapshot)) throw IOException("Unsupported CSV preview")
         return scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
-            CsvPreview.readObserved(entry,snapshot,size,open,stopped)
+            CsvPreview.readWithSeparator(entry,snapshot,size,separator,open,stopped)
         }
     }
 }
