@@ -91,6 +91,33 @@ class SplitMergeTest {
         fail { SplitMerge.capturePart(manifest,1,selected,{ ByteArrayInputStream(bytes.copyOf(bytes.size+1)) }) }
     }
 
+    @Test fun manifestExportUsesCanonicalBytesAndPlanBoundPortableNames() {
+        val bytes = byteArrayOf(1,2,3,4,5,6,7)
+        val plan = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })
+        val export = SplitManifestExport.from(plan)
+        val encoded = SplitMerge.encode(plan)
+        val body = export.open().use { it.readBytes() }
+        check(body.contentEquals(encoded.toByteArray(Charsets.US_ASCII)))
+        val expected = StagedCopy.hashExact({ ByteArrayInputStream(body) },body.size.toLong(),
+            ByteArray(8192),{ false })
+        check(export.evidence == expected)
+        check(export.name == "filerion-" + expected.sha256 + ".parts")
+        check(export.partName(0) == "filerion-" + expected.sha256 + "-part-001.bin")
+        check(export.partName(2).endsWith("-part-003.bin"))
+        check(listOf(export.name,export.partName(0),export.partName(2)).all {
+            DestinationNamePolicy.rejection(it) == null
+        })
+        rejected { export.partName(-1) }
+        rejected { export.partName(3) }
+        export.requireUnchanged(SplitMerge.decode(encoded))
+        val otherLayout = SplitMerge.inspect(7,4,{ ByteArrayInputStream(bytes) })
+        check(SplitManifestExport.from(otherLayout).name != export.name)
+        rejected { export.requireUnchanged(otherLayout) }
+        val changed = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes.copyOf().apply { this[0]=9 }) })
+        rejected { export.requireUnchanged(changed) }
+        check(export.open().use { it.readBytes() }.contentEquals(body))
+    }
+
     @Test fun rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages() {
         val manifest = split(byteArrayOf(1,2,3,4,5,6,7),Stages())
         val lines = SplitMerge.encode(manifest).trimEnd('\n').split('\n')

@@ -39,9 +39,10 @@
     <string name="split_manifest_title">Bölme planı (salt okunur)</string>
     <string name="split_manifest_notice">1 MiB parçalar ve SHA-256 ile %1$d planlanan parça, %2$d bayt gözlendi. Henüz parça oluşturulmadı. Bu bir gözlemdir; doğrulanmış bölme veya sabit kaynak sürümü değildir. Toplu bölme ve birleştirme etkin değildir.</string>
     <string name="split_part_label">Parça %1$d — %2$d bayt</string>
+    <string name="split_manifest_export">Manifesti aktar</string>
     <string name="split_part_choose">Bir parça seçin</string>
     <string name="split_part_export">Seçili parçayı aktar</string>
-    <string name="split_part_notice">İsteğe bağlı: ayrı bir yeni belgeye aktarmak için tek parça seçin. Doğrulanmış özel hazırlama ve hedef seçiminden önce kaynak tamamen yeniden okunur ve bu planla eşleşmelidir. Kaynak değiştirilmez, otomatik çoklu parça aktarılmaz.</string>
+    <string name="split_part_notice">İsteğe bağlı: ayrı bir yeni belgeye aktarmak için tek parça seçin. Doğrulanmış özel hazırlama ve hedef seçiminden önce kaynak tamamen yeniden okunur ve bu planla eşleşmelidir. Manifest de aynı yeniden okuma sonrasında ayrı olarak aktarılabilir. Önerilen adlar tam manifest özetini paylaşır; hedef seçici adları değiştirebilir. Kaynak değiştirilmez, otomatik çoklu parça aktarılmaz.</string>
     <string name="split_manifest_unavailable">Bölme planı kullanılamıyor. 32 MiB sınırında, bilinen ve değişmemiş boyutta, erişilebilir bir dosya gerekir.</string>
     <string name="checksum_title">SHA-256 sağlama toplamı</string>
     <string name="checksum_notice">%1$d bayt okundu. Bu, okunan içeriğin özetidir; kaynak kimliği veya kalıcı dosya sürümü doğrulaması değildir.</string>
