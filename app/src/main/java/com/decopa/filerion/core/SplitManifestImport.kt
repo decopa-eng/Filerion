@@ -106,9 +106,10 @@ internal object SplitManifestImport {
                          listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
                          stager: PrivateCopyStager, id: java.util.UUID, sources: MergeSourceExclusion,
                          withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
-                         cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+                         cancelled: () -> Boolean = { false },
+                         progress: (TransferProgress) -> Unit = {}): PrivateStageReceipt {
         val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
-        return stager.stageMergedParts(id,manifest,sources,adapter,cancelled)
+        return stager.stageMergedPartsObserved(id,manifest,sources,adapter,progress,cancelled)
     }
 
     private fun orderedAdapter(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,

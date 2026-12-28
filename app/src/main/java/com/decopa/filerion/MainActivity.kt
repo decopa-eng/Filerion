@@ -2317,6 +2317,7 @@ class MainActivity : Activity() {
         exportNotice = null
         message = null
         render()
+        val observer = transferObserver(token)
         try {
             task = worker.submit {
                 var denied = false
@@ -2325,7 +2326,7 @@ class MainActivity : Activity() {
                     val sources = reader.mergeSources(selected,manifestEntry,ordered)
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = reader.stageImportedSet(selected,selectedTrail.currentId,manifestEntry,
-                        ordered,snapshot,cancellation,manifest,stager,UUID.randomUUID())
+                        ordered,snapshot,cancellation,manifest,stager,UUID.randomUUID(),observer)
                     cancellation.throwIfCanceled()
                     if (stager.checkpoint(receipt.operationId)?.mergeSourcesSha256 != sources.commitment)
                         throw java.io.IOException("Merge source binding mismatch")

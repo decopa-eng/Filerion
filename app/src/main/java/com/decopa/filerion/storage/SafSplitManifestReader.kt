@@ -13,6 +13,7 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.core.MergeSourceExclusion
+import com.decopa.filerion.core.TransferProgress
 import android.provider.DocumentsContract
 import java.io.IOException
 import java.io.ByteArrayInputStream
@@ -90,7 +91,8 @@ internal class SafSplitManifestReader(context: Context) {
     fun stageImportedSet(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
                          entries: List<DirectoryEntry>, snapshot: DirectoryResult.Entries,
                          cancellation: CancellationSignal, manifest: SplitMerge.Manifest,
-                         stager: PrivateCopyStager, id: UUID): PrivateStageReceipt {
+                         stager: PrivateCopyStager, id: UUID,
+                         progress: (TransferProgress) -> Unit = {}): PrivateStageReceipt {
         val ordered = entries.toList()
         if (!SplitManifestImport.setEligible(manifestEntry,ordered,snapshot,manifest))
             throw IOException("Incomplete merge mapping")
@@ -102,7 +104,7 @@ internal class SafSplitManifestReader(context: Context) {
             scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
                 consume(size,open,stopped)
             }
-        },{ cancellation.isCanceled })
+        },{ cancellation.isCanceled },progress)
     }
 
     fun readImported(tree: Uri, parentId: String?, entry: DirectoryEntry,
