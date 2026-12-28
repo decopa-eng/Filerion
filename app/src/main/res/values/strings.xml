@@ -312,4 +312,12 @@
     <string name="sqlite_header_user">User version (raw unsigned): %1$d</string>
     <string name="sqlite_header_app">Application ID (raw unsigned): %1$d</string>
     <string name="sqlite_header_writer">Last writer version number (header claim): %1$d</string>
+    <string name="apk_layout_title">APK archive inspector</string>
+    <string name="apk_layout_unavailable">APK archive layout unsupported or unavailable (limit: 32 MiB, 512 entries).</string>
+    <string name="apk_layout_notice">Read-only declared ZIP layout. A manifest entry was found, but no member contents, package identity, version, permissions, signature, trust or installability were verified. The archive may be a split.</string>
+    <string name="apk_layout_counts">Archive entries: %1$d; named DEX entries: %2$d</string>
+    <string name="apk_layout_resources_present">Resource table entry reported.</string>
+    <string name="apk_layout_resources_absent">No nonempty resource table entry reported.</string>
+    <string name="apk_layout_native">Named native libraries: %1$d; recognized ABI names: %2$s; other ABI libraries: %3$d</string>
+    <string name="apk_layout_legacy">Named legacy signature-related files: %1$d. Not a signature check; newer signing blocks were not inspected.</string>
 </resources>

@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
+import com.decopa.filerion.core.ApkLayout
+import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.core.ZipPreviewPolicy
@@ -16,6 +18,15 @@ internal object AppZipPreview {
     @Synchronized private fun workspace(context: Context): ZipPreviewWorkspace =
         instance ?: ZipPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("zip-preview-v1"))
             .also { instance = it }
+
+    fun readApk(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
+                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ApkLayout {
+        if (!ApkLayoutPreview.eligible(entry,snapshot)) throw IOException("APK layout not eligible")
+        cancellation.throwIfCanceled()
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,cancelled ->
+            ApkLayoutPreview.inspect(workspace(context).read(source,entry.sizeBytes,cancelled),cancelled)
+        }
+    }
 
     fun read(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): List<ZipMember> {

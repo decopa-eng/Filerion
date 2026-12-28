@@ -86,6 +86,8 @@ import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
 import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
+import com.decopa.filerion.core.ApkLayout
+import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
@@ -414,6 +416,13 @@ class MainActivity : Activity() {
             BinaryPreview.eligible(entry,snapshot)) {
             builder.setView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.apk_layout_title)
+                    setOnClickListener {
+                        propertiesDialog?.dismiss()
+                        preview(entry,snapshot,mode=PreviewMode.APK)
+                    }
+                })
                 if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.sqlite_header_title)
                     setOnClickListener {
@@ -1011,12 +1020,13 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
+        data class Apk(val value: ApkLayout) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val members: List<ZipMember>) : PreviewContent
@@ -1030,6 +1040,7 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
+            PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
@@ -1050,6 +1061,7 @@ class MainActivity : Activity() {
             PreviewMode.TEXT -> R.string.preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
+            PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
@@ -1066,6 +1078,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SQLITE -> PreviewContent.Sqlite(SafSqliteHeaderReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.APK -> PreviewContent.Apk(AppZipPreview.readApk(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
@@ -1109,6 +1123,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
+                        is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
@@ -1136,6 +1151,26 @@ class MainActivity : Activity() {
             message = R.string.access_denied
             render()
         }
+    }
+
+    private fun showApkLayout(layout: ApkLayout) {
+        val lines = listOf(
+            getString(R.string.apk_layout_notice),
+            getString(R.string.apk_layout_counts,layout.entries,layout.dexEntries),
+            getString(if (layout.resourceTable) R.string.apk_layout_resources_present
+                else R.string.apk_layout_resources_absent),
+            getString(R.string.apk_layout_native,layout.nativeLibraries,
+                layout.knownAbis.joinToString(", ").ifEmpty { getString(R.string.metadata_unknown) },
+                layout.otherAbiLibraries),
+            getString(R.string.apk_layout_legacy,layout.legacySignatureFiles)
+        )
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.apk_layout_title)
+            .setMessage(lines.joinToString("\n\n"))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showSqliteHeader(header: SqliteHeader) {

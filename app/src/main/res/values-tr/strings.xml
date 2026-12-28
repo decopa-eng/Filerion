@@ -312,4 +312,12 @@
     <string name="sqlite_header_user">Kullanıcı sürümü (ham işaretsiz): %1$d</string>
     <string name="sqlite_header_app">Uygulama kimliği (ham işaretsiz): %1$d</string>
     <string name="sqlite_header_writer">Son yazıcı sürüm numarası (başlık bildirimi): %1$d</string>
+    <string name="apk_layout_title">APK arşiv inceleyici</string>
+    <string name="apk_layout_unavailable">APK arşiv yapısı desteklenmiyor veya erişilemiyor (sınır: 32 MiB, 512 kayıt).</string>
+    <string name="apk_layout_notice">Salt okunur, bildirilen ZIP yapısı. Manifest kaydı bulundu; ancak içerik, paket kimliği, sürüm, izinler, imza, güvenilirlik veya kurulabilirlik doğrulanmadı. Arşiv bölünmüş bir paket olabilir.</string>
+    <string name="apk_layout_counts">Arşiv kayıtları: %1$d; DEX adlı kayıtlar: %2$d</string>
+    <string name="apk_layout_resources_present">Kaynak tablosu kaydı bildiriliyor.</string>
+    <string name="apk_layout_resources_absent">Boş olmayan kaynak tablosu kaydı bildirilmedi.</string>
+    <string name="apk_layout_native">Yerel kitaplık adlı kayıtlar: %1$d; tanınan ABI adları: %2$s; diğer ABI kitaplıkları: %3$d</string>
+    <string name="apk_layout_legacy">Eski imzayla ilişkili dosya adları: %1$d. İmza kontrolü değildir; yeni imza blokları incelenmedi.</string>
 </resources>
