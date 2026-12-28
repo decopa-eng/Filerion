@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 154,
+  "unmatched_count": 153,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -19,7 +19,6 @@
         "TST-297",
         "TST-298",
         "TST-339",
-        "TST-357",
         "TST-364",
         "TST-396"
       ]
@@ -366,5 +365,13 @@
     "scope": "Initial 752 host tests passed, two scoped shortcut methods",
     "evidence": "docs/quality/FOLDER-SHORTCUTS-BUILD-52352823355.json",
     "remaining": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification."
+  },
+  "duplicate_logical_accounting_slice": {
+    "ids": [
+      "TST-357"
+    ],
+    "scope": "Exact 752 host suite, logical row accounting only",
+    "evidence": "docs/quality/DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json",
+    "remaining": "Opaque provider IDs cannot establish physical aliases, hardlinks, sparse/shared allocation, protected status, actual reclaim or deletion eligibility. No actual device behavior."
   }
 }

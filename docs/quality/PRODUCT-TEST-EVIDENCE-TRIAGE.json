@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 208,
+    "direct_partial_host": 209,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 154,
+    "unmatched_direct_evidence": 153,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2298,6 +2298,25 @@
       "host_run": 52348946777,
       "host_evidence": "docs/quality/SAF-OBSERVED-LENGTH-BUILD-52348946777.json",
       "method_index": "docs/quality/JUNIT-METHODS-52348946777.json"
+    },
+    {
+      "key": "duplicate_logical_accounting_exact",
+      "name": "DuplicateScanTest",
+      "blob_sha": "1556f73efc386da3da174bd9025e2651408daa2a",
+      "methods": [
+        "sameSizeSameBytesMatchButDifferentBytesDoNot",
+        "uniqueSizeAndExcludedRowsAreNeverOpened",
+        "partialListingAndEmptyFiles",
+        "failuresCannotBecomeMatchesAndStillConsumeBudget",
+        "wholeSizeGroupSkippedWhenOverBudget"
+      ],
+      "covered": "Matched rows and logical bytes across multiple observed hash/size groups, additional logical bytes beyond one row per group; exclude nonmatches, failed and budget-skipped reads; zero-size matches.",
+      "gap": "Opaque provider IDs cannot establish physical aliases, hardlinks, sparse/shared allocation, protected status, actual reclaim or deletion eligibility. No actual device behavior.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+      "app_source": "9692cda5fc625bbb5f041dd402a8f32f67df27a9",
+      "host_run": 52355437451,
+      "host_evidence": "docs/quality/DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52355437451.json"
     }
   ],
   "rows": [
@@ -12846,11 +12865,32 @@
         "FLR-24"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "duplicate_logical_accounting_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse logical row accounting only; actual alias identity, allocation/reclaim and protected-status handling remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "duplicate_logical_accounting_exact",
+          "methods": [
+            "sameSizeSameBytesMatchButDifferentBytesDoNot",
+            "uniqueSizeAndExcludedRowsAreNeverOpened",
+            "partialListingAndEmptyFiles",
+            "failuresCannotBecomeMatchesAndStillConsumeBudget",
+            "wholeSizeGroupSkippedWhenOverBudget"
+          ],
+          "registry_steps": [
+            "Compare identity groups and size estimates; inspect proposed cleanup summary."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Opaque provider IDs cannot establish physical aliases, hardlinks, sparse/shared allocation, protected status, actual reclaim or deletion eligibility. No actual device behavior."
+        }
+      ]
     },
     {
       "id": "TST-358",
@@ -16221,6 +16261,25 @@
       "note": "Exact shortcut grant-loss CI 752/752; earlier 749-method scoped length proof reused for three already matched rows. No SQLite snapshot or Git full status/history/diff inference, no product promotion or new test.",
       "method_index": "docs/quality/JUNIT-METHODS-52354491235.json",
       "rows_with_method_subsets": 213,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "9692cda5fc625bbb5f041dd402a8f32f67df27a9",
+      "previous_counts": {
+        "direct_partial_host": 208,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 154,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "duplicate_logical_accounting_exact"
+      ],
+      "note": "752/752 duplicate logical accounting verified; TST-357 partial only, no product promotion or physical reclaim estimate.",
+      "method_index": "docs/quality/JUNIT-METHODS-52355437451.json",
+      "rows_with_method_subsets": 214,
       "remaining_provisional_links": 0
     }
   ]

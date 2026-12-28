@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 208 |
+| direct_partial_host | 209 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 154 |
+| unmatched_direct_evidence | 153 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -234,3 +234,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [752/752 shortcut snapshot/callback refinement](SHORTCUT-SNAPSHOT-BUILD-52353540531.json) and [method index](JUNIT-METHODS-52353540531.json) verified. REQ-265/TST-265 revised to applicable G9 host lifecycle/focus/consent; current register blob `7fb387bb62db1cb891db38c885c33612f922f110`, historical Compose spike preserved. 213 method-subset rows, 154 unmatched, all 455 not_run; FIND-141 open. No new Android run for this record.
 
 2026-12-28: [752/752 shortcut grant-loss refinement](SHORTCUT-GRANT-LOSS-BUILD-52354491235.json) and [method index](JUNIT-METHODS-52354491235.json) verified. Reused two earlier exact ScopedObservedLengthTest methods from run 52348946777 for TST-005/085/159 partial host assertions only. No actual provider/version/durability or SQLite/Git full-operation pass. 213 method-subset rows, 154 unmatched, all 455 not_run. Duplicate logical summary awaits its exact CI; no additional Android run requested for evidence.
+
+2026-12-28: [752/752 duplicate logical accounting](DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json) and [method index](JUNIT-METHODS-52355437451.json) verified; TST-357 narrow logical arithmetic only, 214 method-subset rows, 153 unmatched, all 455 not_run. No alias/physical allocation or actual reclaim evidence. Image and root-grant dispatch refinements require their exact builds.

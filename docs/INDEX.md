@@ -712,3 +712,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified shortcut grant-loss refinement (752 host tests)](quality/SHORTCUT-GRANT-LOSS-BUILD-52354491235.json)
 - [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52354491235.json)
+
+- [Verified duplicate logical accounting (752 host tests)](quality/DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json)
+- [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52355437451.json)

@@ -1012,8 +1012,14 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     scanLoading = false
+                    // A worker's final scope check cannot authorize a later UI callback.
+                    if (!isGrantedTree(selected) || (report == null && failure == R.string.access_denied)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                        return@runOnUiThread
+                    }
                     message = if (report == null) failure else null
-                    if (report == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     if (report != null) showSubtreeReport(report)
                 }
@@ -1095,8 +1101,14 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     scanLoading = false
+                    // A worker's final scope check cannot authorize a later UI callback.
+                    if (!isGrantedTree(selected) || (report == null && failure == R.string.access_denied)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                        return@runOnUiThread
+                    }
                     message = if (report == null) failure else null
-                    if (report == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     if (report != null) showDuplicateReport(report)
                 }
@@ -1651,8 +1663,16 @@ class MainActivity : Activity() {
                     externalLoading = false
                     signal = null
                     task = null
+                    // Revalidate the local root grant at result delivery, including
+                    // external viewer handoff. Never render an observed denied result.
+                    if (!isGrantedTree(selected) || (preview == null && failure == R.string.access_denied)) {
+                        if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                        return@runOnUiThread
+                    }
                     message = if (preview == null) failure else null
-                    if (preview == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
