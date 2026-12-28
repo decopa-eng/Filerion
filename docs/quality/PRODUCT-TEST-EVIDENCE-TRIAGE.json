@@ -1230,6 +1230,32 @@
       "host_run": 52305373732,
       "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
       "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "duplicate_denial_exact",
+      "name": "DuplicateScanTest",
+      "blob_sha": "08fa230b583ca516ccb79bd74e0273ee762594bd",
+      "methods": [
+        "sameSizeSameBytesMatchButDifferentBytesDoNot",
+        "uniqueSizeAndExcludedRowsAreNeverOpened",
+        "partialListingAndEmptyFiles",
+        "duplicateIdentityAndOversizedListingFailBeforeRead",
+        "wholeSizeGroupSkippedWhenOverBudget",
+        "failedReadsStillPreventLaterGroupFromExceedingBudget",
+        "cancellationDiscardsPartialReport",
+        "exactHashRejectsShortLongAndInvalidProgress",
+        "exactHashMatchesKnownShaAndClosesStream",
+        "mismatchedReaderEvidenceNeverAdmitted",
+        "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads",
+        "failuresCannotBecomeMatchesAndStillConsumeBudget"
+      ],
+      "covered": "Observed-size and SHA-256 candidate filtering; bounded exact reads, IO failures charged, cancellation; explicit SecurityException after an earlier matched group aborts without a report or later reads, and buffer is cleared.",
+      "gap": "Synthetic denied callback, not Android grant lifecycle, provider-version or alias/reclaim proof. The later preview and passive-view invalidation revision requires separate exact CI and device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+      "app_source": "4be100da65c25a1638d5368d1ceb81624d51d02d",
+      "host_run": 52306109010,
+      "host_evidence": "docs/quality/DUPLICATE-DENIAL-BUILD-52306109010.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306109010.json"
     }
   ],
   "rows": [
@@ -2135,7 +2161,7 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checksum_refinement_exact",
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -2157,7 +2183,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "exactHashRejectsShortLongAndInvalidProgress",
             "exactHashMatchesKnownShaAndClosesStream"
@@ -2468,7 +2494,7 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [
         "D6"
@@ -2477,7 +2503,7 @@
       "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "sameSizeSameBytesMatchButDifferentBytesDoNot",
             "duplicateIdentityAndOversizedListingFailBeforeRead",
@@ -3391,7 +3417,8 @@
         "read_access",
         "request_epoch",
         "dav_session",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -3413,6 +3440,17 @@
             "Invalidate queued tasks/derivatives on revoke; no cached authority."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_denial_exact",
+          "methods": [
+            "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads"
+          ],
+          "registry_steps": [
+            "Invalidate queued tasks/derivatives on revoke; no cached authority."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Simulated explicit denial aborts current scan; no queued notification order, actual OS revoke or derivative lifecycle proof."
         }
       ]
     },
@@ -3434,7 +3472,7 @@
         "workspace_quota",
         "staged_copy_exact",
         "byte_budget_exact",
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -3465,7 +3503,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "wholeSizeGroupSkippedWhenOverBudget",
             "failedReadsStillPreventLaterGroupFromExceedingBudget",
@@ -4814,7 +4852,7 @@
         "cloud_read",
         "stage_evidence_exact",
         "checksum_refinement_exact",
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4849,7 +4887,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "exactHashRejectsShortLongAndInvalidProgress",
             "exactHashMatchesKnownShaAndClosesStream",
@@ -5693,7 +5731,7 @@
         "staged_copy_exact",
         "document_comparison_exact",
         "transfer_observation_exact",
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -5733,7 +5771,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "wholeSizeGroupSkippedWhenOverBudget",
             "failedReadsStillPreventLaterGroupFromExceedingBudget",
@@ -8563,7 +8601,7 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checksum_refinement_exact",
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -8584,7 +8622,7 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "cancellationDiscardsPartialReport",
             "exactHashRejectsShortLongAndInvalidProgress",
@@ -9035,14 +9073,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
             "sameSizeSameBytesMatchButDifferentBytesDoNot",
             "uniqueSizeAndExcludedRowsAreNeverOpened",
@@ -9100,16 +9138,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicate_observation_exact"
+        "duplicate_denial_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
-          "group": "duplicate_observation_exact",
+          "group": "duplicate_denial_exact",
           "methods": [
-            "cancellationDiscardsPartialReport"
+            "cancellationDiscardsPartialReport",
+            "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads"
           ],
           "registry_steps": [
             "Cancel and resume; modify one member; revoke provider; inspect cached groups."
@@ -11333,6 +11372,25 @@
       "method_links": 71,
       "rows_with_method_subsets": 101,
       "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "commit": "6f261d45f9ffd0176ae7b138f130ca5445c484b2",
+      "previous_counts": {
+        "direct_partial_host": 204,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 159,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "duplicate_denial_exact"
+      ],
+      "note": "718 exact method outcomes observed. Replaced eight historical duplicate subsets with exact descendant assertions; explicit denied callback abort linked to TST-092 and TST-359. No device acceptance.",
+      "method_index": "docs/quality/JUNIT-METHODS-52306109010.json",
+      "updated_rows": 9,
+      "rows_with_method_subsets": 101
     }
   ]
 }

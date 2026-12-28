@@ -2,13 +2,21 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `4be100da65c25a1638d5368d1ceb81624d51d02d`, 718/718, 85 reports, no failures/errors/skips, signed standard debug APK 4281648 bytes, zero permissions. [Build](docs/quality/DUPLICATE-DENIAL-BUILD-52306109010.json) and [method index](docs/quality/JUNIT-METHODS-52306109010.json); no retained APK. Duplicate denial abort and buffer wipe verified by actual host regression.
+
+Current application source `0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e` adds preview/external/duplicate active/passive listing invalidation; exact Foundation 52306732946 (in_progress/none) at observation, 718 expected, planning passed. No extra Android build in this evidence review.
+
+455 proposed product IDs remain not_run; 204 partial host candidates, 101 with explicit method subsets, 159 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe exact current CI and prioritize software gaps, physical qualification last.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — 717 verified
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 previously accepted only within their recorded software/planning scopes. Latest verified application source `5e64f6c7ffa2347fd057ae64d185d51cda06209f`, 717/717, 85 reports, zero failures/errors/skips, signed standard debug APK 4280928 bytes, zero permissions. [Build](docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json) and [method index](docs/quality/JUNIT-METHODS-52305373732.json). No retained APK.
 
 Current source `0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e` adds explicit preview/external/duplicate denial view clearing on top of 4be100d duplicate scan abort and buffer wipe. Exact Foundation runs 52306109010 (in_progress/none) and 52306732946 (no job yet) at observation; both expected 718, planning successful. No additional Android build in this evidence review. Do not infer device acceptance.
 
 455 proposed product IDs remain not_run; 204 partial host candidates, 101 with explicit method subsets, 159 unmatched, 51 full scope gated. Historical unreviewed associations remain provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; production destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception, no release toolchain/provenance clearance; R8 not adopted. No physical/device, distribution, or release pass. Next: observe exact pending CI and correct real failures; review remaining requirement evidence, prioritize useful software changes; physical test stage deferred.
-
-## Historical records (not current blockers)
 
 ### Superseded current-state snapshots (preserved verbatim)
 
@@ -838,3 +846,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Consolidated current state; preserved previous snapshots verbatim under historical heading. Reconciled 21 registry rows and removed unsupported TST-355 association. No application change or repeat Android run. 718-run statuses observed: in_progress/none; no job yet. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52306109010/job161765410048 passed 718/718 with 85 reports and 718 unique method outcomes; exact duplicate denied-scope regression observed passed. Rebound 8 existing duplicate evidence rows and added explicit TST-092 subset. Updated index, qualification and handoff. Planning 52307259684 passed; descendant Foundation 52306732946 in_progress/none. No new application changes, repeat Android build or product status promotion.
