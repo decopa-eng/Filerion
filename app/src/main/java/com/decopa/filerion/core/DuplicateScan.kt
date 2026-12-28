@@ -9,7 +9,26 @@ internal data class DuplicateReport(val groups: List<DuplicateGroup>, val loaded
                                     val excluded: Int, val uniqueSize: Int,
                                     val budgetSkipped: Int, val failed: Int,
                                     val hashed: Int, val reservedBytes: Long,
-                                    val listingComplete: Boolean)
+                                    val listingComplete: Boolean) {
+    /** Row-based logical accounting of successfully hashed matching groups.
+     * Distinct provider IDs may still alias the same object or allocation.
+     * Never a deletion plan or a reclaimable-space estimate. */
+    fun logicalSummary(): DuplicateLogicalSummary {
+        var rows = 0
+        var matched = 0L
+        var extra = 0L
+        for (group in groups) {
+            val count = group.entries.size
+            rows += count
+            // Scan admission bounds all successful reads by MAX_READ_BYTES.
+            matched += group.bytes * count
+            extra += group.bytes * (count - 1)
+        }
+        return DuplicateLogicalSummary(rows,matched,extra)
+    }
+}
+internal data class DuplicateLogicalSummary(val matchedRows: Int, val matchedBytes: Long,
+                                            val additionalBytes: Long)
 
 /** Current-folder only. Reserve each attempted read including one EOF probe, even on failure.
  * The trusted reader must use the supplied buffer and enforce exact length via hashExact.

@@ -25,6 +25,17 @@ class DuplicateScanTest {
         assertSame(a,p.groups.single().entries.first())
         assertEquals(3,p.hashed)
         assertEquals(12L,p.reservedBytes)
+        assertEquals(DuplicateLogicalSummary(2,6L,3L),p.logicalSummary())
+        // Different sizes and different hashes remain separate groups. Count
+        // only successfully matched rows, including zero-byte matches.
+        val mixed = DuplicateScan.scan(listing(row("a",1),row("b",1),row("c",1),
+            row("d",2),row("e",2),row("f",2),row("g",2),
+            row("empty1",0),row("empty2",0))) { e, buffer ->
+            val value = if (e.documentId == "c" || e.documentId == "f" || e.documentId == "g") 2 else 1
+            hash(ByteArray(requireNotNull(e.sizeBytes).toInt()) { value.toByte() },e,buffer)
+        }
+        assertEquals(4,mixed.groups.size)
+        assertEquals(DuplicateLogicalSummary(8,10L,5L),mixed.logicalSummary())
     }
     @Test fun uniqueSizeAndExcludedRowsAreNeverOpened() {
         val p = DuplicateScan.scan(listing(row("a",1),row("b",2),row("unknown",null),
@@ -33,6 +44,7 @@ class DuplicateScanTest {
         assertEquals(2,p.uniqueSize)
         assertEquals(4,p.excluded)
         assertEquals(0L,p.reservedBytes)
+        assertEquals(DuplicateLogicalSummary(0,0L,0L),p.logicalSummary())
     }
     @Test fun partialListingAndEmptyFiles() {
         val a = row("a",0); val b = row("b",0)
@@ -40,6 +52,7 @@ class DuplicateScanTest {
         assertFalse(p.listingComplete)
         assertEquals(0L,p.groups.single().bytes)
         assertEquals(2L,p.reservedBytes)
+        assertEquals(DuplicateLogicalSummary(2,0L,0L),p.logicalSummary())
     }
     @Test fun duplicateIdentityAndOversizedListingFailBeforeRead() {
         val a = row("a")
@@ -58,12 +71,14 @@ class DuplicateScanTest {
         assertEquals(2,p.hashed)
         assertEquals(16L,p.reservedBytes)
         assertEquals(listOf("c","d"),p.groups.single().entries.map { it.documentId })
+        assertEquals(DuplicateLogicalSummary(2,6L,3L),p.logicalSummary())
     }
     @Test fun wholeSizeGroupSkippedWhenOverBudget() {
         val p = DuplicateScan.scan(DirectoryResult.Entries(List(4) { row("id$it",DuplicateScan.MAX_FILE_BYTES) },true)) { _,_ -> error("Must not open") }
         assertEquals(4,p.budgetSkipped)
         assertEquals(0L,p.reservedBytes)
         assertTrue(p.groups.isEmpty())
+        assertEquals(DuplicateLogicalSummary(0,0L,0L),p.logicalSummary())
     }
     @Test fun smallerGroupsFirstAndBudgetDoesNotResetAfterFailure() {
         val rows = listOf(row("large1",DuplicateScan.MAX_FILE_BYTES),row("large2",DuplicateScan.MAX_FILE_BYTES),

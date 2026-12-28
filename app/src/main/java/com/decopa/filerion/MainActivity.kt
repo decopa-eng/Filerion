@@ -1109,9 +1109,13 @@ class MainActivity : Activity() {
     }
 
     private fun showDuplicateReport(report: DuplicateReport) {
+        val logical = report.logicalSummary()
         val notice = getString(R.string.duplicate_notice, report.loaded, report.hashed,
             report.uniqueSize, report.excluded, report.budgetSkipped, report.failed) +
-            if (report.listingComplete) "" else "\n" + getString(R.string.duplicate_partial)
+            "\n\n" + getString(R.string.duplicate_logical_summary,report.groups.size,logical.matchedRows,
+                android.text.format.Formatter.formatFileSize(this,logical.matchedBytes),
+                android.text.format.Formatter.formatFileSize(this,logical.additionalBytes)) +
+            (if (report.listingComplete) "" else "\n" + getString(R.string.duplicate_partial))
         val rows = report.groups.flatMapIndexed { index, group ->
             listOf(getString(R.string.duplicate_group, index + 1, group.entries.size,
                 android.text.format.Formatter.formatFileSize(this, group.bytes))) +

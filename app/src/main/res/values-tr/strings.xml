@@ -210,6 +210,7 @@
     <string name="duplicate_notice">Yalnızca geçerli klasör, filtre dışında kalan yüklü dosyalar dahil. %1$d yüklü · %2$d özetlendi · %3$d tekil boyut · %4$d kapsam dışı · %5$d bütçe nedeniyle atlandı · %6$d başarısız. Okunan baytların tam SHA-256 eşleşmesi, kalıcı kimlik kanıtı değildir. Dosya silinmedi.</string>
     <string name="duplicate_partial">Klasör listesi kısmi; sonuçlar tüm dosyaları kapsamaz.</string>
     <string name="duplicate_group">Grup %1$d · %2$d dosya · her biri %3$s</string>
+    <string name="duplicate_logical_summary">Eşleşen grup: %1$d · eşleşen kayıt: %2$d. Gözlenen mantıksal boyut: %3$s. Her grupta bir kayıt dışındaki mantıksal boyut: %4$s. Bu, geri kazanılabilir disk alanı değildir: fiziksel eş kimlikler, paylaşılan tahsis, seyrek dosyalar ve sağlayıcı depolaması bilinmiyor. Silmek için hiçbir kayıt seçilmedi.</string>
     <string name="duplicate_none">Başarıyla özeti alınan içeriklerde eşleşen grup bulunmadı.</string>
     <string name="duplicate_confirm">Yalnızca bu klasördeki yüklü dosyaları, filtre dışında kalanlar dahil, tara. Dosya başına 32 MiB, toplamda en fazla 128 MiB mantıksal içerik okuması. Uzak depolama veri aktarabilir. Dosyalar değiştirilmeyecek veya silinmeyecek.</string>
     <string name="duplicate_start">Salt okunur taramayı başlat</string>
