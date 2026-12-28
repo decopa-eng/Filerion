@@ -17,6 +17,7 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.*
@@ -71,6 +72,11 @@ internal class PeerTransferActivity : Activity() {
     private var initialMetadata: PeerTransferCard.Metadata? = null
     private data class Received(val receipt: PrivateStageReceipt, val metadata: PeerTransferCard.Metadata?)
     private var received: Received? = null
+    private var saveUnconfirmed = false
+    private var saving = false
+    private var saveSample: TransferSample? = null
+    private var saveText: TextView? = null
+    private var saveBar: ProgressBar? = null
     private val savePicker = ExportPickerSession<Received,Intent>()
     private var pickerOpen = false
     private var pickerReturned = false
@@ -320,7 +326,7 @@ internal class PeerTransferActivity : Activity() {
                     // Stop raced with the UI callback. Do not discard its
                     // metadata or describe a completed exchange as undone.
                     if (status == R.string.connect_staged)
-                        result?.let { received = Received(it,preview.metadata) }
+                        result?.let { received = Received(it,preview.metadata); saveUnconfirmed = false }
                     val completed = status == R.string.connect_staged || status == R.string.peer_transfer_sent
                     notice = if (!completed && work.cancelled.get()) getString(R.string.connect_cancelled)
                         else getString(status) + (result?.let { "\n"+it.operationId } ?: "")
@@ -336,7 +342,7 @@ internal class PeerTransferActivity : Activity() {
     /** A separate local save action, never automatic publication after receive. */
     @Suppress("DEPRECATION")
     private fun chooseSave(copy: Received) {
-        if (!active || busy || received !== copy || pickerOpen || savePicker.busy) return
+        if (!active || busy || received !== copy || saveUnconfirmed || pickerOpen || savePicker.busy) return
         try {
             val name = copy.metadata?.name ?: "recovered-"+copy.receipt.operationId+".bin"
             val mime = copy.metadata?.mime ?: "application/octet-stream"
@@ -366,10 +372,50 @@ internal class PeerTransferActivity : Activity() {
         }
     }
 
+    /** Existing sampled copy/readback progress, not a success indicator.
+     * One queued main-thread callback at most; ignore stale owner results. */
+    private fun saveObserver(work: Job): (TransferProgress) -> Unit {
+        val queued = AtomicBoolean(false)
+        val latest = AtomicReference<TransferSample?>(null)
+        val rate = TransferRate()
+        val sampler = TransferSampler(SystemClock::elapsedRealtime) { sample ->
+            latest.set(rate.observe(sample,SystemClock.elapsedRealtime()))
+            if (queued.compareAndSet(false,true)) {
+                runOnUiThread {
+                    queued.set(false)
+                    val observed = latest.getAndSet(null) ?: return@runOnUiThread
+                    if (!active || job !== work || !saving || work.cancelled.get()) return@runOnUiThread
+                    saveSample = observed
+                    showSaveProgress(observed)
+                }
+            }
+        }
+        return sampler::accept
+    }
+
+    private fun showSaveProgress(observed: TransferSample) {
+        val sample = observed.progress
+        val phase = getString(if (sample.pass == TransferPass.COPY) R.string.transfer_copy
+            else R.string.transfer_verify)
+        val bytes = android.text.format.Formatter.formatFileSize(this,sample.bytes)
+        val total = sample.total?.let { android.text.format.Formatter.formatFileSize(this,it) }
+        val status = if (total == null) getString(R.string.transfer_unknown,phase,bytes)
+            else getString(R.string.transfer_known,phase,bytes,total)
+        saveText?.text = observed.bytesPerSecond?.let {
+            getString(R.string.transfer_rate,status,android.text.format.Formatter.formatFileSize(this,it))
+        } ?: status
+        saveBar?.apply {
+            isIndeterminate = sample.percent == null
+            sample.percent?.let { progress = it }
+        }
+    }
+
     private fun saveReceived(copy: Received, target: Intent) {
-        if (!active || busy || pickerOpen || received !== copy) return
+        if (!active || busy || pickerOpen || received !== copy || saveUnconfirmed) return
         val work = Job()
-        job = work; busy = true; notice = getString(R.string.connect_working)
+        job = work; busy = true; saving = true; saveSample = null
+        notice = getString(R.string.connect_working)
+        val observer = saveObserver(work)
         render()
         try {
             worker.execute {
@@ -379,12 +425,16 @@ internal class PeerTransferActivity : Activity() {
                     val mime = copy.metadata?.mime ?: "application/octet-stream"
                     SafNewDocumentExporter(applicationContext,stager)
                         .exportPrivateCreatedWithCancellation(copy.receipt,target,mime,work.signal,
-                            work.cancelled::get)
+                            work.cancelled::get,observer)
                     true
                 } catch (_: Exception) { false }
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
-                    job = null; busy = false
+                    job = null; busy = false; saving = false; saveSample = null
+                    // A provider attempt may already have changed the journal
+                    // or target. Reinspect via Recovery, never retry this UI's
+                    // old receipt on a fresh destination.
+                    saveUnconfirmed = !saved
                     if (saved) received = null
                     // Confirmed publication takes precedence over a late
                     // stop request. An unconfirmed target may still remain.
@@ -394,13 +444,14 @@ internal class PeerTransferActivity : Activity() {
                 }
             }
         } catch (_: RejectedExecutionException) {
-            work.stop(); job = null; busy = false
+            work.stop(); job = null; busy = false; saving = false; saveSample = null
             notice = getString(R.string.connect_busy); render()
         }
     }
 
     private fun render() {
         if (!active) return
+        saveText = null; saveBar = null
         val network = hasNetwork()
         renderedNetwork = network
         screen = Any()
@@ -472,13 +523,15 @@ internal class PeerTransferActivity : Activity() {
         if (!busy && !pickerOpen && !savePicker.busy) received?.let { copy ->
             copy.metadata?.let { line(getString(R.string.peer_transfer_metadata,it.name,it.mime),true) }
             line(getString(R.string.peer_transfer_local_save))
-            button(R.string.recovery_save) {
+            if (saveUnconfirmed) line(getString(R.string.peer_transfer_recheck_recovery))
+            else button(R.string.recovery_save) {
                 confirm(getString(R.string.peer_transfer_save_confirm),requiresNetwork = false) { chooseSave(copy) }
             }
             button(R.string.peer_transfer_save_later) {
                 confirm(getString(R.string.peer_transfer_save_later_confirm),requiresNetwork = false) {
                     if (received === copy) {
                         received = null
+                        saveUnconfirmed = false
                         notice = getString(R.string.peer_transfer_saved_for_later)
                         render()
                     }
@@ -491,6 +544,18 @@ internal class PeerTransferActivity : Activity() {
             line(getString(R.string.connect_working))
         } else if (busy) {
             line(getString(R.string.connect_working))
+            if (saving) {
+                saveText = TextView(this).apply {
+                    setText(R.string.connect_working)
+                    isSaveEnabled = false
+                }.also { root.addView(it) }
+                saveBar = ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply {
+                    max = 100
+                    isIndeterminate = true
+                    isSaveEnabled = false
+                }.also { root.addView(it) }
+                saveSample?.let(::showSaveProgress)
+            }
             job?.let { work ->
                 button(R.string.cancel_read,!work.cancelled.get()) {
                     work.stop(); notice = getString(R.string.connect_cancelling); render()

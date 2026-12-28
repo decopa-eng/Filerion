@@ -271,4 +271,5 @@
     <string name="peer_transfer_save_later">Sonrası için Kurtarma alanında tut</string>
     <string name="peer_transfer_save_later_confirm">Bu özel kopya yeni belgeye kaydedilmeden saklansın mı? Daha sonra Kurtarma bölümünden kaydedebilirsiniz; ancak önerilen özgün ad ve bildirilen tür bu ekranda artık tutulmaz. Hiçbir dosya silinmez.</string>
     <string name="peer_transfer_saved_for_later">Özel kopya korundu. Daha sonra incelemek veya kaydetmek için Kurtarma bölümünü açın.</string>
+    <string name="peer_transfer_recheck_recovery">Kaydetme doğrulanmadı. Yeni bir denemeden önce hedefi ve Kurtarma bölümündeki özel kopyayı kontrol edin.</string>
 </resources>

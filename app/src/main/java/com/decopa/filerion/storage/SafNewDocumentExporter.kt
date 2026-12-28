@@ -86,8 +86,9 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
      * CancellationSignal delivery. Check both at the existing SafeCore and
      * provider boundaries; the callback must be nonblocking/thread-safe. */
     fun exportPrivateCreatedWithCancellation(receipt: PrivateStageReceipt, result: Intent, mime: String,
-                                             cancellation: CancellationSignal, cancelled: () -> Boolean): NewDocumentReceipt =
-        exportCreatedInternal(receipt,result,null,null,mime,cancellation,{},cancelled)
+                                             cancellation: CancellationSignal, cancelled: () -> Boolean,
+                                             progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
+        exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress,cancelled)
 
     private fun exportCreatedInternal(receipt: PrivateStageReceipt, result: Intent,
                       sourceAuthority: String?, sourceId: String?, mime: String,
