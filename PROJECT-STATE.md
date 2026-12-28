@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `a12b9da3f065f9781592afb0333b9b2f4d8a9da1`, 722/722, 85 reports, zero failures/errors/skips, signed standard debug APK 4283328 bytes, zero permissions. [Build](docs/quality/IMAGE-SCOPE-BUILD-52311396406.json) and [method index](docs/quality/JUNIT-METHODS-52311396406.json); no retained APK. Image scope revision build/lint/host buffer regression passed; actual Android decoder/revoke/bitmap behavior and RAM/CPU unmeasured. No newer application change or pending Android CI.
+
+455 proposed product IDs remain not_run; 192 direct partial host candidates, 197 with explicit method subsets across classifications, 170 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host evidence link has explicit method refs; zero provisional links without method subsets. Structural completeness is not full assertion equivalence or product acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next triage unmatched requirements into actionable software vs deferred acceptance and implement user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — 721 verified
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb`, 721/721, 85 reports, no failures/errors/skips, signed standard debug APK 4282692 bytes, zero permissions. [Build](docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json) and [method index](docs/quality/JUNIT-METHODS-52310179229.json); no retained APK. Draft optimization regressions passed; actual CPU/RAM unmeasured. New image preview correction: decode inside verified scope, recycle rejected bitmap, wipe owned compressed bytes. One necessary buffer regression authored; 722 expected, Foundation 52311396406 in progress at observation; planning 52311396400 passed. Actual Android decoder/revoke behavior remains unverified.
 
 455 proposed product IDs remain not_run; 192 partial host candidates, 197 with explicit method subsets, 170 unmatched, 51 full scope gated. Historical unreviewed links provisional (0 individual row/group links remain). [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize real software gaps and remaining assertion audit; physical qualification last.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — private workspace audit
 
@@ -925,3 +931,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52312004588 passed. Audited remaining legacy network/Vault/sync/automation group families, 70 coarse links and 138 exact method refs; 197 explicit-subset rows, 0 remaining provisional links. All 455 not_run; no actual provider or mutation claims. No app change or extra Android run. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52311396406/job161782634723 passed 722/722, 85 reports and 722 unique method identities, standard zero permissions, no artifacts. Image owned-buffer regression passed; actual OS revoke/bitmap remains device acceptance. Updated image/draft exact method subsets. All active group links have method refs. Planning 52312651588 passed; no app changes or repeat Android run. WP-11 in progress.
