@@ -104,6 +104,7 @@ import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
+import com.decopa.filerion.core.TextTemplate
 import com.decopa.filerion.core.BoundedEdit
 import com.decopa.filerion.core.DraftReplaceSession
 import com.decopa.filerion.core.DraftExport
@@ -584,6 +585,106 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun showNewTextTemplate() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        propertiesDialog?.dismiss()
+        val choices = TextTemplate.entries
+        val labels = choices.map { template ->
+            getString(when (template) {
+                TextTemplate.EMPTY -> R.string.template_empty
+                TextTemplate.MARKDOWN -> R.string.template_markdown
+                TextTemplate.JSON -> R.string.template_json
+            })
+        }
+        var selected = choices.first()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        content.addView(TextView(this).apply { setText(R.string.template_notice) })
+        val spinner = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,labels).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            contentDescription = getString(R.string.template_type)
+        }
+        val details = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val preview = TextView(this).apply {
+            typeface = Typeface.MONOSPACE
+            setTextIsSelectable(true)
+        }
+        fun showSelected() {
+            details.text = getString(R.string.template_details,selected.suggestedName,selected.mime,selected.bytes)
+            preview.text = selected.content.ifEmpty { getString(R.string.template_empty_content) }
+        }
+        showSelected()
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                selected = choices.getOrNull(position) ?: return
+                showSelected()
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+        content.addView(spinner)
+        content.addView(details)
+        content.addView(preview)
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.template_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.template_choose_target,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (!active || loading || pickerOpen || exportSession.busy ||
+                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            // Use the current, displayed spinner choice; no typed path or source identity.
+            if (choices.getOrNull(spinner.selectedItemPosition) !== selected) return@setOnClickListener
+            dialog.dismiss()
+            prepareTemplateExport(selected)
+        }
+    }
+
+    private fun prepareTemplateExport(template: TextTemplate) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = stager.stage(UUID.randomUUID(), template::open,
+                        TextDraftPolicy.MAX_BYTES.toLong(),template.bytes) { cancellation.isCanceled }
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext,stager)
+                        .createIntent(template.suggestedName,template.mime)
+                    PendingExport(receipt,null,null,template.mime) to request
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun prepareRecoveryExport(candidate: RecoveryCandidate) {
@@ -2434,6 +2535,7 @@ class MainActivity : Activity() {
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,DocumentComparisonActivity::class.java))
         })
+        column.addView(button(R.string.template_title, active && !loading && !pickerOpen && !exportSession.busy) { showNewTextTemplate() })
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
         if (tree == null && loading && active) {
             column.addView(button(R.string.cancel_read) { cancelCurrentRead() })

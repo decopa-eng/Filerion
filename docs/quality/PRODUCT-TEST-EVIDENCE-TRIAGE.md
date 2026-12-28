@@ -220,3 +220,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [740/740 HEX/image length build](HEX-IMAGE-LENGTH-BUILD-52332394693.json) and [method index](JUNIT-METHODS-52332394693.json). Updated existing image/HEX exact method groups, no actual decode/orientation/seek or provider proof. All 455 not_run. Shared SAF metadata revalidation awaits 741-test CI.
 
 2026-12-28: [741/741 SAF metadata build](SAF-METADATA-BUILD-52333969053.json) and [method index](JUNIT-METHODS-52333969053.json). TST-085 metadata predicate; TST-375 narrow existing scope/admission and changed-metadata assertions. 206 method-subset rows, 161 unmatched. All 455 not_run; real provider, OS/profile/Vault/external grant/cache/retention unqualified.
+
+2026-12-28: [742/742 bounded edit build](BOUNDED-EDIT-BUILD-52337132988.json) and [method index](JUNIT-METHODS-52337132988.json). TST-292/385/386 narrow pure admission assertion linked; real Android InputFilter/IME unqualified. TST-259 inert template preparation added, 743 expected; all 455 not_run.

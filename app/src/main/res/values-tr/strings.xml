@@ -161,6 +161,15 @@
     <string name="draft_discard">At ve kapat</string>
     <string name="input_rejected_notice">Giriş sınırı aşıyor. Önceki metin korundu, kısaltılmadı. Devam etmeden önce alanları inceleyip onaylayın.</string>
     <string name="input_rejected_acknowledge">Reddedilen girişi onayla</string>
+    <string name="template_title">Şablondan yeni dosya</string>
+    <string name="template_notice">UTF-8 şablonunun tam içeriğini inceleyin. Kod çalıştırma veya mevcut klasöre yazma yetkisi yok. Android seçicisinde YENİ dosya seçin; sağlayıcı adı değiştirebilir. Boş olmayan hedefler reddedilir; özel oluşturma garantisi yoktur. Hazırlık veya iptal sonrası özel kurtarma kopyası kalabilir.</string>
+    <string name="template_type">Şablon türü</string>
+    <string name="template_empty">Boş metin dosyası</string>
+    <string name="template_markdown">Markdown başlığı</string>
+    <string name="template_json">Boş JSON nesnesi</string>
+    <string name="template_details">%1$s · %2$s · %3$d bayt</string>
+    <string name="template_empty_content">(sıfır bayt)</string>
+    <string name="template_choose_target">Yeni dosya seç…</string>
     <string name="draft_unchecked">Taslak denetlenmedi.</string>
     <string name="draft_changed">Değişti · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
     <string name="draft_unchanged">Değişmedi · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>

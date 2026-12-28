@@ -2171,6 +2171,21 @@
       "host_run": 52333969053,
       "host_evidence": "docs/quality/SAF-METADATA-BUILD-52333969053.json",
       "method_index": "docs/quality/JUNIT-METHODS-52333969053.json"
+    },
+    {
+      "key": "bounded_edit_exact",
+      "name": "BoundedEditTest",
+      "blob_sha": "6db6f6af14f8b4d0cdad6913b7f6e9917d98a5b0",
+      "methods": [
+        "rejectedReplacementPreservesSelectedTextAndBlocksUntilAcknowledged"
+      ],
+      "covered": "Atomic oversized insertion rejection preserves the replaced range, bounded acceptance, sticky rejection and explicit acknowledgement.",
+      "gap": "Pure predicate only; actual Android InputFilter/IME composition, dialog button/scroll behavior, draft export and provider acceptance not exercised.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BoundedEditTest.kt",
+      "app_source": "48b51aaae193970eaac38d296632d16f95807d20",
+      "host_run": 52337132988,
+      "host_evidence": "docs/quality/BOUNDED-EDIT-BUILD-52337132988.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52337132988.json"
     }
   ],
   "rows": [
@@ -10728,9 +10743,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "batch_rename_exact"
+        "batch_rename_exact",
+        "bounded_edit_exact"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D2"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
       "host_method_refs": [
@@ -10744,6 +10762,17 @@
             "Generate preview twice; reorder list; change locale; compare confirmed mapping and inspect filesystem."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "bounded_edit_exact",
+          "methods": [
+            "rejectedReplacementPreservesSelectedTextAndBlocksUntilAcknowledged"
+          ],
+          "registry_steps": [
+            "Generate preview twice; reorder list; change locale; compare confirmed mapping and inspect filesystem."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure bounded edit admission; actual dialog/IME and remaining scenario steps unqualified."
         }
       ]
     },
@@ -13110,9 +13139,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "draft_optimized_exact"
+        "draft_optimized_exact",
+        "bounded_edit_exact"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
       "host_method_refs": [
@@ -13128,6 +13160,17 @@
             "Open mixed fixtures; edit/undo/redo; exceed limits and close without saving."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "bounded_edit_exact",
+          "methods": [
+            "rejectedReplacementPreservesSelectedTextAndBlocksUntilAcknowledged"
+          ],
+          "registry_steps": [
+            "Open mixed fixtures; edit/undo/redo; exceed limits and close without saving."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure bounded edit admission; actual dialog/IME and remaining scenario steps unqualified."
         }
       ]
     },
@@ -13143,7 +13186,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "draft_literal_replace"
+        "draft_literal_replace",
+        "bounded_edit_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -13164,6 +13208,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Literal preview and one-step undo; no formatter or actual editor behavior."
+        },
+        {
+          "group": "bounded_edit_exact",
+          "methods": [
+            "rejectedReplacementPreservesSelectedTextAndBlocksUntilAcknowledged"
+          ],
+          "registry_steps": [
+            "Search and preview replacement; change buffer; run unsupported formatter and cancel."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure bounded edit admission; actual dialog/IME and remaining scenario steps unqualified."
         }
       ]
     },
@@ -15727,6 +15782,25 @@
       ],
       "note": "741 exact methods passed. TST-085 metadata predicate added; TST-375 narrow existing scope/admission methods and new predicate linked after assertion review. Actual Android/profile/Vault/external retention not tested.",
       "method_index": "docs/quality/JUNIT-METHODS-52333969053.json",
+      "rows_with_method_subsets": 206,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "48b51aaae193970eaac38d296632d16f95807d20",
+      "previous_counts": {
+        "direct_partial_host": 201,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 161,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "bounded_edit_exact"
+      ],
+      "note": "742 exact methods passed; three existing rows refined with pure bounded edit admission. No Android UI or full product pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52337132988.json",
       "rows_with_method_subsets": 206,
       "remaining_provisional_links": 0
     }

@@ -321,5 +321,22 @@
     "scope": "Exact 741-source metadata predicate passed; narrow existing scope/admission assertions reused",
     "evidence": "docs/quality/SAF-METADATA-BUILD-52333969053.json",
     "remaining": "Actual provider metadata/permission lifecycle, stable version, locked Vault, profile and external viewer/cache/retention remain separate."
+  },
+  "bounded_edit_slice": {
+    "ids": [
+      "TST-292",
+      "TST-385",
+      "TST-386"
+    ],
+    "scope": "Exact 742-source bounded edit host method passed",
+    "evidence": "docs/quality/BOUNDED-EDIT-BUILD-52337132988.json",
+    "remaining": "Actual Android InputFilter/IME and full product acceptance."
+  },
+  "template_slice": {
+    "ids": [
+      "TST-259"
+    ],
+    "scope": "Fixed inert text/Markdown/JSON templates, exact preview, private stage and existing one-shot picker; authored, 743 expected",
+    "remaining": "No direct current-folder write, arbitrary template execution, exclusive creation guarantee, actual Android provider/cancel/collision acceptance."
   }
 }
