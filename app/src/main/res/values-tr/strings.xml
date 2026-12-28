@@ -279,9 +279,14 @@
     <string name="vault_inspect_stopped">Kontrol durduruldu. Hiçbir kasa değiştirilmedi.</string>
     <string name="vault_inspect_progress_notice">İlerleme çubuğunun dolması başarılı kontrol anlamına gelmez. Şifreli içerik özetleri, dosya sonu ve başarılı kapatma da doğrulanmalıdır.</string>
     <string name="compare_title">İki belgeyi karşılaştır</string>
-    <string name="compare_notice">Her biri en fazla 32 MiB olan iki belge seçin. Yalnızca okunan içerikler karşılaştırılır; hiçbir dosya değiştirilmez. Seçtiğiniz belge sağlayıcısı kendi ağ bağlantısını kullanabilir.</string>
-    <string name="compare_choose">İki belge seç</string>
-    <string name="compare_pair_required">Sistem seçicisinden tam olarak iki farklı belge seçin.</string>
+    <string name="compare_notice">Her biri en fazla 32 MiB olan iki belgeyi ayrı ayrı seçin. Farklı belge sağlayıcılarından seçim yapabilirsiniz. Ardından karşılaştırmayı başlatın. Yalnızca okunan içerikler karşılaştırılır; hiçbir dosya değiştirilmez. Seçtiğiniz belge sağlayıcısı kendi ağ bağlantısını kullanabilir.</string>
+    <string name="compare_choose_first">İlk belgeyi seç</string>
+    <string name="compare_replace_first">İlk belge seçildi — değiştir</string>
+    <string name="compare_choose_second">İkinci belgeyi seç</string>
+    <string name="compare_replace_second">İkinci belge seçildi — değiştir</string>
+    <string name="compare_start">Seçilen belgeleri karşılaştır</string>
+    <string name="compare_clear">Seçimleri temizle</string>
+    <string name="compare_pair_required">Sistem seçicisinden her seçim için bir farklı belge seçin.</string>
     <string name="compare_working">Belgeler okunuyor ve karşılaştırılıyor…</string>
     <string name="compare_match">Okunan içerikler eşleşiyor (SHA-256 ve uzunluk).</string>
     <string name="compare_different">Okunan içerikler farklı. Senkronizasyondan önce iki dosyayı inceleyin.</string>

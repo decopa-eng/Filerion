@@ -279,9 +279,14 @@
     <string name="vault_inspect_stopped">Check stopped. No vault was changed.</string>
     <string name="vault_inspect_progress_notice">A full progress bar is not a successful check. The check still requires all ciphertext hashes, end of file and successful close.</string>
     <string name="compare_title">Compare two documents</string>
-    <string name="compare_notice">Choose exactly two documents, up to 32 MiB each. Only their observed contents are compared; no file is changed. Your selected document provider may use its own network connection.</string>
-    <string name="compare_choose">Choose two documents</string>
-    <string name="compare_pair_required">Select exactly two distinct documents using the system picker.</string>
+    <string name="compare_notice">Choose two documents separately, up to 32 MiB each, including from different document providers. Then start comparison. Only observed contents are compared; no file is changed. Your selected document provider may use its own network connection.</string>
+    <string name="compare_choose_first">Choose first document</string>
+    <string name="compare_replace_first">First document selected — replace</string>
+    <string name="compare_choose_second">Choose second document</string>
+    <string name="compare_replace_second">Second document selected — replace</string>
+    <string name="compare_start">Compare selected documents</string>
+    <string name="compare_clear">Clear selections</string>
+    <string name="compare_pair_required">Choose one distinct document for each selection using the system picker.</string>
     <string name="compare_working">Reading and comparing documents…</string>
     <string name="compare_match">Observed content matches (SHA-256 and length).</string>
     <string name="compare_different">Observed content differs. Review both files before any synchronization.</string>

@@ -28,7 +28,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * version-bound SyncPreview baseline. No persisted grant or document data. */
 internal class DocumentComparisonActivity : Activity() {
     companion object {
-        private const val PICK = 742
+        private const val PICK_FIRST = 742
+        private const val PICK_SECOND = 743
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
         private val canceller = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
@@ -43,8 +44,9 @@ internal class DocumentComparisonActivity : Activity() {
         }
     }
     private var active = false
-    private var picking = false
-    private var returned: Pair<Uri,Uri>? = null
+    private var picking: Int? = null
+    private var first: Uri? = null
+    private var second: Uri? = null
     private var job: Job? = null
     private var result: DocumentComparison.Result? = null
     private var notice: Int? = null
@@ -58,9 +60,7 @@ internal class DocumentComparisonActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
-        val pair = returned
-        returned = null
-        if (pair != null) compare(pair) else render()
+        render()
     }
     override fun onPause() {
         active = false
@@ -68,29 +68,41 @@ internal class DocumentComparisonActivity : Activity() {
         job = null
         result = null
         notice = null
+        // Retain only the other explicitly selected URI while our own
+        // system picker is outstanding. Ordinary backgrounding clears both.
+        if (picking == null) {
+            first = null
+            second = null
+        }
         render()
         super.onPause()
     }
     override fun onDestroy() {
-        returned = null
+        picking = null
+        first = null
+        second = null
         job?.stop()
         super.onDestroy()
     }
     @Suppress("DEPRECATION")
-    private fun pick() {
-        if (!active || picking || job != null) return
+    private fun pick(slot: Int) {
+        if (!active || picking != null || job != null ||
+            (slot != PICK_FIRST && slot != PICK_SECOND)) return
         result = null
         notice = null
-        picking = true
+        // Never silently fall back to the previous selection after a
+        // cancelled or rejected replacement.
+        if (slot == PICK_FIRST) first = null else second = null
+        picking = slot
+        render()
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 type = "*/*"
                 addCategory(Intent.CATEGORY_OPENABLE)
-                putExtra(Intent.EXTRA_ALLOW_MULTIPLE,true)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            },PICK)
+            },slot)
         } catch (_: Exception) {
-            picking = false
+            picking = null
             notice = R.string.compare_failed
             render()
         }
@@ -98,25 +110,30 @@ internal class DocumentComparisonActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if (requestCode != PICK || !picking) return
-        picking = false
+        if (requestCode != picking ||
+            (requestCode != PICK_FIRST && requestCode != PICK_SECOND)) return
+        picking = null
         if (resultCode != RESULT_OK) {
             if (active) render()
             return
         }
         val clip = data?.clipData
-        // A single selection, mixed result or ambiguous item is not a pair.
-        val a = if (clip?.itemCount == 2) clip.getItemAt(0).uri else null
-        val b = if (clip?.itemCount == 2) clip.getItemAt(1).uri else null
+        val uri = data?.data
+        // A single data URI is required; accept matching redundant ClipData
+        // but never a conflicting or multi-item result.
+        val other = if (requestCode == PICK_FIRST) second else first
         if (data == null || data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION == 0 ||
-            a == null || b == null || a == b || data.data != null) {
+            uri == null || uri == other || uri.scheme != "content" ||
+            uri.authority.isNullOrBlank() || (clip != null &&
+                (clip.itemCount != 1 || clip.getItemAt(0).uri != uri))) {
             notice = R.string.compare_pair_required
             if (active) render()
             return
         }
-        val pair = a to b
-        if (active) compare(pair) else returned = pair
+        if (requestCode == PICK_FIRST) first = uri else second = uri
+        if (active) render()
     }
+
     private fun open(uri: Uri, owner: Job): InputStream {
         if (owner.cancelled()) throw StagedCopy.Cancelled()
         if (uri.scheme != "content" || uri.authority.isNullOrBlank() ||
@@ -124,6 +141,7 @@ internal class DocumentComparisonActivity : Activity() {
             checkUriPermission(uri,Process.myPid(),Process.myUid(),
                 Intent.FLAG_GRANT_READ_URI_PERMISSION) != PackageManager.PERMISSION_GRANTED)
             throw IOException("Read unavailable")
+        if (owner.cancelled()) throw StagedCopy.Cancelled()
         val descriptor = contentResolver.openAssetFileDescriptor(uri,"r",owner.signal)
             ?: throw IOException("Read unavailable")
         try {
@@ -135,7 +153,8 @@ internal class DocumentComparisonActivity : Activity() {
         }
     }
     private fun compare(pair: Pair<Uri,Uri>) {
-        if (!active || job != null) return
+        if (!active || picking != null || job != null ||
+            first != pair.first || second != pair.second || pair.first == pair.second) return
         val owner = Job()
         job = owner
         result = null
@@ -196,7 +215,23 @@ internal class DocumentComparisonActivity : Activity() {
         }
         line(getString(R.string.compare_title))
         line(getString(R.string.compare_notice))
-        button(R.string.compare_choose,!picking && job == null) { pick() }
+        val selectable = picking == null && job == null
+        button(if (first == null) R.string.compare_choose_first else R.string.compare_replace_first,
+            selectable) { pick(PICK_FIRST) }
+        button(if (second == null) R.string.compare_choose_second else R.string.compare_replace_second,
+            selectable) { pick(PICK_SECOND) }
+        val a = first
+        val b = second
+        button(R.string.compare_start,selectable && a != null && b != null && a != b) {
+            if (a != null && b != null) compare(a to b)
+        }
+        button(R.string.compare_clear,selectable && (a != null || b != null || result != null)) {
+            first = null
+            second = null
+            result = null
+            notice = null
+            render()
+        }
         result?.let {
             line(getString(if (it.matched) R.string.compare_match else R.string.compare_different))
             line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
