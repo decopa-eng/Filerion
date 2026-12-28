@@ -1099,6 +1099,1412 @@
      ]
     }
    ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt",
+   "blob": "5f56589909efefde2caf3a08ba0450d48f24c9a5",
+   "methods": [
+    {
+     "name": "oneOutstandingTaskAndOneWorkerExecution",
+     "line": 39,
+     "assertions": [
+      "assertTrue(s.busy)",
+      "assertNull(s.refresh())",
+      "assertNull(s.finish(w))"
+     ]
+    },
+    {
+     "name": "cancellationBeforeRunDoesNotInvokeCredentialFactoryOrTransport",
+     "line": 58,
+     "assertions": [
+      "assertTrue(s.cancel())",
+      "assertTrue(s.cancelling)",
+      "assertNull(s.refresh())"
+     ]
+    },
+    {
+     "name": "rejectedExecutorCanAbandonOnlyNeverStartedTicket",
+     "line": 71,
+     "assertions": [
+      "assertEquals(DavSession.Status.CANCELLED,s.abandon(w)?.status)",
+      "assertFalse(w.run())",
+      "assertTrue(next.run())"
+     ]
+    },
+    {
+     "name": "lateListingCancellationWinsAndOtherSessionCannotFinish",
+     "line": 82,
+     "assertions": [
+      "assertTrue(w.run())",
+      "assertNull(b.finish(w))",
+      "assertTrue(a.cancel())"
+     ]
+    },
+    {
+     "name": "stagedReceiptAndProgressOnlyDeliveredOnce",
+     "line": 96,
+     "assertions": [
+      "assertTrue(s.canStage(v,row))",
+      "assertFalse(s.canStage(v,row.copy()))",
+      "assertFalse(s.canStage(v,row))"
+     ]
+    },
+    {
+     "name": "lateStageCancellationRetainsRecoveryWithoutReceipt",
+     "line": 117,
+     "assertions": [
+      "assertTrue(w.run())",
+      "assertTrue(s.cancel())",
+      "assertEquals(DavSession.Status.CANCELLED,done.status)"
+     ]
+    },
+    {
+     "name": "staleViewAndClosedSessionCannotStartOrDeliver",
+     "line": 131,
+     "assertions": [
+      "assertNull(s.stage(old,old.listing.entries.single()))",
+      "assertTrue(w.cancelled)",
+      "assertTrue(w.run())"
+     ]
+    },
+    {
+     "name": "transportAndCredentialFailureNeverFallbackToAnonymous",
+     "line": 146,
+     "assertions": [
+      "assertTrue(w.run { throw IOException(\"private password\") })",
+      "assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)",
+      "assertEquals(0,calls.get())"
+     ]
+    },
+    {
+     "name": "credentialFactoryConsumedExactlyOnceAndClosed",
+     "line": 162,
+     "assertions": [
+      "assertEquals(\"Basic dTpw\",req.takeBasicAuthorization())",
+      "assertTrue(w.run { calls.incrementAndGet(); cred })",
+      "assertFalse(w.run { error(\"Must not call again\") })"
+     ]
+    },
+    {
+     "name": "basicSessionCannotSilentlyDowngradeToAnonymous",
+     "line": 177,
+     "assertions": [
+      "assertEquals(DavAuthMode.BASIC,w.authMode)",
+      "assertTrue(w.run())",
+      "assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)"
+     ]
+    },
+    {
+     "name": "anonymousSessionRejectsCredentialFactoryWithoutInvokingIt",
+     "line": 189,
+     "assertions": [
+      "assertTrue(w.run { calls.incrementAndGet(); error(\"Must not create credential\") })",
+      "assertEquals(DavSession.Status.FAILED,s.finish(w)?.status)",
+      "assertEquals(0,calls.get())"
+     ]
+    },
+    {
+     "name": "basicWorkBindsFolderAndFileAndClearsInput",
+     "line": 198,
+     "assertions": [
+      "assertArrayEquals(charArrayOf('\\u0000'),user)",
+      "assertArrayEquals(charArrayOf('\\u0000'),pass)",
+      "assertEquals(\"Basic dTpw\",req.takeBasicAuthorization())"
+     ]
+    },
+    {
+     "name": "invalidCancelledAndDuplicateBasicDispatchClearInputs",
+     "line": 224,
+     "assertions": [
+      "assertEquals(expected,w.runBasic(user,pass))",
+      "assertTrue(user.all { it == '\\u0000' })",
+      "assertTrue(pass.all { it == '\\u0000' })"
+     ]
+    },
+    {
+     "name": "runningCancellationKeepsSlotUntilWorkerReturns",
+     "line": 244,
+     "assertions": [
+      "check(release.await(5,TimeUnit.SECONDS))",
+      "assertTrue(entered.await(5,TimeUnit.SECONDS))",
+      "assertTrue(s.cancel())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DestinationNamePolicyTest.kt",
+   "blob": "4dad3dc581ccb7b558fc45421d2e448dcb964461",
+   "methods": [
+    {
+     "name": "validUnicodeAndHiddenNamesPreservedExactly",
+     "line": 13,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.AvailableInSnapshot(name), DestinationNamePolicy.plan(name, listing()))"
+     ]
+    },
+    {
+     "name": "pathAndForbiddenCharactersRejected",
+     "line": 19,
+     "assertions": [
+      "assertEquals(NameRejection.INVALID_CHARACTER, DestinationNamePolicy.rejection(name))"
+     ]
+    },
+    {
+     "name": "controlBidiAndUnpairedSurrogateRejected",
+     "line": 25,
+     "assertions": [
+      "assertEquals(NameRejection.INVALID_CHARACTER, DestinationNamePolicy.rejection(name))"
+     ]
+    },
+    {
+     "name": "edgeAndEmptyNamesRejected",
+     "line": 31,
+     "assertions": [
+      "assertEquals(NameRejection.EMPTY, DestinationNamePolicy.rejection(\"\"))",
+      "assertEquals(NameRejection.EDGE, DestinationNamePolicy.rejection(name))"
+     ]
+    },
+    {
+     "name": "reservedBasenamesAndCompatibilityFormsRejected",
+     "line": 38,
+     "assertions": [
+      "assertEquals(NameRejection.RESERVED, DestinationNamePolicy.rejection(name))",
+      "assertNull(DestinationNamePolicy.rejection(\"COM10.txt\"))"
+     ]
+    },
+    {
+     "name": "nonCanonicalRequestNotSilentlyNormalized",
+     "line": 45,
+     "assertions": [
+      "assertEquals(NameRejection.NON_CANONICAL, DestinationNamePolicy.rejection(\"e\\u0301.txt\"))",
+      "assertNull(DestinationNamePolicy.rejection(\"é.txt\"))"
+     ]
+    },
+    {
+     "name": "byteLimitNotCharacterCount",
+     "line": 50,
+     "assertions": [
+      "assertNull(DestinationNamePolicy.rejection(\"é\".repeat(127) + \"a\"))",
+      "assertEquals(NameRejection.TOO_LONG, DestinationNamePolicy.rejection(\"é\".repeat(128)))",
+      "assertEquals(NameRejection.TOO_LONG, DestinationNamePolicy.rejection(\"x\".repeat(256)))"
+     ]
+    },
+    {
+     "name": "partialOrOversizedListingCannotProveAvailability",
+     "line": 56,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.IncompleteListing, DestinationNamePolicy.plan(\"new.txt\", listing(complete = false)))",
+      "assertEquals(DestinationNamePlan.IncompleteListing, DestinationNamePolicy.plan(\"new.txt\", oversized))"
+     ]
+    },
+    {
+     "name": "canonicalCaseAndCompatibilityCollisions",
+     "line": 62,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.Conflict(\"é (1).txt\"),",
+      "assertEquals(DestinationNamePlan.Conflict(\"A (1).txt\"),",
+      "assertEquals(DestinationNamePlan.Conflict(\"STRASSE (1).txt\"),"
+     ]
+    },
+    {
+     "name": "collisionComparisonIndependentOfDefaultLocale",
+     "line": 71,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.Conflict(\"file (1).txt\"),"
+     ]
+    },
+    {
+     "name": "nextUnusedSuggestionPreservesExtensionAndDotfile",
+     "line": 80,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.Conflict(\"archive.tar (2).gz\"),",
+      "assertEquals(DestinationNamePlan.Conflict(\".env (1)\"), DestinationNamePolicy.plan(\".env\", listing(\".env\")))"
+     ]
+    },
+    {
+     "name": "boundedSuggestionsDoNotTruncateOrOverwrite",
+     "line": 86,
+     "assertions": [
+      "assertEquals(DestinationNamePlan.Conflict(null), DestinationNamePolicy.plan(name, listing(name)))",
+      "assertEquals(DestinationNamePlan.Conflict(null), DestinationNamePolicy.plan(\"a.txt\", listing(*occupied)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt",
+   "blob": "0b611a8e04bcd76733a8019d89bf1c32420eadf8",
+   "methods": [
+    {
+     "name": "qualifiedSyntheticAdapterCanAttemptExactNameOnly",
+     "line": 15,
+     "assertions": [
+      "assertEquals(DestinationAdmission.ReadyForExclusiveAttempt(id, \"file.txt\", 3), evaluate())"
+     ]
+    },
+    {
+     "name": "advertisedCreationIsNotExclusiveEvidence",
+     "line": 18,
+     "assertions": [
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.EXCLUSIVE_UNQUALIFIED), evaluate(c = null))",
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.EXCLUSIVE_UNQUALIFIED),"
+     ]
+    },
+    {
+     "name": "independentReadAndWriteGrantsRequired",
+     "line": 23,
+     "assertions": [
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.READ_DENIED), evaluate(observation.copy(readGranted = false)))",
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.WRITE_DENIED), evaluate(observation.copy(writeGranted = false)))"
+     ]
+    },
+    {
+     "name": "unknownOrUnsupportedCreationFailsClosed",
+     "line": 27,
+     "assertions": [
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.CREATION_UNKNOWN),",
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.CREATION_UNSUPPORTED),"
+     ]
+    },
+    {
+     "name": "changedIdentityRejectsEvenQualifiedContract",
+     "line": 33,
+     "assertions": [
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED), evaluate(observation.copy(identity = other)))",
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED), evaluate(c = contract.copy(identity = other)))"
+     ]
+    },
+    {
+     "name": "incompleteListingCannotAuthorizeAttempt",
+     "line": 40,
+     "assertions": [
+      "assertEquals(DestinationAdmission.NameBlocked(DestinationNamePlan.IncompleteListing),"
+     ]
+    },
+    {
+     "name": "conflictSuggestionIsNotAnAuthorizedNewName",
+     "line": 44,
+     "assertions": [
+      "assertEquals(DestinationAdmission.NameBlocked(DestinationNamePlan.Conflict(\"file (1).txt\")),"
+     ]
+    },
+    {
+     "name": "invalidNameFailsBeforeAttempt",
+     "line": 49,
+     "assertions": [
+      "assertEquals(DestinationAdmission.NameBlocked(DestinationNamePlan.Invalid(NameRejection.INVALID_CHARACTER)),"
+     ]
+    },
+    {
+     "name": "exactSizeLimitsIncludeEmptyAndRejectOversize",
+     "line": 53,
+     "assertions": [
+      "assertEquals(DestinationAdmission.ReadyForExclusiveAttempt(id, \"file.txt\", 0), evaluate(bytes = 0))",
+      "assertEquals(DestinationAdmission.ReadyForExclusiveAttempt(id, \"file.txt\", 100), evaluate(bytes = 100))",
+      "assertEquals(DestinationAdmission.Blocked(DestinationBlock.SIZE_EXCEEDS_LIMIT), evaluate(bytes = 101))"
+     ]
+    },
+    {
+     "name": "negativePayloadNeverAdmitted",
+     "line": 58,
+     "assertions": []
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt",
+   "blob": "6796ff4445b1d565142bc4cb93d688500dd0121b",
+   "methods": [
+    {
+     "name": "emptyIsComplete",
+     "line": 12,
+     "assertions": [
+      "assertEquals(DirectoryResult.Entries(emptyList(), true), DirectoryListing.collect(emptySequence()))"
+     ]
+    },
+    {
+     "name": "equalDisplayNamesKeepDistinctIdentities",
+     "line": 15,
+     "assertions": [
+      "assertEquals(listOf(\"a\", \"b\"), result.entries.map { it.documentId })",
+      "assertTrue(result.complete)"
+     ]
+    },
+    {
+     "name": "duplicateIdentityFailsClosed",
+     "line": 20,
+     "assertions": [
+      "assertEquals(DirectoryResult.Failure(ListingFailure.INVALID_PROVIDER_DATA),"
+     ]
+    },
+    {
+     "name": "limitUsesOneExtraRowAndReportsPartial",
+     "line": 24,
+     "assertions": [
+      "assertEquals(2, result.entries.size)",
+      "assertEquals(3, reads)",
+      "assertFalse(result.complete)"
+     ]
+    },
+    {
+     "name": "exactlyAtLimitIsComplete",
+     "line": 32,
+     "assertions": [
+      "assertEquals(DirectoryResult.Entries(listOf(entry(\"a\")), true),"
+     ]
+    },
+    {
+     "name": "cancelledBeforeRead",
+     "line": 36,
+     "assertions": [
+      "assertEquals(DirectoryResult.Failure(ListingFailure.CANCELLED),"
+     ]
+    },
+    {
+     "name": "cancellationDuringEmptyLookaheadDoesNotReportComplete",
+     "line": 41,
+     "assertions": [
+      "assertEquals(DirectoryResult.Failure(ListingFailure.CANCELLED),"
+     ]
+    },
+    {
+     "name": "unknownMetadataIsNotFabricated",
+     "line": 47,
+     "assertions": [
+      "assertEquals(null, row.sizeBytes)",
+      "assertEquals(null, row.modifiedMillis)",
+      "assertFalse(row.isDirectory)"
+     ]
+    },
+    {
+     "name": "rejectsBlankIdentity",
+     "line": 53,
+     "assertions": []
+    },
+    {
+     "name": "rejectsUnboundedLimit",
+     "line": 55,
+     "assertions": []
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+   "blob": "7bd88a784b1950cb97c5e498089896f4cab619f0",
+   "methods": [
+    {
+     "name": "observedBytesRatherThanDeclaredMetadataDetermineResult",
+     "line": 10,
+     "assertions": [
+      "assertEquals(DocumentComparison.Result(0,0,true),compare(byteArrayOf(),byteArrayOf()))",
+      "assertEquals(DocumentComparison.Result(65537,65537,true),compare(a,a.copyOf()))",
+      "assertEquals(DocumentComparison.Result(65537,65537,false),compare(a,b))"
+     ]
+    },
+    {
+     "name": "boundedReadAndCancellationNeverReturnPartialComparison",
+     "line": 21,
+     "assertions": [
+      "try { block(); fail(\"Unexpected comparison\") } catch (_: IOException) { }",
+      "assertTrue(closed)",
+      "assertFalse(secondOpened)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DraftExportTest.kt",
+   "blob": "bd1d3d441b8310fa90c9d75aad14d84da1204a19",
+   "methods": [
+    {
+     "name": "exactBytesWithBomAndMixedLineEndings",
+     "line": 19,
+     "assertions": [
+      "assertArrayEquals((\"\\uFEFF\"+text).toByteArray(),payload.open().use { it.readBytes() })",
+      "assertEquals((\"\\uFEFF\"+text).toByteArray().size.toLong(),payload.bytes)",
+      "assertEquals(\"opaque\",payload.sourceId)"
+     ]
+    },
+    {
+     "name": "repeatedReadsAreIndependentAndEmptySupported",
+     "line": 28,
+     "assertions": [
+      "assertEquals(0L,p.bytes)",
+      "repeat(2) { assertEquals(-1,p.open().use { it.read() }) }"
+     ]
+    },
+    {
+     "name": "sourceNameAliasesRejected",
+     "line": 33,
+     "assertions": []
+    },
+    {
+     "name": "suggestedNameAlwaysPortableAndDistinct",
+     "line": 38,
+     "assertions": [
+      "assertTrue(DraftExport.validName(DraftExport.suggestedName(name),name))"
+     ]
+    },
+    {
+     "name": "sourceMustBeExactObservedSupportedType",
+     "line": 43,
+     "assertions": []
+    },
+    {
+     "name": "invalidDraftCannotCreateExportPayload",
+     "line": 48,
+     "assertions": []
+    },
+    {
+     "name": "verifiedPrivateStagingUsesEditedBytesNotOriginal",
+     "line": 53,
+     "assertions": [
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(receipt.operationId)?.progress?.phase)",
+      "assertArrayEquals(\"\\uFEFFnew\\r\\n\".toByteArray(),Files.readAllBytes(root.resolve(receipt.operationId.toString()+\".stage\")))"
+     ]
+    },
+    {
+     "name": "stageCancellationDoesNotPublish",
+     "line": 61,
+     "assertions": [
+      "assertFalse(stager.checkpoint(id)?.progress?.phase == CopyPhase.COMMITTED)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+   "blob": "77669669f54722d3b7553589dcb6bcbf979a3319",
+   "methods": [
+    {
+     "name": "sameSizeSameBytesMatchButDifferentBytesDoNot",
+     "line": 19,
+     "assertions": [
+      "assertEquals(listOf(a,b),p.groups.single().entries)",
+      "assertSame(a,p.groups.single().entries.first())",
+      "assertEquals(3,p.hashed)"
+     ]
+    },
+    {
+     "name": "uniqueSizeAndExcludedRowsAreNeverOpened",
+     "line": 29,
+     "assertions": [
+      "assertEquals(2,p.uniqueSize)",
+      "assertEquals(4,p.excluded)",
+      "assertEquals(0L,p.reservedBytes)"
+     ]
+    },
+    {
+     "name": "partialListingAndEmptyFiles",
+     "line": 37,
+     "assertions": [
+      "assertFalse(p.listingComplete)",
+      "assertEquals(0L,p.groups.single().bytes)",
+      "assertEquals(2L,p.reservedBytes)"
+     ]
+    },
+    {
+     "name": "duplicateIdentityAndOversizedListingFailBeforeRead",
+     "line": 44,
+     "assertions": []
+    },
+    {
+     "name": "failuresCannotBecomeMatchesAndStillConsumeBudget",
+     "line": 49,
+     "assertions": [
+      "assertEquals(2,p.failed)",
+      "assertEquals(2,p.hashed)",
+      "assertEquals(16L,p.reservedBytes)"
+     ]
+    },
+    {
+     "name": "wholeSizeGroupSkippedWhenOverBudget",
+     "line": 62,
+     "assertions": [
+      "assertEquals(4,p.budgetSkipped)",
+      "assertEquals(0L,p.reservedBytes)",
+      "assertTrue(p.groups.isEmpty())"
+     ]
+    },
+    {
+     "name": "smallerGroupsFirstAndBudgetDoesNotResetAfterFailure",
+     "line": 68,
+     "assertions": [
+      "assertEquals(listOf(\"small1\",\"small2\",\"large1\",\"large2\"),calls)",
+      "assertEquals(4,p.failed)",
+      "assertEquals(2*DuplicateScan.MAX_FILE_BYTES+6,p.reservedBytes)"
+     ]
+    },
+    {
+     "name": "failedReadsStillPreventLaterGroupFromExceedingBudget",
+     "line": 79,
+     "assertions": [
+      "assertEquals(listOf(\"small0\",\"small1\"),calls)",
+      "assertEquals(2,p.failed)",
+      "assertEquals(3,p.budgetSkipped)"
+     ]
+    },
+    {
+     "name": "cancellationDiscardsPartialReport",
+     "line": 93,
+     "assertions": []
+    },
+    {
+     "name": "exactHashRejectsShortLongAndInvalidProgress",
+     "line": 100,
+     "assertions": []
+    },
+    {
+     "name": "exactHashMatchesKnownShaAndClosesStream",
+     "line": 112,
+     "assertions": [
+      "assertEquals(\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\",evidence.sha256)",
+      "assertTrue(closed)"
+     ]
+    },
+    {
+     "name": "mismatchedReaderEvidenceNeverAdmitted",
+     "line": 122,
+     "assertions": [
+      "assertEquals(2,p.failed)",
+      "assertTrue(p.groups.isEmpty())"
+     ]
+    },
+    {
+     "name": "all512RowsReuseOneBufferAndAccountExactly",
+     "line": 127,
+     "assertions": [
+      "if(first == null) first = buffer else assertSame(first,buffer)",
+      "assertEquals(512,p.hashed)",
+      "assertEquals(512,p.groups.single().entries.size)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt",
+   "blob": "8184f80444460c01f52eceec40d2e3f6a5c9a675",
+   "methods": [
+    {
+     "name": "observedFilePropertiesPreserveExactSizeAndTime",
+     "line": 14,
+     "assertions": [
+      "assertEquals(EntryProperties(\"report.txt\", EntryKind.FILE, \"text/plain\", 123, 42),"
+     ]
+    },
+    {
+     "name": "unobservedOrEqualButForeignSnapshotRejected",
+     "line": 20,
+     "assertions": [
+      "assertNull(EntryProperties.from(e, list(e.copy())))",
+      "assertNull(EntryProperties.from(e, list(row(\"b\"))))"
+     ]
+    },
+    {
+     "name": "sanitizesDisplayFieldsWithoutExposingIdentity",
+     "line": 26,
+     "assertions": [
+      "assertEquals(\"a\\ufffdb\\ufffdc\", p.name)",
+      "assertEquals(\"text/\\ufffdplain\", p.mime)",
+      "assertEquals(EntryKind.UNKNOWN, p.kind)"
+     ]
+    },
+    {
+     "name": "foldersAndUnknownTypesDoNotClaimFileSize",
+     "line": 36,
+     "assertions": [
+      "assertEquals(EntryKind.FOLDER, EntryProperties.from(folder, list(folder))!!.kind)",
+      "assertNull(EntryProperties.from(folder, list(folder))!!.bytes)",
+      "assertNull(EntryProperties.from(folder, list(folder))!!.modifiedMillis)"
+     ]
+    },
+    {
+     "name": "zeroByteFileNotConfusedWithUnknownSize",
+     "line": 46,
+     "assertions": [
+      "assertEquals(0L, EntryProperties.from(e, list(e))!!.bytes)",
+      "assertNull(EntryProperties.from(other, list(other))!!.bytes)"
+     ]
+    },
+    {
+     "name": "summarySeparatesUnknownsAndExcludesFolders",
+     "line": 53,
+     "assertions": [
+      "assertEquals(FolderSummary(1, 3, 1, 1, BigInteger.valueOf(4), true), summary)"
+     ]
+    },
+    {
+     "name": "partialListingNeverClaimsCompleteSummary",
+     "line": 59,
+     "assertions": [
+      "assertEquals(FolderSummary(0, 1, 0, 0, BigInteger.valueOf(7), false),"
+     ]
+    },
+    {
+     "name": "sumBeyondLongRemainsExact",
+     "line": 64,
+     "assertions": [
+      "assertEquals(BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE),",
+      "assertEquals(BigInteger.valueOf(Long.MAX_VALUE), FolderSummary.from(list(row(\"a\", size = Long.MAX_VALUE),"
+     ]
+    },
+    {
+     "name": "emptyListingIsZeroLoadedMetadata",
+     "line": 71,
+     "assertions": [
+      "assertEquals(FolderSummary(0, 0, 0, 0, BigInteger.ZERO, true), FolderSummary.from(list()))"
+     ]
+    },
+    {
+     "name": "rejectsOversizedSummary",
+     "line": 75,
+     "assertions": []
+    },
+    {
+     "name": "invalidMimeIsUnknownAcrossPropertiesFolderAndAnalysis",
+     "line": 80,
+     "assertions": [
+      "assertEquals(EntryKind.UNKNOWN,p.kind)",
+      "assertNull(p.bytes)",
+      "assertEquals(FolderSummary(1,1,3,0,BigInteger.valueOf(7),false),summary)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/EntryViewTest.kt",
+   "blob": "756199b8dc8ed620e4358c6c55ba3bca30f0aa7e",
+   "methods": [
+    {
+     "name": "foldersFirstInBothNameOrders",
+     "line": 13,
+     "assertions": [
+      "assertEquals(listOf(\"a\",\"b\",\"f\"), view(rows).map { it.documentId })",
+      "assertEquals(listOf(\"b\",\"a\",\"f\"), view(rows, order=EntryOrder.NAME_DESC).map { it.documentId })"
+     ]
+    },
+    {
+     "name": "searchIsCaseInsensitiveAndLiteral",
+     "line": 18,
+     "assertions": [
+      "assertEquals(listOf(\"1\"), view(rows, \"REPORT [1]\").map { it.documentId })"
+     ]
+    },
+    {
+     "name": "turkishDottedCase",
+     "line": 22,
+     "assertions": [
+      "assertEquals(1, view(listOf(e(\"a\",\"İstanbul\")), \"istanbul\", locale=Locale.forLanguageTag(\"tr\")).size)"
+     ]
+    },
+    {
+     "name": "sizeSortDoesNotTreatUnknownAsZero",
+     "line": 25,
+     "assertions": [
+      "assertEquals(listOf(\"m\",\"z\",\"u\"), view(rows, order=EntryOrder.SIZE_DESC).map { it.documentId })"
+     ]
+    },
+    {
+     "name": "dateSortUnknownLast",
+     "line": 29,
+     "assertions": [
+      "assertEquals(listOf(\"n\",\"o\",\"u\"), view(rows, order=EntryOrder.MODIFIED_DESC).map { it.documentId })"
+     ]
+    },
+    {
+     "name": "identicalNamesPreserveDistinctOriginalEntries",
+     "line": 33,
+     "assertions": [
+      "assertSame(a,result[0]); assertSame(b,result[1])",
+      "assertEquals(listOf(b,a),rows)"
+     ]
+    },
+    {
+     "name": "noMatchReturnsEmpty",
+     "line": 40,
+     "assertions": [
+      "assertTrue(view(listOf(e(\"a\",\"abc\")), \"xyz\").isEmpty())"
+     ]
+    },
+    {
+     "name": "displayedControlReplacementIsSearchable",
+     "line": 43,
+     "assertions": [
+      "assertSame(original,view(listOf(original),\"a\\ufffdb\").single())"
+     ]
+    },
+    {
+     "name": "oversizedListingRejected",
+     "line": 47,
+     "assertions": []
+    },
+    {
+     "name": "typeFilterUsesDeclaredMimeAndCombinesWithSearchAndOrdering",
+     "line": 50,
+     "assertions": [
+      "assertEquals(listOf(folder),select(EntryFilter.FOLDERS))",
+      "assertEquals(listOf(image),select(EntryFilter.IMAGE,\"PHOTO\"))",
+      "assertEquals(listOf(video),select(EntryFilter.VIDEO))"
+     ]
+    },
+    {
+     "name": "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache",
+     "line": 73,
+     "assertions": [
+      "assertEquals(listOf(image,image2,same),first)",
+      "assertSame(image,first.first())",
+      "assertEquals(listOf(image,image2,same),"
+     ]
+    },
+    {
+     "name": "ascendingMetadataSortKeepsUnknownLastAndFoldersFirst",
+     "line": 104,
+     "assertions": [
+      "assertEquals(expected,view(rows,order=order))",
+      "assertEquals(expected,prepared.select(\"\",order))",
+      "assertEquals(listOf(zero,tie),prepared.select(\"file\",order,EntryFilter.FILES))"
+     ]
+    },
+    {
+     "name": "allocationFreeMimeGrammarMatchesPreviousPolicyExactly",
+     "line": 120,
+     "assertions": [
+      "fun check(mime: String) {",
+      "assertEquals(expected,ExportPolicy.validMime(mime))",
+      "check(\"a${c}/b\")"
+     ]
+    },
+    {
+     "name": "metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates",
+     "line": 146,
+     "assertions": [
+      "assertEquals(listOf(a,b,zero,known,invalid,unknown),view(rows,order=EntryOrder.SIZE_ASC))",
+      "assertEquals(listOf(a,b,known,zero,invalid,unknown),view(rows,order=EntryOrder.SIZE_DESC))",
+      "assertEquals(listOf(b,a,known,invalid,unknown,zero),view(rows,order=order))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExplorerCopyUxTest.kt",
+   "blob": "5a8285a2fba9369bc5cf1bf3ba5c18dccc7eaa30",
+   "methods": [
+    {
+     "name": "onlyOneVisibleSelectedObjectIsReturned",
+     "line": 10,
+     "assertions": [
+      "assertNull(s.singleVisible(l.entries,l))",
+      "assertSame(a,s.singleVisible(l.entries,l))",
+      "assertNull(s.singleVisible(l.entries,l))"
+     ]
+    },
+    {
+     "name": "hiddenStaleClonedOrDuplicateItemsCannotBecomeCopySource",
+     "line": 23,
+     "assertions": [
+      "assertNull(s.singleVisible(bad,l))",
+      "assertNull(s.singleVisible(l.entries,l.copy()))",
+      "assertSame(a,s.singleVisible(l.entries,l))"
+     ]
+    },
+    {
+     "name": "endOrRebindInvalidatesSingleSelection",
+     "line": 37,
+     "assertions": [
+      "assertNull(s.singleVisible(l.entries,l))",
+      "assertNull(s.singleVisible(l.entries,l))",
+      "assertNull(s.singleVisible(fresh.entries,fresh))"
+     ]
+    },
+    {
+     "name": "selectedFolderAndOversizedFileStillNotEligibleForExport",
+     "line": 53,
+     "assertions": [
+      "assertSame(entry,s.singleVisible(l.entries,l))",
+      "assertFalse(ExportPolicy.eligible(entry,l))"
+     ]
+    },
+    {
+     "name": "exactObservedPeerCanOnlySuggestLocation",
+     "line": 66,
+     "assertions": [
+      "assertSame(tab,peerPickerHint(1,PanePair(1,2),tab,o))",
+      "assertSame(tab,peerPickerHint(1,PanePair(2,1),tab,o))"
+     ]
+    },
+    {
+     "name": "wrongPairAndActiveTabNeverSuggestLocation",
+     "line": 73,
+     "assertions": [
+      "assertNull(peerPickerHint(2,PanePair(1,2),tab,o))",
+      "assertNull(peerPickerHint(3,PanePair(1,2),tab,o))",
+      "assertNull(peerPickerHint(1,null,tab,o))"
+     ]
+    },
+    {
+     "name": "changedOrClosedPeerCannotSuggestLocation",
+     "line": 82,
+     "assertions": [
+      "assertNull(peerPickerHint(1,PanePair(1,2),tab.copy(),o))",
+      "assertNull(peerPickerHint(1,PanePair(1,2),tab.copy(filter=\"new\"),o))",
+      "assertNull(peerPickerHint(1,PanePair(1,2),null,o))"
+     ]
+    },
+    {
+     "name": "failedPeerReadCannotSuggestLocation",
+     "line": 91,
+     "assertions": [
+      "assertNull(peerPickerHint(1,PanePair(1,2),tab,PaneObservation(tab,DirectoryResult.Failure(failure))))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExplorerNavigationOrderTest.kt",
+   "blob": "efdc1d98e440b9485ca04933e4322ee0ff6400be",
+   "methods": [
+    {
+     "name": "naturalNumbersAscendingAndDescending",
+     "line": 14,
+     "assertions": [
+      "assertEquals(listOf(\"1\",\"2\",\"10\"),sort(rows))",
+      "assertEquals(listOf(\"10\",\"2\",\"1\"),sort(rows,EntryOrder.NAME_DESC))"
+     ]
+    },
+    {
+     "name": "hugeDigitRunsAndLeadingZeros",
+     "line": 20,
+     "assertions": [
+      "assertEquals(listOf(\"zero\",\"zeros\",\"two\",\"padded\",\"large\",\"huge\"),sort(rows))"
+     ]
+    },
+    {
+     "name": "multipleNumericRunsAndPrefix",
+     "line": 26,
+     "assertions": [
+      "assertEquals(listOf(\"d\",\"b\",\"a\",\"c\"),sort(rows))"
+     ]
+    },
+    {
+     "name": "foldersFirstAndUnknownSizeTieUsesNaturalOrder",
+     "line": 31,
+     "assertions": [
+      "assertEquals(listOf(\"a\",\"b\",\"f\"),sort(rows,EntryOrder.SIZE_DESC))",
+      "assertEquals(listOf(\"b\",\"a\",\"f\"),sort(rows,EntryOrder.NAME_DESC))"
+     ]
+    },
+    {
+     "name": "equalSanitizedLabelsTieByOpaqueIdentity",
+     "line": 37,
+     "assertions": [
+      "assertEquals(listOf(\"a\",\"b\"),sort(rows))",
+      "assertSame(rows[1],EntryView.select(rows,\"\",EntryOrder.NAME_ASC,Locale.ENGLISH).first())"
+     ]
+    },
+    {
+     "name": "localizedTextCollationPreserved",
+     "line": 43,
+     "assertions": [
+      "assertEquals(collator.compare(a,b).compareTo(0),order.compare(order.key(a),order.key(b)).compareTo(0))"
+     ]
+    },
+    {
+     "name": "comparatorTransitivityMixedTokens",
+     "line": 51,
+     "assertions": [
+      "assertEquals(order.compare(a,b).compareTo(0),-order.compare(b,a).compareTo(0))",
+      "assertTrue(order.compare(a,c)<=0)"
+     ]
+    },
+    {
+     "name": "longAlternatingRunsStayOrderedAtFullListingBound",
+     "line": 62,
+     "assertions": [
+      "assertEquals((511 downTo 0).map { it.toString() },sort(rows))",
+      "assertEquals((0..511).map { it.toString() },sort(rows,EntryOrder.NAME_DESC))"
+     ]
+    },
+    {
+     "name": "ancestorJumpsRetainOpaqueIdsAndParent",
+     "line": 69,
+     "assertions": [
+      "assertEquals(listOf(\"same\",\"same\",\"third\"),path.labels())",
+      "assertEquals(\"opaque:b\",path.ancestor(2)?.currentId)",
+      "assertEquals(\"opaque/a\",path.ancestor(2)?.parentId)"
+     ]
+    },
+    {
+     "name": "outOfRangeAncestorRejected",
+     "line": 83,
+     "assertions": [
+      "assertNull(root.ancestor(-1))",
+      "assertNull(root.ancestor(1))",
+      "assertSame(root,root.ancestor(0))"
+     ]
+    },
+    {
+     "name": "allDepthsAtMaximumTrail",
+     "line": 90,
+     "assertions": [
+      "assertEquals(depth,prefix.depth)",
+      "assertEquals(if (depth==0) null else \"id${depth-1}\",prefix.currentId)",
+      "assertEquals(if (depth<2) null else \"id${depth-2}\",prefix.parentId)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExplorerPanesTest.kt",
+   "blob": "4acd21ae001069296c74bdd90910adabbb3c2f62",
+   "methods": [
+    {
+     "name": "disabledDoesNotAllocatePair",
+     "line": 8,
+     "assertions": [
+      "assertNull(p.reconcile(1,ids))",
+      "assertFalse(p.enabled)"
+     ]
+    },
+    {
+     "name": "requiresTwoDistinctLiveTabs",
+     "line": 13,
+     "assertions": [
+      "assertFalse(p.setEnabled(true,1,invalid))",
+      "assertFalse(p.enabled)"
+     ]
+    },
+    {
+     "name": "activatesTwoExistingTabsAndStableSlots",
+     "line": 20,
+     "assertions": [
+      "assertTrue(p.setEnabled(true,2,ids))",
+      "assertEquals(PanePair(2,1),pair)",
+      "assertEquals(pair,p.reconcile(1,ids))"
+     ]
+    },
+    {
+     "name": "thirdTabReplacesOnlyPreviouslyActiveSlot",
+     "line": 30,
+     "assertions": [
+      "assertEquals(PanePair(1,3),p.reconcile(3,ids))",
+      "assertEquals(PanePair(2,3),p.reconcile(2,ids))"
+     ]
+    },
+    {
+     "name": "closedPeerReplacedByLiveTab",
+     "line": 38,
+     "assertions": [
+      "assertEquals(PanePair(1,3),p.reconcile(1,listOf(1L,3L)))"
+     ]
+    },
+    {
+     "name": "closeActiveUsesRemainingTabAndMaintainsSlot",
+     "line": 43,
+     "assertions": [
+      "assertEquals(PanePair(3,2),p.reconcile(2,listOf(2L,3L)))"
+     ]
+    },
+    {
+     "name": "collapseAtOneTabDoesNotAutomaticallyReopen",
+     "line": 48,
+     "assertions": [
+      "assertNull(p.reconcile(1,listOf(1L)))",
+      "assertFalse(p.enabled)",
+      "assertNull(p.reconcile(1,ids))"
+     ]
+    },
+    {
+     "name": "disableResetsOldPair",
+     "line": 55,
+     "assertions": [
+      "assertFalse(p.setEnabled(false,1,ids))",
+      "assertTrue(p.setEnabled(true,3,ids))",
+      "assertEquals(PanePair(3,1),p.reconcile(3,ids))"
+     ]
+    },
+    {
+     "name": "observationRejectsChangedContextEvenWithSameRootAndId",
+     "line": 62,
+     "assertions": [
+      "assertTrue(read.matches(first))",
+      "assertFalse(read.matches(first.copy()))",
+      "assertFalse(read.matches(t.active))"
+     ]
+    },
+    {
+     "name": "responsiveBoundary",
+     "line": 75,
+     "assertions": [
+      "assertFalse(ExplorerPanes.sideBySide(0))",
+      "assertFalse(ExplorerPanes.sideBySide(599))",
+      "assertTrue(ExplorerPanes.sideBySide(600))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt",
+   "blob": "4a643794a856fb42322ea039b7742efac32e3ea6",
+   "methods": [
+    {
+     "name": "inactiveSelectionCannotAct",
+     "line": 11,
+     "assertions": [
+      "assertFalse(s.active(l))",
+      "assertFalse(s.toggle(e, l))",
+      "assertFalse(s.selectVisible(listOf(e), l))"
+     ]
+    },
+    {
+     "name": "toggleUsesExactObservedObject",
+     "line": 23,
+     "assertions": [
+      "assertTrue(s.begin(l))",
+      "assertFalse(s.toggle(e.copy(), l))",
+      "assertTrue(s.toggle(e, l))"
+     ]
+    },
+    {
+     "name": "equalButDifferentSnapshotCannotChangeSelection",
+     "line": 37,
+     "assertions": [
+      "assertFalse(s.clear(stale))",
+      "assertFalse(s.toggle(e, stale))",
+      "assertFalse(s.selectVisible(emptyList(), stale))"
+     ]
+    },
+    {
+     "name": "rebindClearsSameIdAcrossRoots",
+     "line": 51,
+     "assertions": [
+      "assertEquals(0, s.count)",
+      "assertFalse(s.toggle(a, other))",
+      "assertFalse(s.toggle(a, l))"
+     ]
+    },
+    {
+     "name": "visibleOnlySelectionOnPartialListing",
+     "line": 66,
+     "assertions": [
+      "assertTrue(s.selectVisible(listOf(a),l))",
+      "assertTrue(s.contains(a,l))",
+      "assertFalse(s.contains(b,l))"
+     ]
+    },
+    {
+     "name": "inverseRemovesHiddenSelection",
+     "line": 79,
+     "assertions": [
+      "assertTrue(s.invertVisible(listOf(a,b),l))",
+      "assertEquals(1,s.count)",
+      "assertTrue(s.contains(b,l))"
+     ]
+    },
+    {
+     "name": "invalidVisibleInputIsAtomic",
+     "line": 93,
+     "assertions": [
+      "assertFalse(s.selectVisible(bad,l))",
+      "assertFalse(s.invertVisible(bad,l))",
+      "assertTrue(s.contains(a,l))"
+     ]
+    },
+    {
+     "name": "duplicateOrOversizedSnapshotFailsClosed",
+     "line": 108,
+     "assertions": [
+      "assertFalse(s.begin(listing(a,a.copy())))",
+      "assertFalse(s.active(l))",
+      "assertEquals(0,s.count)"
+     ]
+    },
+    {
+     "name": "fullBoundSelectionAndInverse",
+     "line": 121,
+     "assertions": [
+      "assertTrue(s.begin(l))",
+      "assertTrue(s.selectVisible(l.entries,l))",
+      "assertEquals(512,s.count)"
+     ]
+    },
+    {
+     "name": "filterClearAndEndInvalidatePreviousActions",
+     "line": 131,
+     "assertions": [
+      "assertTrue(s.clear(l))",
+      "assertTrue(s.active(l))",
+      "assertEquals(0,s.count)"
+     ]
+    },
+    {
+     "name": "selectionSummaryIsExactVisibleOnlyAndNeverRecursive",
+     "line": 145,
+     "assertions": [
+      "assertNull(s.summarizeVisible(l.entries,l))",
+      "assertTrue(s.begin(l))",
+      "assertEquals(SelectionSummary(0,0,0,0,0,java.math.BigInteger.ZERO),"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+   "blob": "95f6de7c77bef7e173cd0596d04bd9539cbe1b90",
+   "methods": [
+    {
+     "name": "emptyStateAndFirstRoot",
+     "line": 7,
+     "assertions": [
+      "assertNull(tabs.active)",
+      "assertTrue(tabs.tabs.isEmpty())",
+      "assertTrue(tabs.replaceRoot(\"root\"))"
+     ]
+    },
+    {
+     "name": "separateTabContextsPreserved",
+     "line": 16,
+     "assertions": [
+      "assertEquals(\"\", tabs.active?.filter)",
+      "assertEquals(EntryOrder.NAME_ASC, tabs.active?.order)",
+      "assertEquals(EntryFilter.ALL, tabs.active?.type)"
+     ]
+    },
+    {
+     "name": "equalRootsHaveDistinctTabIdentities",
+     "line": 37,
+     "assertions": [
+      "assertNotEquals(first, tabs.active!!.id)",
+      "assertEquals(2, tabs.tabs.size)"
+     ]
+    },
+    {
+     "name": "replaceResetsContextAndRejectsOldId",
+     "line": 46,
+     "assertions": [
+      "assertTrue(tabs.replaceRoot(\"a\"))",
+      "assertFalse(tabs.switch(old))",
+      "assertEquals(\"\", tabs.active?.filter)"
+     ]
+    },
+    {
+     "name": "capacityDoesNotEvictExistingTabs",
+     "line": 59,
+     "assertions": [
+      "repeat(ExplorerTabs.MAX_TABS) { assertTrue(tabs.open(it)) }",
+      "assertFalse(tabs.canOpen)",
+      "assertFalse(tabs.open(100))"
+     ]
+    },
+    {
+     "name": "closeActiveSelectsAdjacentTab",
+     "line": 70,
+     "assertions": [
+      "assertEquals(\"c\", tabs.active?.root)",
+      "assertEquals(\"a\", tabs.active?.root)",
+      "assertNull(tabs.active)"
+     ]
+    },
+    {
+     "name": "closeInactivePreservesActiveContext",
+     "line": 83,
+     "assertions": [
+      "assertSame(active, tabs.active)"
+     ]
+    },
+    {
+     "name": "unknownIdsHaveNoEffect",
+     "line": 93,
+     "assertions": [
+      "assertFalse(tabs.switch(-1))",
+      "assertFalse(tabs.close(-1))",
+      "assertSame(active, tabs.active)"
+     ]
+    },
+    {
+     "name": "navigationResetsFilterButNotOrder",
+     "line": 102,
+     "assertions": [
+      "assertEquals(\"\", tabs.active?.filter)",
+      "assertEquals(EntryOrder.NAME_DESC, tabs.active?.order)",
+      "assertEquals(EntryFilter.ALL, tabs.active?.type)"
+     ]
+    },
+    {
+     "name": "filterBoundAndSnapshotIsolation",
+     "line": 114,
+     "assertions": [
+      "assertEquals(256, tabs.active?.filter?.length)",
+      "assertEquals(\"\", before.single().filter)"
+     ]
+    },
+    {
+     "name": "clearAndReopenNeverReuseIds",
+     "line": 123,
+     "assertions": [
+      "assertNull(tabs.active)",
+      "assertTrue(tabs.active!!.id > id)"
+     ]
+    },
+    {
+     "name": "emptyUpdatesDoNotCreateImplicitRoot",
+     "line": 133,
+     "assertions": [
+      "assertNull(tabs.active)",
+      "assertTrue(tabs.tabs.isEmpty())"
+     ]
+    },
+    {
+     "name": "clearFiltersPreservesNavigationOrderAndOtherTabs",
+     "line": 142,
+     "assertions": [
+      "assertEquals(\"\",tabs.active?.filter)",
+      "assertEquals(EntryFilter.DOCUMENT,tabs.active?.type)",
+      "assertSame(trail,tabs.active?.trail)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt",
+   "blob": "4a24f4b0ec062000e8230fe6010d0e8363630fd3",
+   "methods": [
+    {
+     "name": "exactObservedSourceAndPortableNameRequired",
+     "line": 11,
+     "assertions": [
+      "assertTrue(eligible(e))",
+      "assertFalse(ExportPolicy.eligible(e.copy(), DirectoryResult.Entries(listOf(e), true)))",
+      "assertFalse(eligible(entry(name = \"../file\")))"
+     ]
+    },
+    {
+     "name": "concreteMimeRequired",
+     "line": 17,
+     "assertions": [
+      "assertFalse(eligible(entry(mime = mime)))",
+      "assertTrue(eligible(entry(mime = \"application/octet-stream\")))"
+     ]
+    },
+    {
+     "name": "sizeCeilingAndUnknownSize",
+     "line": 23,
+     "assertions": [
+      "assertTrue(eligible(entry(bytes = 0)))",
+      "assertTrue(eligible(entry(bytes = null)))",
+      "assertTrue(eligible(entry(bytes = ExportPolicy.MAX_BYTES)))"
+     ]
+    },
+    {
+     "name": "unsolicitedAndDuplicateResultsIgnored",
+     "line": 29,
+     "assertions": [
+      "assertFalse(session.receive(\"target\"))",
+      "assertNull(session.take())",
+      "assertTrue(session.begin(\"source\"))"
+     ]
+    },
+    {
+     "name": "secondPickerCannotReplacePendingOrReadySession",
+     "line": 39,
+     "assertions": [
+      "assertTrue(session.begin(\"first\"))",
+      "assertFalse(session.begin(\"second\"))",
+      "assertTrue(session.receive(\"target\"))"
+     ]
+    },
+    {
+     "name": "cancellationConsumesPendingWithoutTarget",
+     "line": 49,
+     "assertions": [
+      "assertTrue(session.receive(null))",
+      "assertFalse(session.busy)",
+      "assertNull(session.take())"
+     ]
+    },
+    {
+     "name": "destructionInvalidatesPendingAndReady",
+     "line": 57,
+     "assertions": [
+      "assertFalse(session.receive(\"late\"))",
+      "assertNull(session.take())"
+     ]
+    },
+    {
+     "name": "resultCanWaitForResumeWithoutSecondConsumption",
+     "line": 67,
+     "assertions": [
+      "assertTrue(session.busy)",
+      "assertEquals(\"source\" to \"target\", session.take())",
+      "assertNull(session.take())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt",
+   "blob": "2147eafeb617574194441ebce304d0152c9a948e",
+   "methods": [
+    {
+     "name": "knownDocumentMediaAndOfficeTypesAccepted",
+     "line": 12,
+     "assertions": [
+      "assertTrue(eligible(entry(mime)))"
+     ]
+    },
+    {
+     "name": "noUnknownWildcardOrGenericBinaryGrant",
+     "line": 19,
+     "assertions": [
+      "assertFalse(eligible(entry(mime)))"
+     ]
+    },
+    {
+     "name": "executableAndActiveWebMimeNotAdmitted",
+     "line": 25,
+     "assertions": [
+      "assertFalse(eligible(entry(mime)))"
+     ]
+    },
+    {
+     "name": "folderAndArchivesNotAdmitted",
+     "line": 32,
+     "assertions": [
+      "assertFalse(eligible(entry(mime)))"
+     ]
+    },
+    {
+     "name": "filenameDoesNotDetermineMimeOrAuthority",
+     "line": 38,
+     "assertions": [
+      "assertFalse(eligible(entry(null, \"photo.jpg\")))",
+      "assertFalse(eligible(entry(\"application/octet-stream\", \"report.pdf\")))",
+      "assertTrue(eligible(entry(\"application/pdf\", \"opaque-name\")))"
+     ]
+    },
+    {
+     "name": "staleEqualButForeignObjectRejected",
+     "line": 44,
+     "assertions": [
+      "assertFalse(ExternalViewPolicy.eligible(e.copy(), DirectoryResult.Entries(listOf(e), true)))"
+     ]
+    },
+    {
+     "name": "partialSnapshotAllowsOnlyActualObservedEntry",
+     "line": 49,
+     "assertions": [
+      "assertTrue(ExternalViewPolicy.eligible(e, snapshot))",
+      "assertFalse(ExternalViewPolicy.eligible(e.copy(documentId = \"other\"), snapshot))"
+     ]
+    },
+    {
+     "name": "noncanonicalMimeIsNotSilentlyExpanded",
+     "line": 56,
+     "assertions": [
+      "assertFalse(eligible(entry(mime)))"
+     ]
+    }
+   ]
   }
  ]
 }
