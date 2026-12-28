@@ -589,3 +589,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault publisher signature observation](quality/VAULT-PUBLISHER-52230953851.json)
 - [Residual publisher signature observation](quality/VAULT-PUBLISHER-52231489453.json)
 - [Vault alternative dependency route](project/VAULT-DEPENDENCY-ALTERNATIVES.md)
+- [Foundation 655 test evidence](quality/VAULT-BUILD-52232168977.json)
+- [Vault inventory Tink regression evidence](quality/VAULT-INVENTORY-INTEGRATION-52232168899.json)

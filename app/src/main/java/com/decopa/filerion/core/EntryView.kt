@@ -31,10 +31,43 @@ object EntryView {
     fun select(entries: List<DirectoryEntry>, query: String, order: EntryOrder,
                locale: Locale = Locale.getDefault(), type: EntryFilter = EntryFilter.ALL): List<DirectoryEntry> {
         require(entries.size <= DirectoryListing.MAX_ENTRIES)
+        return ordered(filtered(entries,query,locale,type),order,locale)
+    }
+
+    /** Main-thread, render-scoped snapshot. Retains only bounded entry
+     * references and one sorted order, not a query history or name keys.
+     * Replaced along with the listing/render; never a provider locator. */
+    internal class Prepared(entries: List<DirectoryEntry>, private val locale: Locale = Locale.getDefault()) {
+        private val rows: List<DirectoryEntry>
+        private var lastOrder: EntryOrder? = null
+        private var sorted: List<DirectoryEntry> = emptyList()
+
+        init {
+            require(entries.size <= DirectoryListing.MAX_ENTRIES)
+            rows = entries.toList()
+        }
+
+        fun select(query: String, order: EntryOrder, type: EntryFilter = EntryFilter.ALL): List<DirectoryEntry> {
+            if (lastOrder != order) {
+                sorted = ordered(rows,order,locale)
+                lastOrder = order
+            }
+            // Return a separate list even for an empty query: callers cannot
+            // mutate the retained sorted list through the returned reference.
+            return filtered(sorted,query,locale,type)
+        }
+    }
+
+    private fun filtered(entries: List<DirectoryEntry>, query: String, locale: Locale,
+                         type: EntryFilter): List<DirectoryEntry> {
         val needle = query.take(256).trim().lowercase(locale)
-        val visible = entries.filter {
+        return entries.filter {
             type.matches(it) && (needle.isEmpty() || DisplayLabel.safe(it.displayName).lowercase(locale).contains(needle))
         }
+    }
+
+    private fun ordered(visible: List<DirectoryEntry>, order: EntryOrder,
+                        locale: Locale): List<DirectoryEntry> {
         val natural = NaturalNameOrder(locale)
         val keys = java.util.IdentityHashMap<DirectoryEntry, String>(visible.size)
         for (entry in visible) keys[entry] = natural.key(DisplayLabel.safe(entry.displayName))

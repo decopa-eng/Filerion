@@ -69,4 +69,35 @@ class EntryViewTest {
         assertSame(image,select(EntryFilter.IMAGE).single())
         assertEquals(rows.size,select(EntryFilter.ALL).size)
     }
+
+    @Test fun preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache() {
+        val folder=e("folder","İstanbul 10",true)
+        val image=DirectoryEntry("a","İstanbul 2","image/jpeg",10,1)
+        val image2=DirectoryEntry("b","İstanbul 10","image/jpeg",20,2)
+        val same=DirectoryEntry("c","İstanbul 10","image/jpeg",20,2)
+        val unknown=DirectoryEntry("d","İstanbul 01",null,null,null)
+        val rows=mutableListOf(same,image2,unknown,folder,image)
+        val original=rows.toList()
+        val locale=Locale.forLanguageTag("tr")
+        val prepared=EntryView.Prepared(rows,locale)
+        rows.clear()
+        val first=prepared.select("istanbul",EntryOrder.NAME_ASC,EntryFilter.IMAGE)
+        assertEquals(listOf(image,image2,same),first)
+        assertSame(image,first.first())
+        (first as MutableList<DirectoryEntry>).clear()
+        assertEquals(listOf(image,image2,same),
+            prepared.select("istanbul",EntryOrder.NAME_ASC,EntryFilter.IMAGE))
+        for (order in EntryOrder.entries) {
+            for (query in listOf("","istanbul","10","absent")) {
+                for (type in listOf(EntryFilter.ALL,EntryFilter.IMAGE,EntryFilter.UNKNOWN)) {
+                    val expected=EntryView.select(original,query,order,locale,type)
+                    val actual=prepared.select(query,order,type)
+                    assertEquals(expected.size,actual.size)
+                    expected.zip(actual).forEach { (a,b) -> assertSame(a,b) }
+                }
+            }
+        }
+        assertEquals(listOf(folder,image,image2,same,unknown).toSet(),
+            prepared.select("",EntryOrder.NAME_ASC).toSet())
+    }
 }

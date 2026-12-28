@@ -1649,9 +1649,10 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            val preparedEntries = EntryView.Prepared(listing.entries)
             fun updateVisible() {
-                if (result !== listing) return
-                val visible = EntryView.select(listing.entries, filter, order, type = type)
+                if (result !== listing || renderIdentity !== identity) return
+                val visible = preparedEntries.select(filter, order, type)
                 entryAdapter.replace(visible)
                 if (selecting) refreshSelection()
                 statusView.text = if (recoveryLoading) {
