@@ -10,8 +10,11 @@ internal object FileChecksum {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         listing.entries.size <= DirectoryListing.MAX_ENTRIES &&
             listing.entries.count { it.documentId == entry.documentId } == 1 &&
-            listing.entries.any { it === entry } &&
-            !entry.isDirectory && entry.mimeType?.let(ExportPolicy::validMime) == true &&
+            listing.entries.any { it === entry } && metadataEligible(entry)
+
+    /** Shared metadata predicate; callers still need exact unique row admission. */
+    internal fun metadataEligible(entry: DirectoryEntry): Boolean =
+        !entry.isDirectory && entry.mimeType?.let(ExportPolicy::validMime) == true &&
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 
     fun read(entry: DirectoryEntry, listing: DirectoryResult.Entries,

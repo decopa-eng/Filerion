@@ -128,6 +128,29 @@ class SplitMergeTest {
             DirectoryEntry("c","renamed-c","application/octet-stream",1,null))
         val listing = DirectoryResult.Entries(listOf(manifestEntry)+entries,true)
         val contents = mapOf("a" to byteArrayOf(1,2,3),"b" to byteArrayOf(4,5,6),"c" to byteArrayOf(7))
+        fun candidates(scope: DirectoryResult.Entries = listing, selected: DirectoryEntry = manifestEntry) =
+            SplitManifestImport.candidateRows(selected,scope,manifest)
+        check(candidates().zip(entries).all { (a,b) -> a === b } && candidates().size == entries.size)
+        val wrongSize = DirectoryEntry("wrong","wrong.bin","application/octet-stream",2,null)
+        val folder = DirectoryEntry("folder","folder","vnd.android.document/directory",null,null)
+        val unknownType = DirectoryEntry("unknown","unknown",null,null,null)
+        val enriched = listing.copy(entries=listing.entries+listOf(wrongSize,folder,unknownType))
+        check(candidates(enriched) == entries)
+        val ambiguous = enriched.copy(entries=enriched.entries+listOf(entries[0].copy(),entries[0].copy()))
+        check(candidates(ambiguous) == entries.drop(1))
+        check(!SplitManifestImport.setEligible(manifestEntry,entries,ambiguous,manifest))
+        check(candidates(listing.copy(entries=listing.entries+manifestEntry.copy())).isEmpty())
+        check(candidates(selected=manifestEntry.copy()).isEmpty())
+        check(candidates(listing.copy(complete=false)).isEmpty())
+        val atCap = listing.copy(entries=listing.entries+
+            List(DirectoryListing.MAX_ENTRIES-listing.entries.size) { i ->
+                DirectoryEntry("extra-$i","extra-$i","application/octet-stream",2,null)
+            })
+        check(candidates(atCap) == entries)
+        check(SplitManifestImport.setEligible(manifestEntry,entries,atCap,manifest))
+        val overCap = atCap.copy(entries=atCap.entries+wrongSize)
+        check(candidates(overCap).isEmpty())
+        check(!SplitManifestImport.setEligible(manifestEntry,entries,overCap,manifest))
         val opened = mutableListOf<String>()
         fun verify(selected: List<DirectoryEntry> = entries, scope: DirectoryResult.Entries = listing,
                    plan: SplitMerge.Manifest = manifest, payload: Map<String,ByteArray> = contents,

@@ -40,13 +40,54 @@ internal object SplitManifestImport {
         } finally { buffer.fill(0) }
     }
 
+    /** Build a bounded exact-identity index once per admission. Null means an
+     * ambiguous ID; a third occurrence must not revive it. Never resolve names. */
+    private fun uniqueRows(manifestEntry: DirectoryEntry, listing: DirectoryResult.Entries):
+            Map<String,DirectoryEntry?>? {
+        if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES ||
+            !FileChecksum.metadataEligible(manifestEntry) ||
+            !manifestEntry.displayName.endsWith(".parts",ignoreCase=true) ||
+            (manifestEntry.sizeBytes != null && manifestEntry.sizeBytes !in 1L..MAX.toLong())) return null
+        val rows = HashMap<String,DirectoryEntry?>(listing.entries.size)
+        for (entry in listing.entries) {
+            if (rows.containsKey(entry.documentId)) rows[entry.documentId] = null
+            else rows[entry.documentId] = entry
+        }
+        return rows.takeIf { it[manifestEntry.documentId] === manifestEntry }
+    }
+
+    private fun indexedPartEligible(manifestEntry: DirectoryEntry, entry: DirectoryEntry,
+                                    rows: Map<String,DirectoryEntry?>, part: SplitMerge.Part): Boolean =
+        entry.documentId != manifestEntry.documentId && rows[entry.documentId] === entry &&
+            FileChecksum.metadataEligible(entry) && part.index in 0 until SplitMerge.MAX_PARTS &&
+            part.bytes in 0L..SplitMerge.MAX_BYTES && (entry.sizeBytes == null || entry.sizeBytes == part.bytes)
+
+    /** Advisory choices only, preserving listing order; selection and worker
+     * admission must still validate the exact current row and selected index. */
+    fun candidateRows(manifestEntry: DirectoryEntry, listing: DirectoryResult.Entries,
+                      manifest: SplitMerge.Manifest): List<DirectoryEntry> {
+        val rows = uniqueRows(manifestEntry,listing) ?: return emptyList()
+        val parts = manifest.parts
+        if (parts.size !in 1..SplitMerge.MAX_PARTS ||
+            parts.any { it.index !in 0 until SplitMerge.MAX_PARTS || it.bytes !in 0L..SplitMerge.MAX_BYTES })
+            return emptyList()
+        val lengths = parts.map { it.bytes }.toSet()
+        return listing.entries.filter { entry ->
+            entry.documentId != manifestEntry.documentId && rows[entry.documentId] === entry &&
+                FileChecksum.metadataEligible(entry) && (entry.sizeBytes == null || entry.sizeBytes in lengths)
+        }
+    }
+
     /** No automatic file resolution, duplicate row reuse or incomplete mapping. */
     fun setEligible(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
                     listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest): Boolean {
         val parts = manifest.parts
-        return entries.size == parts.size && entries.size in 1..SplitMerge.MAX_PARTS &&
-            entries.map { it.documentId }.toSet().size == entries.size &&
-            parts.indices.all { partEligible(manifestEntry,entries[it],listing,parts[it]) }
+        if (entries.size != parts.size || entries.size !in 1..SplitMerge.MAX_PARTS) return false
+        val rows = uniqueRows(manifestEntry,listing) ?: return false
+        val used = HashSet<String>(entries.size)
+        return parts.indices.all {
+            used.add(entries[it].documentId) && indexedPartEligible(manifestEntry,entries[it],rows,parts[it])
+        }
     }
 
     /** Consume each row only inside its own verified scope; a late scope failure
