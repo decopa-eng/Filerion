@@ -63,11 +63,11 @@ internal object SplitManifestImport {
      * Reuse the exact admission and per-row observation contract. */
     fun stageSetObserved(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
                          listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
-                         stager: PrivateCopyStager, id: java.util.UUID,
+                         stager: PrivateCopyStager, id: java.util.UUID, sources: MergeSourceExclusion,
                          withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
                          cancelled: () -> Boolean = { false }): PrivateStageReceipt {
         val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
-        return stager.stageMergedParts(id,manifest,adapter,cancelled)
+        return stager.stageMergedParts(id,manifest,sources,adapter,cancelled)
     }
 
     private fun orderedAdapter(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,

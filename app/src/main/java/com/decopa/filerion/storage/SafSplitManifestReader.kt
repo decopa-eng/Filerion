@@ -12,6 +12,9 @@ import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.StagedCopyEvidence
+import com.decopa.filerion.core.MergeSourceExclusion
+import android.provider.DocumentsContract
+import java.io.IOException
 import java.io.ByteArrayInputStream
 import java.util.UUID
 
@@ -71,13 +74,24 @@ internal class SafSplitManifestReader(context: Context) {
             }
         },{ cancellation.isCanceled })
 
-    /** Internal-only merge adapter; external picker remains gated until the
-     * multi-source identity exclusion contract is implemented. */
+    /** Use canonical non-tree document URIs, as used by the target adapter. */
+    fun mergeSources(tree: Uri, manifestEntry: DirectoryEntry,
+                     entries: List<DirectoryEntry>): MergeSourceExclusion {
+        val authority = tree.authority ?: throw IOException("Missing source authority")
+        if (tree.scheme != "content" || !DocumentsContract.isTreeUri(tree))
+            throw IOException("Invalid merge scope")
+        return MergeSourceExclusion((listOf(manifestEntry)+entries).map {
+            MergeSourceExclusion.fingerprint(DocumentsContract.buildDocumentUri(authority,it.documentId).toString())
+        })
+    }
+
+    /** Internal-only merge adapter with durable source-set commitment. */
     fun stageImportedSet(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
                          entries: List<DirectoryEntry>, snapshot: DirectoryResult.Entries,
                          cancellation: CancellationSignal, manifest: SplitMerge.Manifest,
                          stager: PrivateCopyStager, id: UUID): PrivateStageReceipt =
-        SplitManifestImport.stageSetObserved(manifestEntry,entries,snapshot,manifest,stager,id,{ entry, consume ->
+        SplitManifestImport.stageSetObserved(manifestEntry,entries,snapshot,manifest,stager,id,
+            mergeSources(tree,manifestEntry,entries),{ entry, consume ->
             scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
                 consume(size,open,stopped)
             }

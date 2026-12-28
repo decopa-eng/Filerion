@@ -131,16 +131,18 @@ class PrivateCopyStager(private val directory: Path,
      * No external target identity or publication authority is provided. */
     @Synchronized
     internal fun stageMergedParts(id: UUID, manifest: SplitMerge.Manifest,
+                                  sources: MergeSourceExclusion,
                                   withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
                                   cancelled: () -> Boolean = { false }): PrivateStageReceipt {
         if (staging) throw IOException("A staging operation is active")
         SplitMerge.encode(manifest)
+        if (sources.count != manifest.parts.size + 1) throw IOException("Incomplete merge source binding")
         val approved = StagedCopyEvidence(manifest.bytes,manifest.sha256)
         staging = true
         try {
             return stageOwned(id,SplitMerge.MAX_BYTES,approved.bytes,cancelled,{},
                 { _ -> throw IOException("Unexpected stream adapter") },approved,
-                { output -> SplitMerge.writeVerifiedParts(manifest,withPart,output,cancelled) })
+                { output -> SplitMerge.writeVerifiedParts(manifest,withPart,output,cancelled) },sources.commitment)
         } finally { staging = false }
     }
 
@@ -148,7 +150,8 @@ class PrivateCopyStager(private val directory: Path,
                            cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
                            withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit,
                            approvedEvidence: StagedCopyEvidence?,
-                           mergeOutput: ((OutputStream) -> Unit)? = null): PrivateStageReceipt {
+                           mergeOutput: ((OutputStream) -> Unit)? = null,
+                           mergeSourcesSha256: String? = null): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
@@ -217,7 +220,7 @@ class PrivateCopyStager(private val directory: Path,
             throw failure
         }
         // If this write fails, preserve the stage and reconcile the journal later.
-        if (checkpoints.recordVerified(id, started.revision, evidence) == null) {
+        if (checkpoints.recordVerified(id, started.revision, evidence, mergeSourcesSha256) == null) {
             throw IOException("Verification checkpoint rejected")
         }
         return PrivateStageReceipt(id, evidence)
@@ -325,7 +328,8 @@ class PrivateCopyStager(private val directory: Path,
             val id = receipt.operationId
             val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
             if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
-                current.evidence != receipt.evidence) throw IOException("Publication receipt mismatch")
+                current.evidence != receipt.evidence || current.mergeSourcesSha256 != null)
+                throw IOException("Publication receipt mismatch")
             val target = publishedPath(id)
             if (!Files.notExists(target, LinkOption.NOFOLLOW_LINKS)) {
                 throw FileAlreadyExistsException(target.fileName.toString())
@@ -384,23 +388,36 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     internal fun exportNewDocumentObserved(receipt: PrivateStageReceipt, target: NewDocumentTarget,
                                            progress: (TransferProgress) -> Unit,
-                                           cancelled: () -> Boolean): NewDocumentReceipt {
+                                           cancelled: () -> Boolean): NewDocumentReceipt =
+        exportBoundDocument(receipt,target,null,progress,cancelled)
+
+    @Synchronized
+    internal fun exportMergedDocument(receipt: PrivateStageReceipt, target: NewDocumentTarget,
+                                      sources: MergeSourceExclusion, progress: (TransferProgress) -> Unit = {},
+                                      cancelled: () -> Boolean = { false }): NewDocumentReceipt =
+        exportBoundDocument(receipt,target,sources,progress,cancelled)
+
+    private fun exportBoundDocument(receipt: PrivateStageReceipt, target: NewDocumentTarget,
+                                    sources: MergeSourceExclusion?, progress: (TransferProgress) -> Unit,
+                                    cancelled: () -> Boolean): NewDocumentReceipt {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
             val id = receipt.operationId
             val current = checkpoints.read(id) ?: throw IOException("Missing checkpoint")
             if (current.progress.phase != CopyPhase.VERIFIED || current.revision != 2L ||
-                current.evidence != receipt.evidence) throw IOException("Export receipt mismatch")
+                current.evidence != receipt.evidence || current.mergeSourcesSha256 != sources?.commitment)
+                throw IOException("Export receipt or source binding mismatch")
             val fingerprint = target.fingerprint
             if (fingerprint.length != 64 || fingerprint.any { it !in '0'..'9' && it !in 'a'..'f' }) {
                 throw IOException("Invalid target identity")
             }
+            if (sources?.excludes(fingerprint) == true) throw IOException("Target aliases a merge source")
             quota.admitExternalPublication(directory, directory.resolve("$id.checkpoint"))
             verifyRetained(id, receipt.evidence, cancelled)
             target.checkEmpty()
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            if (checkpoints.beginExternalPublication(id, current.revision, fingerprint) == null) {
+            if (checkpoints.beginExternalPublication(id, current.revision, fingerprint, sources?.commitment) == null) {
                 throw IOException("Export checkpoint rejected")
             }
             try {

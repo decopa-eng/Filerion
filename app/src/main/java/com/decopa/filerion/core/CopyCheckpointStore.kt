@@ -12,9 +12,14 @@ import java.util.UUID
 
 data class CopyCheckpoint(val id: UUID, val revision: Long, val progress: CopyProgress,
                           val evidence: StagedCopyEvidence? = null,
-                          val externalTargetSha256: String? = null) {
+                          val externalTargetSha256: String? = null,
+                          val mergeSourcesSha256: String? = null) {
     init {
         require(revision in 0..4)
+        require(mergeSourcesSha256 == null || (evidence != null && evidence.bytes <= 32L * 1024 * 1024 &&
+            MergeSourceExclusion.validFingerprint(mergeSourcesSha256) &&
+            (progress.phase !in setOf(CopyPhase.PUBLISHING, CopyPhase.COMMITTED, CopyPhase.UNRESOLVED) ||
+                externalTargetSha256 != null)))
         require(externalTargetSha256 == null || (evidence != null &&
             progress.phase in setOf(CopyPhase.PUBLISHING, CopyPhase.COMMITTED, CopyPhase.UNRESOLVED) &&
             externalTargetSha256.length == 64 && externalTargetSha256.all { it in '0'..'9' || it in 'a'..'f' }))
@@ -62,18 +67,21 @@ class CopyCheckpointStore(private val directory: Path) {
         val legacy = fields.size == 4 && fields[0] == "1"
         val withEvidence = fields.size == 6 && fields[0] == "2"
         val withExternal = fields.size == 7 && fields[0] == "3"
-        if ((!legacy && !withEvidence && !withExternal) || fields[1] != id.toString()) {
+        val withMerge = fields.size == 8 && fields[0] == "4"
+        if ((!legacy && !withEvidence && !withExternal && !withMerge) || fields[1] != id.toString()) {
             throw IOException("Invalid checkpoint format or identity")
         }
         val revision = fields[2].toLongOrNull() ?: throw IOException("Invalid revision")
         val phase = CopyPhase.entries.firstOrNull { it.name == fields[3] }
             ?: throw IOException("Unknown checkpoint phase")
         val value = try {
-            val evidence = if (withEvidence || withExternal) {
+            val evidence = if (withEvidence || withExternal || withMerge) {
                 val size = fields[4].toLongOrNull() ?: throw IOException("Invalid evidence size")
                 StagedCopyEvidence(size, fields[5])
             } else null
-            CopyCheckpoint(id, revision, CopyProgress(phase), evidence, if (withExternal) fields[6] else null)
+            CopyCheckpoint(id, revision, CopyProgress(phase), evidence,
+                if (withExternal || (withMerge && fields[6] != "-")) fields[6] else null,
+                if (withMerge) fields[7] else null)
         } catch (e: IllegalArgumentException) {
             throw IOException("Invalid checkpoint evidence or revision", e)
         }
@@ -92,28 +100,32 @@ class CopyCheckpointStore(private val directory: Path) {
     @Synchronized
     fun advance(id: UUID, expectedRevision: Long, event: CopyEvent): CopyCheckpoint? {
         val current = read(id) ?: return null
-        if (current.revision != expectedRevision) return null
+        if (current.revision != expectedRevision ||
+            (current.mergeSourcesSha256 != null && event == CopyEvent.BEGIN_PUBLISH)) return null
         val next = current.progress.advance(event) ?: return null
-        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, current.externalTargetSha256))
+        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, current.externalTargetSha256, current.mergeSourcesSha256))
     }
 
     /** Atomically attach historical content evidence to the verified transition. */
     @Synchronized
-    fun recordVerified(id: UUID, expectedRevision: Long, evidence: StagedCopyEvidence): CopyCheckpoint? {
+    fun recordVerified(id: UUID, expectedRevision: Long, evidence: StagedCopyEvidence,
+                       mergeSourcesSha256: String? = null): CopyCheckpoint? {
         val current = read(id) ?: return null
         if (current.revision != expectedRevision || current.progress.phase != CopyPhase.STAGING) return null
         val next = current.progress.advance(CopyEvent.VERIFY) ?: return null
-        return persist(CopyCheckpoint(id, current.revision + 1, next, evidence))
+        return persist(CopyCheckpoint(id, current.revision + 1, next, evidence, mergeSourcesSha256 = mergeSourcesSha256))
     }
 
     /** Bind the exact external target fingerprint before any output stream is opened. */
     @Synchronized
-    internal fun beginExternalPublication(id: UUID, expectedRevision: Long, targetSha256: String): CopyCheckpoint? {
+    internal fun beginExternalPublication(id: UUID, expectedRevision: Long, targetSha256: String,
+                                          mergeSourcesSha256: String? = null): CopyCheckpoint? {
         val current = read(id) ?: return null
         if (current.revision != expectedRevision || current.progress.phase != CopyPhase.VERIFIED ||
-            current.evidence == null || current.externalTargetSha256 != null) return null
+            current.evidence == null || current.externalTargetSha256 != null ||
+            current.mergeSourcesSha256 != mergeSourcesSha256) return null
         val next = current.progress.advance(CopyEvent.BEGIN_PUBLISH) ?: return null
-        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, targetSha256))
+        return persist(CopyCheckpoint(id, current.revision + 1, next, current.evidence, targetSha256, current.mergeSourcesSha256))
     }
 
     private fun validRevision(phase: CopyPhase, revision: Long): Boolean = when (phase) {
@@ -130,6 +142,7 @@ class CopyCheckpointStore(private val directory: Path) {
         val evidence = value.evidence
         val record = when {
             evidence == null -> "1|$common"
+            value.mergeSourcesSha256 != null -> "4|$common|${evidence.bytes}|${evidence.sha256}|${value.externalTargetSha256 ?: "-"}|${value.mergeSourcesSha256}"
             value.externalTargetSha256 != null -> "3|$common|${evidence.bytes}|${evidence.sha256}|${value.externalTargetSha256}"
             else -> "2|$common|${evidence.bytes}|${evidence.sha256}"
         }
