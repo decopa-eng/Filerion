@@ -73,4 +73,6 @@ No additional full host suite or duplicate APK size experiment is needed for thi
 
 ## Unmatched implementation triage — 2026-12-28
 
-[Unmatched implementation triage](../quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json): 170 initial IDs, now 158 remaining unmatched; filename-only similarity TST-049/360 narrow host evidence passed. Backup controls TST-039/171/341 source/manifest guards passed, actual OS restore separate; no direct method mapping. All 455 status values unchanged.
+[Unmatched implementation triage](../quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json): 170 initial IDs; historical 158 remaining unmatched at this checkpoint (current count in PROJECT-STATE and machine crosswalk); filename-only similarity TST-049/360 narrow host evidence passed. Backup controls TST-039/171/341 source/manifest guards passed, actual OS restore separate; no direct method mapping. All 455 status values unchanged.
+
+2026-12-28 current crosswalk: 455 IDs all not_run, 212 direct partial host candidates, 217 explicit method-subset rows, 150 unmatched. Reuse existing cleanup review assertions for TST-364; actual protected/cache/alias and device scopes remain open. 754/754 verified at 12c1f52; 755 descendant c181f88 CI in progress, planning passed. No repeat of cancelled superseded Android run.

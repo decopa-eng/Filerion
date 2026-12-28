@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 211,
+    "direct_partial_host": 212,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 151,
+    "unmatched_direct_evidence": 150,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -13066,11 +13066,29 @@
         "FLR-26"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cleanup_review_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse selected-row inspection and exclusion assertions; protected items, unresolved journal, cache/vault scope and actual Android/provider behavior remain unqualified. No automatic deletion.",
+      "host_method_refs": [
+        {
+          "group": "cleanup_review_exact",
+          "methods": [
+            "onlyExplicitExactSelectedRowsReviewedWithConservativeExclusions",
+            "partialAndAmbiguousIdentityNeverBecomeReviewable"
+          ],
+          "registry_steps": [
+            "Scan each scope with exclusions; inspect preview and attempted inclusion of protected items."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Explicitly selected loaded-row advisory review, conservative exclusions and no automatic selection only; no scan across each scope, actual protection/alias/cache/journal classification, deletion eligibility or device evidence."
+        }
+      ]
     },
     {
       "id": "TST-365",
@@ -16351,6 +16369,23 @@
       "note": "754/754 exact JPEG source verified; TST-067/396 partial only. TST-372 actual displayed rotation remains unqualified. Later root-grant dispatch run 52357208575 cancelled; descendant 755 source queued, no rerun requested.",
       "method_index": "docs/quality/JUNIT-METHODS-52356480548.json",
       "rows_with_method_subsets": 216,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "43803423a62b2056324ee83dd351c258d3424705",
+      "previous_counts": {
+        "direct_partial_host": 211,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 151,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Reuse existing exact CleanupReviewTest methods from 52322125329, unchanged test blob and both passed again in 754 exact 52356480548, for TST-364 narrow selected-row advisory exclusions. No new test or app change. TST-051 remains mapped; no independent protected/cache/alias classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52356480548.json",
+      "rows_with_method_subsets": 217,
       "remaining_provisional_links": 0
     }
   ]
