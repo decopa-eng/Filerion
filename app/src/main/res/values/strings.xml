@@ -30,6 +30,14 @@
     <string name="sort_modified_desc">Modified · newest first</string>
     <string name="filtered_count">%1$d of %2$d entries</string>
     <string name="filtered_partial">%1$d of %2$d loaded entries · listing incomplete (limit or provider loading).</string>
+    <string name="checksum_title">SHA-256 checksum</string>
+    <string name="checksum_notice">Read %1$d bytes. This is an observed content digest, not verified origin or a stable file version.</string>
+    <string name="checksum_expected">Expected SHA-256 (64 hex digits)</string>
+    <string name="checksum_compare">Compare checksum</string>
+    <string name="checksum_match">Matches the observed bytes; origin is not authenticated.</string>
+    <string name="checksum_mismatch">Does not match the observed bytes.</string>
+    <string name="checksum_invalid">Enter exactly 64 ASCII hexadecimal digits.</string>
+    <string name="checksum_unavailable">Checksum unavailable: known size up to 32 MiB and complete scoped read required.</string>
     <string name="properties">Properties</string>
     <string name="metadata_unknown">Unknown / unavailable</string>
     <string name="kind_file">File</string>

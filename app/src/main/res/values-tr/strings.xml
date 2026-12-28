@@ -30,6 +30,14 @@
     <string name="sort_modified_desc">Değiştirilme · yeniden eskiye</string>
     <string name="filtered_count">%2$d öğeden %1$d eşleşme</string>
     <string name="filtered_partial">Yüklenen %2$d öğeden %1$d eşleşme · liste eksik (sınır veya yükleme).</string>
+    <string name="checksum_title">SHA-256 sağlama toplamı</string>
+    <string name="checksum_notice">%1$d bayt okundu. Bu, okunan içeriğin özetidir; kaynak kimliği veya kalıcı dosya sürümü doğrulaması değildir.</string>
+    <string name="checksum_expected">Beklenen SHA-256 (64 onaltılık karakter)</string>
+    <string name="checksum_compare">Sağlama toplamını karşılaştır</string>
+    <string name="checksum_match">Okunan baytlarla eşleşiyor; kaynak doğrulanmış değil.</string>
+    <string name="checksum_mismatch">Okunan baytlarla eşleşmiyor.</string>
+    <string name="checksum_invalid">Tam 64 ASCII onaltılık karakter girin.</string>
+    <string name="checksum_unavailable">Sağlama toplamı kullanılamıyor: bilinen boyut en fazla 32 MiB olmalı ve kapsamlı okuma tamamlanmalı.</string>
     <string name="properties">Özellikler</string>
     <string name="metadata_unknown">Bilinmiyor / kullanılamıyor</string>
     <string name="kind_file">Dosya</string>

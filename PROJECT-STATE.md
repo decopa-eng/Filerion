@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** single-file SHA-256 digest and strict manual comparison in properties, exact scoped known-size read up to 32 MiB; three targeted host tests authored (715 expected). Prior 712/712 on 43c9eab verified; new CI pending. No source authenticity, stable version, manifest parsing, device or release claim.
+
 **Latest verified build and assertion audit (2026-12-28):** 43c9eab passed 712/712, 84 reports and all 712 method identities retained; signed zero-permission standard APK 4266256 bytes. [Build](docs/quality/BATCH-RENAME-BUILD-52302361374.json), [method index](docs/quality/JUNIT-METHODS-52302361374.json). 26 Explorer/rename registry rows reviewed, 61 rows have explicit method subsets; broader historical associations provisional. All 455 product statuses not_run. WP-11 remains active.
 
 **Latest exact method evidence review (2026-12-28):** 708/708 verified baseline 5b37d53; eight additional security/recovery/ZIP groups with per-ID method subsets from retained observed index. 203/455 direct partial host, 161 unmatched. Batch rename 43c9eab 712-test CI pending at observation; no additional Android run or app change. WP-11 in progress.
@@ -795,3 +797,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52302361374/job161752132117 success on 43c9eabd8b3b95e372fd1acf7f0360c4a505792e, 712/712, 84 reports, 29 chunks, zero failures/errors/skips, standard/Connect assemble/lint/signatures verified, no retained APK. Corrected 29 broad Explorer group references across 26 rows, linked exact source assertions, TST-293 explicitly execution-gated; no product status promotion. No additional Android run or app change. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52303825852 on dd9de48 passed. TST-159 partial implementation: exact selected file SHA-256, known observed size up to 32 MiB, existing scoped reader and bounded exact hash, no external writes; manual strict 64 ASCII hex comparison with explicit observed-byte/non-authenticity labels. EN/TR, stale dialog callback guard; three host regression tests for exact digest and malformed expected value, stale/unsupported scope, length/cancel/close. Expected 715, actual CI pending. No manifest support or full TST-337 acceptance. WP-11 in progress, WP-12 pending.

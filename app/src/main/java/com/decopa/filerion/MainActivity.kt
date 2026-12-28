@@ -41,6 +41,9 @@ import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
+import com.decopa.filerion.core.FileChecksum
+import com.decopa.filerion.core.StagedCopyEvidence
+import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.core.StorageAnalysis
 import com.decopa.filerion.core.AutomationPreview
 import com.decopa.filerion.core.StorageKind
@@ -420,9 +423,16 @@ class MainActivity : Activity() {
             builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
         }
         if (ExportPolicy.eligible(entry, snapshot) || TextDraftPolicy.eligible(entry, snapshot) ||
-            BinaryPreview.eligible(entry,snapshot)) {
+            BinaryPreview.eligible(entry,snapshot) || FileChecksum.eligible(entry,snapshot)) {
             builder.setView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                if (FileChecksum.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.checksum_title)
+                    setOnClickListener {
+                        propertiesDialog?.dismiss()
+                        preview(entry,snapshot,mode=PreviewMode.CHECKSUM)
+                    }
+                })
                 if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.git_head_title)
                     setOnClickListener {
@@ -1172,11 +1182,12 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
+        data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1192,6 +1203,7 @@ class MainActivity : Activity() {
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
+            PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
@@ -1214,6 +1226,7 @@ class MainActivity : Activity() {
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
+            PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
@@ -1229,6 +1242,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SQLITE -> PreviewContent.Sqlite(SafSqliteHeaderReader(applicationContext)
@@ -1279,6 +1294,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
+                        is PreviewContent.Checksum -> showChecksum(preview.value,snapshot,tabId)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -1465,6 +1481,64 @@ class MainActivity : Activity() {
             render()
             if (active && tabs.active?.id == tabId && result === snapshot) onPreparationFailed()
         }
+    }
+
+    private fun showChecksum(evidence: StagedCopyEvidence, snapshot: DirectoryResult.Entries, tabId: Long) {
+        if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId) return
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        content.addView(TextView(this).apply { text = getString(R.string.checksum_notice,evidence.bytes) })
+        content.addView(TextView(this).apply {
+            text = evidence.sha256
+            typeface = Typeface.MONOSPACE
+            setTextIsSelectable(true)
+            textDirection = View.TEXT_DIRECTION_LTR
+        })
+        val expected = EditText(this).apply {
+            hint = getString(R.string.checksum_expected)
+            contentDescription = getString(R.string.checksum_expected)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            // Do not silently truncate a longer pasted checksum into a valid one.
+            filters = arrayOf(InputFilter { source,start,end,dest,dstart,dend ->
+                if (dest.length - (dend-dstart) + (end-start) > 64)
+                    dest.subSequence(dstart,dend) else null
+            })
+        }
+        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val check = Button(this).apply { setText(R.string.checksum_compare) }
+        content.addView(expected)
+        content.addView(check)
+        content.addView(status)
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.checksum_title)
+            .setView(content).setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        expected.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { status.text = "" }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        check.setOnClickListener {
+            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
+                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            status.setText(when (FileChecksum.matches(evidence,expected.text.toString())) {
+                true -> R.string.checksum_match
+                false -> R.string.checksum_mismatch
+                null -> R.string.checksum_invalid
+            })
+        }
+        dialog.setOnDismissListener {
+            expected.text?.clear()
+            status.text = ""
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
     }
 
     private fun showDraft(draft: TextDraft, entry: DirectoryEntry,
