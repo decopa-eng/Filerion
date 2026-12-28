@@ -538,3 +538,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault private record publication evidence](quality/VAULT-BUILD-52170624213.json)
 - [Portable recovery build evidence](quality/VAULT-BUILD-52171314492.json)
 - [Recovery handoff build evidence](quality/VAULT-BUILD-52172054304.json)
+- [Vault recovery file integration evidence](quality/VAULT-BUILD-52219109304.json)
+- [Vault streaming candidate probe](../scripts/probe_vault_streaming_candidate.py)

@@ -58,3 +58,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-27: existing smb-android-package-review.yml now builds temporary isolated SMB LAN UI (INTERNET/ACCESS_LOCAL_NETWORK, no install or network call) on source push; manual dispatch retains zero-permission R8 measurement. Same read-only free Ubuntu guard, no upload or release.
 
 2026-12-27: existing isolated SMB LAN UI package review now expects ACCESS_NETWORK_STATE in addition to INTERNET/ACCESS_LOCAL_NETWORK, solely for exact foreground network approval, no CI LAN connection, install, upload or release; standard app unchanged.
+
+2026-12-28: thirtieth reviewed workflow vault-streaming-review.yml, same public-main read-only standard Ubuntu guard, seven-minute cap. Passive exact Tink Android and JVM 1.24.0 POM/JAR inventory and direct OSV only, no execution, package, upload, install, release or dependency adoption.

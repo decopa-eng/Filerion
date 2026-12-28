@@ -1,5 +1,5 @@
 {
-  "revision": 8,
+  "revision": 9,
   "components": [
     {
       "id": "DEP-001",
@@ -232,7 +232,12 @@
         "path": "LICENSE",
         "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
       },
-      "reuse_constraint": "Exact stable Android-compatible artifact, streaming capabilities, advisories, transitive license, key lifecycle and resource tests required before adoption."
+      "reuse_constraint": "Exact stable Android-compatible artifact, streaming capabilities, advisories, transitive license, key lifecycle and resource tests required before adoption.",
+      "candidate_artifacts": [
+        "com.google.crypto.tink:tink-android:1.24.0",
+        "com.google.crypto.tink:tink:1.24.0"
+      ],
+      "candidate_review": "docs/project/VAULT-EXECUTION.md"
     },
     {
       "id": "DEP-013",
