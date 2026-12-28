@@ -47,6 +47,7 @@ import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.FileChecksum
 import com.decopa.filerion.core.SplitManifestPreview
 import com.decopa.filerion.core.SplitManifestExport
+import com.decopa.filerion.core.SplitManifestImport
 import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
@@ -552,6 +553,10 @@ class MainActivity : Activity() {
                 if (FileChecksum.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.checksum_title)
                     setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
+                })
+                if (SplitManifestImport.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.split_import_title)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_IMPORT) } }
                 })
                 if (SplitManifestPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.split_manifest_title)
@@ -1654,13 +1659,14 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
+        data class ImportedManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1678,6 +1684,7 @@ class MainActivity : Activity() {
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
+            PreviewMode.SPLIT_IMPORT -> SplitManifestImport.eligible(entry,snapshot)
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
@@ -1702,6 +1709,7 @@ class MainActivity : Activity() {
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
+            PreviewMode.SPLIT_IMPORT -> R.string.split_import_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
@@ -1719,6 +1727,8 @@ class MainActivity : Activity() {
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.SPLIT_IMPORT -> PreviewContent.ImportedManifest(SafSplitManifestReader(applicationContext)
+                            .readImported(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SPLIT_MANIFEST -> PreviewContent.SplitManifest(SafSplitManifestReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
@@ -1787,6 +1797,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
+                        is PreviewContent.ImportedManifest -> showImportedManifest(preview.value)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2042,6 +2053,30 @@ class MainActivity : Activity() {
             render()
             if (active && tabs.active?.id == tabId && result === snapshot) onPreparationFailed()
         }
+    }
+
+    private fun showImportedManifest(manifest: SplitMerge.Manifest) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.split_import_notice,manifest.parts.size,manifest.bytes,manifest.partBytes)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                text = SplitMerge.encode(manifest)
+                typeface = Typeface.MONOSPACE
+                textDirection = View.TEXT_DIRECTION_LTR
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.split_import_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showSplitManifest(manifest: SplitMerge.Manifest, entry: DirectoryEntry,

@@ -7,6 +7,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.SplitManifestPreview
 import com.decopa.filerion.core.SplitManifestExport
+import com.decopa.filerion.core.SplitManifestImport
 import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
@@ -48,6 +49,12 @@ internal class SafSplitManifestReader(context: Context) {
                 payload.requireUnchanged(current)
                 consume(payload::open,stopped)
             }
+        }
+
+    fun readImported(tree: Uri, parentId: String?, entry: DirectoryEntry,
+                     snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SplitMerge.Manifest =
+        scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+            SplitManifestImport.readObserved(entry,snapshot,size,open,stopped)
         }
 
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,

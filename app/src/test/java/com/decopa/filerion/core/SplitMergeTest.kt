@@ -118,6 +118,39 @@ class SplitMergeTest {
         check(export.open().use { it.readBytes() }.contentEquals(body))
     }
 
+    @Test fun importedManifestRequiresExactBoundedCanonicalAsciiObservation() {
+        val plan = SplitMerge.inspect(7,3,{ ByteArrayInputStream(byteArrayOf(1,2,3,4,5,6,7)) })
+        val text = SplitMerge.encode(plan)
+        val bytes = text.toByteArray(Charsets.US_ASCII)
+        val entry = DirectoryEntry("id","sample.parts","text/plain",bytes.size.toLong(),null)
+        val listing = DirectoryResult.Entries(listOf(entry),true)
+        fun read(payload: ByteArray = bytes, size: Long? = entry.sizeBytes) =
+            SplitManifestImport.readObserved(entry,listing,size,{ ByteArrayInputStream(payload) })
+        check(SplitMerge.encode(read()) == text)
+        rejected { read(size=null) }
+        rejected { read(size=entry.sizeBytes!!+1) }
+        rejected { read(bytes.copyOf(bytes.size-1)) }
+        rejected { read(bytes+byteArrayOf(10)) }
+        rejected { read(bytes.copyOf().apply { this[0]=0xff.toByte() }) }
+        rejected { read(bytes.copyOf().apply { this[0]=13 }) }
+        val unknown = entry.copy(sizeBytes=null)
+        val unknownListing = DirectoryResult.Entries(listOf(unknown),true)
+        check(SplitMerge.encode(SplitManifestImport.readObserved(unknown,unknownListing,null,
+            { ByteArrayInputStream(bytes) })) == text)
+        rejected { SplitManifestImport.readObserved(unknown,unknownListing,null,
+            { ByteArrayInputStream(ByteArray(8193)) }) }
+        rejected { SplitManifestImport.readObserved(unknown,unknownListing,8193,
+            { error("opened oversized manifest") }) }
+        rejected { SplitManifestImport.readObserved(entry.copy(),listing,entry.sizeBytes,{ error("opened foreign row") }) }
+        rejected { SplitManifestImport.readObserved(entry,listing,entry.sizeBytes,{
+            object : ByteArrayInputStream(bytes) {
+                override fun close() { throw IOException("manifest close failed") }
+            }
+        }) }
+        rejected { SplitManifestImport.readObserved(entry,listing,entry.sizeBytes,
+            { error("opened cancelled manifest") },{ true }) }
+    }
+
     @Test fun rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages() {
         val manifest = split(byteArrayOf(1,2,3,4,5,6,7),Stages())
         val lines = SplitMerge.encode(manifest).trimEnd('\n').split('\n')

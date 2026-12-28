@@ -36,6 +36,9 @@
     <string name="manifest_input">Özet ve dosya adı satırlarını yapıştırın</string>
     <string name="manifest_not_listed">Seçilen dosyanın tam adı listede bulunmuyor.</string>
     <string name="manifest_invalid">Geçersiz manifest veya belirsiz/eksik klasör kapsamı. 64 onaltılık karakter, iki boşluk (veya boşluk ve yıldız), ardından taşınabilir dosya adı girin. Yol veya yinelenen ad kullanmayın.</string>
+    <string name="split_import_title">Parça manifestini incele</string>
+    <string name="split_import_notice">Manifest %1$d parça, toplam %2$d bayt ve tam parça başına %3$d bayt bildiriyor. Yalnızca biçim denetlendi; parçalar açılmadı veya doğrulanmadı. Kaynak kanıtı ya da birleştirme yetkisi değildir. Dosya oluşturulmadı veya değiştirilmedi.</string>
+    <string name="split_import_unavailable">Geçersiz, değişmiş, okunamayan veya fazla büyük parça manifesti (en fazla 8 KiB).</string>
     <string name="split_manifest_title">Bölme planı (salt okunur)</string>
     <string name="split_manifest_notice">1 MiB parçalar ve SHA-256 ile %1$d planlanan parça, %2$d bayt gözlendi. Henüz parça oluşturulmadı. Bu bir gözlemdir; doğrulanmış bölme veya sabit kaynak sürümü değildir. Toplu bölme ve birleştirme etkin değildir.</string>
     <string name="split_part_label">Parça %1$d — %2$d bayt</string>

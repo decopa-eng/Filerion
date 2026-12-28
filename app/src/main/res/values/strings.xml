@@ -36,6 +36,9 @@
     <string name="manifest_input">Paste hash and filename lines</string>
     <string name="manifest_not_listed">The exact selected filename is not listed.</string>
     <string name="manifest_invalid">Invalid manifest or ambiguous/incomplete folder scope. Use 64 hex digits, two spaces (or space and asterisk), then a portable basename. No paths or duplicate names.</string>
+    <string name="split_import_title">Inspect part manifest</string>
+    <string name="split_import_notice">Manifest claims %1$d parts, %2$d total bytes and %3$d bytes per full part. Format checked only; no parts were opened or verified. This is not proof of origin or permission to merge. No file was created or changed.</string>
+    <string name="split_import_unavailable">Invalid, changed, unreadable or oversized part manifest (8 KiB maximum).</string>
     <string name="split_manifest_title">Split plan (read-only)</string>
     <string name="split_manifest_notice">Observed %1$d planned parts, %2$d bytes, using 1 MiB parts and SHA-256. No parts have been created. This is an observation, not a verified split or stable source version. Bulk split and merge are not enabled.</string>
     <string name="split_part_label">Part %1$d — %2$d bytes</string>

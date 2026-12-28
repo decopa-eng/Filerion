@@ -98,3 +98,5 @@ D3/D4/TST-339 selected-part export: choose a single part after a read-only plan,
 D4/TST-339 selected-part stage must match approved length and digest before VERIFIED persists; same-length corruption or late scope failure preserves failed private stage for recovery without authorizing picker/export. Actual provider/device not_run.
 
 D3/D4/TST-339 manifest export: export canonical plan after successful complete scoped reread and verified private staging; proposed manifest and part basenames contain full plan digest, different layouts receive different names. Names do not identify physical objects; picker may rename. Changed source or denied scope blocks picker. No automatic multi-part export or merge. Actual device not_run.
+
+D3/TST-339 imported manifest: select a .parts file; bounded strict ASCII parse and display claimed counts/lengths/digests only. Invalid, changed, oversize, cancelled or denied file must not show a plan. No automatic opening of suggested part names, no provenance or merge claim, no storage write. Actual device not_run.
