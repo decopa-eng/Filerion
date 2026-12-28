@@ -155,6 +155,26 @@ def check_packaged_backup(sdk,apk):
     print("FOUNDATION_BACKUP_MANIFEST "+json.dumps({"allow_backup":False,
         "rule_references_present":True,"device_restore":"not_run"}),flush=True)
 
+def verified_debug_signer(sdk, apk, env):
+    # Use the existing verification pass, not a second invocation. Only
+    # normalized SHA-256 certificate identity is emitted, never raw DN/PEM.
+    result = subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",
+        "--verbose","--print-certs",str(apk)],env=env,stdin=subprocess.DEVNULL,
+        capture_output=True,text=True,encoding="utf-8",timeout=30)
+    if result.returncode != 0:
+        raise ValueError("APK signature verification failed")
+    lines = result.stdout.splitlines()
+    counts = [line for line in lines if line.startswith("Number of signers:")]
+    fingerprints = [line for line in lines if re.match(
+        r"^Signer #[0-9]+ certificate SHA-256 digest:",line)]
+    if counts != ["Number of signers: 1"] or len(fingerprints) != 1:
+        raise ValueError("Expected exactly one observed debug signer")
+    match = re.fullmatch(r"Signer #1 certificate SHA-256 digest: ([0-9a-fA-F]{64})",
+                         fingerprints[0])
+    if match is None:
+        raise ValueError("Malformed APK signer certificate fingerprint")
+    return match.group(1).lower()
+
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
             os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
@@ -254,9 +274,9 @@ def main():
         if "package: name='com.decopa.filerion'" not in badging or "sdkVersion:'29'" not in badging or any(line.startswith("uses-permission") for line in badging.splitlines()):
             raise ValueError("Unexpected APK identity or permissions")
         check_packaged_backup(sdk,apk)
-        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],env=env,check=True,timeout=30)
+        standard_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
-        print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+        print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"signer_certificate_sha256":standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
         # Separate non-release, non-installing candidate; normal APK remains permission-free.
         manifest=proj/"app/src/main/AndroidManifest.xml"
@@ -296,9 +316,9 @@ def main():
         if len(connect)!=1 or not re.search(r'android:exported(?:\([^)]*\))?=\(type 0x12\)0x0\b',connect[0]):
             raise ValueError("Connect candidate activity export setting")
         check_packaged_backup(sdk,apk)
-        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],env=env,check=True,timeout=30)
+        connect_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
-        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"signer_certificate_sha256":connect_signer,"same_signer_as_standard":connect_signer == standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
 if __name__=="__main__":
     main()

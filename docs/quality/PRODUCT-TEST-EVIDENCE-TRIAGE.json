@@ -2674,6 +2674,24 @@
       "host_run": 52389410357,
       "host_evidence": "docs/quality/ADAPTIVE-DRAFT-HASH-BUFFERS-BUILD-52389410357.json",
       "method_index": "docs/quality/JUNIT-METHODS-52389410357.json"
+    },
+    {
+      "key": "adaptive_duplicate_scratch_exact",
+      "name": "DuplicateScanTest",
+      "blob_sha": "126ba02700fd770988f951a9431486f5efb5b994",
+      "methods": [
+        "sameSizeSameBytesMatchButDifferentBytesDoNot",
+        "smallerGroupsFirstAndBudgetDoesNotResetAfterFailure",
+        "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads",
+        "all512RowsReuseOneBufferAndAccountExactly"
+      ],
+      "covered": "Admitted groups share appropriately sized scratch, skipped oversized groups do not inflate allocation, 512 empty rows reuse one byte, denial clears scratch, size order and failed-read budget retained.",
+      "gap": "Actual provider and device resource measurements unqualified; no alias, physical reclaim or deletion authority.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+      "app_source": "e2218c825f1e6b9207650d45823ff14d762739cc",
+      "host_run": 52390694832,
+      "host_evidence": "docs/quality/ADAPTIVE-DUPLICATE-SCAN-BUILD-52390694832.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52390694832.json"
     }
   ],
   "rows": [
@@ -5926,7 +5944,8 @@
         "folder_trail_exact",
         "workspace_quota_exact",
         "adaptive_image_scratch_exact",
-        "adaptive_text_scratch_exact"
+        "adaptive_text_scratch_exact",
+        "adaptive_duplicate_scratch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -6035,6 +6054,20 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified."
+        },
+        {
+          "group": "adaptive_duplicate_scratch_exact",
+          "methods": [
+            "sameSizeSameBytesMatchButDifferentBytesDoNot",
+            "smallerGroupsFirstAndBudgetDoesNotResetAfterFailure",
+            "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads",
+            "all512RowsReuseOneBufferAndAccountExactly"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider and device resource measurements unqualified; no alias, physical reclaim or deletion authority."
         }
       ]
     },
@@ -13595,7 +13628,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicate_logical_accounting_exact"
+        "duplicate_logical_accounting_exact",
+        "adaptive_duplicate_scratch_exact"
       ],
       "device_scenarios": [
         "D6"
@@ -13617,6 +13651,20 @@
           ],
           "scope": "partial_host_only",
           "residual": "Opaque provider IDs cannot establish physical aliases, hardlinks, sparse/shared allocation, protected status, actual reclaim or deletion eligibility. No actual device behavior."
+        },
+        {
+          "group": "adaptive_duplicate_scratch_exact",
+          "methods": [
+            "sameSizeSameBytesMatchButDifferentBytesDoNot",
+            "smallerGroupsFirstAndBudgetDoesNotResetAfterFailure",
+            "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads",
+            "all512RowsReuseOneBufferAndAccountExactly"
+          ],
+          "registry_steps": [
+            "Compare identity groups and size estimates; inspect proposed cleanup summary."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider and device resource measurements unqualified; no alias, physical reclaim or deletion authority."
         }
       ]
     },
@@ -17491,6 +17539,25 @@
       ],
       "note": "Exact 772/772 draft/hash adaptive scratch assertions linked to existing partial host rows; duplicate scan candidate integrated; no product promotion or process RAM measurement.",
       "method_index": "docs/quality/JUNIT-METHODS-52389410357.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "e2218c825f1e6b9207650d45823ff14d762739cc",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "adaptive_duplicate_scratch_exact"
+      ],
+      "note": "Exact 772/772 adaptive duplicate scratch assertions linked to existing partial host rows; signer evidence harness integrated; no product promotion or process RAM measurement.",
+      "method_index": "docs/quality/JUNIT-METHODS-52390694832.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }

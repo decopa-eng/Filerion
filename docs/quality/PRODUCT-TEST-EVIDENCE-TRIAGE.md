@@ -276,3 +276,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [772/772 adaptive image/text scratch](ADAPTIVE-PREVIEW-BUFFERS-BUILD-52386976422.json) and [method index](JUNIT-METHODS-52386976422.json) verified. Existing rows only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Draft/hash changed-source CI required; no process memory claim.
 
 2026-12-28: [772/772 adaptive draft/hash](ADAPTIVE-DRAFT-HASH-BUFFERS-BUILD-52389410357.json) and [method index](JUNIT-METHODS-52389410357.json) verified. Existing rows only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Duplicate scan changed-source CI required; no process memory claim.
+
+2026-12-29: [772/772 adaptive duplicate scan](ADAPTIVE-DUPLICATE-SCAN-BUILD-52390694832.json) and [method index](JUNIT-METHODS-52390694832.json) verified. Existing rows only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. APK signer evidence changed-harness CI required; no process memory or release claim.
