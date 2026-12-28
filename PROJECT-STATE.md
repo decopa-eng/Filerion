@@ -51,6 +51,9 @@ TST-339 candidate optimization (2026-12-28): bound complete-list selection and f
 
 TST-339 candidate follow-up: existing sampled transfer UI now observes aggregate private merge COPY bytes after actual writes, then READBACK bytes from the existing exact private verification stream. No extra I/O, buffer, worker or timer; journal owns output force/close and VERIFIED remains contingent on scope, EOF, digest, readback and checkpoint. Full byte count is not success; late scope failure never starts readback. Extend existing journal regression to assert ordered per-pass byte counts and late-denial progress boundary, no new test method (770 expected). Exact changed-source CI required; no local pass or device measurement. Source selection index candidate retained.
 
+
+Progress self-review: retain unobserved revalidation fast path when no progress consumer is supplied; no per-chunk TransferProgress allocations for existing recovery/peer/export admission reads. Observed merge still reports existing readback pass. No new method or I/O; exact CI required.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI

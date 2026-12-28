@@ -117,19 +117,22 @@ object StagedCopy {
     /** Read-only comparison to historical evidence; never grants publication authority. */
     fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,
                    cancelled: () -> Boolean = { false }): StagedCopyEvidence =
-        revalidateObserved(openStage,evidence,cancelled) {}
+        revalidateObserved(openStage,evidence,cancelled,null)
 
     /** Byte-count progress is observational only; final digest and close still govern success. */
     internal fun revalidateObserved(openStage: () -> InputStream, evidence: StagedCopyEvidence,
                                     cancelled: () -> Boolean,
-                                    progress: (TransferProgress) -> Unit): StagedCopyEvidence {
+                                    progress: ((TransferProgress) -> Unit)?): StagedCopyEvidence {
         checkCancellation(cancelled)
         val buffer = ByteArray(BUFFER_SIZE)
         try {
             val (count, hash) = openStage().use {
-                progress(TransferProgress(TransferPass.READBACK,0,evidence.bytes))
-                scan(it,evidence.bytes,buffer,cancelled) { count ->
-                    progress(TransferProgress(TransferPass.READBACK,count,evidence.bytes))
+                if (progress == null) scan(it,evidence.bytes,buffer,cancelled)
+                else {
+                    progress(TransferProgress(TransferPass.READBACK,0,evidence.bytes))
+                    scan(it,evidence.bytes,buffer,cancelled) { count ->
+                        progress(TransferProgress(TransferPass.READBACK,count,evidence.bytes))
+                    }
                 }
             }
             checkCancellation(cancelled)

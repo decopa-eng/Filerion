@@ -714,7 +714,7 @@ class PrivateCopyStager(private val directory: Path,
         verifyPath(stagePath(id), evidence, cancelled)
 
     private fun verifyPath(path: Path, evidence: StagedCopyEvidence,
-                           cancelled: () -> Boolean, progress: (TransferProgress) -> Unit = {}): StagedCopyEvidence {
+                           cancelled: () -> Boolean, progress: ((TransferProgress) -> Unit)? = null): StagedCopyEvidence {
         return StagedCopy.revalidateObserved({
             val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
             if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
