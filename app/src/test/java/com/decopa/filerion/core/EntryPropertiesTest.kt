@@ -1,5 +1,6 @@
 package com.decopa.filerion.core
 
+import java.math.BigInteger
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -27,6 +28,8 @@ class EntryPropertiesTest {
         val p = EntryProperties.from(e, list(e))!!
         assertEquals("a\ufffdb\ufffdc", p.name)
         assertEquals("text/\ufffdplain", p.mime)
+        assertEquals(EntryKind.UNKNOWN, p.kind)
+        assertNull(p.bytes)
         assertFalse(p.toString().contains("secret-provider-id"))
     }
 
@@ -50,26 +53,47 @@ class EntryPropertiesTest {
     @Test fun summarySeparatesUnknownsAndExcludesFolders() {
         val summary = FolderSummary.from(list(row("a", size = 4), row("b"), row("c", size = 0),
             row("d", mime = "vnd.android.document/directory", size = 99), row("u", mime = null, size = 99)))
-        assertEquals(FolderSummary(1, 3, 1, 1, 4, true), summary)
+        assertEquals(FolderSummary(1, 3, 1, 1, BigInteger.valueOf(4), true), summary)
     }
 
     @Test fun partialListingNeverClaimsCompleteSummary() {
-        assertEquals(FolderSummary(0, 1, 0, 0, 7, false),
+        assertEquals(FolderSummary(0, 1, 0, 0, BigInteger.valueOf(7), false),
             FolderSummary.from(list(row("a", size = 7), complete = false)))
     }
 
-    @Test fun sumOverflowIsUnavailableRatherThanWrapped() {
-        assertNull(FolderSummary.from(list(row("a", size = Long.MAX_VALUE), row("b", size = 1))).knownFileBytes)
-        assertEquals(Long.MAX_VALUE, FolderSummary.from(list(row("a", size = Long.MAX_VALUE),
+    @Test fun sumBeyondLongRemainsExact() {
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE),
+            FolderSummary.from(list(row("a", size = Long.MAX_VALUE), row("b", size = 1))).knownFileBytes)
+        assertEquals(BigInteger.valueOf(Long.MAX_VALUE), FolderSummary.from(list(row("a", size = Long.MAX_VALUE),
             row("b", size = 0))).knownFileBytes)
     }
 
     @Test fun emptyListingIsZeroLoadedMetadata() {
-        assertEquals(FolderSummary(0, 0, 0, 0, 0, true), FolderSummary.from(list()))
+        assertEquals(FolderSummary(0, 0, 0, 0, BigInteger.ZERO, true), FolderSummary.from(list()))
     }
 
     @Test(expected = IllegalArgumentException::class)
     fun rejectsOversizedSummary() {
         FolderSummary.from(DirectoryResult.Entries(List(513) { row(it.toString()) }, true))
+    }
+
+    @Test fun invalidMimeIsUnknownAcrossPropertiesFolderAndAnalysis() {
+        val valid=row("valid",mime="text/plain",size=7)
+        val invalid=row("invalid",mime="invalid mime",size=999)
+        val ambiguous=row("case",mime="VND.ANDROID.DOCUMENT/DIRECTORY",size=888)
+        val unknown=row("unknown",mime=null,size=777)
+        val folder=row("folder",mime="vnd.android.document/directory",size=666)
+        val l=list(valid,invalid,ambiguous,unknown,folder,complete=false)
+        for (entry in listOf(invalid,ambiguous,unknown)) {
+            val p=requireNotNull(EntryProperties.from(entry,l))
+            assertEquals(EntryKind.UNKNOWN,p.kind)
+            assertNull(p.bytes)
+        }
+        val summary=FolderSummary.from(l)
+        val analysis=requireNotNull(StorageAnalysis.analyze(l))
+        assertEquals(FolderSummary(1,1,3,0,BigInteger.valueOf(7),false),summary)
+        assertEquals(summary.knownFileBytes,analysis.knownBytes)
+        assertEquals(summary.unknownKind,analysis.unknownKind)
+        assertEquals(summary.files,analysis.files)
     }
 }

@@ -572,13 +572,15 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
+    private fun formatKnownBytes(value: java.math.BigInteger): String =
+        if (value.bitLength() <= 63)
+            android.text.format.Formatter.formatFileSize(this, value.toLong())
+        else getString(R.string.storage_exact_bytes, value.toString())
+
     private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
         val report = StorageAnalysis.analyze(snapshot) ?: return
-        fun size(value: java.math.BigInteger): String =
-            if (value.bitLength() <= 63)
-                android.text.format.Formatter.formatFileSize(this, value.toLong())
-            else getString(R.string.storage_exact_bytes, value.toString())
+        fun size(value: java.math.BigInteger): String = formatKnownBytes(value)
         val notice = getString(R.string.storage_notice, report.loaded, report.files, report.folders,
             report.unknownKind, report.unknownSizes, report.emptyFiles, size(report.knownBytes)) +
             if (report.complete) "" else "\n" + getString(R.string.duplicate_partial)
@@ -1627,9 +1629,7 @@ class MainActivity : Activity() {
                 } else if (summary.count == 0) {
                     getString(R.string.selection_count,0)
                 } else {
-                    val bytes = if (summary.knownFileBytes.bitLength() <= 63)
-                        android.text.format.Formatter.formatFileSize(this,summary.knownFileBytes.toLong())
-                    else getString(R.string.storage_exact_bytes,summary.knownFileBytes.toString())
+                    val bytes = formatKnownBytes(summary.knownFileBytes)
                     getString(R.string.selection_count,summary.count) + "\n" +
                         getString(R.string.selection_details,summary.files,summary.folders,
                             summary.unknownKind,bytes,summary.unknownFileSizes)
@@ -1776,9 +1776,7 @@ class MainActivity : Activity() {
                 }
             }
             val summary = FolderSummary.from(listing)
-            val knownSize = summary.knownFileBytes?.let {
-                android.text.format.Formatter.formatFileSize(this, it)
-            } ?: getString(R.string.metadata_unknown)
+            val knownSize = formatKnownBytes(summary.knownFileBytes)
             column.addView(text(getString(R.string.loaded_summary, summary.folders, summary.files,
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             val searchRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -1944,6 +1942,7 @@ class MainActivity : Activity() {
             else label
             (row.getChildAt(1) as TextView).text = when {
                 entry.isDirectory -> getString(R.string.folder)
+                StorageAnalysis.kindOf(entry) == null -> getString(R.string.metadata_unknown)
                 entry.sizeBytes != null -> getString(R.string.file_size,
                     android.text.format.Formatter.formatFileSize(this@MainActivity, entry.sizeBytes))
                 else -> getString(R.string.unknown_size)

@@ -116,4 +116,18 @@ class EntryViewTest {
             assertEquals(listOf(zero,tie),prepared.select("file",order,EntryFilter.FILES))
         }
     }
+
+    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {
+        val a=e("a","A",true,size=100,modified=0)
+        val b=e("b","B",true,size=1,modified=2)
+        val known=e("known","Known",size=10,modified=1)
+        val invalid=DirectoryEntry("invalid","A invalid","bad mime",999,0)
+        val unknown=DirectoryEntry("unknown","B unknown",null,888,null)
+        val zero=e("zero","Zero",size=0,modified=0)
+        val rows=listOf(unknown,b,invalid,known,zero,a)
+        assertEquals(listOf(a,b,zero,known,invalid,unknown),view(rows,order=EntryOrder.SIZE_ASC))
+        assertEquals(listOf(a,b,known,zero,invalid,unknown),view(rows,order=EntryOrder.SIZE_DESC))
+        for (order in listOf(EntryOrder.MODIFIED_ASC,EntryOrder.MODIFIED_DESC))
+            assertEquals(listOf(b,a,known,invalid,unknown,zero),view(rows,order=order))
+    }
 }

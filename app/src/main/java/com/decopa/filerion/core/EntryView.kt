@@ -81,6 +81,15 @@ object EntryView {
             b == null -> -1
             else -> if (descending) b.compareTo(a) else a.compareTo(b)
         }
+        // Precompute metadata once for the relevant sort. Invalid file MIME
+        // or directory sizes never become known file lengths. A zero date is
+        // the same unavailable sentinel used by EntryProperties.
+        val sizeKeys = java.util.IdentityHashMap<DirectoryEntry, Long?>(visible.size)
+        if (order == EntryOrder.SIZE_ASC || order == EntryOrder.SIZE_DESC)
+            for (entry in visible)
+                sizeKeys[entry] = if (StorageAnalysis.kindOf(entry) != null) entry.sizeBytes else null
+        fun fileSize(entry: DirectoryEntry): Long? = sizeKeys[entry]
+        fun knownModified(entry: DirectoryEntry): Long? = entry.modifiedMillis?.takeIf { it > 0 }
         val comparator = Comparator<DirectoryEntry> { a, b ->
             if (a.isDirectory != b.isDirectory) {
                 if (a.isDirectory) -1 else 1
@@ -88,10 +97,10 @@ object EntryView {
                 val primary = when (order) {
                     EntryOrder.NAME_ASC -> name(a, b)
                     EntryOrder.NAME_DESC -> name(b, a)
-                    EntryOrder.SIZE_DESC -> compareKnown(a.sizeBytes, b.sizeBytes, true)
-                    EntryOrder.MODIFIED_DESC -> compareKnown(a.modifiedMillis, b.modifiedMillis, true)
-                    EntryOrder.SIZE_ASC -> compareKnown(a.sizeBytes, b.sizeBytes, false)
-                    EntryOrder.MODIFIED_ASC -> compareKnown(a.modifiedMillis, b.modifiedMillis, false)
+                    EntryOrder.SIZE_DESC -> compareKnown(fileSize(a), fileSize(b), true)
+                    EntryOrder.MODIFIED_DESC -> compareKnown(knownModified(a), knownModified(b), true)
+                    EntryOrder.SIZE_ASC -> compareKnown(fileSize(a), fileSize(b), false)
+                    EntryOrder.MODIFIED_ASC -> compareKnown(knownModified(a), knownModified(b), false)
                 }
                 if (primary != 0) primary else name(a, b)
             }

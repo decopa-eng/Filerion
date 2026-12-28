@@ -1,5 +1,7 @@
 package com.decopa.filerion.core
 
+import java.math.BigInteger
+
 enum class EntryKind { FOLDER, FILE, UNKNOWN }
 
 /** Snapshot-only display model. No provider access, paths or object authority. */
@@ -10,7 +12,7 @@ data class EntryProperties(val name: String, val kind: EntryKind,
             if (listing.entries.none { it === entry }) return null
             val kind = when {
                 entry.isDirectory -> EntryKind.FOLDER
-                entry.mimeType == null -> EntryKind.UNKNOWN
+                StorageAnalysis.kindOf(entry) == null -> EntryKind.UNKNOWN
                 else -> EntryKind.FILE
             }
             return EntryProperties(DisplayLabel.safe(entry.displayName), kind,
@@ -23,7 +25,7 @@ data class EntryProperties(val name: String, val kind: EntryKind,
 
 /** Loaded, immediate-child metadata only; never a recursive directory total. */
 data class FolderSummary(val folders: Int, val files: Int, val unknownKind: Int,
-                         val unknownFileSizes: Int, val knownFileBytes: Long?,
+                         val unknownFileSizes: Int, val knownFileBytes: BigInteger,
                          val complete: Boolean) {
     companion object {
         fun from(listing: DirectoryResult.Entries): FolderSummary {
@@ -32,16 +34,16 @@ data class FolderSummary(val folders: Int, val files: Int, val unknownKind: Int,
             var files = 0
             var unknown = 0
             var missing = 0
-            var bytes: Long? = 0
+            var bytes = BigInteger.ZERO
             for (entry in listing.entries) {
                 when {
                     entry.isDirectory -> folders++
-                    entry.mimeType == null -> unknown++
+                    StorageAnalysis.kindOf(entry) == null -> unknown++
                     else -> {
                         files++
                         val size = entry.sizeBytes
                         if (size == null) missing++
-                        else bytes = bytes?.let { if (size > Long.MAX_VALUE - it) null else it + size }
+                        else bytes = bytes.add(BigInteger.valueOf(size))
                     }
                 }
             }
