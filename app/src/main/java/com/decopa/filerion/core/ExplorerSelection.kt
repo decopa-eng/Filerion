@@ -12,6 +12,9 @@ internal class ExplorerSelection {
     private var snapshot: DirectoryResult.Entries? = null
     private val observed = HashMap<String, DirectoryEntry>()
     private val selected = HashSet<String>()
+    private var rangeAnchor: String? = null
+    private var rangeOrder: List<String>? = null
+    val hasRangeAnchor: Boolean get() = rangeAnchor != null
     val count: Int get() = selected.size
 
     fun active(listing: DirectoryResult.Entries): Boolean = snapshot === listing
@@ -33,11 +36,22 @@ internal class ExplorerSelection {
         snapshot = null
         observed.clear()
         selected.clear()
+        clearRange()
+    }
+
+    private fun clearRange() {
+        rangeAnchor = null
+        rangeOrder = null
+    }
+
+    fun resetRange(listing: DirectoryResult.Entries) {
+        if (active(listing)) clearRange()
     }
 
     fun clear(listing: DirectoryResult.Entries): Boolean {
         if (!active(listing)) return false
         selected.clear()
+        clearRange()
         return true
     }
 
@@ -46,6 +60,7 @@ internal class ExplorerSelection {
 
     fun toggle(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean {
         if (!active(listing) || observed[entry.documentId] !== entry) return false
+        clearRange()
         if (!selected.remove(entry.documentId)) selected.add(entry.documentId)
         return true
     }
@@ -57,6 +72,36 @@ internal class ExplorerSelection {
             if (observed[entry.documentId] !== entry || !ids.add(entry.documentId)) return null
         }
         return ids
+    }
+
+    /** First long press anchors and selects a visible item; second adds the inclusive
+     * range in the same observed order. Never selects an unloaded or hidden item. */
+    fun selectRange(entry: DirectoryEntry, visible: List<DirectoryEntry>,
+                    listing: DirectoryResult.Entries): Boolean {
+        val ids = visibleIds(visible, listing) ?: return false
+        if (observed[entry.documentId] !== entry || entry.documentId !in ids ||
+            !ids.containsAll(selected)) return false
+        val order = visible.map { it.documentId }
+        val anchor = rangeAnchor
+        if (anchor == null) {
+            selected.add(entry.documentId)
+            rangeAnchor = entry.documentId
+            rangeOrder = order
+            return true
+        }
+        if (rangeOrder != order) {
+            clearRange()
+            return false
+        }
+        val start = order.indexOf(anchor)
+        val end = order.indexOf(entry.documentId)
+        if (start < 0 || end < 0) {
+            clearRange()
+            return false
+        }
+        for (i in minOf(start,end)..maxOf(start,end)) selected.add(order[i])
+        clearRange()
+        return true
     }
 
     /** Reject hidden, stale or cloned selections; return exact observed objects. */
@@ -103,6 +148,7 @@ internal class ExplorerSelection {
         val ids = visibleIds(visible, listing) ?: return false
         selected.clear()
         selected.addAll(ids)
+        clearRange()
         return true
     }
 
@@ -112,6 +158,7 @@ internal class ExplorerSelection {
         val inverse = ids - selected
         selected.clear()
         selected.addAll(inverse)
+        clearRange()
         return true
     }
 }

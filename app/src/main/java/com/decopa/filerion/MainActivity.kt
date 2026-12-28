@@ -1855,6 +1855,9 @@ class MainActivity : Activity() {
             val selectionStatus = text("", 14f, accent, true).apply {
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             }
+            val rangeStatus = text("", 13f, muted).apply {
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            }
             val entryAdapter = EntryAdapter(emptyList(), listing)
             var copyButton: Button? = null
             var batchButton: Button? = null
@@ -1874,6 +1877,8 @@ class MainActivity : Activity() {
                         getString(R.string.selection_details,summary.files,summary.folders,
                             summary.unknownKind,bytes,summary.unknownFileSizes)
                 }
+                rangeStatus.text = getString(if (selection.hasRangeAnchor)
+                    R.string.selection_range_end else R.string.selection_range_start)
                 copyButton?.isEnabled = validSelection() && summary?.count == 1 &&
                     selection.singleVisible(entryAdapter.visible(), listing)?.let {
                         ExportPolicy.eligible(it, listing)
@@ -1896,7 +1901,10 @@ class MainActivity : Activity() {
                     val entry = entryAdapter.entryAt(position)
                     if (entry == null || !validListing()) false else {
                         if (selecting) {
-                            if (validSelection() && selection.toggle(entry, listing)) refreshSelection()
+                            if (validSelection()) {
+                                selection.selectRange(entry, entryAdapter.visible(), listing)
+                                refreshSelection()
+                            }
                         } else showProperties(entry, listing)
                         true
                     }
@@ -1905,6 +1913,7 @@ class MainActivity : Activity() {
             val preparedEntries = EntryView.Prepared(listing.entries)
             fun updateVisible() {
                 if (result !== listing || renderIdentity !== identity) return
+                selection.resetRange(listing)
                 val visible = preparedEntries.select(filter, order, type)
                 entryAdapter.replace(visible)
                 clearFiltersButton?.isEnabled = validListing() && (filter.isNotEmpty() || type != EntryFilter.ALL)
@@ -2055,6 +2064,7 @@ class MainActivity : Activity() {
             })
             if (selecting) {
                 column.addView(selectionStatus)
+                column.addView(rangeStatus)
                 val selectionActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
                 selectionActions.addView(button(R.string.select_visible, canSelect) {
                     if (validSelection() && selection.selectVisible(entryAdapter.visible(), listing)) refreshSelection()

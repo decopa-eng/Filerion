@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** Explorer visible range selection implemented; four targeted host regression cases authored (700 expected, CI pending). Prior b3334b2 696/696 and 455-ID evidence triage remain historical exact-source evidence, not qualification of new source. WP-11 in progress; no device/release promotion.
+
 **Latest evidence review (2026-12-28):** 455-ID triage: 135 direct partial host, 50 full-scope gated, 222 unmatched. All original statuses unchanged; WP-11 in progress.
 
 **Latest evidence review (2026-12-28):** 455-ID triage: 83 direct partial host, 19 full-scope gated, 305 unmatched. All original product statuses unchanged; WP-11 in progress.
@@ -740,3 +742,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52297635151 on 1caea15 passed. Reviewed 15 further exact-source JUnit classes with actual assertions for TLS/DAV/peer consent, Vault read-only inspection, cloud authorization/read/checkpoint/preview, document comparison and bounded expert tools. Updated [455-ID triage](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md): 135 direct partial host, 50 full-scope gated, 222 unmatched. No product pass or new test/build; original 696/696 aggregate unchanged, no code or permission change. Narrow host evidence does not authorize production network, Vault, sync execution or expert mutation. Next review unmatched core/platform/governance and remaining user-facing features with actual assertions and scope gaps; prioritize implementation over repeated tests. WP-11 in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52298153610 on b332132 passed. TST-255 actionable Explorer gap: add two-long-press inclusive range selection in current visible order, exact observed identity, no hidden/unloaded rows, reset on order/filter/render and other selection actions. EN/TR live hint; four targeted JUnit regression methods authored for forward/reverse/partial, cloned/hidden/stale, reordered/reset and other actions/rebind. Foundation expected 700; actual CI pending. No mutation or permission scope change. Current triage remains pinned to b3334b2 until exact new build observed. No full TST-255 product acceptance without device UX. WP-11 remains in_progress, WP-12 pending.
