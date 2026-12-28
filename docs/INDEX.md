@@ -671,4 +671,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (728)](quality/JUNIT-METHODS-52319618849.json)
 - [Verified manifest scope refinement (729 host tests)](quality/CHECKSUM-SCOPE-BUILD-52320621745.json)
 - [Observed method identities and outcomes (729)](quality/JUNIT-METHODS-52320621745.json)
+- [Verified selected cleanup review (731 host tests)](quality/CLEANUP-REVIEW-BUILD-52322125329.json)
+- [Observed method identities and outcomes (731)](quality/JUNIT-METHODS-52322125329.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

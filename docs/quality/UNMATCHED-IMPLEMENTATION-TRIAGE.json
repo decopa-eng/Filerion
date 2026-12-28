@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 167,
+  "unmatched_count": 166,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -13,7 +13,6 @@
         "TST-012",
         "TST-017",
         "TST-018",
-        "TST-051",
         "TST-057",
         "TST-067",
         "TST-252",
@@ -255,14 +254,15 @@
     "ids": [
       "TST-051"
     ],
-    "scope": "Explicit selected-row read-only cleanup review authored; exact 731-test CI pending",
-    "remaining": "Protection/cache/vault classification, alias/reclaim measurement, actual UI and mutation remain unsupported."
+    "scope": "Exact 731-source host methods passed; narrow partial evidence",
+    "evidence": "docs/quality/CLEANUP-REVIEW-BUILD-52322125329.json",
+    "remaining": "Protection/cache/vault classification, alias/reclaim measurement, actual UI and mutation unsupported."
   },
   "address_slice": {
     "ids": [
       "TST-252"
     ],
-    "scope": "Exact child-name selector within complete loaded listing; authored, 733 expected",
-    "remaining": "No arbitrary multi-component path/URI resolution, actual provider freshness or Android navigation acceptance."
+    "scope": "Exact child-name selector authored at 399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8; 733-test Foundation 52323570301 pending",
+    "remaining": "No arbitrary path/URI, provider freshness or actual device navigation acceptance."
   }
 }

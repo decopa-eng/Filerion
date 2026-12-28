@@ -1,10 +1,11 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-28
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba` (729/729); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `efd63a5b16e4feb40ac1335a5f396a3b73660309` (731/731); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
 
-- [Latest verified standard Android build](../quality/CHECKSUM-SCOPE-BUILD-52320621745.json): 729/729, 87 reports, signed 4313989-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52320621745.json). Refined manifest checks passed; selected-row cleanup review awaits exact 731 CI; no actual OS restore or retained APK.
+- [Latest verified standard Android build](../quality/CLEANUP-REVIEW-BUILD-52322125329.json): 731/731, 88 reports, signed 4328541-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52322125329.json). Selected-row review verified at host; child-name navigation awaits 733 CI; no reclaim, device restore or retained APK.
+- [Historical manifest scope standard Android build](../quality/CHECKSUM-SCOPE-BUILD-52320621745.json): 729/729, 87 reports, signed 4313989-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52320621745.json). Refined manifest checks passed; no actual OS restore or retained APK.
 - [Historical initial manifest standard Android build](../quality/CHECKSUM-MANIFEST-BUILD-52319618849.json): 728/728, 87 reports, signed 4313497-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52319618849.json). Initial manifest comparison host methods passed, no actual OS restore or retained APK.
 - [Historical backup exclusions standard Android build](../quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json): 725/725, 86 reports, signed 4303161-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52318269084.json). Backup source exclusions and both packaged manifest reference guards passed; no actual OS restore or retained APK. 
 - [Historical filename similarity standard Android build](../quality/NAME-SIMILARITY-BUILD-52317430200.json): 725/725, 86 reports, signed 4301520-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52317430200.json). Filename-only review passed host tests, no actual UI/image similarity proof; no retained APK.
@@ -31,7 +32,7 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 | SQLite snapshot and backup retention | FIND-053, FIND-120 | Header inspection only for SQLite; no live snapshot consistency claim or automatic deletion of last recoverable backup. |
 | Journal and durability | FIND-060 | Retain uncertain checkpoints and require explicit review; host atomic record and digest evidence is not external provider durability. |
 
-Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 729 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
+Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 731 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
 
 ## Remaining execution order
 
@@ -62,4 +63,4 @@ No additional full host suite or duplicate APK size experiment is needed for thi
 
 ## Unmatched implementation triage — 2026-12-28
 
-[Unmatched implementation triage](../quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json): 170 initial IDs, now 167 remaining unmatched; filename-only similarity TST-049/360 narrow host evidence passed. Backup controls TST-039/171/341 source/manifest guards passed, actual OS restore separate; no direct method mapping. All 455 status values unchanged.
+[Unmatched implementation triage](../quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json): 170 initial IDs, now 166 remaining unmatched; filename-only similarity TST-049/360 narrow host evidence passed. Backup controls TST-039/171/341 source/manifest guards passed, actual OS restore separate; no direct method mapping. All 455 status values unchanged.

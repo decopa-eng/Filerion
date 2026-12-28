@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 195,
+    "direct_partial_host": 196,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 167,
+    "unmatched_direct_evidence": 166,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2011,6 +2011,22 @@
       "host_run": 52320621745,
       "host_evidence": "docs/quality/CHECKSUM-SCOPE-BUILD-52320621745.json",
       "method_index": "docs/quality/JUNIT-METHODS-52320621745.json"
+    },
+    {
+      "key": "cleanup_review_exact",
+      "name": "CleanupReviewTest",
+      "blob_sha": "1c20a9a67c275c983944485e40867f1adc4bdb46",
+      "methods": [
+        "onlyExplicitExactSelectedRowsReviewedWithConservativeExclusions",
+        "partialAndAmbiguousIdentityNeverBecomeReviewable"
+      ],
+      "covered": "Explicit exact selected rows, known logical size total without overflow, folder/unknown/unsafe/ambiguous name exclusions, partial listing and duplicate/stale identities rejected.",
+      "gap": "Read-only inspection, not protected/cache/vault classification, alias detection, reclaimable capacity, deletion eligibility or Android UI.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CleanupReviewTest.kt",
+      "app_source": "efd63a5b16e4feb40ac1335a5f396a3b73660309",
+      "host_run": 52322125329,
+      "host_evidence": "docs/quality/CLEANUP-REVIEW-BUILD-52322125329.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52322125329.json"
     }
   ],
   "rows": [
@@ -3754,11 +3770,29 @@
         "FLR-26"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cleanup_review_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact selected-row review assertions; actual Android UI and wider cleanup scope remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cleanup_review_exact",
+          "methods": [
+            "onlyExplicitExactSelectedRowsReviewedWithConservativeExclusions",
+            "partialAndAmbiguousIdentityNeverBecomeReviewable"
+          ],
+          "registry_steps": [
+            "Preview scoped cleanup/exclusions with uncertain space."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Explicit selected-row advisory logical sizes and exclusions; no reclaim estimate, protection classification or real UI acceptance."
+        }
+      ]
     },
     {
       "id": "TST-052",
@@ -15217,6 +15251,25 @@
       "note": "729 exact methods passed; current manifest scope supersedes initial historical method links for TST-337. No full scenario pass.",
       "method_index": "docs/quality/JUNIT-METHODS-52320621745.json",
       "rows_with_method_subsets": 200,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8",
+      "previous_counts": {
+        "direct_partial_host": 195,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 167,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "cleanup_review_exact"
+      ],
+      "note": "731 exact cleanup methods passed; TST-051 narrow partial host evidence only. TST-357/364 remain unmatched.",
+      "method_index": "docs/quality/JUNIT-METHODS-52322125329.json",
+      "rows_with_method_subsets": 201,
       "remaining_provisional_links": 0
     }
   ]

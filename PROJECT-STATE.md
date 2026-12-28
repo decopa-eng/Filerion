@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `efd63a5b16e4feb40ac1335a5f396a3b73660309`, 731/731, 88 reports, zero failures/errors/skips, signed standard debug APK 4328541 bytes, zero permissions. [Build](docs/quality/CLEANUP-REVIEW-BUILD-52322125329.json) and [method index](docs/quality/JUNIT-METHODS-52322125329.json); no retained APK. Cleanup review host methods passed; no protection/reclaimability or deletion claim. Current application source `399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8` adds exact child folder name resolution inside complete loaded listing, two focused tests; 733 expected, Foundation 52323570301 in progress at observation, planning 52323570317 passed. Actual provider freshness, navigation and OS restore not_run.
+
+455 proposed product IDs remain not_run; 196 direct partial host candidates, 201 with explicit method subsets, 166 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe child-name navigation CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — child-name navigation authored
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba`, 729/729, 87 reports, zero failures/errors/skips, signed standard debug APK 4313989 bytes, zero permissions. [Build](docs/quality/CHECKSUM-SCOPE-BUILD-52320621745.json) and [method index](docs/quality/JUNIT-METHODS-52320621745.json); no retained APK. Refined manifest host methods passed; backup static guards passed, actual OS restore not_run. New selected-row cleanup review (TST-051) is read-only, exact observed selected rows only, excludes unknown type/size, folders, invalid/ambiguous names and incomplete listing; logical sum only, no reclaim or deletion authority. Two targeted tests authored; 731 expected, Foundation 52322125329 in progress at observation. Added TST-252 exact child-name navigation within complete loaded listing; opaque observed ID only, invalid/path/ambiguous/duplicate identity and incomplete listings rejected; existing scoped loader rechecks grant and containment. Two targeted tests authored; 733 expected, exact new CI required.
 
 455 proposed product IDs remain not_run; 195 direct partial host candidates, 200 with explicit method subsets, 167 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe cleanup review CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — cleanup authored
 
@@ -1015,3 +1021,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52322125286 passed, 731 Foundation in progress. Reviewed cleanup scope and exclusions; no new source issue in reviewed path. Added TST-252 exact child-name selector via existing ancestor/location dialog, complete observed listing, portable exact basename, collision/duplicate ID rejection, cycle/depth guard, no URI/path synthesis or new grant. Percent and Unicode literal, no decoding. Existing loader rechecks provider grant and containment; no stable-version or immediate-parent guarantee. Two targeted host methods authored; expected 733, EN/TR UI. Actual editor/navigation and provider revocation remain device acceptance. No product promotion.
+
+
+11-F 2026-12-28. Foundation 52322125329/job161819280011 passed 731/731, 88 reports and unique method identities; TST-051 narrow cleanup review assertions linked, 166 unmatched. TST-357/364 remain unqualified. Child name selector 52323570301 in progress, no extra Android build. All product statuses unchanged. WP-11 in progress.
