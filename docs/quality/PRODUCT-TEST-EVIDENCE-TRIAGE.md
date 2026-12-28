@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 188 |
+| direct_partial_host | 203 |
 | full_scope_feature_gated | 50 |
-| unmatched_direct_evidence | 176 |
+| unmatched_direct_evidence | 161 |
 | device_scenario_partial | 5 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -82,3 +82,16 @@ Do not dispatch another Android build only to recover vanished reports. On the n
 2026-12-28: [standard device handoff](../project/STANDARD-DEVICE-HANDOFF.md) refreshed to verified 704-test source; D2 now includes range and metadata selection, D3 bounded preview and separate draft export. Added scenario references to existing rows, not product status promotions. 708-test descendant still pending at observation.
 
 2026-12-28: [708/708 exact draft build](DRAFT-REPLACE-BUILD-52301350804.json) and [708 unique passed test identities](JUNIT-METHODS-52301350804.json) retained from 29 ordered CI chunks. TST-386 linked to four actually observed methods; no regex/formatter or device acceptance. Previous group identity lookup found 175 method references, 0 unmatched (see machine review history); name identity alone does not establish unchanged assertions. New batch rename preview source 43c9eab awaiting 712-test CI.
+
+## Exact observed method subsets — 2026-12-28
+
+The following eight groups reference the exact 708-test method index; per-row `host_method_refs` lists the subset relevant to each ID. No whole-scenario pass inferred.
+
+- **VaultRecoveryFilesTest** (vault_recovery_files): Encrypted recovery record export/readback, independent import, rejects corrupted record, wrong code and existing destination before new key creation. Residual: Synthetic key backend; no Android Keystore or full vault content restoration, pruning or actual external provider durability. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/VaultRecoveryFilesTest.kt).
+- **VaultObjectStoreTest** (vault_snapshot): Bound snapshot addition preserves old manifest and exact previous membership; failed stage retained and not replayed; restore rejects unauthenticated/incomplete input. Residual: Fixture cipher, not production AEAD or nonce allocation proof; no retention executor or live rollback/freshness anchor. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt).
+- **VaultKeyWrapTest** (vault_wrap): Authenticated key wrapping round-trip with separate recovery and replacement key; context/tamper denied; old authentic envelope replay demonstrably still accepted. Residual: Host key envelope only; not freshness, actual device key protection, or plaintext cache removal. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/VaultKeyWrapTest.kt).
+- **VaultDeviceKeysTest** (vault_device_keys): Lookup unavailable key does not provision, duplicate creation denied, recovery slot independently created while prior key still usable. Residual: Synthetic key backend only; no StrongBox, OS authentication, encryption-level or rollback protection. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/VaultDeviceKeysTest.kt).
+- **PeerTlsTransportTest** (peer_tls): Loopback TLS trust forgetting interrupts blocked receive; wrong pin prevents application byte exchange; bounded public pairing card alone creates no trust. Residual: No Android LAN permission, discovery callback, network switch, or real cross-device session. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/PeerTlsTransportTest.kt).
+- **DavSessionTest** (dav_session): Missing Basic credentials never fall back to anonymous; cancellation suppresses receipt but retains private verified stage; closed/stale session rejects start/result. Residual: Synthetic transport session; no real profile/account switch, OS permission, network retry budget or provider persistence. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt).
+- **DavNavigationTest** (dav_navigation): Partial listing admits only exact known-size bounded observed file; stale navigation and duplicate results rejected. Residual: No real remote disconnect/version/cursor or full coverage claim. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt).
+- **ZipPreviewWorkspaceTest** (zip_workspace): Cancelled or malformed ZIP metadata workspace read cleans its own staging slot; mismatched length rejected; symlink and foreign directory preserved. Residual: No extraction/output quotas, process death or disk-full; metadata staging only. [Exact source](https://github.com/decopa-eng/Filerion/blob/5b37d5369f1b6f7438110f2f18cb91e78819ff8b/app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt).

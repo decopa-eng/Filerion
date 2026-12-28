@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest exact method evidence review (2026-12-28):** 708/708 verified baseline 5b37d53; eight additional security/recovery/ZIP groups with per-ID method subsets from retained observed index. 203/455 direct partial host, 161 unmatched. Batch rename 43c9eab 712-test CI pending at observation; no additional Android run or app change. WP-11 in progress.
+
 **Latest verified application build (2026-12-28):** 5b37d53, 708/708 and 708 unique method outcomes retained, 83 reports, lint and debug signature; [build](docs/quality/DRAFT-REPLACE-BUILD-52301350804.json) and [method index](docs/quality/JUNIT-METHODS-52301350804.json). Current 43c9eab batch rename preview 712-test CI pending; historical 455-ID triage now 188 direct partial host. No device/release/product promotion.
 
 **Latest application change (2026-12-28):** scoped same-folder batch rename preview (literal replacement, stable mapping, conflicts/invalid/partial explicit, no write); four targeted host tests authored, expected 712. Prior 708-test draft/collector CI 52301350804 still in progress at observation; last verified 704/704. No device/release or mutation promotion.
@@ -785,3 +787,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52301350804/job161748759093 completed success: 708/708, 83 reports, 29 method chunks with exact ordered offsets, 708 unique passed identities, standard zero permissions, both debug signatures/lint passed; no retained APK/XML. Four literal replacement methods verified and linked to TST-386, D3 refreshed. Prior group name lookup 175 found/0 unmatched, no cross-revision assertion equivalence. 43c9eab planning 52302361372 passed, Foundation 52302361374 in_progress at observation. No extra Android run, no new app source in evidence commit. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52302617406 on 7aeed36 passed. Reviewed batch rename preview core and UI; no mutation path, full rename execution remains excluded. Foundation 52302361374 still in_progress. Reused exact passed method identities for eight additional groups on 5b37d53: vault recovery/export/snapshot/key wrap/key lifecycle, peer TLS trust/revoke, DAV session/navigation and ZIP workspace. Per-ID method subsets recorded, 15 new direct partial IDs; no full scenario acceptance or new host runs. WP-11 in progress, WP-12 pending.

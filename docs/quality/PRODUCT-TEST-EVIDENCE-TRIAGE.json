@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 188,
+    "direct_partial_host": 203,
     "full_scope_feature_gated": 50,
-    "unmatched_direct_evidence": 176,
+    "unmatched_direct_evidence": 161,
     "device_scenario_partial": 5,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -758,6 +758,138 @@
       "host_run": 52301350804,
       "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
       "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "vault_recovery_files",
+      "name": "VaultRecoveryFilesTest",
+      "blob_sha": "0cdca1a0ce20923576cd18daeb351de29fe2e384",
+      "methods": [
+        "exportReadbackAndIndependentImportRestore",
+        "wrongRecoveryAndExistingStoreNeverCreateDeviceKey"
+      ],
+      "covered": "Encrypted recovery record export/readback, independent import, rejects corrupted record, wrong code and existing destination before new key creation.",
+      "gap": "Synthetic key backend; no Android Keystore or full vault content restoration, pruning or actual external provider durability.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultRecoveryFilesTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "vault_snapshot",
+      "name": "VaultObjectStoreTest",
+      "blob_sha": "09ece6014c4dca133362b8d1ed91ba610bfa3684",
+      "methods": [
+        "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+        "failedAndInterruptedStagesNeverPublishOrReplace",
+        "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+      ],
+      "covered": "Bound snapshot addition preserves old manifest and exact previous membership; failed stage retained and not replayed; restore rejects unauthenticated/incomplete input.",
+      "gap": "Fixture cipher, not production AEAD or nonce allocation proof; no retention executor or live rollback/freshness anchor.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "vault_wrap",
+      "name": "VaultKeyWrapTest",
+      "blob_sha": "469970d4e76fc31687d7daa705710bb6152e6529",
+      "methods": [
+        "authenticatedRewrapAndRecovery",
+        "rejectWrongAuthorityMalformedAndTamperedEnvelope"
+      ],
+      "covered": "Authenticated key wrapping round-trip with separate recovery and replacement key; context/tamper denied; old authentic envelope replay demonstrably still accepted.",
+      "gap": "Host key envelope only; not freshness, actual device key protection, or plaintext cache removal.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultKeyWrapTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "vault_device_keys",
+      "name": "VaultDeviceKeysTest",
+      "blob_sha": "60a44b587452c777afee42e05feb8ae3f40912c9",
+      "methods": [
+        "lookupNeverProvisionsOrReplaces",
+        "separateRecoverySlotDoesNotDestroyOldKey"
+      ],
+      "covered": "Lookup unavailable key does not provision, duplicate creation denied, recovery slot independently created while prior key still usable.",
+      "gap": "Synthetic key backend only; no StrongBox, OS authentication, encryption-level or rollback protection.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultDeviceKeysTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "peer_tls",
+      "name": "PeerTlsTransportTest",
+      "blob_sha": "1844b172bf20f76391ca6cb0b2ded52fa0336480",
+      "methods": [
+        "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse",
+        "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+        "publicPairingCardRoundTripsWithoutGrantingTrust"
+      ],
+      "covered": "Loopback TLS trust forgetting interrupts blocked receive; wrong pin prevents application byte exchange; bounded public pairing card alone creates no trust.",
+      "gap": "No Android LAN permission, discovery callback, network switch, or real cross-device session.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PeerTlsTransportTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "dav_session",
+      "name": "DavSessionTest",
+      "blob_sha": "5f56589909efefde2caf3a08ba0450d48f24c9a5",
+      "methods": [
+        "basicSessionCannotSilentlyDowngradeToAnonymous",
+        "lateStageCancellationRetainsRecoveryWithoutReceipt",
+        "staleViewAndClosedSessionCannotStartOrDeliver"
+      ],
+      "covered": "Missing Basic credentials never fall back to anonymous; cancellation suppresses receipt but retains private verified stage; closed/stale session rejects start/result.",
+      "gap": "Synthetic transport session; no real profile/account switch, OS permission, network retry budget or provider persistence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "dav_navigation",
+      "name": "DavNavigationTest",
+      "blob_sha": "21bf529d31ef2265d322926c299b58f20c91b162",
+      "methods": [
+        "partialListAllowsOnlyObservedKnownBoundedFile",
+        "supersededAndDuplicateResultsIgnored"
+      ],
+      "covered": "Partial listing admits only exact known-size bounded observed file; stale navigation and duplicate results rejected.",
+      "gap": "No real remote disconnect/version/cursor or full coverage claim.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
+    },
+    {
+      "key": "zip_workspace",
+      "name": "ZipPreviewWorkspaceTest",
+      "blob_sha": "ddbca8b6aa15cbe5c52f4c6da4c151080beadf1c",
+      "methods": [
+        "cancelledCopyCleansOnlyItsOwnSlot",
+        "malformedArchiveAndSizeMismatchAreCleaned",
+        "symlinkAndDirectoryInSlotNeverRemoved"
+      ],
+      "covered": "Cancelled or malformed ZIP metadata workspace read cleans its own staging slot; mismatched length rejected; symlink and foreign directory preserved.",
+      "gap": "No extraction/output quotas, process death or disk-full; metadata staging only.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
     }
   ],
   "rows": [
@@ -951,11 +1083,22 @@
         "FLR-05"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-011",
@@ -1148,11 +1291,20 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls"
+        "dav_tls",
+        "dav_session"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "dav_session",
+          "methods": [
+            "basicSessionCannotSilentlyDowngradeToAnonymous"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-022",
@@ -1167,11 +1319,20 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "dav_tls",
-        "dav_stage"
+        "dav_stage",
+        "dav_navigation"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "dav_navigation",
+          "methods": [
+            "partialListAllowsOnlyObservedKnownBoundedFile"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-023",
@@ -1199,11 +1360,21 @@
         "FLR-12"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "peer_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-025",
@@ -1256,11 +1427,21 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "peer",
-        "peer_receive"
+        "peer_receive",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-028",
@@ -1275,11 +1456,20 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "peer",
-        "peer_receive"
+        "peer_receive",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-029",
@@ -1351,11 +1541,21 @@
         "FLR-16"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "peer_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-033",
@@ -1369,11 +1569,29 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect",
+        "vault_recovery_files",
+        "vault_wrap"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "vault_recovery_files",
+          "methods": [
+            "exportReadbackAndIndependentImportRestore",
+            "wrongRecoveryAndExistingStoreNeverCreateDeviceKey"
+          ]
+        },
+        {
+          "group": "vault_wrap",
+          "methods": [
+            "authenticatedRewrapAndRecovery",
+            "rejectWrongAuthorityMalformedAndTamperedEnvelope"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-034",
@@ -1385,11 +1603,21 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_wrap"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_wrap",
+          "methods": [
+            "authenticatedRewrapAndRecovery"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-035",
@@ -1526,11 +1754,28 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "dav_tls",
-        "cloud_auth"
+        "cloud_auth",
+        "peer_tls",
+        "dav_session"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse",
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
+          ]
+        },
+        {
+          "group": "dav_session",
+          "methods": [
+            "staleViewAndClosedSessionCannotStartOrDeliver"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-043",
@@ -2057,11 +2302,21 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect",
+        "vault_snapshot"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "failedAndInterruptedStagesNeverPublishOrReplace"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-072",
@@ -2074,14 +2329,24 @@
       ],
       "product_status": "not_run",
       "classification": "full_scope_feature_gated",
-      "host_evidence_groups": [],
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
       "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
       "scope_gap": {
         "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
         "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
-      }
+      },
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-073",
@@ -2440,11 +2705,20 @@
       "host_evidence_groups": [
         "read_access",
         "request_epoch",
-        "scoped_stage"
+        "scoped_stage",
+        "dav_session"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "dav_session",
+          "methods": [
+            "staleViewAndClosedSessionCannotStartOrDeliver"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-093",
@@ -2855,11 +3129,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect",
+        "vault_recovery_files",
+        "vault_wrap",
+        "vault_device_keys"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "vault_recovery_files",
+          "methods": [
+            "exportReadbackAndIndependentImportRestore",
+            "wrongRecoveryAndExistingStoreNeverCreateDeviceKey"
+          ]
+        },
+        {
+          "group": "vault_wrap",
+          "methods": [
+            "authenticatedRewrapAndRecovery",
+            "rejectWrongAuthorityMalformedAndTamperedEnvelope"
+          ]
+        },
+        {
+          "group": "vault_device_keys",
+          "methods": [
+            "lookupNeverProvisionsOrReplaces",
+            "separateRecoverySlotDoesNotDestroyOldKey"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-117",
@@ -3436,11 +3736,22 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-151",
@@ -3455,11 +3766,21 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "peer",
-        "peer_receive"
+        "peer_receive",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-152",
@@ -3572,11 +3893,22 @@
         "FLR-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "zip_workspace"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "zip_workspace",
+          "methods": [
+            "cancelledCopyCleansOnlyItsOwnSlot",
+            "malformedArchiveAndSizeMismatchAreCleaned"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-158",
@@ -3647,11 +3979,20 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls"
+        "dav_tls",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-162",
@@ -4534,11 +4875,22 @@
         "FLR-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "zip_workspace"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "zip_workspace",
+          "methods": [
+            "cancelledCopyCleansOnlyItsOwnSlot",
+            "malformedArchiveAndSizeMismatchAreCleaned"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-212",
@@ -4568,11 +4920,23 @@
         "FLR-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "zip_workspace"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "zip_workspace",
+          "methods": [
+            "cancelledCopyCleansOnlyItsOwnSlot",
+            "malformedArchiveAndSizeMismatchAreCleaned",
+            "symlinkAndDirectoryInSlotNeverRemoved"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-214",
@@ -4586,11 +4950,20 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls"
+        "dav_tls",
+        "dav_session"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "dav_session",
+          "methods": [
+            "basicSessionCannotSilentlyDowngradeToAnonymous"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-215",
@@ -4692,11 +5065,21 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect",
+        "vault_wrap"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "vault_wrap",
+          "methods": [
+            "authenticatedRewrapAndRecovery",
+            "rejectWrongAuthorityMalformedAndTamperedEnvelope"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-221",
@@ -4895,11 +5278,23 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "failedAndInterruptedStagesNeverPublishOrReplace",
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-233",
@@ -5115,11 +5510,29 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_recovery_files",
+        "vault_device_keys"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_recovery_files",
+          "methods": [
+            "exportReadbackAndIndependentImportRestore",
+            "wrongRecoveryAndExistingStoreNeverCreateDeviceKey"
+          ]
+        },
+        {
+          "group": "vault_device_keys",
+          "methods": [
+            "separateRecoverySlotDoesNotDestroyOldKey"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-246",
@@ -6180,11 +6593,22 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_navigation"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "dav_navigation",
+          "methods": [
+            "partialListAllowsOnlyObservedKnownBoundedFile",
+            "supersededAndDuplicateResultsIgnored"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-306",
@@ -6214,11 +6638,22 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_session"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "dav_session",
+          "methods": [
+            "lateStageCancellationRetainsRecoveryWithoutReceipt",
+            "staleViewAndClosedSessionCannotStartOrDeliver"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-308",
@@ -6246,11 +6681,22 @@
         "FLR-12"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "peer_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-310",
@@ -6396,11 +6842,20 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "peer",
-        "peer_receive"
+        "peer_receive",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-318",
@@ -6433,11 +6888,20 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "peer",
-        "peer_receive"
+        "peer_receive",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-320",
@@ -6609,11 +7073,22 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "failedAndInterruptedStagesNeverPublishOrReplace"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-329",
@@ -6627,11 +7102,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect",
+        "vault_recovery_files",
+        "vault_wrap",
+        "vault_device_keys"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "vault_recovery_files",
+          "methods": [
+            "exportReadbackAndIndependentImportRestore",
+            "wrongRecoveryAndExistingStoreNeverCreateDeviceKey"
+          ]
+        },
+        {
+          "group": "vault_wrap",
+          "methods": [
+            "authenticatedRewrapAndRecovery",
+            "rejectWrongAuthorityMalformedAndTamperedEnvelope"
+          ]
+        },
+        {
+          "group": "vault_device_keys",
+          "methods": [
+            "separateRecoverySlotDoesNotDestroyOldKey"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-330",
@@ -6897,11 +7397,21 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls"
+        "dav_tls",
+        "peer_tls"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-346",
@@ -7974,14 +8484,24 @@
       ],
       "product_status": "not_run",
       "classification": "full_scope_feature_gated",
-      "host_evidence_groups": [],
+      "host_evidence_groups": [
+        "vault_snapshot"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
       "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
       "scope_gap": {
         "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
         "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
-      }
+      },
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-407",
@@ -7994,14 +8514,32 @@
       ],
       "product_status": "not_run",
       "classification": "full_scope_feature_gated",
-      "host_evidence_groups": [],
+      "host_evidence_groups": [
+        "vault_snapshot",
+        "vault_device_keys"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
       "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
       "scope_gap": {
         "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
         "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
-      }
+      },
+      "host_method_refs": [
+        {
+          "group": "vault_snapshot",
+          "methods": [
+            "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+            "failedAndInterruptedStagesNeverPublishOrReplace"
+          ]
+        },
+        {
+          "group": "vault_device_keys",
+          "methods": [
+            "separateRecoverySlotDoesNotDestroyOldKey"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-408",
@@ -8781,11 +9319,21 @@
         "CORE-14"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_session"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Use exact listed observed method subset; full scenario residual remains open.",
+      "host_method_refs": [
+        {
+          "group": "dav_session",
+          "methods": [
+            "basicSessionCannotSilentlyDowngradeToAnonymous"
+          ]
+        }
+      ]
     },
     {
       "id": "TST-452",
@@ -8979,6 +9527,47 @@
       "method_index": "docs/quality/JUNIT-METHODS-52301350804.json",
       "prior_group_method_references_found": 175,
       "prior_group_method_references_unmatched": []
+    },
+    {
+      "commit": "7aeed369a274184a88f5cec180add55cf32f8419",
+      "previous_counts": {
+        "direct_partial_host": 188,
+        "full_scope_feature_gated": 50,
+        "unmatched_direct_evidence": 176,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "vault_recovery_files",
+        "vault_snapshot",
+        "vault_wrap",
+        "vault_device_keys",
+        "peer_tls",
+        "dav_session",
+        "dav_navigation",
+        "zip_workspace"
+      ],
+      "note": "Eight exact 708-source assertion groups with per-ID method subsets, all method identities observed passed. Partial evidence only; no unsupported capability promoted.",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json",
+      "new_direct_partial_ids": [
+        "TST-245",
+        "TST-010",
+        "TST-150",
+        "TST-232",
+        "TST-328",
+        "TST-034",
+        "TST-024",
+        "TST-032",
+        "TST-309",
+        "TST-307",
+        "TST-451",
+        "TST-305",
+        "TST-157",
+        "TST-211",
+        "TST-213"
+      ]
     }
   ]
 }
