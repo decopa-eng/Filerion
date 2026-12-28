@@ -151,6 +151,48 @@ internal object SplitMerge {
         } finally { buffer.fill(0) }
     }
 
+    /** Capture one part while verifying every source part and the whole digest.
+     * Caller owns and clears destination after any subsequent scope/stage check. */
+    fun capturePart(manifest: Manifest, index: Int, destination: ByteArray,
+                    openSource: () -> InputStream, cancelled: () -> Boolean = { false }) {
+        var complete = false
+        try {
+            val parts = validate(manifest)
+            val selected = parts.getOrNull(index) ?: throw IOException("Invalid selected part")
+            if (selected.bytes > 1024L * 1024 || destination.size.toLong() != selected.bytes)
+                throw IOException("Selected part buffer bound")
+            val buffer = ByteArray(BUFFER_BYTES)
+            try {
+                check(cancelled)
+                val whole = digest()
+                var offset = 0
+                val sink = object : OutputStream() {
+                    override fun write(b: Int) {
+                        if (offset >= destination.size) throw IOException("Part overflow")
+                        destination[offset++] = b.toByte()
+                    }
+                    override fun write(b: ByteArray, off: Int, len: Int) {
+                        if (len < 0 || len > destination.size-offset) throw IOException("Part overflow")
+                        b.copyInto(destination,offset,off,off+len)
+                        offset += len
+                    }
+                }
+                openSource().use { input ->
+                    for (part in parts) {
+                        val hash = transfer(input,if (part.index == index) sink else null,
+                            part.bytes,buffer,cancelled,whole)
+                        if (hash != part.sha256) throw IOException("Source part changed")
+                    }
+                    eof(input,cancelled)
+                }
+                check(cancelled)
+                if (offset != destination.size || hex(whole.digest()) != manifest.sha256)
+                    throw IOException("Source manifest changed")
+                complete = true
+            } finally { buffer.fill(0) }
+        } finally { if (!complete) destination.fill(0) }
+    }
+
     /** Split one known-length observation, verify each closed private stage.
      * No manifest is returned until all parts, source EOF and closure succeed. */
     fun split(bytes: Long, partBytes: Long, openSource: () -> InputStream,

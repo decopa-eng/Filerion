@@ -1785,7 +1785,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
-                        is PreviewContent.SplitManifest -> showSplitManifest(preview.value)
+                        is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2043,15 +2043,32 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showSplitManifest(manifest: SplitMerge.Manifest) {
+    private fun showSplitManifest(manifest: SplitMerge.Manifest, entry: DirectoryEntry,
+                                  snapshot: DirectoryResult.Entries) {
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !SplitManifestPreview.eligible(entry,snapshot)) return
         propertiesDialog?.dismiss()
+        val parts = manifest.parts
+        val picker = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,
+                parts.map { getString(R.string.split_part_label,it.index+1,it.bytes) }).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            contentDescription = getString(R.string.split_part_choose)
+            isSaveEnabled = false
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.split_manifest_notice,manifest.parts.size,manifest.bytes)
+                text = getString(R.string.split_manifest_notice,parts.size,manifest.bytes)
                 isSaveEnabled = false
             })
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.split_part_notice)
+                isSaveEnabled = false
+            })
+            addView(picker)
             addView(TextView(this@MainActivity).apply {
                 text = SplitMerge.encode(manifest)
                 typeface = Typeface.MONOSPACE
@@ -2061,10 +2078,69 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.split_manifest_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .setNeutralButton(R.string.split_part_export,null)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            val part = parts.getOrNull(picker.selectedItemPosition) ?: return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) { prepareSplitPart(entry,snapshot,tab,manifest,part.index) }
+        }
+    }
+
+    private fun prepareSplitPart(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                                 tab: ExplorerTab<Uri>, manifest: SplitMerge.Manifest, index: Int) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
+        val authority = selected.authority ?: return
+        val selectedTrail = tab.trail
+        val mime = "application/octet-stream"
+        val name = "filerion-part-" + (index+1).toString().padStart(3,'0') + ".bin"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = SafSplitManifestReader(applicationContext).stagePart(selected,
+                        selectedTrail.currentId,entry,snapshot,cancellation,manifest,index,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
+                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !isGrantedTree(selected)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun showChecksum(evidence: StagedCopyEvidence, entry: DirectoryEntry,

@@ -57,6 +57,40 @@ class SplitMergeTest {
         rejected { SplitMerge.inspect(3,2,{ error("opened") },{ true }) }
     }
 
+    @Test fun capturesOnlySelectedPartAfterWholeManifestAgreementAndClearsFailures() {
+        val partBytes = SplitManifestPreview.PART_BYTES
+        val bytes = ByteArray(partBytes.toInt()+3) { (it % 251).toByte() }
+        val entry = DirectoryEntry("id","file.bin","application/octet-stream",bytes.size.toLong(),null)
+        val listing = DirectoryResult.Entries(listOf(entry),true)
+        val manifest = SplitMerge.inspect(bytes.size.toLong(),partBytes,{ ByteArrayInputStream(bytes) })
+        val selected = ByteArray(3)
+        SplitManifestPreview.captureObserved(entry,listing,entry.sizeBytes,manifest,1,selected,
+            { ByteArrayInputStream(bytes) },{ false })
+        check(selected.contentEquals(bytes.takeLast(3).toByteArray()))
+        fun fail(action: () -> Unit) {
+            selected.fill(7)
+            rejected(action)
+            check(selected.all { it == 0.toByte() })
+        }
+        fail { SplitManifestPreview.captureObserved(entry,listing,entry.sizeBytes,manifest,1,selected,
+            { ByteArrayInputStream(bytes.copyOf().apply { this[0]=99 }) },{ false }) }
+        val badWhole = SplitMerge.Manifest(manifest.bytes,manifest.partBytes,"0".repeat(64),manifest.parts)
+        fail { SplitMerge.capturePart(badWhole,1,selected,{ ByteArrayInputStream(bytes) }) }
+        fail { SplitManifestPreview.captureObserved(entry,listing,null,manifest,1,selected,
+            { error("opened") },{ false }) }
+        fail { SplitManifestPreview.captureObserved(entry.copy(),listing,entry.sizeBytes,manifest,1,selected,
+            { error("opened") },{ false }) }
+        fail { SplitMerge.capturePart(manifest,99,selected,{ error("opened") }) }
+        fail { SplitMerge.capturePart(manifest,1,selected,{ error("opened") },{ true }) }
+        fail { SplitMerge.capturePart(manifest,1,selected,{
+            object : ByteArrayInputStream(bytes) {
+                override fun close() { throw IOException("source close failed") }
+            }
+        }) }
+        fail { SplitMerge.capturePart(manifest,1,selected,{ ByteArrayInputStream(bytes.copyOf(bytes.size-1)) }) }
+        fail { SplitMerge.capturePart(manifest,1,selected,{ ByteArrayInputStream(bytes.copyOf(bytes.size+1)) }) }
+    }
+
     @Test fun rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages() {
         val manifest = split(byteArrayOf(1,2,3,4,5,6,7),Stages())
         val lines = SplitMerge.encode(manifest).trimEnd('\n').split('\n')
