@@ -215,4 +215,91 @@ class VaultObjectStoreTest {
             denied { store.openManifest(id, key, FixtureCipher(), 4) }
         } finally { key.fill(0) }
     }
+
+    private class BackupTarget(private val path: java.nio.file.Path) : NewDocumentTarget {
+        override val fingerprint = "b".repeat(64)
+        override fun checkEmpty() {
+            if (!Files.isRegularFile(path) || Files.size(path) != 0L) throw IOException("Target not empty")
+        }
+        override fun openOutput(): OutputStream = Files.newOutputStream(path)
+        override fun openRead(): InputStream = Files.newInputStream(path)
+        override fun checkAfter(expectedBytes: Long) {
+            if (Files.size(path) != expectedBytes) throw IOException("Target size mismatch")
+        }
+    }
+
+    @Test fun backupExportsExactAuthenticatedSnapshotAndSeparateRecoveryRecord() {
+        val root = temp.newFolder().toPath()
+        val store = VaultObjectStore(root, 4096, 16)
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault, ctx.generation, 1, UUID.randomUUID())
+        val recovery = VaultRecoveryId(ctx.vault, ctx.generation, UUID.randomUUID())
+        try {
+            val a = store.seal(ctx, 8, FixtureCipher(), ::input)
+            val b = store.seal(ctx.copy(objectId = UUID.randomUUID()), 8, FixtureCipher(), ::input)
+            store.publishManifest(id, key, listOf(b, a), FixtureCipher(), 8)
+            val manifest = Files.readAllBytes(root.resolve(manifestStem(id) + ".manifest"))
+            Files.write(root.resolve("unknown.object"), byteArrayOf(99))
+            VaultRecovery.create(recovery, key).use { material ->
+                val record = material.record()
+                val secret = material.takeSecret()
+                try {
+                    val code = VaultRecoveryCode.encode(secret)
+                    val target = temp.newFile().toPath()
+                    val operation = UUID.randomUUID()
+                    val workspace = PrivateCopyStager(temp.newFolder().toPath())
+                    val expected = VaultBackup.prefix(record, manifest) +
+                        listOf(a, b).sortedBy { it.context.objectId }
+                            .fold(ByteArray(0)) { bytes, entry ->
+                                bytes + Files.readAllBytes(root.resolve(stem(entry.context) + ".object"))
+                            }
+                    val receipt = store.exportBackup(id, key, recovery, record, code, FixtureCipher(),
+                        expected.size.toLong(), workspace, operation, BackupTarget(target))
+                    assertArrayEquals(expected, Files.readAllBytes(target))
+                    assertEquals(expected.size.toLong(), receipt.evidence.bytes)
+                    assertEquals(CopyPhase.COMMITTED, workspace.checkpoint(operation)?.progress?.phase)
+                    assertTrue(code.all { it == '\u0000' })
+                    assertArrayEquals(manifest, Files.readAllBytes(root.resolve(manifestStem(id) + ".manifest")))
+                    assertEquals(setOf(a,b), store.openManifest(id,key,FixtureCipher(),8).toSet())
+                } finally { secret.fill(0) }
+            }
+        } finally { key.fill(0) }
+    }
+
+    @Test fun backupDeniesWrongRecoveryBudgetAndCorruptSourceBeforeTargetWrite() {
+        val root = temp.newFolder().toPath()
+        val store = VaultObjectStore(root,4096,16)
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val recovery = VaultRecoveryId(ctx.vault,ctx.generation,UUID.randomUUID())
+        val workspace = PrivateCopyStager(temp.newFolder().toPath())
+        val target = temp.newFile().toPath()
+        try {
+            val a = store.seal(ctx,8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(a),FixtureCipher(),4)
+            VaultRecovery.create(recovery,key).use { material ->
+                val record = material.record()
+                val secret = material.takeSecret()
+                try {
+                    fun reject(code: CharArray, limit: Long) {
+                        val op = UUID.randomUUID()
+                        denied { store.exportBackup(id,key,recovery,record,code,FixtureCipher(),
+                            limit,workspace,op,BackupTarget(target)) }
+                        assertTrue(code.all { it == '\u0000' })
+                        assertNull(workspace.checkpoint(op))
+                        assertEquals(0L, Files.size(target))
+                    }
+                    val wrong = VaultRecoveryCode.encode(secret).also {
+                        it[0] = if (it[0] == 'A') 'B' else 'A'
+                    }
+                    reject(wrong,4096)
+                    reject(VaultRecoveryCode.encode(secret),1)
+                    Files.write(root.resolve(stem(ctx)+".object"),byteArrayOf(42,1,2,9))
+                    reject(VaultRecoveryCode.encode(secret),4096)
+                } finally { secret.fill(0) }
+            }
+        } finally { key.fill(0) }
+    }
 }

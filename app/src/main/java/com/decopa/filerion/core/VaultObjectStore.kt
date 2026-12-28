@@ -305,4 +305,66 @@ internal class VaultObjectStore(
                 maxVerifyBytes, cancelled)
         } finally { active = false }
     }
+
+    /** Export one explicitly selected, fully verified historical snapshot.
+     * Re-entered recovery code must authenticate the supplied encrypted
+     * recovery record and recover the same data key. Only ciphertext goes
+     * through SafeCore staging and the explicitly fresh target. No source
+     * mutation, retry, deletion, latest-state or durable backup claim. */
+    @Synchronized
+    fun exportBackup(expected: VaultManifestId, dataKey: ByteArray,
+                     recoveryId: VaultRecoveryId, recoveryRecord: ByteArray, entered: CharArray,
+                     cipher: VaultObjectCipher, maxBackupBytes: Long,
+                     workspace: PrivateCopyStager, operationId: java.util.UUID,
+                     target: NewDocumentTarget, cancelled: () -> Boolean = { false }): NewDocumentReceipt {
+        try {
+            return checked {
+                if (active || dataKey.size != 32 || recoveryRecord.size != VaultRecovery.RECORD_BYTES ||
+                    recoveryId.vault != expected.vault || recoveryId.generation != expected.generation ||
+                    maxBackupBytes < 0) throw rejected()
+                val ownedKey = dataKey.copyOf()
+                active = true
+                try {
+                    check(cancelled)
+                    val record = recoveryRecord.copyOf()
+                    val secret = VaultRecoveryCode.decode(entered) ?: throw rejected()
+                    try {
+                        val recovered = VaultRecovery.open(recoveryId, record, secret)
+                        try {
+                            if (!java.security.MessageDigest.isEqual(ownedKey, recovered)) throw rejected()
+                        } finally { recovered.fill(0) }
+                    } finally {
+                        secret.fill(0)
+                        entered.fill('\u0000')
+                    }
+                    if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+                    val manifest = readManifest(directory.resolve(manifestStem(expected) + ".manifest"), cancelled)
+                    val prefix = VaultBackup.prefix(record, manifest)
+                    if (prefix.size.toLong() > maxBackupBytes) throw rejected()
+                    val budget = minOf(maxStoredBytes, maxBackupBytes - prefix.size)
+                    val entries = verifyEntries(VaultManifest.open(expected, ownedKey, manifest),
+                        cipher, budget, cancelled)
+                    var total = prefix.size.toLong()
+                    for (entry in entries) {
+                        if (entry.ciphertextBytes > maxBackupBytes - total) throw rejected()
+                        total += entry.ciphertextBytes
+                    }
+                    check(cancelled)
+                    val staged = workspace.stage(operationId, {
+                        VaultBackup.Source(prefix, entries, { entry ->
+                            val path = directory.resolve(stem(entry.context) + ".object")
+                            if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                                Files.size(path) != entry.ciphertextBytes) throw rejected()
+                            Files.newInputStream(path, NOFOLLOW_LINKS)
+                        }, cancelled)
+                    }, total, total, cancelled)
+                    check(cancelled)
+                    workspace.exportNewDocument(staged, target, cancelled)
+                } finally {
+                    ownedKey.fill(0)
+                    active = false
+                }
+            }
+        } finally { entered.fill('\u0000') }
+    }
 }
