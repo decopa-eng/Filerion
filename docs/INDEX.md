@@ -542,3 +542,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault streaming candidate probe](../scripts/probe_vault_streaming_candidate.py)
 - [Tink passive artifact observations](quality/VAULT-TINK-PASSIVE-52221290903.json)
 - [Tink Android graph review](../scripts/probe_vault_streaming_graph.py)
+- [Tink Android graph evidence](quality/VAULT-TINK-GRAPH-52221546696.json)
+- [Vault streaming fixture](quality/probes/VaultStreamingProbe.java)

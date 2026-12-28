@@ -1,0 +1,596 @@
+{
+  "run_id": 52221546696,
+  "job_id": 161488403205,
+  "conclusion": "success",
+  "commit": "3996cd59ebc56ab7d3c32dbb80fe6e8d88c4ea73",
+  "baseline_artifacts": 2,
+  "candidate_artifacts": 7,
+  "added_artifacts": 5,
+  "added_compressed_bytes": 3895290,
+  "inventory_records": 5,
+  "notice_records": 0,
+  "osv_queries": 7,
+  "matched_coordinates": 0,
+  "effective_graph_resolved": true,
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "candidate_executed": false,
+  "dependency_adoption": false,
+  "guard_fixtures": 5,
+  "graphs": [
+    {
+      "scope": "baseline",
+      "nodes": [
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        }
+      ]
+    },
+    {
+      "scope": "candidate",
+      "nodes": [
+        "androidx.annotation:annotation-jvm:1.8.2",
+        "com.google.code.findbugs:jsr305:3.0.2",
+        "com.google.code.gson:gson:2.13.2",
+        "com.google.crypto.tink:tink-android:1.24.0",
+        "com.google.errorprone:error_prone_annotations:2.41.0",
+        "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "org.jetbrains:annotations:13.0",
+        "project::app"
+      ],
+      "edges": [
+        {
+          "from": "project::app",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "constraint": false
+        },
+        {
+          "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "to": "org.jetbrains:annotations:13.0",
+          "requested": "org.jetbrains:annotations:13.0",
+          "constraint": false
+        },
+        {
+          "from": "project::app",
+          "to": "com.google.crypto.tink:tink-android:1.24.0",
+          "requested": "com.google.crypto.tink:tink-android:1.24.0",
+          "constraint": false
+        },
+        {
+          "from": "com.google.crypto.tink:tink-android:1.24.0",
+          "to": "androidx.annotation:annotation-jvm:1.8.2",
+          "requested": "androidx.annotation:annotation-jvm:1.8.2",
+          "constraint": false
+        },
+        {
+          "from": "androidx.annotation:annotation-jvm:1.8.2",
+          "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "requested": "org.jetbrains.kotlin:kotlin-stdlib:1.7.10",
+          "constraint": false
+        },
+        {
+          "from": "com.google.crypto.tink:tink-android:1.24.0",
+          "to": "com.google.code.findbugs:jsr305:3.0.2",
+          "requested": "com.google.code.findbugs:jsr305:3.0.2",
+          "constraint": false
+        },
+        {
+          "from": "com.google.crypto.tink:tink-android:1.24.0",
+          "to": "com.google.code.gson:gson:2.13.2",
+          "requested": "com.google.code.gson:gson:2.13.2",
+          "constraint": false
+        },
+        {
+          "from": "com.google.code.gson:gson:2.13.2",
+          "to": "com.google.errorprone:error_prone_annotations:2.41.0",
+          "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+          "constraint": false
+        },
+        {
+          "from": "com.google.crypto.tink:tink-android:1.24.0",
+          "to": "com.google.errorprone:error_prone_annotations:2.41.0",
+          "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+          "constraint": false
+        }
+      ],
+      "artifacts": [
+        {
+          "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+          "name": "annotation-jvm-1.8.2.jar",
+          "bytes": 56126,
+          "sha256": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6"
+        },
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "name": "annotations-13.0.jar",
+          "bytes": 17536,
+          "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+          "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+          "name": "error_prone_annotations-2.41.0.jar",
+          "bytes": 20389,
+          "sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+        },
+        {
+          "coordinate": "com.google.code.gson:gson:2.13.2",
+          "name": "gson-2.13.2.jar",
+          "bytes": 289901,
+          "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0"
+        },
+        {
+          "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+          "name": "jsr305-3.0.2.jar",
+          "bytes": 19936,
+          "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "name": "kotlin-stdlib-2.4.20.jar",
+          "bytes": 1853314,
+          "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+        },
+        {
+          "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+          "name": "tink-android-1.24.0.jar",
+          "bytes": 3508938,
+          "sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e"
+        }
+      ]
+    }
+  ],
+  "delta": {
+    "added_artifacts": [
+      {
+        "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+        "name": "annotation-jvm-1.8.2.jar",
+        "bytes": 56126,
+        "sha256": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6"
+      },
+      {
+        "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+        "name": "jsr305-3.0.2.jar",
+        "bytes": 19936,
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      },
+      {
+        "coordinate": "com.google.code.gson:gson:2.13.2",
+        "name": "gson-2.13.2.jar",
+        "bytes": 289901,
+        "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0"
+      },
+      {
+        "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+        "name": "tink-android-1.24.0.jar",
+        "bytes": 3508938,
+        "sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e"
+      },
+      {
+        "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "name": "error_prone_annotations-2.41.0.jar",
+        "bytes": 20389,
+        "sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+      }
+    ],
+    "added_compressed_bytes": 3895290
+  },
+  "records": [
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+      "name": "annotation-jvm-1.8.2.jar",
+      "bytes": 56126,
+      "sha256": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6",
+      "packaging": "jar",
+      "origin": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.8.2/annotation-jvm-1.8.2",
+      "pom_sha256": "7d3b2860ea36511153a9713559dab60d77f72167fadc9c1c3198c23035fbc480",
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "notices": [],
+      "source_archive": {
+        "origin": "https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.8.2/annotation-jvm-1.8.2-sources.jar",
+        "sha256": "5add69d7bb907ade52823bf4b15730a1a32cfce6657bfbe7eb865b00107a6369",
+        "bytes": 67324
+      },
+      "source_header_leads": [
+        {
+          "member": "jvmMain/androidx/annotation/AnimRes.jvm.kt",
+          "sha256": "112331fa20ed11a2311644f2b9cef74da0274eac198f18ec6b16bac4e6f82613",
+          "text": "/*\n * Copyright (C) 2014 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 23
+        },
+        {
+          "member": "jvmMain/androidx/annotation/BinderThread.jvm.kt",
+          "sha256": "3eef9d928917c18427704cbdf31a57e9548a88a918cbb3924a2cfbff04a86ffd",
+          "text": "/*\n * Copyright (C) 2015 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 14
+        },
+        {
+          "member": "jvmMain/androidx/annotation/ChecksSdkIntAtLeast.jvm.kt",
+          "sha256": "fd14cf2373f18c32e45014401759f2d03327d918729be380314118647b82784c",
+          "text": "/*\n * Copyright (C) 2020 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "jvmMain/androidx/annotation/ContentView.jvm.kt",
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c",
+          "text": "/*\n * Copyright 2019 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "jvmMain/androidx/annotation/DeprecatedSinceApi.jvm.kt",
+          "sha256": "a34cd7c49b07da7319aadce0fee47da135773758afb314667d92ecc29657deb4",
+          "text": "/*\n * Copyright (C) 2022 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 5
+        },
+        {
+          "member": "jvmMain/androidx/annotation/Dimension.jvm.kt",
+          "sha256": "bd681efb8799978450f2abfdb13bf66aa8e2050c974625bf6ab8e184d4500b65",
+          "text": "/*\n * Copyright (C) 2016 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 9
+        },
+        {
+          "member": "jvmMain/androidx/annotation/DisplayContext.jvm.kt",
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee",
+          "text": "/*\n * Copyright 2021 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "jvmMain/androidx/annotation/FontRes.jvm.kt",
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6",
+          "text": "/*\n * Copyright (C) 2017 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 5
+        },
+        {
+          "member": "jvmMain/androidx/annotation/NonNull.jvm.kt",
+          "sha256": "324242fc42ca1fe5892a57220c8a8720f68f1d5923bd69f0fc4e63f2b032656f",
+          "text": "/*\n * Copyright (C) 2013 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "jvmMain/androidx/annotation/ReplaceWith.jvm.kt",
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5",
+          "text": "/*\n * Copyright 2024 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "commonMain/androidx/annotation/Discouraged.kt",
+          "sha256": "883fc7ae513b62f8c406fe00a6dda4a281a059fc674b554c6e24ee0e36347193",
+          "text": "/*\n * Copyright (C) 2021 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "commonMain/androidx/annotation/RequiresApi.kt",
+          "sha256": "ffbf3b8a42860b5eaa8228cca1c1f328305ad749737bef00ef43520d8f5e48b7",
+          "text": "/*\n * Copyright 2023 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "commonMain/androidx/annotation/RequiresFeature.kt",
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0",
+          "text": "/*\n * Copyright 2018 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "name": "jsr305-3.0.2.jar",
+      "bytes": 19936,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2",
+      "pom_sha256": "19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe",
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "notices": [],
+      "source_archive": {
+        "origin": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2-sources.jar",
+        "sha256": "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b",
+        "bytes": 18102
+      },
+      "source_header_leads": [
+        {
+          "member": "javax/annotation/concurrent/GuardedBy.java",
+          "sha256": "126a1126efb3c2ec7abe38fbb520ca6459525ac353bf0b259d78d759cc75b58e",
+          "text": "/*\n * Copyright (c) 2005 Brian Goetz\n * Released under the Creative Commons Attribution License\n *   (http://creativecommons.org/licenses/by/2.5)\n * Official home: http://www.jcip.net\n */",
+          "occurrences": 4
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "name": "gson-2.13.2.jar",
+      "bytes": 289901,
+      "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2",
+      "pom_sha256": "3aa06aa7c0f9af092961a42d09578e4324be146348a0ee6ed47857f7c2677b76",
+      "license_declarations": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "notices": [],
+      "source_archive": {
+        "origin": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.13.2/gson-2.13.2-sources.jar",
+        "sha256": "058974b69cb7b0a04712278e11870e84ee8cd8fb5f551bd8401e72ba6638bfef",
+        "bytes": 207421
+      },
+      "source_header_leads": [
+        {
+          "member": "com/google/gson/ExclusionStrategy.java",
+          "sha256": "c9c285dbef62beb3c04fedb3990184124e8df78ae919ea21e7243c53d920011f",
+          "text": "/*\n * Copyright (C) 2008 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 30
+        },
+        {
+          "member": "com/google/gson/FieldAttributes.java",
+          "sha256": "edbaf0b326d9f78618036d5e3fcd99fde7e66468d009013b7ee34c655262b1cc",
+          "text": "/*\n * Copyright (C) 2009 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "com/google/gson/FormattingStyle.java",
+          "sha256": "62f9a87a4d354eaf592d9dcd61c5863128c6506f640e2f3967d0a98f2724d434",
+          "text": "/*\n * Copyright (C) 2022 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "com/google/gson/JsonSyntaxException.java",
+          "sha256": "dedd8d9107f2fa208a6fffdc2bd2803ede1104dc924e997938da3073d32e1057",
+          "text": "/*\n * Copyright (C) 2010 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "com/google/gson/ToNumberPolicy.java",
+          "sha256": "037120081e614adbe1c42f542f6f31d8521b2dc58b5d18e6b8a0c7f2ba11dca0",
+          "text": "/*\n * Copyright (C) 2021 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "com/google/gson/TypeAdapter.java",
+          "sha256": "37ecbe1fa3e01b951b39e397e2119cca5ab2004a1141b524530e188650c9ecb5",
+          "text": "/*\n * Copyright (C) 2011 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 12
+        },
+        {
+          "member": "com/google/gson/annotations/JsonAdapter.java",
+          "sha256": "c53f8ad493c13a836f71aabd72594cb2e667a1c45a3065f7cb959fec24bc3687",
+          "text": "/*\n * Copyright (C) 2014 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "com/google/gson/internal/ConstructorConstructor.java",
+          "sha256": "d7ce9e8797a58ad957eea97c5ceb8ac988300a46015e877b010b1bda616deafb",
+          "text": "/*\n * Copyright (C) 2011 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 7
+        },
+        {
+          "member": "com/google/gson/internal/JavaVersion.java",
+          "sha256": "4c6a4eb35d2fd425aba6035abb92879be7b25ecbfbf624bbf961573aca09c387",
+          "text": "/*\n * Copyright (C) 2017 The Gson authors\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "com/google/gson/internal/LinkedTreeMap.java",
+          "sha256": "83941d01778827dd77a9ad728797392686d44de2df3aab35765fe4547c7d022b",
+          "text": "/*\n * Copyright (C) 2010 The Android Open Source Project\n * Copyright (C) 2012 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "com/google/gson/internal/NonNullElementWrapperList.java",
+          "sha256": "cf4507780b7536570a87d1ac6c4f72d6200921a12e554dfa532e1b71a23df8dc",
+          "text": "/*\n * Copyright (C) 2018 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "com/google/gson/internal/bind/EnumTypeAdapter.java",
+          "sha256": "f94897badaeea28de09b06fe36a58e018cf57f6be0e288185474cdd6abe18e4c",
+          "text": "/*\n * Copyright (C) 2024 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        },
+        {
+          "member": "com/google/gson/internal/bind/NumberTypeAdapter.java",
+          "sha256": "1d8a763ac8b7bb759ecd7b9d781074e074cf7cca6f84bb3a873baefbd9298d6a",
+          "text": "/*\n * Copyright (C) 2020 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 3
+        },
+        {
+          "member": "com/google/gson/internal/bind/util/ISO8601Utils.java",
+          "sha256": "7320c59d690317c46151f2ad5fe9c451008f5035c8501d5abb73c3dc0ab0c4a5",
+          "text": "/*\n * Copyright (C) 2015 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "com/google/gson/stream/JsonReader.java",
+          "sha256": "4f7600a78597b23d1d8f8e32f14a643268c38082e7bfb69b92accb8310761cee",
+          "text": "/*\n * Copyright (C) 2010 Google Inc.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 5
+        },
+        {
+          "member": "com/google/gson/internal/GsonBuildConfig.java",
+          "sha256": "1c4d856d37d271dec191067fa93924fc006560f2a96b799ba70be1d53c568d12",
+          "text": "/*\n * Copyright (C) 2018 The Gson authors\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n * http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "name": "tink-android-1.24.0.jar",
+      "bytes": 3508938,
+      "sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink-android/1.24.0/tink-android-1.24.0",
+      "pom_sha256": "ccaabd3e92984057efbe19ed02db93affbfa2770111a36b82eb9893b72093546",
+      "license_declarations": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "notices": [],
+      "source_archive": {
+        "origin": "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink-android/1.24.0/tink-android-1.24.0-sources.jar",
+        "sha256": "2391f70aaf3ae470bde35101240a7f55ddeeb93844ab43da2ebce6c6661559d4",
+        "bytes": 5567605
+      },
+      "source_header_leads": [
+        {
+          "member": "com/google/crypto/tink/internal/JsonParser.java",
+          "sha256": "792d03891354a29783c6748fe2eed474724523987e1ed807ccffcef911fd9778",
+          "text": "/*\n * Copyright 2011 Google LLC\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "com/google/crypto/tink/subtle/Base64.java",
+          "sha256": "41845febcd9458cc67174fa6c5de8d6070fdab00f336f834d22135c0e7e29ecd",
+          "text": "/*\n * Copyright (C) 2010 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        }
+      ],
+      "license_clearance": false
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+      "name": "error_prone_annotations-2.41.0.jar",
+      "bytes": 20389,
+      "sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc",
+      "packaging": "jar",
+      "origin": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0",
+      "pom_sha256": "a151df1e2e0b48618d8b06a180748a29b3abb39b1b2396f6a1c879a727488c6e",
+      "license_declarations": [
+        {
+          "name": "Apache 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "notices": [],
+      "source_archive": {
+        "origin": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.41.0/error_prone_annotations-2.41.0-sources.jar",
+        "sha256": "8885bccb4277d4de785da8e5cd9b8610cc12fb3740776741555639afb92ec849",
+        "bytes": 40096
+      },
+      "source_header_leads": [
+        {
+          "member": "module-info.java",
+          "sha256": "80bb5643c4bd201c7306a48cd8a7e9069cae786d25aab3b734ae2b093baea342",
+          "text": "/*\n * Copyright 2015 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 10
+        },
+        {
+          "member": "com/google/errorprone/annotations/Keep.java",
+          "sha256": "be363ad0f0a1f69a0e6bf014d2147b89977a914ea2083962a6e218e3edcd09ca",
+          "text": "/*\n * Copyright 2021 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "com/google/errorprone/annotations/CheckReturnValue.java",
+          "sha256": "3d6cfaead17fe243949f66ae8c8311c3dd2e1e79af3e305d5a71eb0e2f2aec69",
+          "text": "/*\n * Copyright 2017 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 4
+        },
+        {
+          "member": "com/google/errorprone/annotations/NoAllocation.java",
+          "sha256": "3bd8c2bec0bad3254596d46b7ed1bb1d772d3076e868b464e13630d8e951c068",
+          "text": "/*\n * Copyright 2014 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 3
+        },
+        {
+          "member": "com/google/errorprone/annotations/CompatibleWith.java",
+          "sha256": "db6296ab6266013c16f53e9ade9789598b1c66e16179a5236f85df287b13c4c0",
+          "text": "/*\n * Copyright 2016 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 6
+        },
+        {
+          "member": "com/google/errorprone/annotations/ThreadSafe.java",
+          "sha256": "e78c246af482b43258f6968ee7a998fa699f4b4a03e42c9902ee1ad8a4f3682e",
+          "text": "/*\n * Copyright 2023 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 1
+        },
+        {
+          "member": "com/google/errorprone/annotations/ImmutableTypeParameter.java",
+          "sha256": "b9c026aaba308f1635696dba23b986237a9ab95d94e6333d9847454cad4ed7d5",
+          "text": "/*\n * Copyright 2018 The Error Prone Authors.\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *     http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "occurrences": 2
+        }
+      ],
+      "license_clearance": false
+    }
+  ],
+  "advisory": [
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "advisories": []
+    }
+  ],
+  "planning_run": 52221546654,
+  "planning_conclusion": "success",
+  "workflow_correction_planning_run": 52221636475,
+  "workflow_correction_planning_conclusion": "success"
+}
