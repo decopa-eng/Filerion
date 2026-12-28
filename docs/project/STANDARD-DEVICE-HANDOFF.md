@@ -128,3 +128,5 @@ TST-339 candidate: verify explicitly assigned complete set, then use merge/save 
 D3 candidate: compare known small and unknown-size image/text/SRT input; over/under-declared lengths and cancellation must fail as before. Host buffer-length checks are not device PSS measurement; actual device not_run.
 
 D3 candidate: known small complete draft/checksum and selected part must preserve exact contents, digest, EOF excess rejection and cancellation/close checks with shorter scratch. Unknown size stays bounded; no process RAM or physical measurement claim.
+
+D6 candidate: duplicate scan preplans only admitted whole groups; compare small/empty group matches, skipped over-budget group, denial and cancellation with existing semantics. Scratch size verified by host assertions only after exact CI, device PSS not_run.
