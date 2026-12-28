@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `2c3c9ce5bd42b62fc212e964422f2bf5e143edd7`, 743/743, 92 reports, zero failures/errors/skips, signed standard debug APK 4383013 bytes, zero permissions. [Build](docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json) and [method index](docs/quality/JUNIT-METHODS-52338950004.json); no retained APK. Fixed template host assertions passed. TST-259 and TST-355 narrow evidence linked using existing export/epoch/duplicate-scan methods; no new host test or Android run. Actual provider picker, exclusive creation, rapid refresh and physical acceptance not_run.
+
+455 proposed product IDs remain not_run; 203 direct partial host candidates, 208 with explicit method subsets, 159 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize remaining useful local features and review existing evidence; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — fixed templates awaiting CI
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `48b51aaae193970eaac38d296632d16f95807d20`, 742/742, 91 reports, zero failures/errors/skips, signed standard debug APK 4370053 bytes, zero permissions. [Build](docs/quality/BOUNDED-EDIT-BUILD-52337132988.json) and [method index](docs/quality/JUNIT-METHODS-52337132988.json); no retained APK. Bounded edit host admission passed; actual InputFilter/IME not_run. TST-259 inert new-file templates authored: fixed empty text, Markdown and JSON bytes, displayed preview, private stage and existing one-shot CREATE_DOCUMENT picker; no new current-folder write or arbitrary program execution, no exclusive creation guarantee. One targeted host method authored; 743 expected, exact CI required.
 
 455 proposed product IDs remain not_run; 201 direct partial host candidates, 206 with explicit method subsets, 161 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe fixed template CI and prioritize remaining local features; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — bounded editor input pending
 
@@ -1159,3 +1165,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52337132988/job161870758749 passed 742/742, 91 reports, unique method outcomes; TST-292/385/386 pure bounded edit assertion linked. TST-259 fixed inert UTF-8 new-file templates (empty text, Markdown heading, empty JSON object) with exact preview and separate explicit CREATE_DOCUMENT target, existing private staging/recovery and empty-target/readback guards. No source tree authority, no arbitrary templates or code execution, no exclusive creation proof or device acceptance. One necessary host test for exact bytes/name/MIME/reopen; 743 expected. All product statuses unchanged. No newer central instruction observed in indexed HEAD. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52338950004/job161876979485 passed 743/743, 92 reports and unique identities. Reviewed actual test bodies for template, shared sentinel/cancel guard, epoch invalidation and loaded duplicate scan cancellation/buffer/denial. TST-259/355 narrow partial host links; 159 unmatched. No product promotion, new app code or duplicate Android run. No new central directive in reviewed HEAD. WP-11 in progress.

@@ -691,4 +691,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (741)](quality/JUNIT-METHODS-52333969053.json)
 - [Verified bounded editor input (742 host tests)](quality/BOUNDED-EDIT-BUILD-52337132988.json)
 - [Observed method identities and outcomes (742)](quality/JUNIT-METHODS-52337132988.json)
+- [Verified fixed text templates (743 host tests)](quality/TEXT-TEMPLATE-BUILD-52338950004.json)
+- [Observed method identities and outcomes (743)](quality/JUNIT-METHODS-52338950004.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

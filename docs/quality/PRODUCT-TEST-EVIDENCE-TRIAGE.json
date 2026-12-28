@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 201,
+    "direct_partial_host": 203,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 161,
+    "unmatched_direct_evidence": 159,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2186,6 +2186,55 @@
       "host_run": 52337132988,
       "host_evidence": "docs/quality/BOUNDED-EDIT-BUILD-52337132988.json",
       "method_index": "docs/quality/JUNIT-METHODS-52337132988.json"
+    },
+    {
+      "key": "template_bytes_exact",
+      "name": "TextTemplateTest",
+      "blob_sha": "f13fc2144bb04fcb4b160d668c7d5217b38160e5",
+      "methods": [
+        "fixedTemplatesExposeOnlyExactInertPreviewBytesAndPortableNames"
+      ],
+      "covered": "Fixed template names/MIME and exact repeatable inert UTF-8 bytes; no template interpreter.",
+      "gap": "No actual template UI, picker or provider staging integration.",
+      "path": "app/src/test/java/com/decopa/filerion/core/TextTemplateTest.kt",
+      "app_source": "2c3c9ce5bd42b62fc212e964422f2bf5e143edd7",
+      "host_run": 52338950004,
+      "host_evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52338950004.json"
+    },
+    {
+      "key": "scan_epoch_exact",
+      "name": "RequestEpochTest",
+      "blob_sha": "5c135e0343d960f6bee0487d4e449035a163a5d8",
+      "methods": [
+        "newRequestInvalidatesOldResult",
+        "closingFolderInvalidatesPendingResult",
+        "replacementAfterInvalidationIsDistinct"
+      ],
+      "covered": "New request, closure and invalidation prevent an older request token becoming current.",
+      "gap": "Pure epoch model, not real Android callback ordering or queue scheduling.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt",
+      "app_source": "2c3c9ce5bd42b62fc212e964422f2bf5e143edd7",
+      "host_run": 52338950004,
+      "host_evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52338950004.json"
+    },
+    {
+      "key": "scan_resource_exact",
+      "name": "DuplicateScanTest",
+      "blob_sha": "08fa230b583ca516ccb79bd74e0273ee762594bd",
+      "methods": [
+        "cancellationDiscardsPartialReport",
+        "all512RowsReuseOneBufferAndAccountExactly",
+        "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads"
+      ],
+      "covered": "Cancellation/denial discard report, denial stops subsequent reads and clears buffer, 512 rows reuse one buffer and account for all loaded rows.",
+      "gap": "No recursive scan, actual provider cancellation, Android queue or measured memory.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+      "app_source": "2c3c9ce5bd42b62fc212e964422f2bf5e143edd7",
+      "host_run": 52338950004,
+      "host_evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52338950004.json"
     }
   ],
   "rows": [
@@ -9878,11 +9927,52 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "template_bytes_exact",
+        "export_exact",
+        "export_picker_exact"
+      ],
+      "device_scenarios": [
+        "D4"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse template and shared export assertions; actual picker, fresh target, collision, revoke and cancellation scenario remain open.",
+      "host_method_refs": [
+        {
+          "group": "template_bytes_exact",
+          "methods": [
+            "fixedTemplatesExposeOnlyExactInertPreviewBytesAndPortableNames"
+          ],
+          "registry_steps": [
+            "Preview template, create new file, simulate collision and cancel."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Fixed inert bytes only; actual staging/picker integration untested."
+        },
+        {
+          "group": "export_exact",
+          "methods": [
+            "nonemptyTargetNeverOpened"
+          ],
+          "registry_steps": [
+            "Preview template, create new file, simulate collision and cancel."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Existing shared export guard rejects nonempty sentinel without opening output; not exclusive creation or all collision types."
+        },
+        {
+          "group": "export_picker_exact",
+          "methods": [
+            "cancellationConsumesPendingWithoutTarget"
+          ],
+          "registry_steps": [
+            "Preview template, create new file, simulate collision and cancel."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Shared one-shot model cancellation only; not real Android picker."
+        }
+      ]
     },
     {
       "id": "TST-260",
@@ -12481,12 +12571,44 @@
         "FLR-23"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "scan_epoch_exact",
+        "scan_resource_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "No exact direct assertion for scan refresh/cancel/reopen reviewed; identify actual lifecycle evidence before adding tests.",
-      "host_method_refs": []
+      "next_action": "Reuse existing epoch/cancellation/buffer assertions; actual rapid refresh, queue scheduling, provider generation and measured resources remain open.",
+      "host_method_refs": [
+        {
+          "group": "scan_epoch_exact",
+          "methods": [
+            "newRequestInvalidatesOldResult",
+            "closingFolderInvalidatesPendingResult",
+            "replacementAfterInvalidationIsDistinct"
+          ],
+          "registry_steps": [
+            "Start scan; refresh repeatedly; cancel; change objects and reopen results."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure request token invalidation; no actual Android scheduling."
+        },
+        {
+          "group": "scan_resource_exact",
+          "methods": [
+            "cancellationDiscardsPartialReport",
+            "all512RowsReuseOneBufferAndAccountExactly",
+            "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads"
+          ],
+          "registry_steps": [
+            "Start scan; refresh repeatedly; cancel; change objects and reopen results."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Bounded loaded-row duplicate scan only; no recursive traversal or measured resource/rapid refresh lifecycle."
+        }
+      ]
     },
     {
       "id": "TST-356",
@@ -15802,6 +15924,27 @@
       "note": "742 exact methods passed; three existing rows refined with pure bounded edit admission. No Android UI or full product pass.",
       "method_index": "docs/quality/JUNIT-METHODS-52337132988.json",
       "rows_with_method_subsets": 206,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2c3c9ce5bd42b62fc212e964422f2bf5e143edd7",
+      "previous_counts": {
+        "direct_partial_host": 201,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 161,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "template_bytes_exact",
+        "scan_epoch_exact",
+        "scan_resource_exact"
+      ],
+      "note": "743 exact methods passed. TST-259 fixed bytes and existing export sentinel/cancel assertions; TST-355 existing epoch and bounded scan assertions reused. No new test or full product pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52338950004.json",
+      "rows_with_method_subsets": 208,
       "remaining_provisional_links": 0
     }
   ]

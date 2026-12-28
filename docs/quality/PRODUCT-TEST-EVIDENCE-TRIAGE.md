@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 201 |
+| direct_partial_host | 203 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 161 |
+| unmatched_direct_evidence | 159 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -222,3 +222,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [741/741 SAF metadata build](SAF-METADATA-BUILD-52333969053.json) and [method index](JUNIT-METHODS-52333969053.json). TST-085 metadata predicate; TST-375 narrow existing scope/admission and changed-metadata assertions. 206 method-subset rows, 161 unmatched. All 455 not_run; real provider, OS/profile/Vault/external grant/cache/retention unqualified.
 
 2026-12-28: [742/742 bounded edit build](BOUNDED-EDIT-BUILD-52337132988.json) and [method index](JUNIT-METHODS-52337132988.json). TST-292/385/386 narrow pure admission assertion linked; real Android InputFilter/IME unqualified. TST-259 inert template preparation added, 743 expected; all 455 not_run.
+
+2026-12-28: [743/743 fixed template build](TEXT-TEMPLATE-BUILD-52338950004.json) and [method index](JUNIT-METHODS-52338950004.json). TST-259 exact template bytes and existing export sentinel/cancel guard; TST-355 existing request epoch/cancel/one-buffer/denial assertions. 208 method-subset rows, 159 unmatched. No actual provider/rapid-refresh UI or full product acceptance. All 455 not_run; no new unit test or Android run.

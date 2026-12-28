@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 161,
+  "unmatched_count": 159,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -14,7 +14,6 @@
         "TST-018",
         "TST-057",
         "TST-067",
-        "TST-259",
         "TST-260",
         "TST-286",
         "TST-291",
@@ -24,7 +23,6 @@
         "TST-298",
         "TST-339",
         "TST-353",
-        "TST-355",
         "TST-357",
         "TST-364",
         "TST-396"
@@ -336,7 +334,16 @@
     "ids": [
       "TST-259"
     ],
-    "scope": "Fixed inert text/Markdown/JSON templates, exact preview, private stage and existing one-shot picker; authored, 743 expected",
-    "remaining": "No direct current-folder write, arbitrary template execution, exclusive creation guarantee, actual Android provider/cancel/collision acceptance."
+    "scope": "743-source exact fixed bytes and existing shared export guard/cancel evidence",
+    "evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
+    "remaining": "No exclusive creation guarantee, actual Android provider/cancel/collision acceptance."
+  },
+  "scan_lifecycle_slice": {
+    "ids": [
+      "TST-355"
+    ],
+    "scope": "Reused exact passed epoch and loaded duplicate scan methods without new tests",
+    "evidence": "docs/quality/TEXT-TEMPLATE-BUILD-52338950004.json",
+    "remaining": "Actual Android rapid refresh, queue scheduling, provider generation, recursive scan and measured memory."
   }
 }
