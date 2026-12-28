@@ -6,6 +6,19 @@ enum class EntryOrder { NAME_ASC, NAME_DESC, SIZE_DESC, MODIFIED_DESC, SIZE_ASC,
 
 /** Provider-declared MIME categories, never inferred from file names. */
 enum class EntryFilter { ALL, FOLDERS, FILES, IMAGE, VIDEO, AUDIO, ARCHIVE, DOCUMENT, APPLICATION, OTHER, UNKNOWN;
+    companion object {
+        /** Same category used in the storage report and loaded-folder view. */
+        internal fun fromStorageKind(kind: StorageKind): EntryFilter = when (kind) {
+            StorageKind.IMAGE -> IMAGE
+            StorageKind.VIDEO -> VIDEO
+            StorageKind.AUDIO -> AUDIO
+            StorageKind.ARCHIVE -> ARCHIVE
+            StorageKind.DOCUMENT -> DOCUMENT
+            StorageKind.APPLICATION -> APPLICATION
+            StorageKind.OTHER -> OTHER
+        }
+    }
+
     internal fun matches(entry: DirectoryEntry): Boolean {
         if (this == ALL) return true
         if (entry.isDirectory) return this == FOLDERS

@@ -97,4 +97,21 @@ class StorageAnalysisTest {
         assertEquals(BigInteger.valueOf(Long.MAX_VALUE).multiply(BigInteger.valueOf(512)),p.knownBytes)
         assertEquals(p.knownBytes,p.buckets.fold(BigInteger.ZERO) { n,b -> n+b.knownBytes })
     }
+
+    @Test fun categoryActionsMatchExactlyTheReportedLoadedFiles() {
+        val rows=listOf(row("i","image/png"),row("v","video/mp4"),
+            row("a","audio/flac"),row("z","application/zip"),row("d","text/plain"),
+            row("p","application/vnd.android.package-archive"),
+            row("o","application/octet-stream"),row("invalid","bad mime"),
+            row("unknown",null),row("folder","vnd.android.document/directory"))
+        val listing=DirectoryResult.Entries(rows,false)
+        val report=requireNotNull(StorageAnalysis.analyze(listing))
+        val prepared=EntryView.Prepared(rows,java.util.Locale.ENGLISH)
+        assertEquals(StorageKind.entries,report.buckets.map { it.kind })
+        for (bucket in report.buckets) {
+            val selected=prepared.select("",EntryOrder.NAME_ASC,EntryFilter.fromStorageKind(bucket.kind))
+            assertEquals(bucket.files,selected.size)
+            assertSame(rows[bucket.kind.ordinal],selected.single())
+        }
+    }
 }

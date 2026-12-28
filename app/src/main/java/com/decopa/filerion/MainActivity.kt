@@ -579,12 +579,18 @@ class MainActivity : Activity() {
 
     private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val tab = tabs.active ?: return
+        val identity = renderIdentity
         val report = StorageAnalysis.analyze(snapshot) ?: return
+        lateinit var dialog: AlertDialog
+        fun current() = propertiesDialog === dialog && dialog.isShowing &&
+            renderIdentity === identity && tabs.active === tab && result === snapshot &&
+            active && !loading && !pickerOpen && !exportSession.busy
         fun size(value: java.math.BigInteger): String = formatKnownBytes(value)
         val notice = getString(R.string.storage_notice, report.loaded, report.files, report.folders,
             report.unknownKind, report.unknownSizes, report.emptyFiles, size(report.knownBytes)) +
             if (report.complete) "" else "\n" + getString(R.string.duplicate_partial)
-        val rows = ArrayList<String>()
+        val categories = ArrayList<Pair<StorageKind, String>>()
         for (bucket in report.buckets) {
             val label = when (bucket.kind) {
                 StorageKind.IMAGE -> R.string.storage_image
@@ -595,30 +601,57 @@ class MainActivity : Activity() {
                 StorageKind.APPLICATION -> R.string.storage_application
                 StorageKind.OTHER -> R.string.storage_other
             }
-            rows.add(getString(R.string.storage_bucket, getString(label), bucket.files,
-                size(bucket.knownBytes), bucket.unknownSizes))
-        }
-        if (report.largest.isNotEmpty()) {
-            rows.add(getString(R.string.storage_largest))
-            for (entry in report.largest) {
-                val raw = DisplayLabel.safe(entry.displayName)
-                val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
-                val name = if (raw.length > 240) raw.take(cut) + "…" else raw
-                rows.add(getString(R.string.storage_largest_row, name,
-                    size(java.math.BigInteger.valueOf(requireNotNull(entry.sizeBytes)))))
-            }
+            categories.add(bucket.kind to getString(R.string.storage_bucket, getString(label),
+                bucket.files, size(bucket.knownBytes), bucket.unknownSizes))
         }
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
             addView(TextView(this@MainActivity).apply { text = notice })
-            for (row in rows) addView(TextView(this@MainActivity).apply {
-                text = row
-                setPadding(0, dp(6), 0, dp(6))
-            })
+            if (categories.isNotEmpty()) {
+                addView(TextView(this@MainActivity).apply {
+                    setText(R.string.storage_filter_hint)
+                    setPadding(0, dp(8), 0, dp(4))
+                })
+                for ((kind,label) in categories) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.storage_show_category,label)
+                    isAllCaps = false
+                    setOnClickListener {
+                        if (!current()) return@setOnClickListener
+                        selection.end()
+                        tabs.showCategory(kind)
+                        dialog.dismiss()
+                        render()
+                    }
+                })
+            }
+            if (report.largest.isNotEmpty()) {
+                addView(TextView(this@MainActivity).apply {
+                    setText(R.string.storage_largest)
+                    setPadding(0, dp(8), 0, dp(4))
+                })
+                for (entry in report.largest) {
+                    val raw = DisplayLabel.safe(entry.displayName)
+                    val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+                    val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+                    addView(Button(this@MainActivity).apply {
+                        text = getString(R.string.storage_open_properties,
+                            getString(R.string.storage_largest_row,name,
+                                size(java.math.BigInteger.valueOf(requireNotNull(entry.sizeBytes)))))
+                        isAllCaps = false
+                        setOnClickListener {
+                            if (!current()) return@setOnClickListener
+                            // Properties still requires the exact original row and
+                            // applies its existing preview/export admission gates.
+                            dialog.dismiss()
+                            showProperties(entry,snapshot)
+                        }
+                    })
+                }
+            }
         }
-        val dialog = AlertDialog.Builder(this)
+        dialog = AlertDialog.Builder(this)
             .setTitle(R.string.storage_analysis)
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)

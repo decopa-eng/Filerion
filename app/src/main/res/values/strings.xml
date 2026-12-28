@@ -264,4 +264,7 @@
     <string name="filter_clear">Clear filters</string>
     <string name="selection_details">%1$d files · %2$d folders · %3$d unknown types\nKnown file sizes: %4$s · %5$d files without size · excludes folder contents and unknown types</string>
     <string name="selection_summary_unavailable">Selection no longer matches the loaded items</string>
+    <string name="storage_filter_hint">Choose a category to clear the current search and filter the loaded folder.</string>
+    <string name="storage_show_category">Show %1$s</string>
+    <string name="storage_open_properties">Properties: %1$s</string>
 </resources>

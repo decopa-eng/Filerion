@@ -60,6 +60,7 @@ internal class ExplorerTabs<T : Any> {
     fun setFilter(filter: String) = update { it.copy(filter = filter.take(256)) }
     fun setType(type: EntryFilter) = update { it.copy(type = type) }
     fun setOrder(order: EntryOrder) = update { it.copy(order = order) }
+    fun showCategory(kind: StorageKind) = update { it.copy(filter = "", type = EntryFilter.fromStorageKind(kind)) }
     fun clearFilters() = update { it.copy(filter = "", type = EntryFilter.ALL) }
     fun clear() { items.clear(); activeId = null }
 

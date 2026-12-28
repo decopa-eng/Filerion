@@ -153,6 +153,11 @@ class ExplorerTabsTest {
         tabs.setType(EntryFilter.VIDEO)
         tabs.setOrder(EntryOrder.MODIFIED_ASC)
         val before=tabs.active!!
+        tabs.showCategory(StorageKind.DOCUMENT)
+        assertEquals("",tabs.active?.filter)
+        assertEquals(EntryFilter.DOCUMENT,tabs.active?.type)
+        assertSame(trail,tabs.active?.trail)
+        assertEquals(EntryOrder.MODIFIED_ASC,tabs.active?.order)
         tabs.clearFilters()
         assertEquals(before.id,tabs.active?.id)
         assertSame(trail,tabs.active?.trail)
