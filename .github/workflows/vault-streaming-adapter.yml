@@ -6,7 +6,11 @@ on:
     paths:
       - 'scripts/probe_vault_streaming_adapter.py'
       - 'docs/quality/probes/TinkVaultObjectCipherCandidate.kt'
-      - 'docs/quality/probes/TinkVaultStoreCandidateTest.kt'
+      - 'docs/quality/probes/TinkVaultBackupCandidateTest.kt'
+      - 'app/src/main/java/com/decopa/filerion/core/VaultBackup.kt'
+      - 'app/src/main/java/com/decopa/filerion/core/VaultRecoveryHandoff.kt'
+      - 'app/src/main/java/com/decopa/filerion/core/PrivateCopyStager.kt'
+      - 'app/src/main/java/com/decopa/filerion/core/StagedCopy.kt'
       - 'app/src/main/java/com/decopa/filerion/core/VaultObjectStore.kt'
       - 'app/src/main/java/com/decopa/filerion/core/VaultManifest.kt'
       - 'app/src/main/java/com/decopa/filerion/core/VaultRecovery.kt'
@@ -46,7 +50,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Compile and test exact Tink private store and manifest integration
+      - name: Compile and test exact Tink portable backup and restore
         run: python3 -B scripts/probe_vault_streaming_adapter.py
       - name: Ensure tracked files unchanged
         if: always()

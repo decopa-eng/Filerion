@@ -557,3 +557,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Tink store and recovery integration evidence](quality/VAULT-STORE-INTEGRATION-52224319574.json)
 - [Vault portable backup candidate framing](../app/src/main/java/com/decopa/filerion/core/VaultBackup.kt)
 - [Vault manifest publication Foundation evidence](quality/VAULT-BUILD-52224039564.json)
+- [Vault store regression evidence](quality/VAULT-STORE-INTEGRATION-52224700181.json)
+- [Real Tink backup and restore fixture](quality/probes/TinkVaultBackupCandidateTest.kt)

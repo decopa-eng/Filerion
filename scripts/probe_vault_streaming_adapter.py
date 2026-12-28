@@ -18,7 +18,7 @@ from probe_vault_streaming_fixture import EVIDENCE, EXPECTED
 
 ROOT = Path(__file__).resolve().parents[1]
 PROBES = ROOT / "docs/quality/probes"
-TEST = "com.decopa.filerion.core.TinkVaultStoreCandidateTest"
+TEST = "com.decopa.filerion.core.TinkVaultBackupCandidateTest"
 
 
 def run(cmd, **kwargs):
@@ -75,7 +75,7 @@ def main():
         src = app/"src/main/java/com/decopa/filerion/core"
         shutil.copy2(PROBES/"TinkVaultObjectCipherCandidate.kt",src/"TinkVaultObjectCipherCandidate.kt")
         tests = app/"src/test/java/com/decopa/filerion/core"
-        shutil.copy2(PROBES/"TinkVaultStoreCandidateTest.kt",tests/"TinkVaultStoreCandidateTest.kt")
+        shutil.copy2(PROBES/"TinkVaultBackupCandidateTest.kt",tests/"TinkVaultBackupCandidateTest.kt")
         build = app/"build.gradle.kts"
         original = build.read_text()
         old_id = 'applicationId = "com.decopa.filerion"'
@@ -105,7 +105,7 @@ def main():
             raise ValueError("Unexpected APK output")
         if license_fingerprint(sdk)!=before:
             raise ValueError("SDK license state changed")
-        print("VAULT_STORE_INTEGRATION_RESULT "+json.dumps({
+        print("VAULT_BACKUP_INTEGRATION_RESULT "+json.dumps({
             "commit":os.environ["GITHUB_SHA"],"jar_sha256":hashes,
             "test_class":TEST,**observed,"segment_bytes":4096,
             "android_compile":"passed","apk":"not_built","android_runtime":"not_run",
