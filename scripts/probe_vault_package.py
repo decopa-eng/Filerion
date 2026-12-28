@@ -7,6 +7,8 @@ import os
 import shutil
 import re
 import zipfile
+import struct
+import collections
 import subprocess
 import tempfile
 import time
@@ -26,6 +28,79 @@ PKG = "com.decopa.filerion.vaultcandidate"
 def run(cmd, **kwargs):
     return subprocess.run(cmd, check=True, stdin=subprocess.DEVNULL,
                           timeout=kwargs.pop("timeout", 420), **kwargs)
+
+
+def zip_accounting(apk):
+    """Account for every physical byte without extracting archive paths.
+    Non-member gaps can include alignment, signing blocks, descriptors or
+    stale bytes; the gap measurement alone does not identify their origin."""
+    total = apk.stat().st_size
+    if not 0 < total <= 128 * 1024 * 1024:
+        raise ValueError("APK size bound")
+    raw = apk.read_bytes()
+    if len(raw) != total:
+        raise ValueError("APK changed")
+    with zipfile.ZipFile(apk) as archive:
+        members = archive.infolist()
+        names = [m.filename for m in members]
+        if not 0 < len(members) <= 10000 or len(set(names)) != len(names):
+            raise ValueError("ZIP member inventory")
+        central = archive.start_dir
+        if not 0 < central < total:
+            raise ValueError("Central directory offset")
+        ordered = sorted(members, key=lambda m:m.header_offset)
+        prev = 0
+        gaps = []
+        headers = 0
+        payload = 0
+        groups = collections.Counter()
+        details = []
+        for m in ordered:
+            pos = m.header_offset
+            if not prev <= pos <= central - 30:
+                raise ValueError("Overlapping or invalid ZIP member")
+            if pos > prev:
+                gaps.append({"offset":prev,"bytes":pos-prev})
+            if raw[pos:pos+4] != b"PK\x03\x04":
+                raise ValueError("Local header signature")
+            name_len, extra_len = struct.unpack_from("<HH",raw,pos+26)
+            header = 30 + name_len + extra_len
+            end = pos + header + m.compress_size
+            if end > central or m.compress_size < 0:
+                raise ValueError("ZIP data range")
+            headers += header
+            payload += m.compress_size
+            name = m.filename
+            if re.fullmatch(r"classes(?:[2-9][0-9]*|1[0-9]+)?\.dex", name):
+                group = "dex"
+            elif name.startswith("res/") or name == "resources.arsc":
+                group = "resources"
+            elif name.startswith("assets/"):
+                group = "assets"
+            elif name.startswith("lib/"):
+                group = "native"
+            elif name.startswith("META-INF/"):
+                group = "meta_inf"
+            else:
+                group = "other"
+            groups[group] += m.compress_size
+            details.append({"name":name,"compressed_bytes":m.compress_size,
+                            "uncompressed_bytes":m.file_size,"method":m.compress_type,
+                            "local_offset":pos,"local_header_bytes":header})
+            prev = end
+        if prev < central:
+            gaps.append({"offset":prev,"bytes":central-prev})
+        gap_bytes = sum(g["bytes"] for g in gaps)
+        tail = total-central
+        if payload+headers+gap_bytes+tail != total or sum(groups.values()) != payload:
+            raise ValueError("ZIP byte accounting mismatch")
+        return {"total_bytes":total,"member_payload_bytes":payload,
+                "local_header_bytes":headers,"inter_member_gap_bytes":gap_bytes,
+                "central_directory_and_tail_bytes":tail,"central_offset":central,
+                "payload_by_group":dict(sorted(groups.items())),
+                "largest_gaps":sorted(gaps,key=lambda g:g["bytes"],reverse=True)[:12],
+                "members":details,
+                "nested_archives":[m.filename for m in members if m.filename.endswith((".jar",".zip",".aar",".apk"))]}
 
 
 def main():
@@ -91,7 +166,7 @@ def main():
         verify_sha(dist,p["gradle_bin_sha256_expected"])
         run(["unzip","-q",str(dist),"-d",str(work)],timeout=60)
         cmd = [str(work/"gradle-9.5.1/bin/gradle"),"--no-daemon","--console=plain",
-               "--stacktrace","--project-dir",str(proj),"--no-configuration-cache"]
+               "--stacktrace","--project-dir",str(proj),"--no-configuration-cache","--no-build-cache"]
         candidate_build = build.read_text()
         # Keep the same deliberately reachable Vault integration boundary in
         # both candidate variants. No obfuscation: this is diagnostic class
@@ -122,11 +197,21 @@ def main():
                 '        isMinifyEnabled = true\n'
                 '        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "vault-probe.pro")\n'
                 '    }\n}\n' if minified else ""))
+            # Avoid AGP incremental package reuse between configurations.
+            # Gradle dependency caches are shared, but build outputs are not.
+            for directory in (app/"build",proj/".gradle"):
+                if directory.exists():
+                    shutil.rmtree(directory)
             run(cmd+[":app:assembleDebug"],env=env,timeout=420)
             apks = list((app/"build/outputs/apk/debug").glob("*.apk"))
             if len(apks)!=1:
                 raise ValueError("Unexpected APK inventory")
-            apk=apks[0]
+            apk=work/(label+".apk")
+            if apk.exists():
+                raise ValueError("Snapshot already exists")
+            shutil.copy2(apks[0],apk)
+            accounting=zip_accounting(apk)
+            original_hash=sha(apk.read_bytes())
             tools=sdk/"build-tools/36.0.0"
             badging=run([str(tools/"aapt"),"dump","badging",str(apk)],
                          capture_output=True,text=True,timeout=30).stdout
@@ -177,22 +262,40 @@ def main():
             mapping=app/"build/outputs/mapping/debug/mapping.txt"
             if minified and not mapping.is_file():
                 raise ValueError("R8 mapping evidence missing")
-            item={"variant":label,"apk_bytes":apk.stat().st_size,"apk_sha256":sha(apk.read_bytes()),
+            if sha(apk.read_bytes()) != original_hash or accounting["payload_by_group"].get("dex") != dex_compressed:
+                raise ValueError("APK snapshot or DEX accounting drift")
+            print("VAULT_PACKAGE_ACCOUNTING "+json.dumps({"variant":label,"apk_sha256":original_hash,
+                  **accounting}),flush=True)
+            item={"variant":label,"apk_bytes":accounting["total_bytes"],"apk_sha256":original_hash,
                   "dex_bytes":dex_bytes,"dex_compressed_bytes":dex_compressed,
                   "defined_classes":len(class_names),"candidate_class_counts":counts,
                   "jsr305_concurrent_classes":cc_classes,"notice_lead_sha256":notice_hashes,
                   "permissions":0,"debug_signature_verified":True,
-                  "minified":minified,"obfuscation":False}
+                  "minified":minified,"obfuscation":False,
+                  "zip_accounting":{k:v for k,v in accounting.items() if k!="members"}}
             print("VAULT_PACKAGE_VARIANT "+json.dumps(item),flush=True)
             return item
 
         plain=package("unminified",False)
         shrunk=package("r8_diagnostic",True)
+        if plain["apk_sha256"] == shrunk["apk_sha256"]:
+            raise ValueError("Identical variant snapshots")
+        # Decompose the actual total change, rather than equate DEX saving
+        # with APK saving. A positive value means bytes were saved.
+        a,b=plain["zip_accounting"],shrunk["zip_accounting"]
+        delta={k:a[k]-b[k] for k in ("member_payload_bytes","local_header_bytes",
+                "inter_member_gap_bytes","central_directory_and_tail_bytes")}
+        delta["dex_payload_bytes"]=a["payload_by_group"].get("dex",0)-b["payload_by_group"].get("dex",0)
+        delta["non_dex_payload_bytes"]=delta["member_payload_bytes"]-delta["dex_payload_bytes"]
+        if sum(delta[k] for k in ("member_payload_bytes","local_header_bytes",
+                "inter_member_gap_bytes","central_directory_and_tail_bytes")) != plain["apk_bytes"]-shrunk["apk_bytes"]:
+            raise ValueError("APK comparison accounting mismatch")
         if license_fingerprint(sdk)!=before:
             raise ValueError("SDK license state changed")
         print("VAULT_PACKAGE_RESULT "+json.dumps({
             "commit":os.environ["GITHUB_SHA"],"jar_sha256":hashes,
             "variants":[plain,shrunk],"apk_bytes_saved":plain["apk_bytes"]-shrunk["apk_bytes"],
+            "byte_delta":delta,"clean_build_outputs":True,"independent_apk_snapshots":True,
             "distribution":"not_authorized","android_runtime":"not_run","release":"not_run",
             "license_clearance":False,"publisher_trust_verified":False,
             "dependency_adoption":False}),flush=True)
