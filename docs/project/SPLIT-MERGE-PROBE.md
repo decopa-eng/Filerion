@@ -9,3 +9,5 @@ Selected-part export refinement: exact current dialog/tab/snapshot and root gran
 Integrated read-only plan exact Android 52364263289 passed 761/761; receipt SPLIT-PLAN-BUILD-52364263289.json. Follow-up binds approved selected part evidence before VERIFIED using existing stageOwned approval path; one targeted journal regression authored, expected 763. Actual Android export and multi-part operations not qualified.
 
 Selected capture exact 52365339871 passed 762/762; receipt SPLIT-SELECTED-PART-BUILD-52365339871.json. Approved evidence checkpoint descendant planning and Vault adapter integration passed; full Android CI in progress. Isolated manifest-export candidate 669f5ca, branch development/split-manifest-export, not merged or tested; 764 expected after integration. No main app change or extra Android run in this evidence commit.
+
+Approved evidence checkpoint exact 52365880719 passed 763/763, planning and Vault adapter integration passed. Canonical manifest-export candidate source integrated without replacing current evidence. Names share plan digest, not unique physical identity. New 764 target, actual provider/picker and bulk split/merge unqualified.

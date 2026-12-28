@@ -39,9 +39,10 @@
     <string name="split_manifest_title">Split plan (read-only)</string>
     <string name="split_manifest_notice">Observed %1$d planned parts, %2$d bytes, using 1 MiB parts and SHA-256. No parts have been created. This is an observation, not a verified split or stable source version. Bulk split and merge are not enabled.</string>
     <string name="split_part_label">Part %1$d — %2$d bytes</string>
+    <string name="split_manifest_export">Export manifest</string>
     <string name="split_part_choose">Select one part</string>
     <string name="split_part_export">Export selected part</string>
-    <string name="split_part_notice">Optional: select one part for a separate new-document export. The entire source is read again and must match this plan before verified private staging and target selection. No source edits or automatic multi-part export.</string>
+    <string name="split_part_notice">Optional: select one part for a separate new-document export. The entire source is read again and must match this plan before verified private staging and target selection. The manifest can also be exported separately after the same reread. Suggested names share a full manifest digest; the target picker may rename them. No source edits or automatic multi-part export.</string>
     <string name="split_manifest_unavailable">Split plan unavailable. A known, unchanged size up to 32 MiB and a readable scoped file are required.</string>
     <string name="checksum_title">SHA-256 checksum</string>
     <string name="checksum_notice">Read %1$d bytes. This is an observed content digest, not verified origin or a stable file version.</string>

@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-28",
+  "commit": "01ad1c558942e6e3bec8ce6c89f91cf16abd0f63",
+  "run_id": 52365880719,
+  "job_id": 161971128713,
+  "conclusion": "success",
+  "planning_run": 52365880632,
+  "planning_conclusion": "success",
+  "vault_integration_run": 52365880689,
+  "vault_integration_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 763,
+    "reports": 98,
+    "tests": 763,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "01ad1c558942e6e3bec8ce6c89f91cf16abd0f63",
+    "apk_sha256": "78b33208e5aff9eaed4eb02d2afefa0d19be4c32f86f0dc36bded035e9667647",
+    "apk_bytes": 4514285,
+    "unit_tests": {
+      "tests": 763,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "01ad1c558942e6e3bec8ce6c89f91cf16abd0f63",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "ca279bdb095dcaf1b1e6990f5e1436e79417364f6bb2c36b8702dc4cbded70ad",
+    "apk_bytes": 4514405,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52365880719.json",
+  "method_count": 763,
+  "method_chunks": 31,
+  "scope": "Exact approved digest/length checkpoint source; targeted synthetic private-stage test covers expected digest, mismatch and late scope failure, budget admission. Android provider/picker and manifest export not qualified."
+}

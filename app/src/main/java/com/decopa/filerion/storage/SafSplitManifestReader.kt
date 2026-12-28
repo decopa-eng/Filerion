@@ -6,6 +6,7 @@ import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.SplitManifestPreview
+import com.decopa.filerion.core.SplitManifestExport
 import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
@@ -33,6 +34,21 @@ internal class SafSplitManifestReader(context: Context) {
             }
         } finally { payload.fill(0) }
     }
+
+    /** Only the reviewed canonical manifest is staged; the source is
+     * independently reread before consuming it, under the same scope guard. */
+    fun stageManifest(tree: Uri, parentId: String?, entry: DirectoryEntry,
+                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
+                      payload: SplitManifestExport, stager: PrivateCopyStager,
+                      id: UUID): PrivateStageReceipt =
+        stager.stageScopedExpectedEvidence(id,SplitMerge.MAX_MANIFEST_CHARS.toLong(),
+            payload.evidence,{ cancellation.isCanceled }) { consume ->
+            scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+                val current = SplitManifestPreview.readObserved(entry,snapshot,size,open,stopped)
+                payload.requireUnchanged(current)
+                consume(payload::open,stopped)
+            }
+        }
 
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SplitMerge.Manifest =

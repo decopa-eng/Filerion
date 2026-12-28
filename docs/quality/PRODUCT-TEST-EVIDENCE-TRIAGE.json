@@ -2413,6 +2413,21 @@
       "host_run": 52365339871,
       "host_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json",
       "method_index": "docs/quality/JUNIT-METHODS-52365339871.json"
+    },
+    {
+      "key": "split_expected_stage_exact",
+      "name": "ScopedObservedLengthTest",
+      "blob_sha": "7856094ecda8e42b6061dfa48e7f3d4a58e03501",
+      "methods": [
+        "expectedDigestMustMatchBeforeVerifiedCheckpoint"
+      ],
+      "covered": "Expected length and independently approved digest bound to private stage before VERIFIED, same-length mismatch and late scope failure record FAILED and retain bytes, revalidation refused, over-budget admission rejected.",
+      "gap": "Synthetic private-stage host method; actual source provider, target picker, physical low space, restart, multi-part transaction and merge publication remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ScopedObservedLengthTest.kt",
+      "app_source": "01ad1c558942e6e3bec8ce6c89f91cf16abd0f63",
+      "host_run": 52365880719,
+      "host_evidence": "docs/quality/SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52365880719.json"
     }
   ],
   "rows": [
@@ -12478,14 +12493,15 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "split_plan_exact",
-        "split_selected_capture_exact"
+        "split_selected_capture_exact",
+        "split_expected_stage_exact"
       ],
       "device_scenarios": [
         "D3",
         "D4"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact synthetic split/merge, plan and selected capture assertions. Verify approved checkpoint refinement, actual provider/picker, quota/restart, multi-part and merge publication separately.",
+      "next_action": "Reuse exact synthetic split/merge, plan, selected capture and expected checkpoint evidence; actual provider/picker, restart/low-space and multi-part transaction acceptance remain.",
       "host_method_refs": [
         {
           "group": "split_plan_exact",
@@ -12511,6 +12527,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Pure capture host method plus compile/lint only; actual provider, picker, expected-evidence checkpoint refinement, quota/restart, multi-part and merge publication not qualified."
+        },
+        {
+          "group": "split_expected_stage_exact",
+          "methods": [
+            "expectedDigestMustMatchBeforeVerifiedCheckpoint"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic private-stage host method; actual source provider, target picker, physical low space, restart, multi-part transaction and merge publication remain unqualified."
         }
       ]
     },
@@ -16693,6 +16720,25 @@
       ],
       "note": "762/762 exact selected part capture linked to existing TST-339 only; actual provider/picker not_run, later expected-evidence checkpoint source awaits CI.",
       "method_index": "docs/quality/JUNIT-METHODS-52365339871.json",
+      "rows_with_method_subsets": 220,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "01ad1c558942e6e3bec8ce6c89f91cf16abd0f63",
+      "previous_counts": {
+        "direct_partial_host": 215,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 147,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "split_expected_stage_exact"
+      ],
+      "note": "763/763 exact expected evidence checkpoint source; existing TST-339 partial only. Vault adapter integration passed. Candidate manifest export integrated as source, requires exact CI.",
+      "method_index": "docs/quality/JUNIT-METHODS-52365880719.json",
       "rows_with_method_subsets": 220,
       "remaining_provisional_links": 0
     }

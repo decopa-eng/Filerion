@@ -401,7 +401,8 @@
     ],
     "scope": "Exact 761 suite, synthetic integrity and read-only plan only",
     "evidence": "docs/quality/SPLIT-PLAN-BUILD-52364263289.json",
-    "remaining": "Pure capture host method plus compile/lint only; actual provider, picker, expected-evidence checkpoint refinement, quota/restart, multi-part and merge publication not qualified.",
-    "follow_up_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json"
+    "remaining": "Synthetic private-stage host method; actual source provider, target picker, physical low space, restart, multi-part transaction and merge publication remain unqualified.",
+    "follow_up_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json",
+    "expected_checkpoint_evidence": "docs/quality/SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json"
   }
 }

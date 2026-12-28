@@ -250,3 +250,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [761/761 integrated split plan](SPLIT-PLAN-BUILD-52364263289.json) and [method index](JUNIT-METHODS-52364263289.json) verified; TST-339 partial synthetic integrity and read-only plan only, 220 method-subset rows, 147 unmatched, all 455 not_run. Selected-part export and expected-evidence journal refinement need exact CI; no product acceptance.
 
 2026-12-28: [762/762 selected capture](SPLIT-SELECTED-PART-BUILD-52365339871.json) and [method index](JUNIT-METHODS-52365339871.json) verified; TST-339 selected capture method linked, 220 method-subset rows, 147 unmatched, all 455 not_run. Actual provider/picker and later approved journal refinement not qualified.
+
+2026-12-28: [763/763 expected stage evidence](SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json) and [method index](JUNIT-METHODS-52365880719.json) verified; existing TST-339 partial only, 220 method-subset rows, 147 unmatched, all 455 not_run. Vault adapter integration passed. Manifest export source integrated, exact 764 CI required.

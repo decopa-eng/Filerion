@@ -46,6 +46,7 @@ import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.FileChecksum
 import com.decopa.filerion.core.SplitManifestPreview
+import com.decopa.filerion.core.SplitManifestExport
 import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
@@ -2049,6 +2050,10 @@ class MainActivity : Activity() {
         if (!allowScopedSnapshot(tab,snapshot) || !SplitManifestPreview.eligible(entry,snapshot)) return
         propertiesDialog?.dismiss()
         val parts = manifest.parts
+        val plan = SplitManifestExport.from(manifest)
+        val exportManifest = Button(this).apply {
+            text = getString(R.string.split_manifest_export)
+        }
         val picker = Spinner(this).apply {
             adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,
                 parts.map { getString(R.string.split_part_label,it.index+1,it.bytes) }).apply {
@@ -2069,6 +2074,7 @@ class MainActivity : Activity() {
                 isSaveEnabled = false
             })
             addView(picker)
+            addView(exportManifest)
             addView(TextView(this@MainActivity).apply {
                 text = SplitMerge.encode(manifest)
                 typeface = Typeface.MONOSPACE
@@ -2085,18 +2091,26 @@ class MainActivity : Activity() {
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
             val part = parts.getOrNull(picker.selectedItemPosition) ?: return@setOnClickListener
-            consumeScopedDialog(dialog,tab,snapshot) { prepareSplitPart(entry,snapshot,tab,manifest,part.index) }
+            consumeScopedDialog(dialog,tab,snapshot) {
+                prepareSplitExport(entry,snapshot,tab,manifest,plan,part.index)
+            }
+        }
+        exportManifest.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                prepareSplitExport(entry,snapshot,tab,manifest,plan,null)
+            }
         }
     }
 
-    private fun prepareSplitPart(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
-                                 tab: ExplorerTab<Uri>, manifest: SplitMerge.Manifest, index: Int) {
+    private fun prepareSplitExport(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                                   tab: ExplorerTab<Uri>, manifest: SplitMerge.Manifest,
+                                   plan: SplitManifestExport, index: Int?) {
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
         val authority = selected.authority ?: return
         val selectedTrail = tab.trail
-        val mime = "application/octet-stream"
-        val name = "filerion-part-" + (index+1).toString().padStart(3,'0') + ".bin"
+        val mime = if (index == null) SplitManifestExport.MIME else "application/octet-stream"
+        val name = if (index == null) plan.name else plan.partName(index)
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -2111,8 +2125,11 @@ class MainActivity : Activity() {
                 var denied = false
                 val prepared = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
-                    val receipt = SafSplitManifestReader(applicationContext).stagePart(selected,
-                        selectedTrail.currentId,entry,snapshot,cancellation,manifest,index,stager,UUID.randomUUID())
+                    val reader = SafSplitManifestReader(applicationContext)
+                    val id = UUID.randomUUID()
+                    val receipt = if (index == null)
+                        reader.stageManifest(selected,selectedTrail.currentId,entry,snapshot,cancellation,plan,stager,id)
+                    else reader.stagePart(selected,selectedTrail.currentId,entry,snapshot,cancellation,manifest,index,stager,id)
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
                     PendingExport(receipt,authority,entry.documentId,mime) to request
