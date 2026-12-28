@@ -182,6 +182,13 @@
     <string name="duplicate_none">No matching groups among the bytes successfully hashed.</string>
     <string name="duplicate_confirm">Scan only loaded files in this folder, including filtered-out items. Up to 128 MiB of logical content reads, with a 32 MiB per-file limit. Remote storage may transfer data. Files will not be changed or deleted.</string>
     <string name="duplicate_start">Start read-only scan</string>
+    <string name="similarity_title">Similar filenames</string>
+    <string name="similarity_notice">Name-only review, same extension, threshold %1$d percent. Current loaded folder only; includes filtered-out rows. No file content read, exact duplicate claim, space estimate or deletion.</string>
+    <string name="similarity_unavailable">Review unavailable: invalid listing or more than 128 eligible filenames. No partial candidate set is used.</string>
+    <string name="similarity_counts">%1$d eligible names · %2$d excluded · %3$d matching pairs · %4$d displayed (maximum 20).</string>
+    <string name="similarity_none">No filename pairs meet this threshold.</string>
+    <string name="similarity_pair">%1$d percent: %2$s — %3$s</string>
+    <string name="similarity_threshold">Threshold: %1$d percent</string>
     <string name="storage_analysis">Storage analysis</string>
     <string name="storage_notice">Loaded folder metadata, including filtered-out entries. %1$d loaded · %2$d files · %3$d folders · %4$d unknown type · %5$d unknown file size · %6$d empty files. Known declared size: %7$s. Not recursive or actual disk usage. Unknown-type sizes excluded; long names may be shortened.</string>
     <string name="storage_exact_bytes">%1$s bytes</string>

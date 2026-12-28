@@ -182,6 +182,13 @@
     <string name="duplicate_none">Başarıyla özeti alınan içeriklerde eşleşen grup bulunmadı.</string>
     <string name="duplicate_confirm">Yalnızca bu klasördeki yüklü dosyaları, filtre dışında kalanlar dahil, tara. Dosya başına 32 MiB, toplamda en fazla 128 MiB mantıksal içerik okuması. Uzak depolama veri aktarabilir. Dosyalar değiştirilmeyecek veya silinmeyecek.</string>
     <string name="duplicate_start">Salt okunur taramayı başlat</string>
+    <string name="similarity_title">Benzer dosya adları</string>
+    <string name="similarity_notice">Yalnızca ad benzerliği, aynı uzantı, yüzde %1$d eşik. Filtre dışındaki yüklü öğeler dahil yalnızca geçerli klasör. İçerik okunmaz; aynı içerik, alan kazanımı veya silme iddiası yoktur.</string>
+    <string name="similarity_unavailable">İnceleme yapılamıyor: geçersiz liste veya 128 üzerinde uygun dosya adı. Kısmi aday kümesi kullanılmaz.</string>
+    <string name="similarity_counts">%1$d uygun ad · %2$d kapsam dışı · %3$d eşleşen çift · %4$d gösterilen (en fazla 20).</string>
+    <string name="similarity_none">Bu eşikte eşleşen dosya adı çifti yok.</string>
+    <string name="similarity_pair">Yüzde %1$d: %2$s — %3$s</string>
+    <string name="similarity_threshold">Eşik: yüzde %1$d</string>
     <string name="storage_analysis">Depolama analizi</string>
     <string name="storage_notice">Filtre dışındaki öğeler dahil yüklü klasör bilgileri. %1$d yüklü · %2$d dosya · %3$d klasör · %4$d bilinmeyen tür · %5$d bilinmeyen dosya boyutu · %6$d boş dosya. Bilinen beyan edilen boyut: %7$s. Alt klasörleri veya gerçek disk kullanımını kapsamaz. Türü bilinmeyen öğelerin boyutları hariçtir; uzun adlar kısaltılabilir.</string>
     <string name="storage_exact_bytes">%1$s bayt</string>

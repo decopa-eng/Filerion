@@ -45,6 +45,7 @@ import com.decopa.filerion.core.FileChecksum
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.core.StorageAnalysis
+import com.decopa.filerion.core.NameSimilarity
 import com.decopa.filerion.core.AutomationPreview
 import com.decopa.filerion.core.StorageKind
 import com.decopa.filerion.storage.SafDuplicateScanner
@@ -684,6 +685,46 @@ class MainActivity : Activity() {
         chooser.show()
     }
 
+    private fun showNameSimilarity(snapshot: DirectoryResult.Entries, threshold: Int) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val tab = tabs.active ?: return
+        val identity = renderIdentity
+        val report = NameSimilarity.review(snapshot,threshold)
+        val text = buildString {
+            append(getString(R.string.similarity_notice,threshold))
+            if (report == null) {
+                append("\n\n").append(getString(R.string.similarity_unavailable))
+            } else {
+                append("\n\n").append(getString(R.string.similarity_counts,
+                    report.considered,report.excluded,report.matchingPairs,report.hints.size))
+                if (!report.complete) append("\n").append(getString(R.string.duplicate_partial))
+                if (report.hints.isEmpty()) append("\n\n").append(getString(R.string.similarity_none))
+                for (hint in report.hints) {
+                    append("\n\n").append(getString(R.string.similarity_pair,hint.percent,
+                        DisplayLabel.safe(hint.first.displayName),DisplayLabel.safe(hint.second.displayName)))
+                }
+            }
+        }
+        propertiesDialog?.dismiss()
+        val next = if (threshold == 80) 60 else 80
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.similarity_title)
+            .setMessage(text)
+            .setNeutralButton(getString(R.string.similarity_threshold,next),null)
+            .setPositiveButton(android.R.string.ok,null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing || !active || loading ||
+                pickerOpen || exportSession.busy || result !== snapshot || tabs.active !== tab ||
+                renderIdentity !== identity) return@setOnClickListener
+            dialog.dismiss()
+            showNameSimilarity(snapshot,next)
+        }
+    }
+
     private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
         val tab = tabs.active ?: return
@@ -716,6 +757,15 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(8), dp(12), dp(8))
             addView(TextView(this@MainActivity).apply { text = notice })
+            addView(Button(this@MainActivity).apply {
+                setText(R.string.similarity_title)
+                isAllCaps = false
+                setOnClickListener {
+                    if (!current()) return@setOnClickListener
+                    dialog.dismiss()
+                    showNameSimilarity(snapshot,80)
+                }
+            })
             if (categories.isNotEmpty()) {
                 addView(TextView(this@MainActivity).apply {
                     setText(R.string.storage_filter_hint)

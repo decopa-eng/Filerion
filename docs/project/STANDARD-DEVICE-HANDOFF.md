@@ -28,3 +28,5 @@ Access denial regression (D1/D3/D6): after a synthetic current listing and selec
 Duplicate denial core regression now has exact host evidence: after earlier matches, a simulated explicit denied callback stops subsequent reads and clears the shared buffer. D6 still needs actual Android grant revocation and UI observation.
 
 Image decode denial (D3/TST-055/372/375): on then-latest verified revision use synthetic supported raster; revoke or change scoped metadata during decode. Confirm rejected result does not appear, decoded bitmap released, refresh revalidates access. Host buffer cleanup distinct from device bitmap/resource behavior; no guaranteed OS revocation timing.
+
+Filename similarity (D6/TST-049/360): use synthetic similar and unrelated names with equal/different file bytes, change 60/80 threshold, compare displayed pairs and explicit excluded/partial counts; confirm no content read, selection-for-deletion, reclaimed-space claim or mutation. Over 128 eligible names blocks review. Actual UI/device acceptance not_run.

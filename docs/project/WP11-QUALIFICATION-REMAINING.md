@@ -55,3 +55,7 @@ No additional full host suite or duplicate APK size experiment is needed for thi
 
 
 11-F 2026-12-28. Planning 52296522731 on 054924e passed. First-pass product test inventory triage: 455/455 stable IDs indexed in docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.json, 41 direct partial host IDs across five exact-source reviewed classes, 21 device-only partial references, 27 planning-review, 7 physical measurement, 2 owner decision, 357 unmatched direct evidence. Explicitly no full 696-method crosswalk or product-test promotions; individual XML reports were not retained, aggregate 696/696 verified. Unmatched does not imply absent implementation/test. Use existing phase reviews only for navigation, not direct evidence; no new tests until actual gap found. No app source or permission change, no repeated build. Next review unmatched IDs with priority to critical safety/current user-visible features; retain physical/release gates. WP-11 in_progress, WP-12 pending.
+
+## Unmatched implementation triage — 2026-12-28
+
+[170 unmatched IDs grouped exactly once](../quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json) for prioritization, not product acceptance. Implement useful bounded local functions first; private staging precedes destructive operations, provider/optional adapters stay gated, actual Android/physical tests and release separate. First current slice TST-049/360 filename-only similarity, 725-test CI pending. All 455 status values unchanged.
