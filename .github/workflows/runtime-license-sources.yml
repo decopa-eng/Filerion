@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/probe_runtime_license_sources.py'
+      - 'scripts/probe_runtime_attribution.py'
       - '.github/workflows/runtime-license-sources.yml'
   workflow_dispatch:
 
@@ -38,8 +38,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Observe exact runtime POMs and source archive evidence
-        run: python3 -B scripts/probe_runtime_license_sources.py
+      - name: Observe attribution lines in previously pinned source archives
+        run: python3 -B scripts/probe_runtime_attribution.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

@@ -23,7 +23,7 @@ The upstream inventory explicitly lists these common/JVM stdlib paths and origin
 | libraries/stdlib/jvm/src/kotlin/util/UnsignedJVM.kt | Guava UnsignedLongs, The Guava Authors, 2011 | Apache-2.0 |
 | libraries/stdlib/jvm/src/kotlin/util/MathJVM.kt | Boost special math functions, Eric Ford and Hubert Holin, 2001 | BSL-1.0 |
 
-The inventory separately lists JS, Native, Wasm, compiler and test paths; do not automatically classify them as Android JVM runtime content. The compiler-only NOTICE is not represented here as an stdlib notice. The Apache text is also a preparation copy for the declared Apache-2.0 Annotations 13.0 coordinate, not an authenticated Annotations-specific attribution or license file. The exact original Maven POMs could not be retrieved directly on this pass; the prior immutable archived POM remains supporting evidence only.
+The inventory separately lists JS, Native, Wasm, compiler and test paths; do not automatically classify them as Android JVM runtime content. The compiler-only NOTICE is not represented here as an stdlib notice. The Apache text is also a preparation copy for the declared Apache-2.0 Annotations 13.0 coordinate, not an authenticated Annotations-specific attribution or license file. The original Maven POMs have since been observed by the targeted CI recorded below. The prior immutable archived POM remains corroborating evidence only.
 
 ## Remaining delivery requirements
 
@@ -35,8 +35,10 @@ See [version-specific evidence](../RUNTIME-LICENSE-EVIDENCE-2026-12-29.md) and [
 
 ## Exact artifact follow-up
 
-A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime_license_sources.py) observes the two exact Central JAR/POM/source triples after historical binary digest verification. The direct POM and source retrieval is pending actual CI; no license clearance or source-to-binary equivalence is inferred.
+A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime_license_sources.py) observes the two exact Central JAR/POM/source triples after historical binary digest verification. The direct POM and source retrieval succeeded (see the next section). No license clearance or source-to-binary equivalence is inferred.
 
 ## 2026-12-29 — direct Central artifact evidence
 
 [Exact passive CI evidence](../RUNTIME-LICENSE-SOURCES-52408343297.json) resolves the previous direct POM/source retrieval blocker. Both downloaded JARs match historical fingerprints and both POMs declare Apache 2.0. Source archive fingerprints are recorded. The Kotlin MathJVM.kt and UnsignedJVM.kt entries match their exact upstream source blobs; collections/time classes and both facades occur in the observed JAR. Annotations has 16 selected Java sources with Apache and copyright header leads. These observations strengthen the draft source attribution, but do not establish full source audit, independent publisher verification, build equivalence, or exact APK inclusion. The additional Kotlin source-level license leads remain applicable review items despite the POM declaration. No distribution or app license decision. No Android build repeated.
+
+The existing passive workflow now targets the narrower [pinned-source attribution probe](../../../scripts/probe_runtime_attribution.py). Its observations are pending CI; no binary or POM re-download is required.
