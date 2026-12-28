@@ -1,0 +1,42 @@
+{
+  "run_id": 52221944304,
+  "job_id": 161490089173,
+  "attempt": 2,
+  "conclusion": "success",
+  "first_attempt_job_id": 161489690820,
+  "first_attempt_http_status": 429,
+  "commit": "07d4c7726fe2c009e9455f7a451da2dc78fedd0e",
+  "profiles": [
+    {
+      "segment_bytes": 4096,
+      "plaintext_bytes": 67108864,
+      "ciphertext_bytes": 67372072,
+      "encrypt_ms": 278,
+      "verify_ms": 81,
+      "max_java_heap_bytes": 33554432,
+      "checks": 11,
+      "host_peak_rss_kib": 83324
+    },
+    {
+      "segment_bytes": 1048576,
+      "plaintext_bytes": 67108864,
+      "ciphertext_bytes": 67109928,
+      "encrypt_ms": 854,
+      "verify_ms": 799,
+      "max_java_heap_bytes": 33554432,
+      "checks": 11,
+      "host_peak_rss_kib": 86148
+    }
+  ],
+  "checks": 22,
+  "exact_android_artifacts": 5,
+  "android_runtime": "not_run",
+  "production_adoption": false,
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "profile_selection": "provisional_4096",
+  "benchmark_repetitions_per_profile": 1,
+  "actual_heap_usage": "not_measured",
+  "planning_run": 52221944313,
+  "planning_conclusion": "success"
+}
