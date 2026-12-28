@@ -42,3 +42,14 @@ A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime
 [Exact passive CI evidence](../RUNTIME-LICENSE-SOURCES-52408343297.json) resolves the previous direct POM/source retrieval blocker. Both downloaded JARs match historical fingerprints and both POMs declare Apache 2.0. Source archive fingerprints are recorded. The Kotlin MathJVM.kt and UnsignedJVM.kt entries match their exact upstream source blobs; collections/time classes and both facades occur in the observed JAR. Annotations has 16 selected Java sources with Apache and copyright header leads. These observations strengthen the draft source attribution, but do not establish full source audit, independent publisher verification, build equivalence, or exact APK inclusion. The additional Kotlin source-level license leads remain applicable review items despite the POM declaration. No distribution or app license decision. No Android build repeated.
 
 The existing passive workflow now targets the narrower [pinned-source attribution probe](../../../scripts/probe_runtime_attribution.py). Its observations are pending CI; no binary or POM re-download is required.
+
+## Annotations 13.0 source attribution (observed partial run)
+
+The exact source archive yielded the following distinct leading copyright lines, covering all 16 observed Java files. These are transcribed without changing the wording; the counts and example paths are in the [partial CI record](../RUNTIME-ATTRIBUTION-PARTIAL-52409640340.json). The overall workflow failed on Kotlin, so this is not a combined successful license audit.
+
+- Copyright 2000-2009 JetBrains s.r.o. (4 files)
+- Copyright 2000-2012 JetBrains s.r.o. (4 files)
+- Copyright 2000-2013 JetBrains s.r.o. (2 files)
+- Copyright 2006 Sascha Weinreuter (6 files)
+
+Kotlin-only bounded prefix retry pending. No release or license clearance.

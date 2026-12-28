@@ -21,6 +21,9 @@ PINS = {
 COPYRIGHT = re.compile(r"(?i)^copyright\b")
 NOTICE = re.compile(r"(?i)(?:\bSPDX-License-Identifier:|\bcopyright\b)")
 MAX_BYTES = 16 * 1024 * 1024
+PREFIX_BYTES = 64 * 1024
+MAX_DECLARED_ENTRY = 4 * 1024 * 1024
+RETRY_COORDINATE = "org.jetbrains.kotlin:kotlin-stdlib:2.4.20"
 
 def inspect(path):
     groups = {}
@@ -28,23 +31,44 @@ def inspect(path):
     files = 0
     no_header = 0
     other_leads = []
+    empty_entries = 0
+    prefix_only_entries = 0
+    incomplete_headers = 0
+    marker_files = 0
     with zipfile.ZipFile(path) as archive:
         for item in bounded_entries(archive):
             if not item.filename.endswith((".java",".kt")):
                 continue
-            if not 0 < item.file_size <= 512 * 1024 or total + item.file_size > MAX_BYTES:
-                raise ValueError("Source attribution scan exceeds bound")
-            with archive.open(item) as stream:
-                data = stream.read(item.file_size+1)
-            if len(data) != item.file_size:
-                raise ValueError("Source attribution length mismatch")
-            total += len(data)
+            if not 0 <= item.file_size <= MAX_DECLARED_ENTRY:
+                raise ValueError("Source attribution entry size outside bound")
             files += 1
+            if item.file_size == 0:
+                empty_entries += 1
+                no_header += 1
+                continue
+            # Attribution is a leading-comment observation, not a full
+            # source audit. Avoid inflating the read budget for large files.
+            length = min(item.file_size,PREFIX_BYTES)
+            partial = length < item.file_size
+            if total+length > MAX_BYTES:
+                raise ValueError("Source attribution prefix budget exceeded")
+            with archive.open(item) as stream:
+                data = stream.read(length if partial else length+1)
+            if len(data) != length:
+                raise ValueError("Source attribution length mismatch")
+            total += length
+            if partial:
+                prefix_only_entries += 1
             # Read leading comment lines only. Do not emit arbitrary source
             # statements, URLs, contact addresses, or full file contents.
+            # An arbitrary byte prefix may end within a UTF-8 character.
+            # Decode complete lines only; do not report a cut attribution.
+            if partial:
+                data = data[:data.rfind(b"\n")+1]
             text = data.decode("utf-8-sig",errors="strict")
             header = []
             block = False
+            reached_code = False
             for line in text.splitlines():
                 stripped = line.strip()
                 if not stripped:
@@ -57,9 +81,12 @@ def inspect(path):
                 elif stripped.startswith("//"):
                     header.append(stripped[2:].strip())
                 else:
+                    reached_code = True
                     break
-                if len(header) > 256:
-                    raise ValueError("Source header exceeds bound")
+                if len(header) >= 256:
+                    break
+            if len(header) >= 256 or block or (partial and not reached_code):
+                incomplete_headers += 1
             lines = set()
             for line in header:
                 if not NOTICE.search(line):
@@ -82,10 +109,14 @@ def inspect(path):
                 ("boost",b"boost software license"),("guava",b"guava authors"),
                 ("gwt",b"google inc.")) if token in lower]
             if markers:
-                if len(other_leads) >= 128:
-                    raise ValueError("Attribution marker count exceeds bound")
-                other_leads.append({"entry":item.filename,"markers":markers})
-    return {"source_files":files,"uncompressed_bytes":total,
+                marker_files += 1
+                if len(other_leads) < 128:
+                    other_leads.append({"entry":item.filename,"markers":markers})
+    return {"source_files":files,"uncompressed_bytes_read":total,
+            "empty_source_entries":empty_entries,"prefix_only_entries":prefix_only_entries,
+            "incomplete_headers":incomplete_headers,"marker_files_in_inspected_bytes":marker_files,
+            "marker_examples_truncated":marker_files>len(other_leads),
+            "scope":"leading comments and markers in first 64 KiB per source entry",
             "files_without_selected_leading_lines":no_header,
             "attribution_lines":[{"line":line,"file_count":len(names),"example_entry":sorted(names)[0]}
                                  for line,names in sorted(groups.items())],
@@ -103,7 +134,7 @@ def main():
     if set(records)!=set(COORDINATES) or set(PINS)!=set(COORDINATES):
         raise ValueError("Unexpected source coordinates")
     with tempfile.TemporaryDirectory(prefix="filerion-attribution-") as tmp:
-        for coordinate in COORDINATES:
+        for coordinate in (RETRY_COORDINATE,):
             group,module,version=coordinate.split(":")
             size,sha=PINS[coordinate]
             prior=records[coordinate]["sources"]
@@ -123,7 +154,8 @@ def main():
                 "publisher_trust_verified":False,"license_clearance":False,
                 "release":"not_run"}),flush=True)
     print("RUNTIME_ATTRIBUTION_SCOPE "+json.dumps({
-        "source_archives":2,"binary_downloads":0,"pom_downloads":0,
+        "source_archives":1,"binary_downloads":0,"pom_downloads":0,
+        "reused_annotations_run":52409640340,
         "build":"not_run","artifact_execution":"not_run","artifacts_retained":False,
         "release":"not_run"}),flush=True)
 

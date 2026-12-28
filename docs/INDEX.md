@@ -748,3 +748,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Runtime source evidence probe](../scripts/probe_runtime_license_sources.py) — WP11-C passive exact-coordinate POM/source and binary-presence evidence, no Android build.
 
 - [Exact runtime POM/source evidence](quality/RUNTIME-LICENSE-SOURCES-52408343297.json) — two historical binary identities, two original POMs, two source archives, two pinned Kotlin source matches; no clearance.
+
+- [Annotations attribution and Kotlin scan failure](quality/RUNTIME-ATTRIBUTION-PARTIAL-52409640340.json) — exact partial evidence; Kotlin-only correction required.

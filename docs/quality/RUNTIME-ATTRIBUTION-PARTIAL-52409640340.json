@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-29",
+  "commit": "4ddaa392612793f53dd4ed931cbd0dd024d3a87d",
+  "run_id": 52409640340,
+  "job_id": 162118187651,
+  "conclusion": "failure",
+  "planning_run": 52409640357,
+  "planning_conclusion": "success",
+  "completed_coordinate": {
+    "commit": "4ddaa392612793f53dd4ed931cbd0dd024d3a87d",
+    "run_id": "52409640340",
+    "coordinate": "org.jetbrains:annotations:13.0",
+    "source_sha256": "42a5e144b8e81d50d6913d1007b695e62e614705268d8cf9f13dbdc478c2c68e",
+    "source_bytes": 17566,
+    "prior_run": 52408343297,
+    "inventory": {
+      "source_files": 16,
+      "uncompressed_bytes": 32246,
+      "files_without_selected_leading_lines": 0,
+      "attribution_lines": [
+        {
+          "line": "Copyright 2000-2009 JetBrains s.r.o.",
+          "file_count": 4,
+          "example_entry": "org/jetbrains/annotations/Nls.java"
+        },
+        {
+          "line": "Copyright 2000-2012 JetBrains s.r.o.",
+          "file_count": 4,
+          "example_entry": "org/intellij/lang/annotations/JdkConstants.java"
+        },
+        {
+          "line": "Copyright 2000-2013 JetBrains s.r.o.",
+          "file_count": 2,
+          "example_entry": "org/intellij/lang/annotations/Flow.java"
+        },
+        {
+          "line": "Copyright 2006 Sascha Weinreuter",
+          "file_count": 6,
+          "example_entry": "org/intellij/lang/annotations/Identifier.java"
+        }
+      ],
+      "additional_marker_leads": [],
+      "complete_license_audit": false
+    },
+    "publisher_trust_verified": false,
+    "license_clearance": false,
+    "release": "not_run"
+  },
+  "failed_coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+  "failure": "Source attribution scan exceeds bound; combined guard did not distinguish empty entry, per-file bound or cumulative bound.",
+  "scope": "Valid completed Annotations record only; Kotlin and entire workflow not passed."
+}
