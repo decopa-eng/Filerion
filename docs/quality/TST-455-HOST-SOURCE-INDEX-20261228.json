@@ -3871,6 +3871,1388 @@
      ]
     }
    ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+   "blob": "92d64442930adcbbb83d11a9124d4c836d68a9ff",
+   "methods": [
+    {
+     "name": "onlyObservedPlainTextEligible",
+     "line": 16,
+     "assertions": [
+      "assertTrue(PlainTextPreview.eligible(e, listing))",
+      "assertFalse(PlainTextPreview.eligible(e.copy(), listing))",
+      "assertFalse(PlainTextPreview.eligible(other, DirectoryResult.Entries(listOf(other), true)))"
+     ]
+    },
+    {
+     "name": "utf8AndLineBreaksPreserved",
+     "line": 26,
+     "assertions": [
+      "assertEquals(TextPreview(\"Türkçe\\n日本語\\t😀\", false), read(\"Türkçe\\n日本語\\t😀\".toByteArray()))"
+     ]
+    },
+    {
+     "name": "emptyAndBomHandled",
+     "line": 29,
+     "assertions": [
+      "assertEquals(TextPreview(\"\", false), read(byteArrayOf()))",
+      "assertEquals(TextPreview(\"abc\", false), read(\"\\uFEFFabc\".toByteArray()))"
+     ]
+    },
+    {
+     "name": "malformedAndIncompleteUtf8RejectedAtEof",
+     "line": 33,
+     "assertions": [
+      "expectIo { read(byteArrayOf(0xc3.toByte(), 0x28)) }",
+      "expectIo { read(byteArrayOf(0xe2.toByte(), 0x82.toByte())) }"
+     ]
+    },
+    {
+     "name": "binaryControlsRejectedAndBidiSanitized",
+     "line": 37,
+     "assertions": [
+      "expectIo { read(byteArrayOf(97, 0, 98)) }",
+      "assertEquals(\"a\\ufffdb\", read(\"a\\u202eb\".toByteArray()).text)"
+     ]
+    },
+    {
+     "name": "htmlRemainsLiteralPlainText",
+     "line": 41,
+     "assertions": [
+      "assertEquals(\"<script>alert(1)</script>\", read(\"<script>alert(1)</script>\".toByteArray()).text)"
+     ]
+    },
+    {
+     "name": "byteLimitConsumesAtMostOneExtraByteAndCloses",
+     "line": 44,
+     "assertions": [
+      "assertEquals(PlainTextPreview.MAX_BYTES + 1, consumed)",
+      "assertEquals(PlainTextPreview.MAX_CHARS, result.text.length)",
+      "assertTrue(result.truncated)"
+     ]
+    },
+    {
+     "name": "truncatedUtf8AtByteBoundaryDoesNotProduceReplacementCharacter",
+     "line": 62,
+     "assertions": [
+      "assertTrue(result.truncated)",
+      "assertFalse(result.text.contains('\\ufffd'))"
+     ]
+    },
+    {
+     "name": "characterLimitDoesNotSplitSurrogatePair",
+     "line": 68,
+     "assertions": [
+      "assertEquals(PlainTextPreview.MAX_CHARS - 1, result.text.length)",
+      "assertTrue(result.truncated)"
+     ]
+    },
+    {
+     "name": "exactCharacterLimitNotTruncated",
+     "line": 73,
+     "assertions": [
+      "assertFalse(read(\"a\".repeat(PlainTextPreview.MAX_CHARS).toByteArray()).truncated)"
+     ]
+    },
+    {
+     "name": "cancellationBeforeOpenAndDuringReadCloses",
+     "line": 76,
+     "assertions": [
+      "expectIo { PlainTextPreview.read({ error(\"Must not open\") }, { true }) }",
+      "expectIo { PlainTextPreview.read({ stream }, { stopped }) }",
+      "assertTrue(closed)"
+     ]
+    },
+    {
+     "name": "zeroProgressRejected",
+     "line": 90,
+     "assertions": [
+      "expectIo { PlainTextPreview.read({ stream }) }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PlatformDavTransportTest.kt",
+   "blob": "a7e33ede3a1d6597072bcea0df123880bd2fa446",
+   "methods": [
+    {
+     "name": "authenticatedPropfindUsesPlatformTlsAndExactRequest",
+     "line": 170,
+     "assertions": [
+      "assertEquals(1,listing.entries.size)",
+      "assertEquals(\"a\",listing.entries.single().name)",
+      "assertTrue(listing.complete)"
+     ]
+    },
+    {
+     "name": "anonymousPropfindNeverSendsAmbientCredentials",
+     "line": 186,
+     "assertions": [
+      "assertEquals(\"a\",listing.entries.single().name)"
+     ]
+    },
+    {
+     "name": "authenticatedGetStreamsLargeFileIntoVerifiedPrivateStage",
+     "line": 197,
+     "assertions": [
+      "assertEquals(body.size.toLong(),receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(body,Files.readAllBytes(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "chunkedAndCloseDelimitedGetAreStreamedAndVerified",
+     "line": 219,
+     "assertions": [
+      "assertEquals(3L,receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "zeroLengthFileIsValidAndDoesNotInventProgress",
+     "line": 240,
+     "assertions": [
+      "assertEquals(0L,receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "redirectIsRejectedAndNeverFollowedWithCredentials",
+     "line": 256,
+     "assertions": [
+      "fail(\"Redirect accepted\")",
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+     "line": 276,
+     "assertions": [
+      "fail(\"Untrusted TLS accepted\")"
+     ]
+    },
+    {
+     "name": "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent",
+     "line": 290,
+     "assertions": [
+      "fail(\"Wrong hostname accepted\")"
+     ]
+    },
+    {
+     "name": "duplicateOrConflictingFramingHeadersFailClosed",
+     "line": 305,
+     "assertions": []
+    },
+    {
+     "name": "truncatedBodyAndMalformedChunkNeverReachVerified",
+     "line": 316,
+     "assertions": []
+    },
+    {
+     "name": "mismatchedAndOversizedDeclaredLengthsAreRejectedBeforeBody",
+     "line": 326,
+     "assertions": [
+      "fail(\"Invalid length accepted\")",
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "malformedDirectRequestUrisRejectedBeforeIo",
+     "line": 346,
+     "assertions": [
+      "fail(\"Malformed file request accepted\")",
+      "fail(\"Malformed collection request accepted\")",
+      "assertEquals(0,checks)"
+     ]
+    },
+    {
+     "name": "canonicalUnicodeAndRootRequestsReachCancellationBoundary",
+     "line": 373,
+     "assertions": [
+      "fail(\"Cancelled\")",
+      "fail(\"Cancelled\")",
+      "assertEquals(2,checks)"
+     ]
+    },
+    {
+     "name": "allBodyFramingsHaveStableEofAndSingleOpen",
+     "line": 389,
+     "assertions": [
+      "assertArrayEquals(\"abc\".toByteArray(),stream.readNBytes(3))",
+      "assertEquals(-1,stream.read())",
+      "assertEquals(-1,stream.read(ByteArray(8)))"
+     ]
+    },
+    {
+     "name": "unknownLengthOverflowAndChunkTrailersFailClosed",
+     "line": 411,
+     "assertions": []
+    },
+    {
+     "name": "excessiveAndMalformedResponseHeadersFailClosed",
+     "line": 423,
+     "assertions": []
+    },
+    {
+     "name": "cancellationAfterResponseBeforeBodyOpenRejectsAccess",
+     "line": 434,
+     "assertions": [
+      "fail(\"Cancelled body opened\")"
+     ]
+    },
+    {
+     "name": "elapsedDeadlineAfterBodyOpenPreventsReadingBufferedBytes",
+     "line": 449,
+     "assertions": [
+      "fail(\"Expired deadline accepted\")",
+      "assertArrayEquals(ByteArray(3) { 42 },buffer)"
+     ]
+    },
+    {
+     "name": "cancelledBodyReadNeverReturnsAlreadyBufferedData",
+     "line": 469,
+     "assertions": [
+      "assertEquals('a'.code,stream.read())",
+      "fail(\"Cancelled body read returned data\")"
+     ]
+    },
+    {
+     "name": "cancellationBeforeSocketCreationDoesNotConnect",
+     "line": 487,
+     "assertions": [
+      "fail(\"Cancelled request accepted\")",
+      "assertEquals(0,server.requests.get())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PrivateCopyStagerTest.kt",
+   "blob": "0115187a2da666bc237dccfac3d4247cae0bd9cd",
+   "methods": [
+    {
+     "name": "stagesRealPrivateFileAndRecordsVerification",
+     "line": 22,
+     "assertions": [
+      "assertEquals(id, receipt.operationId)",
+      "assertEquals(3L, receipt.evidence.bytes)",
+      "assertEquals(\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\", receipt.evidence.sha256)"
+     ]
+    },
+    {
+     "name": "duplicateOperationCannotReopenSourceOrOverwrite",
+     "line": 33,
+     "assertions": [
+      "expectIo { stager.stage(id, { error(\"Must not open\") }, 3) }",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(root.resolve(\"$id.stage\")))",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "existingStageWithoutJournalIsPreserved",
+     "line": 42,
+     "assertions": [
+      "expectIo { stager.stage(id, { error(\"Must not open\") }, 3) }",
+      "assertNull(stager.checkpoint(id))",
+      "assertArrayEquals(byteArrayOf(9), Files.readAllBytes(path))"
+     ]
+    },
+    {
+     "name": "existingSymlinkIsNeverFollowed",
+     "line": 52,
+     "assertions": [
+      "expectIo { stager.stage(id, { error(\"Must not open\") }, 3) }",
+      "assertNull(stager.checkpoint(id))",
+      "assertArrayEquals(byteArrayOf(7), Files.readAllBytes(other))"
+     ]
+    },
+    {
+     "name": "cancellationRecordsTerminalStateWithoutCreatingStage",
+     "line": 62,
+     "assertions": [
+      "expectIo { stager.stage(id, { error(\"Must not open\") }, 3, cancelled = { true }) }",
+      "assertEquals(CopyPhase.CANCELLED, stager.checkpoint(id)?.progress?.phase)",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "sourceOpenFailureRecordedAndNeverRetried",
+     "line": 70,
+     "assertions": [
+      "expectIo { stager.stage(id, { throw IOException(\"source unavailable\") }, 3) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "oversizedDeclarationDoesNotStartOperation",
+     "line": 79,
+     "assertions": [
+      "expectIo { stager.stage(id, { error(\"Must not open\") }, 2, 3) }",
+      "assertNull(stager.checkpoint(id))",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "overBudgetPartialStageRetainedAndNotVerified",
+     "line": 87,
+     "assertions": [
+      "expectIo { stager.stage(id, ::input, 2) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)",
+      "assertTrue(Files.size(root.resolve(\"$id.stage\")) <= 2)"
+     ]
+    },
+    {
+     "name": "sameLengthCorruptionOnReadbackIsRejected",
+     "line": 95,
+     "assertions": [
+      "expectIo { stager.stage(id, { corruptingSource }, 3) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(\"abd\".toByteArray(), Files.readAllBytes(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "restartedVerifiedStageCannotAuthorizeFurtherEffects",
+     "line": 109,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED, recovered?.progress?.phase)",
+      "assertEquals(recovered, reopened.recoverInterrupted(id))",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "interruptedStagingPreservesPartialData",
+     "line": 119,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED, reopened.recoverInterrupted(id)?.progress?.phase)",
+      "assertArrayEquals(byteArrayOf(1), Files.readAllBytes(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "uncertainPublicationNeverReplayed",
+     "line": 130,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, recovered?.progress?.phase)",
+      "assertEquals(recovered, reopened.recoverInterrupted(id))",
+      "assertNull(reopened.recoverInterrupted(UUID.randomUUID()))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PrivatePublicationTest.kt",
+   "blob": "d73900fae8056731155760f68af5e4f65d8fdf5e",
+   "methods": [
+    {
+     "name": "publishesVerifiedBytesAndRecordsObservedCommit",
+     "line": 21,
+     "assertions": [
+      "assertEquals(PrivatePublicationReceipt(id, receipt.evidence), published)",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(root.resolve(\"$id.published\")))",
+      "assertTrue(Files.isSameFile(root.resolve(\"$id.stage\"), root.resolve(\"$id.published\")))"
+     ]
+    },
+    {
+     "name": "existingTargetNeverOverwrittenEvenWhenIdentical",
+     "line": 33,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt) }",
+      "assertArrayEquals(text.toByteArray(), Files.readAllBytes(target))",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "danglingTargetSymlinkNeverFollowedOrReplaced",
+     "line": 46,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt) }",
+      "assertTrue(Files.isSymbolicLink(target))",
+      "assertFalse(Files.exists(outside))"
+     ]
+    },
+    {
+     "name": "mismatchedReceiptAndChangedStageFailBeforePublication",
+     "line": 58,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt.copy(evidence = receipt.evidence.copy(bytes = 2))) }",
+      "expectIo { stager.publishPrivate(receipt) }",
+      "assertFalse(Files.exists(root.resolve(\"$id.published\")))"
+     ]
+    },
+    {
+     "name": "cancellationBeforeEffectKeepsVerifiedState",
+     "line": 69,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt, cancelled = { true }) }",
+      "assertFalse(Files.exists(root.resolve(\"$id.published\")))",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "cancellationAfterLinkRecordsUnresolvedAndNeverReplays",
+     "line": 78,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt, cancelled = { Files.exists(target) }) }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(target))"
+     ]
+    },
+    {
+     "name": "conflictAtActualLinkCannotReplaceExistingTarget",
+     "line": 93,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt, cancelled = {",
+      "assertArrayEquals(\"foreign\".toByteArray(), Files.readAllBytes(target))",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+     "line": 107,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, reopened.recoverInterrupted(id)?.progress?.phase)",
+      "expectIo { reopened.publishPrivate(receipt) }",
+      "expectIo { reopened.revalidatePublication(id) }"
+     ]
+    },
+    {
+     "name": "committedPublicationCannotBeReplayedOrDiscarded",
+     "line": 119,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt) }",
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertEquals(CopyPhase.COMMITTED, stager.recoverInterrupted(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "publicationQuotaCheckedBeforeEffect",
+     "line": 129,
+     "assertions": [
+      "expectIo { lower.publishPrivate(receipt) }",
+      "assertFalse(Files.exists(root.resolve(\"$id.published\")))",
+      "assertEquals(CopyPhase.VERIFIED, lower.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "publicationReadbackRejectsCorruptionAndMissingTarget",
+     "line": 138,
+     "assertions": [
+      "expectIo { stager.revalidatePublication(id) }",
+      "expectIo { stager.revalidatePublication(id) }",
+      "assertEquals(CopyPhase.COMMITTED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "publicationCallbackCannotReenterMutatingOperations",
+     "line": 150,
+     "assertions": [
+      "expectIo { stager.publishPrivate(receipt) }",
+      "expectIo { stager.discardVerified(receipt) }",
+      "expectIo { stager.recoverInterrupted(id) }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt",
+   "blob": "7f73d80edc5ead32a7cec72b244d2dd9848f0b37",
+   "methods": [
+    {
+     "name": "releaseRetainsPublishedBytesAndCommittedCheckpoint",
+     "line": 21,
+     "assertions": [
+      "assertEquals(StageDiscardResult.REMOVED, stager.releasePublishedStage(receipt))",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(root.resolve(\"$id.published\")))"
+     ]
+    },
+    {
+     "name": "retryDoesNotClaimAbsenceWhenPublishedFileIsMissing",
+     "line": 35,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt) }"
+     ]
+    },
+    {
+     "name": "wrongReceiptAndUnresolvedStateCannotRelease",
+     "line": 44,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt) }",
+      "expectIo { stager.releasePublishedStage(receipt) }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "identicalButUnrelatedStageIsNotDeleted",
+     "line": 60,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt) }",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(stage))"
+     ]
+    },
+    {
+     "name": "corruptTargetPreservesBothNames",
+     "line": 71,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt) }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))",
+      "assertArrayEquals(\"abd\".toByteArray(), Files.readAllBytes(target))"
+     ]
+    },
+    {
+     "name": "stageSymlinkIsNotUnlinked",
+     "line": 81,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt) }",
+      "assertTrue(Files.isSymbolicLink(stage))"
+     ]
+    },
+    {
+     "name": "cancellationAndReentryKeepPublishedFile",
+     "line": 92,
+     "assertions": [
+      "expectIo { stager.releasePublishedStage(receipt, cancelled = { true }) }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))",
+      "assertEquals(StageDiscardResult.REMOVED, stager.releasePublishedStage(receipt, cancelled = {"
+     ]
+    },
+    {
+     "name": "releaseRecoversLogicalQuotaWithoutRemovingPayload",
+     "line": 106,
+     "assertions": [
+      "expectIo { lower.stage(UUID.randomUUID(), { error(\"Must not open\") }, 300) }",
+      "assertEquals(StageDiscardResult.REMOVED, lower.releasePublishedStage(receipt))",
+      "assertEquals(300L, lower.stage(UUID.randomUUID(), { ByteArrayInputStream(bytes) }, 300).evidence.bytes)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ReadAccessTest.kt",
+   "blob": "2332ef90387c5a05920004914895bd905c04ef26",
+   "methods": [
+    {
+     "name": "validRead",
+     "line": 15,
+     "assertions": [
+      "@Test fun validRead() = check(Decision.ALLOW)"
+     ]
+    },
+    {
+     "name": "foreignProfile",
+     "line": 16,
+     "assertions": [
+      "@Test fun foreignProfile() = check(Decision.DENY_SCOPE, requested = item.copy(scope = scope.copy(profile = \"other\")))"
+     ]
+    },
+    {
+     "name": "foreignRoot",
+     "line": 17,
+     "assertions": [
+      "@Test fun foreignRoot() = check(Decision.DENY_SCOPE, requested = item.copy(scope = scope.copy(root = \"other\")))"
+     ]
+    },
+    {
+     "name": "revokedGrant",
+     "line": 18,
+     "assertions": [
+      "@Test fun revokedGrant() = check(Decision.DENY_STALE, current = 5)"
+     ]
+    },
+    {
+     "name": "expiredGrant",
+     "line": 19,
+     "assertions": [
+      "@Test fun expiredGrant() = check(Decision.DENY_EXPIRED, now = 100)"
+     ]
+    },
+    {
+     "name": "unknownCapability",
+     "line": 20,
+     "assertions": [
+      "@Test fun unknownCapability() = check(Decision.DENY_CAPABILITY, capability = Capability.UNKNOWN)"
+     ]
+    },
+    {
+     "name": "missingIdentity",
+     "line": 21,
+     "assertions": [
+      "@Test fun missingIdentity() = check(Decision.DENY_IDENTITY, observed = null)"
+     ]
+    },
+    {
+     "name": "replacedObject",
+     "line": 22,
+     "assertions": [
+      "@Test fun replacedObject() = check(Decision.DENY_IDENTITY, observed = item.copy(generation = 2))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt",
+   "blob": "e7cc4f6c961f0fc71a573d2c458cc63c93460f60",
+   "methods": [
+    {
+     "name": "inventoryDoesNotModifyAndCountsUnknownEntries",
+     "line": 28,
+     "assertions": [
+      "assertEquals(3, inventory.regularEntries)",
+      "assertEquals(3, inventory.protectedEntries)",
+      "assertEquals(RecoveryCandidate(before!!), inventory.candidates.single())"
+     ]
+    },
+    {
+     "name": "committedExternalCanExplicitlyDiscardWithoutTouchingTarget",
+     "line": 43,
+     "assertions": [
+      "assertEquals(StageDiscardResult.REMOVED, stager.discardRecovery(candidate))",
+      "assertEquals(StageDiscardResult.ALREADY_ABSENT, stager.discardRecovery(candidate))",
+      "assertArrayEquals(\"abc\".toByteArray(), target.openRead().readBytes())"
+     ]
+    },
+    {
+     "name": "verifiedDiscardLeavesCancellationTombstone",
+     "line": 56,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED, stager.checkpoint(receipt.operationId)?.progress?.phase)",
+      "expectIo { stager.discardRecovery(candidate) }",
+      "expectIo { stager.publishPrivate(receipt) }"
+     ]
+    },
+    {
+     "name": "uncertainAndPrivatePublicationProtected",
+     "line": 66,
+     "assertions": [
+      "assertTrue(stager.recoveryInventory().candidates.isEmpty())",
+      "expectIo { stager.discardRecovery(RecoveryCandidate(stager.checkpoint(id)!!)) }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "changedBytesAndSymlinkCannotBeDiscarded",
+     "line": 80,
+     "assertions": [
+      "expectIo { stager.discardRecovery(candidate) }",
+      "expectIo { stager.discardRecovery(candidate) }",
+      "assertTrue(Files.isSymbolicLink(stage))"
+     ]
+    },
+    {
+     "name": "staleCandidateCannotDiscardAfterExport",
+     "line": 96,
+     "assertions": [
+      "expectIo { stager.discardRecovery(candidate) }"
+     ]
+    },
+    {
+     "name": "malformedCheckpointAndUnownedStageProtected",
+     "line": 103,
+     "assertions": [
+      "assertTrue(inventory.candidates.isEmpty())",
+      "assertEquals(3, inventory.protectedEntries)"
+     ]
+    },
+    {
+     "name": "canRecoverQuotaAfterLoweringLimit",
+     "line": 114,
+     "assertions": [
+      "expectIo { lower.stage(UUID.randomUUID(), { error(\"must not open\") }, 300) }",
+      "assertEquals(300L, lower.stage(UUID.randomUUID(), { ByteArrayInputStream(ByteArray(300)) }, 300).evidence.bytes)"
+     ]
+    },
+    {
+     "name": "interruptedDiscardCanBeReselectedFromCancellationRecord",
+     "line": 124,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED, candidate.checkpoint.progress.phase)",
+      "assertEquals(StageDiscardResult.REMOVED, reopened.discardRecovery(candidate))",
+      "assertTrue(reopened.recoveryInventory().candidates.isEmpty())"
+     ]
+    },
+    {
+     "name": "candidateWithUnexpectedPrivatePublicationIsProtected",
+     "line": 137,
+     "assertions": [
+      "assertTrue(stager.recoveryInventory().candidates.isEmpty())",
+      "expectIo { stager.discardRecovery(candidate) }",
+      "assertTrue(Files.exists(root.resolve(\"${receipt.operationId}.stage\")))"
+     ]
+    },
+    {
+     "name": "cancelledInventoryOrDiscardHasNoEffect",
+     "line": 148,
+     "assertions": [
+      "expectIo { stager.recoveryInventory { true } }",
+      "expectIo { stager.discardRecovery(candidate) { true } }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt",
+   "blob": "5c135e0343d960f6bee0487d4e449035a163a5d8",
+   "methods": [
+    {
+     "name": "newRequestInvalidatesOldResult",
+     "line": 7,
+     "assertions": [
+      "assertFalse(epoch.isCurrent(first))",
+      "assertTrue(epoch.isCurrent(second))"
+     ]
+    },
+    {
+     "name": "closingFolderInvalidatesPendingResult",
+     "line": 14,
+     "assertions": [
+      "assertFalse(epoch.isCurrent(token))"
+     ]
+    },
+    {
+     "name": "replacementAfterInvalidationIsDistinct",
+     "line": 20,
+     "assertions": [
+      "assertFalse(epoch.isCurrent(token))",
+      "assertTrue(epoch.isCurrent(next))"
+     ]
+    },
+    {
+     "name": "displayLabelPreservesOrdinaryUnicode",
+     "line": 28,
+     "assertions": [
+      "assertEquals(\"İstanbul 文件 العربية.txt\", DisplayLabel.safe(\"İstanbul 文件 العربية.txt\"))"
+     ]
+    },
+    {
+     "name": "displayLabelNeutralizesControlAndBidiOverrides",
+     "line": 31,
+     "assertions": [
+      "assertEquals(\"a\\ufffdb\\ufffdc\\ufffdd\", DisplayLabel.safe(\"a\\nb\\u202ec\\u2066d\"))"
+     ]
+    },
+    {
+     "name": "displaySanitizationDoesNotAlterProviderIdentity",
+     "line": 34,
+     "assertions": [
+      "assertEquals(\"file\\ufffdname\", DisplayLabel.safe(entry.displayName))",
+      "assertEquals(\"file\\nname\", entry.displayName)",
+      "assertEquals(\"opaque-id\", entry.documentId)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ScopedStageTest.kt",
+   "blob": "7bd76ae67f8ad47b6a7f8e7e88ad00d9ecb2ee3a",
+   "methods": [
+    {
+     "name": "scopeMustCompleteBeforeVerifiedRecord",
+     "line": 22,
+     "assertions": [
+      "assertEquals(CopyPhase.STAGING, stager.checkpoint(id)?.progress?.phase)",
+      "assertEquals(receipt.evidence, stager.checkpoint(id)?.evidence)",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "revokedScopeAfterCopyNeverBecomesVerified",
+     "line": 32,
+     "assertions": [
+      "fail(\"Expected SecurityException\")",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)",
+      "assertNull(stager.checkpoint(id)?.evidence)"
+     ]
+    },
+    {
+     "name": "scopeFailureBeforeOpenCreatesNoStageFile",
+     "line": 48,
+     "assertions": [
+      "expectIo { stager.stageScoped(id, 3, 3, { false }) { throw IOException(\"Unavailable\") } }",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "missingConsumerFailsClosed",
+     "line": 56,
+     "assertions": [
+      "expectIo { stager.stageScoped(id, 3, 3, { false }) { } }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "repeatedConsumerFailsEvenIfAdapterCatchesError",
+     "line": 62,
+     "assertions": [
+      "expectIo {",
+      "expectIo { consume({ error(\"Must not open twice\") }, { false }) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "cancelledAfterScopeReadDoesNotVerify",
+     "line": 74,
+     "assertions": [
+      "expectIo {",
+      "assertEquals(CopyPhase.CANCELLED, stager.checkpoint(id)?.progress?.phase)",
+      "assertNull(stager.checkpoint(id)?.evidence)"
+     ]
+    },
+    {
+     "name": "declaredSizeMismatchCannotVerify",
+     "line": 87,
+     "assertions": [
+      "expectIo { stager.stageScoped(id, 4, 4, { false }) { consume -> consume(::source, { false }) } }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "retainedCallbackCannotPerformLateEffect",
+     "line": 93,
+     "assertions": [
+      "expectIo { stager.stageScoped(id, 3, 3, { false }) { late = it } }",
+      "expectIo { requireNotNull(late)({ error(\"Must not open\") }, { false }) }",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/SftpReadOnlyTest.kt",
+   "blob": "c8e84e0e0800f7813e3cf1850aeda2edbc0c4b48",
+   "methods": [
+    {
+     "name": "boundedListingAndExactSelectionImportOnlyRegularFile",
+     "line": 70,
+     "assertions": [
+      "assertEquals(listOf(\"payload.txt\"),listing.entries.map { it.name })",
+      "assertEquals(1,listing.skipped)",
+      "assertEquals(0,fixture.reads)"
+     ]
+    },
+    {
+     "name": "browserConsumesSelectionsAndLateCancellationSuppressesReceipt",
+     "line": 92,
+     "assertions": [
+      "assertNull(browser.refresh())",
+      "assertNull(browser.finish(first))",
+      "assertTrue(first.run())"
+     ]
+    },
+    {
+     "name": "linksAliasesChangedFilesAndCloseFailureCannotVerifyPrivateCopy",
+     "line": 131,
+     "assertions": [
+      "assertEquals(0,fixture.reads)",
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(changed)?.progress?.phase)",
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(closeFailed)?.progress?.phase)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/SmbReadOnlyTest.kt",
+   "blob": "3cd664eff967444e0a9e34e7256c16767d2aa7b9",
+   "methods": [
+    {
+     "name": "onlyAuthenticatedSignedBidirectionallyEncryptedSmb3CanList",
+     "line": 75,
+     "assertions": [
+      "assertEquals(0,fixture.lists)",
+      "assertEquals(0,fixture.lists)",
+      "assertEquals(listOf(\"payload.txt\"),client.list(emptyList()).entries.map { it.name })"
+     ]
+    },
+    {
+     "name": "browserRejectsStaleRowsAndLateCancellationDoesNotPublishReceipt",
+     "line": 96,
+     "assertions": [
+      "assertNull(browser.refresh())",
+      "assertTrue(initial.run())",
+      "assertFalse(initial.run())"
+     ]
+    },
+    {
+     "name": "exactListedFileRequiresUnchangedOwnedHandleAndSuccessfulClose",
+     "line": 132,
+     "assertions": [
+      "assertEquals(1,listing.skipped)",
+      "assertEquals(0,fixture.handles)",
+      "assertEquals(3L,receipt.evidence.bytes)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt",
+   "blob": "0dfc8feabf2a10e0f349cc170f046ecf6ba8dfa4",
+   "methods": [
+    {
+     "name": "headerFieldsAreUnsignedAndSizeIsOnlyAConditionalHeaderClaim",
+     "line": 24,
+     "assertions": [
+      "assertEquals(SqliteHeader(4096,0,1,1,3,4,1,4294967295L,0x12345678L,3053000L),a)",
+      "assertEquals(65536,observed.pageBytes)",
+      "assertEquals(2,observed.writeVersion)"
+     ]
+    },
+    {
+     "name": "boundedReadAndStrictHeaderRejectUnsupportedOrTruncatedInputs",
+     "line": 42,
+     "assertions": [
+      "assertEquals(100,consumed)",
+      "assertTrue(closed)",
+      "assertEquals(4096,observed.pageBytes)"
+     ]
+    },
+    {
+     "name": "selectionAndCancellationDoNotAllowPartialResults",
+     "line": 66,
+     "assertions": [
+      "assertTrue(SqliteHeaderPreview.eligible(file,listing))",
+      "assertFalse(SqliteHeaderPreview.eligible(file.copy(),listing))",
+      "assertFalse(SqliteHeaderPreview.eligible(folder,DirectoryResult.Entries(listOf(folder),true)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt",
+   "blob": "60bb42f624407681d52410598a9440d0b08a5d52",
+   "methods": [
+    {
+     "name": "explicitDiscardRetainsTombstoneAndPreventsReuse",
+     "line": 22,
+     "assertions": [
+      "assertEquals(StageDiscardResult.REMOVED, stager.discardVerified(receipt))",
+      "assertFalse(Files.exists(root.resolve(\"$id.stage\")))",
+      "assertEquals(CopyCheckpoint(id, 3, CopyProgress(CopyPhase.CANCELLED), known), stager.checkpoint(id))"
+     ]
+    },
+    {
+     "name": "discardReclaimsPayloadBudgetEvenAfterQuotaLowered",
+     "line": 34,
+     "assertions": [
+      "expectIo { lower.stage(UUID.randomUUID(), { error(\"Must not open\") }, 300) }",
+      "assertEquals(StageDiscardResult.REMOVED, PrivateCopyStager(root, workspaceBytes = 2).discardVerified(receipt))",
+      "assertEquals(300L, lower.stage(UUID.randomUUID(), { ByteArrayInputStream(payload) }, 300).evidence.bytes)"
+     ]
+    },
+    {
+     "name": "wrongReceiptCannotRemoveOrCancel",
+     "line": 44,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt.copy(evidence = known.copy(bytes = 2))) }",
+      "expectIo { stager.discardVerified(receipt.copy(operationId = UUID.randomUUID())) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "changedStageRetainedBeforeCancellation",
+     "line": 54,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(\"abd\".toByteArray(), Files.readAllBytes(path))"
+     ]
+    },
+    {
+     "name": "unknownOrPartialFileIsNotEligible",
+     "line": 64,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(path))"
+     ]
+    },
+    {
+     "name": "unresolvedPublicationCannotDiscard",
+     "line": 78,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "cancellationBeforeDiscardPreservesStateAndData",
+     "line": 90,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt, cancelled = { true }) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "restartAfterCancellationBeforeUnlinkRechecksAndRemoves",
+     "line": 99,
+     "assertions": [
+      "assertEquals(StageDiscardResult.REMOVED, reopened.discardVerified(receipt))",
+      "assertEquals(StageDiscardResult.ALREADY_ABSENT, reopened.discardVerified(receipt))"
+     ]
+    },
+    {
+     "name": "missingVerifiedStageDoesNotClaimRemoval",
+     "line": 108,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "symlinkIsNeitherFollowedNorRemoved",
+     "line": 117,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertTrue(Files.isSymbolicLink(path))",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(other))"
+     ]
+    },
+    {
+     "name": "changedCancelledStageCannotBeRemovedOnRetry",
+     "line": 130,
+     "assertions": [
+      "expectIo { PrivateCopyStager(root).discardVerified(receipt) }",
+      "assertArrayEquals(\"abd\".toByteArray(), Files.readAllBytes(path))",
+      "assertEquals(CopyPhase.CANCELLED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "discardCallbackCannotReenterMutation",
+     "line": 141,
+     "assertions": [
+      "assertEquals(StageDiscardResult.REMOVED, stager.discardVerified(receipt, cancelled = {",
+      "expectIo { stager.discardVerified(receipt) }",
+      "expectIo { stager.recoverInterrupted(id) }"
+     ]
+    },
+    {
+     "name": "failedRecoveredVerifiedStageIsRetainedForReview",
+     "line": 152,
+     "assertions": [
+      "expectIo { stager.discardVerified(receipt) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/StageEvidenceTest.kt",
+   "blob": "2ba61ad19af922e07edd0042b9b4f3da7bbe1031",
+   "methods": [
+    {
+     "name": "atomicEvidenceSurvivesReopen",
+     "line": 22,
+     "assertions": [
+      "assertNull(store.recordVerified(id, 0, evidence))",
+      "assertEquals(evidence, saved?.evidence)",
+      "assertEquals(saved, CopyCheckpointStore(root).read(id))"
+     ]
+    },
+    {
+     "name": "legacyCheckpointReadableButNotFreshEvidence",
+     "line": 34,
+     "assertions": [
+      "assertNull(store.read(id)?.evidence)",
+      "expectIo { PrivateCopyStager(root).revalidate(id) }"
+     ]
+    },
+    {
+     "name": "rejectsMalformedOrInconsistentEvidenceRecords",
+     "line": 45,
+     "assertions": [
+      "expectIo { store.read(id) }"
+     ]
+    },
+    {
+     "name": "restartRevalidationReadsActualBytesWithoutChangingJournal",
+     "line": 60,
+     "assertions": [
+      "assertEquals(first, reopened.revalidate(id))",
+      "assertArrayEquals(before, Files.readAllBytes(root.resolve(\"$id.checkpoint\")))"
+     ]
+    },
+    {
+     "name": "equalLengthCorruptionAndLengthChangesRejected",
+     "line": 69,
+     "assertions": [
+      "expectIo { stager.revalidate(id) }",
+      "assertEquals(evidence, stager.checkpoint(id)?.evidence)"
+     ]
+    },
+    {
+     "name": "missingOrSymlinkStageRejectedWithoutFollowingTarget",
+     "line": 81,
+     "assertions": [
+      "expectIo { stager.revalidate(id) }",
+      "expectIo { stager.revalidate(id) }",
+      "assertArrayEquals(\"abc\".toByteArray(), Files.readAllBytes(other))"
+     ]
+    },
+    {
+     "name": "cancellationAndReentryCannotChangeJournal",
+     "line": 94,
+     "assertions": [
+      "expectIo { stager.revalidate(id, cancelled = {",
+      "expectIo { stager.recoverInterrupted(id) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "abandonedRecordRetainsHistoryButCannotRevalidate",
+     "line": 106,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED, abandoned?.progress?.phase)",
+      "assertEquals(evidence, abandoned?.evidence)",
+      "expectIo { stager.revalidate(id) }"
+     ]
+    },
+    {
+     "name": "loweredWorkspaceBoundRejectsRevalidation",
+     "line": 116,
+     "assertions": [
+      "expectIo { PrivateCopyStager(root, workspaceBytes = 2).revalidate(id) }"
+     ]
+    },
+    {
+     "name": "historicalEvidenceCannotAuthorizeUncertainPublication",
+     "line": 122,
+     "assertions": [
+      "expectIo { reopened.revalidate(id) }",
+      "assertEquals(CopyPhase.UNRESOLVED, unresolved?.progress?.phase)",
+      "assertEquals(evidence, unresolved?.evidence)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/StagedCopyTest.kt",
+   "blob": "7c5164336149c1d2006819002edb305e69e385df",
+   "methods": [
+    {
+     "name": "verifiesKnownDigest",
+     "line": 25,
+     "assertions": [
+      "assertEquals(3L, result.bytes)",
+      "assertEquals(\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\", result.sha256)"
+     ]
+    },
+    {
+     "name": "emptyAtZeroBudget",
+     "line": 30,
+     "assertions": [
+      "assertEquals(0L, result.bytes)",
+      "assertEquals(\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", result.sha256)"
+     ]
+    },
+    {
+     "name": "exactBudgetAcrossBuffers",
+     "line": 35,
+     "assertions": [
+      "assertEquals(data.size.toLong(), fixture.verify(limit = data.size.toLong()).bytes)",
+      "assertArrayEquals(data, fixture.stage.toByteArray())"
+     ]
+    },
+    {
+     "name": "sourceShorterThanExpectedFails",
+     "line": 41,
+     "assertions": [
+      "expectIo { Fixture(byteArrayOf(1)).verify(expected = 2) }"
+     ]
+    },
+    {
+     "name": "oversizedDeclaredSizeDoesNotOpenStreams",
+     "line": 44,
+     "assertions": [
+      "expectIo {",
+      "assertFalse(opened)"
+     ]
+    },
+    {
+     "name": "sourceOverBudgetNeverWritesPastLimit",
+     "line": 52,
+     "assertions": [
+      "expectIo { fixture.verify(limit = 8) }",
+      "assertTrue(fixture.stage.size() <= 8)"
+     ]
+    },
+    {
+     "name": "zeroProgressFailsInsteadOfSpinning",
+     "line": 57,
+     "assertions": [
+      "expectIo { StagedCopy.verify({ stalled }, { ByteArrayOutputStream() },"
+     ]
+    },
+    {
+     "name": "sameLengthCorruptionFails",
+     "line": 65,
+     "assertions": [
+      "expectIo { Fixture(byteArrayOf(1, 2)).verify(readback = { ByteArrayInputStream(byteArrayOf(1, 3)) }) }"
+     ]
+    },
+    {
+     "name": "truncatedReadbackFails",
+     "line": 68,
+     "assertions": [
+      "expectIo { Fixture(byteArrayOf(1, 2)).verify(readback = { ByteArrayInputStream(byteArrayOf(1)) }) }"
+     ]
+    },
+    {
+     "name": "extendedReadbackFails",
+     "line": 71,
+     "assertions": [
+      "expectIo { Fixture(byteArrayOf(1)).verify(readback = { ByteArrayInputStream(byteArrayOf(1, 2)) }) }"
+     ]
+    },
+    {
+     "name": "cancelledBeforeOpen",
+     "line": 74,
+     "assertions": [
+      "val failure = expectIo { StagedCopy.verify({ opened = true; ByteArrayInputStream(byteArrayOf()) },",
+      "assertTrue(failure is InterruptedIOException)",
+      "assertFalse(opened)"
+     ]
+    },
+    {
+     "name": "cancellationDuringReadbackCannotProduceEvidence",
+     "line": 81,
+     "assertions": [
+      "val failure = expectIo { Fixture(byteArrayOf(1)).verify(",
+      "assertTrue(failure is InterruptedIOException)"
+     ]
+    },
+    {
+     "name": "ownedCopyAndRevalidationBuffersAreClearedOnSuccessAndFailure",
+     "line": 87,
+     "assertions": [
+      "assertTrue(captured.all { it == 0.toByte() })",
+      "expectIo { StagedCopy.verify({ source(true) },{ ByteArrayOutputStream() },",
+      "assertTrue(captured.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "writeFailureClosesSourceAndStageWithoutReopen",
+     "line": 111,
+     "assertions": [
+      "expectIo { StagedCopy.verify({ source }, { stage }, { error(\"Must not reopen\") }, 2) }",
+      "assertTrue(sourceClosed)",
+      "assertTrue(stageClosed)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/StorageAnalysisTest.kt",
+   "blob": "04b97419c602e6087a766e1643a33ae6a522a657",
+   "methods": [
+    {
+     "name": "emptyAndPartialListing",
+     "line": 13,
+     "assertions": [
+      "assertEquals(0,p.loaded)",
+      "assertEquals(BigInteger.ZERO,p.knownBytes)",
+      "assertTrue(p.buckets.isEmpty())"
+     ]
+    },
+    {
+     "name": "kindsAndKnownBytesAccountForEveryLoadedRow",
+     "line": 21,
+     "assertions": [
+      "assertEquals(9,p.loaded)",
+      "assertEquals(7,p.files)",
+      "assertEquals(1,p.folders)"
+     ]
+    },
+    {
+     "name": "unknownAndZeroSizeAreNotConfused",
+     "line": 35,
+     "assertions": [
+      "assertEquals(1,p.emptyFiles)",
+      "assertEquals(1,p.unknownSizes)",
+      "assertEquals(BigInteger.valueOf(7),p.knownBytes)"
+     ]
+    },
+    {
+     "name": "mimeNotExtensionControlsClassification",
+     "line": 44,
+     "assertions": [
+      "assertEquals(listOf(StorageKind.IMAGE,StorageKind.ARCHIVE,StorageKind.DOCUMENT,StorageKind.OTHER),",
+      "assertEquals(2,p.buckets.first { it.kind==StorageKind.DOCUMENT }.files)"
+     ]
+    },
+    {
+     "name": "invalidMimeAndAmbiguousDirectoryMetadataExcluded",
+     "line": 54,
+     "assertions": [
+      "assertEquals(3,p.unknownKind)",
+      "assertEquals(1,p.folders)",
+      "assertEquals(0,p.files)"
+     ]
+    },
+    {
+     "name": "overflowDoesNotWrapOrLoseDeclaredBytes",
+     "line": 63,
+     "assertions": [
+      "assertEquals(BigInteger.valueOf(Long.MAX_VALUE).multiply(BigInteger.valueOf(3)),p.knownBytes)",
+      "assertEquals(BigInteger.valueOf(Long.MAX_VALUE).shiftLeft(1),"
+     ]
+    },
+    {
+     "name": "largestBoundAndStableTieOrdering",
+     "line": 71,
+     "assertions": [
+      "assertEquals(10,p.largest.size)",
+      "assertEquals((0..9).map { \"id\"+it.toString().padStart(2,'0') },p.largest.map { it.documentId })",
+      "assertSame(rows.last(),p.largest.first())"
+     ]
+    },
+    {
+     "name": "descendingSizeAndNoDirectoryOrUnknownSizes",
+     "line": 79,
+     "assertions": [
+      "assertEquals(listOf(\"large\",\"mid\",\"small\"),p.largest.map { it.documentId })"
+     ]
+    },
+    {
+     "name": "duplicateIdentityAndOversizedSnapshotRejected",
+     "line": 85,
+     "assertions": [
+      "assertNull(StorageAnalysis.analyze(DirectoryResult.Entries(listOf(a,a.copy()),true)))",
+      "assertNull(StorageAnalysis.analyze(DirectoryResult.Entries(List(513) { row(\"id$it\") },true)))"
+     ]
+    },
+    {
+     "name": "fullBoundExactTotalsAndBucketReconciliation",
+     "line": 91,
+     "assertions": [
+      "assertEquals(512,p.files)",
+      "assertEquals(p.loaded,p.files+p.folders+p.unknownKind)",
+      "assertEquals(p.files,p.buckets.sumOf { it.files })"
+     ]
+    },
+    {
+     "name": "boundedTopMatchesFullSortWithMixedSizesTiesAndInputOrders",
+     "line": 101,
+     "assertions": [
+      "assertEquals(expected,actual)",
+      "for (i in expected.indices) assertSame(expected[i],actual[i])",
+      "assertEquals(sorted,analyze(*mixed.toTypedArray()).largest)"
+     ]
+    },
+    {
+     "name": "categoryActionsMatchExactlyTheReportedLoadedFiles",
+     "line": 133,
+     "assertions": [
+      "assertEquals(StorageKind.entries,report.buckets.map { it.kind })",
+      "assertEquals(bucket.files,selected.size)",
+      "assertSame(rows[bucket.kind.ordinal],selected.single())"
+     ]
+    }
+   ]
   }
  ]
 }
