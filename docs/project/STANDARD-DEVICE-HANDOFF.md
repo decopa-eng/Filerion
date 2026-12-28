@@ -116,3 +116,5 @@ D3/D4 TST-339 merge UI candidate: assign all distinct parts, explicitly merge, c
 D3/D4 picker request identity: after cancel/failure and a fresh export launch, deliver a stale earlier request result and require it not to consume the current session. Recreation retains only a bounded high-water code, no restored pending authority. Actual Android not_run.
 
 D3/D4 TST-339 selection/progress candidate: complete-list exact unique rows only; duplicate/truncated label choices remain excluded. Observe aggregate private write and readback phase, full byte count is not success; late failure must not launch picker. Actual device not_run.
+
+TST-378 candidate: open explicit scoped SRT preview on synthetic UTF-8 fixture; verify timecodes and literal markup/URLs, prefix disclosure for long file, invalid encoding/syntax/denial/cancellation explicit. No playback or legacy encoding support claimed; actual device not_run.
