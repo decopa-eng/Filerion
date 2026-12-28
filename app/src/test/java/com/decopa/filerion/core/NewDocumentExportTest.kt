@@ -105,6 +105,37 @@ class NewDocumentExportTest {
         expectIo { reopened.discardVerified(receipt) }
     }
 
+    @Test fun reportedOutputCompletionErrorPreservesSourceAndNeverConfirms() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        var outputClosed = false
+        var readbackOpened = false
+        val target = object : NewDocumentTarget {
+            override val fingerprint = identity
+            override fun checkEmpty() {}
+            override fun openOutput(): OutputStream = object : ByteArrayOutputStream() {
+                override fun close() {
+                    outputClosed = true
+                    assertArrayEquals("abc".toByteArray(), toByteArray())
+                    throw IOException("Synthetic reported peer failure")
+                }
+            }
+            override fun openRead(): ByteArrayInputStream {
+                readbackOpened = true
+                throw AssertionError("Must not reopen after reported output failure")
+            }
+            override fun checkAfter(expectedBytes: Long) = error("Must not confirm")
+        }
+        expectIo { stager.exportNewDocument(receipt,target) }
+        assertTrue(outputClosed)
+        assertFalse(readbackOpened)
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(id)?.progress?.phase)
+        assertEquals(identity,stager.checkpoint(id)?.externalTargetSha256)
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
+        expectIo { stager.exportNewDocument(receipt,target) }
+    }
+
     @Test fun postCheckFailureNeverConfirms() {
         val stager = PrivateCopyStager(temporary.newFolder().toPath())
         val receipt = stager.stage(id, ::source, 3)

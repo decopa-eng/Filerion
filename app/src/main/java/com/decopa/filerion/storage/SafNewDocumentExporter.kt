@@ -156,7 +156,26 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                 checkGrants()
                 val fd = resolver.openFileDescriptor(uri, "w", cancellation)
                     ?: throw IOException("Missing export output")
-                return ParcelFileDescriptor.AutoCloseOutputStream(fd)
+                // AOSP AutoCloseOutputStream closes but does not explicitly check
+                // already reported peer errors. Check before closing the descriptor;
+                // absence of an error is NOT acknowledgement or durability.
+                return object : ParcelFileDescriptor.AutoCloseOutputStream(fd) {
+                    private var finished = false
+                    override fun close() {
+                        if (finished) return
+                        finished = true
+                        try {
+                            if (fd.canDetectErrors()) fd.checkError()
+                        } catch (failure: Throwable) {
+                            try { super.close() }
+                            catch (cleanup: Throwable) {
+                                if (cleanup !== failure) failure.addSuppressed(cleanup)
+                            }
+                            throw failure
+                        }
+                        super.close()
+                    }
+                }
             }
             override fun openRead(): InputStream {
                 checkGrants()
