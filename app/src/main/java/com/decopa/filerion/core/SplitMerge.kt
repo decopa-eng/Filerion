@@ -2,7 +2,6 @@ package com.decopa.filerion.core
 
 import java.io.IOException
 import java.io.InputStream
-import java.io.InterruptedIOException
 import java.io.OutputStream
 import java.security.MessageDigest
 
@@ -89,7 +88,7 @@ internal object SplitMerge {
     }
 
     private fun check(cancelled: () -> Boolean) {
-        if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Part operation cancelled")
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
     }
     private fun eof(input: InputStream, cancelled: () -> Boolean) {
         check(cancelled)
@@ -217,6 +216,68 @@ internal object SplitMerge {
             }
             check(cancelled)
             return Manifest(bytes,partBytes,hex(whole.digest()),parts)
+        } finally { buffer.fill(0) }
+    }
+
+    /** Verify the ordered observations without creating an output. Each trusted
+     * synchronous scope adapter must finish its pre/post checks and call the
+     * consumer exactly once. No stable-version or provenance claim. */
+    fun verifyParts(manifest: Manifest,
+                    withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                    cancelled: () -> Boolean = { false }): Boolean =
+        observeParts(manifest,withPart,null,cancelled)
+
+    /** Borrow an app-private output; the journal owner must close and reread it
+     * before marking VERIFIED. Never use this to write to a provider target. */
+    fun writeVerifiedParts(manifest: Manifest,
+                           withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                           output: OutputStream, cancelled: () -> Boolean = { false }) {
+        if (!observeParts(manifest,withPart,output,cancelled))
+            throw IOException("Merged part or whole digest mismatch")
+    }
+
+    private fun observeParts(manifest: Manifest,
+                             withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                             output: OutputStream?, cancelled: () -> Boolean): Boolean {
+        val parts = validate(manifest)
+        val buffer = ByteArray(BUFFER_BYTES)
+        val whole = digest()
+        val owner = Thread.currentThread()
+        try {
+            for (part in parts) {
+                check(cancelled)
+                var invoked = false
+                var repeated = false
+                var complete = false
+                var matches = false
+                var accepting = true
+                try {
+                    withPart(part.index) { open, stopped ->
+                        if (Thread.currentThread() !== owner || !accepting)
+                            throw IOException("Part adapter must be synchronous")
+                        if (invoked) {
+                            repeated = true
+                            throw IOException("Repeated part adapter")
+                        }
+                        invoked = true
+                        val stop = { cancelled() || stopped() }
+                        check(stop)
+                        val hash = open().use { input ->
+                            val actual = transfer(input,output,part.bytes,buffer,stop,whole)
+                            eof(input,stop)
+                            actual
+                        }
+                        check(stop)
+                        matches = hash == part.sha256
+                        complete = true
+                    }
+                } finally { accepting = false }
+                check(cancelled)
+                if (!complete || repeated) throw IOException("Incomplete part observation")
+                if (!matches) return false
+            }
+            check(cancelled)
+            return hex(whole.digest()) == manifest.sha256
         } finally { buffer.fill(0) }
     }
 

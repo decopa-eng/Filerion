@@ -61,6 +61,28 @@ internal class SafSplitManifestReader(context: Context) {
             SplitManifestImport.verifyPartObserved(manifestEntry,entry,snapshot,size,manifest,index,open,stopped)
         }
 
+    /** Verify the whole ordered byte observation using one scoped stream per row. */
+    fun verifyImportedSet(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
+                          entries: List<DirectoryEntry>, snapshot: DirectoryResult.Entries,
+                          cancellation: CancellationSignal, manifest: SplitMerge.Manifest): Boolean =
+        SplitManifestImport.verifySetObserved(manifestEntry,entries,snapshot,manifest,{ entry, consume ->
+            scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+                consume(size,open,stopped)
+            }
+        },{ cancellation.isCanceled })
+
+    /** Internal-only merge adapter; external picker remains gated until the
+     * multi-source identity exclusion contract is implemented. */
+    fun stageImportedSet(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
+                         entries: List<DirectoryEntry>, snapshot: DirectoryResult.Entries,
+                         cancellation: CancellationSignal, manifest: SplitMerge.Manifest,
+                         stager: PrivateCopyStager, id: UUID): PrivateStageReceipt =
+        SplitManifestImport.stageSetObserved(manifestEntry,entries,snapshot,manifest,stager,id,{ entry, consume ->
+            scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+                consume(size,open,stopped)
+            }
+        },{ cancellation.isCanceled })
+
     fun readImported(tree: Uri, parentId: String?, entry: DirectoryEntry,
                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SplitMerge.Manifest =
         scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->

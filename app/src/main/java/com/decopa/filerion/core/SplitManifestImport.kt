@@ -40,6 +40,56 @@ internal object SplitManifestImport {
         } finally { buffer.fill(0) }
     }
 
+    /** No automatic file resolution, duplicate row reuse or incomplete mapping. */
+    fun setEligible(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                    listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest): Boolean {
+        val parts = manifest.parts
+        return entries.size == parts.size && entries.size in 1..SplitMerge.MAX_PARTS &&
+            entries.map { it.documentId }.toSet().size == entries.size &&
+            parts.indices.all { partEligible(manifestEntry,entries[it],listing,parts[it]) }
+    }
+
+    /** Consume each row only inside its own verified scope; a late scope failure
+     * invalidates the entire observation. No output or retained byte content. */
+    fun verifySetObserved(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                          listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                          withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                          cancelled: () -> Boolean = { false }): Boolean {
+        val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
+        return SplitMerge.verifyParts(manifest,adapter,cancelled)
+    }
+
+    /** Internal journal-owned merge only. No UI or external publication authority.
+     * Reuse the exact admission and per-row observation contract. */
+    fun stageSetObserved(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                         listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                         stager: PrivateCopyStager, id: java.util.UUID,
+                         withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                         cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
+        return stager.stageMergedParts(id,manifest,adapter,cancelled)
+    }
+
+    private fun orderedAdapter(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                               listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                               withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit):
+                               (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit {
+        SplitMerge.encode(manifest)
+        val selected = entries.toList()
+        if (!setEligible(manifestEntry,selected,listing,manifest))
+            throw IOException("Incomplete or ambiguous part mapping")
+        val parts = manifest.parts
+        return { index, consume ->
+            val entry = selected[index]
+            withRow(entry) { size, open, stopped ->
+                if ((entry.sizeBytes != null && entry.sizeBytes != size) ||
+                    (size != null && size != parts[index].bytes))
+                    throw IOException("Part observation length changed")
+                consume(open,stopped)
+            }
+        }
+    }
+
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries,
                      observedSize: Long?, open: () -> InputStream,
                      cancelled: () -> Boolean = { false }): SplitMerge.Manifest {

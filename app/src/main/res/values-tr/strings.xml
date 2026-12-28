@@ -47,6 +47,16 @@
     <string name="split_verify_unavailable">Parça karşılaştırılamadı: kapsam değişti, dosya okunamadı, boyut yanlış veya okuma eksik.</string>
     <string name="split_verify_match">Parça %1$d: %2$s dosyasının okunan baytları bildirilen uzunluk ve SHA-256 ile eşleşiyor. Kaynak, sabit sürüm veya tüm dosya bütünlüğü kanıtı değildir.</string>
     <string name="split_verify_mismatch">Parça %1$d: %2$s dosyası bildirilen SHA-256 ile eşleşmiyor. Dosya değiştirilmedi.</string>
+    <string name="split_set_assign">Seçili dosyayı parçaya ata</string>
+    <string name="split_set_clear">Parça atamalarını temizle</string>
+    <string name="split_set_action">Atanan tüm parçaları doğrula</string>
+    <string name="split_set_notice">Her parçaya açıkça farklı bir dosya atayın. Doğrulama seçilen dosyaları manifest sırasıyla bir kez okur, her parçanın ve bütünün özetini denetler. Birleştirilmiş dosya oluşturulmaz.</string>
+    <string name="split_set_progress">%2$d parçanın %1$d tanesi atandı</string>
+    <string name="split_set_mapping">Parça %1$d: %2$s</string>
+    <string name="split_set_duplicate">Bu dosya başka bir parçaya atanmış.</string>
+    <string name="split_set_unavailable">Parça kümesi doğrulanamadı: eksik eşleştirme, değişen kapsam, okunamayan parça veya yanlış boyut.</string>
+    <string name="split_set_match">Sıralı %1$d parçanın (%2$d bayt) tamamı, bütün SHA-256 dahil önceki manifestle eşleşiyor. Bu sıralı bir gözlemdir; sabit anlık görüntü veya kaynak doğrulaması değildir. Dosya oluşturulmadı.</string>
+    <string name="split_set_mismatch">%1$d parça ve %2$d bayt bildirimi, gözlenen parça veya bütün SHA-256 ile eşleşmedi. Dosya oluşturulmadı.</string>
     <string name="split_manifest_title">Bölme planı (salt okunur)</string>
     <string name="split_manifest_notice">1 MiB parçalar ve SHA-256 ile %1$d planlanan parça, %2$d bayt gözlendi. Henüz parça oluşturulmadı. Bu bir gözlemdir; doğrulanmış bölme veya sabit kaynak sürümü değildir. Toplu bölme ve birleştirme etkin değildir.</string>
     <string name="split_part_label">Parça %1$d — %2$d bayt</string>

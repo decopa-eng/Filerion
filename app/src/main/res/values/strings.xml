@@ -47,6 +47,16 @@
     <string name="split_verify_unavailable">Part comparison unavailable: changed scope, unreadable file, incorrect length or incomplete read.</string>
     <string name="split_verify_match">Part %1$d: %2$s matches the claimed length and SHA-256 of the observed bytes. Not proof of origin, stable version or whole-file integrity.</string>
     <string name="split_verify_mismatch">Part %1$d: %2$s does not match the claimed SHA-256. No file was changed.</string>
+    <string name="split_set_assign">Assign selected file to part</string>
+    <string name="split_set_clear">Clear part assignments</string>
+    <string name="split_set_action">Verify all assigned parts</string>
+    <string name="split_set_notice">Assign each part explicitly to a distinct file. Verification reads the selected files in manifest order once and checks each digest and the whole digest. No merged file is created.</string>
+    <string name="split_set_progress">Assigned %1$d of %2$d parts</string>
+    <string name="split_set_mapping">Part %1$d: %2$s</string>
+    <string name="split_set_duplicate">That file is already assigned to another part.</string>
+    <string name="split_set_unavailable">Set verification unavailable: incomplete mapping, changed scope, unreadable part or incorrect length.</string>
+    <string name="split_set_match">All %1$d ordered parts (%2$d bytes) match the historical manifest, including the whole SHA-256. This is a sequential observation, not a stable snapshot or authenticated origin. No file was created.</string>
+    <string name="split_set_mismatch">The %1$d-part, %2$d-byte claim did not match the observed part or whole SHA-256. No file was created.</string>
     <string name="split_manifest_title">Split plan (read-only)</string>
     <string name="split_manifest_notice">Observed %1$d planned parts, %2$d bytes, using 1 MiB parts and SHA-256. No parts have been created. This is an observation, not a verified split or stable source version. Bulk split and merge are not enabled.</string>
     <string name="split_part_label">Part %1$d — %2$d bytes</string>

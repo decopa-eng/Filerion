@@ -254,3 +254,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [763/763 expected stage evidence](SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json) and [method index](JUNIT-METHODS-52365880719.json) verified; existing TST-339 partial only, 220 method-subset rows, 147 unmatched, all 455 not_run. Vault adapter integration passed. Manifest export source integrated, exact 764 CI required.
 
 2026-12-28: [765/765 exact manifest import/export build](SPLIT-MANIFEST-IMPORT-BUILD-52369498943.json) and [method index](JUNIT-METHODS-52369498943.json) verified. Two existing methods linked to TST-339 partial only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. New selected-part comparison source requires exact 766 CI.
+
+2026-12-28: [766/766 selected-part comparison](SPLIT-IMPORT-PART-CHECK-BUILD-52370884627.json) and [method index](JUNIT-METHODS-52370884627.json) verified; TST-339 partial only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. Ordered set and internal merge changes require exact 768 CI.
