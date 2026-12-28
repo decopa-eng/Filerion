@@ -1993,6 +1993,24 @@
       "host_run": 52319618849,
       "host_evidence": "docs/quality/CHECKSUM-MANIFEST-BUILD-52319618849.json",
       "method_index": "docs/quality/JUNIT-METHODS-52319618849.json"
+    },
+    {
+      "key": "checksum_manifest_scope_exact",
+      "name": "ChecksumManifestTest",
+      "blob_sha": "1be41f8daaf1e68a27beb64e8fea566c5425b801",
+      "methods": [
+        "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+        "rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch",
+        "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste",
+        "incompleteAmbiguousOrInconsistentObservedScopeNeverMatches"
+      ],
+      "covered": "Strict pasted basename records, exact observed selected file, complete listing and unique portable selected name, consistent bounded observed length, malformed/path/duplicate rejection, bounded input/rows and overflow invalid marker.",
+      "gap": "No manifest-file reading or verification of other files, stable provider version, provenance, or actual Android editor behavior.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ChecksumManifestTest.kt",
+      "app_source": "5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba",
+      "host_run": 52320621745,
+      "host_evidence": "docs/quality/CHECKSUM-SCOPE-BUILD-52320621745.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52320621745.json"
     }
   ],
   "rows": [
@@ -11555,26 +11573,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "checksum_manifest_exact"
+        "checksum_manifest_scope_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow manifest assertions; verify refined scope and actual editor on their own evidence.",
+      "next_action": "Reuse exact scope-refined manifest assertions; actual Android editor and broader manifest functionality remain open.",
       "host_method_refs": [
         {
-          "group": "checksum_manifest_exact",
+          "group": "checksum_manifest_scope_exact",
           "methods": [
             "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
             "rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch",
-            "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste"
+            "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste",
+            "incompleteAmbiguousOrInconsistentObservedScopeNeverMatches"
           ],
           "registry_steps": [
             "Verify valid and malformed manifests; attempt outside-root target and conflicting entries; compare provenance labels."
           ],
           "scope": "partial_host_only",
-          "residual": "Pasted basename-only manifest comparing one already observed digest, not all manifest targets or provenance; later scope refinement requires exact CI."
+          "residual": "Pasted basename-only comparison with unique name in complete observed listing; no whole-manifest verification, provenance or actual editor/provider freshness."
         }
       ]
     },
@@ -15178,6 +15197,25 @@
       ],
       "note": "728 exact initial manifest methods passed. TST-337 narrow partial evidence; newer ambiguity refinement pending. Product statuses unchanged.",
       "method_index": "docs/quality/JUNIT-METHODS-52319618849.json",
+      "rows_with_method_subsets": 200,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "401bdf3fdda72c2f660b9bcdccad2ba10bc20794",
+      "previous_counts": {
+        "direct_partial_host": 195,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 167,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_manifest_scope_exact"
+      ],
+      "note": "729 exact methods passed; current manifest scope supersedes initial historical method links for TST-337. No full scenario pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52320621745.json",
       "rows_with_method_subsets": 200,
       "remaining_provisional_links": 0
     }

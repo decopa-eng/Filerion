@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba`, 729/729, 87 reports, zero failures/errors/skips, signed standard debug APK 4313989 bytes, zero permissions. [Build](docs/quality/CHECKSUM-SCOPE-BUILD-52320621745.json) and [method index](docs/quality/JUNIT-METHODS-52320621745.json); no retained APK. Refined manifest host methods passed; backup static guards passed, actual OS restore not_run. New selected-row cleanup review (TST-051) is read-only, exact observed selected rows only, excludes unknown type/size, folders, invalid/ambiguous names and incomplete listing; logical sum only, no reclaim or deletion authority. Two targeted tests authored; 731 expected, exact new CI required.
+
+455 proposed product IDs remain not_run; 195 direct partial host candidates, 200 with explicit method subsets, 167 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe cleanup review CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — manifest CI pending
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `3d9e6e4bde6556580bbc0c14fd6cb4b5c07dccfd`, 728/728, 87 reports, zero failures/errors/skips, signed standard debug APK 4313497 bytes, zero permissions. [Build](docs/quality/CHECKSUM-MANIFEST-BUILD-52319618849.json) and [method index](docs/quality/JUNIT-METHODS-52319618849.json); no retained APK. Initial manifest comparison host methods passed; backup policy source and manifest guards passed, no actual OS restore. Current source `5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba` adds complete-list uniqueness and observed-length validation for manifest comparison, visible overflow marker, one regression; Foundation 52320621745 in progress at observation, 729 expected, planning 52320621811 passed. No whole-manifest or real device acceptance.
 
 455 proposed product IDs remain not_run; 195 direct partial host candidates, 200 with explicit method subsets, 167 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe refined manifest CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — initial manifest scope correction
 
@@ -997,3 +1003,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52319618849/job161810707020 passed 728/728 with 87 reports and unique method identities; TST-337 narrow initial manifest assertions linked, unmatched 167. Exact scope refinement Foundation 52320621745 pending; no extra run, no product status promotion.
+
+
+11-F 2026-12-28. Foundation 52320621745/job161814233750 passed 729/729, 87 reports, 729 unique methods; TST-337 scope refinement linked. Planning 52320981708 passed. TST-051 bounded selection-only cleanup review added with explicit exclusions, BigInteger logical totals, no automatic selection, protection claim, reclaim estimate or deletion. Two focused tests authored (731 expected), EN/TR UI, actual UI deferred. TST-364/357 not qualified. No product status promotion. WP-11 in progress.

@@ -247,8 +247,15 @@
     "ids": [
       "TST-337"
     ],
-    "scope": "Initial manifest comparison host methods passed; refined scope source 5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba awaits 729-test CI",
-    "evidence": "docs/quality/CHECKSUM-MANIFEST-BUILD-52319618849.json",
+    "scope": "Refined manifest scope 729-test CI passed; narrow partial host evidence",
+    "evidence": "docs/quality/CHECKSUM-SCOPE-BUILD-52320621745.json",
     "remaining": "No whole-manifest verification, actual editor or provider freshness."
+  },
+  "cleanup_slice": {
+    "ids": [
+      "TST-051"
+    ],
+    "scope": "Explicit selected-row read-only cleanup review authored; exact 731-test CI pending",
+    "remaining": "Protection/cache/vault classification, alias/reclaim measurement, actual UI and mutation remain unsupported."
   }
 }

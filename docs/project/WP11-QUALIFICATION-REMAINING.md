@@ -1,10 +1,11 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-28
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `3d9e6e4bde6556580bbc0c14fd6cb4b5c07dccfd` (728/728); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba` (729/729); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
 
-- [Latest verified standard Android build](../quality/CHECKSUM-MANIFEST-BUILD-52319618849.json): 728/728, 87 reports, signed 4313497-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52319618849.json). Initial manifest comparison host methods passed, scope refinement awaits exact 729 CI; no actual OS restore or retained APK.
+- [Latest verified standard Android build](../quality/CHECKSUM-SCOPE-BUILD-52320621745.json): 729/729, 87 reports, signed 4313989-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52320621745.json). Refined manifest checks passed; selected-row cleanup review awaits exact 731 CI; no actual OS restore or retained APK.
+- [Historical initial manifest standard Android build](../quality/CHECKSUM-MANIFEST-BUILD-52319618849.json): 728/728, 87 reports, signed 4313497-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52319618849.json). Initial manifest comparison host methods passed, no actual OS restore or retained APK.
 - [Historical backup exclusions standard Android build](../quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json): 725/725, 86 reports, signed 4303161-byte debug APK, zero requested permissions; [method index](../quality/JUNIT-METHODS-52318269084.json). Backup source exclusions and both packaged manifest reference guards passed; no actual OS restore or retained APK. 
 - [Historical filename similarity standard Android build](../quality/NAME-SIMILARITY-BUILD-52317430200.json): 725/725, 86 reports, signed 4301520-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52317430200.json). Filename-only review passed host tests, no actual UI/image similarity proof; no retained APK.
 - [Historical image scope standard Android build](../quality/IMAGE-SCOPE-BUILD-52311396406.json): 722/722, 85 reports, signed 4283328-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52311396406.json). Image buffer regression passed, Android decoder/revoke/bitmap and resource acceptance open; no retained APK.
@@ -30,7 +31,7 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 | SQLite snapshot and backup retention | FIND-053, FIND-120 | Header inspection only for SQLite; no live snapshot consistency claim or automatic deletion of last recoverable backup. |
 | Journal and durability | FIND-060 | Retain uncertain checkpoints and require explicit review; host atomic record and digest evidence is not external provider durability. |
 
-Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 728 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
+Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 729 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
 
 ## Remaining execution order
 

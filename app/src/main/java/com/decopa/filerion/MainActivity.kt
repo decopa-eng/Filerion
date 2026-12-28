@@ -46,6 +46,7 @@ import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.core.StorageAnalysis
+import com.decopa.filerion.core.CleanupReview
 import com.decopa.filerion.core.NameSimilarity
 import com.decopa.filerion.core.AutomationPreview
 import com.decopa.filerion.core.StorageKind
@@ -917,6 +918,45 @@ class MainActivity : Activity() {
             builder.setView(content)
         }
         val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showCleanupReview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val chosen = selection.selectedVisible(visible,snapshot) ?: return
+        val report = CleanupReview.plan(snapshot,chosen) ?: return
+        val rows = report.rows.map { row ->
+            val status = when (row.status) {
+                CleanupReview.Status.REVIEW_ONLY -> R.string.cleanup_review_only
+                CleanupReview.Status.FOLDER -> R.string.cleanup_folder
+                CleanupReview.Status.UNKNOWN_TYPE -> R.string.cleanup_type
+                CleanupReview.Status.UNKNOWN_SIZE -> R.string.cleanup_size
+                CleanupReview.Status.UNSAFE_NAME -> R.string.cleanup_name
+                CleanupReview.Status.AMBIGUOUS_NAME -> R.string.cleanup_ambiguous
+                CleanupReview.Status.INCOMPLETE_LISTING -> R.string.cleanup_incomplete
+            }
+            val raw = DisplayLabel.safe(row.entry.displayName)
+            val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+            val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+            getString(R.string.batch_row,name,getString(status))
+        }
+        val notice = getString(R.string.cleanup_notice,report.reviewed,report.excluded,
+            report.unselected,formatKnownBytes(report.declaredBytes)) +
+            if (report.complete) "" else "\n" + getString(R.string.duplicate_partial)
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply { text = notice })
+            addView(ListView(this@MainActivity).apply {
+                adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,rows)
+            },LinearLayout.LayoutParams(-1,dp(240)))
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.cleanup_title).setView(content)
+            .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -2251,6 +2291,7 @@ class MainActivity : Activity() {
             var extensionButton: Button? = null
             var mimeButton: Button? = null
             var renameButton: Button? = null
+            var cleanupButton: Button? = null
             var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
@@ -2275,6 +2316,7 @@ class MainActivity : Activity() {
                     } == true
                 batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
                 renameButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
+                cleanupButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
                 extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
                     SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
                 mimeButton?.isEnabled = validSelection() && selection.canSelectMatching(
@@ -2480,6 +2522,9 @@ class MainActivity : Activity() {
                 }.also { selectionActions.addView(it) }
                 renameButton = button(R.string.rename_preview,false) {
                     if (validSelection()) showRenamePreview(listing,entryAdapter.visible())
+                }.also { selectionActions.addView(it) }
+                cleanupButton = button(R.string.cleanup_title,false) {
+                    if (validSelection()) showCleanupReview(listing,entryAdapter.visible())
                 }.also { selectionActions.addView(it) }
                 copyButton = button(R.string.copy_selected, false) {
                     if (validSelection()) {

@@ -194,6 +194,15 @@
     <string name="similarity_none">Bu eşikte eşleşen dosya adı çifti yok.</string>
     <string name="similarity_pair">Yüzde %1$d: %2$s — %3$s</string>
     <string name="similarity_threshold">Eşik: yüzde %1$d</string>
+    <string name="cleanup_title">Temizlik incelemesi (salt okunur)</string>
+    <string name="cleanup_notice">Yalnızca açıkça seçilen yüklü öğeler. %1$d incelenecek · %2$d kapsam dışı · %3$d seçilmemiş. İncelenecek öğelerin bildirilen mantıksal boyutu: %4$s. Geri kazanılabilir alan, koruma durumu ve fiziksel eş kimlikler bilinmiyor. Silme uygunluğu, otomatik seçim, alt klasör taraması veya yazma yok.</string>
+    <string name="cleanup_review_only">Yalnızca inceleme; koruma ve fiziksel alan bilinmiyor</string>
+    <string name="cleanup_folder">Kapsam dışı: klasör</string>
+    <string name="cleanup_type">Kapsam dışı: bilinmeyen tür</string>
+    <string name="cleanup_size">Kapsam dışı: bilinmeyen boyut</string>
+    <string name="cleanup_name">Kapsam dışı: desteklenmeyen ad</string>
+    <string name="cleanup_ambiguous">Kapsam dışı: belirsiz ad</string>
+    <string name="cleanup_incomplete">Kapsam dışı: eksik liste</string>
     <string name="storage_analysis">Depolama analizi</string>
     <string name="storage_notice">Filtre dışındaki öğeler dahil yüklü klasör bilgileri. %1$d yüklü · %2$d dosya · %3$d klasör · %4$d bilinmeyen tür · %5$d bilinmeyen dosya boyutu · %6$d boş dosya. Bilinen beyan edilen boyut: %7$s. Alt klasörleri veya gerçek disk kullanımını kapsamaz. Türü bilinmeyen öğelerin boyutları hariçtir; uzun adlar kısaltılabilir.</string>
     <string name="storage_exact_bytes">%1$s bayt</string>

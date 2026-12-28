@@ -194,6 +194,15 @@
     <string name="similarity_none">No filename pairs meet this threshold.</string>
     <string name="similarity_pair">%1$d percent: %2$s — %3$s</string>
     <string name="similarity_threshold">Threshold: %1$d percent</string>
+    <string name="cleanup_title">Cleanup review (read-only)</string>
+    <string name="cleanup_notice">Only explicitly selected loaded rows. %1$d for inspection · %2$d excluded · %3$d unselected. Declared logical size of reviewed rows: %4$s. Reclaimable space, protected status and physical aliases are unknown. No delete eligibility, auto-selection, recursion or writes.</string>
+    <string name="cleanup_review_only">Inspect only; protection and allocation unknown</string>
+    <string name="cleanup_folder">Excluded: folder</string>
+    <string name="cleanup_type">Excluded: unknown type</string>
+    <string name="cleanup_size">Excluded: unknown size</string>
+    <string name="cleanup_name">Excluded: unsupported name</string>
+    <string name="cleanup_ambiguous">Excluded: ambiguous name</string>
+    <string name="cleanup_incomplete">Excluded: incomplete listing</string>
     <string name="storage_analysis">Storage analysis</string>
     <string name="storage_notice">Loaded folder metadata, including filtered-out entries. %1$d loaded · %2$d files · %3$d folders · %4$d unknown type · %5$d unknown file size · %6$d empty files. Known declared size: %7$s. Not recursive or actual disk usage. Unknown-type sizes excluded; long names may be shortened.</string>
     <string name="storage_exact_bytes">%1$s bytes</string>
