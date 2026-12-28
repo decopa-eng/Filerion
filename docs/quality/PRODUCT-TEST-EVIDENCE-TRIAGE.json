@@ -11,10 +11,10 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 204,
+    "direct_partial_host": 200,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 159,
-    "device_scenario_partial": 5,
+    "unmatched_direct_evidence": 162,
+    "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
     "planning_evidence_review": 27
@@ -1256,6 +1256,124 @@
       "host_run": 52306109010,
       "host_evidence": "docs/quality/DUPLICATE-DENIAL-BUILD-52306109010.json",
       "method_index": "docs/quality/JUNIT-METHODS-52306109010.json"
+    },
+    {
+      "key": "plain_text_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "92d64442930adcbbb83d11a9124d4c836d68a9ff",
+      "methods": [
+        "onlyObservedPlainTextEligible",
+        "utf8AndLineBreaksPreserved",
+        "emptyAndBomHandled",
+        "malformedAndIncompleteUtf8RejectedAtEof",
+        "htmlRemainsLiteralPlainText",
+        "byteLimitConsumesAtMostOneExtraByteAndCloses"
+      ],
+      "covered": "Strict bounded UTF-8 plain text; literal markup, exact observed identity, BOM and malformed input.",
+      "gap": "No PDF parser, sandbox, conversion, network instrumentation or actual UI; pre-optimization source.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "image_policy_exact",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "158bce72ec2068e785925d2d6079b73c37143a21",
+      "methods": [
+        "rejectsExcessiveDimensionsAndPixelCount",
+        "decoderOutputMustMatchPlanAndAllocationBound",
+        "oversizedStreamBoundedAndClosed"
+      ],
+      "covered": "Host dimension, decoded allocation and stream byte limits.",
+      "gap": "No Android decoder/orientation/animation or measured memory proof.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "external_view_exact",
+      "name": "ExternalViewPolicyTest",
+      "blob_sha": "2147eafeb617574194441ebce304d0152c9a948e",
+      "methods": [
+        "noUnknownWildcardOrGenericBinaryGrant",
+        "executableAndActiveWebMimeNotAdmitted",
+        "staleEqualButForeignObjectRejected"
+      ],
+      "covered": "Allowlist excludes ambiguous or executable MIME and stale object.",
+      "gap": "No actual Intent, chooser, OS grant/revoke or app-owned cache evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "binary_prefix_exact",
+      "name": "BinaryPreviewTest",
+      "blob_sha": "352b31583e2578d41006a55da4f6e008688d608d",
+      "methods": [
+        "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+        "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+      ],
+      "covered": "1024-byte prefix and one probe; exact observed identity, invalid progress/cancel/close failure.",
+      "gap": "No arbitrary range/seek, paging or stable version.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "sqlite_header_exact",
+      "name": "SqliteHeaderPreviewTest",
+      "blob_sha": "0dfc8feabf2a10e0f349cc170f046ecf6ba8dfa4",
+      "methods": [
+        "headerFieldsAreUnsignedAndSizeIsOnlyAConditionalHeaderClaim",
+        "boundedReadAndStrictHeaderRejectUnsupportedOrTruncatedInputs"
+      ],
+      "covered": "100-byte header read, unsigned values, conditional page claim, malformed header rejection.",
+      "gap": "No database open, WAL snapshot, schema safety, SQL queries or consistent backup.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "apk_layout_exact",
+      "name": "ApkLayoutPreviewTest",
+      "blob_sha": "c4630c8097e0252c6f84a63d30dacdcb240c33cc",
+      "methods": [
+        "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+        "missingManifestAmbiguousMetadataAndCancellationAreRejected"
+      ],
+      "covered": "Archive member layout and private stage cleanup, ambiguous manifest/size/cancel rejection.",
+      "gap": "No parsed manifest, package split compatibility, signing verification, trust or installation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
+    },
+    {
+      "key": "git_head_exact",
+      "name": "GitHeadPreviewTest",
+      "blob_sha": "1826e65ecc81b8b90f4f3b8b017397caa8fc3759",
+      "methods": [
+        "branchAndDetachedIdentifiersAreObservationsOnly",
+        "boundedReadEligibilityAndCancellationFailClosed"
+      ],
+      "covered": "Bounded exact selected HEAD text, branch/detached parsing, external/traversal-like references rejected.",
+      "gap": "No repository traversal, status/history/diff, mutation, hooks or execution.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt",
+      "app_source": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "host_run": 52306732946,
+      "host_evidence": "docs/quality/VIEW-DENIAL-BUILD-52306732946.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
     }
   ],
   "rows": [
@@ -2660,13 +2778,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_preview"
+        "image_policy_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "image_policy_exact",
+          "methods": [
+            "rejectsExcessiveDimensionsAndPixelCount",
+            "decoderOutputMustMatchPlanAndAllocationBound",
+            "oversizedStreamBoundedAndClosed"
+          ],
+          "registry_steps": [
+            "Bound image pixels/frames and apply orientation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-056",
@@ -2712,13 +2844,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "external_view"
+        "external_view_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "external_view_exact",
+          "methods": [
+            "noUnknownWildcardOrGenericBinaryGrant",
+            "executableAndActiveWebMimeNotAdmitted",
+            "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Unsupported decode/seek offers scoped external viewer; no hidden fallback."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-059",
@@ -2732,11 +2878,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "plain_text"
+        "plain_text_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "plain_text_exact",
+          "methods": [
+            "onlyObservedPlainTextEligible",
+            "malformedAndIncompleteUtf8RejectedAtEof",
+            "byteLimitConsumesAtMostOneExtraByteAndCloses"
+          ],
+          "registry_steps": [
+            "Isolated bounded PDF/text/document parser, least privilege."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-060",
@@ -2750,11 +2910,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "plain_text"
+        "plain_text_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "plain_text_exact",
+          "methods": [
+            "onlyObservedPlainTextEligible",
+            "malformedAndIncompleteUtf8RejectedAtEof",
+            "htmlRemainsLiteralPlainText"
+          ],
+          "registry_steps": [
+            "Unsupported format/password/fidelity explicit; no active content/network fetch."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-061",
@@ -2769,13 +2943,27 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "draft",
-        "plain_text"
+        "plain_text_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "plain_text_exact",
+          "methods": [
+            "utf8AndLineBreaksPreserved",
+            "emptyAndBomHandled",
+            "malformedAndIncompleteUtf8RejectedAtEof"
+          ],
+          "registry_steps": [
+            "Strict text decoding, BOM/EOL; explicit malformed conversion."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-062",
@@ -2810,11 +2998,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "hex"
+        "binary_prefix_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "binary_prefix_exact",
+          "methods": [
+            "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+          ],
+          "registry_steps": [
+            "Bounded hex range reads and offset arithmetic; seek limitations visible."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-064",
@@ -2842,13 +3043,12 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "sqlite_header"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Header inspection does not prove the requested database/repository operation; require corresponding implementation and evidence.",
+      "host_method_refs": []
     },
     {
       "id": "TST-066",
@@ -2860,13 +3060,12 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "sqlite_header"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Header inspection does not prove the requested database/repository operation; require corresponding implementation and evidence.",
+      "host_method_refs": []
     },
     {
       "id": "TST-067",
@@ -2912,11 +3111,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "apk_layout"
+        "apk_layout_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "apk_layout_exact",
+          "methods": [
+            "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+            "missingManifestAmbiguousMetadataAndCancellationAreRejected"
+          ],
+          "registry_steps": [
+            "Inspect visible packages/splits/signer lineage; metadata not trust."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-070",
@@ -3115,13 +3327,12 @@
         "FLR-40"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "git_head"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Header inspection does not prove the requested database/repository operation; require corresponding implementation and evidence.",
+      "host_method_refs": []
     },
     {
       "id": "TST-080",
@@ -3347,11 +3558,25 @@
       "host_evidence_groups": [
         "read_access",
         "destination_preflight",
-        "external_view"
+        "external_view_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "external_view_exact",
+          "methods": [
+            "noUnknownWildcardOrGenericBinaryGrant",
+            "executableAndActiveWebMimeNotAdmitted",
+            "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Default-deny exports/parsers/network; explicit scoped authority."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-090",
@@ -3467,16 +3692,16 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "directory_listing",
-        "image_preview",
         "folder_trail",
         "workspace_quota",
         "staged_copy_exact",
         "byte_budget_exact",
-        "duplicate_denial_exact"
+        "duplicate_denial_exact",
+        "image_policy_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
       "host_method_refs": [
         {
           "group": "staged_copy_exact",
@@ -3508,6 +3733,18 @@
             "wholeSizeGroupSkippedWhenOverBudget",
             "failedReadsStillPreventLaterGroupFromExceedingBudget",
             "cancellationDiscardsPartialReport"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "image_policy_exact",
+          "methods": [
+            "rejectsExcessiveDimensionsAndPixelCount",
+            "decoderOutputMustMatchPlanAndAllocationBound",
+            "oversizedStreamBoundedAndClosed"
           ],
           "registry_steps": [
             "Shared bounded budgets, cancellation/backpressure."
@@ -5023,11 +5260,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "sqlite_header"
+        "sqlite_header_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "sqlite_header_exact",
+          "methods": [
+            "headerFieldsAreUnsignedAndSizeIsOnlyAConditionalHeaderClaim",
+            "boundedReadAndStrictHeaderRejectUnsupportedOrTruncatedInputs"
+          ],
+          "registry_steps": [
+            "Use supported consistent snapshot or explicitly report uncertain/incomplete raw database backup; read-only inspection of staged copy, never mutate original."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-166",
@@ -6320,11 +6570,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "external_view"
+        "external_view_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "external_view_exact",
+          "methods": [
+            "noUnknownWildcardOrGenericBinaryGrant",
+            "executableAndActiveWebMimeNotAdmitted",
+            "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Default nonexported; explicit scoped grants and caller checks for intended shares/providers/server; isolate untrusted parsing, limit descriptors and resources, test negative intents and URI scope."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-226",
@@ -6389,11 +6653,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "apk_layout"
+        "apk_layout_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "apk_layout_exact",
+          "methods": [
+            "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+            "missingManifestAmbiguousMetadataAndCancellationAreRejected"
+          ],
+          "registry_steps": [
+            "Distinguish metadata from verified signature and publisher trust; inspect compatible split set and system-mediated session outcome; export is not app-data backup."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-230",
@@ -6407,11 +6684,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "git_head"
+        "git_head_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "git_head_exact",
+          "methods": [
+            "branchAndDetachedIdentifiersAreObservationsOnly",
+            "boundedReadEligibilityAndCancellationFailClosed"
+          ],
+          "registry_steps": [
+            "Read-only isolated repository parser first, no automatic hooks, helpers, submodule fetch, external diff/filter or arbitrary shell; explicit trusted scope and mutation confirmation; test exact library behavior."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-231",
@@ -7112,15 +7402,14 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "external_view"
-      ],
+      "classification": "device_scenario_partial",
+      "host_evidence_groups": [],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Observe actual chosen handler, cancel and URI scope in D3; policy-only host tests are not this scenario.",
+      "host_method_refs": []
     },
     {
       "id": "TST-264",
@@ -9363,11 +9652,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_preview"
+        "image_policy_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "image_policy_exact",
+          "methods": [
+            "rejectsExcessiveDimensionsAndPixelCount",
+            "decoderOutputMustMatchPlanAndAllocationBound",
+            "oversizedStreamBoundedAndClosed"
+          ],
+          "registry_steps": [
+            "Preview each fixture with decode limits; compare displayed orientation and original digest."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-373",
@@ -9477,11 +9780,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "external_view"
+        "external_view_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "external_view_exact",
+          "methods": [
+            "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Request handoff; revoke or change source; inspect outgoing intent and URI grant."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-380",
@@ -9636,11 +9951,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "hex"
+        "binary_prefix_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "binary_prefix_exact",
+          "methods": [
+            "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+            "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+          ],
+          "registry_steps": [
+            "Inspect boundary ranges; request invalid offsets; change source between pages."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-389",
@@ -9898,11 +10226,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "apk_layout"
+        "apk_layout_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "apk_layout_exact",
+          "methods": [
+            "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+            "missingManifestAmbiguousMetadataAndCancellationAreRejected"
+          ],
+          "registry_steps": [
+            "Inspect and verify each package set; compare integrity and trust labels."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-403",
@@ -10274,11 +10615,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "git_head"
+        "git_head_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the narrow assertion subset, see group residual; remaining registry behavior unqualified.",
+      "host_method_refs": [
+        {
+          "group": "git_head_exact",
+          "methods": [
+            "branchAndDetachedIdentifiersAreObservationsOnly",
+            "boundedReadEligibilityAndCancellationFailClosed"
+          ],
+          "registry_steps": [
+            "Inspect repository fixtures; attempt traversal into external references and unapproved worktrees."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-421",
@@ -11391,6 +11745,62 @@
       "method_index": "docs/quality/JUNIT-METHODS-52306109010.json",
       "updated_rows": 9,
       "rows_with_method_subsets": 101
+    },
+    {
+      "commit": "6cc810678231531598cd5fa95566b0f5070b2686",
+      "previous_counts": {
+        "direct_partial_host": 204,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 159,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "plain_text_exact",
+        "image_policy_exact",
+        "external_view_exact",
+        "binary_prefix_exact",
+        "sqlite_header_exact",
+        "apk_layout_exact",
+        "git_head_exact"
+      ],
+      "note": "22 preview/expert rows reviewed against exact 718-source methods. No header-only database/repository or chooser proof. UI-denial exact compile/lint/host success is not device acceptance.",
+      "reviewed_rows": [
+        "TST-055",
+        "TST-058",
+        "TST-059",
+        "TST-060",
+        "TST-061",
+        "TST-063",
+        "TST-065",
+        "TST-066",
+        "TST-069",
+        "TST-079",
+        "TST-089",
+        "TST-093",
+        "TST-165",
+        "TST-225",
+        "TST-229",
+        "TST-230",
+        "TST-263",
+        "TST-372",
+        "TST-379",
+        "TST-388",
+        "TST-402",
+        "TST-420"
+      ],
+      "removed_coarse_links": 22,
+      "method_links": 44,
+      "demoted_rows": [
+        "TST-065",
+        "TST-066",
+        "TST-079",
+        "TST-263"
+      ],
+      "rows_with_method_subsets": 118,
+      "method_index": "docs/quality/JUNIT-METHODS-52306732946.json"
     }
   ]
 }

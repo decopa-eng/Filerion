@@ -4,10 +4,10 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 204 |
+| direct_partial_host | 200 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 159 |
-| device_scenario_partial | 5 |
+| unmatched_direct_evidence | 162 |
+| device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
 | planning_evidence_review | 27 |
@@ -132,3 +132,15 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **ByteBudgetTest** (byte_budget_exact): Pure bounded accounting, reserve/release, overflow/over-release rejection. Residual: No concurrent scheduler, eviction, actual failed-task release or process persistence. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt).
 
 2026-12-28: [718/718 duplicate denial build](DUPLICATE-DENIAL-BUILD-52306109010.json) and [718 unique passed methods](JUNIT-METHODS-52306109010.json) observed at exact 4be100da65c25a1638d5368d1ceb81624d51d02d. Rebound 8 historical duplicate subsets to descendant methods, added explicit denied callback abort to TST-092 and TST-359. Synthetic callback evidence only; all 455 not_run. Descendant UI denial change awaits its separate result.
+
+## Preview and expert assertion audit — 2026-12-28
+
+[718/718 view denial build](VIEW-DENIAL-BUILD-52306732946.json) and [method index](JUNIT-METHODS-52306732946.json) observed at 0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e. 22 rows reviewed, 22 coarse references removed, 44 exact method links. TST-065, TST-066, TST-079, TST-263 no longer counted as direct partial host. 118 rows with method subsets; all 455 remain not_run. No Android view lifecycle test claimed.
+
+- **PlainTextPreviewTest** (plain_text_exact): Strict bounded UTF-8 plain text; literal markup, exact observed identity, BOM and malformed input. Residual: No PDF parser, sandbox, conversion, network instrumentation or actual UI; pre-optimization source. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt).
+- **ImagePreviewPolicyTest** (image_policy_exact): Host dimension, decoded allocation and stream byte limits. Residual: No Android decoder/orientation/animation or measured memory proof. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt).
+- **ExternalViewPolicyTest** (external_view_exact): Allowlist excludes ambiguous or executable MIME and stale object. Residual: No actual Intent, chooser, OS grant/revoke or app-owned cache evidence. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt).
+- **BinaryPreviewTest** (binary_prefix_exact): 1024-byte prefix and one probe; exact observed identity, invalid progress/cancel/close failure. Residual: No arbitrary range/seek, paging or stable version. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt).
+- **SqliteHeaderPreviewTest** (sqlite_header_exact): 100-byte header read, unsigned values, conditional page claim, malformed header rejection. Residual: No database open, WAL snapshot, schema safety, SQL queries or consistent backup. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt).
+- **ApkLayoutPreviewTest** (apk_layout_exact): Archive member layout and private stage cleanup, ambiguous manifest/size/cancel rejection. Residual: No parsed manifest, package split compatibility, signing verification, trust or installation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt).
+- **GitHeadPreviewTest** (git_head_exact): Bounded exact selected HEAD text, branch/detached parsing, external/traversal-like references rejected. Residual: No repository traversal, status/history/diff, mutation, hooks or execution. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt).
