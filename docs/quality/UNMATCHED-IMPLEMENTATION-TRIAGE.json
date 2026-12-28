@@ -300,7 +300,16 @@
     "ids": [
       "TST-287"
     ],
-    "scope": "Known declared length consistency correction authored at 04e1098792e26fa5feff3af1cc24ed65c2cb8d63; exact Foundation 52330253669 pending",
+    "scope": "Exact 738-source text length consistency host evidence passed",
+    "evidence": "docs/quality/TEXT-LENGTH-BUILD-52330253669.json",
     "remaining": "No stable-version proof, actual provider behavior or full search acceptance."
+  },
+  "binary_image_length_slice": {
+    "ids": [
+      "TST-372",
+      "TST-388"
+    ],
+    "scope": "Known-length consistency in bounded HEX and full encoded image reads authored; 740 expected",
+    "remaining": "No actual Android decoder, provider behavior, arbitrary seek or stable-version proof."
   }
 }

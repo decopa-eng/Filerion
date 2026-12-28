@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `04e1098792e26fa5feff3af1cc24ed65c2cb8d63`, 738/738, 90 reports, zero failures/errors/skips, signed standard debug APK 4355513 bytes, zero permissions. [Build](docs/quality/TEXT-LENGTH-BUILD-52330253669.json) and [method index](docs/quality/JUNIT-METHODS-52330253669.json); no retained APK. Text preview length regression passed. New HEX and encoded-image length checks reject observed inconsistency before rendering/decoding; unknown-size behavior, existing cap, single stream, cancellation and wipe preserved. Two targeted regressions authored, 740 expected, exact CI required. No stable-version or real Android/provider claim.
+
+455 proposed product IDs remain not_run; 200 direct partial host candidates, 205 with explicit method subsets, 162 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe HEX and image length consistency CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — text preview length pending
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `29c3fe1871ec7845474a2d664b4e30506d39085f`, 737/737, 90 reports, zero failures/errors/skips, signed standard debug APK 4354301 bytes, zero permissions. [Build](docs/quality/PREVIEW-FIND-BUILD-52329325036.json) and [method index](docs/quality/JUNIT-METHODS-52329325036.json); no retained APK. Displayed-text search host methods passed; no full-file search or actual Android UI acceptance. Current application source `04e1098792e26fa5feff3af1cc24ed65c2cb8d63` checks known declared text preview length against exact bounded observed bytes; 738 expected, workflows 52330253437 completed/success; 52330253669 in_progress/none at observation. No stable-version guarantee.
 
 455 proposed product IDs remain not_run; 200 direct partial host candidates, 205 with explicit method subsets, 162 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe preview length consistency CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — text preview length authored
 
@@ -1105,3 +1111,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52329325036/job161843977462 passed 737/737, 90 reports, unique method identities; linked TST-012/287 narrow displayed-text search, 162 unmatched. Exact known-length correction CI 52330253437 completed/success; 52330253669 in_progress/none; no extra build or product promotion. Central management independent review separate. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52330253669/job161847190824 passed 738/738, 90 reports and unique method identities; TST-287 narrow length consistency linked. Related HEX and image paths audited: known-length HEX must match min(declared, cap+1), known encoded image length must match full read before decode; unknown sizes and existing bounds unchanged. Two targeted methods authored, 740 expected. No extra provider queries, no second stream, no new permission or dependency. Actual Android/provider qualification separate. Checked indexed HEAD/directives; no newer central finding observed. WP-11 in progress.

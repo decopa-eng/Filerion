@@ -2105,6 +2105,21 @@
       "host_run": 52329325036,
       "host_evidence": "docs/quality/PREVIEW-FIND-BUILD-52329325036.json",
       "method_index": "docs/quality/JUNIT-METHODS-52329325036.json"
+    },
+    {
+      "key": "text_length_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "ddf2b0a49da66b99c2e809d43b3eca3e6fec4eee",
+      "methods": [
+        "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+      ],
+      "covered": "Known declared length versus bounded observed bytes; early EOF and excess bytes before cap denied; unknown length and capped prefix remain explicit.",
+      "gap": "No stable content version, actual provider stream, whole-file search, mixed fixture or Android UI proof.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "04e1098792e26fa5feff3af1cc24ed65c2cb8d63",
+      "host_run": 52330253669,
+      "host_evidence": "docs/quality/TEXT-LENGTH-BUILD-52330253669.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52330253669.json"
     }
   ],
   "rows": [
@@ -10491,7 +10506,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "preview_find_exact"
+        "preview_find_exact",
+        "text_length_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -10509,6 +10525,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Only displayed prefix completeness and zero-match uncertainty; mixed fixture, OCR, persistence and actual device not exercised."
+        },
+        {
+          "group": "text_length_exact",
+          "methods": [
+            "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+          ],
+          "registry_steps": [
+            "Search mixed fixture; inspect completion; enable synthetic supported OCR adapter; cancel and inspect persistence."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Text preview length consistency only; mixed fixture, OCR, persistence and actual provider behavior unqualified."
         }
       ]
     },
@@ -15531,6 +15558,25 @@
       ],
       "note": "737 exact preview find methods passed. TST-012/287 narrow displayed text evidence only; later length consistency correction separately pending. No full product acceptance.",
       "method_index": "docs/quality/JUNIT-METHODS-52329325036.json",
+      "rows_with_method_subsets": 205,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "796093fb0483c8a572f1b99f61c2a46376f311c9",
+      "previous_counts": {
+        "direct_partial_host": 200,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 162,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "text_length_exact"
+      ],
+      "note": "738 exact text length methods passed; additional narrow TST-287 assertion. No product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52330253669.json",
       "rows_with_method_subsets": 205,
       "remaining_provisional_links": 0
     }

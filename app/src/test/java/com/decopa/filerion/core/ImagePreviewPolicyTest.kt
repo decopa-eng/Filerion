@@ -120,4 +120,26 @@ class ImagePreviewPolicyTest {
         assertNull(inspect(byteArrayOf()))
         assertNull(inspect(payload, cancel = true))
     }
+
+    @Test fun knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer() {
+        val payload = byteArrayOf(1,2,3)
+        assertArrayEquals(payload,ImagePreviewPolicy.readObserved({ ByteArrayInputStream(payload) },3))
+        assertArrayEquals(payload,ImagePreviewPolicy.readObserved({ ByteArrayInputStream(payload) },null))
+        for (length in listOf(2L,4L)) {
+            var borrowed: ByteArray? = null
+            var closed = false
+            val stream = object : ByteArrayInputStream(payload) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    borrowed = b
+                    return super.read(b,off,len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            expectIo { ImagePreviewPolicy.readObserved({ stream },length) }
+            assertTrue(closed)
+            assertTrue(requireNotNull(borrowed).all { it == 0.toByte() })
+        }
+        for (length in listOf(-1L,0L,ImagePreviewPolicy.MAX_BYTES.toLong()+1))
+            expectIo { ImagePreviewPolicy.readObserved({ error("Must not open") },length) }
+    }
 }

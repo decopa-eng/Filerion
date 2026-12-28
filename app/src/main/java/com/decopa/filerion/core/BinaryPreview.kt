@@ -15,7 +15,12 @@ internal object BinaryPreview {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         !entry.isDirectory && entry.mimeType != null && listing.entries.any { it === entry }
 
-    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): HexPreview {
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): HexPreview =
+        readObserved(open,null,cancelled)
+
+    internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
+                              cancelled: () -> Boolean = { false }): HexPreview {
+        if (expectedBytes != null && expectedBytes < 0) throw IOException("Invalid binary length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted)
                 throw InterruptedIOException("Binary preview cancelled")
@@ -36,6 +41,8 @@ internal object BinaryPreview {
                 }
             }
             check()
+            if (expectedBytes != null && count.toLong() != minOf(expectedBytes,buffer.size.toLong()))
+                throw IOException("Binary preview length changed")
             val size = minOf(count,MAX_BYTES)
             val text = buildString(((size+15)/16)*80) {
                 for (offset in 0 until size step 16) {

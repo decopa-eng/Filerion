@@ -86,4 +86,21 @@ class BinaryPreviewTest {
             })
         }
     }
+
+    @Test fun knownLengthMustMatchObservedBoundedPrefix() {
+        fun observed(bytes: ByteArray, expected: Long?) =
+            BinaryPreview.readObserved({ ByteArrayInputStream(bytes) },expected)
+        val cap = BinaryPreview.MAX_BYTES
+        val small = byteArrayOf(1,2,3)
+        assertEquals(read(small),observed(small,3))
+        assertEquals(read(small),observed(small,null))
+        assertEquals(HexPreview("",0,false),observed(byteArrayOf(),0))
+        for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE)) denied { observed(small,wrong) }
+        assertFalse(observed(ByteArray(cap),cap.toLong()).truncated)
+        assertTrue(observed(ByteArray(cap+1),Long.MAX_VALUE).truncated)
+        assertTrue(observed(ByteArray(cap+1),(cap+1).toLong()).truncated)
+        denied { observed(ByteArray(cap+1),cap.toLong()) }
+        denied { observed(ByteArray(cap),(cap+1).toLong()) }
+        denied { BinaryPreview.readObserved({ error("Must not open") },-1) }
+    }
 }

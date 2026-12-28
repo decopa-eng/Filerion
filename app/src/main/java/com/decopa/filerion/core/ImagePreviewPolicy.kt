@@ -35,7 +35,13 @@ object ImagePreviewPolicy {
             allocationBytes !in 1..MAX_OUTPUT_BYTES) throw IOException("Decoded image exceeds preview bound")
     }
 
-    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): ByteArray {
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): ByteArray =
+        readObserved(open,null,cancelled)
+
+    internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
+                              cancelled: () -> Boolean = { false }): ByteArray {
+        if (expectedBytes != null && expectedBytes !in 1L..MAX_BYTES.toLong())
+            throw IOException("Invalid image length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Image preview cancelled")
         }
@@ -56,6 +62,8 @@ object ImagePreviewPolicy {
             }
             check()
             if (count == 0 || count > MAX_BYTES) throw IOException("Image payload outside preview bound")
+            if (expectedBytes != null && count.toLong() != expectedBytes)
+                throw IOException("Image preview length changed")
             return bytes.copyOf(count)
         } finally { bytes.fill(0) }
     }

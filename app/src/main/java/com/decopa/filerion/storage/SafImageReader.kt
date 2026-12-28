@@ -24,7 +24,7 @@ class SafImageReader(context: Context) {
         var owned: Bitmap? = null
         try {
             val result = scoped.read(tree, parentId, entry, snapshot, cancellation) { open, cancelled ->
-                val bytes = ImagePreviewPolicy.read(open, cancelled)
+                val bytes = ImagePreviewPolicy.readObserved(open,entry.sizeBytes,cancelled)
                 try {
                     cancellation.throwIfCanceled()
                     var target: PreviewDimensions? = null

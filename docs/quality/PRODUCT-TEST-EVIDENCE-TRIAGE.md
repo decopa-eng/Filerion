@@ -214,3 +214,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [735/735 denied-tab filter build](DENIED-TAB-FILTER-BUILD-52325939961.json) and [method index](JUNIT-METHODS-52325939961.json). TST-092/285 exact tab cleanup linked; all 455 not_run, 203 rows with method subsets. Compact layout correction awaits exact build; actual Android permission/measurement/focus unqualified.
 
 2026-12-28: [737/737 displayed-text search build](PREVIEW-FIND-BUILD-52329325036.json) and [method index](JUNIT-METHODS-52329325036.json). TST-012/287 narrow displayed-text assertions; no mixed fixture, file-wide/indexed/regex/OCR or actual Android acceptance. 205 rows with method subsets; 162 unmatched. All 455 not_run. Known-length preview correction awaits exact 738 CI.
+
+2026-12-28: [738/738 text length build](TEXT-LENGTH-BUILD-52330253669.json) and [method index](JUNIT-METHODS-52330253669.json). TST-287 additional bounded length assertion linked; all 455 not_run. HEX and encoded image length refinements authored, 740 expected; actual device/provider acceptance separate.
