@@ -2,13 +2,19 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `6cc810678231531598cd5fa95566b0f5070b2686`, 719/719, 85 reports, zero failures/errors/skips, signed standard debug APK 4282128 bytes, zero permissions. [Build](docs/quality/TEXT-PREVIEW-BUILD-52308292629.json) and [method index](docs/quality/JUNIT-METHODS-52308292629.json); no retained APK. Text optimization regression passed; real CPU/RAM unmeasured. No newer application change in this review.
+
+455 proposed product IDs remain not_run; 199 partial host candidates, 139 with explicit method subsets, 163 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize real software gaps and remaining assertion audit; physical qualification last.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — view denial baseline
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e`, 718/718, 85 reports, zero failures/errors/skips, signed standard debug APK 4281764 bytes, zero permissions. [Build](docs/quality/VIEW-DENIAL-BUILD-52306732946.json) and [method index](docs/quality/JUNIT-METHODS-52306732946.json); no retained APK. UI denial revision builds/lints; actual Android view behavior not_run.
 
 Current application source `6cc810678231531598cd5fa95566b0f5070b2686` optimizes plain-text preview temporary allocations and buffer cleanup. Foundation 52308292629 (in_progress/none) at observation, 719 expected, planning 52308292767 passed. No extra Android build in this evidence review; no measured RAM/CPU gain.
 
 455 proposed product IDs remain not_run; 200 partial host candidates, 118 with explicit method subsets, 162 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe exact current CI, prioritize real software gaps; physical qualification last.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — duplicate denial baseline
 
@@ -871,3 +877,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52306732946/job161769123586 passed 718/718, 85 reports, 718 unique method identities, standard zero permissions, no artifacts. Exact UI denial revision compile/lint verified only; real view acceptance deferred. 22 preview/expert IDs reviewed with method subsets, removed 22 coarse links, 4 unsupported direct partial classifications removed. Current 719-test Foundation in_progress/none. No application change or repeat Android run. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52308292629/job161772700680 passed 719/719, 85 reports, 719 unique method identities, standard zero permissions, no artifacts. Exact text buffer cleanup regression observed; no RAM/CPU measurement. Reconciled draft/ZIP metadata/name/batch preview method subsets and removed unsupported TST-387 direct claim; 139 rows now with explicit subsets. Planning 52309010677 passed. No new application change or repeat Android build. WP-11 in progress.

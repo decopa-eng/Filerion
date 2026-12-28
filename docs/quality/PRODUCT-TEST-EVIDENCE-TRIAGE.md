@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 200 |
+| direct_partial_host | 199 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 162 |
+| unmatched_direct_evidence | 163 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -144,3 +144,13 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **SqliteHeaderPreviewTest** (sqlite_header_exact): 100-byte header read, unsigned values, conditional page claim, malformed header rejection. Residual: No database open, WAL snapshot, schema safety, SQL queries or consistent backup. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt).
 - **ApkLayoutPreviewTest** (apk_layout_exact): Archive member layout and private stage cleanup, ambiguous manifest/size/cancel rejection. Residual: No parsed manifest, package split compatibility, signing verification, trust or installation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt).
 - **GitHeadPreviewTest** (git_head_exact): Bounded exact selected HEAD text, branch/detached parsing, external/traversal-like references rejected. Residual: No repository traversal, status/history/diff, mutation, hooks or execution. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt).
+
+## Text, archive and destination assertion audit — 2026-12-28
+
+[719/719 optimized text build](TEXT-PREVIEW-BUILD-52308292629.json) and [method index](JUNIT-METHODS-52308292629.json) observed at 6cc810678231531598cd5fa95566b0f5070b2686. 3 text rows rebound; 23 draft/ZIP/name/batch rows reviewed, 30 coarse links removed, 71 exact method references added. TST-387 no longer counted as direct partial. 139 rows with explicit subsets, all 455 not_run. No RAM/CPU measurement or full product acceptance.
+
+- **TextDraftPolicyTest** (draft_policy_exact): BOM/EOL and UTF-8 preservation, original immutable, malformed input and character limit rejection. Residual: No version check, conversion, provider save or editor lifecycle. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt).
+- **DraftExportTest** (draft_export_exact): Portable source-name alias rejection, verified private staged edited bytes with BOM/EOL, cancellation not committed. Residual: No external target publication, disk-full/restart or source-version guarantee. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/DraftExportTest.kt).
+- **ZipMetadataIndexTest** (zip_metadata_exact): Classic ZIP metadata rejects unsafe/ambiguous names, unsupported encryption/method/ZIP64 and symlink; private payload unchanged. Residual: No extraction, CRC authentication, other formats, actual target or output quota. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt).
+- **BatchCopyPolicyTest** (batch_copy_exact): Read-only target conflict, exact same-authority ID, incomplete coverage and aggregate budget. Residual: No hardlink alias inference, provider commit, actual move/copy execution or revalidation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt).
+- **DestinationNamePolicyTest** (destination_name_exact): Portable raw name rejection, conservative compatibility collisions, incomplete listing not available, bounded suggestions. Residual: No target-specific provider semantics or reserved exclusive creation. [Exact source](https://github.com/decopa-eng/Filerion/blob/0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e/app/src/test/java/com/decopa/filerion/core/DestinationNamePolicyTest.kt).
