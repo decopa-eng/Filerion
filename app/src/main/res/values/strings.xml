@@ -320,4 +320,9 @@
     <string name="apk_layout_resources_absent">No nonempty resource table entry reported.</string>
     <string name="apk_layout_native">Named native libraries: %1$d; recognized ABI names: %2$s; other ABI libraries: %3$d</string>
     <string name="apk_layout_legacy">Named legacy signature-related files: %1$d. Not a signature check; newer signing blocks were not inspected.</string>
+    <string name="git_head_title">Git HEAD inspector</string>
+    <string name="git_head_unavailable">HEAD format unsupported or unavailable.</string>
+    <string name="git_head_branch">Declared branch reference: %1$s</string>
+    <string name="git_head_detached">Declared detached object ID: %1$s</string>
+    <string name="git_head_notice">Only the selected HEAD file was read (up to 1024 bytes, restricted ASCII format). No reference was resolved, repository validated, commit checked or Git command executed. Working tree status is unknown.</string>
 </resources>

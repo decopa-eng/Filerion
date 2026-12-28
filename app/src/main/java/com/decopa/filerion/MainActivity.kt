@@ -88,6 +88,7 @@ import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ApkLayoutPreview
+import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
@@ -101,6 +102,7 @@ import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafBinaryReader
 import com.decopa.filerion.storage.SafSqliteHeaderReader
+import com.decopa.filerion.storage.SafGitHeadReader
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -416,6 +418,13 @@ class MainActivity : Activity() {
             BinaryPreview.eligible(entry,snapshot)) {
             builder.setView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.git_head_title)
+                    setOnClickListener {
+                        propertiesDialog?.dismiss()
+                        preview(entry,snapshot,mode=PreviewMode.GIT_HEAD)
+                    }
+                })
                 if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.apk_layout_title)
                     setOnClickListener {
@@ -1020,13 +1029,14 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
+        data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val members: List<ZipMember>) : PreviewContent
@@ -1041,6 +1051,7 @@ class MainActivity : Activity() {
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
+            PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
@@ -1062,6 +1073,7 @@ class MainActivity : Activity() {
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
+            PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
@@ -1080,6 +1092,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.APK -> PreviewContent.Apk(AppZipPreview.readApk(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.GIT_HEAD -> PreviewContent.GitHead(SafGitHeadReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
@@ -1124,6 +1138,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
+                        is PreviewContent.GitHead -> showGitHead(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
@@ -1151,6 +1166,18 @@ class MainActivity : Activity() {
             message = R.string.access_denied
             render()
         }
+    }
+
+    private fun showGitHead(head: GitHeadPreview.Head) {
+        val label = if (head.kind == GitHeadPreview.Kind.BRANCH_REFERENCE)
+            R.string.git_head_branch else R.string.git_head_detached
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.git_head_title)
+            .setMessage(getString(label,head.value)+"\n\n"+getString(R.string.git_head_notice))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showApkLayout(layout: ApkLayout) {

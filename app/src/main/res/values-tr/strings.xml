@@ -320,4 +320,9 @@
     <string name="apk_layout_resources_absent">Boş olmayan kaynak tablosu kaydı bildirilmedi.</string>
     <string name="apk_layout_native">Yerel kitaplık adlı kayıtlar: %1$d; tanınan ABI adları: %2$s; diğer ABI kitaplıkları: %3$d</string>
     <string name="apk_layout_legacy">Eski imzayla ilişkili dosya adları: %1$d. İmza kontrolü değildir; yeni imza blokları incelenmedi.</string>
+    <string name="git_head_title">Git HEAD inceleyici</string>
+    <string name="git_head_unavailable">HEAD biçimi desteklenmiyor veya erişilemiyor.</string>
+    <string name="git_head_branch">Bildirilen dal referansı: %1$s</string>
+    <string name="git_head_detached">Bildirilen bağımsız nesne kimliği: %1$s</string>
+    <string name="git_head_notice">Yalnızca seçilen HEAD dosyası okundu (en fazla 1024 bayt, sınırlı ASCII biçimi). Referans çözümlenmedi, depo veya commit doğrulanmadı, Git komutu çalıştırılmadı. Çalışma ağacının durumu bilinmiyor.</string>
 </resources>
