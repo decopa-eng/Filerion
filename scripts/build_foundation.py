@@ -110,6 +110,69 @@ def observe_tool_inputs(java, sdk, historical):
                    if historical[key] != observed[key])
     return observed, changed
 
+# Historical standard-runtime artifacts already observed in graph run
+# 52287893680. This is a selected-input comparison, not a complete graph
+# or a publisher/notice/license attestation.
+RUNTIME_JARS = {
+    "org.jetbrains:annotations:13.0": "annotations-13.0.jar",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.4.20": "kotlin-stdlib-2.4.20.jar",
+}
+
+def check_runtime_inputs(project, gradle_home, graph):
+    historical = graph["runtime_graph"]["artifacts"]
+    expected = {item["coordinate"]: item for item in historical}
+    if len(historical) != len(expected) or set(expected) != set(RUNTIME_JARS):
+        raise ValueError("Historical runtime artifact scope changed")
+    cache = (gradle_home/"caches/modules-2/files-2.1").resolve(strict=True)
+    if not cache.is_relative_to(gradle_home.resolve(strict=True)):
+        raise ValueError("Unexpected Gradle artifact cache location")
+    metadata = (project/"gradle/verification-metadata.xml").resolve(strict=True)
+    if not metadata.is_relative_to(project.resolve(strict=True)) or not metadata.is_file():
+        raise ValueError("Unexpected verification metadata location")
+    with metadata.open("rb") as stream:
+        raw = stream.read(8 * 1024 * 1024 + 1)
+    if len(raw) > 8 * 1024 * 1024 or b"<!DOCTYPE" in raw.upper():
+        raise ValueError("Invalid verification metadata")
+    root = ET.fromstring(raw)
+    ns = "{https://schema.gradle.org/dependency-verification}"
+    if root.tag != ns+"verification-metadata":
+        raise ValueError("Unexpected verification metadata schema")
+    components = root.findall(ns+"components")
+    if len(components) != 1:
+        raise ValueError("Missing or ambiguous verification components")
+    observed = []
+    for coordinate, name in sorted(RUNTIME_JARS.items()):
+        group, module, version = coordinate.split(":")
+        old = expected[coordinate]
+        if (old["name"] != name or not 0 < old["bytes"] <= TOOL_INPUT_LIMIT or
+                not re.fullmatch(r"[0-9a-f]{64}",old["sha256"])):
+            raise ValueError("Malformed historical runtime input")
+        matches = [item for item in components[0].findall(ns+"component")
+                   if (item.get("group"),item.get("name"),item.get("version")) ==
+                   (group,module,version)]
+        if len(matches) != 1:
+            raise ValueError("Missing or ambiguous runtime component: "+coordinate)
+        artifacts = [item for item in matches[0].findall(ns+"artifact") if item.get("name")==name]
+        if len(artifacts) != 1:
+            raise ValueError("Missing or ambiguous runtime artifact metadata: "+coordinate)
+        sums = artifacts[0].findall(ns+"sha256")
+        if (len(sums) != 1 or sums[0].get("value") != old["sha256"] or
+                len(sums[0]) != 0):
+            raise ValueError("Runtime artifact metadata differs: "+coordinate)
+        directory = cache/group/module/version
+        if directory.resolve(strict=True) != directory:
+            raise ValueError("Unexpected runtime cache coordinate link")
+        files = list(directory.glob("*/"+name))
+        if len(files) != 1 or not re.fullmatch(r"[0-9a-f]{40}",files[0].parent.name):
+            raise ValueError("Missing or ambiguous runtime cached JAR: "+coordinate)
+        relative = files[0].relative_to(cache).as_posix()
+        record = tool_file(cache,relative)
+        if record["bytes"] != old["bytes"] or record["sha256_observed"] != old["sha256"]:
+            raise ValueError("Runtime cached JAR differs: "+coordinate)
+        observed.append({"coordinate":coordinate,"name":name,"bytes":record["bytes"],
+                         "sha256":record["sha256_observed"],"metadata_matches":True})
+    return observed
+
 def check_backup_policy(project):
     main = project/"app/src/main"
     app = ET.parse(main/"AndroidManifest.xml").getroot().find("application")
@@ -431,6 +494,13 @@ def main():
         check_packaged_manifest(sdk,apk,badging,"com.decopa.filerion.connecttest",candidate_permissions)
         connect_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
+        runtime_inputs = check_runtime_inputs(proj,work/"gradle-home",graph)
+        print("FOUNDATION_RUNTIME_INPUTS "+json.dumps({
+            "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+            "historical_run":graph["run_id"],"artifacts":runtime_inputs,
+            "scope":"selected cached JARs and generated metadata after both builds",
+            "complete_runtime_graph_verified":False,"publisher_trust_verified":False,
+            "license_clearance":False,"release":"not_run"}),flush=True)
         print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"signer_certificate_sha256":connect_signer,"same_signer_as_standard":connect_signer == standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
 if __name__=="__main__":
