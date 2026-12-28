@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `2b43951fbade6cdcfde6ba6d3707e916d347aaa2`, 741/741, 90 reports, zero failures/errors/skips, signed standard debug APK 4358549 bytes, zero permissions. [Build](docs/quality/SAF-METADATA-BUILD-52333969053.json) and [method index](docs/quality/JUNIT-METHODS-52333969053.json); no retained APK. Shared SAF metadata predicate/build/lint passed; actual provider cursor, permission/profile, stable-version and external viewer acceptance not_run. New draft and rename editor input admission: atomic oversize rejection preserves previous text, sticky visible acknowledgement required before checking/export/replacement or rename preview; pending replacement/undo cleared on rejection. One focused host regression authored, 742 expected, exact CI required. Actual Android InputFilter/IME behavior not_run.
+
+455 proposed product IDs remain not_run; 201 direct partial host candidates, 206 with explicit method subsets, 161 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe bounded editor input CI and prioritize remaining local features; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — 741 verified
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `2b43951fbade6cdcfde6ba6d3707e916d347aaa2`, 741/741, 90 reports, zero failures/errors/skips, signed standard debug APK 4358549 bytes, zero permissions. [Build](docs/quality/SAF-METADATA-BUILD-52333969053.json) and [method index](docs/quality/JUNIT-METHODS-52333969053.json); no retained APK. Shared SAF metadata predicate/build/lint passed; actual provider cursor, permission/profile, stable-version and external viewer acceptance not_run. No newer application change or pending Android run observed.
 
 455 proposed product IDs remain not_run; 201 direct partial host candidates, 206 with explicit method subsets, 161 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize bounded local user-facing gaps and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — shared metadata pending
 
@@ -1141,3 +1147,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52333969053/job161859918606 passed 741/741, 90 reports and unique method identities. TST-085 predicate and TST-375 narrow scope/admission assertions linked; 161 unmatched. Reused existing test evidence without new host run. Actual provider/OS/profile/Vault/external retention acceptance remains open. Planning 52334941339 passed. No new indexed central instruction observed. WP-11 in progress.
+
+
+11-F 2026-12-28. Indexed HEAD/directives reviewed; no newer central management instruction observed. Planning 52335986334 passed, 741 baseline exact. TST-385/386/292: remaining Android LengthFilter uses in draft text, export filename, literal find/replace and batch rename silently truncated oversized paste. Shared BoundedEdit atomically rejects entire replacement, retains prior selection, latches visible warning until explicit acknowledgement, clears stale replacement/undo/rename review. No new permission/dependency, original mutation or rename execution. One targeted host test for exact limit, supplementary character selected range, overlarge insert, sticky rejection and acknowledgement. 742 expected. Actual IME behavior remains device acceptance; all product statuses unchanged. WP-11 in progress.

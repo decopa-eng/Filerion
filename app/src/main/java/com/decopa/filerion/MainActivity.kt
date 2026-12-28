@@ -104,6 +104,7 @@ import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
+import com.decopa.filerion.core.BoundedEdit
 import com.decopa.filerion.core.DraftReplaceSession
 import com.decopa.filerion.core.DraftExport
 import com.decopa.filerion.storage.SafDraftReader
@@ -1045,13 +1046,39 @@ class MainActivity : Activity() {
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                 android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            filters = arrayOf(InputFilter.LengthFilter(BatchRenamePolicy.MAX_TERM))
+
         }
+        val findGuard = BoundedEdit(BatchRenamePolicy.MAX_TERM)
+        val replaceGuard = BoundedEdit(BatchRenamePolicy.MAX_TERM)
+        fun rejectedInput() = findGuard.rejected || replaceGuard.rejected
         val find = field(R.string.rename_find)
         val replacement = field(R.string.rename_replacement)
         val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         val rows = ArrayAdapter<String>(this,android.R.layout.simple_list_item_1)
         val preview = Button(this).apply { setText(R.string.rename_generate) }
+        val rejectedNotice = TextView(this).apply {
+            setText(R.string.input_rejected_notice)
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            visibility = View.GONE
+        }
+        val acknowledge = Button(this).apply {
+            setText(R.string.input_rejected_acknowledge)
+            visibility = View.GONE
+        }
+        fun bind(field: EditText, guard: BoundedEdit) {
+            field.filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                guard.filter(end-start,dest,dstart,dend)?.also {
+                    rows.clear()
+                    preview.isEnabled = false
+                    rejectedNotice.visibility = View.VISIBLE
+                    acknowledge.visibility = View.VISIBLE
+                }
+            })
+        }
+        bind(find,findGuard)
+        bind(replacement,replaceGuard)
+        content.addView(rejectedNotice)
+        content.addView(acknowledge)
         content.addView(find)
         content.addView(replacement)
         content.addView(preview)
@@ -1079,7 +1106,19 @@ class MainActivity : Activity() {
             replacement.text?.clear()
             if (propertiesDialog === dialog) propertiesDialog = null
         }
+        acknowledge.setOnClickListener {
+            if (!active || loading || pickerOpen || exportSession.busy ||
+                result !== snapshot || tabs.active?.id != tabId || propertiesDialog !== dialog ||
+                !dialog.isShowing || !rejectedInput()) return@setOnClickListener
+            findGuard.acknowledge()
+            replaceGuard.acknowledge()
+            rejectedNotice.visibility = View.GONE
+            acknowledge.visibility = View.GONE
+            preview.isEnabled = true
+            status.setText(R.string.rename_preview_pending)
+        }
         preview.setOnClickListener {
+            if (rejectedInput()) return@setOnClickListener
             rows.clear()
             if (!active || loading || pickerOpen || exportSession.busy ||
                 result !== snapshot || tabs.active?.id != tabId || propertiesDialog !== dialog ||
@@ -1802,6 +1841,12 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(8), dp(12), dp(8))
         }
         content.addView(TextView(this).apply { text = getString(R.string.draft_notice) })
+        val editGuard = BoundedEdit(TextDraftPolicy.MAX_CHARS)
+        val nameGuard = BoundedEdit(255)
+        val findGuard = BoundedEdit(DraftReplaceSession.MAX_TERM)
+        val replaceGuard = BoundedEdit(DraftReplaceSession.MAX_TERM)
+        val guards = listOf(editGuard,nameGuard,findGuard,replaceGuard)
+        fun rejectedInput() = guards.any { it.rejected }
         val editor = EditText(this).apply {
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                 android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
@@ -1811,7 +1856,6 @@ class MainActivity : Activity() {
             isSaveEnabled = false
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-            filters = arrayOf(InputFilter.LengthFilter(TextDraftPolicy.MAX_CHARS))
             setText(edited)
             contentDescription = getString(R.string.draft_open)
         }
@@ -1828,7 +1872,7 @@ class MainActivity : Activity() {
             isSaveEnabled = false
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
-            filters = arrayOf(InputFilter.LengthFilter(255))
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
             setText(filename)
         }
         content.addView(name)
@@ -1843,7 +1887,7 @@ class MainActivity : Activity() {
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             inputType = android.text.InputType.TYPE_CLASS_TEXT or
                 android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            filters = arrayOf(InputFilter.LengthFilter(DraftReplaceSession.MAX_TERM))
+
         }
         val find = literalField(R.string.draft_find_literal)
         val replacement = literalField(R.string.draft_replace_literal)
@@ -1853,6 +1897,17 @@ class MainActivity : Activity() {
         val previewButton = Button(this).apply { setText(R.string.draft_replace_preview) }
         val applyButton = Button(this).apply { setText(R.string.draft_replace_apply); isEnabled = false }
         val undoButton = Button(this).apply { setText(R.string.draft_replace_undo); isEnabled = false }
+        val rejectedNotice = TextView(this).apply {
+            setText(R.string.input_rejected_notice)
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            visibility = View.GONE
+        }
+        val acknowledge = Button(this).apply {
+            setText(R.string.input_rejected_acknowledge)
+            visibility = View.GONE
+        }
+        content.addView(rejectedNotice, 0)
+        content.addView(acknowledge, 1)
         content.addView(find)
         content.addView(replacement)
         content.addView(previewButton)
@@ -1860,9 +1915,26 @@ class MainActivity : Activity() {
         content.addView(applyButton)
         content.addView(undoButton)
         fun updateReplacementControls() {
-            applyButton.isEnabled = replacementSession.canApply
-            undoButton.isEnabled = replacementSession.canUndo
+            applyButton.isEnabled = !rejectedInput() && replacementSession.canApply
+            undoButton.isEnabled = !rejectedInput() && replacementSession.canUndo
+            previewButton.isEnabled = !rejectedInput()
         }
+        fun showRejectedInput() {
+            replacementSession.edited()
+            reviewStatus.text = ""
+            rejectedNotice.visibility = View.VISIBLE
+            acknowledge.visibility = View.VISIBLE
+            updateReplacementControls()
+        }
+        fun bind(field: EditText, guard: BoundedEdit) {
+            field.filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                guard.filter(end-start,dest,dstart,dend)?.also { showRejectedInput() }
+            })
+        }
+        bind(editor,editGuard)
+        bind(name,nameGuard)
+        bind(find,findGuard)
+        bind(replacement,replaceGuard)
         val termWatcher = object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -1905,8 +1977,16 @@ class MainActivity : Activity() {
         dialog.show()
         fun currentDraft() = active && !loading && !pickerOpen && !exportSession.busy &&
             tabs.active?.id == tabId && result === snapshot && propertiesDialog === dialog && dialog.isShowing
+        acknowledge.setOnClickListener {
+            if (!currentDraft() || !rejectedInput()) return@setOnClickListener
+            guards.forEach { it.acknowledge() }
+            rejectedNotice.visibility = View.GONE
+            acknowledge.visibility = View.GONE
+            status.setText(R.string.draft_unchecked)
+            updateReplacementControls()
+        }
         previewButton.setOnClickListener {
-            if (!currentDraft()) return@setOnClickListener
+            if (!currentDraft() || rejectedInput()) return@setOnClickListener
             try {
                 val review = replacementSession.preview(editor.text.toString(),
                     find.text.toString(),replacement.text.toString())
@@ -1924,7 +2004,7 @@ class MainActivity : Activity() {
             updateReplacementControls()
         }
         applyButton.setOnClickListener {
-            if (!currentDraft()) return@setOnClickListener
+            if (!currentDraft() || rejectedInput()) return@setOnClickListener
             val next = replacementSession.apply(editor.text.toString())
             if (next != null) {
                 setReplacementText(next)
@@ -1933,7 +2013,7 @@ class MainActivity : Activity() {
             updateReplacementControls()
         }
         undoButton.setOnClickListener {
-            if (!currentDraft()) return@setOnClickListener
+            if (!currentDraft() || rejectedInput()) return@setOnClickListener
             val previous = replacementSession.undo(editor.text.toString())
             if (previous != null) {
                 setReplacementText(previous)
@@ -1942,9 +2022,7 @@ class MainActivity : Activity() {
             updateReplacementControls()
         }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            if (!active || loading || pickerOpen || exportSession.busy ||
-                tabs.active?.id != tabId || result !== snapshot || propertiesDialog !== dialog)
-                return@setOnClickListener
+            if (!currentDraft() || rejectedInput()) return@setOnClickListener
             val filename = name.text.toString()
             if (!DraftExport.validName(filename, entry.displayName)) {
                 status.text = getString(R.string.draft_bad_name)
@@ -1962,6 +2040,7 @@ class MainActivity : Activity() {
             }
         }
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (!currentDraft() || rejectedInput()) return@setOnClickListener
             try {
                 val stats = draft.check(editor.text.toString())
                 status.text = getString(if (stats.changed) R.string.draft_changed else R.string.draft_unchanged,

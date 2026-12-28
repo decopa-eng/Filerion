@@ -159,6 +159,8 @@
     <string name="draft_unavailable">Taslak açılamadı. Desteklenen MIME türünde, sınırlar içinde, güvenli karakterlerden oluşan eksiksiz UTF-8 metin gerekli.</string>
     <string name="draft_check">Taslağı denetle</string>
     <string name="draft_discard">At ve kapat</string>
+    <string name="input_rejected_notice">Giriş sınırı aşıyor. Önceki metin korundu, kısaltılmadı. Devam etmeden önce alanları inceleyip onaylayın.</string>
+    <string name="input_rejected_acknowledge">Reddedilen girişi onayla</string>
     <string name="draft_unchecked">Taslak denetlenmedi.</string>
     <string name="draft_changed">Değişti · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>
     <string name="draft_unchanged">Değişmedi · %1$d UTF-16 birimi · %2$d UTF-8 bayt · %3$d satır. Kaydedilmedi.</string>

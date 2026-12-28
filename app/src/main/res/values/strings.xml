@@ -159,6 +159,8 @@
     <string name="draft_unavailable">Draft unavailable. Complete, bounded UTF-8 text with supported MIME and safe characters is required.</string>
     <string name="draft_check">Check draft</string>
     <string name="draft_discard">Discard and close</string>
+    <string name="input_rejected_notice">Input exceeds the limit. The previous text was kept, not shortened. Review the fields and acknowledge before continuing.</string>
+    <string name="input_rejected_acknowledge">Acknowledge rejected input</string>
     <string name="draft_unchecked">Draft not checked.</string>
     <string name="draft_changed">Changed · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
     <string name="draft_unchanged">Unchanged · %1$d UTF-16 units · %2$d UTF-8 bytes · %3$d lines. Not saved.</string>
