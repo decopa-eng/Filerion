@@ -4,11 +4,19 @@
 
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `4be100da65c25a1638d5368d1ceb81624d51d02d`, 718/718, 85 reports, no failures/errors/skips, signed standard debug APK 4281648 bytes, zero permissions. [Build](docs/quality/DUPLICATE-DENIAL-BUILD-52306109010.json) and [method index](docs/quality/JUNIT-METHODS-52306109010.json); no retained APK. Duplicate denial abort and buffer wipe verified by actual host regression.
 
-Current application source `0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e` adds preview/external/duplicate active/passive listing invalidation; exact Foundation 52306732946 (in_progress/none) at observation, 718 expected, planning passed. No extra Android build in this evidence review.
+Current application changes: 0228b0d preview/external/duplicate view invalidation (Foundation 52306732946 pending at observation). New plain-text preview optimization removes per-character temporary strings and the full decoded intermediate string; wipes owned byte/char buffers on all exits, retains strict decoding, BOM, control checks and surrogate boundaries. One targeted regression added, 719 expected. New exact CI required.
 
 455 proposed product IDs remain not_run; 204 partial host candidates, 101 with explicit method subsets, 159 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe exact current CI and prioritize software gaps, physical qualification last.
 
 ## Historical records (not current blockers)
+
+### Superseded snapshot — 718 duplicate verified
+
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `4be100da65c25a1638d5368d1ceb81624d51d02d`, 718/718, 85 reports, no failures/errors/skips, signed standard debug APK 4281648 bytes, zero permissions. [Build](docs/quality/DUPLICATE-DENIAL-BUILD-52306109010.json) and [method index](docs/quality/JUNIT-METHODS-52306109010.json); no retained APK. Duplicate denial abort and buffer wipe verified by actual host regression.
+
+Current application source `0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e` adds preview/external/duplicate active/passive listing invalidation; exact Foundation 52306732946 (in_progress/none) at observation, 718 expected, planning passed. No extra Android build in this evidence review.
+
+455 proposed product IDs remain not_run; 204 partial host candidates, 101 with explicit method subsets, 159 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe exact current CI and prioritize software gaps, physical qualification last.
 
 ### Superseded snapshot — 717 verified
 
@@ -849,3 +857,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52306109010/job161765410048 passed 718/718 with 85 reports and 718 unique method outcomes; exact duplicate denied-scope regression observed passed. Rebound 8 existing duplicate evidence rows and added explicit TST-092 subset. Updated index, qualification and handoff. Planning 52307259684 passed; descendant Foundation 52306732946 in_progress/none. No new application changes, repeat Android build or product status promotion.
+
+
+11-F 2026-12-28. Planning 52307794004 on 0283b87 passed. Plain-text preview source review: remove per-character String allocation by shared DisplayLabel.safeChar, avoid full decoded String copy using indexed CharBuffer, retain whole-prefix invalid-control validation and BOM/surrogate semantics. Wipe owned read byte array and decoded char array in finally on success/failure/cancellation; returned immutable display text is not securely erased. One necessary regression checks output and borrowed read buffer on successful, rejected and cancelled paths; expected 719. No new permission, dependency, cache or write. Prior 718 UI-denial CI 52306732946 in progress at observation. WP-11 in progress, WP-12 pending.

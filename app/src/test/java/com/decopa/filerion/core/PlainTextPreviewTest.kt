@@ -94,4 +94,30 @@ class PlainTextPreviewTest {
         }
         expectIo { PlainTextPreview.read({ stream }) }
     }
+
+    @Test fun decodedPrefixKeepsSanitizationAndClearsBorrowedBytesOnEveryExit() {
+        fun inspect(text: String, cancel: Boolean = false): TextPreview? {
+            var captured: ByteArray? = null
+            var closed = false
+            val stream = object : ByteArrayInputStream(text.toByteArray()) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    captured = b
+                    return super.read(b, off, len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            try {
+                return PlainTextPreview.read({ stream }, { cancel && closed })
+            } catch (_: IOException) {
+                return null
+            } finally {
+                assertTrue(closed)
+                assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+            }
+        }
+        assertEquals(TextPreview("A\nB\r\t\uFFFD😀", false),
+            inspect("\uFEFFA\nB\r\t\u202E😀"))
+        assertNull(inspect("a".repeat(PlainTextPreview.MAX_CHARS) + "\u0000"))
+        assertNull(inspect("sensitive", cancel = true))
+    }
 }

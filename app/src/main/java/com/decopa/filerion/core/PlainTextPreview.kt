@@ -23,46 +23,53 @@ object PlainTextPreview {
         }
         check()
         val buffer = ByteArray(MAX_BYTES + 1)
-        var count = 0
-        open().use { input ->
-            while (count < buffer.size) {
-                check()
-                val remaining = buffer.size - count
-                val n = input.read(buffer, count, remaining)
-                check()
-                if (n == -1) break
-                if (n <= 0 || n > remaining) throw IOException("Invalid stream progress")
-                count += n
+        try {
+            var count = 0
+            open().use { input ->
+                while (count < buffer.size) {
+                    check()
+                    val remaining = buffer.size - count
+                    val n = input.read(buffer, count, remaining)
+                    check()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) throw IOException("Invalid stream progress")
+                    count += n
+                }
             }
-        }
-        check()
-        val truncated = count > MAX_BYTES
-        val input = ByteBuffer.wrap(buffer, 0, minOf(count, MAX_BYTES))
-        val chars = CharBuffer.allocate(minOf(count, MAX_BYTES))
-        val decoder = Charsets.UTF_8.newDecoder()
-            .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
-        val decoded = decoder.decode(input, chars, !truncated)
-        if (decoded.isError) decoded.throwException()
-        if (decoded.isOverflow) throw IOException("Unexpected decode overflow")
-        if (!truncated) {
-            val flushed = decoder.flush(chars)
-            if (flushed.isError) flushed.throwException()
-            if (flushed.isOverflow) throw IOException("Unexpected decode overflow")
-        }
-        chars.flip()
-        val raw = chars.toString().removePrefix("\uFEFF")
-        if (raw.any { it.isISOControl() && it != '\n' && it != '\r' && it != '\t' }) {
-            throw IOException("Non-text control character")
-        }
-        var end = minOf(raw.length, MAX_CHARS)
-        if (end < raw.length && end > 0 && raw[end - 1].isHighSurrogate()) end--
-        val safe = buildString(end) {
-            for (i in 0 until end) {
-                val ch = raw[i]
-                append(if (ch == '\n' || ch == '\r' || ch == '\t') ch else DisplayLabel.safe(ch.toString()))
-            }
-        }
-        check()
-        return TextPreview(safe, truncated || end < raw.length)
+            check()
+            val truncated = count > MAX_BYTES
+            val input = ByteBuffer.wrap(buffer, 0, minOf(count, MAX_BYTES))
+            val chars = CharBuffer.allocate(minOf(count, MAX_BYTES))
+            try {
+                val decoder = Charsets.UTF_8.newDecoder()
+                    .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+                val decoded = decoder.decode(input, chars, !truncated)
+                if (decoded.isError) decoded.throwException()
+                if (decoded.isOverflow) throw IOException("Unexpected decode overflow")
+                if (!truncated) {
+                    val flushed = decoder.flush(chars)
+                    if (flushed.isError) flushed.throwException()
+                    if (flushed.isOverflow) throw IOException("Unexpected decode overflow")
+                }
+                chars.flip()
+                val start = if (chars.limit() > 0 && chars.get(0) == '\uFEFF') 1 else 0
+                // Check the entire decoded prefix, including characters outside the display cap.
+                for (i in start until chars.limit()) {
+                    val ch = chars.get(i)
+                    if (ch.isISOControl() && ch != '\n' && ch != '\r' && ch != '\t')
+                        throw IOException("Non-text control character")
+                }
+                var end = minOf(chars.limit(), start + MAX_CHARS)
+                if (end < chars.limit() && end > start && chars.get(end - 1).isHighSurrogate()) end--
+                val safe = buildString(end - start) {
+                    for (i in start until end) {
+                        val ch = chars.get(i)
+                        append(if (ch == '\n' || ch == '\r' || ch == '\t') ch else DisplayLabel.safeChar(ch))
+                    }
+                }
+                check()
+                return TextPreview(safe, truncated || end < chars.limit())
+            } finally { chars.array().fill('\u0000') }
+        } finally { buffer.fill(0) }
     }
 }

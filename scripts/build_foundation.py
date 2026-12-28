@@ -15,7 +15,7 @@ from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
-EXPECTED_UNIT_TESTS = 718
+EXPECTED_UNIT_TESTS = 719
 
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
