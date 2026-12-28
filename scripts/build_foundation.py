@@ -128,6 +128,10 @@ def embedded_notice_inventory(stream, count, sha256, expected):
     # and size match. No extraction, raw text, or archive paths are emitted.
     if count != expected["bytes"] or sha256 != expected["sha256"]:
         raise ValueError("Runtime cached JAR differs: "+expected["coordinate"])
+    return notice_inventory(stream)
+
+def notice_inventory(stream):
+    # Bounded conventional names only; never extract or print notice text.
     stream.seek(0)
     pattern = re.compile(
         r"(?:META-INF/(?:licenses?/)?|)(?:LICENSE|NOTICE|COPYING|COPYRIGHT)"
@@ -159,6 +163,33 @@ def embedded_notice_inventory(stream, count, sha256, expected):
     return {"entries":sorted(records,key=lambda item:item["entry"]),
             "status":"observed_entries" if records else "no_matching_entry",
             "scope":"embedded conventional license/notice filenames only"}
+
+def observe_apk_notices(apk):
+    # Reuse the actual APK fingerprint read; bind notice inspection to the
+    # same file descriptor and check the path identity before returning.
+    record = tool_file(apk.parent.resolve(strict=True),apk.name,
+                       lambda stream,count,sha: notice_inventory(stream))
+    return {"apk_sha256":record["sha256_observed"],"apk_bytes":record["bytes"],
+            "embedded_notice_inventory":record["inspection"]}
+
+def compare_packaged_notices(runtime_inputs, apk_observation):
+    packaged = apk_observation["embedded_notice_inventory"]["entries"]
+    matches = []
+    for artifact in runtime_inputs:
+        inventory = artifact["embedded_notice_inventory"]
+        for entry in inventory["entries"]:
+            same_bytes = [item["entry"] for item in packaged
+                          if item["bytes"] == entry["bytes"] and
+                          item["sha256"] == entry["sha256"]]
+            matches.append({"coordinate":artifact["coordinate"],"source_entry":entry["entry"],
+                            "source_sha256":entry["sha256"],
+                            "matching_packaged_entries":sorted(same_bytes)})
+    return {"apk_sha256":apk_observation["apk_sha256"],
+            "apk_bytes":apk_observation["apk_bytes"],
+            "embedded_notice_inventory":apk_observation["embedded_notice_inventory"],
+            "source_entry_comparison":matches,
+            "scope":"exact matching bytes under conventional notice filenames only",
+            "license_clearance":False}
 
 def check_runtime_inputs(project, gradle_home, graph):
     historical = graph["runtime_graph"]["artifacts"]
@@ -508,7 +539,8 @@ def main():
         check_packaged_manifest(sdk,apk,badging,"com.decopa.filerion",[])
         standard_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
-        print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"signer_certificate_sha256":standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+        standard_notice = observe_apk_notices(apk)
+        print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":standard_notice["apk_sha256"],"apk_bytes":standard_notice["apk_bytes"],"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"signer_certificate_sha256":standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
         # Separate non-release, non-installing candidate; normal APK remains permission-free.
         manifest=proj/"app/src/main/AndroidManifest.xml"
@@ -545,7 +577,13 @@ def main():
             "scope":"selected cached JARs and generated metadata after both builds",
             "complete_runtime_graph_verified":False,"publisher_trust_verified":False,
             "license_clearance":False,"release":"not_run"}),flush=True)
-        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"signer_certificate_sha256":connect_signer,"same_signer_as_standard":connect_signer == standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
+        connect_notice = observe_apk_notices(apk)
+        print("FOUNDATION_PACKAGED_NOTICE_COMPARISON "+json.dumps({
+            "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+            "standard":compare_packaged_notices(runtime_inputs,standard_notice),
+            "connect":compare_packaged_notices(runtime_inputs,connect_notice),
+            "license_clearance":False,"release":"not_run"}),flush=True)
+        print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":connect_notice["apk_sha256"],"apk_bytes":connect_notice["apk_bytes"],"lint":"passed","debug_signature_verified":True,"signer_certificate_sha256":connect_signer,"same_signer_as_standard":connect_signer == standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
 if __name__=="__main__":
     main()

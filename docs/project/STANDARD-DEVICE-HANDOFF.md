@@ -140,3 +140,5 @@ WP11-C/D candidate: reject packaged application networkSecurityConfig override i
 TST-382 candidate: scoped synthetic CSV with Turkish UTF-8, quoted commas/doubled quotes, empty cells and literal formulas. Malformed or over-limit input has no partial table. No conversion, Office/PDF/JSON or formula capability claim. Actual device not_run.
 
 TST-382 follow-up candidate: select comma or semicolon explicitly for UTF-8 CSV; verify decimal comma, quoted separators and selected dialect label, no automatic fallback. Actual device not_run.
+
+WP11-C candidate: compare conventional notice entry hashes in both ephemeral APKs with the selected JAR inventory; empty match is an observation, not a distribution clearance or definitive absence of all notice material. No APK retained.
