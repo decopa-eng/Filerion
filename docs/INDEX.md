@@ -563,3 +563,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Backup candidate retrieval failure](quality/VAULT-BACKUP-INTEGRATION-52225351918-FAILURE.json)
 - [Successful Tink portable backup integration](quality/VAULT-BACKUP-INTEGRATION-52225351918.json)
 - [Exact Vault license and embedded dependency leads](quality/VAULT-NOTICE-LEADS.json)
+- [Vault restore Foundation evidence](quality/VAULT-BUILD-52225040493.json)
+- [Vault backup regression evidence](quality/VAULT-BACKUP-INTEGRATION-52225791330.json)
+- [Vault exact notice inventory](quality/VAULT-NOTICE-52226280316.json)

@@ -45,7 +45,13 @@
     "header_sha256": "126a1126efb3c2ec7abe38fbb520ca6459525ac353bf0b259d78d759cc75b58e",
     "attribution_lead": "docs/research/notices/vault/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt",
     "legalcode": "https://creativecommons.org/licenses/by/2.5/legalcode",
-    "resolution": "additional attribution/license obligations; exact class inclusion and alternative runtime exclusion not yet established"
+    "resolution": "additional attribution/license obligations; exact class inclusion and alternative runtime exclusion not yet established",
+    "members": [
+      "javax/annotation/concurrent/GuardedBy.java",
+      "javax/annotation/concurrent/Immutable.java",
+      "javax/annotation/concurrent/NotThreadSafe.java",
+      "javax/annotation/concurrent/ThreadSafe.java"
+    ]
   },
   "embedded_dependency": {
     "upstream_commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
@@ -59,7 +65,9 @@
     "pinned_version": "33.6",
     "maven_version": "4.33.6",
     "license": "BSD-3-Clause",
-    "binary_membership_pending": true
+    "binary_membership_pending": false,
+    "observed_shaded_class_count": 539,
+    "inventory_evidence": "docs/quality/VAULT-NOTICE-52226280316.json"
   },
   "androidx_release": "https://developer.android.com/jetpack/androidx/releases/annotation#1.8.2",
   "androidx_exact_source_archive_verified": true,
@@ -67,5 +75,6 @@
   "jsr305_exact_upstream_tag_verified": false,
   "publisher_trust_verified": false,
   "license_clearance": false,
-  "dependency_adoption": false
+  "dependency_adoption": false,
+  "inventory_evidence": "docs/quality/VAULT-NOTICE-52226280316.json"
 }
