@@ -25,6 +25,14 @@ class AutomationPreviewTest {
         val other=AutomationPreview.evaluate(copies,rows) as AutomationPreview.Result.Review
         assertEquals(1L,other.totalBytes)
         assertEquals("file-2",other.matches.single().label)
+        val longName = "a".repeat(AutomationPreview.MAX_LABEL_CHARS-2)+"\uD83D\uDE00"+"b".repeat(4096-AutomationPreview.MAX_LABEL_CHARS)
+        val bounded = AutomationPreview.evaluate(empty,listing(file("6",0).copy(displayName=longName)))
+            as AutomationPreview.Result.Review
+        val label = bounded.matches.single().label
+        assertTrue(label.length <= AutomationPreview.MAX_LABEL_CHARS)
+        assertFalse(label.any { Character.isSurrogate(it) } &&
+            label.endsWith("\uD83D…"))
+        assertTrue(label.endsWith("…"))
     }
 
     @Test fun incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview() {

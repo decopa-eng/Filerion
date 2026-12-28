@@ -628,9 +628,11 @@ class MainActivity : Activity() {
         val labels = arrayOf(getString(R.string.automation_empty),getString(R.string.automation_medium))
         val rules = listOf(AutomationPreview.Rule(1,0,0),
             AutomationPreview.Rule(1,1024L*1024,ExportPolicy.MAX_BYTES))
-        val chooser = AlertDialog.Builder(this).setTitle(R.string.automation_title)
+        lateinit var chooser: AlertDialog
+        chooser = AlertDialog.Builder(this).setTitle(R.string.automation_title)
             .setItems(labels) { _, which ->
-                if (!current() || which !in rules.indices) return@setItems
+                if (propertiesDialog !== chooser || !chooser.isShowing ||
+                    !current() || which !in rules.indices) return@setItems
                 val review = AutomationPreview.evaluate(rules[which],snapshot)
                 val body = when (review) {
                     is AutomationPreview.Result.Blocked -> getString(when (review.reason) {
@@ -649,7 +651,7 @@ class MainActivity : Activity() {
                         }
                     }
                 }
-                if (!current()) return@setItems
+                if (propertiesDialog !== chooser || !chooser.isShowing || !current()) return@setItems
                 val dialog = AlertDialog.Builder(this).setTitle(labels[which])
                     .setMessage(getString(R.string.automation_notice)+"\n\n"+body)
                     .setPositiveButton(android.R.string.ok,null).create()

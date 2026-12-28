@@ -328,7 +328,7 @@
     <string name="automation_title">Rule preview (dry run)</string>
     <string name="automation_empty">Review empty files</string>
     <string name="automation_medium">Review files from 1 to 32 MiB</string>
-    <string name="automation_notice">Metadata review of this folder only. No file was read, changed, copied or deleted. No scheduled or background operation. Names and sizes are provider observations, not stable versions.</string>
+    <string name="automation_notice">Metadata review of this folder only. No file was read, changed, copied or deleted. No scheduled or background operation. Names and sizes are provider observations, not stable versions. Long display names may be shortened; rows are not file locators.</string>
     <string name="automation_summary">Matches: %1$d; reported total: %2$s; uncertain entries excluded: %3$d</string>
     <string name="automation_row">%1$s — %2$s</string>
     <string name="automation_incomplete">Folder listing is incomplete. No rule result.</string>

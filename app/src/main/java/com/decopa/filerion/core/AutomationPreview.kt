@@ -6,6 +6,7 @@ import java.util.Collections
  * executable action, file locator, mutation authority or persisted rule. */
 internal object AutomationPreview {
     const val MAX_MATCHES = 32
+    const val MAX_LABEL_CHARS = 160
     const val MAX_TOTAL_BYTES = 128L * 1024 * 1024
     data class Rule(val version: Int, val minBytes: Long, val maxBytes: Long) {
         init {
@@ -21,6 +22,14 @@ internal object AutomationPreview {
                                           val uncertain: Int) : Result {
             val matches: List<Match> = Collections.unmodifiableList(ArrayList(matches))
         }
+    }
+
+    private fun boundedLabel(name: String): String {
+        val safe = DisplayLabel.safe(name)
+        if (safe.length <= MAX_LABEL_CHARS) return safe
+        var end = MAX_LABEL_CHARS - 1
+        if (Character.isHighSurrogate(safe[end-1])) end--
+        return safe.substring(0,end)+"…"
     }
 
     fun evaluate(rule: Rule, listing: DirectoryResult.Entries): Result {
@@ -43,7 +52,7 @@ internal object AutomationPreview {
             if (matches.size >= MAX_MATCHES || size > MAX_TOTAL_BYTES-total)
                 return Result.Blocked(Block.QUOTA)
             total += size
-            matches.add(Match(DisplayLabel.safe(entry.displayName),size))
+            matches.add(Match(boundedLabel(entry.displayName),size))
         }
         return Result.Review(matches,total,uncertain)
     }

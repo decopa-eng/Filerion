@@ -621,3 +621,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [HEX inspector Foundation evidence](quality/EXPERT-BUILD-52263995126.json)
 - [SQLite header inspector Foundation evidence](quality/EXPERT-BUILD-52264887739.json)
 - [APK archive inspector Foundation evidence](quality/EXPERT-BUILD-52265864513.json)
+- [Git HEAD inspector Foundation evidence](quality/EXPERT-BUILD-52266715969.json)
