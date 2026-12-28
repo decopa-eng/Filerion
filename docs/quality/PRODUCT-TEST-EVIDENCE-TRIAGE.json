@@ -1094,7 +1094,9 @@
       "host_evidence_groups": [
         "zip"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -1749,7 +1751,9 @@
       "host_evidence_groups": [
         "image_preview"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -1856,7 +1860,9 @@
         "draft",
         "plain_text"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -1875,7 +1881,9 @@
         "draft",
         "draft_export"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -5268,7 +5276,9 @@
         "visible_range",
         "metadata_selection"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D2"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -5305,7 +5315,9 @@
         "search",
         "metadata_selection"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D2"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
       "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
     },
@@ -7533,7 +7545,9 @@
         "draft",
         "draft_export"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
       "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },

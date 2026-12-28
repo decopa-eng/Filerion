@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest handoff review (2026-12-28):** device plan refreshed to verified 917ba88 (704/704) and new selection behavior; 5b37d53 Foundation 52301350804 in progress, planning 52301350845 passed. No new app source, Android rerun, APK retention or device action. All 455 product statuses unchanged.
+
 **Latest verified build (2026-12-28):** 917ba88, 704/704, 83 reports, signed zero-permission standard APK 4228512 bytes; [evidence](docs/quality/METADATA-SELECTION-BUILD-52299183965.json). New scoped literal draft search/replacement preview, apply and one-step undo plus method-level evidence capture authored, 708 expected; CI pending. No device/release/product pass.
 
 **Latest safety/range evidence review (2026-12-28):** 455-ID triage: 187 direct partial host, 50 full-scope gated, 177 unmatched. Default historical 696/696, separate 700/700 range evidence; current 704-test CI pending. All product statuses unchanged.
@@ -770,3 +772,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52299183965/job161742975812 passed 704/704 on 917ba88, zero failures/errors/skips, standard and isolated Connect assemble/lint/signature, no retained APK/XML. TST-255/257 metadata selection direct partial source group added. TST-386 bounded literal draft search/replace preview and explicit apply/one-step undo implemented, exact buffer and terms invalidated on changes; no regex/formatter/external write, original remains unchanged. Four targeted JUnit methods authored, expected 708. Foundation method evidence collector checks deterministic class/method/status and aggregate parity, emits bounded chunks without stdout, paths or APK. Local three synthetic collector tests passed; actual integration pending. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Reviewed exact draft replacement and collector source while 708-test build 52301350804/job161748759093 still in progress. No new concrete core regression identified. Corrected stale device handoff baseline and expanded D2 range/metadata selection and D3 bounded preview/draft export scenario references. Draft replacement scenario conditional on exact successful CI. No additional build, no APK delivery or physical test; no product status promotion. WP-11 in progress, WP-12 pending.
