@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest verified range-selection build (2026-12-28):** [Foundation 52298583198](docs/quality/RANGE-SELECTION-BUILD-52298583198.json) exact source 9e89060 passed 700/700, 83 reports, lint and signed zero-permission standard APK (4221348 bytes). Current source 917ba88 704-test CI still in progress at observation. No device/release or product-test promotion. Historical 455-ID crosswalk remains pinned to b3334b2.
+
 **Latest core evidence review (2026-12-28):** 455-ID historical b3334b2 triage: 169 direct partial host, 50 full-scope gated, 195 unmatched. Latest application source 917ba88; 704-test CI not yet observed. All product statuses unchanged; WP-11 in progress.
 
 **Latest application change (2026-12-28):** Explorer selection by same final ASCII extension or exact declared MIME (one visible selected file); hardened range anchor invalidation on changed visible subset. Four targeted new tests, 704 expected; actual CI pending. Prior 700-test range build 52298583198 still in progress at observation; prior verified 696 baseline remains historical. No device or release promotion.
@@ -755,3 +757,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52299183919 on 917ba88 passed; 700-test Foundation 52298583198 in_progress and 704-test Foundation 52299183965 pending at observation. Reviewed 14 more actual core JUnit classes on historical exact app b3334b2; mapped bounded read scope, state/checkpoint/budget, listing, destination admission, properties, external-view/image/text preview, folder trail, request epoch and staged copy evidence. Triage: 169 direct partial host, 50 full-scope gated, 195 unmatched; all 455 product IDs not_run. Existing 696 aggregate is historical, not latest app acceptance. No third Foundation run requested, no app source or permission change. Local checkout unavailable (GitHub DNS), no substitute test claim. Next observe actual selection CI results before changing test baseline; only add implementation/tests for concrete gaps. WP-11 in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Observed successful exact range-selection Foundation 52298583198/job161739479367: 700/700, 83 reports, zero failures/errors/skips, assemble/lint and both debug signatures verified, standard zero permissions, isolated Connect only INTERNET/ACCESS_LOCAL_NETWORK. Artifact listing empty. Planning 52299753956 on 81956f8 passed. Current 917ba88 Foundation 52299183965 in_progress; no redundant build. Evidence docs/quality/RANGE-SELECTION-BUILD-52298583198.json. WP-11 in progress, WP-12 pending.
