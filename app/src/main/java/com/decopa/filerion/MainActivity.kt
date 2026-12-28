@@ -2629,6 +2629,22 @@ class MainActivity : Activity() {
             primaryPanel.addView(list, LinearLayout.LayoutParams(-1, 0, 1f))
             updateVisible()
         }
+        // Reserve list space in both modes. With no loaded list, the entire
+        // controls/status area remains reachable on compact or enlarged-text screens.
+        fun attachPanels(panel: View?) {
+            val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            while (column.childCount > 0) {
+                val child = column.getChildAt(0)
+                column.removeViewAt(0)
+                header.addView(child)
+            }
+            column.addView(ScrollView(this).apply {
+                isFillViewport = false
+                addView(header, ViewGroup.LayoutParams(-1, -2))
+            }, LinearLayout.LayoutParams(-1, 0, if (panel == null) 1f else 2f))
+            if (panel != null) column.addView(panel, LinearLayout.LayoutParams(-1, 0, 3f))
+        }
+        val hasPrimaryList = listing is DirectoryResult.Entries && listing.entries.isNotEmpty()
         if (pair != null) {
             val peerId = tabs.active?.id?.let(pair::other)
             val peer = openTabs.firstOrNull { it.id == peerId }
@@ -2679,21 +2695,10 @@ class MainActivity : Activity() {
                 }
                 if (tabs.active?.id == pair.first) { addPanel(primaryPanel); addPanel(secondary) }
                 else { addPanel(secondary); addPanel(primaryPanel) }
-                // Bound the shared controls so compact and landscape windows retain list space.
-                val header = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-                while (column.childCount > 0) {
-                    val child = column.getChildAt(0)
-                    column.removeViewAt(0)
-                    header.addView(child)
-                }
-                column.addView(ScrollView(this).apply {
-                    isFillViewport = false
-                    addView(header, ViewGroup.LayoutParams(-1, -2))
-                }, LinearLayout.LayoutParams(-1, 0, 2f))
-                column.addView(panels, LinearLayout.LayoutParams(-1, 0, 3f))
-            } else column.addView(primaryPanel, LinearLayout.LayoutParams(-1, 0, 1f))
-        } else if (listing is DirectoryResult.Entries && listing.entries.isNotEmpty()) {
-            column.addView(primaryPanel, LinearLayout.LayoutParams(-1, 0, 1f))
+                attachPanels(panels)
+            } else attachPanels(primaryPanel.takeIf { hasPrimaryList })
+        } else {
+            attachPanels(primaryPanel.takeIf { hasPrimaryList })
         }
         setContentView(column)
         column.requestApplyInsets()
