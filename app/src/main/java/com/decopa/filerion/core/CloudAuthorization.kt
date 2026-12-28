@@ -30,9 +30,15 @@ internal class CloudAuthorization private constructor(
      * caller must not retain copies. JVM strings cannot be erased. */
     class Exchange internal constructor(val scope: UUID, val issuer: String,
                    val redirect: String, private var code: CharArray?,
-                   private var verifier: CharArray?) : AutoCloseable {
+                   private var verifier: CharArray?, private val nowNanos: () -> Long,
+                   private val started: Long) : AutoCloseable {
         @Synchronized
         fun <T> useOnce(action: (CharArray,CharArray) -> T): T {
+            val age = nowNanos() - started
+            if (age < 0 || age >= MAX_AGE_NANOS) {
+                close()
+                rejected()
+            }
             val c = code ?: rejected()
             val v = verifier ?: rejected()
             code = null
@@ -92,7 +98,7 @@ internal class CloudAuthorization private constructor(
             val code = fields["code"] ?: rejected()
             if (code.isBlank() || code.length > 4096) rejected()
             val owned = verifier ?: rejected()
-            val exchange = Exchange(scope,issuer,redirect,code.toCharArray(),owned)
+            val exchange = Exchange(scope,issuer,redirect,code.toCharArray(),owned,nowNanos,started)
             verifier = null
             return exchange
         } catch (_: Exception) { rejected() }

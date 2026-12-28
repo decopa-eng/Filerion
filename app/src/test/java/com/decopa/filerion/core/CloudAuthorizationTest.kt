@@ -77,6 +77,13 @@ class CloudAuthorizationTest {
         val request=expired.request()
         clock=300_000_000_000L
         denied { expired.accept(scope,callback(request.state)) }
+        clock=0L
+        val delayed=CloudAuthorization.start(scope,issuer,redirect){clock}
+        val pending=delayed.accept(scope,callback(delayed.request().state))
+        clock=300_000_000_000L
+        denied { pending.useOnce { _,_ -> fail("Expired handoff") } }
+        clock=0L
+        denied { pending.useOnce { _,_ -> fail("Expired handoff revived") } }
         val cancelled=CloudAuthorization.start(scope,issuer,redirect)
         val before=cancelled.request()
         cancelled.close()
