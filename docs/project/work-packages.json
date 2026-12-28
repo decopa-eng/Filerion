@@ -1,5 +1,5 @@
 {
-  "revision": 12,
+  "revision": 13,
   "packages": [
     {
       "id": "WP-00",
@@ -100,12 +100,16 @@
       "id": "WP-07",
       "title": "Connect",
       "exit": "Network adapters and discovery, transfer/server, authentication, interoperability",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-04",
         "WP-05"
       ],
-      "start_record": "docs/project/CONNECT-EXECUTION.md"
+      "start_record": "docs/project/CONNECT-EXECUTION.md",
+      "accepted_commit": "bd3b1b675b29efcd5dd1eba7e1b1c228854e2c20",
+      "acceptance_record": "docs/project/WP07-SOFTWARE-REVIEW.md",
+      "evidence_record": "docs/quality/CONNECT-BUILD-52247847975.json",
+      "acceptance_scope": "bounded platform HTTPS/WebDAV and paired private transfer host contracts, separate permission-gated Connect debug APK; isolated SMB/SFTP/FTPS experiments only; no production network activation, dependency adoption, full feature, device or release qualification"
     },
     {
       "id": "WP-08",
