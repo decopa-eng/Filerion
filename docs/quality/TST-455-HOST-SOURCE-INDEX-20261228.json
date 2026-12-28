@@ -5253,6 +5253,745 @@
      ]
     }
    ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/SyncCheckpointStoreTest.kt",
+   "blob": "e763378c73ffcbf7606296b99de96e591e735ef9",
+   "methods": [
+    {
+     "name": "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+     "line": 21,
+     "assertions": [
+      "assertEquals(page.checkpoint,reopened.checkpoint)",
+      "assertEquals(page.rows,reopened.rows)",
+      "assertFalse(reopened.complete)"
+     ]
+    },
+    {
+     "name": "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch",
+     "line": 43,
+     "assertions": [
+      "assertFalse(reset.complete)",
+      "assertNull(reset.checkpoint.cursor)",
+      "assertTrue(reset.rows.all { it.presence == SyncCheckpointStore.Presence.UNKNOWN })"
+     ]
+    },
+    {
+     "name": "cancelledPublicationPreservesOldRecordAndBlocksBlindRetry",
+     "line": 61,
+     "assertions": [
+      "assertArrayEquals(old,Files.readAllBytes(path))",
+      "assertTrue(Files.exists(dir.resolve(\"$scope.pending\")))"
+     ]
+    },
+    {
+     "name": "corruptOrOversizedStateIsNeverTreatedAsNewEmptyIndex",
+     "line": 77,
+     "assertions": [
+      "assertEquals(start.checkpoint,store.read()!!.checkpoint)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/SyncPreviewTest.kt",
+   "blob": "6a7ae7836155e731a46dcdcae033c9c5064d664b",
+   "methods": [
+    {
+     "name": "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+     "line": 28,
+     "assertions": [
+      "assertEquals(SyncPreview.Decision.MATCHED_CONTENT,decision(l,r))",
+      "assertEquals(SyncPreview.Decision.REVIEW_REMOTE_UPDATE,decision(editedL,r))",
+      "assertEquals(SyncPreview.Decision.REVIEW_LOCAL_UPDATE,decision(l,editedR))"
+     ]
+    },
+    {
+     "name": "scopeCompletenessAndObservationGenerationAreMandatory",
+     "line": 52,
+     "assertions": [
+      "assertEquals(SyncPreview.Result.Blocked(SyncPreview.Block.WRONG_SCOPE),",
+      "assertEquals(SyncPreview.Result.Blocked(SyncPreview.Block.INCOMPLETE),",
+      "assertEquals(SyncPreview.Result.Blocked(SyncPreview.Block.STALE),"
+     ]
+    },
+    {
+     "name": "immutableBoundedSnapshotsRejectDuplicateMappingOrObjectAndUnionOverflow",
+     "line": 69,
+     "assertions": [
+      "assertSame(l,plan.rows.single().local)",
+      "fail(\"Mutable plan\")",
+      "try { block(); fail(\"Invalid snapshot accepted\") } catch (_: IllegalArgumentException) { }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt",
+   "blob": "ac276623adfaca347435b7c904bb99498c1d80f4",
+   "methods": [
+    {
+     "name": "exactBomAndMixedLineEndingsPreserved",
+     "line": 18,
+     "assertions": [
+      "assertTrue(draft.bom)",
+      "assertEquals(source.substring(1), draft.original)",
+      "assertEquals(DraftStats(draft.original.length,source.toByteArray().size,4,false),draft.check(draft.original))"
+     ]
+    },
+    {
+     "name": "emptyAndBomOnlyAreComplete",
+     "line": 25,
+     "assertions": [
+      "assertEquals(DraftStats(0,0,1,false),read(\"\").check(\"\"))",
+      "assertEquals(DraftStats(0,3,1,false),read(\"\\uFEFF\").check(\"\"))"
+     ]
+    },
+    {
+     "name": "editsAreComparedWithoutChangingOriginal",
+     "line": 29,
+     "assertions": [
+      "assertTrue(draft.check(\"a\\n\").changed)",
+      "assertEquals(\"a\\r\\n\",draft.original)",
+      "assertFalse(draft.check(draft.original).changed)"
+     ]
+    },
+    {
+     "name": "supportedMimeRequiresExactObservedEntry",
+     "line": 35,
+     "assertions": [
+      "assertTrue(TextDraftPolicy.eligible(row,listing))",
+      "assertFalse(TextDraftPolicy.eligible(row.copy(),listing))",
+      "assertFalse(TextDraftPolicy.eligible(bad,DirectoryResult.Entries(listOf(bad),true)))"
+     ]
+    },
+    {
+     "name": "unknownSizeRequiresActualCompleteRead",
+     "line": 45,
+     "assertions": [
+      "assertEquals(\"hello\",TextDraftPolicy.read({ ByteArrayInputStream(bytes) },null).original)"
+     ]
+    },
+    {
+     "name": "rejectsMalformedUtf8AndUnpairedSurrogate",
+     "line": 51,
+     "assertions": [
+      "reject { read(\"a\").check(\"\\ud800\") }"
+     ]
+    },
+    {
+     "name": "rejectsControlsRatherThanSilentlyReplacingThem",
+     "line": 55,
+     "assertions": [
+      "reject { read(\"a\").check(bad) }"
+     ]
+    },
+    {
+     "name": "charLimitRejectsRatherThanTruncates",
+     "line": 61,
+     "assertions": [
+      "assertEquals(16384,read(\"a\".repeat(16384)).original.length)",
+      "reject { read(\"\").check(\"a\".repeat(16385)) }"
+     ]
+    },
+    {
+     "name": "byteBoundAndCancelledReadNeverOpenSource",
+     "line": 66,
+     "assertions": []
+    },
+    {
+     "name": "invalidStreamProgressRejectedAndClosed",
+     "line": 71,
+     "assertions": [
+      "assertTrue(closed)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/TransferProgressTest.kt",
+   "blob": "704007e92e33b5ab2210a5358238d423aa5df6e6",
+   "methods": [
+    {
+     "name": "exactCopyAndReadbackCounts",
+     "line": 15,
+     "assertions": [
+      "assertEquals(data.size.toLong(), runCopy(data, data.size.toLong(), events::add).bytes)",
+      "assertEquals(0L, samples.first().bytes)",
+      "assertEquals(data.size.toLong(), samples.last().bytes)"
+     ]
+    },
+    {
+     "name": "unknownCopyTotalNotInvented",
+     "line": 26,
+     "assertions": [
+      "assertTrue(events.filter { it.pass == TransferPass.COPY }.all { it.total == null && it.percent == null })",
+      "assertEquals(2L, events.last().total)"
+     ]
+    },
+    {
+     "name": "emptyFileDoesNotInventCompletion",
+     "line": 32,
+     "assertions": [
+      "assertEquals(2, events.size)",
+      "assertTrue(events.all { it.bytes == 0L && it.percent == 0 })"
+     ]
+    },
+    {
+     "name": "samplerLimitsUpdatesAndShowsPassTransition",
+     "line": 38,
+     "assertions": [
+      "assertEquals(1, events.size)",
+      "assertEquals(3, events.size)",
+      "assertEquals(50, events[1].percent)"
+     ]
+    },
+    {
+     "name": "progressDoesNotCertifyCorruptReadback",
+     "line": 51,
+     "assertions": [
+      "fail(\"Expected digest mismatch\")",
+      "assertEquals(100, events.last().percent)",
+      "assertEquals(TransferPass.READBACK, events.last().pass)"
+     ]
+    },
+    {
+     "name": "cancellationStillStopsObservedCopy",
+     "line": 61,
+     "assertions": [
+      "fail(\"Expected cancellation\")",
+      "assertTrue(events.all { it.pass == TransferPass.COPY })",
+      "assertEquals(65536L, events.last().bytes)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/TransferRateTest.kt",
+   "blob": "386d7350549c2b76bc3f125034f2fcc5c894803b",
+   "methods": [
+    {
+     "name": "firstSampleHasNoRateAndNextUsesActualInterval",
+     "line": 13,
+     "assertions": [
+      "assertNull(rate.observe(p(100), 1000).bytesPerSecond)",
+      "assertEquals(2000L, rate.observe(p(600), 1250).bytesPerSecond)",
+      "assertEquals(500L, rate.observe(p(1100), 2250).bytesPerSecond)"
+     ]
+    },
+    {
+     "name": "passChangeResetsRate",
+     "line": 20,
+     "assertions": [
+      "assertNull(rate.observe(p(0, TransferPass.READBACK), 501).bytesPerSecond)",
+      "assertEquals(1000L, rate.observe(p(500, TransferPass.READBACK), 1001).bytesPerSecond)"
+     ]
+    },
+    {
+     "name": "shortOrNonMonotonicTimeAndCountsDoNotInventRate",
+     "line": 28,
+     "assertions": [
+      "assertNull(rate.observe(p(1), 100).bytesPerSecond)",
+      "assertNull(rate.observe(p(2), 99).bytesPerSecond)",
+      "assertNull(rate.observe(p(3), 100).bytesPerSecond)"
+     ]
+    },
+    {
+     "name": "hugeRateIsNotWrapped",
+     "line": 38,
+     "assertions": [
+      "assertNull(rate.observe(p(Long.MAX_VALUE), 250).bytesPerSecond)"
+     ]
+    },
+    {
+     "name": "hexEncodingMatchesIndependentReference",
+     "line": 44,
+     "assertions": [
+      "assertEquals(expected, actual.sha256)",
+      "assertEquals(64, actual.sha256.length)",
+      "assertArrayEquals(data, output.toByteArray())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultBackupInspectionTest.kt",
+   "blob": "e1b0ac9ac70e71aba62950a08a470605681a85e2",
+   "methods": [
+    {
+     "name": "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+     "line": 40,
+     "assertions": [
+      "assertTrue(observed < bytes.size)",
+      "assertEquals(VaultBackupInspection.Result(1,bytes.size.toLong(),7),result)",
+      "assertEquals(observed.toLong(),samples.first().bytes)"
+     ]
+    },
+    {
+     "name": "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure",
+     "line": 61,
+     "assertions": [
+      "assertTrue(code.all { it == '\\u0000' })",
+      "fail(\"Expected cancellation\")",
+      "assertTrue(code.all { it == '\\u0000' })"
+     ]
+    },
+    {
+     "name": "observedProgressRequiresAuthenticatedPrefixAndCanStopBeforeEof",
+     "line": 88,
+     "assertions": [
+      "assertTrue(wrong.all { it == '\\u0000' })",
+      "fail(\"Full byte count is not successful verification\")",
+      "assertTrue(stopped)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultDeviceKeysTest.kt",
+   "blob": "60a44b587452c777afee42e05feb8ae3f40912c9",
+   "methods": [
+    {
+     "name": "lookupNeverProvisionsOrReplaces",
+     "line": 40,
+     "assertions": [
+      "assertEquals(0, store.creates)",
+      "assertEquals(1, store.creates)",
+      "try { assertArrayEquals(data, opened) } finally { opened.fill(0); data.fill(0) }"
+     ]
+    },
+    {
+     "name": "separateRecoverySlotDoesNotDestroyOldKey",
+     "line": 58,
+     "assertions": [
+      "assertNotEquals(old.alias, replacement.alias)",
+      "try { assertArrayEquals(data, result) } finally { result.fill(0) }",
+      "try { assertArrayEquals(data, oldResult) } finally { oldResult.fill(0) }"
+     ]
+    },
+    {
+     "name": "recordIdentityAndReadbackFailureAreFailClosed",
+     "line": 78,
+     "assertions": [
+      "assertEquals(106, encoded.size)",
+      "assertEquals(slot, parsed.slot)",
+      "assertArrayEquals(encoded, parsed.encode())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultDeviceRecordStoreTest.kt",
+   "blob": "0d3ddd23ad9e768f303e65524fb5543a160f6ff2",
+   "methods": [
+    {
+     "name": "exclusivePublicationAndBoundedRead",
+     "line": 39,
+     "assertions": [
+      "assertFalse(Files.exists(directory))",
+      "assertArrayEquals(record.encode(), published)",
+      "assertArrayEquals(published, Files.readAllBytes(target))"
+     ]
+    },
+    {
+     "name": "interruptedAndUncertainPublicationPreservesEvidence",
+     "line": 66,
+     "assertions": [
+      "assertFalse(Files.exists(target))",
+      "assertArrayEquals(record.encode(), Files.readAllBytes(pending))",
+      "assertTrue(Files.isSymbolicLink(target))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultKeyWrapTest.kt",
+   "blob": "469970d4e76fc31687d7daa705710bb6152e6529",
+   "methods": [
+    {
+     "name": "authenticatedRewrapAndRecovery",
+     "line": 14,
+     "assertions": [
+      "assertArrayEquals(original, recovered)",
+      "assertArrayEquals(original, result)",
+      "try { assertArrayEquals(original, replay) } finally { replay.fill(0) }"
+     ]
+    },
+    {
+     "name": "rejectWrongAuthorityMalformedAndTamperedEnvelope",
+     "line": 39,
+     "assertions": [
+      "fail(\"Unapproved key material returned\")",
+      "assertEquals(\"Vault key wrap rejected\", e.message)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultManifestTest.kt",
+   "blob": "3833b79d3c77ae1bbad1b61db3ecfe7357d48f98",
+   "methods": [
+    {
+     "name": "authenticatedCanonicalInventoryAndIndependentIdentity",
+     "line": 19,
+     "assertions": [
+      "assertEquals(listOf(a, b), VaultManifest.open(id, key, sealed))",
+      "assertEquals(emptyList<VaultStoredObject>(), VaultManifest.open(id, key,",
+      "assertEquals(listOf(a, b), VaultManifest.open(id, key, sealed))"
+     ]
+    },
+    {
+     "name": "rejectsDuplicateCrossVaultAndOversizedInventory",
+     "line": 46,
+     "assertions": [
+      "assertEquals(VaultManifest.MAX_BYTES, sealed.size)",
+      "assertEquals(full, VaultManifest.open(id, key, sealed))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt",
+   "blob": "09ece6014c4dca133362b8d1ed91ba610bfa3684",
+   "methods": [
+    {
+     "name": "verifiedExclusivePublicationAndConservativeQuota",
+     "line": 38,
+     "assertions": [
+      "assertEquals(ctx, receipt.context)",
+      "assertEquals(4L, receipt.ciphertextBytes)",
+      "assertEquals(hash, receipt.evidence.sha256)"
+     ]
+    },
+    {
+     "name": "failedAndInterruptedStagesNeverPublishOrReplace",
+     "line": 61,
+     "assertions": [
+      "assertTrue(Files.isRegularFile(pending))",
+      "assertFalse(Files.exists(target))",
+      "assertArrayEquals(preserved, Files.readAllBytes(pending))"
+     ]
+    },
+    {
+     "name": "authenticatedInventoryChecksExactFilesAndIgnoresOrphans",
+     "line": 87,
+     "assertions": [
+      "assertEquals(listOf(receipt), store.verifyManifest(id, key, sealed, FixtureCipher(), 4))",
+      "assertTrue(Files.isSymbolicLink(target))",
+      "assertArrayEquals(original, Files.readAllBytes(pending))"
+     ]
+    },
+    {
+     "name": "inventoryPreflightsAllEntriesBeforeAnyCipherRead",
+     "line": 121,
+     "assertions": [
+      "assertEquals(0, reads)",
+      "assertEquals(0, reads)",
+      "fail(\"Expected cancellation\")"
+     ]
+    },
+    {
+     "name": "exclusiveManifestPublicationAndHistoricalRead",
+     "line": 158,
+     "assertions": [
+      "assertEquals(id, store.publishManifest(id, key, listOf(a), FixtureCipher(), 4))",
+      "assertEquals(VaultManifest.encodedSize(1), original.size)",
+      "assertFalse(Files.exists(root.resolve(manifestStem(id) + \".manifest.pending\")))"
+     ]
+    },
+    {
+     "name": "manifestFailurePreservesPendingAndNeverAuthorizesIt",
+     "line": 185,
+     "assertions": [
+      "assertFalse(Files.exists(pending))",
+      "assertTrue(Files.isRegularFile(pending))",
+      "assertFalse(Files.exists(final))"
+     ]
+    },
+    {
+     "name": "backupExportsExactAuthenticatedSnapshotAndSeparateRecoveryRecord",
+     "line": 231,
+     "assertions": [
+      "assertArrayEquals(expected, Files.readAllBytes(target))",
+      "assertEquals(expected.size.toLong(), receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.COMMITTED, workspace.checkpoint(operation)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "backupDeniesWrongRecoveryBudgetAndCorruptSourceBeforeTargetWrite",
+     "line": 287,
+     "assertions": [
+      "assertTrue(code.all { it == '\\u0000' })",
+      "assertNull(workspace.checkpoint(op))",
+      "assertEquals(0L, Files.size(target))"
+     ]
+    },
+    {
+     "name": "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup",
+     "line": 323,
+     "assertions": [
+      "assertTrue(code.all { it == '\\u0000' })",
+      "assertEquals(expectDirectory,Files.exists(root))",
+      "assertFalse(Files.exists(root.resolve(manifestStem(id)+\".manifest\")))"
+     ]
+    },
+    {
+     "name": "recoveredSnapshotBindingRequiresFullVerificationAndFreshSlot",
+     "line": 386,
+     "assertions": [
+      "{ recovered -> assertArrayEquals(key,recovered); FixtureCipher() },limit)",
+      "assertTrue(code.all { it == '\\u0000' })",
+      "assertEquals(0,backend.creates)"
+     ]
+    },
+    {
+     "name": "smallBoundReadRequiresExactMembershipAndCompleteCiphertext",
+     "line": 444,
+     "assertions": [
+      "{ recovered -> assertArrayEquals(key,recovered); FixtureCipher() },limit)",
+      "try { assertArrayEquals(byteArrayOf(1,2,3),opened) } finally { opened.fill(0) }",
+      "assertEquals(0,read(empty,0).size)"
+     ]
+    },
+    {
+     "name": "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+     "line": 486,
+     "assertions": [
+      "assertEquals(VaultSnapshotBinding(next,slot),result.binding)",
+      "assertEquals(setOf(first,result.member),store.openBoundSnapshot(result.binding,records,",
+      "assertEquals(listOf(first),store.openBoundSnapshot(binding,records,{ FixtureCipher() },4))"
+     ]
+    },
+    {
+     "name": "boundInventoryAuthenticatesMetadataWithoutScanningObjects",
+     "line": 536,
+     "assertions": [
+      "assertEquals(expected,store.readBoundInventory(binding,records))",
+      "assertEquals(expected,store.readBoundInventory(binding,records))",
+      "fail(\"Expected cancellation\")"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultObjectStreamsTest.kt",
+   "blob": "cf2e6bca7f2f452a70a14a58add0fc918d0da887",
+   "methods": [
+    {
+     "name": "completeReadbackAndBoundIdentity",
+     "line": 65,
+     "assertions": [
+      "assertEquals(1, stage.opens)",
+      "assertEquals(1, stage.reads)",
+      "assertArrayEquals(ctx.aad(), cipher.writeAad)"
+     ]
+    },
+    {
+     "name": "deniesLengthBudgetChangedReadbackAndCancellation",
+     "line": 89,
+     "assertions": [
+      "assertEquals(0, short.reads)",
+      "assertEquals(0, noBudget.opens)",
+      "fail(\"Expected cancellation\")"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultRecoveryFilesTest.kt",
+   "blob": "0cdca1a0ce20923576cd18daeb351de29fe2e384",
+   "methods": [
+    {
+     "name": "exportReadbackAndIndependentImportRestore",
+     "line": 47,
+     "assertions": [
+      "assertEquals(CopyPhase.COMMITTED, workspace.checkpoint(operation)?.progress?.phase)",
+      "assertArrayEquals(handoff.encryptedRecord(), ciphertext)",
+      "assertEquals(VaultRecovery.RECORD_BYTES, ciphertext.size)"
+     ]
+    },
+    {
+     "name": "rejectsNonemptyTargetAndBoundedBadImport",
+     "line": 93,
+     "assertions": [
+      "assertArrayEquals(byteArrayOf(99), Files.readAllBytes(targetPath))",
+      "assertTrue(closed)",
+      "assertEquals(VaultRecovery.RECORD_BYTES + 1, read)"
+     ]
+    },
+    {
+     "name": "newVaultRequiresIndependentRecoveryConfirmationAndFreshStorage",
+     "line": 131,
+     "assertions": [
+      "try { ceremony.reveal(); fail(\"Cannot reveal before export\") }",
+      "catch (e: IOException) { assertEquals(\"Vault creation unavailable\",e.message) }",
+      "assertEquals(0,backend.creates)"
+     ]
+    },
+    {
+     "name": "wrongRecoveryAndExistingStoreNeverCreateDeviceKey",
+     "line": 167,
+     "assertions": [
+      "fail(\"Unexpected creation\")",
+      "} catch (e: IOException) { assertEquals(\"Vault creation unavailable\",e.message) }",
+      "assertTrue(code.all { it=='\\u0000' })"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultRecoveryHandoffTest.kt",
+   "blob": "c49433d9dbe10ab8bcc6a1d965ca9eeb4e197e30",
+   "methods": [
+    {
+     "name": "codeIsLosslessAndStrict",
+     "line": 11,
+     "assertions": [
+      "assertEquals(71, code.size)",
+      "for (i in 8 until code.size step 9) assertEquals('-', code[i])",
+      "try { assertArrayEquals(raw, decoded) } finally { decoded.fill(0) }"
+     ]
+    },
+    {
+     "name": "confirmationRequiresExactRecordAndCorrectReentry",
+     "line": 29,
+     "assertions": [
+      "assertFalse(session.confirm(record, premature))",
+      "assertTrue(premature.all { it == '\\u0000' })",
+      "assertEquals(VaultRecoveryHandoff.State.READY, session.state)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/VaultRecoveryTest.kt",
+   "blob": "974415a97631831e034d1e994684ab78c8e2887e",
+   "methods": [
+    {
+     "name": "recoveryWithoutOriginalDeviceAndNoReplacement",
+     "line": 30,
+     "assertions": [
+      "assertArrayEquals(encoded, it.record())",
+      "assertEquals(32, secret.size)",
+      "assertEquals(VaultRecovery.RECORD_BYTES, encoded.size)"
+     ]
+    },
+    {
+     "name": "rejectMalformedWrongSecretAndScopeBeforeProvisioning",
+     "line": 62,
+     "assertions": [
+      "assertEquals(0, backend.creates)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/WebDavListingTest.kt",
+   "blob": "210a8ebd8cd78264c60df05ac6764d27d153a7c5",
+   "methods": [
+    {
+     "name": "selfAndDirectChildrenWithEncodedNames",
+     "line": 22,
+     "assertions": [
+      "assertTrue(result.complete)",
+      "assertEquals(listOf(\"Türkçe dosya\",\"sub\"),result.entries.map { it.name })",
+      "assertEquals(3L,result.entries[0].bytes)"
+     ]
+    },
+    {
+     "name": "rootAndEmptyFolder",
+     "line": 30,
+     "assertions": [
+      "assertTrue(parse().entries.isEmpty())",
+      "assertEquals(\"file\",WebDavListing.parse(endpoint,emptyList(),xml(row(\"/\",true,null),row(\"/file\"))).entries.single().name)"
+     ]
+    },
+    {
+     "name": "missingSelfOrInvalidSelfRejected",
+     "line": 34,
+     "assertions": []
+    },
+    {
+     "name": "outsideOriginAndFolderRejected",
+     "line": 39,
+     "assertions": []
+    },
+    {
+     "name": "encodedTraversalAndInvalidUtf8Rejected",
+     "line": 45,
+     "assertions": []
+    },
+    {
+     "name": "duplicateAndCompatibilityNameCollisionRejected",
+     "line": 49,
+     "assertions": []
+    },
+    {
+     "name": "failureRowsAreNotAdmittedAsSuccessful",
+     "line": 55,
+     "assertions": [
+      "assertFalse(result.complete)",
+      "assertEquals(2,result.failed)",
+      "assertEquals(\"good\",result.entries.single().name)"
+     ]
+    },
+    {
+     "name": "invalidResourceTypeOrLengthRejected",
+     "line": 62,
+     "assertions": [
+      "assertNull(parse(row(\"/root/a\",length=null)).entries.single().bytes)"
+     ]
+    },
+    {
+     "name": "externalEntitiesAndDeclarationsRejectedWithoutResolution",
+     "line": 68,
+     "assertions": []
+    },
+    {
+     "name": "namespaceAndDuplicatePropertiesStrict",
+     "line": 75,
+     "assertions": []
+    },
+    {
+     "name": "boundsAndCancellation",
+     "line": 82,
+     "assertions": [
+      "assertEquals(512,parse(*Array(512) { row(\"/root/f$it\") }).entries.size)",
+      "fail(\"Expected cancellation\")"
+     ]
+    },
+    {
+     "name": "alternateBaseAndAmbiguousResponseShapeRejected",
+     "line": 91,
+     "assertions": []
+    },
+    {
+     "name": "excessiveDepthAndTextAndMalformedXmlRejected",
+     "line": 97,
+     "assertions": []
+    },
+    {
+     "name": "missingOptionalLengthDoesNotInvalidateCollectionOrFile",
+     "line": 103,
+     "assertions": [
+      "assertTrue(report.complete)",
+      "assertEquals(2,report.entries.size)",
+      "assertTrue(report.entries.all { it.bytes == null })"
+     ]
+    },
+    {
+     "name": "duplicatePropertyAcrossSuccessAndFailureRejected",
+     "line": 112,
+     "assertions": []
+    },
+    {
+     "name": "xmlEscapeAndNumericReferenceAreDataNotMarkup",
+     "line": 117,
+     "assertions": [
+      "assertEquals(listOf(\"a&b\",\"#x\"),p.entries.map { it.name })"
+     ]
+    }
+   ]
   }
  ]
 }
