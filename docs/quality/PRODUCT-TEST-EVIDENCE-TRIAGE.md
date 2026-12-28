@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 187 |
+| direct_partial_host | 188 |
 | full_scope_feature_gated | 50 |
-| unmatched_direct_evidence | 177 |
+| unmatched_direct_evidence | 176 |
 | device_scenario_partial | 5 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -80,3 +80,5 @@ Do not dispatch another Android build only to recover vanished reports. On the n
 2026-12-28: method collector implemented in scripts/junit_evidence.py and invoked by Foundation after aggregate validation. Three local synthetic checks passed on exact locally tested candidate blobs 4587e0781ca87cab1131dc1bf548f04c21446a76 and 58569f2b26890956e4d1686848a2437c82163a80; actual runner integration pending. No test stdout/paths or APK uploaded.
 
 2026-12-28: [standard device handoff](../project/STANDARD-DEVICE-HANDOFF.md) refreshed to verified 704-test source; D2 now includes range and metadata selection, D3 bounded preview and separate draft export. Added scenario references to existing rows, not product status promotions. 708-test descendant still pending at observation.
+
+2026-12-28: [708/708 exact draft build](DRAFT-REPLACE-BUILD-52301350804.json) and [708 unique passed test identities](JUNIT-METHODS-52301350804.json) retained from 29 ordered CI chunks. TST-386 linked to four actually observed methods; no regex/formatter or device acceptance. Previous group identity lookup found 175 method references, 0 unmatched (see machine review history); name identity alone does not establish unchanged assertions. New batch rename preview source 43c9eab awaiting 712-test CI.

@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 187,
+    "direct_partial_host": 188,
     "full_scope_feature_gated": 50,
-    "unmatched_direct_evidence": 177,
+    "unmatched_direct_evidence": 176,
     "device_scenario_partial": 5,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -740,6 +740,24 @@
       "app_source": "917ba885bcb0c16d0558fac7cecb560e3cb90bf8",
       "host_run": 52299183965,
       "host_evidence": "docs/quality/METADATA-SELECTION-BUILD-52299183965.json"
+    },
+    {
+      "key": "draft_literal_replace",
+      "name": "TextDraftPolicyTest",
+      "blob_sha": "61f19a055a173c4d69309663f15d6c009e824f7b",
+      "methods": [
+        "literalReplacePreviewApplyUndoPreserveOriginalAndLineEndings",
+        "literalReplacementBoundsAndMalformedTermsNeverLeavePendingPlan",
+        "literalReplacementNonoverlapAndNoopAreExplicit",
+        "literalReplacementRejectsStaleAndInvalidatedReviewAndUndo"
+      ],
+      "covered": "Literal case-sensitive nonoverlapping replacement preview and one-shot apply, one-step undo, original/BOM/line breaks preserved, stale plan and malformed or over-budget term rejected.",
+      "gap": "No regex/formatter, Android editor runtime or file modification; actual separate export remains a separate scope.",
+      "path": "app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt",
+      "app_source": "5b37d5369f1b6f7438110f2f18cb91e78819ff8b",
+      "host_run": 52301350804,
+      "host_evidence": "docs/quality/DRAFT-REPLACE-BUILD-52301350804.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json"
     }
   ],
   "rows": [
@@ -7579,11 +7597,15 @@
         "FLR-31"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "draft_literal_replace"
+      ],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact observed method results; actual editor and unsupported formatter remain separate."
     },
     {
       "id": "TST-387",
@@ -8938,6 +8960,25 @@
         "visible_range"
       ],
       "note": "Eight historical safety classes and one verified range-selection group at its separate source/run; no cross-revision inference."
+    },
+    {
+      "commit": "43c9eabd8b3b95e372fd1acf7f0360c4a505792e",
+      "previous_counts": {
+        "direct_partial_host": 187,
+        "full_scope_feature_gated": 50,
+        "unmatched_direct_evidence": 177,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "draft_literal_replace"
+      ],
+      "note": "708 exact unique method outcomes observed; historical group method-name lookup is identity check only, no assertion equivalence inferred.",
+      "method_index": "docs/quality/JUNIT-METHODS-52301350804.json",
+      "prior_group_method_references_found": 175,
+      "prior_group_method_references_unmatched": []
     }
   ]
 }
