@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 212,
+    "direct_partial_host": 214,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 150,
+    "unmatched_direct_evidence": 148,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2348,6 +2348,22 @@
       "host_run": 52357640687,
       "host_evidence": "docs/quality/PANE-LISTING-DELIVERY-BUILD-52357640687.json",
       "method_index": "docs/quality/JUNIT-METHODS-52357640687.json"
+    },
+    {
+      "key": "recent_previews_initial_exact",
+      "name": "RecentPreviewsTest",
+      "blob_sha": "b4bec25ca334b18ff151c3d445b6397fc727bba1",
+      "methods": [
+        "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+        "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+      ],
+      "covered": "Default-off bounded foreground reference history, enable/disable/clear, same exact tab/trail and complete unambiguous listing resolution, changed metadata rejection and tab clearing.",
+      "gap": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecentPreviewsTest.kt",
+      "app_source": "1430f6ffbe3d594e2a1bc813511152687ebf0788",
+      "host_run": 52359982821,
+      "host_evidence": "docs/quality/RECENT-PREVIEWS-BUILD-52359982821.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52359982821.json"
     }
   ],
   "rows": [
@@ -2968,11 +2984,30 @@
         "FLR-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "recent_previews_initial_exact"
+      ],
+      "device_scenarios": [
+        "D2",
+        "D3"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse bounded foreground reference controls only; durable history, export and actual provider/lifecycle residuals remain.",
+      "host_method_refs": [
+        {
+          "group": "recent_previews_initial_exact",
+          "methods": [
+            "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Explicit nonsecret export and private history; revoke hides derivatives."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
+        }
+      ]
     },
     {
       "id": "TST-019",
@@ -11234,11 +11269,30 @@
         "FLR-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "recent_previews_initial_exact"
+      ],
+      "device_scenarios": [
+        "D2",
+        "D3"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse bounded foreground reference controls only; durable history, export and actual provider/lifecycle residuals remain.",
+      "host_method_refs": [
+        {
+          "group": "recent_previews_initial_exact",
+          "methods": [
+            "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Open files in enabled/disabled modes; revoke; restart; clear history and inspect storage."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
+        }
+      ]
     },
     {
       "id": "TST-298",
@@ -16456,6 +16510,25 @@
       "note": "755/755 exact descendant CI succeeded; sticky listing denial linked to TST-001/085/257. Superseded run cancelled, not relabeled. Actual callbacks not_run.",
       "method_index": "docs/quality/JUNIT-METHODS-52357640687.json",
       "rows_with_method_subsets": 217,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "1430f6ffbe3d594e2a1bc813511152687ebf0788",
+      "previous_counts": {
+        "direct_partial_host": 212,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 150,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "recent_previews_initial_exact"
+      ],
+      "note": "757/757 exact initial recent preview CI. TST-018/297 partial host only; later observation invalidation awaiting exact CI; separate split/merge branch not merged.",
+      "method_index": "docs/quality/JUNIT-METHODS-52359982821.json",
+      "rows_with_method_subsets": 219,
       "remaining_provisional_links": 0
     }
   ]

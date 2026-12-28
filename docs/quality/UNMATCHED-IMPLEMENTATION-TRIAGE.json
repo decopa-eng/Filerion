@@ -3,19 +3,17 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 150,
+  "unmatched_count": 148,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
       "key": "user_facing_local",
       "next_action": "Prioritize bounded, read-only or separately staged user features. Current slice TST-049/360 filename heuristic authored; no content similarity or automatic deletion.",
       "ids": [
-        "TST-018",
         "TST-057",
         "TST-286",
         "TST-291",
         "TST-295",
-        "TST-297",
         "TST-298",
         "TST-339"
       ]
@@ -387,5 +385,14 @@
     "scope": "Existing two exact selected-row advisory exclusion tests; no new run",
     "evidence": "docs/quality/CLEANUP-REVIEW-BUILD-52322125329.json",
     "remaining": "Explicitly selected loaded-row advisory review, conservative exclusions and no automatic selection only; no scan across each scope, actual protection/alias/cache/journal classification, deletion eligibility or device evidence."
+  },
+  "recent_preview_slice": {
+    "ids": [
+      "TST-018",
+      "TST-297"
+    ],
+    "scope": "Initial exact 757 host suite, foreground reference history only",
+    "evidence": "docs/quality/RECENT-PREVIEWS-BUILD-52359982821.json",
+    "remaining": "No actual UI lifecycle/revocation, persistent history, export/import, vault/profile qualification or later listing delivery invalidation. Same-ID indistinguishable reuse remains open."
   }
 }

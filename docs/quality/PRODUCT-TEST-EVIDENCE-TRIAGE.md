@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 212 |
+| direct_partial_host | 214 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 150 |
+| unmatched_direct_evidence | 148 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -242,3 +242,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: TST-364 now links the existing exact `cleanup_review_exact` group, [source-linked successful build](CLEANUP-REVIEW-BUILD-52322125329.json), [method index](JUNIT-METHODS-52322125329.json); both unchanged methods also passed in [754-test method index](JUNIT-METHODS-52356480548.json). Only selected-row advisory exclusion and logical-size assertions. No full protected/cache/alias scope classification, actual device or deletion claim. 217 explicit method-subset rows, 150 unmatched, all 455 not_run. No duplicate run.
 
 2026-12-28: [755/755 pane listing delivery descendant](PANE-LISTING-DELIVERY-BUILD-52357640687.json) and [method index](JUNIT-METHODS-52357640687.json) verified. TST-001/085/257 linked to exact pure admission. 217 method-subset rows, 150 unmatched, all 455 not_run. Cancelled ancestor not relabeled. Actual callbacks not_run. Subsequent confirmation changes need exact CI.
+
+2026-12-28: [757/757 initial recent previews](RECENT-PREVIEWS-BUILD-52359982821.json) and [method index](JUNIT-METHODS-52359982821.json) verified; TST-018/297 partial host only, 219 method-subset rows, 148 unmatched, all 455 not_run. Actual lifecycle/persistence/export and later listing-delivery reconciliation not qualified. Isolated split/merge branch not merged or tested successfully.

@@ -724,3 +724,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified scoped confirmation guards (755 host tests)](quality/SCOPED-CONFIRMATION-BUILD-52359306901.json)
 - [Observed method identities and outcomes (755)](quality/JUNIT-METHODS-52359306901.json)
+
+- [Verified initial foreground recent previews (757 host tests)](quality/RECENT-PREVIEWS-BUILD-52359982821.json)
+- [Observed method identities and outcomes (757)](quality/JUNIT-METHODS-52359982821.json)
