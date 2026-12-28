@@ -1,0 +1,5 @@
+# Split/merge integrity slice — REQ-339 / TST-339
+
+### Isolated development — REQ-339 / TST-339
+
+Split/merge integrity core and three targeted tests authored on a separate branch from eca5530 to avoid another main Android job while the history runs are active. Local Kotlin 1.9.0/JRE 21 compile attempt with runtime jar timed out after 120 seconds and left an incomplete jar; second class-only attempt timed out after 45 seconds. No successful local test, Android build, provider integration or product acceptance. Source review only. Proposed exact test target after merge: 760. Bounded private-stage callbacks, 32 MiB total, 64 parts, 64 KiB reusable buffer, versioned canonical ASCII manifest, ordered length and SHA-256 verification and reopened stage checks. No path or provider authority, output publication, journal, quota admission, restart recovery, or UI. Those boundaries require integration with the existing verified staging and conditional export contracts before exposure. Do not merge merely to trigger a redundant test; first reconcile active history CI. No product status changes.
