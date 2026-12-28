@@ -485,4 +485,7 @@
     <string name="csv_preview_unavailable">CSV preview unavailable: encoding, syntax, scope or size limit.</string>
     <string name="csv_preview_comma">CSV preview (comma)</string>
     <string name="csv_preview_semicolon">CSV preview (semicolon)</string>
+    <string name="json_preview_title">JSON structured preview</string>
+    <string name="json_preview_notice">%1$d values. Bounded UTF-8 read-only syntax formatting. Duplicate keys and numeric spellings retained. Escape sequences are not decoded; unsafe formatting characters may be replaced for display. No schema validation or code execution.</string>
+    <string name="json_preview_unavailable">JSON preview unavailable: syntax, encoding, scope or resource limit.</string>
 </resources>

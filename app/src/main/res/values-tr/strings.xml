@@ -485,4 +485,7 @@
     <string name="csv_preview_unavailable">CSV önizleme kullanılamıyor: kodlama, sözdizimi, erişim kapsamı veya boyut sınırı.</string>
     <string name="csv_preview_comma">CSV önizleme (virgül)</string>
     <string name="csv_preview_semicolon">CSV önizleme (noktalı virgül)</string>
+    <string name="json_preview_title">JSON yapılandırılmış önizleme</string>
+    <string name="json_preview_notice">%1$d değer. Sınırlı UTF-8, salt okunur sözdizimi biçimlendirmesi. Yinelenen anahtarlar ve sayı yazımları korunur. Kaçış dizileri çözülmez; güvensiz biçim karakterleri gösterimde değiştirilebilir. Şema doğrulaması veya kod çalıştırma yok.</string>
+    <string name="json_preview_unavailable">JSON önizleme kullanılamıyor: sözdizimi, kodlama, erişim kapsamı veya kaynak sınırı.</string>
 </resources>

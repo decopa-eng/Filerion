@@ -106,6 +106,7 @@ import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.SubtitlePreview
 import com.decopa.filerion.core.CsvPreview
+import com.decopa.filerion.core.JsonPreview
 import com.decopa.filerion.core.PreviewFind
 import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
@@ -131,6 +132,7 @@ import com.decopa.filerion.storage.ImageObservation
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafSubtitleReader
 import com.decopa.filerion.storage.SafCsvReader
+import com.decopa.filerion.storage.SafJsonReader
 import com.decopa.filerion.storage.SafBinaryReader
 import com.decopa.filerion.storage.SafSqliteHeaderReader
 import com.decopa.filerion.storage.SafGitHeadReader
@@ -580,6 +582,10 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
+            if (JsonPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.json_preview_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.JSON) } }
+            })
             if (CsvPreview.eligible(entry,snapshot)) {
                 addView(Button(this@MainActivity).apply {
                     text = getString(R.string.csv_preview_comma)
@@ -1720,7 +1726,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1732,6 +1738,7 @@ class MainActivity : Activity() {
         data class Text(val value: TextPreview) : PreviewContent
         data class Subtitle(val value: SubtitlePreview.Observation) : PreviewContent
         data class Csv(val value: CsvPreview.Observation) : PreviewContent
+        data class Json(val value: JsonPreview.Observation) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
@@ -1753,6 +1760,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
+            PreviewMode.JSON -> JsonPreview.eligible(entry,snapshot)
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
@@ -1788,6 +1796,7 @@ class MainActivity : Activity() {
         render()
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
+            PreviewMode.JSON -> R.string.json_preview_unavailable
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
@@ -1811,6 +1820,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.JSON -> PreviewContent.Json(SafJsonReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON ->
                             PreviewContent.Csv(SafCsvReader(applicationContext)
                                 .read(selected,selectedTrail.currentId,entry,snapshot,cancellation,
@@ -1904,6 +1915,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
                         is PreviewContent.Csv -> showCsvPreview(preview.value)
+                        is PreviewContent.Json -> showJsonPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -1942,6 +1954,31 @@ class MainActivity : Activity() {
             clearDeniedListing()
             render()
         }
+    }
+
+    private fun showJsonPreview(value: JsonPreview.Observation) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.json_preview_notice,value.values)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                typeface = android.graphics.Typeface.MONOSPACE
+                text = value.text
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.json_preview_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showCsvPreview(value: CsvPreview.Observation) {
