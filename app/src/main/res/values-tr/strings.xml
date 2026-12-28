@@ -325,4 +325,13 @@
     <string name="git_head_branch">Bildirilen dal referansı: %1$s</string>
     <string name="git_head_detached">Bildirilen bağımsız nesne kimliği: %1$s</string>
     <string name="git_head_notice">Yalnızca seçilen HEAD dosyası okundu (en fazla 1024 bayt, sınırlı ASCII biçimi). Referans çözümlenmedi, depo veya commit doğrulanmadı, Git komutu çalıştırılmadı. Çalışma ağacının durumu bilinmiyor.</string>
+    <string name="automation_title">Kural önizlemesi (deneme)</string>
+    <string name="automation_empty">Boş dosyaları incele</string>
+    <string name="automation_medium">1 ile 32 MiB arasındaki dosyaları incele</string>
+    <string name="automation_notice">Yalnızca bu klasörün üst verileri incelendi. Dosya okunmadı, değiştirilmedi, kopyalanmadı veya silinmedi. Zamanlanmış ya da arka plan işlemi yok. Adlar ve boyutlar sağlayıcı gözlemidir, sabit sürüm değildir.</string>
+    <string name="automation_summary">Eşleşen: %1$d; bildirilen toplam: %2$s; hariç tutulan belirsiz kayıt: %3$d</string>
+    <string name="automation_row">%1$s — %2$s</string>
+    <string name="automation_incomplete">Klasör listesi eksik. Kural sonucu oluşturulmadı.</string>
+    <string name="automation_invalid">Klasör üst verileri belirsiz veya desteklenen sınırı aşıyor.</string>
+    <string name="automation_quota">İnceleme 32 dosyayı veya 128 MiB sınırını aşıyor. Kısmi sonuç oluşturulmadı.</string>
 </resources>

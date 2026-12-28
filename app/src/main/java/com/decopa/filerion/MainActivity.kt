@@ -39,6 +39,7 @@ import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.StorageAnalysis
+import com.decopa.filerion.core.AutomationPreview
 import com.decopa.filerion.core.StorageKind
 import com.decopa.filerion.storage.SafDuplicateScanner
 import com.decopa.filerion.core.ExplorerPanes
@@ -615,6 +616,51 @@ class MainActivity : Activity() {
         if (value.bitLength() <= 63)
             android.text.format.Formatter.formatFileSize(this, value.toLong())
         else getString(R.string.storage_exact_bytes, value.toString())
+
+    private fun showAutomationPreview(snapshot: DirectoryResult.Entries) {
+        val tab = tabs.active ?: return
+        val identity = renderIdentity
+        fun current() = active && !loading && !pickerOpen && !exportSession.busy &&
+            !previewLoading && !scanLoading && !externalLoading && !recoveryLoading &&
+            !exportLoading && tabs.active === tab && result === snapshot && renderIdentity === identity
+        if (!current()) return
+        propertiesDialog?.dismiss()
+        val labels = arrayOf(getString(R.string.automation_empty),getString(R.string.automation_medium))
+        val rules = listOf(AutomationPreview.Rule(1,0,0),
+            AutomationPreview.Rule(1,1024L*1024,ExportPolicy.MAX_BYTES))
+        val chooser = AlertDialog.Builder(this).setTitle(R.string.automation_title)
+            .setItems(labels) { _, which ->
+                if (!current() || which !in rules.indices) return@setItems
+                val review = AutomationPreview.evaluate(rules[which],snapshot)
+                val body = when (review) {
+                    is AutomationPreview.Result.Blocked -> getString(when (review.reason) {
+                        AutomationPreview.Block.INCOMPLETE -> R.string.automation_incomplete
+                        AutomationPreview.Block.INVALID_LISTING -> R.string.automation_invalid
+                        AutomationPreview.Block.QUOTA -> R.string.automation_quota
+                    })
+                    is AutomationPreview.Result.Review -> buildString {
+                        append(getString(R.string.automation_summary,review.matches.size,
+                            android.text.format.Formatter.formatFileSize(this@MainActivity,review.totalBytes),
+                            review.uncertain))
+                        for (match in review.matches) {
+                            append("\n")
+                            append(getString(R.string.automation_row,match.label,
+                                android.text.format.Formatter.formatFileSize(this@MainActivity,match.bytes)))
+                        }
+                    }
+                }
+                if (!current()) return@setItems
+                val dialog = AlertDialog.Builder(this).setTitle(labels[which])
+                    .setMessage(getString(R.string.automation_notice)+"\n\n"+body)
+                    .setPositiveButton(android.R.string.ok,null).create()
+                propertiesDialog = dialog
+                dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+                dialog.show()
+            }.setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = chooser
+        chooser.setOnDismissListener { if (propertiesDialog === chooser) propertiesDialog = null }
+        chooser.show()
+    }
 
     private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
         if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
@@ -1996,6 +2042,9 @@ class MainActivity : Activity() {
                 if (validListing()) confirmDuplicateScan(listing)
             }, LinearLayout.LayoutParams(0, -2, 1f))
             column.addView(analysisActions)
+            column.addView(button(R.string.automation_title,canSelect) {
+                if (validListing()) showAutomationPreview(listing)
+            })
             column.addView(button(if (selecting) R.string.selection_exit else R.string.selection_start, canSelect) {
                 if (validListing()) {
                     if (selection.active(listing)) selection.end() else selection.begin(listing)

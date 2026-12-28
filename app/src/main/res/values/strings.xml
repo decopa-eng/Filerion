@@ -325,4 +325,13 @@
     <string name="git_head_branch">Declared branch reference: %1$s</string>
     <string name="git_head_detached">Declared detached object ID: %1$s</string>
     <string name="git_head_notice">Only the selected HEAD file was read (up to 1024 bytes, restricted ASCII format). No reference was resolved, repository validated, commit checked or Git command executed. Working tree status is unknown.</string>
+    <string name="automation_title">Rule preview (dry run)</string>
+    <string name="automation_empty">Review empty files</string>
+    <string name="automation_medium">Review files from 1 to 32 MiB</string>
+    <string name="automation_notice">Metadata review of this folder only. No file was read, changed, copied or deleted. No scheduled or background operation. Names and sizes are provider observations, not stable versions.</string>
+    <string name="automation_summary">Matches: %1$d; reported total: %2$s; uncertain entries excluded: %3$d</string>
+    <string name="automation_row">%1$s — %2$s</string>
+    <string name="automation_incomplete">Folder listing is incomplete. No rule result.</string>
+    <string name="automation_invalid">Folder metadata is ambiguous or exceeds the supported bound.</string>
+    <string name="automation_quota">Review exceeds 32 files or 128 MiB. No partial result was produced.</string>
 </resources>
