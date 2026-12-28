@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "commit": "12c1f524c471a17705f7511f3f1f68724a3443ae",
+  "run_id": 52356480548,
+  "job_id": 161937817145,
+  "conclusion": "success",
+  "planning_run": 52356480551,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 754,
+    "reports": 96,
+    "tests": 754,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "12c1f524c471a17705f7511f3f1f68724a3443ae",
+    "apk_sha256": "c853411a202923291f299ecf16f54cd7bfe38a23e23e2b8018a47f7b1d1c6be2",
+    "apk_bytes": 4440697,
+    "unit_tests": {
+      "tests": 754,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "12c1f524c471a17705f7511f3f1f68724a3443ae",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "af263114766eb9c032708bd3e65a05ab77c84bf813cf2a7fd984bb67adc82dc7",
+    "apk_bytes": 4440817,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52356480548.json",
+  "method_count": 754,
+  "method_chunks": 31,
+  "scope": "Bounded JPEG orientation declaration and image dimensions; two exact pure host methods, compile/lint/static guards. No actual displayed rotation, full EXIF, writes, provider/device acceptance. Later UI grant-loss guards not part of this source."
+}

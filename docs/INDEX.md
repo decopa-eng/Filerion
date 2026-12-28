@@ -715,3 +715,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified duplicate logical accounting (752 host tests)](quality/DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json)
 - [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52355437451.json)
+
+- [Verified JPEG orientation observation (754 host tests)](quality/JPEG-ORIENTATION-BUILD-52356480548.json)
+- [Observed method identities and outcomes (754)](quality/JUNIT-METHODS-52356480548.json)

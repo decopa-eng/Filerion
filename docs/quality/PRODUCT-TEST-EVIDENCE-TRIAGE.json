@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 209,
+    "direct_partial_host": 211,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 153,
+    "unmatched_direct_evidence": 151,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2317,6 +2317,22 @@
       "host_run": 52355437451,
       "host_evidence": "docs/quality/DUPLICATE-LOGICAL-SUMMARY-BUILD-52355437451.json",
       "method_index": "docs/quality/JUNIT-METHODS-52355437451.json"
+    },
+    {
+      "key": "jpeg_orientation_exact",
+      "name": "JpegOrientationTest",
+      "blob_sha": "1fac96e7ca298ea7a586e6af8473c1500e94f4a4",
+      "methods": [
+        "readsOnlyDeclaredIfd0OrientationInBothByteOrdersWithoutChangingBytes",
+        "malformedAmbiguousAndOutOfBudgetMetadataNeverBecomesOrientation"
+      ],
+      "covered": "Bounded pre-scan JPEG APP1/IFD0 orientation declaration, both TIFF byte orders, values 1–8, unchanged synthetic input, absent/malformed/duplicate/oversized input unknown.",
+      "gap": "Synthetic orientation declaration only, not decoder rotation, full EXIF fields, GPS/timestamp validation, edit preview/write/readback or actual provider/device behavior.",
+      "path": "app/src/test/java/com/decopa/filerion/core/JpegOrientationTest.kt",
+      "app_source": "12c1f524c471a17705f7511f3f1f68724a3443ae",
+      "host_run": 52356480548,
+      "host_evidence": "docs/quality/JPEG-ORIENTATION-BUILD-52356480548.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52356480548.json"
     }
   ],
   "rows": [
@@ -4564,11 +4580,29 @@
         "FLR-34"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "jpeg_orientation_exact"
+      ],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only bounded declared orientation and unchanged input assertions; actual device, complete metadata and editing remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "jpeg_orientation_exact",
+          "methods": [
+            "readsOnlyDeclaredIfd0OrientationInBothByteOrdersWithoutChangingBytes",
+            "malformedAmbiguousAndOutOfBudgetMetadataNeverBecomesOrientation"
+          ],
+          "registry_steps": [
+            "Format-specific metadata read/write; preserve unsupported fields."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic orientation declaration only, not decoder rotation, full EXIF fields, GPS/timestamp validation, edit preview/write/readback or actual provider/device behavior."
+        }
+      ]
     },
     {
       "id": "TST-068",
@@ -13776,11 +13810,29 @@
         "FLR-34"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "jpeg_orientation_exact"
+      ],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only bounded declared orientation and unchanged input assertions; actual device, complete metadata and editing remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "jpeg_orientation_exact",
+          "methods": [
+            "readsOnlyDeclaredIfd0OrientationInBothByteOrdersWithoutChangingBytes",
+            "malformedAmbiguousAndOutOfBudgetMetadataNeverBecomesOrientation"
+          ],
+          "registry_steps": [
+            "Read and preview supported edits; attempt unsupported field; inspect unchanged original."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic orientation declaration only, not decoder rotation, full EXIF fields, GPS/timestamp validation, edit preview/write/readback or actual provider/device behavior."
+        }
+      ]
     },
     {
       "id": "TST-397",
@@ -16280,6 +16332,25 @@
       "note": "752/752 duplicate logical accounting verified; TST-357 partial only, no product promotion or physical reclaim estimate.",
       "method_index": "docs/quality/JUNIT-METHODS-52355437451.json",
       "rows_with_method_subsets": 214,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "12c1f524c471a17705f7511f3f1f68724a3443ae",
+      "previous_counts": {
+        "direct_partial_host": 209,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 153,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "jpeg_orientation_exact"
+      ],
+      "note": "754/754 exact JPEG source verified; TST-067/396 partial only. TST-372 actual displayed rotation remains unqualified. Later root-grant dispatch run 52357208575 cancelled; descendant 755 source queued, no rerun requested.",
+      "method_index": "docs/quality/JUNIT-METHODS-52356480548.json",
+      "rows_with_method_subsets": 216,
       "remaining_provisional_links": 0
     }
   ]
