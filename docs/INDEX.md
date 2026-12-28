@@ -659,3 +659,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (718, view denial)](quality/JUNIT-METHODS-52306732946.json)
 - [Verified optimized text preview build (719 host tests)](quality/TEXT-PREVIEW-BUILD-52308292629.json)
 - [Observed method identities and outcomes (719)](quality/JUNIT-METHODS-52308292629.json)
+- [Verified draft optimization build (721 host tests)](quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json)
+- [Observed method identities and outcomes (721)](quality/JUNIT-METHODS-52310179229.json)

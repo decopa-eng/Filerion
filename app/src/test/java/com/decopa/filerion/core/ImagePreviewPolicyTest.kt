@@ -94,4 +94,30 @@ class ImagePreviewPolicyTest {
         }
         expectIo { ImagePreviewPolicy.read({ stream }) }
     }
+
+    @Test fun temporaryEncodedBufferClearedOnSuccessErrorAndCancellation() {
+        fun inspect(payload: ByteArray, cancel: Boolean = false): ByteArray? {
+            var borrowed: ByteArray? = null
+            var closed = false
+            val input = object : ByteArrayInputStream(payload) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    borrowed = b
+                    return super.read(b, off, len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            try {
+                return ImagePreviewPolicy.read({ input }, { cancel && closed })
+            } catch (_: IOException) {
+                return null
+            } finally {
+                assertTrue(closed)
+                assertTrue(requireNotNull(borrowed).all { it == 0.toByte() })
+            }
+        }
+        val payload = byteArrayOf(1,2,3,4)
+        assertArrayEquals(payload, requireNotNull(inspect(payload)))
+        assertNull(inspect(byteArrayOf()))
+        assertNull(inspect(payload, cancel = true))
+    }
 }

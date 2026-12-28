@@ -19,27 +19,37 @@ class SafImageReader(context: Context) {
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): Bitmap {
         if (!ImagePreviewPolicy.eligible(entry, snapshot)) throw IOException("Unsupported image preview")
-        val bytes = scoped.read(tree, parentId, entry, snapshot, cancellation, ImagePreviewPolicy::read)
-        cancellation.throwIfCanceled()
-        var target: PreviewDimensions? = null
-        val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
-            cancellation.throwIfCanceled()
-            if (info.mimeType != entry.mimeType) throw IOException("Decoded MIME type mismatch")
-            if (info.isAnimated) throw IOException("Animated image preview unsupported")
-            val size = ImagePreviewPolicy.dimensions(info.size.width, info.size.height)
-            target = size
-            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
-            decoder.setTargetSize(size.width, size.height)
-            decoder.setOnPartialImageListener { false }
-        }
+        // Retain ownership until the scoped reader has revalidated metadata and
+        // access after decoding, not merely after reading compressed bytes.
+        var owned: Bitmap? = null
         try {
-            cancellation.throwIfCanceled()
-            ImagePreviewPolicy.validateDecoded(bitmap.width, bitmap.height, bitmap.allocationByteCount,
-                target ?: throw IOException("Missing decoded dimensions"))
-            return bitmap
-        } catch (failure: Exception) {
-            bitmap.recycle()
-            throw failure
+            val result = scoped.read(tree, parentId, entry, snapshot, cancellation) { open, cancelled ->
+                val bytes = ImagePreviewPolicy.read(open, cancelled)
+                try {
+                    cancellation.throwIfCanceled()
+                    var target: PreviewDimensions? = null
+                    val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                        cancellation.throwIfCanceled()
+                        if (info.mimeType != entry.mimeType) throw IOException("Decoded MIME type mismatch")
+                        if (info.isAnimated) throw IOException("Animated image preview unsupported")
+                        val size = ImagePreviewPolicy.dimensions(info.size.width, info.size.height)
+                        target = size
+                        decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                        decoder.setTargetSize(size.width, size.height)
+                        decoder.setOnPartialImageListener { false }
+                    }
+                    owned = bitmap
+                    cancellation.throwIfCanceled()
+                    ImagePreviewPolicy.validateDecoded(bitmap.width, bitmap.height, bitmap.allocationByteCount,
+                        target ?: throw IOException("Missing decoded dimensions"))
+                    bitmap
+                } finally { bytes.fill(0) }
+            }
+            owned = null
+            return result
+        } finally {
+            // Includes rejection by the final scoped check after a successful decode.
+            owned?.recycle()
         }
     }
 }

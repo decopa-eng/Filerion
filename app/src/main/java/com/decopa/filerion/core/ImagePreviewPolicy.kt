@@ -41,20 +41,22 @@ object ImagePreviewPolicy {
         }
         check()
         val bytes = ByteArray(MAX_BYTES + 1)
-        var count = 0
-        open().use { input ->
-            while (count < bytes.size) {
-                check()
-                val remaining = bytes.size - count
-                val n = input.read(bytes, count, remaining)
-                check()
-                if (n == -1) break
-                if (n <= 0 || n > remaining) throw IOException("Invalid stream progress")
-                count += n
+        try {
+            var count = 0
+            open().use { input ->
+                while (count < bytes.size) {
+                    check()
+                    val remaining = bytes.size - count
+                    val n = input.read(bytes, count, remaining)
+                    check()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) throw IOException("Invalid stream progress")
+                    count += n
+                }
             }
-        }
-        check()
-        if (count == 0 || count > MAX_BYTES) throw IOException("Image payload outside preview bound")
-        return bytes.copyOf(count)
+            check()
+            if (count == 0 || count > MAX_BYTES) throw IOException("Image payload outside preview bound")
+            return bytes.copyOf(count)
+        } finally { bytes.fill(0) }
     }
 }

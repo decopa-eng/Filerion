@@ -1,10 +1,11 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-28
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `6cc810678231531598cd5fa95566b0f5070b2686` (719/719); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb` (721/721); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
 
-- [Latest verified standard Android build](../quality/TEXT-PREVIEW-BUILD-52308292629.json): 719/719, 85 reports, signed 4282128-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52308292629.json). Optimized text preview host regression passed, no measured resource gain or device acceptance; no retained APK.
+- [Latest verified standard Android build](../quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json): 721/721, 85 reports, signed 4282692-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52310179229.json). Draft optimization regressions passed, real RAM/CPU and device acceptance open; no retained APK.
+- [Historical text preview standard Android build](../quality/TEXT-PREVIEW-BUILD-52308292629.json): 719/719, 85 reports, signed 4282128-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52308292629.json). Optimized text preview host regression passed, no measured resource gain or device acceptance; no retained APK.
 - [Historical view denial standard Android build](../quality/VIEW-DENIAL-BUILD-52306732946.json): 718/718, 85 reports, signed 4281764-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52306732946.json). View-denial revision compile/lint passed, device behavior not_run. no retained APK.
 - [Historical duplicate denial standard Android build](../quality/DUPLICATE-DENIAL-BUILD-52306109010.json): 718/718, 85 reports, signed 4281648-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52306109010.json). Duplicate denied-scope host test passed. no retained APK/device acceptance.
 - [Historical checksum refinement standard Android build](../quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json): 717/717, 85 reports, signed 4,280,928-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52305373732.json). no retained APK or device acceptance.
@@ -25,7 +26,7 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 | SQLite snapshot and backup retention | FIND-053, FIND-120 | Header inspection only for SQLite; no live snapshot consistency claim or automatic deletion of last recoverable backup. |
 | Journal and durability | FIND-060 | Retain uncertain checkpoints and require explicit review; host atomic record and digest evidence is not external provider durability. |
 
-Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 719 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
+Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 721 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
 
 ## Remaining execution order
 
