@@ -56,6 +56,12 @@
     <string name="property_modified">Değiştirilme: %1$s</string>
     <string name="property_snapshot_notice">Yüklenen klasör listesindeki bilgiler; güncel bilgi için yenile. Klasör boyutları hesaplanmaz.</string>
     <string name="loaded_summary">Yüklenen: %1$d klasör · %2$d dosya · %3$d türü bilinmeyen · %4$s bilinen dosya boyutu · %5$d boyutu bilinmeyen dosya. Alt klasörler hariç.</string>
+    <string name="preview_find">Önizlemede bul</string>
+    <string name="preview_find_notice">Yalnızca gösterilen metinde birebir, büyük/küçük harfe duyarlı arama. İlk 128 eşleşme vurgulanır. Ek dosya okuma veya arama kaydı yok.</string>
+    <string name="preview_find_input">Aranacak metin (en fazla 256 UTF-16 birimi)</string>
+    <string name="preview_find_invalid">Sınır içinde geçerli ve boş olmayan metin girin.</string>
+    <string name="preview_find_count">Gösterilen önizlemede %1$d eşleşme · %2$d vurgulandı.</string>
+    <string name="preview_find_partial">Gösterilen başlangıç bölümünde %1$d eşleşme · %2$d vurgulandı. Gösterilmeyen içerik aranmadı.</string>
     <string name="preview_text">Metin önizleme</string>
     <string name="preview_loading">Önizleme okunuyor…</string>
     <string name="preview_unavailable">Metin önizlemesi kullanılamıyor. Yalnızca geçerli UTF-8 düz metin desteklenir.</string>

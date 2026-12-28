@@ -679,4 +679,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (734)](quality/JUNIT-METHODS-52324807768.json)
 - [Verified denied-tab filter cleanup (735 host tests)](quality/DENIED-TAB-FILTER-BUILD-52325939961.json)
 - [Observed method identities and outcomes (735)](quality/JUNIT-METHODS-52325939961.json)
+- [Verified compact layout build (735 host tests)](quality/COMPACT-LAYOUT-BUILD-52327134960.json)
+- [Observed method identities and outcomes (735, layout)](quality/JUNIT-METHODS-52327134960.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

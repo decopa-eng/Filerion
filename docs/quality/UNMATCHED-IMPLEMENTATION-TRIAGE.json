@@ -285,7 +285,16 @@
     "ids": [
       "TST-082"
     ],
-    "scope": "Single-pane scrollable header and list-space correction authored at 36592ccd0d479a2d9c6ee10ed88af5a54552a21d; exact Foundation 52327134960 pending",
+    "scope": "Exact layout revision 735/735 build and lint passed, no new host assertion",
+    "evidence": "docs/quality/COMPACT-LAYOUT-BUILD-52327134960.json",
     "remaining": "Actual Android compact/large-text/keyboard/focus acceptance."
+  },
+  "preview_find_slice": {
+    "ids": [
+      "TST-012",
+      "TST-287"
+    ],
+    "scope": "Literal case-sensitive search of bounded displayed text only; authored, exact 737-test CI required",
+    "remaining": "No file-wide/indexed/regex/OCR search, unsupported-file coverage, actual UI or revocation lifecycle."
   }
 }

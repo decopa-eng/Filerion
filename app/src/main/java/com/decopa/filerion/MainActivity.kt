@@ -93,6 +93,7 @@ import com.decopa.filerion.storage.SafNewDocumentExporter
 import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
+import com.decopa.filerion.core.PreviewFind
 import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
 import com.decopa.filerion.core.SqliteHeader
@@ -1404,7 +1405,7 @@ class MainActivity : Activity() {
                     if (preview == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     when (preview) {
-                        is PreviewContent.Text -> showPreview(preview.value)
+                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
@@ -1532,17 +1533,85 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showPreview(preview: TextPreview) {
-        val content = if (preview.text.isEmpty()) getString(R.string.preview_empty) else preview.text
-        val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
+    private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long) {
+        if (!active || loading || pickerOpen || exportSession.busy ||
+            result !== snapshot || tabs.active?.id != tabId) return
         propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
+        content.addView(TextView(this).apply { text = notice })
+        content.addView(TextView(this).apply { setText(R.string.preview_find_notice) })
+        val input = EditText(this).apply {
+            hint = getString(R.string.preview_find_input)
+            contentDescription = getString(R.string.preview_find_input)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val shown = TextView(this).apply {
+            text = preview.text.ifEmpty { getString(R.string.preview_empty) }
+        }
+        val find = Button(this).apply { setText(R.string.preview_find) }
+        content.addView(input)
+        content.addView(find)
+        content.addView(status)
+        content.addView(shown)
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.preview_text)
-            .setMessage(notice + "\n\n" + content)
+            .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                status.text = ""
+                shown.text = preview.text.ifEmpty { getString(R.string.preview_empty) }
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        find.setOnClickListener {
+            if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
+                tabs.active?.id != tabId || propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            val found = PreviewFind.find(preview,input.text.toString())
+            if (found == null) {
+                status.setText(R.string.preview_find_invalid)
+                shown.text = preview.text.ifEmpty { getString(R.string.preview_empty) }
+                return@setOnClickListener
+            }
+            status.text = getString(if (found.partial) R.string.preview_find_partial else R.string.preview_find_count,
+                found.count,found.highlights.size)
+            if (found.highlights.isEmpty()) {
+                shown.text = preview.text.ifEmpty { getString(R.string.preview_empty) }
+            } else {
+                val marked = android.text.SpannableString(preview.text)
+                for (hit in found.highlights) {
+                    marked.setSpan(android.text.style.BackgroundColorSpan(accent),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    marked.setSpan(android.text.style.ForegroundColorSpan(backgroundColor),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    marked.setSpan(android.text.style.StyleSpan(Typeface.BOLD),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                shown.text = marked
+            }
+        }
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            shown.text = ""
+            status.text = ""
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
         dialog.show()
     }
 

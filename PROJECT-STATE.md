@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `36592ccd0d479a2d9c6ee10ed88af5a54552a21d`, 735/735, 89 reports, zero failures/errors/skips, signed standard debug APK 4342805 bytes, zero permissions. [Build](docs/quality/COMPACT-LAYOUT-BUILD-52327134960.json) and [method index](docs/quality/JUNIT-METHODS-52327134960.json); no retained APK. Compact layout compiled/linted; actual Android layout, focus and accessibility not_run. New preview find (TST-012/287) searches only displayed sanitized bounded text, literal case-sensitive non-overlapping count and max 128 highlighted matches, explicit partial coverage, no additional file read or query persistence. Two targeted host methods authored; 737 expected, exact new CI required.
+
+455 proposed product IDs remain not_run; 198 direct partial host candidates, 203 with explicit method subsets, 164 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe preview find CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — compact layout pending
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `9d8f7512568cf379baf709ab0bad57d82b18e3ac`, 735/735, 89 reports, zero failures/errors/skips, signed standard debug APK 4342465 bytes, zero permissions. [Build](docs/quality/DENIED-TAB-FILTER-BUILD-52325939961.json) and [method index](docs/quality/JUNIT-METHODS-52325939961.json); no retained APK. Exact denied-tab query/type cleanup host method passed; actual OS revoke not_run. Current application source `36592ccd0d479a2d9c6ee10ed88af5a54552a21d` adds shared scrollable header and weighted list space for single/split panes, 735 expected, workflows 52327135113 completed/success; 52327134960 in_progress/none at observation. No extra unit test or actual Android layout/focus claim.
 
 455 proposed product IDs remain not_run; 198 direct partial host candidates, 203 with explicit method subsets, 164 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe compact layout CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — compact layout authored
 
@@ -1078,3 +1084,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52325939961/job161832322749 passed 735/735, 89 reports and 735 unique method identities. TST-092/285 exact-tab denial cleanup assertions linked, all product statuses unchanged. Compact layout correction exact build 52327135113 completed/success; 52327134960 in_progress/none. No additional JVM tests authored; real Android layout/focus deferred. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52327134960/job161836452411 passed 735/735, 89 reports and unique method outcomes; compact layout exact build/lint verified, actual layout/focus deferred. TST-012/287 narrow displayed-text literal search added; explicit partial prefix and count, bounded highlights, exact scope and dialog guards, no provider IO, no saved query, requested IME privacy, cleared UI on dismiss. Two necessary methods authored for Unicode offsets/literal/partial/no-match and bounds/invalid query. 737 expected; no regex/FTS/OCR, folder-wide search or full product acceptance. Central management role remains separate; no newer central directive identified in indexed HEAD. WP-11 in progress.
