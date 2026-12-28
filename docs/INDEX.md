@@ -546,3 +546,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault streaming fixture](quality/probes/VaultStreamingProbe.java)
 - [Vault streaming fixture retrieval failure](quality/VAULT-STREAM-FIXTURE-52221944304-FAILURE.json)
 - [Vault streaming fixture retry evidence](quality/VAULT-STREAM-FIXTURE-52221944304.json)
+- [Isolated Tink adapter](quality/probes/TinkVaultObjectCipherCandidate.kt)
