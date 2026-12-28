@@ -630,4 +630,55 @@ internal class VaultObjectStore(
             } finally { key.fill(0) }
         } finally { active = false }
     }
+
+    /** First snapshot only; the creation ceremony must have authenticated
+     * the independently read recovery record before calling this method.
+     * No existing directory is eligible. Empty snapshot is published before
+     * provisioning a fresh device slot. No implicit current pointer, retry,
+     * deletion or rollback of uncertain effects. */
+    @Synchronized
+    internal fun createInitialSnapshot(binding: VaultSnapshotBinding, dataKey: ByteArray,
+                                       records: VaultDeviceRecordStore,
+                                       cipherFactory: (ByteArray) -> VaultObjectCipher,
+                                       cancelled: () -> Boolean): VaultSnapshotBinding = checked {
+        val id = binding.manifest
+        if (active || id.generation != 1L || id.sequence != 1L ||
+            dataKey.size != 32 || VaultManifest.encodedSize(0).toLong() > maxStoredBytes / 2)
+            throw rejected()
+        active = true
+        val key = dataKey.copyOf()
+        try {
+            check(cancelled)
+            vacant(directory)
+            // Require the selected provider to be constructible even though
+            // the empty manifest has no object ciphertext to authenticate.
+            cipherFactory(key)
+            check(cancelled)
+            Files.createDirectory(directory)
+            if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+            val pending = directory.resolve(manifestStem(id) + ".manifest.pending")
+            val target = directory.resolve(manifestStem(id) + ".manifest")
+            val encoded = FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
+                val bytes = VaultManifest.seal(id,key,emptyList())
+                val buffer = java.nio.ByteBuffer.wrap(bytes)
+                while (buffer.hasRemaining()) {
+                    check(cancelled)
+                    if (channel.write(buffer) <= 0) throw rejected()
+                }
+                channel.force(true)
+                bytes
+            }
+            val observed = readManifest(pending,cancelled)
+            if (!observed.contentEquals(encoded) || VaultManifest.open(id,key,observed).isNotEmpty())
+                throw rejected()
+            check(cancelled)
+            linkRestored(pending,target,encoded.size.toLong())
+            check(cancelled)
+            records.provision(binding.slot,key)
+            binding
+        } finally {
+            key.fill(0)
+            active = false
+        }
+    }
 }

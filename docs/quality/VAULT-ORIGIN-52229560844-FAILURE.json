@@ -1,0 +1,14 @@
+{
+  "run_id": 52229560844,
+  "job_id": 161514023347,
+  "commit": "87a60574e7c6014a43f8822415f83c7c2a2aadb9",
+  "conclusion": "failure",
+  "stage": "first AndroidX upstream archive comparison",
+  "error": "Upstream archive drift",
+  "mapping_result": "not_reported",
+  "exact_cause": "not_established",
+  "planning_run": 52229560843,
+  "planning_conclusion": "success",
+  "license_clearance": false,
+  "publisher_trust_verified": false
+}

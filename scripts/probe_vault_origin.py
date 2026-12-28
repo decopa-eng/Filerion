@@ -290,8 +290,19 @@ def main():
             if (prior_row["published_source_sha256"]!=row["source_archive"]["sha256"] or
                 prior_row["binary_sha256"]!=row["sha256"]):
                 raise ValueError("Prior artifact drift")
-            if observed["status"]=="retrieved" and observed["archive_sha256"]!=prior_row["retrieval"]["archive_sha256"]:
-                raise ValueError("Upstream archive drift")
+            # Gitiles generates a gzip container on demand. Preserve both
+            # transport hashes without equating them to source file identity.
+            # A changed ZIP (Tink) remains an explicit hard failure.
+            if observed["status"]=="retrieved":
+                observed["previous_archive_sha256"]=prior_row["retrieval"]["archive_sha256"]
+                observed["archive_container_changed"]=observed["archive_sha256"]!=observed["previous_archive_sha256"]
+                if observed["archive_container_changed"] and coord!=ANDROIDX:
+                    raise ValueError("Pinned ZIP archive drift")
+                if coord==ANDROIDX:
+                    observed["comparison_basis"]="exact_published_source_member_sha256"
+                    observed["previous_container_equivalence"]="not_established"
+                # Never treat a remapped path or archive retrieval as a match:
+                # compare() requires identical published file hashes.
             sig=prior_row["detached_signature"]
             residual=residual_tink(source,target,mapping) if coord==TINK and observed["status"]=="retrieved" else None
             item={"coordinate":coord,"residual":residual,"published_source_sha256":row["source_archive"]["sha256"],

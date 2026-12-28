@@ -120,4 +120,79 @@ class VaultRecoveryFilesTest {
             } catch (_: StagedCopy.Cancelled) { }
         }
     }
+
+    private fun emptyCipher(): VaultObjectCipher = object : VaultObjectCipher {
+        override fun encrypting(sink: OutputStream, aad: ByteArray): OutputStream =
+            error("Empty snapshot must not encrypt objects")
+        override fun decrypting(source: InputStream, aad: ByteArray): InputStream =
+            error("Empty snapshot must not decrypt objects")
+    }
+
+    @Test fun newVaultRequiresIndependentRecoveryConfirmationAndFreshStorage() {
+        val backend = Keys()
+        val recordRoot = temp.root.toPath().resolve("new-vault-records")
+        val records = VaultDeviceRecordStore(recordRoot,VaultDeviceKeys(backend))
+        val root = temp.root.toPath().resolve("new-vault")
+        val store = VaultObjectStore(root,4096,16)
+        val workspace = PrivateCopyStager(temp.newFolder().toPath())
+        VaultCreation.prepare().use { ceremony ->
+            try { ceremony.reveal(); fail("Cannot reveal before export") }
+            catch (e: IOException) { assertEquals("Vault creation unavailable",e.message) }
+            val path = temp.newFile().toPath()
+            val target = Target(path)
+            ceremony.exportRecovery(workspace,UUID.randomUUID(),target)
+            val shown = ceremony.reveal()
+            val entered = shown.copyOf()
+            shown.fill('\u0000')
+            val record = Files.readAllBytes(path)
+            assertEquals(0,backend.creates)
+            assertFalse(Files.exists(root))
+            assertFalse(Files.exists(recordRoot))
+            val before = target.reads
+            val binding = ceremony.finish(entered,store,records,{ emptyCipher() })
+            assertEquals(ceremony.binding,binding)
+            assertTrue(entered.all { it=='\u0000' })
+            assertTrue(target.reads>before)
+            assertEquals(1,backend.creates)
+            assertTrue(store.openBoundSnapshot(binding,records,{ emptyCipher() },0).isEmpty())
+            assertArrayEquals(record,Files.readAllBytes(path))
+            try {
+                ceremony.finish(CharArray(71),store,records,{ error("Cannot retry") })
+                fail("Cannot reuse creation")
+            } catch (e: IOException) { assertEquals("Vault creation unavailable",e.message) }
+            assertEquals(1,backend.creates)
+        }
+    }
+
+    @Test fun wrongRecoveryAndExistingStoreNeverCreateDeviceKey() {
+        val backend=Keys()
+        val records=VaultDeviceRecordStore(temp.root.toPath().resolve("denied-records"),VaultDeviceKeys(backend))
+        val workspace=PrivateCopyStager(temp.newFolder().toPath())
+        for (mode in listOf("wrong","changed","existing")) {
+            val root=temp.root.toPath().resolve("denied-"+mode)
+            VaultCreation.prepare().use { ceremony ->
+                val path=temp.newFile().toPath()
+                ceremony.exportRecovery(workspace,UUID.randomUUID(),Target(path))
+                val code=ceremony.reveal()
+                if (mode=="wrong") code[0]=if (code[0]=='A') 'B' else 'A'
+                if (mode=="changed") Files.write(path,Files.readAllBytes(path).also {
+                    it[it.lastIndex]=(it.last().toInt() xor 1).toByte()
+                })
+                if (mode=="existing") {
+                    Files.createDirectory(root)
+                    Files.write(root.resolve("preserved"),byteArrayOf(9))
+                }
+                try {
+                    ceremony.finish(code,VaultObjectStore(root,4096,16),records,
+                        { error("Must not construct cipher") })
+                    fail("Unexpected creation")
+                } catch (e: IOException) { assertEquals("Vault creation unavailable",e.message) }
+                assertTrue(code.all { it=='\u0000' })
+                assertEquals(0,backend.creates)
+                assertEquals(mode=="existing",Files.exists(root))
+                if (mode=="existing") assertArrayEquals(byteArrayOf(9),Files.readAllBytes(root.resolve("preserved")))
+            }
+        }
+        assertFalse(Files.exists(temp.root.toPath().resolve("denied-records")))
+    }
 }
