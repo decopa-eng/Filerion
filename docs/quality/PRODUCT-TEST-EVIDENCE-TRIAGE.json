@@ -3240,7 +3240,20 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse source/manifest static evidence; no direct JVM method or full product pass; qualify residual restore behavior at device stage and review remaining software controls.",
+      "static_evidence": [
+        {
+          "source": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+          "app_source": "bd589fff08b9a53c85ae66ba6e10f54b6ceb8253",
+          "run_id": 52318269084,
+          "checks": [
+            "FOUNDATION_BACKUP_SOURCE",
+            "FOUNDATION_BACKUP_MANIFEST (both candidates)"
+          ],
+          "scope": "Partial static configuration and compiled manifest references only",
+          "residual": "Actual ordinary backup/restore and log redaction remain unverified."
+        }
+      ]
     },
     {
       "id": "TST-040",
@@ -7116,7 +7129,20 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse source/manifest static evidence; no direct JVM method or full product pass; qualify residual restore behavior at device stage and review remaining software controls.",
+      "static_evidence": [
+        {
+          "source": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+          "app_source": "bd589fff08b9a53c85ae66ba6e10f54b6ceb8253",
+          "run_id": 52318269084,
+          "checks": [
+            "FOUNDATION_BACKUP_SOURCE",
+            "FOUNDATION_BACKUP_MANIFEST (both candidates)"
+          ],
+          "scope": "Partial static configuration and compiled manifest references only",
+          "residual": "Actual cloud/D2D restore, permitted settings schema and no auto-resume remain unverified."
+        }
+      ]
     },
     {
       "id": "TST-172",
@@ -11593,7 +11619,20 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse source/manifest static evidence; no direct JVM method or full product pass; qualify residual restore behavior at device stage and review remaining software controls.",
+      "static_evidence": [
+        {
+          "source": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+          "app_source": "bd589fff08b9a53c85ae66ba6e10f54b6ceb8253",
+          "run_id": 52318269084,
+          "checks": [
+            "FOUNDATION_BACKUP_SOURCE",
+            "FOUNDATION_BACKUP_MANIFEST (both candidates)"
+          ],
+          "scope": "Partial static configuration and compiled manifest references only",
+          "residual": "Valid/malformed restore fixtures and restart/session behavior remain unverified."
+        }
+      ]
     },
     {
       "id": "TST-342",
@@ -15067,6 +15106,23 @@
       ],
       "note": "Exact 725-source filename similarity regressions observed passed. Two new narrow direct partial rows; TST-360 image fixture remains unexercised. All 455 product status values unchanged.",
       "method_index": "docs/quality/JUNIT-METHODS-52317430200.json",
+      "rows_with_method_subsets": 199,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "3d9e6e4bde6556580bbc0c14fd6cb4b5c07dccfd",
+      "previous_counts": {
+        "direct_partial_host": 194,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 168,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "note": "725 exact backup revision methods passed. Three registry rows carry separate observed static policy evidence, not JUnit references or product acceptance. Unmatched method count unchanged.",
+      "static_evidence": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52318269084.json",
       "rows_with_method_subsets": 199,
       "remaining_provisional_links": 0
     }
