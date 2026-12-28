@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "packages": [
     {
       "id": "WP-00",
@@ -115,11 +115,15 @@
       "id": "WP-08",
       "title": "Vault & data protection",
       "exit": "Key lifecycle, portable restore, backup and fault tests",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-04"
       ],
-      "start_record": "docs/project/VAULT-EXECUTION.md"
+      "start_record": "docs/project/VAULT-EXECUTION.md",
+      "accepted_commit": "fa3c7895b29f4b986562010f9afad5d3e9c620fe",
+      "acceptance_record": "docs/project/WP08-SOFTWARE-REVIEW.md",
+      "evidence_record": "docs/quality/VAULT-BUILD-52254709151.json",
+      "acceptance_scope": "bounded key lifecycle, portable recovery and authenticated inventory/backup contracts, read-only backup inspection, isolated streaming and restore candidate only; no production Vault activation, dependency or format admission, full feature, device or release qualification"
     },
     {
       "id": "WP-09",

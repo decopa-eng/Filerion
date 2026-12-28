@@ -58,6 +58,15 @@ function validate(d){
    const candidate=ce.connect_candidate;
    ck(candidate?.commit===connect.accepted_commit&&candidate.package==="com.decopa.filerion.connecttest"&&same(candidate.permissions,["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"])&&candidate.lint==="passed"&&candidate.debug_signature_verified===true&&candidate.device_runtime==="not_run"&&candidate.release==="not_run"&&candidate.dependency_adoption===false,"Connect candidate boundary");
  }
+ const vault=W.get("WP-08"),ve=d.vaultEvidence,va=d.vaultAdapter,vp=d.vaultPublisher;
+ ck(same(vault.depends_on,["WP-04"])&&same(W.get("WP-09").depends_on,["WP-07","WP-08"])&&same(W.get("WP-10").depends_on,["WP-05","WP-08"]),"Vault gate bypass");
+ if(["in_progress","accepted"].includes(vault.status))ck(vault.start_record==="docs/project/VAULT-EXECUTION.md","Vault start record");
+ if(vault.status==="accepted"){
+   ck(vault.acceptance_record==="docs/project/WP08-SOFTWARE-REVIEW.md"&&vault.accepted_commit==="fa3c7895b29f4b986562010f9afad5d3e9c620fe"&&vault.evidence_record==="docs/quality/VAULT-BUILD-52254709151.json"&&vault.acceptance_scope==="bounded key lifecycle, portable recovery and authenticated inventory/backup contracts, read-only backup inspection, isolated streaming and restore candidate only; no production Vault activation, dependency or format admission, full feature, device or release qualification","Vault acceptance record");
+   ck(ve?.commit===vault.accepted_commit&&ve.run_id===52254709151&&ve.job_id===161593966078&&ve.conclusion==="success"&&ve.unit_tests?.tests===665&&ve.unit_tests.failures===0&&ve.unit_tests.errors===0&&ve.unit_tests.skipped===0&&ve.unit_test_reports===72&&ve.permissions===0&&ve.debug_signature_verified===true&&ve.lint==="passed"&&ve.device_runtime==="not_run"&&ve.release==="not_run"&&ve.dependency_adoption===false&&ve.planning_run===52254709181&&ve.planning_conclusion==="success","Vault evidence");
+   const candidate=d.thirdParty.components.find(x=>x.id==="DEP-012");
+   ck(candidate?.adopted===false&&candidate.status==="research_candidate"&&va?.commit==="ca48c5992a25ca428c805658116f43541c84c18a"&&va.run_id===52246195213&&va.job_id===161566716267&&va.conclusion==="success"&&va.tests===3&&va.errors===0&&va.failures===0&&va.skipped===0&&va.android_compile==="passed"&&va.legacy_interop==="passed"&&va.android_runtime==="not_run"&&va.dependency_adoption===false&&va.license_clearance===false&&va.publisher_trust_verified===false&&vp?.run_id===52231489453&&vp.verified_binary_and_source_pairs===0&&vp.strict_signature_acceptance===false&&vp.full_closure===false&&vp.dependency_adoption===false,"Vault candidate boundary");
+ }
  for(const [id,w] of W){
    ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
    if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
@@ -114,7 +123,13 @@ function negative(d){
  ["connect-wrong-evidence","Connect evidence",x=>{x.connectEvidence.commit="wrong"}],
  ["connect-fabricated-device-pass","Connect evidence",x=>{x.connectEvidence.device_runtime="passed"}],
  ["connect-permission-expansion","Connect candidate boundary",x=>{x.connectEvidence.connect_candidate.permissions.push("android.permission.ACCESS_NETWORK_STATE")}],
- ["connect-candidate-adoption","Connect candidate boundary",x=>{x.connectEvidence.connect_candidate.dependency_adoption=true}]
+ ["connect-candidate-adoption","Connect candidate boundary",x=>{x.connectEvidence.connect_candidate.dependency_adoption=true}],
+ ["vault-gate-bypass","Vault gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-09").depends_on=["WP-07"]}],
+ ["vault-missing-start","Vault start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-08").start_record}],
+ ["vault-missing-evidence","Vault acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-08").evidence_record}],
+ ["vault-fabricated-device-pass","Vault evidence",x=>{x.vaultEvidence.device_runtime="passed"}],
+ ["vault-candidate-adoption","Vault candidate boundary",x=>{x.thirdParty.components.find(y=>y.id==="DEP-012").adopted=true}],
+ ["vault-fabricated-publisher-pass","Vault candidate boundary",x=>{x.vaultPublisher.strict_signature_acceptance=true}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -131,7 +146,11 @@ const files={
   "safeCoreEvidence": "docs/quality/UNIVERSALFS-BUILD-52036312361.json",
   "explorerEvidence": "docs/quality/EXPLORER-BUILD-52039927165.json",
   "professionalEvidence": "docs/quality/PROFESSIONAL-BUILD-52044969519.json",
-  "connectEvidence": "docs/quality/CONNECT-BUILD-52247847975.json"
+  "connectEvidence": "docs/quality/CONNECT-BUILD-52247847975.json",
+  "vaultEvidence": "docs/quality/VAULT-BUILD-52254709151.json",
+  "vaultAdapter": "docs/quality/VAULT-SHARED-CORE-52246195213.json",
+  "vaultPublisher": "docs/quality/VAULT-PUBLISHER-52231489453.json",
+  "thirdParty": "docs/project/third-party.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));
 console.log(JSON.stringify(validate(data)));
