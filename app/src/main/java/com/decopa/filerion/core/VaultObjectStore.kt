@@ -12,8 +12,6 @@ import java.nio.file.Path
 import java.nio.file.StandardOpenOption.CREATE_NEW
 import java.nio.file.StandardOpenOption.WRITE
 import java.security.GeneralSecurityException
-import java.security.DigestInputStream
-import java.security.MessageDigest
 
 /** Observed exclusive ciphertext publication, not manifest membership or
  * authority to expose/delete plaintext. No plaintext digest or path persisted. */
@@ -88,12 +86,7 @@ internal class VaultObjectStore(
     private class DiskStage(private val path: Path) : VaultEncryptedStage {
         private var opened = false
         private var forced = false
-        private var readDigest: MessageDigest? = null
-        fun evidence(bytes: Long): StagedCopyEvidence {
-            val digest = readDigest ?: throw IOException("Missing readback")
-            readDigest = null
-            return StagedCopyEvidence(bytes, digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) })
-        }
+        private var read = false
         override fun openNewCiphertext(): OutputStream {
             if (opened) throw IOException("Stage already opened")
             val channel = FileChannel.open(path, CREATE_NEW, WRITE, NOFOLLOW_LINKS)
@@ -113,11 +106,10 @@ internal class VaultObjectStore(
         override fun reopenCiphertext(): InputStream {
             if (!forced || !Files.isRegularFile(path, NOFOLLOW_LINKS))
                 throw IOException("Stage not ready")
-            if (readDigest != null) throw IOException("Stage already read")
-            val digest = MessageDigest.getInstance("SHA-256")
+            if (read) throw IOException("Stage already read")
             val input = Files.newInputStream(path, NOFOLLOW_LINKS)
-            readDigest = digest
-            return DigestInputStream(input, digest)
+            read = true
+            return input
         }
     }
 
@@ -142,12 +134,12 @@ internal class VaultObjectStore(
             vacant(pending)
             admit(maxCiphertextBytes, cancelled)
             val stage = DiskStage(pending)
-            VaultObjectStreams.sealVerified(context, maxCiphertextBytes, cipher,
+            val evidence = VaultObjectStreams.sealVerified(context, maxCiphertextBytes, cipher,
                 stage, openPlaintext, cancelled)
             if (!Files.isRegularFile(pending, NOFOLLOW_LINKS)) throw rejected()
             val size = Files.size(pending)
             if (size <= context.plaintextBytes || size > maxCiphertextBytes) throw rejected()
-            val evidence = stage.evidence(size)
+            if (evidence.bytes != size) throw rejected()
             check(cancelled)
             // The trusted single-writer contract excludes changes between
             // verified readback and this exclusive same-directory hard link.
@@ -158,6 +150,44 @@ internal class VaultObjectStore(
             // No caller callback after link. Cleanup only the owned stage name.
             Files.delete(pending)
             VaultStoredObject(context, evidence)
+        } finally { active = false }
+    }
+
+    /** Authenticate the independently selected snapshot before opening any
+     * object. Preflight aggregate work bounds, then verify each exact final
+     * path with the admitted cipher. Unknown files and pending stages are
+     * not members. A failure returns no partial inventory. No pointer update,
+     * restore, plaintext export, or freshness guarantee. */
+    @Synchronized
+    fun verifyManifest(expected: VaultManifestId, dataKey: ByteArray, encoded: ByteArray,
+                       cipher: VaultObjectCipher, maxVerifyBytes: Long,
+                       cancelled: () -> Boolean = { false }): List<VaultStoredObject> = checked {
+        if (active || maxVerifyBytes < 0 || maxVerifyBytes > maxStoredBytes) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            val entries = VaultManifest.open(expected, dataKey, encoded)
+            if (entries.size > maxEntries) throw rejected()
+            var remaining = maxVerifyBytes
+            for (entry in entries) {
+                check(cancelled)
+                if (entry.ciphertextBytes > remaining) throw rejected()
+                remaining -= entry.ciphertextBytes
+            }
+            if (entries.isNotEmpty() && !Files.isDirectory(directory, NOFOLLOW_LINKS))
+                throw rejected()
+            for (entry in entries) {
+                check(cancelled)
+                val path = directory.resolve(stem(entry.context) + ".object")
+                if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                    Files.size(path) != entry.ciphertextBytes) throw rejected()
+                VaultObjectStreams.verifyStored(entry, cipher,
+                    { Files.newInputStream(path, NOFOLLOW_LINKS) }, cancelled)
+                if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                    Files.size(path) != entry.ciphertextBytes) throw rejected()
+            }
+            check(cancelled)
+            entries
         } finally { active = false }
     }
 }

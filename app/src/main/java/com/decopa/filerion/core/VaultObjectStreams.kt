@@ -110,14 +110,16 @@ internal object VaultObjectStreams {
         override fun close() = flush()
     }
 
-    private class BoundedSource(private val source: InputStream, limit: Long) : InputStream() {
+    private class BoundedSource(private val source: InputStream, private val limit: Long) : InputStream() {
         private var remaining = limit
         private var eof = false
+        private val digest = MessageDigest.getInstance("SHA-256")
         override fun read(): Int {
             val n = source.read()
             if (n == -1) { eof = true; return n }
             if (n !in 0..255 || remaining == 0L) throw IOException("Ciphertext budget exceeded")
             remaining--
+            digest.update(n.toByte())
             return n
         }
         override fun read(b: ByteArray, off: Int, len: Int): Int {
@@ -129,9 +131,15 @@ internal object VaultObjectStreams {
             if (n == -1) { eof = true; return n }
             if (n <= 0 || n > request) throw IOException("Invalid read")
             remaining -= n
+            digest.update(b, off, n)
             return n
         }
-        fun requireEnd() {
+        fun evidence(): StagedCopyEvidence {
+            requireEnd()
+            return StagedCopyEvidence(limit - remaining,
+                digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) })
+        }
+        private fun requireEnd() {
             // If the AEAD adapter ended without consuming physical EOF, reject
             // any trailing raw ciphertext instead of silently ignoring it.
             if (!eof && read() != -1) throw IOException("Trailing ciphertext")
@@ -139,8 +147,8 @@ internal object VaultObjectStreams {
         override fun close() {} // outer owner closes
     }
 
-    /** Returns no plaintext or plaintext hash; the caller receives success only
-     * after final stream authentication, close and readback comparison.
+    /** Returns only the observed ciphertext length and digest, after final
+     * stream authentication, close and plaintext readback comparison.
      * Caller independently sets storage quota and a cipher-specific upper bound. */
     fun sealVerified(context: VaultObjectContext, maxCiphertextBytes: Long,
                      cipher: VaultObjectCipher, stage: VaultEncryptedStage,
@@ -160,16 +168,43 @@ internal object VaultObjectStreams {
                 }
             }
             check(cancelled)
-            val observed = stage.reopenCiphertext().use { raw ->
-                val bounded = BoundedSource(raw, maxCiphertextBytes)
-                val digest = cipher.decrypting(bounded, context.aad()).use { decrypted ->
-                    scan(decrypted, context.plaintextBytes, buffer, cancelled)
-                }
-                bounded.requireEnd()
-                digest
+            val observed = readback(context, maxCiphertextBytes, cipher,
+                stage::reopenCiphertext, buffer, cancelled)
+            check(cancelled)
+            if (!MessageDigest.isEqual(written, observed.first)) throw rejected()
+            if (observed.second.bytes <= context.plaintextBytes) throw rejected()
+            observed.second
+        } finally { buffer.fill(0) }
+    }
+
+    /** Same readback path for sealing and inventory verification. Both exact
+     * plaintext length and physical ciphertext EOF must be authenticated;
+     * the encrypted hash/count cover bytes actually consumed by the adapter. */
+    private fun readback(context: VaultObjectContext, limit: Long, cipher: VaultObjectCipher,
+                         openCiphertext: () -> InputStream, buffer: ByteArray,
+                         cancelled: () -> Boolean): Pair<ByteArray, StagedCopyEvidence> =
+        openCiphertext().use { raw ->
+            val bounded = BoundedSource(raw, limit)
+            val plainDigest = cipher.decrypting(bounded, context.aad()).use { decrypted ->
+                scan(decrypted, context.plaintextBytes, buffer, cancelled)
             }
             check(cancelled)
-            if (!MessageDigest.isEqual(written, observed)) throw rejected()
+            plainDigest to bounded.evidence()
+        }
+
+    /** Read-only full verification against an independently authenticated
+     * manifest entry. Returns no plaintext or prefix and grants no export,
+     * freshness, deletion or publication authority. */
+    fun verifyStored(expected: VaultStoredObject, cipher: VaultObjectCipher,
+                     openCiphertext: () -> InputStream,
+                     cancelled: () -> Boolean = { false }): Unit = checked {
+        check(cancelled)
+        val buffer = ByteArray(BUFFER)
+        try {
+            val observed = readback(expected.context, expected.ciphertextBytes,
+                cipher, openCiphertext, buffer, cancelled)
+            check(cancelled)
+            if (observed.second != expected.evidence) throw rejected()
         } finally { buffer.fill(0) }
     }
 }

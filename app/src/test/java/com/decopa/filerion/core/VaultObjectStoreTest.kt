@@ -83,4 +83,72 @@ class VaultObjectStoreTest {
         assertFalse(Files.exists(root.resolve(stem(cancelled) + ".object")))
         assertFalse(Files.exists(root.resolve(stem(cancelled) + ".pending")))
     }
+
+    @Test fun authenticatedInventoryChecksExactFilesAndIgnoresOrphans() {
+        val root = temp.newFolder().toPath()
+        val ctx = context()
+        val store = VaultObjectStore(root, 1024, 16)
+        val receipt = store.seal(ctx, 8, FixtureCipher(), ::input)
+        val id = VaultManifestId(ctx.vault, ctx.generation, 1, UUID.randomUUID())
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        try {
+            val sealed = VaultManifest.seal(id, key, listOf(receipt))
+            val target = root.resolve(stem(ctx) + ".object")
+            Files.write(root.resolve("unknown.pending"), byteArrayOf(9))
+            Files.write(root.resolve("unknown.object"), byteArrayOf(9))
+            assertEquals(listOf(receipt), store.verifyManifest(id, key, sealed, FixtureCipher(), 4))
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 3) }
+            denied { store.verifyManifest(id.copy(sequence = 2), key, sealed, FixtureCipher(), 4) }
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(true), 4) }
+            // Same length and valid synthetic framing, but wrong ciphertext hash.
+            val original = Files.readAllBytes(target)
+            Files.write(target, byteArrayOf(42, 1, 2, 9))
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 4) }
+            Files.write(target, original + byteArrayOf(9))
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 8) }
+            Files.delete(target)
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 4) }
+            val pending = root.resolve(stem(ctx) + ".pending")
+            Files.write(pending, original)
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 4) }
+            Files.createSymbolicLink(target, pending)
+            denied { store.verifyManifest(id, key, sealed, FixtureCipher(), 4) }
+            assertTrue(Files.isSymbolicLink(target))
+            assertArrayEquals(original, Files.readAllBytes(pending))
+        } finally { key.fill(0) }
+    }
+
+    @Test fun inventoryPreflightsAllEntriesBeforeAnyCipherRead() {
+        val root = temp.newFolder().toPath()
+        val ctx = context()
+        val store = VaultObjectStore(root, 1024, 16)
+        val a = store.seal(ctx, 8, FixtureCipher(), ::input)
+        val b = store.seal(ctx.copy(objectId = UUID.randomUUID()), 8, FixtureCipher(), ::input)
+        val id = VaultManifestId(ctx.vault, ctx.generation, 1, UUID.randomUUID())
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        var reads = 0
+        val reader = object : VaultObjectCipher {
+            override fun encrypting(sink: OutputStream, aad: ByteArray): OutputStream =
+                error("Read-only verification")
+            override fun decrypting(source: InputStream, aad: ByteArray): InputStream {
+                reads++
+                return FixtureCipher().decrypting(source, aad)
+            }
+        }
+        try {
+            val sealed = VaultManifest.seal(id, key, listOf(a, b))
+            denied { store.verifyManifest(id, key, sealed, reader, 7) }
+            assertEquals(0, reads)
+            val bad = sealed.copyOf().also { it[it.lastIndex] = (it.last().toInt() xor 1).toByte() }
+            denied { store.verifyManifest(id, key, bad, reader, 8) }
+            assertEquals(0, reads)
+            try {
+                store.verifyManifest(id, key, sealed, reader, 8) { true }
+                fail("Expected cancellation")
+            } catch (_: StagedCopy.Cancelled) { }
+            assertEquals(0, reads)
+            assertEquals(setOf(a, b), store.verifyManifest(id, key, sealed, reader, 8).toSet())
+            assertEquals(2, reads)
+        } finally { key.fill(0) }
+    }
 }
