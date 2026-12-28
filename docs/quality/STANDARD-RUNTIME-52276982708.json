@@ -1,0 +1,115 @@
+{
+  "run_id": 52276982708,
+  "job_id": 161667550575,
+  "conclusion": "success",
+  "commit": "159db67b9939d0699c34fc0d4b201bdde7e50b33",
+  "app_source": "b3334b23d829bdc82cf94932f12be0471ef89539",
+  "foundation_run": 52274602448,
+  "graph": {
+    "nodes": [
+      "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "org.jetbrains:annotations:13.0",
+      "project::app"
+    ],
+    "edges": [
+      {
+        "from": "project::app",
+        "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "constraint": false
+      },
+      {
+        "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "to": "org.jetbrains:annotations:13.0",
+        "requested": "org.jetbrains:annotations:13.0",
+        "constraint": false
+      }
+    ],
+    "artifacts": [
+      {
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "name": "annotations-13.0.jar",
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "name": "kotlin-stdlib-2.4.20.jar",
+        "bytes": 1853314,
+        "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+      }
+    ]
+  },
+  "prior_graph_equal": true,
+  "records": [
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "name": "annotations-13.0.jar",
+      "bytes": 17536,
+      "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/annotations-13.0.jar",
+      "pom_sha256": "965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397",
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "archive": {
+        "members": 45,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "name": "kotlin-stdlib-2.4.20.jar",
+      "bytes": 1853314,
+      "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/kotlin-stdlib-2.4.20.jar",
+      "pom_sha256": "bd69b382dba8e2b7ae3846375eb2f1389017eb908987277051ae4e3acec8c938",
+      "license_declarations": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "archive": {
+        "members": 1059,
+        "license_notice_leads": [],
+        "signature_markers": [],
+        "nested_archive_count": 0,
+        "signature_verified": false,
+        "license_cleared": false
+      },
+      "publisher_signature_verified": false
+    }
+  ],
+  "advisory": [
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "advisories": []
+    },
+    {
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "advisories": []
+    }
+  ],
+  "matched_coordinates": 0,
+  "scope": "debugRuntimeClasspath resolution, not APK class attribution",
+  "standard_apk_permissions": 0,
+  "candidate_components_adopted": 0,
+  "build_tool_advisory_refresh": "not_run",
+  "publisher_trust_verified": false,
+  "license_clearance": false,
+  "apk_built": false,
+  "runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "planning_run": 52276982658,
+  "planning_conclusion": "success"
+}
