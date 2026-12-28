@@ -139,4 +139,46 @@ class TextDraftPolicyTest {
         reject { session.preview("a","a","\ud800") }
         assertFalse(session.canApply)
     }
+
+    @Test fun exactUtf8ByteCountMatchesReferenceAndRejectsSurrogates() {
+        val text = "a\u007e\u00a0\u07ff\u0800\uffff\uD800\uDC00\uDBFF\uDFFF\r\nx\ry\nz\t"
+        for (bom in listOf(false,true)) {
+            val stats = TextDraftPolicy.check(text,bom,true)
+            assertEquals(text.toByteArray(Charsets.UTF_8).size + if (bom) 3 else 0,stats.bytes)
+            assertEquals(4,stats.lines)
+            assertEquals(text.length,stats.chars)
+            assertTrue(stats.changed)
+        }
+        val max = "😀".repeat(TextDraftPolicy.MAX_CHARS/2)
+        assertEquals(max,read("\uFEFF"+max).original)
+        assertEquals(max.toByteArray().size+3,read("\uFEFF"+max).check(max).bytes)
+        for (bad in listOf("\uD800","\uDC00","\uD800a","\uDC00\uD800","\uD800\uD800\uDC00"))
+            reject { TextDraftPolicy.check(bad,false,true) }
+    }
+
+    @Test fun draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel() {
+        fun inspect(text: String, cancel: Boolean = false): TextDraft? {
+            var captured: ByteArray? = null
+            var closed = false
+            val stream = object : ByteArrayInputStream(text.toByteArray()) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    captured = b
+                    return super.read(b, off, len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            try {
+                return TextDraftPolicy.read({ stream },null,{ cancel && closed })
+            } catch (_: IOException) {
+                return null
+            } finally {
+                assertTrue(closed)
+                assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+            }
+        }
+        assertEquals(TextDraft("abc\r\n😀",true),inspect("\uFEFFabc\r\n😀"))
+        assertNull(inspect("a".repeat(TextDraftPolicy.MAX_CHARS+2)))
+        assertNull(inspect("abc\u0000"))
+        assertNull(inspect("sensitive",cancel=true))
+    }
 }

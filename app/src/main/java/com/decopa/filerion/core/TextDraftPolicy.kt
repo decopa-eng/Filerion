@@ -27,27 +27,35 @@ internal object TextDraftPolicy {
 
     private fun reject(reason: String): Nothing = throw IOException(reason)
 
-    private fun validate(text: String) {
-        if (text.length > MAX_CHARS) reject("Draft character limit")
-        for (ch in text) {
-            if (ch == '\n' || ch == '\r' || ch == '\t') continue
-            if (ch.isISOControl() || ch == '\uFEFF' ||
-                ch in '\u202a'..'\u202e' || ch in '\u2066'..'\u2069' ||
-                ch == '\u200e' || ch == '\u200f' || ch == '\u061c' ||
-                ch == '\u2028' || ch == '\u2029') reject("Unsupported text control")
-        }
-    }
-
+    /** Count exact UTF-8 bytes without encoding a second copy of the draft.
+     * Reject unpaired UTF-16 surrogates just like a REPORT-mode encoder. */
     fun check(text: String, bom: Boolean, changed: Boolean): DraftStats {
-        validate(text)
-        val encoded = Charsets.UTF_8.newEncoder()
-            .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
-            .encode(CharBuffer.wrap(text))
-        val bytes = encoded.remaining() + if (bom) 3 else 0
-        if (bytes > MAX_BYTES) reject("Draft byte limit")
+        if (text.length > MAX_CHARS) reject("Draft character limit")
+        var bytes = if (bom) 3 else 0
         var lines = 1
-        for (i in text.indices) {
-            if (text[i] == '\r' || (text[i] == '\n' && (i == 0 || text[i-1] != '\r'))) lines++
+        var i = 0
+        while (i < text.length) {
+            val ch = text[i]
+            if (ch == '\r' || (ch == '\n' && (i == 0 || text[i-1] != '\r'))) lines++
+            if (ch != '\n' && ch != '\r' && ch != '\t' &&
+                (ch.isISOControl() || ch == '\uFEFF' ||
+                    ch in '\u202a'..'\u202e' || ch in '\u2066'..'\u2069' ||
+                    ch == '\u200e' || ch == '\u200f' || ch == '\u061c' ||
+                    ch == '\u2028' || ch == '\u2029')) reject("Unsupported text control")
+            bytes += when {
+                ch.isHighSurrogate() -> {
+                    if (i + 1 >= text.length || !text[i+1].isLowSurrogate())
+                        reject("Unpaired UTF-16 surrogate")
+                    i++
+                    4
+                }
+                ch.isLowSurrogate() -> reject("Unpaired UTF-16 surrogate")
+                ch.code <= 0x7f -> 1
+                ch.code <= 0x7ff -> 2
+                else -> 3
+            }
+            if (bytes > MAX_BYTES) reject("Draft byte limit")
+            i++
         }
         return DraftStats(text.length, bytes, lines, changed)
     }
@@ -60,27 +68,42 @@ internal object TextDraftPolicy {
         }
         checkCancellation()
         val buffer = ByteArray(MAX_BYTES + 1)
-        var size = 0
-        open().use { stream ->
-            while (size < buffer.size) {
-                checkCancellation()
-                val remaining = buffer.size - size
-                val n = stream.read(buffer, size, remaining)
-                checkCancellation()
-                if (n == -1) break
-                if (n <= 0 || n > remaining) reject("Invalid draft stream progress")
-                size += n
+        try {
+            var size = 0
+            open().use { stream ->
+                while (size < buffer.size) {
+                    checkCancellation()
+                    val remaining = buffer.size - size
+                    val n = stream.read(buffer, size, remaining)
+                    checkCancellation()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) reject("Invalid draft stream progress")
+                    size += n
+                }
             }
-        }
-        if (size > MAX_BYTES || (expectedBytes != null && size.toLong() != expectedBytes))
-            reject("Draft size mismatch or limit")
-        val raw = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
-            .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(buffer,0,size)).toString()
-        val bom = raw.startsWith('\uFEFF')
-        val original = if (bom) raw.substring(1) else raw
-        check(original, bom, false)
-        checkCancellation()
-        return TextDraft(original, bom)
+            checkCancellation()
+            if (size > MAX_BYTES || (expectedBytes != null && size.toLong() != expectedBytes))
+                reject("Draft size mismatch or limit")
+            // One extra UTF-16 unit admits a leading BOM, not an oversized draft.
+            val chars = CharBuffer.allocate(minOf(size, MAX_CHARS + 1))
+            try {
+                val decoder = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                val decoded = decoder.decode(ByteBuffer.wrap(buffer,0,size),chars,true)
+                if (decoded.isError) decoded.throwException()
+                if (decoded.isOverflow) reject("Draft character limit")
+                val flushed = decoder.flush(chars)
+                if (flushed.isError) flushed.throwException()
+                if (flushed.isOverflow) reject("Draft character limit")
+                chars.flip()
+                val bom = chars.hasRemaining() && chars.get(0) == '\uFEFF'
+                if (bom) chars.position(1)
+                val original = chars.toString()
+                check(original, bom, false)
+                checkCancellation()
+                return TextDraft(original, bom)
+            } finally { chars.array().fill('\u0000') }
+        } finally { buffer.fill(0) }
     }
 }
 
