@@ -96,7 +96,13 @@ internal object PeerTransferExchange {
     fun send(session: UUID, receipt: PrivateStageReceipt, grant: PeerReadGrant,
              token: ByteArray, channelFingerprint: ByteArray, stager: PrivateCopyStager,
              input: InputStream, output: OutputStream, cancelled: () -> Boolean = { false },
-             nowNanos: () -> Long = System::nanoTime) {
+             nowNanos: () -> Long = System::nanoTime) =
+        sendObserved(session,receipt,grant,token,channelFingerprint,stager,input,output,cancelled,{},nowNanos)
+
+    internal fun sendObserved(session: UUID, receipt: PrivateStageReceipt, grant: PeerReadGrant,
+             token: ByteArray, channelFingerprint: ByteArray, stager: PrivateCopyStager,
+             input: InputStream, output: OutputStream, cancelled: () -> Boolean,
+             progress: (TransferProgress) -> Unit, nowNanos: () -> Long = System::nanoTime) {
         try {
             val deadline = Deadline(cancelled,nowNanos)
             val scope = PeerReadGrant.Scope(receipt.operationId,receipt.evidence.bytes,receipt.evidence.sha256)
@@ -108,7 +114,7 @@ internal object PeerTransferExchange {
             try {
                 if (!lease.authorizesSource(stager)) throw IOException("Peer source not authorized")
                 fun pending() = deadline.stopped() || !lease.isActive()
-                stager.streamToPeerAndConfirm(receipt,lease,output,deadline::stopped,
+                stager.streamToPeerObserved(receipt,lease,output,deadline::stopped,progress,
                     beforeBody={
                         writeFrame(output,offer,::pending)
                         expect(input,offer,PeerTransferFrame.Kind.READY,::pending)
@@ -128,14 +134,20 @@ internal object PeerTransferExchange {
     /** Report only after the approved body, end frame and private checkpoint succeed. */
     fun receive(consent: PeerReceiveConsent, channelFingerprint: ByteArray,
                 stager: PrivateCopyStager, input: InputStream, output: OutputStream,
-                cancelled: () -> Boolean = { false }, nowNanos: () -> Long = System::nanoTime): PrivateStageReceipt {
+                cancelled: () -> Boolean = { false }, nowNanos: () -> Long = System::nanoTime): PrivateStageReceipt =
+        receiveObserved(consent,channelFingerprint,stager,input,output,cancelled,{},nowNanos)
+
+    internal fun receiveObserved(consent: PeerReceiveConsent, channelFingerprint: ByteArray,
+                stager: PrivateCopyStager, input: InputStream, output: OutputStream,
+                cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
+                nowNanos: () -> Long = System::nanoTime): PrivateStageReceipt {
         try {
             val deadline = Deadline(cancelled,nowNanos)
             val offer = readFrame(input,deadline::stopped)
             if (offer.kind != PeerTransferFrame.Kind.OFFER) throw IOException("Expected peer offer")
             fun pending() = deadline.stopped() || !consent.isActive()
             return consent.receiveAndConfirm(offer.session,offer.scope,channelFingerprint,stager,
-                deadline::stopped,confirm={
+                deadline::stopped,progress,confirm={
                     writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.PRIVATE_VERIFIED),::pending)
                 }) { consume ->
                 writeFrame(output,offer.copy(kind=PeerTransferFrame.Kind.READY),::pending)

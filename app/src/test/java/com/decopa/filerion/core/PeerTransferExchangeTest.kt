@@ -49,19 +49,34 @@ class PeerTransferExchangeTest {
             val senderOut = PipedOutputStream(toReceiver)
             val toSender = PipedInputStream(4096)
             val receiverOut = PipedOutputStream(toSender)
+            val sentProgress = mutableListOf<TransferProgress>()
+            val receivedProgress = mutableListOf<TransferProgress>()
             val executor = Executors.newFixedThreadPool(2) { task ->
                 Thread(task,"peer-fixture").apply { isDaemon = true }
             }
             try {
                 val receiver = executor.submit<PrivateStageReceipt> {
-                    PeerTransferExchange.receive(consent,peer,target,toReceiver,receiverOut)
+                    PeerTransferExchange.receiveObserved(consent,peer,target,toReceiver,receiverOut,
+                        { false }, { receivedProgress.add(it) })
                 }
                 val sender = executor.submit {
-                    PeerTransferExchange.send(session,original,grant,token,peer,source,toSender,senderOut)
+                    PeerTransferExchange.sendObserved(session,original,grant,token,peer,source,toSender,senderOut,
+                        { false }, { sentProgress.add(it) })
                 }
                 sender.get(15,TimeUnit.SECONDS)
                 val result = receiver.get(15,TimeUnit.SECONDS)
                 assertEquals(original.evidence,result.evidence)
+                val total = data.size.toLong()
+                fun assertPass(samples: List<TransferProgress>, pass: TransferPass) {
+                    assertTrue(samples.isNotEmpty())
+                    assertEquals(0L,samples.first().bytes)
+                    assertEquals(total,samples.last().bytes)
+                    assertTrue(samples.all { it.pass == pass && it.total == total })
+                    assertTrue(samples.zipWithNext().all { (a,b) -> a.bytes <= b.bytes })
+                }
+                assertPass(sentProgress,TransferPass.COPY)
+                assertPass(receivedProgress.filter { it.pass == TransferPass.COPY },TransferPass.COPY)
+                assertPass(receivedProgress.filter { it.pass == TransferPass.READBACK },TransferPass.READBACK)
                 assertNotEquals(original.operationId,result.operationId)
                 assertEquals(original,source.revalidate(original.operationId))
                 assertEquals(result,target.revalidate(result.operationId))
@@ -121,10 +136,13 @@ class PeerTransferExchangeTest {
         val grant = grant(offer,source)
         val token = requireNotNull(grant.takeToken())
         val output = ByteArrayOutputStream()
+        val samples = mutableListOf<TransferProgress>()
         denied {
-            PeerTransferExchange.send(session,receipt,grant,token,peer,source,
-                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED)),output)
+            PeerTransferExchange.sendObserved(session,receipt,grant,token,peer,source,
+                ByteArrayInputStream(frame(offer,PeerTransferFrame.Kind.PRIVATE_VERIFIED)),output,
+                { false }, { samples.add(it) })
         }
+        assertTrue(samples.isEmpty())
         assertArrayEquals(frame(offer,PeerTransferFrame.Kind.OFFER),output.toByteArray())
         assertTrue(token.all { it == 0.toByte() })
     }

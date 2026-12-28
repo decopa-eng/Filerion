@@ -42,6 +42,12 @@ internal class PeerTransferSession private constructor(
         fun prepareSend(store: PeerTrustStore, identity: PeerLocalIdentity,
                         approvedPeer: ByteArray, session: UUID, receipt: PrivateStageReceipt,
                         source: PrivateCopyStager,
+                        nowNanos: () -> Long = System::nanoTime): PeerTransferSession =
+            prepareSendObserved(store,identity,approvedPeer,session,receipt,source,{},nowNanos)
+
+        fun prepareSendObserved(store: PeerTrustStore, identity: PeerLocalIdentity,
+                        approvedPeer: ByteArray, session: UUID, receipt: PrivateStageReceipt,
+                        source: PrivateCopyStager, progress: (TransferProgress) -> Unit,
                         nowNanos: () -> Long = System::nanoTime): PeerTransferSession {
             val binding = bind(store,approvedPeer)
             var authority: PeerReadGrant? = null
@@ -53,7 +59,7 @@ internal class PeerTransferSession private constructor(
                 val context = PeerTlsContext.create(identity,binding)
                 return PeerTransferSession(binding,context,grant) { socket, stopped ->
                     val token = grant.takeToken() ?: throw StagedCopy.Cancelled()
-                    PeerTlsTransport.sendEnrolled(socket,binding,session,receipt,grant,token,source,stopped)
+                    PeerTlsTransport.sendEnrolledObserved(socket,binding,session,receipt,grant,token,source,progress,stopped)
                     null
                 }
             } catch (failure: Exception) {
@@ -67,6 +73,12 @@ internal class PeerTransferSession private constructor(
         fun prepareReceive(store: PeerTrustStore, identity: PeerLocalIdentity,
                            approvedPeer: ByteArray, session: UUID, scope: PeerReadGrant.Scope,
                            target: PrivateCopyStager,
+                           nowNanos: () -> Long = System::nanoTime): PeerTransferSession =
+            prepareReceiveObserved(store,identity,approvedPeer,session,scope,target,{},nowNanos)
+
+        fun prepareReceiveObserved(store: PeerTrustStore, identity: PeerLocalIdentity,
+                           approvedPeer: ByteArray, session: UUID, scope: PeerReadGrant.Scope,
+                           target: PrivateCopyStager, progress: (TransferProgress) -> Unit,
                            nowNanos: () -> Long = System::nanoTime): PeerTransferSession {
             val binding = bind(store,approvedPeer)
             var authority: PeerReceiveConsent? = null
@@ -76,7 +88,7 @@ internal class PeerTransferSession private constructor(
                 authority = consent
                 val context = PeerTlsContext.create(identity,binding)
                 return PeerTransferSession(binding,context,consent) { socket, stopped ->
-                    PeerTlsTransport.receiveEnrolled(socket,binding,consent,target,stopped)
+                    PeerTlsTransport.receiveEnrolledObserved(socket,binding,consent,target,progress,stopped)
                 }
             } catch (failure: Exception) {
                 authority?.close()

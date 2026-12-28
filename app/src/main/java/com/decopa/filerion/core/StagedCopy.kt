@@ -78,12 +78,22 @@ object StagedCopy {
      * A failed or cancelled transfer may have sent a prefix; never report it as complete.
      */
     internal fun streamExact(open: () -> InputStream, output: OutputStream,
-                             evidence: StagedCopyEvidence, cancelled: () -> Boolean) {
+                             evidence: StagedCopyEvidence, cancelled: () -> Boolean) =
+        streamExactObserved(open,output,evidence,cancelled) {}
+
+    /** Reports only body bytes actually written to the borrowed sink.
+     * A full count is not a digest match or a peer acknowledgement. */
+    internal fun streamExactObserved(open: () -> InputStream, output: OutputStream,
+                            evidence: StagedCopyEvidence, cancelled: () -> Boolean,
+                            progress: (TransferProgress) -> Unit) {
         val buffer = ByteArray(BUFFER_SIZE)
         try {
             checkCancellation(cancelled)
             val (count, digest) = open().use { input ->
-                scan(input, evidence.bytes, buffer, cancelled, output)
+                progress(TransferProgress(TransferPass.COPY,0,evidence.bytes))
+                scan(input, evidence.bytes, buffer, cancelled, output) {
+                    progress(TransferProgress(TransferPass.COPY,it,evidence.bytes))
+                }
             }
             checkCancellation(cancelled)
             if (count != evidence.bytes || hex(digest) != evidence.sha256)

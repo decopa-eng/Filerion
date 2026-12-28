@@ -272,4 +272,5 @@
     <string name="peer_transfer_save_later_confirm">Keep this private copy without saving a new document? You can save it later from Recovery, but the suggested original name and declared type will no longer be retained in this screen. Nothing is deleted.</string>
     <string name="peer_transfer_saved_for_later">Private copy kept. Open Recovery to inspect or save it later.</string>
     <string name="peer_transfer_recheck_recovery">Save was not confirmed. Check the destination and inspect the retained private copy in Recovery before another attempt.</string>
+    <string name="peer_transfer_progress_notice">Body progress excludes connection setup and final acknowledgement. A full bar does not confirm transfer completion.</string>
 </resources>

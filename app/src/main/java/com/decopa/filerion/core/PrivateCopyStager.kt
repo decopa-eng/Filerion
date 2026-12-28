@@ -546,7 +546,16 @@ class PrivateCopyStager(private val directory: Path,
     internal fun streamToPeerAndConfirm(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
                                         output: OutputStream, cancelled: () -> Boolean,
                                         beforeBody: () -> Unit = {},
-                                        confirm: () -> Unit) {
+                                        confirm: () -> Unit) =
+        streamToPeerObserved(receipt,lease,output,cancelled,{},beforeBody,confirm)
+
+    /** Same authorization and evidence boundaries as the ordinary sender.
+     * Progress is a trusted synchronous observer of body bytes only. */
+    @Synchronized
+    internal fun streamToPeerObserved(receipt: PrivateStageReceipt, lease: PeerReadGrant.ReadLease,
+                                       output: OutputStream, cancelled: () -> Boolean,
+                                       progress: (TransferProgress) -> Unit,
+                                       beforeBody: () -> Unit, confirm: () -> Unit) {
         if (staging) throw IOException("A staging operation is active")
         val scope = PeerReadGrant.Scope(receipt.operationId, receipt.evidence.bytes, receipt.evidence.sha256)
         if (!lease.claim(scope,this)) throw IOException("Peer read not authorized")
@@ -563,9 +572,9 @@ class PrivateCopyStager(private val directory: Path,
             // Trusted bounded offer/ready exchange, only after local verification.
             beforeBody()
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            StagedCopy.streamExact({
+            StagedCopy.streamExactObserved({
                 Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
-            }, output, receipt.evidence, ::stopped)
+            }, output, receipt.evidence, ::stopped, progress)
             verifyRetained(id, receipt.evidence, ::stopped)
             if (stopped() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             confirm()

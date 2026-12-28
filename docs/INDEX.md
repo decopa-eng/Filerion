@@ -596,3 +596,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Explorer Foundation 662 test evidence](quality/EXPLORER-BUILD-52234689523.json)
 - [Explorer Foundation 663 test evidence](quality/EXPLORER-BUILD-52235285607.json)
 - [Connect offline save Foundation evidence](quality/CONNECT-BUILD-52243141091.json)
+- [Connect receipt and cancellation Foundation evidence](quality/CONNECT-BUILD-52244217792.json)

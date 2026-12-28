@@ -36,7 +36,13 @@ internal object PeerTlsTransport {
      */
     fun sendEnrolled(socket: SSLSocket, binding: PeerTrustStore.Binding, session: UUID,
                      receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
-                     stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) {
+                     stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) =
+        sendEnrolledObserved(socket,binding,session,receipt,grant,token,stager,{},cancelled)
+
+    internal fun sendEnrolledObserved(socket: SSLSocket, binding: PeerTrustStore.Binding, session: UUID,
+                     receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
+                     stager: PrivateCopyStager, progress: (TransferProgress) -> Unit,
+                     cancelled: () -> Boolean) {
         if (!binding.claim()) {
             try { socket.close() } catch (_: Exception) {}
             token.fill(0)
@@ -44,7 +50,7 @@ internal object PeerTlsTransport {
             throw IOException("Peer trust binding unavailable")
         }
         try {
-            send(socket,binding.record.fingerprint(),session,receipt,grant,token,stager) {
+            sendObserved(socket,binding.record.fingerprint(),session,receipt,grant,token,stager,progress) {
                 binding.isRevoked() || cancelled()
             }
         } finally { binding.close() }
@@ -52,14 +58,19 @@ internal object PeerTlsTransport {
 
     fun receiveEnrolled(socket: SSLSocket, binding: PeerTrustStore.Binding,
                         consent: PeerReceiveConsent, stager: PrivateCopyStager,
-                        cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+                        cancelled: () -> Boolean = { false }): PrivateStageReceipt =
+        receiveEnrolledObserved(socket,binding,consent,stager,{},cancelled)
+
+    internal fun receiveEnrolledObserved(socket: SSLSocket, binding: PeerTrustStore.Binding,
+                        consent: PeerReceiveConsent, stager: PrivateCopyStager,
+                        progress: (TransferProgress) -> Unit, cancelled: () -> Boolean): PrivateStageReceipt {
         if (!binding.claim()) {
             try { socket.close() } catch (_: Exception) {}
             consent.close()
             throw IOException("Peer trust binding unavailable")
         }
         try {
-            return receive(socket,binding.record.fingerprint(),consent,stager) {
+            return receiveObserved(socket,binding.record.fingerprint(),consent,stager,progress) {
                 binding.isRevoked() || cancelled()
             }
         } finally { binding.close() }
@@ -67,11 +78,16 @@ internal object PeerTlsTransport {
 
     fun send(socket: SSLSocket, expectedPeer: ByteArray, session: UUID,
              receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
-             stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) {
+             stager: PrivateCopyStager, cancelled: () -> Boolean = { false }) =
+        sendObserved(socket,expectedPeer,session,receipt,grant,token,stager,{},cancelled)
+
+    private fun sendObserved(socket: SSLSocket, expectedPeer: ByteArray, session: UUID,
+             receipt: PrivateStageReceipt, grant: PeerReadGrant, token: ByteArray,
+             stager: PrivateCopyStager, progress: (TransferProgress) -> Unit, cancelled: () -> Boolean) {
         try {
             run(socket,expectedPeer,{ grant.transportCancelled() || cancelled() }) { fingerprint,stopped ->
-                PeerTransferExchange.send(session,receipt,grant,token,fingerprint,
-                    stager,socket.inputStream,socket.outputStream,stopped)
+                PeerTransferExchange.sendObserved(session,receipt,grant,token,fingerprint,
+                    stager,socket.inputStream,socket.outputStream,stopped,progress)
             }
         } finally {
             token.fill(0)
@@ -81,10 +97,15 @@ internal object PeerTlsTransport {
 
     fun receive(socket: SSLSocket, expectedPeer: ByteArray, consent: PeerReceiveConsent,
                 stager: PrivateCopyStager, cancelled: () -> Boolean = { false }): PrivateStageReceipt =
+        receiveObserved(socket,expectedPeer,consent,stager,{},cancelled)
+
+    private fun receiveObserved(socket: SSLSocket, expectedPeer: ByteArray, consent: PeerReceiveConsent,
+                stager: PrivateCopyStager, progress: (TransferProgress) -> Unit,
+                cancelled: () -> Boolean): PrivateStageReceipt =
         try {
             run(socket,expectedPeer,{ consent.transportCancelled() || cancelled() }) { fingerprint,stopped ->
-                PeerTransferExchange.receive(consent,fingerprint,stager,
-                    socket.inputStream,socket.outputStream,stopped)
+                PeerTransferExchange.receiveObserved(consent,fingerprint,stager,
+                    socket.inputStream,socket.outputStream,stopped,progress)
             }
         } finally { consent.release() }
 

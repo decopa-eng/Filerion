@@ -74,6 +74,7 @@ internal class PeerTransferActivity : Activity() {
     private var received: Received? = null
     private var saveUnconfirmed = false
     private var saving = false
+    private var transferring = false
     private var saveSample: TransferSample? = null
     private var saveText: TextView? = null
     private var saveBar: ProgressBar? = null
@@ -259,7 +260,9 @@ internal class PeerTransferActivity : Activity() {
         val expected = inventory ?: return
         if (!active || busy || received != null || pickerOpen || savePicker.busy || !hasNetwork()) return
         val work = Job()
-        job = work; busy = true; outgoing = null; notice = getString(R.string.connect_working)
+        job = work; busy = true; transferring = true; saveSample = null
+        outgoing = null; notice = getString(R.string.connect_working)
+        val observer = progressObserver(work)
         render()
         try {
             worker.execute {
@@ -287,11 +290,11 @@ internal class PeerTransferActivity : Activity() {
                     val prepared = if (receipt != null) {
                         if (preview.offer.scope != PeerReadGrant.Scope(receipt.operationId,
                             receipt.evidence.bytes,receipt.evidence.sha256)) throw IOException("Receipt changed")
-                        PeerTransferSession.prepareSend(store,identity,trusted.fingerprint(),
-                            preview.offer.session,receipt,stager,SystemClock::elapsedRealtimeNanos)
+                        PeerTransferSession.prepareSendObserved(store,identity,trusted.fingerprint(),
+                            preview.offer.session,receipt,stager,observer,SystemClock::elapsedRealtimeNanos)
                     } else {
-                        PeerTransferSession.prepareReceive(store,identity,trusted.fingerprint(),
-                            preview.offer.session,preview.offer.scope,stager,SystemClock::elapsedRealtimeNanos)
+                        PeerTransferSession.prepareReceiveObserved(store,identity,trusted.fingerprint(),
+                            preview.offer.session,preview.offer.scope,stager,observer,SystemClock::elapsedRealtimeNanos)
                     }
                     prepared.use {
                         work.session.set(prepared)
@@ -321,7 +324,7 @@ internal class PeerTransferActivity : Activity() {
                 finally { work.session.getAndSet(null)?.close() }
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
-                    job = null; busy = false
+                    job = null; busy = false; transferring = false; saveSample = null
                     // A terminal verified receipt remains useful even if
                     // Stop raced with the UI callback. Do not discard its
                     // metadata or describe a completed exchange as undone.
@@ -334,7 +337,7 @@ internal class PeerTransferActivity : Activity() {
                 }
             }
         } catch (_: RejectedExecutionException) {
-            work.stop(); job = null; busy = false
+            work.stop(); job = null; busy = false; transferring = false; saveSample = null
             notice = getString(R.string.connect_busy); render()
         }
     }
@@ -374,7 +377,7 @@ internal class PeerTransferActivity : Activity() {
 
     /** Existing sampled copy/readback progress, not a success indicator.
      * One queued main-thread callback at most; ignore stale owner results. */
-    private fun saveObserver(work: Job): (TransferProgress) -> Unit {
+    private fun progressObserver(work: Job): (TransferProgress) -> Unit {
         val queued = AtomicBoolean(false)
         val latest = AtomicReference<TransferSample?>(null)
         val rate = TransferRate()
@@ -384,7 +387,7 @@ internal class PeerTransferActivity : Activity() {
                 runOnUiThread {
                     queued.set(false)
                     val observed = latest.getAndSet(null) ?: return@runOnUiThread
-                    if (!active || job !== work || !saving || work.cancelled.get()) return@runOnUiThread
+                    if (!active || job !== work || (!saving && !transferring) || work.cancelled.get()) return@runOnUiThread
                     saveSample = observed
                     showSaveProgress(observed)
                 }
@@ -415,7 +418,7 @@ internal class PeerTransferActivity : Activity() {
         val work = Job()
         job = work; busy = true; saving = true; saveSample = null
         notice = getString(R.string.connect_working)
-        val observer = saveObserver(work)
+        val observer = progressObserver(work)
         render()
         try {
             worker.execute {
@@ -544,7 +547,8 @@ internal class PeerTransferActivity : Activity() {
             line(getString(R.string.connect_working))
         } else if (busy) {
             line(getString(R.string.connect_working))
-            if (saving) {
+            if (saving || transferring) {
+                if (transferring) line(getString(R.string.peer_transfer_progress_notice))
                 saveText = TextView(this).apply {
                     setText(R.string.connect_working)
                     isSaveEnabled = false
