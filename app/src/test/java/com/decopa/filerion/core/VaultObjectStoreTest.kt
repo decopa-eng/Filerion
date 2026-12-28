@@ -370,4 +370,74 @@ class VaultObjectStoreTest {
             }
         } finally { key.fill(0) }
     }
+
+    private class BindingKeys : VaultDeviceKeyStore {
+        private val entries = mutableMapOf<VaultDeviceSlot, javax.crypto.SecretKey>()
+        var creates = 0
+        override fun createUnused(slot: VaultDeviceSlot) {
+            check(!entries.containsKey(slot))
+            creates++
+            entries[slot] = javax.crypto.spec.SecretKeySpec(
+                ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }, "AES")
+        }
+        override fun existing(slot: VaultDeviceSlot) = entries[slot]
+    }
+
+    @Test fun recoveredSnapshotBindingRequiresFullVerificationAndFreshSlot() {
+        val root = temp.newFolder().toPath()
+        val recordRoot = temp.root.toPath().resolve("device-records")
+        val store = VaultObjectStore(root,4096,16)
+        val backend = BindingKeys()
+        val records = VaultDeviceRecordStore(recordRoot,VaultDeviceKeys(backend))
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val recovery = VaultRecoveryId(ctx.vault,ctx.generation,UUID.randomUUID())
+        val slot = VaultDeviceSlot(ctx.vault,ctx.generation,UUID.randomUUID())
+        try {
+            val a = store.seal(ctx,8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(a),FixtureCipher(),4)
+            VaultRecovery.create(recovery,key).use { material ->
+                val secret = material.takeSecret()
+                try {
+                    val record = material.record()
+                    fun bind(code: CharArray, destination: VaultDeviceSlot = slot,
+                             selected: VaultManifestId = id, limit: Long = 4) =
+                        store.bindRecoveredSnapshot(selected,recovery,record,code,destination,records,
+                            { recovered -> assertArrayEquals(key,recovered); FixtureCipher() },limit)
+                    fun reject(code: CharArray, destination: VaultDeviceSlot = slot,
+                               selected: VaultManifestId = id, limit: Long = 4) {
+                        denied { bind(code,destination,selected,limit) }
+                        assertTrue(code.all { it == '\u0000' })
+                    }
+                    val wrong = VaultRecoveryCode.encode(secret).also {
+                        it[0] = if (it[0] == 'A') 'B' else 'A'
+                    }
+                    reject(wrong)
+                    reject(VaultRecoveryCode.encode(secret),slot.copy(generation=2))
+                    reject(VaultRecoveryCode.encode(secret),selected=id.copy(sequence=2))
+                    reject(VaultRecoveryCode.encode(secret),limit=3)
+                    val path = root.resolve(stem(ctx)+".object")
+                    val original = Files.readAllBytes(path)
+                    Files.write(path,byteArrayOf(42,1,2,9))
+                    reject(VaultRecoveryCode.encode(secret))
+                    assertEquals(0,backend.creates)
+                    assertFalse(Files.exists(recordRoot))
+                    Files.write(path,original)
+                    val code = VaultRecoveryCode.encode(secret)
+                    val binding = bind(code)
+                    assertEquals(VaultSnapshotBinding(id,slot),binding)
+                    assertTrue(code.all { it == '\u0000' })
+                    assertEquals(1,backend.creates)
+                    assertEquals(listOf(a),store.openBoundSnapshot(binding,records,
+                        { recovered -> assertArrayEquals(key,recovered); FixtureCipher() },4))
+                    reject(VaultRecoveryCode.encode(secret))
+                    assertEquals(1,backend.creates)
+                    Files.write(path,byteArrayOf(42,1,2,9))
+                    denied { store.openBoundSnapshot(binding,records,{ FixtureCipher() },4) }
+                    assertEquals(1,backend.creates)
+                } finally { secret.fill(0) }
+            }
+        } finally { key.fill(0) }
+    }
 }

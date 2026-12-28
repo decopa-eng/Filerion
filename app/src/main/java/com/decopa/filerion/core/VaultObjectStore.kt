@@ -20,6 +20,11 @@ internal data class VaultStoredObject(val context: VaultObjectContext, val evide
     val ciphertextBytes: Long get() = evidence.bytes
 }
 
+/** Explicit identity pair, not a persisted authority or freshness proof. */
+internal data class VaultSnapshotBinding(val manifest: VaultManifestId, val slot: VaultDeviceSlot) {
+    init { require(manifest.vault == slot.vault && manifest.generation == slot.generation) }
+}
+
 /** Unwired private ciphertext store. Trusted app-private parent, one process
  * owner, no concurrent external writers; callers provide explicit workspace
  * and object budgets and an independently admitted cipher. No directory
@@ -515,5 +520,69 @@ internal class VaultObjectStore(
         if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
             !Files.isSameFile(target, pending) || Files.size(target) != size) throw rejected()
         Files.delete(pending)
+    }
+
+    /** Full recovered snapshot verification before any device key creation.
+     * The trusted caller independently approves both identities and owns
+     * the private directories. No implicit latest pointer or UI activation. */
+    @Synchronized
+    fun bindRecoveredSnapshot(expected: VaultManifestId, recoveryId: VaultRecoveryId,
+                              recoveryRecord: ByteArray, entered: CharArray,
+                              destination: VaultDeviceSlot, records: VaultDeviceRecordStore,
+                              cipherFactory: (ByteArray) -> VaultObjectCipher,
+                              maxVerifyBytes: Long,
+                              cancelled: () -> Boolean = { false }): VaultSnapshotBinding {
+        try {
+            return checked {
+                if (active || recoveryId.vault != expected.vault ||
+                    recoveryId.generation != expected.generation ||
+                    destination.vault != expected.vault ||
+                    destination.generation != expected.generation ||
+                    recoveryRecord.size != VaultRecovery.RECORD_BYTES ||
+                    maxVerifyBytes < 0 || maxVerifyBytes > maxStoredBytes) throw rejected()
+                active = true
+                try {
+                    check(cancelled)
+                    val secret = VaultRecoveryCode.decode(entered) ?: throw rejected()
+                    val key = try { VaultRecovery.open(recoveryId, recoveryRecord.copyOf(), secret) }
+                    finally { secret.fill(0); entered.fill('\u0000') }
+                    try {
+                        verifySnapshotWithKey(expected, key, cipherFactory, maxVerifyBytes, cancelled)
+                        check(cancelled)
+                        // No cancellation callback after provisioning begins.
+                        records.provision(destination, key)
+                        VaultSnapshotBinding(expected, destination)
+                    } finally { key.fill(0) }
+                } finally { active = false }
+            }
+        } finally { entered.fill('\u0000') }
+    }
+
+    /** Reauthenticate both device record and every member of the independently
+     * selected snapshot. No plaintext or key returned, no cached authority. */
+    @Synchronized
+    fun openBoundSnapshot(binding: VaultSnapshotBinding, records: VaultDeviceRecordStore,
+                          cipherFactory: (ByteArray) -> VaultObjectCipher,
+                          maxVerifyBytes: Long,
+                          cancelled: () -> Boolean = { false }): List<VaultStoredObject> = checked {
+        if (active || maxVerifyBytes < 0 || maxVerifyBytes > maxStoredBytes) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            val key = records.open(binding.slot)
+            try {
+                verifySnapshotWithKey(binding.manifest, key, cipherFactory, maxVerifyBytes, cancelled)
+            } finally { key.fill(0) }
+        } finally { active = false }
+    }
+
+    private fun verifySnapshotWithKey(expected: VaultManifestId, key: ByteArray,
+                                     cipherFactory: (ByteArray) -> VaultObjectCipher,
+                                     maxVerifyBytes: Long, cancelled: () -> Boolean): List<VaultStoredObject> {
+        check(cancelled)
+        if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+        val encoded = readManifest(directory.resolve(manifestStem(expected) + ".manifest"), cancelled)
+        val entries = VaultManifest.open(expected, key, encoded)
+        return verifyEntries(entries, cipherFactory(key), maxVerifyBytes, cancelled)
     }
 }

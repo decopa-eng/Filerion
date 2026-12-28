@@ -111,6 +111,19 @@ internal class VaultDeviceRecordStore(
         Files.delete(pending)
     }
 
+    /** Preflight record vacancy before irreversible fresh key provisioning.
+     * Failure may leave an orphan alias or an uncertain record; never retry
+     * or delete automatically. Caller must first verify the entire snapshot. */
+    @Synchronized
+    fun provision(expected: VaultDeviceSlot, dataKey: ByteArray): Unit = checked {
+        if (dataKey.size != 32) throw rejected()
+        initializeForPublication()
+        requireVacant(finalPath(expected))
+        requireVacant(pendingPath(expected))
+        admit()
+        publish(expected, keys.createRecord(expected, dataKey))
+    }
+
     /** Only the explicitly expected final name may be opened. A pending name
      * is never an authority. The caller owns the returned plaintext key. */
     @Synchronized

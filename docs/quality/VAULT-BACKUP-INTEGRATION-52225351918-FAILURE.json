@@ -1,0 +1,14 @@
+{
+  "run_id": 52225351918,
+  "job_id": 161500926206,
+  "attempt": 1,
+  "commit": "54b1e40f9b69708d0a6c1babca0ee570e24227a5",
+  "conclusion": "failure",
+  "stage": "dependency retrieval",
+  "http_status": 429,
+  "compile": "not_run",
+  "tests": "not_run",
+  "targeted_retry_requested": true,
+  "planning_run": 52225351967,
+  "planning_conclusion": "success"
+}

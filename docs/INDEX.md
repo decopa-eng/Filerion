@@ -559,3 +559,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault manifest publication Foundation evidence](quality/VAULT-BUILD-52224039564.json)
 - [Vault store regression evidence](quality/VAULT-STORE-INTEGRATION-52224700181.json)
 - [Real Tink backup and restore fixture](quality/probes/TinkVaultBackupCandidateTest.kt)
+- [Vault backup export Foundation evidence](quality/VAULT-BUILD-52224700144.json)
+- [Backup candidate retrieval failure](quality/VAULT-BACKUP-INTEGRATION-52225351918-FAILURE.json)
