@@ -45,8 +45,23 @@ class TextDraftPolicyTest {
     @Test fun unknownSizeRequiresActualCompleteRead() {
         val bytes = "hello".toByteArray()
         assertEquals("hello",TextDraftPolicy.read({ ByteArrayInputStream(bytes) },null).original)
-        reject { TextDraftPolicy.read({ ByteArrayInputStream(bytes) },4) }
-        reject { TextDraftPolicy.read({ ByteArrayInputStream(bytes) },6) }
+        for (expected in listOf(0L,4L,5L,6L,null)) {
+            var captured: ByteArray? = null
+            var closed = false
+            val stream = object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    captured = b
+                    return super.read(b,off,len)
+                }
+                override fun close() { closed = true; super.close() }
+            }
+            if (expected == null || expected == 5L)
+                assertEquals("hello",TextDraftPolicy.read({ stream },expected).original)
+            else reject { TextDraftPolicy.read({ stream },expected) }
+            assertTrue(closed)
+            assertEquals((expected?.toInt() ?: TextDraftPolicy.MAX_BYTES)+1,requireNotNull(captured).size)
+            assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+        }
     }
     @Test fun rejectsMalformedUtf8AndUnpairedSurrogate() {
         reject { TextDraftPolicy.read({ ByteArrayInputStream(byteArrayOf(0xc3.toByte())) },null) }
@@ -157,22 +172,28 @@ class TextDraftPolicyTest {
     }
 
     @Test fun draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel() {
-        fun inspect(text: String, cancel: Boolean = false): TextDraft? {
+        fun inspect(text: String, cancel: Boolean = false, closeFails: Boolean = false): TextDraft? {
+            val payload = text.toByteArray()
             var captured: ByteArray? = null
             var closed = false
-            val stream = object : ByteArrayInputStream(text.toByteArray()) {
+            val stream = object : ByteArrayInputStream(payload) {
                 override fun read(b: ByteArray, off: Int, len: Int): Int {
                     captured = b
                     return super.read(b, off, len)
                 }
-                override fun close() { closed = true; super.close() }
+                override fun close() {
+                    closed = true
+                    super.close()
+                    if (closeFails) throw IOException("close failed")
+                }
             }
             try {
-                return TextDraftPolicy.read({ stream },null,{ cancel && closed })
+                return TextDraftPolicy.read({ stream },payload.size.toLong(),{ cancel && closed })
             } catch (_: IOException) {
                 return null
             } finally {
                 assertTrue(closed)
+                assertEquals(payload.size+1,requireNotNull(captured).size)
                 assertTrue(requireNotNull(captured).all { it == 0.toByte() })
             }
         }
@@ -180,5 +201,6 @@ class TextDraftPolicyTest {
         assertNull(inspect("a".repeat(TextDraftPolicy.MAX_CHARS+2)))
         assertNull(inspect("abc\u0000"))
         assertNull(inspect("sensitive",cancel=true))
+        assertNull(inspect("sensitive",closeFails=true))
     }
 }

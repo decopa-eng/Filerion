@@ -272,3 +272,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [772/772 subtitle separator and properties](SUBTITLE-PROPERTIES-BUILD-52383712425.json) and [method index](JUNIT-METHODS-52383712425.json) verified; TST-378 partial host only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Matching-result merge changed-source CI required.
 
 2026-12-28: [772/772 matching-result merge](MERGE-VERIFIED-SELECTION-BUILD-52384966704.json) and [method index](JUNIT-METHODS-52384966704.json) verified. No new host group; TST-339 UI compile/lint only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Adaptive image/text buffer changed-source CI required.
+
+2026-12-28: [772/772 adaptive image/text scratch](ADAPTIVE-PREVIEW-BUFFERS-BUILD-52386976422.json) and [method index](JUNIT-METHODS-52386976422.json) verified. Existing rows only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Draft/hash changed-source CI required; no process memory claim.

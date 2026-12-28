@@ -33,7 +33,8 @@ internal object SplitManifestImport {
             (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
             (observedSize != null && observedSize != part.bytes))
             throw IOException("Unsupported part observation")
-        val buffer = ByteArray(64 * 1024)
+        // The canonical part claim is bounded even if provider size is unknown.
+        val buffer = ByteArray(minOf(64 * 1024L,part.bytes+1).toInt())
         try {
             val evidence = StagedCopy.hashExact(open,part.bytes,buffer,cancelled)
             return evidence.sha256 == part.sha256

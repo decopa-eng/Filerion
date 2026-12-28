@@ -14,7 +14,15 @@ class FileChecksumTest {
 
     @Test fun exactObservedBytesAndStrictExpectedDigestComparison() {
         val row = file()
-        val result = FileChecksum.read(row,listing(row),{ ByteArrayInputStream("abc".toByteArray()) })
+        var captured: ByteArray? = null
+        val result = FileChecksum.read(row,listing(row),{ object : ByteArrayInputStream("abc".toByteArray()) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                captured = b
+                return super.read(b,off,len)
+            }
+        } })
+        assertEquals(4,requireNotNull(captured).size)
+        assertTrue(requireNotNull(captured).all { it == 0.toByte() })
         val expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         assertEquals(3L,result.bytes)
         assertEquals(expected,result.sha256)
@@ -42,12 +50,19 @@ class FileChecksumTest {
         val row = file()
         for (size in listOf(2,4)) {
             var closed=false
+            var captured: ByteArray? = null
             rejects { FileChecksum.read(row,listing(row),{
-                object : ByteArrayInputStream(ByteArray(size)) {
+                object : ByteArrayInputStream(ByteArray(size) { 7 }) {
+                    override fun read(b: ByteArray, off: Int, len: Int): Int {
+                        captured = b
+                        return super.read(b,off,len)
+                    }
                     override fun close() { closed=true; super.close() }
                 }
             }) }
             assertTrue(closed)
+            assertEquals(4,requireNotNull(captured).size)
+            assertTrue(requireNotNull(captured).all { it == 0.toByte() })
         }
         var cancelled=false
         rejects { FileChecksum.read(row,listing(row),{
@@ -56,8 +71,16 @@ class FileChecksumTest {
             }
         },{ cancelled }) }
         val empty=file(0)
+        var emptyBuffer: ByteArray? = null
         assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-            FileChecksum.read(empty,listing(empty),{ ByteArrayInputStream(byteArrayOf()) }).sha256)
+            FileChecksum.read(empty,listing(empty),{ object : ByteArrayInputStream(byteArrayOf()) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    emptyBuffer = b
+                    return super.read(b,off,len)
+                }
+            } }).sha256)
+        assertEquals(1,requireNotNull(emptyBuffer).size)
+        rejects { FileChecksum.read(empty,listing(empty),{ ByteArrayInputStream(byteArrayOf(1)) }) }
     }
 
     @Test fun unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence() {

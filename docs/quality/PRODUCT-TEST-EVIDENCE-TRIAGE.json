@@ -2597,6 +2597,36 @@
       "host_run": 52383712425,
       "host_evidence": "docs/quality/SUBTITLE-PROPERTIES-BUILD-52383712425.json",
       "method_index": "docs/quality/JUNIT-METHODS-52383712425.json"
+    },
+    {
+      "key": "adaptive_image_scratch_exact",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "ce1dd3d3f44118eee16d9ff417f5c4426556eac9",
+      "methods": [
+        "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
+      ],
+      "covered": "Known size scratch length plus EOF sentinel, under/over-declared length rejection, borrowed buffer cleared on success, mismatch, close failure and late cancel; unknown size cap retained.",
+      "gap": "Actual platform decoding, provider, UI and process resource measurements not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+      "app_source": "2b57ad5a56ca02b37ef999671c6122f1a1f3b031",
+      "host_run": 52386976422,
+      "host_evidence": "docs/quality/ADAPTIVE-PREVIEW-BUFFERS-BUILD-52386976422.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52386976422.json"
+    },
+    {
+      "key": "adaptive_text_scratch_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "740bf20a044d307779376fe23ccd54aa5ce75b99",
+      "methods": [
+        "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+      ],
+      "covered": "Known size scratch length plus EOF sentinel, under/over-declared length rejection, borrowed buffer cleared on success, mismatch, close failure and late cancel; unknown size cap retained.",
+      "gap": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "2b57ad5a56ca02b37ef999671c6122f1a1f3b031",
+      "host_run": 52386976422,
+      "host_evidence": "docs/quality/ADAPTIVE-PREVIEW-BUFFERS-BUILD-52386976422.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52386976422.json"
     }
   ],
   "rows": [
@@ -4547,7 +4577,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_length_exact"
+        "image_length_exact",
+        "adaptive_image_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4567,6 +4598,17 @@
             "Bound image pixels/frames and apply orientation."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_image_scratch_exact",
+          "methods": [
+            "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
+          ],
+          "registry_steps": [
+            "Bound image pixels/frames and apply orientation."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual platform decoding, provider, UI and process resource measurements not qualified."
         }
       ]
     },
@@ -4648,7 +4690,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "plain_text_optimized_exact"
+        "plain_text_optimized_exact",
+        "adaptive_text_scratch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4667,6 +4710,17 @@
             "Isolated bounded PDF/text/document parser, least privilege."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_text_scratch_exact",
+          "methods": [
+            "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+          ],
+          "registry_steps": [
+            "Isolated bounded PDF/text/document parser, least privilege."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified."
         }
       ]
     },
@@ -5797,7 +5851,9 @@
         "image_length_exact",
         "directory_bound_exact",
         "folder_trail_exact",
-        "workspace_quota_exact"
+        "workspace_quota_exact",
+        "adaptive_image_scratch_exact",
+        "adaptive_text_scratch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -5884,6 +5940,28 @@
             "Shared bounded budgets, cancellation/backpressure."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_image_scratch_exact",
+          "methods": [
+            "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual platform decoding, provider, UI and process resource measurements not qualified."
+        },
+        {
+          "group": "adaptive_text_scratch_exact",
+          "methods": [
+            "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified."
         }
       ]
     },
@@ -11218,7 +11296,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "preview_find_exact",
-        "text_length_exact"
+        "text_length_exact",
+        "adaptive_text_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -11247,6 +11326,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Text preview length consistency only; mixed fixture, OCR, persistence and actual provider behavior unqualified."
+        },
+        {
+          "group": "adaptive_text_scratch_exact",
+          "methods": [
+            "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+          ],
+          "registry_steps": [
+            "Search mixed fixture; inspect completion; enable synthetic supported OCR adapter; cancel and inspect persistence."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified."
         }
       ]
     },
@@ -13736,7 +13826,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "image_length_exact"
+        "image_length_exact",
+        "adaptive_image_scratch_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13755,6 +13846,17 @@
             "Preview each fixture with decode limits; compare displayed orientation and original digest."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_image_scratch_exact",
+          "methods": [
+            "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer"
+          ],
+          "registry_steps": [
+            "Preview each fixture with decode limits; compare displayed orientation and original digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual platform decoding, provider, UI and process resource measurements not qualified."
         }
       ]
     },
@@ -17237,6 +17339,26 @@
       "added_direct_groups": [],
       "note": "772/772 exact matching-result merge compile/lint and unchanged host regression; no new host method or product-test promotion. Adaptive preview scratch candidate integrated, exact changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52384966704.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2b57ad5a56ca02b37ef999671c6122f1a1f3b031",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "adaptive_image_scratch_exact",
+        "adaptive_text_scratch_exact"
+      ],
+      "note": "772/772 exact adaptive image/text scratch length and cleanup linked to narrow existing host subsets; draft/hash candidate integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52386976422.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }

@@ -67,7 +67,8 @@ internal object TextDraftPolicy {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Draft cancelled")
         }
         checkCancellation()
-        val buffer = ByteArray(MAX_BYTES + 1)
+        // Known length is range-checked above; retain the EOF sentinel.
+        val buffer = ByteArray((expectedBytes?.toInt() ?: MAX_BYTES) + 1)
         try {
             var size = 0
             open().use { stream ->
