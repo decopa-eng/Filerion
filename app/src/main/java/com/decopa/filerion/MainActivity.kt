@@ -416,8 +416,28 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun allowScopedSnapshot(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries): Boolean {
+        if (!active || loading || pickerOpen || exportSession.busy ||
+            tabs.active !== tab || result !== snapshot || tree != tab.root) return false
+        if (isGrantedTree(tab.root)) return true
+        propertiesDialog?.dismiss()
+        propertiesDialog = null
+        clearDeniedListing()
+        message = R.string.access_denied
+        render()
+        return false
+    }
+
+    private fun consumeScopedDialog(dialog: AlertDialog, tab: ExplorerTab<Uri>,
+                                    snapshot: DirectoryResult.Entries, action: () -> Unit) {
+        if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot)) return
+        dialog.dismiss()
+        action()
+    }
+
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
-        if (!active || loading || pickerOpen || result !== snapshot || tree == null) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val properties = EntryProperties.from(entry, snapshot) ?: return
         val unknown = getString(R.string.metadata_unknown)
         val kind = getString(when (properties.kind) {
@@ -441,80 +461,74 @@ class MainActivity : Activity() {
             getString(R.string.property_snapshot_notice)
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
+        lateinit var dialog: AlertDialog
+        fun runAction(action: () -> Unit) = consumeScopedDialog(dialog,tab,snapshot,action)
         val builder = AlertDialog.Builder(this)
             .setTitle(R.string.properties)
             .setMessage(description)
             .setPositiveButton(android.R.string.ok, null)
-        if (PlainTextPreview.eligible(entry, snapshot)) {
-            builder.setNeutralButton(R.string.preview_text) { _, _ -> preview(entry, snapshot) }
-        } else if (ImagePreviewPolicy.eligible(entry, snapshot)) {
-            builder.setNeutralButton(R.string.preview_image) { _, _ -> preview(entry, snapshot, mode = PreviewMode.IMAGE) }
-        } else if (ZipPreviewPolicy.eligible(entry, snapshot)) {
-            builder.setNeutralButton(R.string.preview_zip) { _, _ -> preview(entry, snapshot, mode = PreviewMode.ZIP) }
+        val neutralMode = when {
+            PlainTextPreview.eligible(entry,snapshot) -> PreviewMode.TEXT
+            ImagePreviewPolicy.eligible(entry,snapshot) -> PreviewMode.IMAGE
+            ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
+            else -> null
         }
-        if (ExternalViewPolicy.eligible(entry, snapshot)) {
-            builder.setNegativeButton(R.string.open_external) { _, _ -> confirmExternal(entry, snapshot) }
+        when (neutralMode) {
+            PreviewMode.TEXT -> builder.setNeutralButton(R.string.preview_text,null)
+            PreviewMode.IMAGE -> builder.setNeutralButton(R.string.preview_image,null)
+            PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
+            else -> Unit
         }
+        val canOpenExternal = ExternalViewPolicy.eligible(entry,snapshot)
+        if (canOpenExternal) builder.setNegativeButton(R.string.open_external,null)
         if (ExportPolicy.eligible(entry, snapshot) || TextDraftPolicy.eligible(entry, snapshot) ||
             BinaryPreview.eligible(entry,snapshot) || FileChecksum.eligible(entry,snapshot)) {
             builder.setView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 if (FileChecksum.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.checksum_title)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry,snapshot,mode=PreviewMode.CHECKSUM)
-                    }
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
                 })
                 if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.git_head_title)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry,snapshot,mode=PreviewMode.GIT_HEAD)
-                    }
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_HEAD) } }
                 })
                 if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.apk_layout_title)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry,snapshot,mode=PreviewMode.APK)
-                    }
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.APK) } }
                 })
                 if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.sqlite_header_title)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry,snapshot,mode=PreviewMode.SQLITE)
-                    }
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SQLITE) } }
                 })
                 if (BinaryPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.hex_preview_title)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry,snapshot,mode=PreviewMode.HEX)
-                    }
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.HEX) } }
                 })
                 if (TextDraftPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.draft_open)
-                    setOnClickListener {
-                        propertiesDialog?.dismiss()
-                        preview(entry, snapshot, mode = PreviewMode.DRAFT)
-                    }
+                    setOnClickListener { runAction { preview(entry, snapshot, mode = PreviewMode.DRAFT) } }
                 })
                 if (ExportPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.export_copy)
-                    setOnClickListener { confirmCopy(entry, snapshot) }
+                    setOnClickListener { runAction { confirmCopy(entry,snapshot) } }
                 })
                 if (ExportPolicy.eligible(entry, snapshot) && peerTransferAvailable()) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.peer_send_local)
-                    setOnClickListener { confirmCopy(entry, snapshot, peerTransfer = true) }
+                    setOnClickListener { runAction { confirmCopy(entry,snapshot,peerTransfer=true) } }
                 })
             })
         }
-        val dialog = builder.create()
+        dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        if (neutralMode != null) dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            runAction { preview(entry,snapshot,mode=neutralMode) }
+        }
+        if (canOpenExternal) dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            runAction { confirmExternal(entry,snapshot) }
+        }
     }
 
     private fun manageRecovery(candidate: RecoveryCandidate? = null) {
@@ -955,18 +969,19 @@ class MainActivity : Activity() {
 
     private fun confirmSubtreeAnalysis(snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.subtree_title)
             .setMessage(getString(R.string.subtree_notice,SubtreeAnalysis.MAX_FOLDERS,
                 DirectoryListing.MAX_ENTRIES,SubtreeAnalysis.MAX_DEPTH,SubtreeAnalysis.MAX_MILLIS/1000))
             .setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.duplicate_start) { _,_ ->
-                if (tabs.active === tab && result === snapshot) scanSubtree(snapshot)
-            }.create()
+            .setPositiveButton(R.string.duplicate_start,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { scanSubtree(snapshot) }
+        }
     }
 
     private fun scanSubtree(snapshot: DirectoryResult.Entries) {
@@ -1051,19 +1066,20 @@ class MainActivity : Activity() {
 
     private fun confirmDuplicateScan(snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.duplicate_scan)
             .setMessage(getString(R.string.duplicate_confirm))
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.duplicate_start) { _, _ ->
-                if (tabs.active === tab && result === snapshot) scanDuplicates(snapshot)
-            }
+            .setPositiveButton(R.string.duplicate_start,null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { scanDuplicates(snapshot) }
+        }
     }
 
     private fun scanDuplicates(snapshot: DirectoryResult.Entries) {
@@ -1395,8 +1411,8 @@ class MainActivity : Activity() {
             checkSelfPermission(android.Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
 
     private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries, peerTransfer: Boolean = false) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
-            tree == null || !ExportPolicy.eligible(entry, snapshot)) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !ExportPolicy.eligible(entry,snapshot)) return
         if (peerTransfer && !peerTransferAvailable()) return
         val hint = if (peerTransfer) null else copyHint()
         val warning = if (peerTransfer) getString(R.string.peer_send_local_confirm, DisplayLabel.safe(entry.displayName))
@@ -1407,11 +1423,14 @@ class MainActivity : Activity() {
             .setTitle(if (peerTransfer) R.string.peer_send_local else R.string.export_copy)
             .setMessage(warning)
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.export_prepare) { _, _ -> prepareCopy(entry, snapshot, hint, peerTransfer) }
+            .setPositiveButton(R.string.export_prepare,null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareCopy(entry,snapshot,hint,peerTransfer) }
+        }
     }
 
     private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
@@ -1459,7 +1478,13 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     exportLoading = false
-                    if (prepared == null) {
+                    if (!isGrantedTree(selected)) {
+                        // Keep verified private stages under the existing recovery flow.
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
                         exportNotice = R.string.export_failed
                         render()
                     } else if (peerTransfer) {
@@ -1545,19 +1570,20 @@ class MainActivity : Activity() {
     }
 
     private fun confirmExternal(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
-        if (!active || loading || pickerOpen || result !== snapshot || tree == null ||
-            !ExternalViewPolicy.eligible(entry, snapshot)) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !ExternalViewPolicy.eligible(entry,snapshot)) return
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.open_external)
             .setMessage(getString(R.string.external_warning, DisplayLabel.safe(entry.displayName)))
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.external_continue) { _, _ ->
-                preview(entry, snapshot, mode = PreviewMode.EXTERNAL)
-            }.create()
+            .setPositiveButton(R.string.external_continue,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { preview(entry,snapshot,mode=PreviewMode.EXTERNAL) }
+        }
     }
 
     private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM }

@@ -2333,6 +2333,21 @@
       "host_run": 52356480548,
       "host_evidence": "docs/quality/JPEG-ORIENTATION-BUILD-52356480548.json",
       "method_index": "docs/quality/JUNIT-METHODS-52356480548.json"
+    },
+    {
+      "key": "listing_delivery_admission_exact",
+      "name": "DirectoryListingTest",
+      "blob_sha": "0f4453dbb1ce907300299f627780b7b7c42e12de",
+      "methods": [
+        "deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs"
+      ],
+      "covered": "Pure listing admission suppresses rows on observed root/provider denial, retains earlier denial in one request, permits independent fresh granted request, preserves cancellation with grant.",
+      "gap": "Pure admission only; actual Android permission check, callback/epoch timing, peer identity, OS revocation and provider version remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt",
+      "app_source": "c181f88d4e4cb20b6dc7f0e3254e7c4c79d77c82",
+      "host_run": 52357640687,
+      "host_evidence": "docs/quality/PANE-LISTING-DELIVERY-BUILD-52357640687.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52357640687.json"
     }
   ],
   "rows": [
@@ -2348,7 +2363,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "folder_trail_exact"
+        "folder_trail_exact",
+        "listing_delivery_admission_exact"
       ],
       "device_scenarios": [
         "D1"
@@ -2367,6 +2383,17 @@
             "Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "listing_delivery_admission_exact",
+          "methods": [
+            "deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs"
+          ],
+          "registry_steps": [
+            "Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure admission only; actual Android permission check, callback/epoch timing, peer identity, OS revocation and provider version remain unqualified."
         }
       ]
     },
@@ -5074,7 +5101,8 @@
         "directory_bound_exact",
         "properties_exact",
         "scoped_metadata_exact",
-        "scoped_observed_length_exact"
+        "scoped_observed_length_exact",
+        "listing_delivery_admission_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -5136,6 +5164,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
+        },
+        {
+          "group": "listing_delivery_admission_exact",
+          "methods": [
+            "deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure admission only; actual Android permission check, callback/epoch timing, peer identity, OS revocation and provider version remain unqualified."
         }
       ]
     },
@@ -10065,7 +10104,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "explorer_selection_exact"
+        "explorer_selection_exact",
+        "listing_delivery_admission_exact"
       ],
       "device_scenarios": [
         "D2"
@@ -10084,6 +10124,17 @@
             "Select by extension and MIME separately, inspect result and change scope."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "listing_delivery_admission_exact",
+          "methods": [
+            "deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs"
+          ],
+          "registry_steps": [
+            "Select by extension and MIME separately, inspect result and change scope."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure admission only; actual Android permission check, callback/epoch timing, peer identity, OS revocation and provider version remain unqualified."
         }
       ]
     },
@@ -16385,6 +16436,25 @@
       "added_direct_groups": [],
       "note": "Reuse existing exact CleanupReviewTest methods from 52322125329, unchanged test blob and both passed again in 754 exact 52356480548, for TST-364 narrow selected-row advisory exclusions. No new test or app change. TST-051 remains mapped; no independent protected/cache/alias classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52356480548.json",
+      "rows_with_method_subsets": 217,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "c181f88d4e4cb20b6dc7f0e3254e7c4c79d77c82",
+      "previous_counts": {
+        "direct_partial_host": 212,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 150,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "listing_delivery_admission_exact"
+      ],
+      "note": "755/755 exact descendant CI succeeded; sticky listing denial linked to TST-001/085/257. Superseded run cancelled, not relabeled. Actual callbacks not_run.",
+      "method_index": "docs/quality/JUNIT-METHODS-52357640687.json",
       "rows_with_method_subsets": 217,
       "remaining_provisional_links": 0
     }

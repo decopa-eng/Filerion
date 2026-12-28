@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "commit": "c181f88d4e4cb20b6dc7f0e3254e7c4c79d77c82",
+  "run_id": 52357640687,
+  "job_id": 161941826424,
+  "conclusion": "success",
+  "planning_run": 52357640637,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 755,
+    "reports": 96,
+    "tests": 755,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "c181f88d4e4cb20b6dc7f0e3254e7c4c79d77c82",
+    "apk_sha256": "8e30a51da4d80c24e1786878ee69c2fdc15eba219ed3f69e27397024f5292a20",
+    "apk_bytes": 4441853,
+    "unit_tests": {
+      "tests": 755,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "c181f88d4e4cb20b6dc7f0e3254e7c4c79d77c82",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "84a439a80ef6e1bcc608deb93006c5d0d3d9a6d43f95a9ac7fabfd6cc1e1e0c4",
+    "apk_bytes": 4441973,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52357640687.json",
+  "method_count": 755,
+  "method_chunks": 31,
+  "scope": "Exact descendant includes preview/analysis delivery checks and sticky active/passive listing denial. Pure admission regression and build/lint/static checks. No actual callback, provider or OS lifecycle acceptance; cancelled ancestor not relabeled."
+}
