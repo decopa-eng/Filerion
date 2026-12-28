@@ -1,0 +1,27 @@
+{
+  "run_id": 52222732937,
+  "job_id": 161492230249,
+  "conclusion": "success",
+  "commit": "0e55f0eb3de4099bf7be723275214f1ef5cdb775",
+  "jar_sha256": {
+    "androidx.annotation:annotation-jvm:1.8.2": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6",
+    "com.google.code.findbugs:jsr305:3.0.2": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+    "com.google.code.gson:gson:2.13.2": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+    "com.google.crypto.tink:tink-android:1.24.0": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+    "com.google.errorprone:error_prone_annotations:2.41.0": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+  },
+  "test_class": "com.decopa.filerion.core.TinkVaultObjectCipherCandidateTest",
+  "tests": 3,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "segment_bytes": 4096,
+  "android_compile": "passed",
+  "apk": "not_built",
+  "android_runtime": "not_run",
+  "dependency_adoption": false,
+  "license_clearance": false,
+  "publisher_trust_verified": false,
+  "planning_run": 52222732931,
+  "planning_conclusion": "success"
+}
