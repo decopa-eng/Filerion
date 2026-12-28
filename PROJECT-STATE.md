@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest evidence review (2026-12-28):** 455-ID triage: 135 direct partial host, 50 full-scope gated, 222 unmatched. All original statuses unchanged; WP-11 in progress.
+
 **Latest evidence review (2026-12-28):** 455-ID triage: 83 direct partial host, 19 full-scope gated, 305 unmatched. All original product statuses unchanged; WP-11 in progress.
 
 **Latest product-test triage (2026-12-28):** [455-ID cross-reference](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md) indexed; 41 direct partial host matches, 357 unmatched direct evidence, all 455 not_run. Exact 696/696 host baseline unchanged. WP-11 in progress; WP-12 pending.
@@ -735,3 +737,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52296974196 on 076d192 passed. Reviewed ten additional exact-source JUnit classes (picker, selection, tabs/panes, recovery, stage evidence, ZIP, draft/export and batch preview) and documented full-scope capability gates. Updated [triage](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md): 83 direct partial host, 19 full-scope gated, 305 unmatched. All 455 product statuses remain not_run; 696/696 aggregate unchanged. No redundant test/build or application change. Next review remaining actual user-visible and network/Vault/Sync/expert assertions; identify actual implementation gaps. WP-11 in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52297635151 on 1caea15 passed. Reviewed 15 further exact-source JUnit classes with actual assertions for TLS/DAV/peer consent, Vault read-only inspection, cloud authorization/read/checkpoint/preview, document comparison and bounded expert tools. Updated [455-ID triage](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md): 135 direct partial host, 50 full-scope gated, 222 unmatched. No product pass or new test/build; original 696/696 aggregate unchanged, no code or permission change. Narrow host evidence does not authorize production network, Vault, sync execution or expert mutation. Next review unmatched core/platform/governance and remaining user-facing features with actual assertions and scope gaps; prioritize implementation over repeated tests. WP-11 in_progress, WP-12 pending.

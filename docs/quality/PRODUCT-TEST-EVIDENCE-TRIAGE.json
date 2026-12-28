@@ -12,9 +12,9 @@
   "product_tests_passed": 0,
   "classification_counts": {
     "device_scenario_partial": 12,
-    "direct_partial_host": 83,
-    "full_scope_feature_gated": 19,
-    "unmatched_direct_evidence": 305,
+    "direct_partial_host": 135,
+    "full_scope_feature_gated": 50,
+    "unmatched_direct_evidence": 222,
     "physical_measurement": 7,
     "owner_decision": 2,
     "planning_evidence_review": 27
@@ -226,6 +226,192 @@
       "covered": "Advisory name conflict, same-authority alias, incomplete destination and budget controls.",
       "gap": "No rename execution, reservation or exclusive create.",
       "path": "app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt"
+    },
+    {
+      "key": "dav_tls",
+      "name": "PlatformDavTransportTest",
+      "blob_sha": "a7e33ede3a1d6597072bcea0df123880bd2fa446",
+      "methods": [
+        "redirectIsRejectedAndNeverFollowedWithCredentials",
+        "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+        "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent",
+        "truncatedBodyAndMalformedChunkNeverReachVerified"
+      ],
+      "covered": "Loopback HTTPS rejects redirect, untrusted certificate, wrong hostname and invalid body framing before successful verification.",
+      "gap": "No other transport, live Android/provider, or full protocol qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlatformDavTransportTest.kt"
+    },
+    {
+      "key": "dav_stage",
+      "name": "DavFileImporterTest",
+      "blob_sha": "bedd3bbd79e223526a38a982266bd308a64edf65",
+      "methods": [
+        "copiesRealPrivateBytesAndClosesBeforeVerified",
+        "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+        "shortAndOverlongBodiesFailWithoutPublication",
+        "cancellationBeforeAndDuringReadDoesNotVerify"
+      ],
+      "covered": "Exact scoped observed source, bounded private staging, SHA-256 and closure, cancellation and invalid body rejection.",
+      "gap": "No upload, resume, external publication or stable provider version.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DavFileImporterTest.kt"
+    },
+    {
+      "key": "peer_receive",
+      "name": "PeerReceiveConsentTest",
+      "blob_sha": "2fddf1dfb790dbcb69293d5308685fd6748fa203",
+      "methods": [
+        "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+        "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+        "revocationAfterBodyPreventsVerifiedAndReplay",
+        "digestMismatchAndSourceFailureConsumeApproval"
+      ],
+      "covered": "One-shot approved digest and scoped session/channel; wrong digest or revoked consent blocks verification and replay.",
+      "gap": "No device network, final public target or multi-file transfer.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PeerReceiveConsentTest.kt"
+    },
+    {
+      "key": "vault_inspect",
+      "name": "VaultBackupInspectionTest",
+      "blob_sha": "e1b0ac9ac70e71aba62950a08a470605681a85e2",
+      "methods": [
+        "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+        "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+      ],
+      "covered": "Read-only authenticated inventory and ciphertext digest checks, wrong code and corruption rejected, bounded progress and code wipe.",
+      "gap": "No object plaintext authentication, freshness guarantee, actual restoration or production Vault admission.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultBackupInspectionTest.kt"
+    },
+    {
+      "key": "cloud_auth",
+      "name": "CloudAuthorizationTest",
+      "blob_sha": "5683d78e671f27b36ce3af75cd5329f656137fad",
+      "methods": [
+        "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+        "malformedCrossScopeAndMixupCallbacksAreTerminal"
+      ],
+      "covered": "S256 challenge, scoped issuer/redirect/state, terminal malformed callback and one-use credential handoff.",
+      "gap": "No actual account/token exchange, OAuth registration, token refresh or live provider.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudAuthorizationTest.kt"
+    },
+    {
+      "key": "cloud_read",
+      "name": "CloudReadContractTest",
+      "blob_sha": "e4b90ab35ba0ecc55e243e9c31308e7ebab5b893",
+      "methods": [
+        "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+        "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority"
+      ],
+      "covered": "Only independent original-byte evidence for exact version and binding; provider metadata alone never establishes content; incomplete scope rejected.",
+      "gap": "No live export/download, provider quota or actual cache.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudReadContractTest.kt"
+    },
+    {
+      "key": "cloud_checkpoint",
+      "name": "CloudCheckpointPreviewTest",
+      "blob_sha": "b8b6cae09cef912e398033f773534d83784bcc94",
+      "methods": [
+        "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+        "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+      ],
+      "covered": "Reopened checkpoint retains unknown/removed rows without suggesting copies; stale, incomplete, wrong account or mapping rejected.",
+      "gap": "Preview only; no remote mutation, cursor provider persistence or deletion execution.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudCheckpointPreviewTest.kt"
+    },
+    {
+      "key": "sync_store",
+      "name": "SyncCheckpointStoreTest",
+      "blob_sha": "e763378c73ffcbf7606296b99de96e591e735ef9",
+      "methods": [
+        "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+        "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+      ],
+      "covered": "Host local cursor and rows reopen together, reject stale/replayed scope and retain unknown identities on reset.",
+      "gap": "No external endpoint commit, database migration or device power-loss evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SyncCheckpointStoreTest.kt"
+    },
+    {
+      "key": "sync_preview",
+      "name": "SyncPreviewTest",
+      "blob_sha": "6a7ae7836155e731a46dcdcae033c9c5064d664b",
+      "methods": [
+        "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+        "scopeCompletenessAndObservationGenerationAreMandatory"
+      ],
+      "covered": "Three-way preview distinguishes conflict/unknown/missing/direction; incomplete, stale and remapped observations blocked.",
+      "gap": "No synchronization execution, conditional mutation or retention guarantee.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SyncPreviewTest.kt"
+    },
+    {
+      "key": "document_compare",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "7bd88a784b1950cb97c5e498089896f4cab619f0",
+      "methods": [
+        "observedBytesRatherThanDeclaredMetadataDetermineResult",
+        "boundedReadAndCancellationNeverReturnPartialComparison"
+      ],
+      "covered": "Actual bounded byte comparison, equal-size different bytes distinguished, overflow and cancellation fail closed.",
+      "gap": "No normalized comparison, stable source version or split/merge.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt"
+    },
+    {
+      "key": "hex",
+      "name": "BinaryPreviewTest",
+      "blob_sha": "352b31583e2578d41006a55da4f6e008688d608d",
+      "methods": [
+        "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+        "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult"
+      ],
+      "covered": "Exact observed selection, fixed prefix plus one probe, truncation and cancellation/close failure checks.",
+      "gap": "No random access, arbitrary offset, paging or binary editing.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt"
+    },
+    {
+      "key": "sqlite_header",
+      "name": "SqliteHeaderPreviewTest",
+      "blob_sha": "0dfc8feabf2a10e0f349cc170f046ecf6ba8dfa4",
+      "methods": [
+        "headerFieldsAreUnsignedAndSizeIsOnlyAConditionalHeaderClaim",
+        "boundedReadAndStrictHeaderRejectUnsupportedOrTruncatedInputs"
+      ],
+      "covered": "Bounded 100-byte header parser, unsigned fields and conditional page count; unsupported/truncated header rejected.",
+      "gap": "No database open, SQL, WAL consistency, snapshot or export.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt"
+    },
+    {
+      "key": "apk_layout",
+      "name": "ApkLayoutPreviewTest",
+      "blob_sha": "c4630c8097e0252c6f84a63d30dacdcb240c33cc",
+      "methods": [
+        "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+        "missingManifestAmbiguousMetadataAndCancellationAreRejected"
+      ],
+      "covered": "Read-only ZIP layout including named DEX/ABI/signature entries; missing/ambiguous metadata rejected and private stage cleaned.",
+      "gap": "No parsed identity, signer verification, split compatibility or installation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt"
+    },
+    {
+      "key": "git_head",
+      "name": "GitHeadPreviewTest",
+      "blob_sha": "1826e65ecc81b8b90f4f3b8b017397caa8fc3759",
+      "methods": [
+        "branchAndDetachedIdentifiersAreObservationsOnly",
+        "boundedReadEligibilityAndCancellationFailClosed"
+      ],
+      "covered": "Selected HEAD text only; strict branch/hash grammar, traversal-like refs rejected, bounded read.",
+      "gap": "No repository traversal, ref resolution, Git status/history/diff, execution or mutation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt"
+    },
+    {
+      "key": "automation_preview",
+      "name": "AutomationPreviewTest",
+      "blob_sha": "666a835fc4260265056092ac8cad4f70305d308c",
+      "methods": [
+        "onlyKnownMatchingFilesAppearInReadOnlyReview",
+        "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview"
+      ],
+      "covered": "Metadata-only immutable review; unknown rows explicit; invalid/incomplete listings and quota excess blocked.",
+      "gap": "No persisted rules, executable input, scheduling or action authority.",
+      "path": "app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt"
     }
   ],
   "rows": [
@@ -599,11 +785,13 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-022",
@@ -615,11 +803,14 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls",
+        "dav_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-023",
@@ -663,11 +854,14 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_auth",
+        "cloud_read"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-026",
@@ -679,11 +873,14 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-027",
@@ -697,7 +894,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -715,7 +913,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -731,11 +930,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-030",
@@ -747,11 +950,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-031",
@@ -763,11 +970,15 @@
         "FLR-16"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-032",
@@ -795,11 +1006,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-034",
@@ -877,11 +1090,13 @@
         "FLR-19"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "document_compare"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-039",
@@ -925,11 +1140,13 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-042",
@@ -941,11 +1158,14 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls",
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-043",
@@ -1304,11 +1524,13 @@
         "FLR-32"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "hex"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-064",
@@ -1336,11 +1558,13 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sqlite_header"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-066",
@@ -1352,11 +1576,13 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sqlite_header"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-067",
@@ -1400,11 +1626,13 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "apk_layout"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-070",
@@ -1416,11 +1644,15 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-071",
@@ -1432,11 +1664,13 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-072",
@@ -1448,11 +1682,15 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-073",
@@ -1464,11 +1702,15 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_store",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-074",
@@ -1480,11 +1722,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-075",
@@ -1496,11 +1741,13 @@
         "FLR-38"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "automation_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-076",
@@ -1512,11 +1759,15 @@
         "FLR-38"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-077",
@@ -1560,11 +1811,13 @@
         "FLR-40"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "git_head"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-080",
@@ -1852,11 +2105,13 @@
         "CORE-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-098",
@@ -2166,11 +2421,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-117",
@@ -2246,11 +2503,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-122",
@@ -2618,11 +2878,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-145",
@@ -2656,7 +2918,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "copy"
+        "copy",
+        "dav_stage"
       ],
       "device_scenarios": [
         "D4"
@@ -2710,11 +2973,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-150",
@@ -2744,7 +3010,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -2776,11 +3043,15 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-154",
@@ -2869,11 +3140,13 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-159",
@@ -2887,7 +3160,9 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicates",
+        "dav_stage",
+        "cloud_read"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -2903,11 +3178,13 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-161",
@@ -2919,11 +3196,13 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-162",
@@ -2987,11 +3266,13 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sqlite_header"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-166",
@@ -3554,7 +3835,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicates",
+        "document_compare"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -3823,11 +4105,13 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-215",
@@ -3855,11 +4139,14 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls",
+        "dav_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-217",
@@ -3887,11 +4174,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-219",
@@ -3903,11 +4193,13 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_read"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-220",
@@ -3919,11 +4211,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-221",
@@ -3935,11 +4229,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-222",
@@ -4066,11 +4362,13 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "apk_layout"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-230",
@@ -4082,11 +4380,13 @@
         "FLR-40"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "git_head"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-231",
@@ -4130,11 +4430,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-234",
@@ -4345,7 +4648,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "copy",
-        "stage_evidence"
+        "stage_evidence",
+        "dav_stage"
       ],
       "device_scenarios": [
         "D4"
@@ -5343,11 +5647,13 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-305",
@@ -5375,11 +5681,13 @@
         "FLR-11"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-307",
@@ -5472,7 +5780,9 @@
       ],
       "product_status": "not_run",
       "classification": "full_scope_feature_gated",
-      "host_evidence_groups": [],
+      "host_evidence_groups": [
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
       "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
@@ -5491,11 +5801,15 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP09-SOFTWARE-REVIEW.md",
+        "reason": "Live remote mutation and offline queue/reconnect execution not admitted."
+      }
     },
     {
       "id": "TST-314",
@@ -5527,11 +5841,13 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_read"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-316",
@@ -5545,7 +5861,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -5563,7 +5880,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -5579,11 +5897,13 @@
         "FLR-14"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "peer_receive"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-319",
@@ -5597,7 +5917,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer"
+        "peer",
+        "peer_receive"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
@@ -5613,11 +5934,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-321",
@@ -5629,11 +5954,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-322",
@@ -5645,11 +5974,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-323",
@@ -5661,11 +5994,15 @@
         "FLR-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-324",
@@ -5697,11 +6034,15 @@
         "FLR-16"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-326",
@@ -5713,11 +6054,15 @@
         "FLR-16"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-327",
@@ -5729,11 +6074,15 @@
         "FLR-16"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP07-SOFTWARE-REVIEW.md",
+        "reason": "General HTTPS/WebDAV server, range/seek streaming and playback are not implemented/admitted."
+      }
     },
     {
       "id": "TST-328",
@@ -5761,11 +6110,13 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-330",
@@ -5793,11 +6144,15 @@
         "FLR-17"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-332",
@@ -5907,11 +6262,13 @@
         "FLR-19"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "document_compare"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-339",
@@ -6003,11 +6360,13 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-345",
@@ -6019,11 +6378,13 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "dav_tls"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-346",
@@ -6035,11 +6396,13 @@
         "FLR-21"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_auth"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-347",
@@ -6736,11 +7099,13 @@
         "FLR-32"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "hex"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-389",
@@ -6752,11 +7117,15 @@
         "FLR-32"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-390",
@@ -6768,11 +7137,15 @@
         "FLR-32"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-391",
@@ -6784,11 +7157,15 @@
         "FLR-32"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-392",
@@ -6800,11 +7177,15 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-393",
@@ -6856,11 +7237,15 @@
         "FLR-33"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-396",
@@ -6936,11 +7321,15 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-401",
@@ -6952,11 +7341,15 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-402",
@@ -6968,11 +7361,13 @@
         "FLR-35"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "apk_layout"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-403",
@@ -7004,11 +7399,15 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-405",
@@ -7020,11 +7419,13 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_inspect"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-406",
@@ -7036,11 +7437,15 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-407",
@@ -7052,11 +7457,15 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP08-SOFTWARE-REVIEW.md",
+        "reason": "Production backup/restore, active Vault preview/export and retention/migration remain gated; isolated candidates separate."
+      }
     },
     {
       "id": "TST-408",
@@ -7068,11 +7477,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-409",
@@ -7104,11 +7516,14 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "cloud_checkpoint",
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-411",
@@ -7120,11 +7535,15 @@
         "FLR-37"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP09-SOFTWARE-REVIEW.md",
+        "reason": "Live remote mutation and offline queue/reconnect execution not admitted."
+      }
     },
     {
       "id": "TST-412",
@@ -7136,11 +7555,13 @@
         "FLR-38"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "automation_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-413",
@@ -7192,11 +7613,15 @@
         "FLR-38"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-416",
@@ -7208,11 +7633,15 @@
         "FLR-39"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-417",
@@ -7224,11 +7653,15 @@
         "FLR-39"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-418",
@@ -7240,11 +7673,15 @@
         "FLR-39"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
+      "classification": "full_scope_feature_gated",
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "scope_gap": {
+        "review": "docs/project/WP10-SOFTWARE-REVIEW.md",
+        "reason": "Full binary/database/package/repository editing, privileged access, installer and automation execution are gated or unimplemented."
+      }
     },
     {
       "id": "TST-419",
@@ -7272,11 +7709,13 @@
         "FLR-40"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "git_head"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-421",
@@ -7604,11 +8043,13 @@
         "CORE-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "sync_store"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-441",
@@ -7880,6 +8321,36 @@
         "batch_preview"
       ],
       "note": "Ten additional source classes reviewed; documented full-scope feature gates."
+    },
+    {
+      "commit": "1caea153388a334057bff88e6cca175ea54ecda9",
+      "previous_counts": {
+        "device_scenario_partial": 12,
+        "direct_partial_host": 83,
+        "full_scope_feature_gated": 19,
+        "unmatched_direct_evidence": 305,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "dav_tls",
+        "dav_stage",
+        "peer_receive",
+        "vault_inspect",
+        "cloud_auth",
+        "cloud_read",
+        "cloud_checkpoint",
+        "sync_store",
+        "sync_preview",
+        "document_compare",
+        "hex",
+        "sqlite_header",
+        "apk_layout",
+        "git_head",
+        "automation_preview"
+      ],
+      "note": "15 additional exact-source test classes; scoped Connect/Vault/Sync/Expert evidence and full-scope gates."
     }
   ]
 }
