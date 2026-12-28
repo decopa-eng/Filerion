@@ -1,0 +1,196 @@
+{
+  "run_id": 52231489453,
+  "job_id": 161520122302,
+  "conclusion": "success",
+  "commit": "4fc36687a204f11e666030f965ef0e3e2ffe0607",
+  "artifacts": [
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.8.2",
+      "status": "observed",
+      "key_sha256": "54dea5f6c2a26091578cf52a999cebc6b64df478d37ad4dce96376b711e3b27c",
+      "signer": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2",
+      "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+      "observations": [
+        {
+          "artifact": ".jar",
+          "artifact_sha256": "9aab326d9492800991854360ac248f493ce7f7c3183519309b78ace9e240f6f6",
+          "signature_sha256": "e3ed83d3385f8ccd447b7206ab3b0b7dd1354c01d642ac3fadfd78e0e774ed51",
+          "signature_verified": false,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEY_CONSIDERED",
+            "KEYEXPIRED",
+            "SIG_ID",
+            "EXPKEYSIG",
+            "VALIDSIG",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEY_CONSIDERED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2",
+              "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+              "date": "2024-08-01",
+              "timestamp": "1722548410",
+              "hash_algorithm": "8"
+            }
+          ],
+          "expired_or_revoked": true,
+          "historical_observation_only": true
+        },
+        {
+          "artifact": "-sources.jar",
+          "artifact_sha256": "5add69d7bb907ade52823bf4b15730a1a32cfce6657bfbe7eb865b00107a6369",
+          "signature_sha256": "573778f5280a663d05feac929f5c155f1cb54750c806846c9b4e61b595cb3ca8",
+          "signature_verified": false,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEY_CONSIDERED",
+            "KEYEXPIRED",
+            "SIG_ID",
+            "EXPKEYSIG",
+            "VALIDSIG",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEYEXPIRED",
+            "KEY_CONSIDERED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2",
+              "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+              "date": "2024-08-01",
+              "timestamp": "1722548409",
+              "hash_algorithm": "8"
+            }
+          ],
+          "expired_or_revoked": true,
+          "historical_observation_only": true
+        }
+      ],
+      "both_signatures_verified": false
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "status": "not_attempted_no_full_issuer_fingerprint"
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "status": "unavailable_or_rejected",
+      "reason": "Public key certification/import/listing not accepted",
+      "key_diagnostics": {
+        "packet_fingerprint": "C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7",
+        "show_exit": 0,
+        "shown_fingerprints": [
+          {
+            "kind": "pub",
+            "fingerprint": "C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7"
+          },
+          {
+            "kind": "sub",
+            "fingerprint": "279DCFBE6B5FFB4C32EB5F817892707E9657EBD4"
+          }
+        ],
+        "import_exit": 0,
+        "import_status": [
+          "IMPORT_RES"
+        ],
+        "list_exit": 0,
+        "imported_fingerprints": [],
+        "show_stderr": "gpg: keybox '/tmp/filerion-vault-publisher-lrc1nx3l/gnupg-gson/pubring.kbx' created\ngpg: /tmp/filerion-vault-publisher-lrc1nx3l/gnupg-gson/trustdb.gpg: trustdb created\ngpg: WARNING: No valid encryption subkey left over.\n",
+        "import_stderr": "gpg: key B0F3710FA64900E7: new key but contains no user ID - skipped\ngpg: Total number processed: 1\ngpg:           w/o user IDs: 1\n",
+        "list_stderr": ""
+      },
+      "both_signatures_verified": false
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "status": "unavailable_or_rejected",
+      "reason": "Public key certification/import/listing not accepted",
+      "key_diagnostics": {
+        "packet_fingerprint": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+        "show_exit": 0,
+        "shown_fingerprints": [
+          {
+            "kind": "pub",
+            "fingerprint": "73976C9C39C1479B84E2641A5A68A2249128E2C6"
+          },
+          {
+            "kind": "sub",
+            "fingerprint": "0611EC33C43BA156111DEBA34E5C59DBFF7DACF9"
+          }
+        ],
+        "import_exit": 0,
+        "import_status": [
+          "IMPORT_RES"
+        ],
+        "list_exit": 0,
+        "imported_fingerprints": [],
+        "show_stderr": "gpg: keybox '/tmp/filerion-vault-publisher-lrc1nx3l/gnupg-tink/pubring.kbx' created\ngpg: /tmp/filerion-vault-publisher-lrc1nx3l/gnupg-tink/trustdb.gpg: trustdb created\ngpg: WARNING: No valid encryption subkey left over.\n",
+        "import_stderr": "gpg: key 5A68A2249128E2C6: new key but contains no user ID - skipped\ngpg: Total number processed: 1\ngpg:           w/o user IDs: 1\n",
+        "list_stderr": ""
+      },
+      "both_signatures_verified": false
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+      "status": "unavailable_or_rejected",
+      "reason": "Public key certification/import/listing not accepted",
+      "key_diagnostics": {
+        "packet_fingerprint": "EE0CA873074092F806F59B65D364ABAA39A47320",
+        "show_exit": 0,
+        "shown_fingerprints": [
+          {
+            "kind": "pub",
+            "fingerprint": "EE0CA873074092F806F59B65D364ABAA39A47320"
+          },
+          {
+            "kind": "sub",
+            "fingerprint": "72698241B4362188030EDEC23F606403DCA455C8"
+          }
+        ],
+        "import_exit": 0,
+        "import_status": [
+          "IMPORT_RES"
+        ],
+        "list_exit": 0,
+        "imported_fingerprints": [],
+        "show_stderr": "gpg: keybox '/tmp/filerion-vault-publisher-lrc1nx3l/gnupg-errorprone/pubring.kbx' created\ngpg: /tmp/filerion-vault-publisher-lrc1nx3l/gnupg-errorprone/trustdb.gpg: trustdb created\ngpg: WARNING: No valid encryption subkey left over.\n",
+        "import_stderr": "gpg: key D364ABAA39A47320: new key but contains no user ID - skipped\ngpg: Total number processed: 1\ngpg:           w/o user IDs: 1\n",
+        "list_stderr": ""
+      },
+      "both_signatures_verified": false
+    }
+  ],
+  "verified_binary_and_source_pairs": 0,
+  "reused_publisher_run": 52230953851,
+  "full_closure": false,
+  "license_clearance": false,
+  "dependency_adoption": false,
+  "candidate_executed": false,
+  "planning_run": 52231489509,
+  "planning_conclusion": "success",
+  "strict_signature_acceptance": false
+}

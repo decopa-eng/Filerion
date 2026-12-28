@@ -232,7 +232,8 @@ internal class VaultInspectionActivity : Activity() {
             }
         }
         result?.let { line(getString(R.string.vault_inspect_result, it.objects,
-            android.text.format.Formatter.formatFileSize(this,it.checkedBytes))) }
+            android.text.format.Formatter.formatFileSize(this,it.checkedBytes),
+            android.text.format.Formatter.formatFileSize(this,it.declaredPlaintextBytes))) }
         notice?.let { line(getString(it)) }
         button(android.R.string.cancel, true) { finish() }
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(column) })

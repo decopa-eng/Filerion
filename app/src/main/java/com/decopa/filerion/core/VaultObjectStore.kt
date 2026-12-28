@@ -25,6 +25,13 @@ internal data class VaultSnapshotBinding(val manifest: VaultManifestId, val slot
     init { require(manifest.vault == slot.vault && manifest.generation == slot.generation) }
 }
 
+/** Authenticated inventory metadata only. Object existence, object AEAD,
+ * freshness and full vault integrity have deliberately not been checked. */
+internal data class VaultInventory(val binding: VaultSnapshotBinding,
+                                   val members: List<VaultStoredObject>,
+                                   val plaintextBytes: Long,
+                                   val ciphertextBytes: Long)
+
 /** A newly published snapshot and its new member, not a current pointer. */
 internal data class VaultAddition(val binding: VaultSnapshotBinding, val member: VaultStoredObject)
 
@@ -599,6 +606,42 @@ internal class VaultObjectStore(
         val encoded = readManifest(directory.resolve(manifestStem(expected) + ".manifest"), cancelled)
         val entries = VaultManifest.open(expected, key, encoded)
         return verifyEntries(entries, cipherFactory(key), maxVerifyBytes, cancelled)
+    }
+
+    /** Low-cost foreground listing for an independently approved binding.
+     * Authenticate the device record and exact selected encrypted manifest,
+     * without constructing a content cipher, enumerating the directory or
+     * opening any object. A missing or corrupt member is NOT a successful
+     * integrity check: consumers must use the separate verified read/open
+     * operations. Return no plaintext content, key or filesystem path. */
+    @Synchronized
+    fun readBoundInventory(binding: VaultSnapshotBinding, records: VaultDeviceRecordStore,
+                           cancelled: () -> Boolean = { false }): VaultInventory = checked {
+        if (active) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            val key = records.open(binding.slot)
+            try {
+                check(cancelled)
+                if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+                val entries = VaultManifest.open(binding.manifest,key,
+                    readManifest(directory.resolve(manifestStem(binding.manifest)+".manifest"),cancelled))
+                if (entries.size > maxEntries) throw rejected()
+                var remaining = maxStoredBytes
+                var plaintext = 0L
+                for (entry in entries) {
+                    check(cancelled)
+                    if (entry.ciphertextBytes > remaining) throw rejected()
+                    remaining -= entry.ciphertextBytes
+                    // Each plaintext length is smaller than its ciphertext.
+                    // The aggregate ciphertext budget bounds both sums.
+                    plaintext += entry.context.plaintextBytes
+                }
+                check(cancelled)
+                VaultInventory(binding,entries.toList(),plaintext,maxStoredBytes-remaining)
+            } finally { key.fill(0) }
+        } finally { active = false }
     }
 
     /** Explicit foreground small-object read from an independently approved

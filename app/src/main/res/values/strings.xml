@@ -250,7 +250,7 @@
     <string name="vault_inspect_identity">Unverified identities from file:\nVault: %1$s\nGeneration: %2$s\nSnapshot sequence: %3$s\nSnapshot: %4$s\nRecovery: %5$s</string>
     <string name="vault_inspect_code">Recovery code (71 characters)</string>
     <string name="vault_inspect_verify">Check this backup</string>
-    <string name="vault_inspect_result">Authenticated inventory and ciphertext matched: %1$d objects, %2$s read. Object decryption, restoration and freshness are not verified.</string>
+    <string name="vault_inspect_result">Authenticated inventory and ciphertext matched: %1$d objects, %2$s read. Declared original data size: %3$s. Object decryption, restoration and freshness are not verified.</string>
     <string name="vault_inspect_working">Reading selected backup…</string>
     <string name="vault_inspect_failed">Backup check failed, was interrupted, or exceeded the limit. No vault was changed.</string>
     <string name="vault_inspect_busy">Another read has not yet ended. Try again after it ends.</string>

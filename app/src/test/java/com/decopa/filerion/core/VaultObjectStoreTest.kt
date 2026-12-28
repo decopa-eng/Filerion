@@ -532,4 +532,43 @@ class VaultObjectStoreTest {
             assertEquals(listOf(first),store.openBoundSnapshot(binding,records,{ FixtureCipher() },4))
         } finally { key.fill(0) }
     }
+
+    @Test fun boundInventoryAuthenticatesMetadataWithoutScanningObjects() {
+        val root=temp.newFolder().toPath()
+        val backend=BindingKeys()
+        val records=VaultDeviceRecordStore(temp.root.toPath().resolve("inventory-records"),
+            VaultDeviceKeys(backend))
+        val store=VaultObjectStore(root,4096,16)
+        val ctx=context()
+        val key=ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id=VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val slot=VaultDeviceSlot(ctx.vault,ctx.generation,UUID.randomUUID())
+        val binding=VaultSnapshotBinding(id,slot)
+        try {
+            val a=store.seal(ctx,8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(a),FixtureCipher(),4)
+            records.provision(slot,key)
+            val expected=VaultInventory(binding,listOf(a),3,4)
+            assertEquals(expected,store.readBoundInventory(binding,records))
+            denied { store.readBoundInventory(binding.copy(slot=slot.copy(id=UUID.randomUUID())),records) }
+            denied { store.readBoundInventory(binding.copy(manifest=id.copy(sequence=2)),records) }
+            // Intentionally absent object: authenticated membership can still
+            // be displayed, but must never be represented as verified content.
+            Files.delete(root.resolve(stem(ctx)+".object"))
+            assertEquals(expected,store.readBoundInventory(binding,records))
+            denied { store.openBoundSnapshot(binding,records,{ FixtureCipher() },4) }
+            denied { store.readBoundObject(binding,a,records,{ FixtureCipher() },3) }
+            denied { VaultObjectStore(root,3,16).readBoundInventory(binding,records) }
+            try {
+                store.readBoundInventory(binding,records,{ true })
+                fail("Expected cancellation")
+            } catch (_: StagedCopy.Cancelled) { }
+            val manifest=root.resolve(manifestStem(id)+".manifest")
+            Files.write(manifest,Files.readAllBytes(manifest).also {
+                it[it.lastIndex]=(it.last().toInt() xor 1).toByte()
+            })
+            denied { store.readBoundInventory(binding,records) }
+            assertEquals(1,backend.creates)
+        } finally { key.fill(0) }
+    }
 }

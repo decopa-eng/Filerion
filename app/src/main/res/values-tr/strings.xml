@@ -250,7 +250,7 @@
     <string name="vault_inspect_identity">Dosyadan okunan doğrulanmamış kimlikler:\nKasa: %1$s\nNesil: %2$s\nAnlık kayıt sırası: %3$s\nAnlık kayıt: %4$s\nKurtarma: %5$s</string>
     <string name="vault_inspect_code">Kurtarma kodu (71 karakter)</string>
     <string name="vault_inspect_verify">Bu yedeği kontrol et</string>
-    <string name="vault_inspect_result">Doğrulanan envanter ve şifreli içerik eşleşti: %1$d nesne, %2$s okundu. Nesne şifre çözümü, geri yükleme ve güncellik doğrulanmadı.</string>
+    <string name="vault_inspect_result">Doğrulanan envanter ve şifreli içerik eşleşti: %1$d nesne, %2$s okundu. Envanterde belirtilen özgün veri boyutu: %3$s. Nesne şifre çözümü, geri yükleme ve güncellik doğrulanmadı.</string>
     <string name="vault_inspect_working">Seçilen yedek okunuyor…</string>
     <string name="vault_inspect_failed">Yedek kontrolü başarısız oldu, kesildi veya sınırı aştı. Hiçbir kasa değiştirilmedi.</string>
     <string name="vault_inspect_busy">Başka bir okuma henüz bitmedi. Bitince tekrar deneyin.</string>

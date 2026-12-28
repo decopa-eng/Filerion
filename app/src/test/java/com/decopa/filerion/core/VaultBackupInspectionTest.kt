@@ -48,7 +48,7 @@ class VaultBackupInspectionTest {
         assertTrue(observed < bytes.size)
         val code = VaultRecoveryCode.encode(secret)
         val result = VaultBackupInspection.verify(p,code,bytes.size.toLong(),{ ByteArrayInputStream(bytes) })
-        assertEquals(VaultBackupInspection.Result(1,bytes.size.toLong()),result)
+        assertEquals(VaultBackupInspection.Result(1,bytes.size.toLong(),7),result)
         assertTrue(code.all { it == '\u0000' })
     }
 

@@ -14,7 +14,8 @@ internal object VaultBackupInspection {
     internal const val MAX_BYTES = 2L * 1024 * 1024 * 1024
     internal data class Preview(val manifest: VaultManifestId, val recovery: VaultRecoveryId,
                                 val prefixSha256: String)
-    internal data class Result(val objects: Int, val checkedBytes: Long)
+    internal data class Result(val objects: Int, val checkedBytes: Long,
+                               val declaredPlaintextBytes: Long)
     private data class Prefix(val preview: Preview, val record: ByteArray, val manifest: ByteArray,
                               val bytes: Long)
 
@@ -97,10 +98,14 @@ internal object VaultBackupInspection {
                     val entries = try { VaultManifest.open(expected.manifest, key, p.manifest) }
                     finally { key.fill(0) }
                     var remaining = limit - p.bytes
+                    var declaredPlaintext = 0L
                     for (entry in entries) {
                         check(cancelled)
                         if (entry.ciphertextBytes > remaining) throw rejected()
                         remaining -= entry.ciphertextBytes
+                        // Authenticated declared length, not a decryption result.
+                        // The ciphertext budget also bounds this sum.
+                        declaredPlaintext += entry.context.plaintextBytes
                     }
                     val buffer = ByteArray(64 * 1024)
                     try {
@@ -121,7 +126,7 @@ internal object VaultBackupInspection {
                         check(cancelled)
                         if (input.read() != -1) throw rejected()
                     } finally { buffer.fill(0) }
-                    Result(entries.size, limit - remaining)
+                    Result(entries.size, limit - remaining, declaredPlaintext)
                 }
                 check(cancelled)
                 result

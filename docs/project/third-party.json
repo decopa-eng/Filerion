@@ -1,5 +1,5 @@
 {
-  "revision": 28,
+  "revision": 29,
   "components": [
     {
       "id": "DEP-001",
@@ -260,7 +260,9 @@
       "candidate_residual_source_evidence": "docs/quality/VAULT-ORIGIN-RESIDUAL-52229940619.json",
       "candidate_publisher_trust_leads": "docs/quality/VAULT-PUBLISHER-TRUST-LEADS.json",
       "candidate_append_integration_evidence": "docs/quality/VAULT-APPEND-INTEGRATION-52230433384.json",
-      "candidate_publisher_observation": "docs/quality/VAULT-PUBLISHER-52230953851.json"
+      "candidate_publisher_observation": "docs/quality/VAULT-PUBLISHER-52230953851.json",
+      "candidate_publisher_residual": "docs/quality/VAULT-PUBLISHER-52231489453.json",
+      "candidate_alternative_route": "docs/project/VAULT-DEPENDENCY-ALTERNATIVES.md"
     },
     {
       "id": "DEP-013",
