@@ -79,6 +79,7 @@ internal class PeerTransferActivity : Activity() {
 
     private var permissionPending = false
     private var permissionReturned = false
+    private var renderedNetwork: Boolean? = null
 
     private fun hasNetwork() = LocalNetworkAccess.granted(this)
 
@@ -137,6 +138,9 @@ internal class PeerTransferActivity : Activity() {
             pickerReturned = false
             render()
         }
+        // Preserve idle form during ordinary card sharing, but never keep
+        // a network-enabled screen after observed permission loss.
+        if (renderedNetwork != hasNetwork()) render()
         // Idle views are retained across app switches for manual card exchange.
         // A paused active job is still cancelled and its Activity finishes.
     }
@@ -180,13 +184,18 @@ internal class PeerTransferActivity : Activity() {
         }
     }
 
-    private fun confirm(message: String, action: () -> Unit) {
+    private fun confirm(message: String, requiresNetwork: Boolean = true, action: () -> Unit) {
         val owner = screen
-        dialog = AlertDialog.Builder(this).setTitle(R.string.peer_transfer_title)
+        dialog?.dismiss()
+        val confirmation = AlertDialog.Builder(this).setTitle(R.string.peer_transfer_title)
             .setMessage(message).setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (active && screen === owner && !busy && hasNetwork()) action()
-            }.create().also { it.show() }
+            .setPositiveButton(R.string.connect_continue) { confirmed,_ ->
+                if (active && screen === owner && dialog === confirmed && !busy &&
+                    !pickerOpen && !savePicker.busy && (!requiresNetwork || hasNetwork())) action()
+            }.create()
+        dialog = confirmation
+        confirmation.setOnDismissListener { if (dialog === confirmation) dialog = null }
+        confirmation.show()
     }
 
     private fun selectCopy(current: Inventory, copy: PrivateStageReceipt,
@@ -216,13 +225,13 @@ internal class PeerTransferActivity : Activity() {
                     work.check()
                     val link = PeerLocalLink(local)
                     PeerDiscovery.find(applicationContext,preview.offer.session) {
-                        work.cancelled.get() || link.stopped()
+                        work.cancelled.get() || !hasNetwork() || link.stopped()
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
                     job = null; busy = false
-                    if (!work.cancelled.get() && endpoint != null) {
+                    if (!work.cancelled.get() && hasNetwork() && endpoint != null) {
                         sendRemote = endpoint.address.hostAddress ?: ""
                         sendPort = endpoint.port.toString()
                         notice = getString(R.string.peer_discovery_found)
@@ -251,6 +260,7 @@ internal class PeerTransferActivity : Activity() {
                 var status = R.string.peer_transfer_failed
                 try {
                     work.check()
+                    if (!hasNetwork()) throw StagedCopy.Cancelled()
                     val identity = AndroidPeerIdentity.load() ?: throw IOException("Missing identity")
                     val store = AppPeerTrust.get(applicationContext)
                     val trusted = store.read() ?: throw IOException("Missing peer")
@@ -264,6 +274,7 @@ internal class PeerTransferActivity : Activity() {
                     if (local !in expected.addresses || local !in PeerSocketOpening.availableLocalAddresses())
                         throw IOException("Selected local address unavailable")
                     val link = PeerLocalLink(local)
+                    fun stopped() = work.cancelled.get() || !hasNetwork() || link.stopped()
                     val stager = AppCopyWorkspace.get(applicationContext)
                     work.check()
                     val prepared = if (receipt != null) {
@@ -279,7 +290,7 @@ internal class PeerTransferActivity : Activity() {
                         work.session.set(prepared)
                         work.check()
                         if (receipt != null) {
-                            prepared.executeConnect(InetSocketAddress(remote,port),local,link::stopped)
+                            prepared.executeConnect(InetSocketAddress(remote,port),local,::stopped)
                             status = R.string.peer_transfer_sent
                         } else {
                             val announcement: ((Int) -> AutoCloseable)? =
@@ -287,7 +298,7 @@ internal class PeerTransferActivity : Activity() {
                                     PeerDiscovery.advertise(applicationContext,preview.offer.session,bound)
                                 } else null
                             result = requireNotNull(prepared.executeAccept(
-                                InetSocketAddress(local,port),remote,link::stopped,announcement) {
+                                InetSocketAddress(local,port),remote,::stopped,announcement) {
                                 runOnUiThread {
                                     if (active && job === work && !work.cancelled.get()) {
                                         notice = getString(R.string.peer_transfer_listening,port)
@@ -320,7 +331,7 @@ internal class PeerTransferActivity : Activity() {
     /** A separate local save action, never automatic publication after receive. */
     @Suppress("DEPRECATION")
     private fun chooseSave(copy: Received) {
-        if (!active || busy || received !== copy || savePicker.busy) return
+        if (!active || busy || received !== copy || pickerOpen || savePicker.busy) return
         try {
             val name = copy.metadata?.name ?: "recovered-"+copy.receipt.operationId+".bin"
             val mime = copy.metadata?.mime ?: "application/octet-stream"
@@ -382,6 +393,8 @@ internal class PeerTransferActivity : Activity() {
 
     private fun render() {
         if (!active) return
+        val network = hasNetwork()
+        renderedNetwork = network
         screen = Any()
         val owner = screen
         val root = LinearLayout(this).apply {
@@ -446,12 +459,18 @@ internal class PeerTransferActivity : Activity() {
         line(getString(R.string.peer_transfer_notice))
         notice?.let { line(it,true) }
         val current = inventory
-        if (!hasNetwork()) {
-            if (LocalNetworkAccess.needsRequest(this)) {
-                line(getString(R.string.connect_local_permission_notice))
-                button(R.string.connect_local_permission,!permissionPending) { requestLocalAccess() }
-            } else line(getString(R.string.connect_offline))
-        } else if (pickerOpen || savePicker.busy) {
+        // A received private copy is local data. Its explicit Save action
+        // must not require a network grant, peer presence or fresh inventory.
+        if (!busy && !pickerOpen && !savePicker.busy) received?.let { copy ->
+            copy.metadata?.let { line(getString(R.string.peer_transfer_metadata,it.name,it.mime),true) }
+            line(getString(R.string.peer_transfer_local_save))
+            button(R.string.recovery_save) {
+                confirm(getString(R.string.peer_transfer_save_confirm),requiresNetwork = false) { chooseSave(copy) }
+            }
+        }
+        // Picker and cancellation controls remain available even after the
+        // network disappears. Never request network while local save is busy.
+        if (pickerOpen || savePicker.busy) {
             line(getString(R.string.connect_working))
         } else if (busy) {
             line(getString(R.string.connect_working))
@@ -460,16 +479,15 @@ internal class PeerTransferActivity : Activity() {
                     work.stop(); notice = getString(R.string.connect_cancelling); render()
                 }
             }
+        } else if (!network) {
+            if (LocalNetworkAccess.needsRequest(this)) {
+                line(getString(R.string.connect_local_permission_notice))
+                button(R.string.connect_local_permission,!permissionPending) { requestLocalAccess() }
+            } else line(getString(R.string.connect_offline))
         } else if (current == null) button(R.string.refresh) { refresh() }
         else {
             line(getString(R.string.peer_pairing_enrolled))
             line(current.peer,true)
-            received?.let { copy ->
-                copy.metadata?.let { line(getString(R.string.peer_transfer_metadata,it.name,it.mime),true) }
-                button(R.string.recovery_save) {
-                    confirm(getString(R.string.peer_transfer_save_confirm)) { chooseSave(copy) }
-                }
-            }
             line(getString(R.string.peer_transfer_addresses),false)
             if (current.addresses.isEmpty()) line(getString(R.string.peer_transfer_no_address))
             else line(current.addresses.mapNotNull { it.hostAddress }.joinToString("\n"),true)
@@ -507,7 +525,8 @@ internal class PeerTransferActivity : Activity() {
                     if (proposed == null || proposed.sender != current.peer || proposed.recipient != current.local ||
                         address == null || address !in current.addresses ||
                         sender == null || sender.isLoopbackAddress || number == null) {
-                        notice = getString(R.string.peer_transfer_invalid); render()
+                        // Keep the pasted card and endpoint fields intact for correction.
+                        card.error = getString(R.string.peer_transfer_invalid)
                     } else {
                         val advertise = announce.isChecked && PeerDiscovery.supported()
                         val message = describe(proposed)+"\n"+getString(R.string.peer_transfer_receive_confirm,
@@ -542,7 +561,7 @@ internal class PeerTransferActivity : Activity() {
                     val receipt = current.copies.firstOrNull { it.operationId == preview.offer.scope.stageId }
                     if (sourceAddress == null || sourceAddress !in current.addresses ||
                         address == null || address.isLoopbackAddress || number == null || receipt == null) {
-                        notice = getString(R.string.peer_transfer_invalid); render()
+                        remote.error = getString(R.string.peer_transfer_invalid)
                     } else confirm(describe(preview)+"\n"+getString(R.string.peer_transfer_send_confirm,
                         sourceAddress.hostAddress ?: "",address.hostAddress ?: "",number)) {
                         transfer(preview,receipt,sourceAddress,address,number)

@@ -593,3 +593,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault inventory Tink regression evidence](quality/VAULT-INVENTORY-INTEGRATION-52232168899.json)
 - [Explorer type filter Foundation evidence](quality/EXPLORER-BUILD-52232731439.json)
 - [Explorer sorting and filter reset Foundation evidence](quality/EXPLORER-BUILD-52233611575.json)
+- [Explorer Foundation 662 test evidence](quality/EXPLORER-BUILD-52234689523.json)
+- [Explorer Foundation 663 test evidence](quality/EXPLORER-BUILD-52235285607.json)

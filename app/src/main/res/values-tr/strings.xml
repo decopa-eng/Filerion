@@ -267,4 +267,5 @@
     <string name="storage_filter_hint">Mevcut aramayı temizlemek ve yüklü klasörü filtrelemek için kategori seçin.</string>
     <string name="storage_show_category">Göster: %1$s</string>
     <string name="storage_open_properties">Özellikler: %1$s</string>
+    <string name="peer_transfer_local_save">Doğrulanmış özel kopya alındı. Yerel olarak kaydetmek için ağ erişimi gerekmez.</string>
 </resources>

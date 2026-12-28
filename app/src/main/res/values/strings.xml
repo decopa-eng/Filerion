@@ -267,4 +267,5 @@
     <string name="storage_filter_hint">Choose a category to clear the current search and filter the loaded folder.</string>
     <string name="storage_show_category">Show %1$s</string>
     <string name="storage_open_properties">Properties: %1$s</string>
+    <string name="peer_transfer_local_save">Verified private copy received. Saving it locally does not require network access.</string>
 </resources>
