@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** scoped same-folder batch rename preview (literal replacement, stable mapping, conflicts/invalid/partial explicit, no write); four targeted host tests authored, expected 712. Prior 708-test draft/collector CI 52301350804 still in progress at observation; last verified 704/704. No device/release or mutation promotion.
+
 **Latest handoff review (2026-12-28):** device plan refreshed to verified 917ba88 (704/704) and new selection behavior; 5b37d53 Foundation 52301350804 in progress, planning 52301350845 passed. No new app source, Android rerun, APK retention or device action. All 455 product statuses unchanged.
 
 **Latest verified build (2026-12-28):** 917ba88, 704/704, 83 reports, signed zero-permission standard APK 4228512 bytes; [evidence](docs/quality/METADATA-SELECTION-BUILD-52299183965.json). New scoped literal draft search/replacement preview, apply and one-step undo plus method-level evidence capture authored, 708 expected; CI pending. No device/release/product pass.
@@ -775,3 +777,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Reviewed exact draft replacement and collector source while 708-test build 52301350804/job161748759093 still in progress. No new concrete core regression identified. Corrected stale device handoff baseline and expanded D2 range/metadata selection and D3 bounded preview/draft export scenario references. Draft replacement scenario conditional on exact successful CI. No additional build, no APK delivery or physical test; no product status promotion. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52301848498 on cc2a9d6 passed. Foundation 52301350804 in_progress at observation. TST-015/292 actionable bounded preview: literal case-sensitive name replacement on exact visible selected known files, deterministic by opaque object ID, portable output length/name validation, conservative existing/compatibility/batch/same-key conflict and incomplete listing status, no apply control or provider mutation. EN/TR; four targeted JUnit tests authored, 712 expected. Full rename execution TST-293 remains gated, all product statuses not_run. Method collector unchanged. WP-11 in progress, WP-12 pending.

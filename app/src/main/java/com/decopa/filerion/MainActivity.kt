@@ -38,6 +38,8 @@ import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
+import com.decopa.filerion.core.BatchRenamePolicy
+import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.StorageAnalysis
 import com.decopa.filerion.core.AutomationPreview
@@ -899,6 +901,97 @@ class MainActivity : Activity() {
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showRenamePreview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val chosen = selection.selectedVisible(visible,snapshot)?.takeIf { it.isNotEmpty() } ?: return
+        val tabId = tabs.active?.id ?: return
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        content.addView(TextView(this).apply { text = getString(R.string.rename_preview_notice) })
+        fun field(label: Int) = EditText(this).apply {
+            hint = getString(label)
+            contentDescription = getString(label)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter.LengthFilter(BatchRenamePolicy.MAX_TERM))
+        }
+        val find = field(R.string.rename_find)
+        val replacement = field(R.string.rename_replacement)
+        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val rows = ArrayAdapter<String>(this,android.R.layout.simple_list_item_1)
+        val preview = Button(this).apply { setText(R.string.rename_generate) }
+        content.addView(find)
+        content.addView(replacement)
+        content.addView(preview)
+        content.addView(status)
+        content.addView(ListView(this).apply { adapter = rows },LinearLayout.LayoutParams(-1,dp(240)))
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.rename_preview)
+            .setView(content)
+            .setPositiveButton(android.R.string.ok,null)
+            .create()
+        propertiesDialog = dialog
+        val watcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                rows.clear()
+                status.text = getString(R.string.rename_preview_pending)
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        }
+        find.addTextChangedListener(watcher)
+        replacement.addTextChangedListener(watcher)
+        dialog.setOnDismissListener {
+            rows.clear()
+            find.text?.clear()
+            replacement.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        preview.setOnClickListener {
+            rows.clear()
+            if (!active || loading || pickerOpen || exportSession.busy ||
+                result !== snapshot || tabs.active?.id != tabId || propertiesDialog !== dialog ||
+                !dialog.isShowing || selection.selectedVisible(visible,snapshot) != chosen) {
+                status.text = getString(R.string.rename_preview_invalid)
+                return@setOnClickListener
+            }
+            val plan = BatchRenamePolicy.plan(snapshot,chosen,find.text.toString(),replacement.text.toString())
+            if (plan == null) {
+                status.text = getString(R.string.rename_preview_invalid)
+                return@setOnClickListener
+            }
+            fun label(value: String): String {
+                val raw = DisplayLabel.safe(value)
+                val cut = if (raw.length > 160 && Character.isHighSurrogate(raw[159])) 159 else 160
+                return if (raw.length > 160) raw.take(cut)+"…" else raw
+            }
+            rows.addAll(plan.map { row ->
+                val description = when (row.status) {
+                    BatchRenameStatus.UNCHANGED -> R.string.rename_unchanged
+                    BatchRenameStatus.INVALID_NAME -> R.string.rename_invalid_name
+                    BatchRenameStatus.UNSUPPORTED_SOURCE -> R.string.batch_unsupported
+                    BatchRenameStatus.SAME_KEY -> R.string.rename_same_key
+                    BatchRenameStatus.EXISTING_CONFLICT -> R.string.batch_target_conflict
+                    BatchRenameStatus.BATCH_CONFLICT -> R.string.batch_selection_conflict
+                    BatchRenameStatus.INCOMPLETE -> R.string.batch_incomplete
+                    BatchRenameStatus.AVAILABLE_IN_SNAPSHOT -> R.string.batch_available
+                }
+                getString(R.string.rename_row,label(row.source.displayName),
+                    row.proposed?.let(::label) ?: getString(R.string.rename_no_proposal),getString(description))
+            })
+            status.text = getString(R.string.rename_summary,
+                plan.count { it.status == BatchRenameStatus.AVAILABLE_IN_SNAPSHOT },plan.size)
+        }
         dialog.show()
     }
 
@@ -1952,6 +2045,7 @@ class MainActivity : Activity() {
             var batchButton: Button? = null
             var extensionButton: Button? = null
             var mimeButton: Button? = null
+            var renameButton: Button? = null
             var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
@@ -1975,6 +2069,7 @@ class MainActivity : Activity() {
                         ExportPolicy.eligible(it, listing)
                     } == true
                 batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
+                renameButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
                 extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
                     SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
                 mimeButton?.isEnabled = validSelection() && selection.canSelectMatching(
@@ -2177,6 +2272,9 @@ class MainActivity : Activity() {
                 mimeButton = button(R.string.select_same_mime,false) {
                     if (validSelection() && selection.selectMatching(
                             SelectionMatch.MIME,entryAdapter.visible(),listing)) refreshSelection()
+                }.also { selectionActions.addView(it) }
+                renameButton = button(R.string.rename_preview,false) {
+                    if (validSelection()) showRenamePreview(listing,entryAdapter.visible())
                 }.also { selectionActions.addView(it) }
                 copyButton = button(R.string.copy_selected, false) {
                     if (validSelection()) {
