@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 158,
+  "unmatched_count": 157,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -40,7 +40,6 @@
         "TST-080",
         "TST-113",
         "TST-126",
-        "TST-173",
         "TST-176",
         "TST-180",
         "TST-192",
@@ -349,8 +348,16 @@
     "ids": [
       "TST-353"
     ],
-    "scope": "745 exact initial bounded walk methods passed; cap-boundary identity refinement authored",
-    "evidence": "docs/quality/SUBTREE-ANALYSIS-BUILD-52345057934.json",
+    "scope": "745 exact cap-boundary refinement methods passed",
+    "evidence": "docs/quality/SUBTREE-CAP-BUILD-52348365422.json",
     "remaining": "No atomic generation, physical alias proof, hard provider timeout or actual Android grant/cancellation acceptance."
+  },
+  "descriptor_completion_slice": {
+    "ids": [
+      "TST-173"
+    ],
+    "scope": "750 exact host tests passed; synthetic close fault protects source and unresolved checkpoint only",
+    "evidence": "docs/quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json",
+    "remaining": "No actual Android reliable descriptor error delivery, positive acknowledgement, late/unsupported provider errors or durability."
   }
 }

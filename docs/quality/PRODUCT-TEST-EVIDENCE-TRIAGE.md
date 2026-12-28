@@ -1,12 +1,12 @@
 # Product test evidence triage — 2026-12-28
 
-All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TRIAGE.json). No product status promotion. Default [696/696 exact build](DEVELOPMENT-BUILD-52289232767.json) on `b3334b23d829bdc82cf94932f12be0471ef89539`; selected range tests separately linked to [700/700 exact build](RANGE-SELECTION-BUILD-52298583198.json) on `9e89060e5d0f1488af266826686cec2f41e16cfd`. 83 reports in each run, individual XML not retained. [704/704 metadata-selection build](METADATA-SELECTION-BUILD-52299183965.json) on exact 917ba88 is also verified; method identities are source-linked, not retained XML.
+All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TRIAGE.json). No product status promotion. Historical baseline [696/696 exact build](DEVELOPMENT-BUILD-52289232767.json) on `b3334b23d829bdc82cf94932f12be0471ef89539`; selected range tests separately linked to [700/700 exact build](RANGE-SELECTION-BUILD-52298583198.json) on `9e89060e5d0f1488af266826686cec2f41e16cfd`. 83 reports in each run, individual XML not retained. [704/704 metadata-selection build](METADATA-SELECTION-BUILD-52299183965.json) on exact 917ba88 is also verified; method identities are source-linked, not retained XML.
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 204 |
+| direct_partial_host | 205 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 158 |
+| unmatched_direct_evidence | 157 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -226,3 +226,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [743/743 fixed template build](TEXT-TEMPLATE-BUILD-52338950004.json) and [method index](JUNIT-METHODS-52338950004.json). TST-259 exact template bytes and existing export sentinel/cancel guard; TST-355 existing request epoch/cancel/one-buffer/denial assertions. 208 method-subset rows, 159 unmatched. No actual provider/rapid-refresh UI or full product acceptance. All 455 not_run; no new unit test or Android run.
 
 2026-12-28: [745/745 initial subtree build](SUBTREE-ANALYSIS-BUILD-52345057934.json) and [method index](JUNIT-METHODS-52345057934.json). TST-353 bounded traversal partial host evidence; 209 method-subset rows, 158 unmatched, all 455 not_run. Cap-boundary identity check refined using the existing regression; exact new CI required (745 unchanged).
+
+2026-12-28: [750/750 descriptor completion build](SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json) and [method index](JUNIT-METHODS-52349585606.json); [745/745 subtree cap refinement](SUBTREE-CAP-BUILD-52348365422.json) and [749/749 scoped length build](SAF-OBSERVED-LENGTH-BUILD-52348946777.json) also verified. TST-353 updated to exact cap refinement; TST-173 now has narrow synthetic close fault/journal/source-preservation evidence, not actual descriptor delivery or provider durability. TST-265 uses accepted platform Activity interpretation, historical requirement retained. 210 method-subset rows, 157 unmatched, all 455 not_run. No new host run or app change.

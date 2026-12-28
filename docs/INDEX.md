@@ -696,3 +696,10 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Verified initial subtree analysis (745 host tests)](quality/SUBTREE-ANALYSIS-BUILD-52345057934.json)
 - [Observed method identities and outcomes (745)](quality/JUNIT-METHODS-52345057934.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)
+
+- [Verified subtree cap (745 host tests)](quality/SUBTREE-CAP-BUILD-52348365422.json)
+- [Observed method identities and outcomes (745)](quality/JUNIT-METHODS-52348365422.json)
+- [Verified saf observed length (749 host tests)](quality/SAF-OBSERVED-LENGTH-BUILD-52348946777.json)
+- [Observed method identities and outcomes (749)](quality/JUNIT-METHODS-52348946777.json)
+- [Verified saf descriptor completion (750 host tests)](quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json)
+- [Observed method identities and outcomes (750)](quality/JUNIT-METHODS-52349585606.json)

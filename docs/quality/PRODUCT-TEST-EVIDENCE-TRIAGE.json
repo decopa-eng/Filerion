@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 204,
+    "direct_partial_host": 205,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 158,
+    "unmatched_direct_evidence": 157,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2239,18 +2239,33 @@
     {
       "key": "subtree_analysis_exact",
       "name": "SubtreeAnalysisTest",
-      "blob_sha": "8349d320d83f8f58ee3f1f6f3c00d86b0504d57e",
+      "blob_sha": "ce112a59293a4a08884cd230d1e9d52ff6406e7d",
       "methods": [
         "nestedTotalsAndBudgetsNeverClaimMoreThanObserved",
         "duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport"
       ],
-      "covered": "Bounded nested metadata totals, depth/query/entry/time limits, explicit partial reports, duplicate/cyclic identities in retained rows, denial and cancellation reject prior report.",
-      "gap": "Historical initial implementation; identity checks after global retention cap need refinement. No physical alias proof, atomic generation, actual provider grant lifecycle or hard timeout.",
+      "covered": "Bounded nested metadata totals, depth/query/entry/time limits, explicit partial results, duplicate/cyclic identities including returned rows beyond retained global cap, denial and cancellation reject prior report.",
+      "gap": "No physical alias proof, atomic generation, actual provider grant lifecycle or hard timeout.",
       "path": "app/src/test/java/com/decopa/filerion/core/SubtreeAnalysisTest.kt",
-      "app_source": "79ac787d960dded48521ad81d4f7ae9c066e109c",
-      "host_run": 52345057934,
-      "host_evidence": "docs/quality/SUBTREE-ANALYSIS-BUILD-52345057934.json",
-      "method_index": "docs/quality/JUNIT-METHODS-52345057934.json"
+      "app_source": "1cc6604952a147a4d604fd332a536152cdaa5feb",
+      "host_run": 52348365422,
+      "host_evidence": "docs/quality/SUBTREE-CAP-BUILD-52348365422.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52348365422.json"
+    },
+    {
+      "key": "descriptor_close_journal_exact",
+      "name": "NewDocumentExportTest",
+      "blob_sha": "0fd876d96625df16240826351e142082f3011ce4",
+      "methods": [
+        "reportedOutputCompletionErrorPreservesSourceAndNeverConfirms"
+      ],
+      "covered": "Synthetic output close failure after exact bytes leaves bound journal UNRESOLVED, preserves private stage, prevents readback, confirmation and replay.",
+      "gap": "No actual Android reliable descriptor error delivery, positive acknowledgement, late/unsupported provider errors or durability.",
+      "path": "app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt",
+      "app_source": "a993f6a19f617e550c1493d7b9036327a90cc1fb",
+      "host_run": 52349585606,
+      "host_evidence": "docs/quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52349585606.json"
     }
   ],
   "rows": [
@@ -7534,11 +7549,29 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "descriptor_close_journal_exact"
+      ],
+      "device_scenarios": [
+        "D4",
+        "D6"
+      ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse synthetic journal fault assertion and AOSP source review; actual provider-specific completion and descriptor delivery remain final device work.",
+      "host_method_refs": [
+        {
+          "group": "descriptor_close_journal_exact",
+          "methods": [
+            "reportedOutputCompletionErrorPreservesSourceAndNeverConfirms"
+          ],
+          "registry_steps": [
+            "Check reliable descriptor error when supported; treat unsupported evidence as unknown, require provider-specific completion and content validation; preserve source."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android reliable descriptor error delivery, positive acknowledgement, late/unsupported provider errors or durability."
+        }
+      ]
     },
     {
       "id": "TST-174",
@@ -10108,7 +10141,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Use accepted platform Activity/native Views architecture and D1/D5 lifecycle/focus scenarios; historical research criterion retained, no dependency migration or runtime pass."
     },
     {
       "id": "TST-266",
@@ -12548,7 +12581,7 @@
         "D6"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse verified bounded traversal assertions; verify cap-boundary refinement and actual provider lifecycle separately.",
+      "next_action": "Reuse exact cap-boundary traversal assertions; verify actual provider lifecycle separately.",
       "host_method_refs": [
         {
           "group": "subtree_analysis_exact",
@@ -12560,7 +12593,7 @@
             "Scan with depth/time/entry budget; inject loop and duplicate; revoke grant and resume."
           ],
           "scope": "partial_host_only",
-          "residual": "Bounded metadata walk with retained-row duplicate rejection; identity checks beyond retention cap under refinement, physical aliases and actual provider revoke/resume unqualified."
+          "residual": "Returned bounded page identities validated before global clipping; physical alias, provider generation, revoke/resume and hard timeout unqualified."
         }
       ]
     },
@@ -14987,7 +15020,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance.",
+  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance. Top-level 696-test build fields are historical baseline; active groups have exact source/run pins. Latest verified full host suite is 750, not 455 product acceptance.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -15998,6 +16031,25 @@
       "note": "745 exact methods passed; TST-353 narrow initial traversal evidence. Subsequent cap-boundary refinement requires exact CI.",
       "method_index": "docs/quality/JUNIT-METHODS-52345057934.json",
       "rows_with_method_subsets": 209,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "a993f6a19f617e550c1493d7b9036327a90cc1fb",
+      "previous_counts": {
+        "direct_partial_host": 204,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 158,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "descriptor_close_journal_exact"
+      ],
+      "note": "Exact cap 745, scoped length 749, descriptor close 750 CI passed; TST-353 exact refinement and TST-173 narrow synthetic journal failure linked. No product promotion; no new run.",
+      "method_index": "docs/quality/JUNIT-METHODS-52349585606.json",
+      "rows_with_method_subsets": 210,
       "remaining_provisional_links": 0
     }
   ]
