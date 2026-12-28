@@ -104,3 +104,5 @@ D3/TST-339 imported manifest: select a .parts file; bounded strict ASCII parse a
 D3/TST-339 selected part comparison: explicitly choose a part index and a distinct visible file in a complete current folder listing. Test correct/incorrect digest, short/excess, empty part, renamed file, ambiguous labels, cancellation, root denial and stale dialog. Match describes observed bytes against historical reviewed manifest only. No write, merge or automatic mapping. Actual device not_run; changed source CI required.
 
 D3/TST-339 ordered part set candidate: explicitly assign distinct visible rows to every index in a complete current folder listing; verify ordered per-part and whole digest, swapped/corrupt/truncated/excess data, missing/repeated assignment, late grant loss, cancellation and empty part. No file created or modified; sequential observations, not stable snapshot. Not_run; exact candidate CI required.
+
+D3 mapping correction: clear all assignments after assigning every candidate; verify action must disable until all indices are explicitly reassigned. Actual device not_run.

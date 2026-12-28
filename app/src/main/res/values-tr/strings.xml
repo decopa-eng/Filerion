@@ -48,6 +48,7 @@
     <string name="split_verify_match">Parça %1$d: %2$s dosyasının okunan baytları bildirilen uzunluk ve SHA-256 ile eşleşiyor. Kaynak, sabit sürüm veya tüm dosya bütünlüğü kanıtı değildir.</string>
     <string name="split_verify_mismatch">Parça %1$d: %2$s dosyası bildirilen SHA-256 ile eşleşmiyor. Dosya değiştirilmedi.</string>
     <string name="split_set_assign">Seçili dosyayı parçaya ata</string>
+    <string name="split_set_clear">Parça atamalarını temizle</string>
     <string name="split_set_action">Atanan tüm parçaları doğrula</string>
     <string name="split_set_notice">Her parçaya açıkça farklı bir dosya atayın. Doğrulama seçilen dosyaları manifest sırasıyla bir kez okur, her parçanın ve bütünün özetini denetler. Birleştirilmiş dosya oluşturulmaz.</string>
     <string name="split_set_progress">%2$d parçanın %1$d tanesi atandı</string>

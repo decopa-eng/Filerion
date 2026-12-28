@@ -2137,11 +2137,24 @@ class MainActivity : Activity() {
             text = getString(R.string.split_set_action)
             isEnabled = false
         }
+        val clearAssignments = Button(this).apply {
+            text = getString(R.string.split_set_clear)
+            isEnabled = false
+        }
         val assignments = arrayOfNulls<DirectoryEntry>(parts.size)
         val namesById = candidates.associate { it.first.documentId to it.second }
         val mapping = TextView(this).apply {
             isSaveEnabled = false
             text = getString(R.string.split_set_progress,0,parts.size)
+        }
+        fun renderAssignments() {
+            val selectedRows = assignments.filterNotNull()
+            mapping.text = (listOf(getString(R.string.split_set_progress,selectedRows.size,parts.size)) +
+                assignments.mapIndexedNotNull { i,row ->
+                    row?.let { getString(R.string.split_set_mapping,i+1,namesById.getValue(it.documentId)) }
+                }).joinToString("\n")
+            verifySet.isEnabled = SplitManifestImport.setEligible(manifestEntry,selectedRows,snapshot,manifest)
+            clearAssignments.isEnabled = selectedRows.isNotEmpty()
         }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -2160,6 +2173,7 @@ class MainActivity : Activity() {
             })
             addView(assign)
             addView(mapping)
+            addView(clearAssignments)
             addView(verifySet)
             addView(TextView(this@MainActivity).apply {
                 text = SplitMerge.encode(manifest)
@@ -2202,12 +2216,16 @@ class MainActivity : Activity() {
                 return@setOnClickListener
             }
             assignments[part.index] = candidate
-            val selectedRows = assignments.filterNotNull()
-            mapping.text = (listOf(getString(R.string.split_set_progress,selectedRows.size,parts.size)) +
-                assignments.mapIndexedNotNull { i,row ->
-                    row?.let { getString(R.string.split_set_mapping,i+1,namesById.getValue(it.documentId)) }
-                }).joinToString("\n")
-            verifySet.isEnabled = SplitManifestImport.setEligible(manifestEntry,selectedRows,snapshot,manifest)
+            renderAssignments()
+            status.text = getString(R.string.split_set_notice)
+            partPicker.setSelection(0)
+            filePicker.setSelection(0)
+        }
+        clearAssignments.setOnClickListener {
+            if (!dialog.isShowing || propertiesDialog !== dialog || trail !== selectedTrail ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            assignments.fill(null)
+            renderAssignments()
             status.text = getString(R.string.split_set_notice)
             partPicker.setSelection(0)
             filePicker.setSelection(0)

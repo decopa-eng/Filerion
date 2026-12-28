@@ -18,6 +18,9 @@ TST-339 — 2026-12-28: exact imported manifest 47e04fbb CI 52369498943/job16198
 
 TST-339 follow-up candidate (2026-12-28): explicit ordered distinct file mapping from complete listing, per-part and whole SHA-256/length/EOF/close verification without creating output; one 64 KiB reused buffer and one scoped stream per part, stop on mismatch, per-row pre/post metadata and containment checks, cancellation and root/epoch UI guard. No automatic name resolution, stable set snapshot, provenance, stage, merge, writes, new permissions or dependencies. Reuse single selection dialog and explicit assignment with visible mapping; no persisted associations. One focused host method authored (767 expected), includes invalid/missing/reused rows, swapped/corrupt data, wrong whole digest, short/excess, late scope failure, duplicate/omitted callback, cancellation, observed size and close failures, empty part. Candidate not compiled/tested. Base 32b3cc3 Android 52370884627 pending at observation; keep separate until exact CI reviewed. Actual Android/provider/device not_run.
 
+
+Candidate self-review: add explicit clear-all mapping action so incorrect permutations can be corrected even when every candidate is already assigned; clearing resets both selectors and disables set verification, guarded by same current dialog/tab/trail/root admission. Reuse mapping render; no provider work, persistence or new host method. Exact changed-source CI remains required.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI

@@ -48,6 +48,7 @@
     <string name="split_verify_match">Part %1$d: %2$s matches the claimed length and SHA-256 of the observed bytes. Not proof of origin, stable version or whole-file integrity.</string>
     <string name="split_verify_mismatch">Part %1$d: %2$s does not match the claimed SHA-256. No file was changed.</string>
     <string name="split_set_assign">Assign selected file to part</string>
+    <string name="split_set_clear">Clear part assignments</string>
     <string name="split_set_action">Verify all assigned parts</string>
     <string name="split_set_notice">Assign each part explicitly to a distinct file. Verification reads the selected files in manifest order once and checks each digest and the whole digest. No merged file is created.</string>
     <string name="split_set_progress">Assigned %1$d of %2$d parts</string>
