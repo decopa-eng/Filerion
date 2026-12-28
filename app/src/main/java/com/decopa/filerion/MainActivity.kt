@@ -670,7 +670,7 @@ class MainActivity : Activity() {
 
     private fun showRecoveryActions(candidate: RecoveryCandidate) {
         if (!active || loading || pickerOpen || exportSession.busy) return
-        if (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED) {
+        if (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED || candidate.checkpoint.mergeSourcesSha256 != null) {
             confirmRecoveryDiscard(candidate)
             return
         }
@@ -787,7 +787,7 @@ class MainActivity : Activity() {
 
     private fun prepareRecoveryExport(candidate: RecoveryCandidate) {
         if (!active || loading || pickerOpen || exportSession.busy ||
-            candidate.checkpoint.progress.phase != CopyPhase.VERIFIED) return
+            (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED || candidate.checkpoint.mergeSourcesSha256 != null)) return
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation

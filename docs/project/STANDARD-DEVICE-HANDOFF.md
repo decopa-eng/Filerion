@@ -108,3 +108,5 @@ D3/TST-339 ordered part set candidate: explicitly assign distinct visible rows t
 D3 mapping correction: clear all assignments after assigning every candidate; verify action must disable until all indices are explicitly reassigned. Actual device not_run.
 
 D3/TST-339 internal journal merge not exposed to UI; no provider publication test until multi-source exclusion admitted. Actual device not_run.
+
+D3/D4 TST-339 source binding candidate: reject manifest and every explicit input identity as target; restart without live set must not authorize generic export of a bound stage. Existing explicit discard only; actual device not_run, UI merge not enabled.

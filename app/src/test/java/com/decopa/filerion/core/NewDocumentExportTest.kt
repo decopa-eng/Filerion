@@ -43,6 +43,45 @@ class NewDocumentExportTest {
         }
     }
 
+    @Test fun mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val bytes = byteArrayOf(1,2,3,4,5,6,7)
+        val plan = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })
+        val hashes = listOf("a","b","c","d").map { it.repeat(64) }
+        val sources = MergeSourceExclusion(hashes)
+        val receipt = stager.stageMergedParts(id,plan,sources,{ index, consume ->
+            consume({ ByteArrayInputStream(bytes.copyOfRange(index*3,minOf(index*3+3,bytes.size))) },{ false })
+        })
+        val reopened = PrivateCopyStager(root)
+        assertEquals(sources.commitment,reopened.checkpoint(id)?.mergeSourcesSha256)
+        assertEquals(receipt,reopened.revalidate(id))
+        val target = Target("e".repeat(64))
+        expectIo { reopened.exportNewDocument(receipt,target) }
+        expectIo { reopened.publishPrivate(receipt) }
+        assertNull(CopyCheckpointStore(root).beginExternalPublication(id,2,target.fingerprint))
+        for (hash in hashes) {
+            val alias = Target(hash)
+            expectIo { reopened.exportMergedDocument(receipt,alias,sources) }
+            assertEquals(0,alias.opens)
+        }
+        expectIo { reopened.exportMergedDocument(receipt,target,MergeSourceExclusion(hashes.dropLast(1))) }
+        assertEquals(0,target.opens)
+        assertEquals(CopyPhase.VERIFIED,reopened.checkpoint(id)?.progress?.phase)
+        val equivalent = MergeSourceExclusion(hashes.reversed())
+        target.beforeOpen = {
+            assertEquals(sources.commitment,reopened.checkpoint(id)?.mergeSourcesSha256)
+            assertEquals(target.fingerprint,reopened.checkpoint(id)?.externalTargetSha256)
+        }
+        assertEquals(receipt.evidence,reopened.exportMergedDocument(receipt,target,equivalent).evidence)
+        val terminal = PrivateCopyStager(root).checkpoint(id)
+        assertEquals(CopyPhase.COMMITTED,terminal?.progress?.phase)
+        assertEquals(sources.commitment,terminal?.mergeSourcesSha256)
+        assertArrayEquals(bytes,target.bytes)
+        assertTrue(Files.size(root.resolve("$id.checkpoint")) <= 256)
+        expectIo { reopened.exportMergedDocument(receipt,Target("f".repeat(64)),sources) }
+    }
+
     @Test fun exactExportBindsTargetBeforeWritingAndPreservesStage() {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)

@@ -19,7 +19,7 @@ import com.decopa.filerion.core.StagedCopy
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
-import java.security.MessageDigest
+import com.decopa.filerion.core.MergeSourceExclusion
 
 /**
  * Adapter ONLY for the successful result of our own ACTION_CREATE_DOCUMENT request.
@@ -90,11 +90,17 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                                              progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
         exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress,cancelled)
 
+    fun exportMergedCreated(receipt: PrivateStageReceipt, result: Intent, sources: MergeSourceExclusion,
+                            mime: String, cancellation: CancellationSignal,
+                            progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
+        exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress,mergeSources=sources)
+
     private fun exportCreatedInternal(receipt: PrivateStageReceipt, result: Intent,
                       sourceAuthority: String?, sourceId: String?, mime: String,
                       cancellation: CancellationSignal,
                       progress: (TransferProgress) -> Unit,
-                      cancelled: () -> Boolean = { false }): NewDocumentReceipt {
+                      cancelled: () -> Boolean = { false },
+                      mergeSources: MergeSourceExclusion? = null): NewDocumentReceipt {
         fun stopped() = cancelled() || cancellation.isCanceled || Thread.currentThread().isInterrupted
         fun checkCancellation() {
             if (stopped()) throw StagedCopy.Cancelled()
@@ -140,8 +146,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             }
             checkGrants()
         }
-        val targetHash = MessageDigest.getInstance("SHA-256").digest(uri.toString().toByteArray(Charsets.UTF_8))
-            .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        val targetHash = MergeSourceExclusion.fingerprint(uri.toString())
+        if (mergeSources?.excludes(targetHash) == true) throw IOException("Target aliases a merge source")
         val target = object : NewDocumentTarget {
             override val fingerprint = targetHash
             override fun checkEmpty() {
@@ -185,7 +191,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             }
             override fun checkAfter(expectedBytes: Long) = metadata(expectedBytes)
         }
-        return stager.exportNewDocumentObserved(receipt, target, progress, ::stopped)
+        return if (mergeSources == null) stager.exportNewDocumentObserved(receipt,target,progress,::stopped)
+            else stager.exportMergedDocument(receipt,target,mergeSources,progress,::stopped)
     }
 
 }

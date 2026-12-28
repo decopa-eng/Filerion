@@ -81,10 +81,13 @@ class ScopedObservedLengthTest {
             DirectoryEntry("c","c.bin","application/octet-stream",1,null))
         val listing = DirectoryResult.Entries(listOf(manifestEntry)+rows,true)
         val parts = mapOf("a" to byteArrayOf(1,2,3),"b" to byteArrayOf(4,5,6),"c" to byteArrayOf(7))
+        val sources = MergeSourceExclusion((listOf(manifestEntry)+rows).map {
+            MergeSourceExclusion.fingerprint(it.documentId)
+        })
         fun stage(id: UUID, selected: List<DirectoryEntry> = rows, plan: SplitMerge.Manifest = manifest,
                   payload: Map<String,ByteArray> = parts, failAfter: Boolean = false,
                   stopAfter: Boolean = false, closeFailure: Boolean = false): PrivateStageReceipt =
-            SplitManifestImport.stageSetObserved(manifestEntry,selected,listing,plan,stager,id,{ row, consume ->
+            SplitManifestImport.stageSetObserved(manifestEntry,selected,listing,plan,stager,id,sources,{ row, consume ->
                 consume(row.sizeBytes,{ object : ByteArrayInputStream(payload.getValue(row.documentId)) {
                     override fun close() { if (closeFailure) throw IOException("close failed") }
                 } },{ false })
@@ -129,7 +132,7 @@ class ScopedObservedLengthTest {
         assertNull(stager.checkpoint(reused))
         val quotaId = UUID.randomUUID()
         val small = PrivateCopyStager(temporary.newFolder().toPath(),workspaceBytes=6)
-        rejects { small.stageMergedParts(quotaId,manifest,{ _,_ -> error("Must not read") }) }
+        rejects { small.stageMergedParts(quotaId,manifest,sources,{ _,_ -> error("Must not read") }) }
         assertNull(small.checkpoint(quotaId))
     }
 

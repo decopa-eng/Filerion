@@ -26,6 +26,27 @@ internal object ExportPolicy {
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 }
 
+/** Exact canonical document identity exclusion, not physical alias detection.
+ * Retain a sorted-set commitment in the journal, never raw provider IDs. */
+internal class MergeSourceExclusion(fingerprints: List<String>) {
+    private val sorted = fingerprints.sorted()
+    init {
+        require(sorted.size in 2..65 && sorted.toSet().size == sorted.size &&
+            sorted.all(::validFingerprint))
+    }
+    val count: Int get() = sorted.size
+    val commitment = fingerprint("FILERION-MERGE-SOURCES-1\n"+sorted.joinToString("\n"))
+    fun excludes(target: String): Boolean = target in sorted
+    companion object {
+        fun validFingerprint(value: String): Boolean =
+            value.length == 64 && value.all { it in '0'..'9' || it in 'a'..'f' }
+        fun fingerprint(canonical: String): String =
+            java.security.MessageDigest.getInstance("SHA-256")
+                .digest(canonical.toByteArray(Charsets.UTF_8))
+                .joinToString("") { "%02x".format(it.toInt() and 0xff) }
+    }
+}
+
 /** Main-thread, activity-instance-only, single-consumption picker handoff. */
 internal class ExportPickerSession<T : Any, R : Any> {
     private var pending: T? = null
