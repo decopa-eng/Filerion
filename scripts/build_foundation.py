@@ -5,6 +5,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
@@ -22,6 +23,75 @@ EXPECTED_UNIT_TESTS = 770
 # complement this source policy guard; they are not an actual OS restore test.
 BACKUP_DOMAINS = {"root","file","database","sharedpref","external",
                   "device_root","device_file","device_database","device_sharedpref"}
+
+# Fixed, reviewed paths only: observed installed inputs, not a full dependency
+# graph or publisher attestation. Never print host paths or raw release files.
+JDK_INPUTS = ("release","bin/java","lib/modules","lib/security/cacerts")
+SDK_INPUTS = ("platforms/android-37.0/android.jar","build-tools/36.0.0/aapt",
+              "build-tools/36.0.0/aapt2","build-tools/36.0.0/apksigner",
+              "build-tools/36.0.0/lib/apksigner.jar","build-tools/36.0.0/d8",
+              "build-tools/36.0.0/lib/d8.jar")
+TOOL_INPUT_LIMIT = 256 * 1024 * 1024
+
+def tool_file(root, relative):
+    resolved = (root/relative).resolve(strict=True)
+    attrs = resolved.stat()
+    if not stat.S_ISREG(attrs.st_mode) or not 0 < attrs.st_size <= TOOL_INPUT_LIMIT:
+        raise ValueError("Invalid installed tool input: "+relative)
+    digest = hashlib.sha256()
+    count = 0
+    with resolved.open("rb") as stream:
+        while True:
+            block = stream.read(1024 * 1024)
+            if not block:
+                break
+            count += len(block)
+            if count > attrs.st_size:
+                raise ValueError("Installed tool input grew: "+relative)
+            digest.update(block)
+    after = resolved.stat()
+    if count != attrs.st_size or (attrs.st_dev,attrs.st_ino,attrs.st_size,attrs.st_mtime_ns) != (
+            after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns):
+        raise ValueError("Installed tool input changed: "+relative)
+    if (root/relative).resolve(strict=True) != resolved:
+        raise ValueError("Installed tool input link changed: "+relative)
+    return {"path":relative,"bytes":count,"sha256_observed":digest.hexdigest(),
+            "external_link":not resolved.is_relative_to(root)}
+
+def observe_tool_inputs(java, sdk, historical):
+    java = Path(java).resolve(strict=True)
+    sdk = sdk.resolve(strict=True)
+    jdk_files = [tool_file(java,name) for name in JDK_INPUTS]
+    sdk_files = [tool_file(sdk,name) for name in SDK_INPUTS]
+    if any(item["external_link"] for item in jdk_files+sdk_files
+           if item["path"] != "lib/security/cacerts"):
+        raise ValueError("Unexpected external tool input link")
+    release = java/"release"
+    if release.stat().st_size > 64 * 1024:
+        raise ValueError("JDK release metadata exceeds bound")
+    meta = properties(release)
+    def field(key):
+        value = meta.get(key,"").strip('"')
+        if not re.fullmatch(r"[A-Za-z0-9 ._+()-]{1,100}",value):
+            raise ValueError("Unsupported JDK release metadata: "+key)
+        return value
+    observed = {"jdk_version":field("JAVA_VERSION"),
+                "jdk_runtime_version":field("JAVA_RUNTIME_VERSION"),
+                "jdk_vendor":field("IMPLEMENTOR"),
+                "jdk_files":jdk_files,
+                "sdk_build_tools_revision":properties(sdk/"build-tools/36.0.0/source.properties").get("Pkg.Revision"),
+                "sdk_files":sdk_files}
+    if not observed["jdk_version"].startswith("21.") or observed["sdk_build_tools_revision"] != "36.0.0":
+        raise ValueError("Unexpected selected JDK or build tools revision")
+    changed = []
+    for key in ("jdk_files","sdk_files"):
+        previous = {item["path"]:item for item in historical[key]}
+        if set(previous) != {item["path"] for item in observed[key]}:
+            raise ValueError("Historical tool inventory scope mismatch")
+        changed.extend(key+":"+item["path"] for item in observed[key] if previous[item["path"]] != item)
+    changed.extend(key for key in ("jdk_version","jdk_runtime_version","jdk_vendor","sdk_build_tools_revision")
+                   if historical[key] != observed[key])
+    return observed, changed
 
 def check_backup_policy(project):
     main = project/"app/src/main"
@@ -97,7 +167,19 @@ def main():
     jar = sdk/"platforms/android-37.0/android.jar"
     if properties(jar.parent/"source.properties").get("Pkg.Revision")!="2":
         raise ValueError("Unexpected SDK revision")
-    verify_sha(jar, profile["observed_sdk_smoke"]["android_jar_sha256_observed"])
+    java = os.environ["JAVA_HOME_21_X64"]
+    inputs, changed = observe_tool_inputs(java,sdk,security["tool_inputs"])
+    expected_jar = profile["observed_sdk_smoke"]["android_jar_sha256_observed"]
+    if (not re.fullmatch(r"[0-9a-f]{64}",expected_jar) or
+            inputs["sdk_files"][0]["sha256_observed"] != expected_jar):
+        raise ValueError("checksum mismatch: android.jar")
+    print("FOUNDATION_TOOL_INPUTS "+json.dumps({
+        "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+        "historical_run":security["run_id"],"observed_before_build":inputs,
+        "changed_from_historical":changed,"publisher_trust_verified":False,
+        "jdk_sdk_advisory_clearance":False,
+        "scope":"selected installed files; Gradle may use Maven tools; not complete runtime identity",
+        "release":"not_run"}),flush=True)
     before = license_fingerprint(sdk)
     with tempfile.TemporaryDirectory(prefix="filerion-foundation-") as tmp:
         work = Path(tmp)
@@ -106,12 +188,16 @@ def main():
         for name in ("settings.gradle.kts","gradle.properties"):
             shutil.copy2(ROOT/name, proj/name)
         shutil.copytree(ROOT/"app", proj/"app", ignore=shutil.ignore_patterns("build",".gradle"))
-        java = os.environ["JAVA_HOME_21_X64"]
         env = {**os.environ,"JAVA_HOME":java,"PATH":java+"/bin:"+os.environ["PATH"],
                "GRADLE_USER_HOME":str(work/"gradle-home")}
         dist=work/"gradle.zip"
         fetch(f"https://services.gradle.org/distributions/gradle-{version}-bin.zip",dist,250_000_000,180)
-        verify_sha(dist,checksum)
+        actual_gradle_sha = verify_sha(dist,checksum)
+        print("FOUNDATION_GRADLE_ARCHIVE "+json.dumps({
+            "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+            "version":version,"sha256_verified":actual_gradle_sha,
+            "publisher_trust_verified":False,"scope":"pinned development archive",
+            "release":"not_run"}),flush=True)
         subprocess.run(["unzip","-q",str(dist),"-d",str(work)],check=True,timeout=60)
         cmd=[str(work/f"gradle-{version}/bin/gradle"),"--no-daemon","--console=plain","--stacktrace",
              "--project-dir",str(proj),"--write-verification-metadata","sha256"]
@@ -151,7 +237,7 @@ def main():
         if "package: name='com.decopa.filerion'" not in badging or "sdkVersion:'29'" not in badging or any(line.startswith("uses-permission") for line in badging.splitlines()):
             raise ValueError("Unexpected APK identity or permissions")
         check_packaged_backup(sdk,apk)
-        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
+        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],env=env,check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
@@ -193,7 +279,7 @@ def main():
         if len(connect)!=1 or not re.search(r'android:exported(?:\([^)]*\))?=\(type 0x12\)0x0\b',connect[0]):
             raise ValueError("Connect candidate activity export setting")
         check_packaged_backup(sdk,apk)
-        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],check=True,timeout=30)
+        subprocess.run([str(sdk/"build-tools/36.0.0/apksigner"),"verify",str(apk)],env=env,check=True,timeout=30)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
 
