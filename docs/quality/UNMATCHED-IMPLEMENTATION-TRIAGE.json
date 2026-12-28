@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 146,
+  "unmatched_count": 145,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -150,7 +150,6 @@
         "TST-377",
         "TST-380",
         "TST-381",
-        "TST-382",
         "TST-383",
         "TST-405",
         "TST-423"
@@ -420,7 +419,9 @@
     "ids": [
       "TST-382"
     ],
-    "scope": "Integrated bounded literal UTF-8 CSV development source; 774 exact CI pending; no product status promotion.",
-    "remaining": "Exact changed-source CI, actual provider/UI and other document representations; all product statuses unchanged."
+    "scope": "Exact comma UTF-8 CSV passed 774/774; narrow partial host evidence linked.",
+    "remaining": "Changed-source CI, actual UI/provider and source digest comparison, other document representations; all product statuses unchanged.",
+    "follow_up": "Explicit semicolon dialect integrated; 774 expected; exact CI pending.",
+    "evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json"
   }
 }

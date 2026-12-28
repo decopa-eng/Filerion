@@ -3,13 +3,14 @@ package com.decopa.filerion.core
 import java.io.IOException
 import java.io.InputStream
 
-/** Complete bounded UTF-8 comma-separated text only. No formula evaluation,
+/** Complete bounded UTF-8 text with explicit comma or semicolon separator. No formula evaluation,
  * header inference, conversion, spreadsheet execution or persistent content. */
 internal object CsvPreview {
     const val MAX_ROWS = 128
     const val MAX_COLUMNS = 16
     private val mimes = setOf("text/csv","application/csv","text/plain","application/octet-stream")
-    data class Observation(val rows: List<List<String>>, val columns: Int)
+    enum class Separator(val character: Char) { COMMA(','), SEMICOLON(';') }
+    data class Observation(val rows: List<List<String>>, val columns: Int, val separator: Separator)
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.displayName.endsWith(".csv",ignoreCase=true) && entry.mimeType in mimes &&
@@ -17,16 +18,21 @@ internal object CsvPreview {
             (entry.sizeBytes == null || entry.sizeBytes in 1L..PlainTextPreview.MAX_BYTES.toLong())
 
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
-                     open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation {
+                     open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation =
+        readWithSeparator(entry,listing,observedSize,Separator.COMMA,open,cancelled)
+
+    fun readWithSeparator(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
+                          separator: Separator, open: () -> InputStream,
+                          cancelled: () -> Boolean = { false }): Observation {
         if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
             (observedSize != null && observedSize !in 1L..PlainTextPreview.MAX_BYTES.toLong()))
             throw IOException("Unsupported CSV request")
         val preview = PlainTextPreview.readObserved(open,observedSize,cancelled)
         if (preview.truncated || preview.text.isEmpty()) throw IOException("Incomplete or empty CSV")
-        return parse(preview.text,cancelled)
+        return parse(preview.text,separator,cancelled)
     }
 
-    private fun parse(text: String, cancelled: () -> Boolean): Observation {
+    private fun parse(text: String, separator: Separator, cancelled: () -> Boolean): Observation {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
@@ -66,7 +72,7 @@ internal object CsvPreview {
                 continue
             }
             when (c) {
-                ',' -> finishField()
+                separator.character -> finishField()
                 '\r','\n' -> {
                     if (c == '\r') {
                         if (i == text.length || text[i] != '\n') invalid()
@@ -90,7 +96,7 @@ internal object CsvPreview {
         if (quoted) invalid()
         if (started || closedQuote || row.isNotEmpty()) finishRow()
         if (rows.isEmpty()) invalid()
-        return Observation(rows.toList(),columns)
+        return Observation(rows.toList(),columns,separator)
     }
 
     /** Quote each cell and escape visual separators inside the field. */

@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 216,
+    "direct_partial_host": 217,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 146,
+    "unmatched_direct_evidence": 145,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2692,6 +2692,22 @@
       "host_run": 52390694832,
       "host_evidence": "docs/quality/ADAPTIVE-DUPLICATE-SCAN-BUILD-52390694832.json",
       "method_index": "docs/quality/JUNIT-METHODS-52390694832.json"
+    },
+    {
+      "key": "csv_preview_comma_exact",
+      "name": "CsvPreviewTest",
+      "blob_sha": "8ddc36743b7d2e35fd6b915752cbfdc36739161e",
+      "methods": [
+        "completeCsvPreservesQuotedCellsWithoutExecutingContent",
+        "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable"
+      ],
+      "covered": "Exact row admission, complete strict UTF-8 comma-separated observations, quoted cells and empty fields, literal formula strings, malformed/oversized/incomplete refusal, length, close and cancellation checks.",
+      "gap": "Actual provider/UI and source digest comparison, fidelity of other representations (Office/PDF/JSON), physical acceptance remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CsvPreviewTest.kt",
+      "app_source": "33edca4a0d12acde61520ad5510f25bf24c92639",
+      "host_run": 52397376891,
+      "host_evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52397376891.json"
     }
   ],
   "rows": [
@@ -14261,11 +14277,27 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "csv_preview_comma_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact comma CSV host evidence; obtain semicolon changed-source CI and actual provider/UI, fidelity label and source digest comparison; other document representations remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "csv_preview_comma_exact",
+          "methods": [
+            "completeCsvPreservesQuotedCellsWithoutExecutingContent",
+            "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI and source digest comparison, fidelity of other representations (Office/PDF/JSON), physical acceptance remain unqualified."
+        }
+      ]
     },
     {
       "id": "TST-383",
@@ -17610,6 +17642,25 @@
       "note": "Exact 772/772 and 2+5 synthetic network policy checks passed. No new product host group; CSV candidate integrated, exact 774 CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52395738017.json",
       "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "33edca4a0d12acde61520ad5510f25bf24c92639",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "csv_preview_comma_exact"
+      ],
+      "note": "774/774 exact comma CSV methods linked to TST-382 partial host only; explicit semicolon candidate integrated; changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52397376891.json",
+      "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
     }
   ]
