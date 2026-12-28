@@ -70,3 +70,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-28: vault-notice-review.yml reviewed public-main read-only hosted Ubuntu, ten-minute cap, passive exact source/binary archives and embedded advisory only; no build, candidate execution, install or upload.
 
 2026-12-28: vault-package-compare.yml public-main read-only hosted Ubuntu, twenty-minute cap, two isolated diagnostic debug APKs; no upload/install/distribution or production dependency.
+
+2026-12-28: vault-origin-review.yml public-main read-only hosted Ubuntu, ten-minute cap, bounded passive source archive comparisons and detached signature packet leads only; no binary execution, build or upload.
