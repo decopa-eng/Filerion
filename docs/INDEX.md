@@ -611,3 +611,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Sync comparison Foundation evidence](quality/SYNC-BUILD-52256787842.json)
 - [Sync checkpoint Foundation evidence](quality/SYNC-BUILD-52257972170.json)
 - [Cloud authorization Foundation evidence](quality/SYNC-BUILD-52258902705.json)
+- [Cloud read contract Foundation evidence](quality/SYNC-BUILD-52259823284.json)
