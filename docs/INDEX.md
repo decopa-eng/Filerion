@@ -632,3 +632,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Storage ranking and copy hygiene Foundation evidence](quality/QUALIFICATION-BUILD-52272173988.json)
 - [Vault shared-core buffer regression](quality/VAULT-SHARED-CORE-52272173983.json)
 - [MIME optimization compile failure and corrective evidence](quality/QUALIFICATION-BUILD-52273521748-FAILURE.json)
+- [Corrected 696-test Foundation evidence](quality/QUALIFICATION-BUILD-52274602448.json)
+- [Standard runtime dependency review](../scripts/probe_standard_runtime_graph.py)
