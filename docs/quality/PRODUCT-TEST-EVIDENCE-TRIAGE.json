@@ -11,10 +11,10 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "device_scenario_partial": 12,
-    "direct_partial_host": 135,
+    "direct_partial_host": 169,
     "full_scope_feature_gated": 50,
-    "unmatched_direct_evidence": 222,
+    "unmatched_direct_evidence": 195,
+    "device_scenario_partial": 5,
     "physical_measurement": 7,
     "owner_decision": 2,
     "planning_evidence_review": 27
@@ -412,6 +412,190 @@
       "covered": "Metadata-only immutable review; unknown rows explicit; invalid/incomplete listings and quota excess blocked.",
       "gap": "No persisted rules, executable input, scheduling or action authority.",
       "path": "app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt"
+    },
+    {
+      "key": "read_access",
+      "name": "ReadAccessTest",
+      "blob_sha": "2332ef90387c5a05920004914895bd905c04ef26",
+      "methods": [
+        "foreignProfile",
+        "revokedGrant",
+        "expiredGrant",
+        "replacedObject"
+      ],
+      "covered": "Pure scoped read decision rejects foreign profile, old generation, expired grant and replaced identity.",
+      "gap": "No Android actual grants, app lock, queued tasks or profile lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ReadAccessTest.kt"
+    },
+    {
+      "key": "copy_progress",
+      "name": "CopyProgressTest",
+      "blob_sha": "b3ccb8f0dcbb8ea35f42f7f3323d99a41548bb3f",
+      "methods": [
+        "unverifiedPublishDenied",
+        "cancellationDuringPublishIsUnresolved",
+        "terminalStatesCannotReplay"
+      ],
+      "covered": "State machine rejects unverified publication, maps interrupted cancellation to unresolved and rejects terminal replay.",
+      "gap": "No real scheduler, byte offset, persistence or endpoint effect.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CopyProgressTest.kt"
+    },
+    {
+      "key": "byte_budget",
+      "name": "ByteBudgetTest",
+      "blob_sha": "489b18313e395944697e595ab13056eb2b6df50f",
+      "methods": [
+        "reserveAndRelease",
+        "rejectsOverflow",
+        "exactLimitAllowed"
+      ],
+      "covered": "Pure byte reservation/release, exact boundary and overflow rejection.",
+      "gap": "No concurrent allocation, disk cache eviction or actual pressure.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt"
+    },
+    {
+      "key": "checkpoint",
+      "name": "CopyCheckpointStoreTest",
+      "blob_sha": "5ea69b64183dda6aef23c24c8ac1308b38433d2e",
+      "methods": [
+        "reopenPreservesCheckpoint",
+        "staleRevisionAndDuplicateBeginDenied",
+        "malformedRecordRejected",
+        "interruptedPublishPersistsUnresolved"
+      ],
+      "covered": "Host checkpoint reopens, rejects stale revision/duplicate begin and malformed record; interrupted publication stays unresolved.",
+      "gap": "No external endpoint atomicity, device power loss, resume or schema migration.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CopyCheckpointStoreTest.kt"
+    },
+    {
+      "key": "directory_listing",
+      "name": "DirectoryListingTest",
+      "blob_sha": "6796ff4445b1d565142bc4cb93d688500dd0121b",
+      "methods": [
+        "duplicateIdentityFailsClosed",
+        "limitUsesOneExtraRowAndReportsPartial",
+        "cancellationDuringEmptyLookaheadDoesNotReportComplete"
+      ],
+      "covered": "Bounded listing with one overflow row, duplicate identity rejection and cancellation before completeness.",
+      "gap": "No paging, actual provider callbacks, MediaStore or grant check.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt"
+    },
+    {
+      "key": "destination_preflight",
+      "name": "DestinationPreflightTest",
+      "blob_sha": "0b611a8e04bcd76733a8019d89bf1c32420eadf8",
+      "methods": [
+        "advertisedCreationIsNotExclusiveEvidence",
+        "independentReadAndWriteGrantsRequired",
+        "incompleteListingCannotAuthorizeAttempt",
+        "changedIdentityRejectsEvenQualifiedContract"
+      ],
+      "covered": "Synthetic admission requires exclusive creation evidence, independent read/write grants, complete listing and unchanged identity.",
+      "gap": "Not a real exclusive SAF creation, atomicity or generic mutation authority.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt"
+    },
+    {
+      "key": "entry_properties",
+      "name": "EntryPropertiesTest",
+      "blob_sha": "8184f80444460c01f52eceec40d2e3f6a5c9a675",
+      "methods": [
+        "unobservedOrEqualButForeignSnapshotRejected",
+        "sanitizesDisplayFieldsWithoutExposingIdentity",
+        "partialListingNeverClaimsCompleteSummary"
+      ],
+      "covered": "Rejects foreign observed object, sanitizes display properties without provider ID, retains partial summary.",
+      "gap": "No recursive aggregation, rendered accessibility or diagnostic export.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt"
+    },
+    {
+      "key": "external_view",
+      "name": "ExternalViewPolicyTest",
+      "blob_sha": "2147eafeb617574194441ebce304d0152c9a948e",
+      "methods": [
+        "noUnknownWildcardOrGenericBinaryGrant",
+        "executableAndActiveWebMimeNotAdmitted",
+        "staleEqualButForeignObjectRejected"
+      ],
+      "covered": "Eligibility denies wildcard, binary, executable/active web and stale object; scope remains exact.",
+      "gap": "No outgoing Intent or recipient URI grant/runtime evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt"
+    },
+    {
+      "key": "image_preview",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "158bce72ec2068e785925d2d6079b73c37143a21",
+      "methods": [
+        "rejectsExcessiveDimensionsAndPixelCount",
+        "decoderOutputMustMatchPlanAndAllocationBound",
+        "oversizedStreamBoundedAndClosed"
+      ],
+      "covered": "Bounds encoded bytes, dimensions/pixels and decoded output allocation, rejects oversized stream and closes it.",
+      "gap": "No device decoder, orientation, animated playback or actual rendering.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt"
+    },
+    {
+      "key": "plain_text",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "92d64442930adcbbb83d11a9124d4c836d68a9ff",
+      "methods": [
+        "malformedAndIncompleteUtf8RejectedAtEof",
+        "htmlRemainsLiteralPlainText",
+        "byteLimitConsumesAtMostOneExtraByteAndCloses"
+      ],
+      "covered": "Strict UTF-8 and bounded literal text read; HTML stays literal, malformed text rejected.",
+      "gap": "No isolated PDF/office worker, active content instrumentation or rendering fidelity.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt"
+    },
+    {
+      "key": "folder_trail",
+      "name": "FolderTrailTest",
+      "blob_sha": "869fe76cd1556d0268e10f5974a87aa22fe9e8b1",
+      "methods": [
+        "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+        "ancestorCycleRejected",
+        "depthBoundEnforced"
+      ],
+      "covered": "Observed folder identity, depth and ancestor cycle guards.",
+      "gap": "No address entry, provider traversal, mutation or runtime navigation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt"
+    },
+    {
+      "key": "request_epoch",
+      "name": "RequestEpochTest",
+      "blob_sha": "5c135e0343d960f6bee0487d4e449035a163a5d8",
+      "methods": [
+        "newRequestInvalidatesOldResult",
+        "displayLabelNeutralizesControlAndBidiOverrides",
+        "displaySanitizationDoesNotAlterProviderIdentity"
+      ],
+      "covered": "New epoch invalidates previous request result; display control/bidi sanitization preserves original raw name and ID.",
+      "gap": "No Android cancellation/revoke or persistent index, RTL rendering or process recreation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt"
+    },
+    {
+      "key": "scoped_stage",
+      "name": "ScopedStageTest",
+      "blob_sha": "7bd76ae67f8ad47b6a7f8e7e88ad00d9ecb2ee3a",
+      "methods": [
+        "revokedScopeAfterCopyNeverBecomesVerified",
+        "retainedCallbackCannotPerformLateEffect"
+      ],
+      "covered": "Revoked scope after private copy prevents verified record; retained callback cannot create stage.",
+      "gap": "No actual provider grant revocation, descriptor or external mutation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ScopedStageTest.kt"
+    },
+    {
+      "key": "staged_copy",
+      "name": "StagedCopyTest",
+      "blob_sha": "7c5164336149c1d2006819002edb305e69e385df",
+      "methods": [
+        "sourceOverBudgetNeverWritesPastLimit",
+        "sameLengthCorruptionFails",
+        "cancellationDuringReadbackCannotProduceEvidence"
+      ],
+      "covered": "Bounds bytes before writing, detects same-length corrupt readback, rejects cancelled verification.",
+      "gap": "No provider version, FAT32 capability, SHA-512 or external durability.",
+      "path": "app/src/test/java/com/decopa/filerion/core/StagedCopyTest.kt"
     }
   ],
   "rows": [
@@ -425,13 +609,15 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "folder_trail"
+      ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-002",
@@ -461,13 +647,15 @@
         "FLR-02"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "directory_listing"
+      ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-004",
@@ -481,7 +669,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker"
+        "picker",
+        "request_epoch"
       ],
       "device_scenarios": [
         "D1"
@@ -502,7 +691,10 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "copy",
-        "stage_evidence"
+        "stage_evidence",
+        "destination_preflight",
+        "scoped_stage",
+        "staged_copy"
       ],
       "device_scenarios": [
         "D4"
@@ -1040,11 +1232,14 @@
         "FLR-18"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access",
+        "scoped_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-036",
@@ -1074,7 +1269,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicates",
+        "staged_copy"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -1181,7 +1377,8 @@
       "host_evidence_groups": [
         "copy",
         "recovery",
-        "stage_evidence"
+        "stage_evidence",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -1203,7 +1400,9 @@
       "host_evidence_groups": [
         "copy",
         "recovery",
-        "stage_evidence"
+        "stage_evidence",
+        "copy_progress",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -1223,7 +1422,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "analysis",
+        "entry_properties"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -1357,11 +1557,13 @@
         "FLR-27"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "byte_budget"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-054",
@@ -1389,11 +1591,13 @@
         "FLR-28"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "image_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-056",
@@ -1437,13 +1641,15 @@
         "FLR-29"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "external_view"
+      ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-059",
@@ -1455,11 +1661,13 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "plain_text"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-060",
@@ -1471,11 +1679,13 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "plain_text"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-061",
@@ -1489,7 +1699,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "draft"
+        "draft",
+        "plain_text"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -1879,7 +2090,9 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "tabs"
+        "tabs",
+        "folder_trail",
+        "request_epoch"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -1911,11 +2124,15 @@
         "CORE-03"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access",
+        "directory_listing",
+        "entry_properties"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-086",
@@ -1943,11 +2160,14 @@
         "CORE-04"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "copy_progress",
+        "checkpoint"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-088",
@@ -1959,11 +2179,13 @@
         "CORE-04"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "copy_progress"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-089",
@@ -1975,11 +2197,15 @@
         "CORE-05"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access",
+        "destination_preflight",
+        "external_view"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-090",
@@ -2009,7 +2235,10 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "picker"
+        "picker",
+        "read_access",
+        "destination_preflight",
+        "scoped_stage"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -2025,11 +2254,15 @@
         "CORE-06"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access",
+        "request_epoch",
+        "scoped_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-093",
@@ -2041,11 +2274,17 @@
         "CORE-07"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "byte_budget",
+        "directory_listing",
+        "image_preview",
+        "folder_trail",
+        "staged_copy"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-094",
@@ -2089,11 +2328,14 @@
         "CORE-08"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "copy_progress",
+        "checkpoint"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-097",
@@ -2237,7 +2479,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "search",
+        "request_epoch"
       ],
       "device_scenarios": [
         "D5"
@@ -2255,13 +2498,15 @@
         "CORE-13"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "request_epoch"
+      ],
       "device_scenarios": [
         "D5"
       ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-107",
@@ -2289,11 +2534,13 @@
         "CORE-14"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "destination_preflight"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-109",
@@ -2487,11 +2734,13 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "destination_preflight"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-121",
@@ -2796,11 +3045,13 @@
         "FLR-18"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-140",
@@ -2919,7 +3170,9 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "copy",
-        "dav_stage"
+        "dav_stage",
+        "scoped_stage",
+        "staged_copy"
       ],
       "device_scenarios": [
         "D4"
@@ -2955,13 +3208,15 @@
         "FLR-02"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "directory_listing"
+      ],
       "device_scenarios": [
         "D1"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-149",
@@ -3066,7 +3321,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "picker",
-        "tabs"
+        "tabs",
+        "request_epoch"
       ],
       "device_scenarios": [
         "D1"
@@ -3088,7 +3344,8 @@
       "host_evidence_groups": [
         "copy",
         "recovery",
-        "stage_evidence"
+        "stage_evidence",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -3162,7 +3419,8 @@
       "host_evidence_groups": [
         "duplicates",
         "dav_stage",
-        "cloud_read"
+        "cloud_read",
+        "staged_copy"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -3388,7 +3646,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "copy",
-        "stage_evidence"
+        "stage_evidence",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -3492,7 +3751,8 @@
       "host_evidence_groups": [
         "copy",
         "recovery",
-        "stage_evidence"
+        "stage_evidence",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -3760,11 +4020,13 @@
         "CORE-14"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "destination_preflight"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-195",
@@ -3794,7 +4056,9 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "search",
+        "entry_properties",
+        "request_epoch"
       ],
       "device_scenarios": [
         "D5"
@@ -3836,7 +4100,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "duplicates",
-        "document_compare"
+        "document_compare",
+        "staged_copy"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -3902,7 +4167,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "batch_preview"
+        "batch_preview",
+        "destination_preflight"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -3920,7 +4186,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "copy"
+        "copy",
+        "staged_copy"
       ],
       "device_scenarios": [
         "D4"
@@ -3954,11 +4221,14 @@
         "CORE-14"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "directory_listing",
+        "destination_preflight"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-206",
@@ -3973,7 +4243,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "draft_export",
-        "batch_preview"
+        "batch_preview",
+        "destination_preflight"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4295,11 +4566,13 @@
         "CORE-05"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "external_view"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-226",
@@ -4595,7 +4868,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "batch_preview"
+        "batch_preview",
+        "destination_preflight"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
@@ -4613,7 +4887,9 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "batch_preview"
+        "batch_preview",
+        "directory_listing",
+        "destination_preflight"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
@@ -4649,7 +4925,8 @@
       "host_evidence_groups": [
         "copy",
         "stage_evidence",
-        "dav_stage"
+        "dav_stage",
+        "staged_copy"
       ],
       "device_scenarios": [
         "D4"
@@ -4925,13 +5202,15 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "entry_properties"
+      ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-263",
@@ -4943,13 +5222,15 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "device_scenario_partial",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "external_view"
+      ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse bounded handoff scenario after authorized device access; no full-ID promotion."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-264",
@@ -5111,11 +5392,13 @@
         "FLR-02"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "destination_preflight"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-274",
@@ -5179,7 +5462,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "batch_preview"
+        "batch_preview",
+        "destination_preflight"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
@@ -5211,11 +5495,13 @@
         "FLR-04"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "scoped_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-280",
@@ -5306,7 +5592,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "search",
-        "selection"
+        "selection",
+        "directory_listing"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -5557,7 +5844,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "analysis",
+        "entry_properties"
       ],
       "device_scenarios": [
         "D6"
@@ -6164,11 +6452,13 @@
         "FLR-18"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-333",
@@ -6434,7 +6724,8 @@
       "host_evidence_groups": [
         "copy",
         "recovery",
-        "stage_evidence"
+        "stage_evidence",
+        "checkpoint"
       ],
       "device_scenarios": [
         "D4"
@@ -6508,7 +6799,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "analysis",
+        "directory_listing"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -6836,11 +7128,13 @@
         "FLR-28"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "image_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-373",
@@ -6948,11 +7242,13 @@
         "FLR-29"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "external_view"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-380",
@@ -7881,11 +8177,14 @@
         "CORE-04"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "copy_progress",
+        "checkpoint"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-431",
@@ -7899,7 +8198,9 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "stage_evidence"
+        "stage_evidence",
+        "copy_progress",
+        "checkpoint"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -7947,11 +8248,13 @@
         "CORE-06"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-435",
@@ -7963,11 +8266,14 @@
         "CORE-06"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "read_access",
+        "scoped_stage"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-436",
@@ -7979,11 +8285,13 @@
         "CORE-07"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "byte_budget"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
     },
     {
       "id": "TST-437",
@@ -8193,7 +8501,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "search",
+        "request_epoch"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -8351,6 +8660,35 @@
         "automation_preview"
       ],
       "note": "15 additional exact-source test classes; scoped Connect/Vault/Sync/Expert evidence and full-scope gates."
+    },
+    {
+      "commit": "917ba885bcb0c16d0558fac7cecb560e3cb90bf8",
+      "previous_counts": {
+        "device_scenario_partial": 12,
+        "direct_partial_host": 135,
+        "full_scope_feature_gated": 50,
+        "unmatched_direct_evidence": 222,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "read_access",
+        "copy_progress",
+        "byte_budget",
+        "checkpoint",
+        "directory_listing",
+        "destination_preflight",
+        "entry_properties",
+        "external_view",
+        "image_preview",
+        "plain_text",
+        "folder_trail",
+        "request_epoch",
+        "scoped_stage",
+        "staged_copy"
+      ],
+      "note": "14 more exact-source core test classes reviewed on historical b3334b2; selection changes on descendants remain pending their own CI."
     }
   ]
 }
