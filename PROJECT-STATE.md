@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** Explorer selection by same final ASCII extension or exact declared MIME (one visible selected file); hardened range anchor invalidation on changed visible subset. Four targeted new tests, 704 expected; actual CI pending. Prior 700-test range build 52298583198 still in progress at observation; prior verified 696 baseline remains historical. No device or release promotion.
+
 **Latest application change (2026-12-28):** Explorer visible range selection implemented; four targeted host regression cases authored (700 expected, CI pending). Prior b3334b2 696/696 and 455-ID evidence triage remain historical exact-source evidence, not qualification of new source. WP-11 in progress; no device/release promotion.
 
 **Latest evidence review (2026-12-28):** 455-ID triage: 135 direct partial host, 50 full-scope gated, 222 unmatched. All original statuses unchanged; WP-11 in progress.
@@ -745,3 +747,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52298153610 on b332132 passed. TST-255 actionable Explorer gap: add two-long-press inclusive range selection in current visible order, exact observed identity, no hidden/unloaded rows, reset on order/filter/render and other selection actions. EN/TR live hint; four targeted JUnit regression methods authored for forward/reverse/partial, cloned/hidden/stale, reordered/reset and other actions/rebind. Foundation expected 700; actual CI pending. No mutation or permission scope change. Current triage remains pinned to b3334b2 until exact new build observed. No full TST-255 product acceptance without device UX. WP-11 remains in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52298583466 on 9e89060 passed; Foundation 52298583198/job161739479367 in progress, no result yet. Reviewed range code and fixed core invalidation when valid new visible scope hides old anchor. TST-257 actionable gap: two distinct metadata-only selection actions, same final ASCII suffix and exact case-insensitive declared MIME, sole visible selected known file as anchor; no content inference, no folder/unknown MIME/hidden row selection, stale or duplicate inputs rejected, no mutation permission. EN/TR labels. Four targeted regression methods authored, expected 704; no repeat of unchanged build. Keep product status not_run until runtime evidence; prior evidence inventory exact-source pinned. WP-11 in progress, WP-12 pending.

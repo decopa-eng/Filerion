@@ -263,6 +263,8 @@
     <string name="sort_modified_asc">Modified · oldest first</string>
     <string name="filter_clear">Clear filters</string>
     <string name="selection_details">%1$d files · %2$d folders · %3$d unknown types\nKnown file sizes: %4$s · %5$d files without size · excludes folder contents and unknown types</string>
+    <string name="select_same_extension">Select same extension</string>
+    <string name="select_same_mime">Select same MIME type</string>
     <string name="selection_range_start">Long-press the first item to start a range.</string>
     <string name="selection_range_end">Long-press the last item to select the visible range.</string>
     <string name="selection_summary_unavailable">Selection no longer matches the loaded items</string>

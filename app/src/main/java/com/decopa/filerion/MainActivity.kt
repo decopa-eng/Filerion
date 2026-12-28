@@ -35,6 +35,7 @@ import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
+import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.DuplicateReport
@@ -1861,6 +1862,8 @@ class MainActivity : Activity() {
             val entryAdapter = EntryAdapter(emptyList(), listing)
             var copyButton: Button? = null
             var batchButton: Button? = null
+            var extensionButton: Button? = null
+            var mimeButton: Button? = null
             var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
@@ -1884,6 +1887,10 @@ class MainActivity : Activity() {
                         ExportPolicy.eligible(it, listing)
                     } == true
                 batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
+                extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
+                    SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
+                mimeButton?.isEnabled = validSelection() && selection.canSelectMatching(
+                    SelectionMatch.MIME,entryAdapter.visible(),listing)
                 if (redraw) entryAdapter.notifyDataSetChanged()
             }
             val list = ListView(this).apply {
@@ -2075,6 +2082,14 @@ class MainActivity : Activity() {
                 selectionActions.addView(button(R.string.clear_selection, canSelect) {
                     if (validSelection() && selection.clear(listing)) refreshSelection()
                 })
+                extensionButton = button(R.string.select_same_extension,false) {
+                    if (validSelection() && selection.selectMatching(
+                            SelectionMatch.EXTENSION,entryAdapter.visible(),listing)) refreshSelection()
+                }.also { selectionActions.addView(it) }
+                mimeButton = button(R.string.select_same_mime,false) {
+                    if (validSelection() && selection.selectMatching(
+                            SelectionMatch.MIME,entryAdapter.visible(),listing)) refreshSelection()
+                }.also { selectionActions.addView(it) }
                 copyButton = button(R.string.copy_selected, false) {
                     if (validSelection()) {
                         selection.singleVisible(entryAdapter.visible(), listing)?.let {

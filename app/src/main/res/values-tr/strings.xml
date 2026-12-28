@@ -263,6 +263,8 @@
     <string name="sort_modified_asc">Değiştirilme · eskiden yeniye</string>
     <string name="filter_clear">Filtreleri temizle</string>
     <string name="selection_details">%1$d dosya · %2$d klasör · %3$d bilinmeyen tür\nBilinen dosya boyutları: %4$s · %5$d boyutu bilinmeyen dosya · klasör içerikleri ve bilinmeyen türler hariç</string>
+    <string name="select_same_extension">Aynı uzantıyı seç</string>
+    <string name="select_same_mime">Aynı MIME türünü seç</string>
     <string name="selection_range_start">Aralık seçimini başlatmak için ilk öğeye uzun basın.</string>
     <string name="selection_range_end">Görünür aralığı seçmek için son öğeye uzun basın.</string>
     <string name="selection_summary_unavailable">Seçim artık yüklenen öğelerle eşleşmiyor</string>

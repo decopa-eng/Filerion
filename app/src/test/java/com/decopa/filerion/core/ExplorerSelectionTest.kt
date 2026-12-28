@@ -243,4 +243,77 @@ class ExplorerSelectionTest {
         assertEquals(0,s.count)
         assertFalse(s.selectRange(b,l.entries,l))
     }
+
+    @Test fun changedVisibleSubsetInvalidatesHiddenRangeAnchor() {
+        val s=ExplorerSelection()
+        val a=file("a"); val b=file("b"); val c=file("c")
+        val l=listing(a,b,c)
+        assertTrue(s.begin(l))
+        assertTrue(s.selectRange(a,l.entries,l))
+        assertFalse(s.selectRange(b,listOf(b,c),l))
+        assertFalse(s.hasRangeAnchor)
+        assertEquals(1,s.count)
+        assertTrue(s.contains(a,l))
+        assertFalse(s.contains(b,l))
+    }
+
+    @Test fun extensionMatchUsesFinalRawSuffixNotMimeAndOnlyVisibleFiles() {
+        val s=ExplorerSelection()
+        val a=file("a").copy(displayName="report.TXT")
+        val b=file("b").copy(displayName="backup.tar.txt",mimeType="application/octet-stream")
+        val hidden=file("hidden").copy(displayName="hidden.txt")
+        val dot=file("dot").copy(displayName=".txt")
+        val folder=file("folder").copy(displayName="folder.txt",mimeType="vnd.android.document/directory")
+        val unknown=file("unknown").copy(displayName="unknown.txt",mimeType=null)
+        val other=file("other").copy(displayName="report.txt.bak")
+        val l=listing(a,b,hidden,dot,folder,unknown,other,complete=false)
+        val visible=listOf(a,b,dot,folder,unknown,other)
+        assertTrue(s.begin(l))
+        assertTrue(s.toggle(a,l))
+        assertTrue(s.canSelectMatching(SelectionMatch.EXTENSION,visible,l))
+        assertTrue(s.selectMatching(SelectionMatch.EXTENSION,visible,l))
+        assertEquals(listOf(a,b),s.selectedVisible(visible,l))
+        assertFalse(s.contains(hidden,l))
+        assertFalse(s.canSelectMatching(SelectionMatch.EXTENSION,visible,l))
+    }
+
+    @Test fun mimeMatchIsExactCaseInsensitiveAndIndependentOfSuffix() {
+        val s=ExplorerSelection()
+        val a=file("a").copy(displayName="a.txt",mimeType="text/plain")
+        val b=file("b").copy(displayName="b.log",mimeType="TEXT/PLAIN")
+        val c=file("c").copy(displayName="c.txt",mimeType="text/html")
+        val d=file("d").copy(displayName="d.txt",mimeType="text/plain; charset=utf-8")
+        val l=listing(a,b,c,d)
+        assertTrue(s.begin(l))
+        assertTrue(s.toggle(a,l))
+        assertTrue(s.selectMatching(SelectionMatch.MIME,l.entries,l))
+        assertEquals(listOf(a,b),s.selectedVisible(l.entries,l))
+    }
+
+    @Test fun matchingRejectsStaleScopeAndUnsupportedSuffixWithoutChangingSelection() {
+        val s=ExplorerSelection()
+        val a=file("a").copy(displayName="report.txt")
+        val b=file("b").copy(displayName="copy.txt")
+        val l=listing(a,b)
+        assertTrue(s.begin(l))
+        assertTrue(s.selectRange(a,l.entries,l))
+        assertFalse(s.selectMatching(SelectionMatch.EXTENSION,listOf(a.copy(),b),l))
+        assertFalse(s.selectMatching(SelectionMatch.MIME,listOf(a,b,b),l))
+        assertFalse(s.selectMatching(SelectionMatch.MIME,listOf(b),l))
+        assertFalse(s.selectMatching(SelectionMatch.MIME,l.entries,l.copy()))
+        assertEquals(1,s.count)
+        assertTrue(s.hasRangeAnchor)
+        assertTrue(s.selectMatching(SelectionMatch.MIME,l.entries,l))
+        assertFalse(s.hasRangeAnchor)
+        assertEquals(2,s.count)
+        for (name in listOf("plain",".txt","name.","name.é","name."+"a".repeat(33))) {
+            val entry=file("bad").copy(displayName=name)
+            val current=listing(entry)
+            assertTrue(s.begin(current))
+            assertTrue(s.toggle(entry,current))
+            assertFalse(s.canSelectMatching(SelectionMatch.EXTENSION,current.entries,current))
+            assertFalse(s.selectMatching(SelectionMatch.EXTENSION,current.entries,current))
+            assertEquals(1,s.count)
+        }
+    }
 }

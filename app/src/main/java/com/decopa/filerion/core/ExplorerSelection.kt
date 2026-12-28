@@ -1,11 +1,14 @@
 package com.decopa.filerion.core
 
 import java.math.BigInteger
+import java.util.Locale
 
 /** Selected visible metadata only: no recursive size or transfer authority. */
 internal data class SelectionSummary(val count: Int, val folders: Int, val files: Int,
                                      val unknownKind: Int, val unknownFileSizes: Int,
                                      val knownFileBytes: BigInteger)
+
+internal enum class SelectionMatch { EXTENSION, MIME }
 
 /** Main-thread selection of observed objects, not permission or a file-operation plan. */
 internal class ExplorerSelection {
@@ -79,19 +82,21 @@ internal class ExplorerSelection {
     fun selectRange(entry: DirectoryEntry, visible: List<DirectoryEntry>,
                     listing: DirectoryResult.Entries): Boolean {
         val ids = visibleIds(visible, listing) ?: return false
-        if (observed[entry.documentId] !== entry || entry.documentId !in ids ||
-            !ids.containsAll(selected)) return false
+        if (observed[entry.documentId] !== entry || entry.documentId !in ids) return false
         val order = visible.map { it.documentId }
         val anchor = rangeAnchor
+        // A valid new visible scope invalidates the old anchor even when
+        // its first item or another selected item is no longer visible.
+        if (anchor != null && rangeOrder != order) {
+            clearRange()
+            return false
+        }
+        if (!ids.containsAll(selected)) return false
         if (anchor == null) {
             selected.add(entry.documentId)
             rangeAnchor = entry.documentId
             rangeOrder = order
             return true
-        }
-        if (rangeOrder != order) {
-            clearRange()
-            return false
         }
         val start = order.indexOf(anchor)
         val end = order.indexOf(entry.documentId)
@@ -141,6 +146,38 @@ internal class ExplorerSelection {
         val ids = visibleIds(visible, listing) ?: return null
         val id = selected.single()
         return if (id in ids) observed[id] else null
+    }
+
+    /** Match declared metadata, not actual content type or operation authority.
+     * Only known files and an unambiguous final ASCII suffix are eligible. */
+    private fun matchKey(entry: DirectoryEntry, mode: SelectionMatch): String? {
+        val mime = entry.mimeType ?: return null
+        if (entry.isDirectory || !ExportPolicy.validMime(mime)) return null
+        if (mode == SelectionMatch.MIME) return mime.lowercase(Locale.ROOT)
+        val name = entry.displayName
+        val dot = name.lastIndexOf('.')
+        if (dot <= 0 || name.length - dot - 1 !in 1..32) return null
+        val suffix = name.substring(dot + 1)
+        if (suffix.any { it !in 'A'..'Z' && it !in 'a'..'z' &&
+                it !in '0'..'9' && it !in "_+-" }) return null
+        return suffix.lowercase(Locale.ROOT)
+    }
+
+    fun canSelectMatching(mode: SelectionMatch, visible: List<DirectoryEntry>,
+                          listing: DirectoryResult.Entries): Boolean =
+        singleVisible(visible,listing)?.let { matchKey(it,mode) != null } == true
+
+    /** Replace selection by matches of the sole visible selected file.
+     * Unknown types, folders, hidden rows and stale snapshots cannot match. */
+    fun selectMatching(mode: SelectionMatch, visible: List<DirectoryEntry>,
+                       listing: DirectoryResult.Entries): Boolean {
+        val source = singleVisible(visible,listing) ?: return false
+        val key = matchKey(source,mode) ?: return false
+        val matches = visible.filter { matchKey(it,mode) == key }
+        selected.clear()
+        matches.forEach { selected.add(it.documentId) }
+        clearRange()
+        return true
     }
 
     /** Replace selection with exactly the currently visible, observed objects. */
