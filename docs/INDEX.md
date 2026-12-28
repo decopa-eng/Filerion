@@ -743,4 +743,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Verified expected split stage evidence (763 host tests)](quality/SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json)
 - [Observed method identities and outcomes (763)](quality/JUNIT-METHODS-52365880719.json)
 
-| [Runtime license preparation](quality/runtime-license-preparation/README.md) | WP11-C exact upstream license texts, additional stdlib source obligations; no delivery clearance |
+- [Runtime license preparation](quality/runtime-license-preparation/README.md) — WP11-C exact upstream license texts, additional stdlib source obligations; no delivery clearance.
