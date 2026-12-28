@@ -50,6 +50,24 @@ class DirectoryListingTest {
         assertEquals(null, row.modifiedMillis)
         assertFalse(row.isDirectory)
     }
+    @Test fun revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata() {
+        val expected = DirectoryEntry("id","Report.txt","text/plain",12,34)
+        assertTrue(expected.matchesKnownMetadata(expected.copy()))
+        for (changed in listOf(expected.copy(documentId="other"),
+            expected.copy(displayName="report.txt"), expected.copy(mimeType="image/png"),
+            expected.copy(mimeType=null), expected.copy(sizeBytes=13),
+            expected.copy(sizeBytes=null), expected.copy(modifiedMillis=35),
+            expected.copy(modifiedMillis=null))) {
+            assertFalse(expected.matchesKnownMetadata(changed))
+        }
+        val unknown = expected.copy(sizeBytes=null,modifiedMillis=null)
+        assertTrue(unknown.matchesKnownMetadata(unknown.copy()))
+        assertTrue(unknown.matchesKnownMetadata(expected))
+        assertFalse(unknown.matchesKnownMetadata(expected.copy(displayName="other.txt")))
+        assertFalse(expected.matchesKnownMetadata(unknown))
+        assertFalse(expected.copy(sizeBytes=0,modifiedMillis=0).matchesKnownMetadata(unknown))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsBlankIdentity() { entry(" ") }
     @Test(expected = IllegalArgumentException::class)

@@ -16,6 +16,14 @@ data class DirectoryEntry(
         require(modifiedMillis == null || modifiedMillis >= 0)
     }
     val isDirectory: Boolean get() = mimeType == "vnd.android.document/directory"
+
+    /** Metadata agreement only; neither a stable content version nor read authority.
+     * Previously unknown optional fields may become known during revalidation. */
+    internal fun matchesKnownMetadata(actual: DirectoryEntry): Boolean =
+        documentId == actual.documentId && displayName == actual.displayName &&
+            mimeType == actual.mimeType &&
+            (sizeBytes == null || sizeBytes == actual.sizeBytes) &&
+            (modifiedMillis == null || modifiedMillis == actual.modifiedMillis)
 }
 
 enum class ListingFailure { DENIED, CANCELLED, UNAVAILABLE, INVALID_PROVIDER_DATA }

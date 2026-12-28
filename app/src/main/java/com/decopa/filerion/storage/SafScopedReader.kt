@@ -34,7 +34,7 @@ internal class SafScopedReader(private val context: Context) {
     fun <T> withVerifiedTarget(tree: Uri, parentId: String?, entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                                action: (Uri) -> T): T {
-        val expectedMime = entry.mimeType ?: throw IOException("Missing MIME type")
+        if (entry.mimeType == null) throw IOException("Missing MIME type")
         if (entry.isDirectory || snapshot.entries.none { it === entry } || tree.scheme != "content" ||
             !DocumentsContract.isTreeUri(tree)) throw IOException("Unsupported preview request")
         val root = DocumentsContract.getTreeDocumentId(tree)
@@ -56,27 +56,42 @@ internal class SafScopedReader(private val context: Context) {
             }
             cancellation.throwIfCanceled()
         }
-        fun checkMetadata() {
+        fun checkMetadata(): DirectoryEntry {
             val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                DocumentsContract.Document.COLUMN_MIME_TYPE)
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                DocumentsContract.Document.COLUMN_MIME_TYPE,
+                DocumentsContract.Document.COLUMN_SIZE,
+                DocumentsContract.Document.COLUMN_LAST_MODIFIED)
             val cursor = resolver.query(target, columns, null, null, null, cancellation)
                 ?: throw IOException("Missing preview metadata")
-            cursor.use {
+            val actual = cursor.use {
                 val extras = it.extras
                 if (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
                     extras.getString(DocumentsContract.EXTRA_ERROR) != null ||
                     extras.getString(DocumentsContract.EXTRA_INFO) != null ||
-                    !it.moveToFirst() || it.getString(it.getColumnIndexOrThrow(columns[0])) != id ||
-                    it.getString(it.getColumnIndexOrThrow(columns[1])) != expectedMime ||
-                    it.moveToNext()) throw IOException("Preview metadata changed or incomplete")
+                    !it.moveToFirst()) throw IOException("Preview metadata changed or incomplete")
+                fun optionalLong(column: String): Long? {
+                    val index = it.getColumnIndex(column)
+                    return if (index < 0 || it.isNull(index)) null
+                        else it.getLong(index).takeIf { value -> value >= 0 }
+                }
+                val observed = DirectoryEntry(
+                    it.getString(it.getColumnIndexOrThrow(columns[0])) ?: throw IOException("Missing identity"),
+                    it.getString(it.getColumnIndexOrThrow(columns[1])) ?: throw IOException("Missing name"),
+                    it.getString(it.getColumnIndexOrThrow(columns[2])),
+                    optionalLong(columns[3]), optionalLong(columns[4]))
+                if (!entry.matchesKnownMetadata(observed) || it.moveToNext())
+                    throw IOException("Preview metadata changed or incomplete")
+                observed
             }
             cancellation.throwIfCanceled()
+            return actual
         }
         checkScope()
-        checkMetadata()
+        val before = checkMetadata()
         checkScope()
         val preview = action(target)
-        checkMetadata()
+        if (checkMetadata() != before) throw IOException("Metadata changed during scoped read")
         checkScope()
         return preview
     }
