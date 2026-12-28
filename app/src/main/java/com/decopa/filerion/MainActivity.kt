@@ -30,6 +30,7 @@ import android.widget.ListView
 import android.widget.TextView
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.admitListingDelivery
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.FolderShortcuts
@@ -374,9 +375,10 @@ class MainActivity : Activity() {
                     runOnUiThread {
                         if (active && epoch.isCurrent(token) && tabs.active?.id == tabId &&
                             tree == selected && trail === selectedTrail) {
-                            if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                            val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
+                            if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                                 tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
-                            result = listing
+                            result = delivered
                             render()
                         }
                     }
@@ -390,16 +392,18 @@ class MainActivity : Activity() {
                     loading = false
                     signal = null
                     task = null
-                    if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                    val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
+                    if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                         tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
-                    result = listing
+                    result = delivered
                     passiveResult = other?.takeIf { read ->
                         panePair()?.other(tabId) == read.tab.id &&
                             read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
                     }?.let { read ->
-                        if (read.listing == DirectoryResult.Failure(ListingFailure.DENIED)) {
+                        val admitted = admitListingDelivery(read.listing,isGrantedTree(read.tab.root))
+                        if (admitted == DirectoryResult.Failure(ListingFailure.DENIED)) {
                             folderShortcuts.clearTab(read.tab.id)
-                            tabs.clearDeniedFilters(read.tab)?.let { PaneObservation(it,read.listing) }
+                            tabs.clearDeniedFilters(read.tab)?.let { PaneObservation(it,admitted) }
                         } else read
                     }
                     render()

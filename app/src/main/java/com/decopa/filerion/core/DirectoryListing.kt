@@ -33,6 +33,15 @@ sealed interface DirectoryResult {
     data class Failure(val reason: ListingFailure) : DirectoryResult
 }
 
+/** UI admission for an already observed listing, not a provider or grant operation.
+ * A denial in an earlier delivery of the same request cannot be replaced by old rows.
+ * The caller must first validate the request epoch and exact tab context. */
+internal fun admitListingDelivery(observed: DirectoryResult, rootGranted: Boolean,
+                                  earlier: DirectoryResult? = null): DirectoryResult {
+    val denied = DirectoryResult.Failure(ListingFailure.DENIED)
+    return if (!rootGranted || earlier == denied || observed == denied) denied else observed
+}
+
 /** Bounded root-only enumeration. Extra rows establish partial coverage; duplicates fail closed. */
 object DirectoryListing {
     const val MAX_ENTRIES = 512

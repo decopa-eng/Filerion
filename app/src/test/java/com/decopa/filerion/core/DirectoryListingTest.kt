@@ -44,6 +44,20 @@ class DirectoryListingTest {
         assertEquals(DirectoryResult.Failure(ListingFailure.CANCELLED),
             DirectoryListing.collect(rows, cancelled = { cancelled }))
     }
+    @Test fun deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs() {
+        val listing = DirectoryResult.Entries(listOf(entry("a")),true)
+        val denied = DirectoryResult.Failure(ListingFailure.DENIED)
+        val cancelled = DirectoryResult.Failure(ListingFailure.CANCELLED)
+        assertTrue(admitListingDelivery(listing,true) === listing)
+        assertEquals(denied,admitListingDelivery(listing,false))
+        assertEquals(denied,admitListingDelivery(denied,true))
+        assertEquals(denied,admitListingDelivery(listing,true,denied))
+        assertEquals(denied,admitListingDelivery(listing,false,listing))
+        assertTrue(admitListingDelivery(cancelled,true) === cancelled)
+        // A separate peer or newly queried request must not inherit another
+        // request's denial or recover an earlier denied snapshot.
+        assertTrue(admitListingDelivery(listing,true,null) === listing)
+    }
     @Test fun unknownMetadataIsNotFabricated() {
         val row = entry("a")
         assertEquals(null, row.sizeBytes)
