@@ -49,6 +49,8 @@
     <string name="split_verify_mismatch">Parça %1$d: %2$s dosyası bildirilen SHA-256 ile eşleşmiyor. Dosya değiştirilmedi.</string>
     <string name="split_set_assign">Seçili dosyayı parçaya ata</string>
     <string name="split_set_clear">Parça atamalarını temizle</string>
+    <string name="split_merge_save">Birleştir ve yeni dosya olarak kaydet</string>
+    <string name="split_merge_notice">Birleştirme, incelenen manifesti yeniden ve atanan tüm dosyaları bir kez okur. Özel depolamada her parçanın ve bütünün özetini doğruladıktan sonra yeni belge seçicisini açar. Kaynak dosyalar üzerinde değişiklik veya silme işlemi yapılmaz. İptal edilen aktarım özel kurtarma kopyası bırakabilir; bu kopya kaldırılabilir ancak kaynak bağı olmadan dışa aktarılamaz.</string>
     <string name="split_set_action">Atanan tüm parçaları doğrula</string>
     <string name="split_set_notice">Her parçaya açıkça farklı bir dosya atayın. Doğrulama seçilen dosyaları manifest sırasıyla bir kez okur, her parçanın ve bütünün özetini denetler. Birleştirilmiş dosya oluşturulmaz.</string>
     <string name="split_set_progress">%2$d parçanın %1$d tanesi atandı</string>

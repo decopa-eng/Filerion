@@ -83,6 +83,8 @@ import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.ExportPickerSession
+import com.decopa.filerion.core.ExportRequestCodes
+import com.decopa.filerion.core.MergeSourceExclusion
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.TransferPass
@@ -175,8 +177,17 @@ class MainActivity : Activity() {
     private var removeBackCallback: (() -> Unit)? = null
     private var propertiesDialog: AlertDialog? = null
     private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String?,
-                                     val sourceId: String?, val mime: String)
+                                     val sourceId: String?, val mime: String,
+                                     val mergeSources: MergeSourceExclusion? = null,
+                                     val mergeRoot: Uri? = null) {
+        init {
+            require((authority == null) == (sourceId == null))
+            require((mergeSources == null) == (mergeRoot == null))
+            require(mergeSources == null || authority == null)
+        }
+    }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
+    private var exportRequestCodes = ExportRequestCodes()
     private var exportLoading = false
     private var transferText: TextView? = null
     private var transferBar: ProgressBar? = null
@@ -226,7 +237,15 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        exportRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
+            EXPORT_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         render()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        // No receipt, URI, source identity, or pending picker is restored.
+        outState.putInt(EXPORT_NEXT_CODE,exportRequestCodes.nextUnused)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -325,7 +344,8 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == PICK_EXPORT) {
+        if (ExportRequestCodes.isExportCode(requestCode)) {
+            if (!exportRequestCodes.consume(requestCode)) return
             val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
             if (!accepted) return
             pickerOpen = false
@@ -1588,10 +1608,18 @@ class MainActivity : Activity() {
             render()
             return
         }
+        val requestCode = exportRequestCodes.allocate()
+        if (requestCode == null) {
+            exportSession.clear()
+            exportNotice = R.string.export_interrupted
+            render()
+            return
+        }
         pickerOpen = true
         try {
-            startActivityForResult(request, PICK_EXPORT)
+            startActivityForResult(request, requestCode)
         } catch (_: RuntimeException) {
+            exportRequestCodes.clear()
             exportSession.clear()
             pickerOpen = false
             exportNotice = R.string.export_failed
@@ -1617,7 +1645,12 @@ class MainActivity : Activity() {
             task = worker.submit {
                 val completed = try {
                     val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
-                    if (pending.authority == null && pending.sourceId == null)
+                    if (pending.mergeSources != null) {
+                        val root = requireNotNull(pending.mergeRoot)
+                        if (!isGrantedTree(root)) throw SecurityException("Merge source grant revoked")
+                        exporter.exportMergedCreated(pending.receipt,target,pending.mergeSources,
+                            pending.mime,cancellation,{ isGrantedTree(root) },observer)
+                    } else if (pending.authority == null && pending.sourceId == null)
                         exporter.exportPrivateCreated(pending.receipt,target,pending.mime,cancellation,observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
                         requireNotNull(pending.sourceId),pending.mime,cancellation,observer)
@@ -2137,6 +2170,10 @@ class MainActivity : Activity() {
             text = getString(R.string.split_set_action)
             isEnabled = false
         }
+        val mergeSet = Button(this).apply {
+            text = getString(R.string.split_merge_save)
+            isEnabled = false
+        }
         val clearAssignments = Button(this).apply {
             text = getString(R.string.split_set_clear)
             isEnabled = false
@@ -2153,7 +2190,9 @@ class MainActivity : Activity() {
                 assignments.mapIndexedNotNull { i,row ->
                     row?.let { getString(R.string.split_set_mapping,i+1,namesById.getValue(it.documentId)) }
                 }).joinToString("\n")
-            verifySet.isEnabled = SplitManifestImport.setEligible(manifestEntry,selectedRows,snapshot,manifest)
+            val complete = SplitManifestImport.setEligible(manifestEntry,selectedRows,snapshot,manifest)
+            verifySet.isEnabled = complete
+            mergeSet.isEnabled = complete
             clearAssignments.isEnabled = selectedRows.isNotEmpty()
         }
         val content = LinearLayout(this).apply {
@@ -2175,6 +2214,11 @@ class MainActivity : Activity() {
             addView(mapping)
             addView(clearAssignments)
             addView(verifySet)
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.split_merge_notice)
+                isSaveEnabled = false
+            })
+            addView(mergeSet)
             addView(TextView(this@MainActivity).apply {
                 text = SplitMerge.encode(manifest)
                 typeface = Typeface.MONOSPACE
@@ -2239,7 +2283,75 @@ class MainActivity : Activity() {
             preview(manifestEntry,snapshot,PreviewMode.SPLIT_SET_CHECK,
                 setCheck=ImportedSetCheck(manifest,selectedRows))
         }
+        mergeSet.setOnClickListener {
+            if (!dialog.isShowing || propertiesDialog !== dialog || trail !== selectedTrail ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            val selectedRows = assignments.filterNotNull()
+            if (!SplitManifestImport.setEligible(manifestEntry,selectedRows,snapshot,manifest)) return@setOnClickListener
+            dialog.dismiss()
+            prepareImportedMerge(manifestEntry,selectedRows,snapshot,tab,manifest)
+        }
         dialog.show()
+    }
+
+    private fun prepareImportedMerge(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                                     snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>,
+                                     manifest: SplitMerge.Manifest) {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !SplitManifestImport.setEligible(manifestEntry,entries,snapshot,manifest)) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        val ordered = entries.toList()
+        val mime = "application/octet-stream"
+        val name = "merged-"+manifest.sha256+".bin"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val reader = SafSplitManifestReader(applicationContext)
+                    val sources = reader.mergeSources(selected,manifestEntry,ordered)
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = reader.stageImportedSet(selected,selectedTrail.currentId,manifestEntry,
+                        ordered,snapshot,cancellation,manifest,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    if (stager.checkpoint(receipt.operationId)?.mergeSourcesSha256 != sources.commitment)
+                        throw java.io.IOException("Merge source binding mismatch")
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
+                    PendingExport(receipt,null,null,mime,sources,selected) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !isGrantedTree(selected)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun showImportedSetResult(matches: Boolean, count: Int, bytes: Long) {
@@ -3155,6 +3267,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        exportRequestCodes.clear()
         exportSession.clear()
         cancelQuery()
         folderShortcuts.clear()
@@ -3734,6 +3847,6 @@ class MainActivity : Activity() {
 
     companion object {
         private const val PICK_TREE = 101
-        private const val PICK_EXPORT = 102
+        private const val EXPORT_NEXT_CODE = "filerion.export.next_code"
     }
 }

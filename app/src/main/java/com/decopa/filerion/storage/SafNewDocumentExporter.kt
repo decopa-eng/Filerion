@@ -92,8 +92,9 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
 
     fun exportMergedCreated(receipt: PrivateStageReceipt, result: Intent, sources: MergeSourceExclusion,
                             mime: String, cancellation: CancellationSignal,
-                            progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
-        exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress,mergeSources=sources)
+                            sourceGranted: () -> Boolean, progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
+        exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress,
+            cancelled={ !sourceGranted() },mergeSources=sources)
 
     private fun exportCreatedInternal(receipt: PrivateStageReceipt, result: Intent,
                       sourceAuthority: String?, sourceId: String?, mime: String,

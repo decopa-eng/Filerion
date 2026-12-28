@@ -47,6 +47,37 @@ internal class MergeSourceExclusion(fingerprints: List<String>) {
     }
 }
 
+/** Reserve a distinct Android request code for each export launch, including
+ * failed launches. Save only the next unused integer on recreation; never
+ * restore pending authority. Exhaustion fails closed rather than reusing codes. */
+internal class ExportRequestCodes(next: Int = FIRST) {
+    private var nextCode = next.takeIf { it in FIRST..LAST+1 } ?: LAST+1
+    private var pending: Int? = null
+    val nextUnused: Int get() = nextCode
+
+    fun allocate(): Int? {
+        if (pending != null || nextCode > LAST) return null
+        val code = nextCode
+        nextCode++
+        pending = code
+        return code
+    }
+
+    fun consume(code: Int): Boolean {
+        if (pending != code) return false
+        pending = null
+        return true
+    }
+
+    fun clear() { pending = null }
+
+    companion object {
+        const val FIRST = 102
+        const val LAST = 65535
+        fun isExportCode(code: Int): Boolean = code in FIRST..LAST
+    }
+}
+
 /** Main-thread, activity-instance-only, single-consumption picker handoff. */
 internal class ExportPickerSession<T : Any, R : Any> {
     private var pending: T? = null

@@ -2489,6 +2489,21 @@
       "host_run": 52372332553,
       "host_evidence": "docs/quality/SPLIT-ORDERED-MERGE-BUILD-52372332553.json",
       "method_index": "docs/quality/JUNIT-METHODS-52372332553.json"
+    },
+    {
+      "key": "split_merge_source_binding_exact",
+      "name": "NewDocumentExportTest",
+      "blob_sha": "3a258222212a0561ecf654122f2fc9e5adffadf3",
+      "methods": [
+        "mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding"
+      ],
+      "covered": "Durable v4 source-set commitment, rejects all known exact aliases and missing/wrong binding, generic recovery/publication bypass and unbound transitions; reordered equivalent source set, maximum canonical record and malformed record rejection.",
+      "gap": "Actual provider identity/hidden aliases, picker lifecycle, source grant revocation, physical low space, durability and device acceptance remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt",
+      "app_source": "d48211ff4d7533a063a7c70274f778d888163055",
+      "host_run": 52373609159,
+      "host_evidence": "docs/quality/SPLIT-MERGE-SOURCE-BINDING-BUILD-52373609159.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52373609159.json"
     }
   ],
   "rows": [
@@ -12559,14 +12574,15 @@
         "split_manifest_export_import_exact",
         "split_import_part_check_exact",
         "split_import_set_check_exact",
-        "split_private_merge_journal_exact"
+        "split_private_merge_journal_exact",
+        "split_merge_source_binding_exact"
       ],
       "device_scenarios": [
         "D3",
         "D4"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact split, manifest, ordered set and journal merge host evidence; source-set binding CI and external merge UI, actual provider/picker, restart and physical acceptance remain.",
+      "next_action": "Reuse exact split, manifest, ordered set, journal merge and bound publication host evidence; merge UI and request code CI, actual provider/picker, restart and physical acceptance remain.",
       "host_method_refs": [
         {
           "group": "split_plan_exact",
@@ -12648,6 +12664,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/picker, physical low space, power loss, multi-source identity exclusion and external publication remain unqualified."
+        },
+        {
+          "group": "split_merge_source_binding_exact",
+          "methods": [
+            "mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider identity/hidden aliases, picker lifecycle, source grant revocation, physical low space, durability and device acceptance remain unqualified."
         }
       ]
     },
@@ -16907,6 +16934,25 @@
       ],
       "note": "768/768 exact ordered set and journal merge linked to existing TST-339 only; bound publication candidate integrated with stricter journal guard, 769 exact CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52372332553.json",
+      "rows_with_method_subsets": 220,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "d48211ff4d7533a063a7c70274f778d888163055",
+      "previous_counts": {
+        "direct_partial_host": 215,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 147,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "split_merge_source_binding_exact"
+      ],
+      "note": "769/769 exact bound publication linked to existing TST-339 only; merge UI/request-code candidate integrated as changed source, 770 exact CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52373609159.json",
       "rows_with_method_subsets": 220,
       "remaining_provisional_links": 0
     }

@@ -85,17 +85,25 @@ internal class SafSplitManifestReader(context: Context) {
         })
     }
 
-    /** Internal-only merge adapter with durable source-set commitment. */
+    /** Re-observe the selected manifest before the journal-owned merge.
+     * Exact reviewed claim and per-part scoped reads, not a stable snapshot. */
     fun stageImportedSet(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
                          entries: List<DirectoryEntry>, snapshot: DirectoryResult.Entries,
                          cancellation: CancellationSignal, manifest: SplitMerge.Manifest,
-                         stager: PrivateCopyStager, id: UUID): PrivateStageReceipt =
-        SplitManifestImport.stageSetObserved(manifestEntry,entries,snapshot,manifest,stager,id,
-            mergeSources(tree,manifestEntry,entries),{ entry, consume ->
+                         stager: PrivateCopyStager, id: UUID): PrivateStageReceipt {
+        val ordered = entries.toList()
+        if (!SplitManifestImport.setEligible(manifestEntry,ordered,snapshot,manifest))
+            throw IOException("Incomplete merge mapping")
+        val observed = readImported(tree,parentId,manifestEntry,snapshot,cancellation)
+        if (SplitMerge.encode(observed) != SplitMerge.encode(manifest))
+            throw IOException("Reviewed manifest changed")
+        return SplitManifestImport.stageSetObserved(manifestEntry,ordered,snapshot,manifest,stager,id,
+            mergeSources(tree,manifestEntry,ordered),{ entry, consume ->
             scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
                 consume(size,open,stopped)
             }
         },{ cancellation.isCanceled })
+    }
 
     fun readImported(tree: Uri, parentId: String?, entry: DirectoryEntry,
                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SplitMerge.Manifest =
