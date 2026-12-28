@@ -142,16 +142,88 @@ def check_backup_policy(project):
         "device_transfer_excluded_domains":sorted(BACKUP_DOMAINS),"cross_platform_opt_in":False,
         "device_restore":"not_run"}),flush=True)
 
-def check_packaged_backup(sdk,apk):
+# Keep the allowed debug surface explicit. Changes require review of the
+# packaged identity, permissions and exported component policy together.
+ACTIVITY_PREFIX = "com.decopa.filerion."
+ACTIVITIES = {ACTIVITY_PREFIX+name: name == "MainActivity" for name in (
+    "MainActivity","VaultInspectionActivity","DocumentComparisonActivity",
+    "ConnectActivity","PeerPairingActivity","PeerTransferActivity")}
+
+def packaged_identity(badging, package, expected_permissions):
+    lines = badging.splitlines()
+    def unique(prefix):
+        values = [line for line in lines if line.startswith(prefix)]
+        if len(values) != 1:
+            raise ValueError("Missing or ambiguous APK identity field: "+prefix)
+        return values[0]
+    header = unique("package: ")
+    fields = re.findall(r"(?:^| )([A-Za-z][A-Za-z0-9]*)='([^']*)'",header)
+    identity = dict(fields)
+    if len(fields) != len(identity) or any(identity.get(k) != v for k,v in {
+            "name":package,"versionCode":"1","versionName":"0.1.0-dev"}.items()):
+        raise ValueError("Unexpected APK package or version")
+    if (unique("sdkVersion:") != "sdkVersion:'29'" or
+            unique("targetSdkVersion:") != "targetSdkVersion:'37'" or
+            unique("application-debuggable") != "application-debuggable"):
+        raise ValueError("Unexpected APK SDK or debug identity")
+    launch = unique("launchable-activity: ")
+    if re.findall(r"(?:^| )name='([^']*)'",launch) != [ACTIVITY_PREFIX+"MainActivity"]:
+        raise ValueError("Unexpected APK launcher")
+    permissions = []
+    for line in lines:
+        if line.startswith("uses-permission"):
+            match = re.fullmatch(r"uses-permission: name='([^']+)'",line)
+            if match is None:
+                raise ValueError("Unexpected packaged permission declaration")
+            permissions.append(match.group(1))
+    if sorted(permissions) != sorted(expected_permissions):
+        raise ValueError("Unexpected APK permissions")
+    return {"package":package,"version_code":1,"version_name":"0.1.0-dev",
+            "min_sdk":29,"target_sdk":37,"debuggable":True,
+            "launcher":ACTIVITY_PREFIX+"MainActivity","permissions":sorted(permissions)}
+
+def check_packaged_manifest(sdk,apk,badging,package,expected_permissions):
+    identity = packaged_identity(badging,package,expected_permissions)
     xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",
         str(apk),"AndroidManifest.xml"],text=True,timeout=30)
-    if not re.search(r'android:allowBackup(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
+    observed = {}
+    # AAPT xmltree emits element attributes before child elements.
+    # Check application flags on that element, not a nested component.
+    elements = re.split(r"(?m)^[ \t]*E: ",xmltree)
+    applications = [element for element in elements[1:]
+                    if element.splitlines()[0].split(" ",1)[0] == "application"]
+    if len(applications) != 1:
+        raise ValueError("Missing or ambiguous application element")
+    application = applications[0]
+    if not re.search(r'(?m)^[ \t]*A: android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',application):
+        raise ValueError("Packaged cleartext traffic is not disabled")
+    for element in elements[1:]:
+        tag = element.splitlines()[0].split(" ",1)[0]
+        if tag in ("activity-alias","service","receiver","provider","instrumentation"):
+            raise ValueError("Unexpected packaged component: "+tag)
+        if tag != "activity":
+            continue
+        names = re.findall(r'(?m)^[ \t]*A: android:name(?:\([^)]*\))?="([^"]+)"',element)
+        flags = re.findall(r'(?m)^[ \t]*A: android:exported(?:\([^)]*\))?=\(type 0x12\)(0x[0-9a-fA-F]+)\b',element)
+        if len(names) != 1 or len(flags) != 1 or names[0] in observed:
+            raise ValueError("Missing or ambiguous activity identity")
+        value = int(flags[0],16)
+        if value not in (0,1,0xffffffff):
+            raise ValueError("Unexpected activity export boolean")
+        observed[names[0]] = value != 0
+    if observed != ACTIVITIES:
+        raise ValueError("Unexpected packaged activity surface")
+    if not re.search(r'(?m)^[ \t]*A: android:allowBackup(?:\([^)]*\))?=\(type 0x12\)0x0\b',application):
         raise ValueError("Packaged allowBackup is not false")
     for name in ("fullBackupContent","dataExtractionRules"):
-        if not re.search(r'android:'+name+r'(?:\([^)]*\))?=@0x[0-9a-fA-F]+\b',xmltree):
+        if not re.search(r'(?m)^[ \t]*A: android:'+name+r'(?:\([^)]*\))?=@0x[0-9a-fA-F]+\b',application):
             raise ValueError("Packaged backup rules missing: "+name)
     if re.search(r'android:backupAgent(?:\([^)]*\))?=',xmltree):
         raise ValueError("Unexpected packaged backup agent")
+    print("FOUNDATION_PACKAGE_IDENTITY "+json.dumps({
+        "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+        **identity,"activities":observed,"cleartext_traffic":False,
+        "device_runtime":"not_run","release":"not_run"}),flush=True)
     print("FOUNDATION_BACKUP_MANIFEST "+json.dumps({"allow_backup":False,
         "rule_references_present":True,"device_restore":"not_run"}),flush=True)
 
@@ -271,9 +343,7 @@ def main():
         if len(apks)!=1: raise ValueError("Expected one debug APK")
         apk=apks[0]
         badging=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","badging",str(apk)],text=True,timeout=30)
-        if "package: name='com.decopa.filerion'" not in badging or "sdkVersion:'29'" not in badging or any(line.startswith("uses-permission") for line in badging.splitlines()):
-            raise ValueError("Unexpected APK identity or permissions")
-        check_packaged_backup(sdk,apk)
+        check_packaged_manifest(sdk,apk,badging,"com.decopa.filerion",[])
         standard_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("FOUNDATION_RESULT "+json.dumps({"commit":os.environ["GITHUB_SHA"],"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"unit_tests":totals,"permissions":0,"debug_signature_verified":True,"signer_certificate_sha256":standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
@@ -303,19 +373,7 @@ def main():
         if len(candidate)!=1: raise ValueError("Expected one Connect candidate")
         apk=candidate[0]
         badging=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","badging",str(apk)],text=True,timeout=30)
-        permissions=[line for line in badging.splitlines() if line.startswith("uses-permission")]
-        if ("package: name='com.decopa.filerion.connecttest'" not in badging or
-                len(permissions)!=len(candidate_permissions) or
-                not all(any(f"name='{name}'" in line for line in permissions) for name in candidate_permissions)):
-            raise ValueError("Unexpected Connect candidate identity or permissions")
-        xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],text=True,timeout=30)
-        if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
-            raise ValueError("Connect candidate cleartext setting")
-        blocks=re.split(r'(?m)^\s*E: activity\b[^\n]*\n',xmltree)[1:]
-        connect=[part for part in blocks if '="com.decopa.filerion.ConnectActivity"' in part]
-        if len(connect)!=1 or not re.search(r'android:exported(?:\([^)]*\))?=\(type 0x12\)0x0\b',connect[0]):
-            raise ValueError("Connect candidate activity export setting")
-        check_packaged_backup(sdk,apk)
+        check_packaged_manifest(sdk,apk,badging,"com.decopa.filerion.connecttest",candidate_permissions)
         connect_signer = verified_debug_signer(sdk,apk,env)
         if license_fingerprint(sdk)!=before: raise ValueError("SDK license state changed")
         print("CONNECT_UI_CANDIDATE "+json.dumps({"commit":os.environ["GITHUB_SHA"],"package":"com.decopa.filerion.connecttest","permissions":candidate_permissions,"apk_sha256":hashlib.sha256(apk.read_bytes()).hexdigest(),"apk_bytes":apk.stat().st_size,"lint":"passed","debug_signature_verified":True,"signer_certificate_sha256":connect_signer,"same_signer_as_standard":connect_signer == standard_signer,"device_runtime":"not_run","release":"not_run","dependency_adoption":False}),flush=True)
