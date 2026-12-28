@@ -425,6 +425,13 @@
     <string name="automation_incomplete">Folder listing is incomplete. No rule result.</string>
     <string name="automation_invalid">Folder metadata is ambiguous or exceeds the supported bound.</string>
     <string name="automation_quota">Review exceeds 32 files or 128 MiB. No partial result was produced.</string>
+    <string name="recent_previews">Recent previews (session)</string>
+    <string name="recent_enable">Enable session history</string>
+    <string name="recent_disable">Disable and clear</string>
+    <string name="recent_clear">Clear history</string>
+    <string name="recent_disabled">History is off by default. Enable to remember up to 16 successful local read-only previews in this foreground session. Nothing is saved to disk; leaving the app disables and clears history.</string>
+    <string name="recent_notice">Only entries from this exact folder context and complete current listing. No stored content or automatic open; history clears on leaving the app. Other folders, revoked scopes and changed entries are not shown.</string>
+    <string name="recent_empty">No matching recent previews in the complete current folder listing. History is enabled for this foreground session only.</string>
     <string name="folder_shortcuts_title">Foreground shortcuts</string>
     <string name="folder_shortcuts_notice">Save a folder in this tab for quick return while the app stays in the foreground. Up to 16 shortcuts and 16 folder levels; reopening rechecks each parent. Incomplete or changed folders are not reopened. Shortcuts are cleared when the app leaves the foreground. No stored grant or file change.</string>
     <string name="folder_shortcut_add">Save current folder</string>

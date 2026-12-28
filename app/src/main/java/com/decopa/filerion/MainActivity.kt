@@ -34,6 +34,7 @@ import com.decopa.filerion.core.admitListingDelivery
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.FolderShortcuts
+import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
@@ -144,6 +145,7 @@ class MainActivity : Activity() {
         ArrayBlockingQueue<Runnable>(1))
     private val tabs = ExplorerTabs<Uri>()
     private val folderShortcuts = FolderShortcuts()
+    private val recentPreviews = RecentPreviews()
     private val selection = ExplorerSelection()
     private val panes = ExplorerPanes()
     private var passiveResult: PaneObservation<Uri>? = null
@@ -233,6 +235,7 @@ class MainActivity : Activity() {
     override fun onPause() {
         active = false
         folderShortcuts.clear()
+        recentPreviews.endSession()
         if (recoveryLoading) exportNotice = R.string.recovery_failed
         else if (exportLoading) exportNotice = R.string.export_interrupted
         cancelQuery()
@@ -242,7 +245,7 @@ class MainActivity : Activity() {
     }
 
     private fun clearDeniedListing() {
-        tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
+        tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
         selection.end()
         passiveResult = null
         result = null
@@ -338,7 +341,7 @@ class MainActivity : Activity() {
         when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, data?.data,
             readGranted, ::isGrantedTree)) {
             is FolderSelection.Selected -> {
-                if (!createTab) tabs.active?.let { folderShortcuts.clearTab(it.id) }
+                if (!createTab) tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id) }
                 val changed = if (createTab) tabs.open(selection.root) else tabs.replaceRoot(selection.root)
                 message = null
                 folderPickerNotice = if (changed) null else R.string.tab_limit
@@ -377,7 +380,7 @@ class MainActivity : Activity() {
                             tree == selected && trail === selectedTrail) {
                             val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
                             if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
-                                tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
+                                tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
                             result = delivered
                             render()
                         }
@@ -394,7 +397,7 @@ class MainActivity : Activity() {
                     task = null
                     val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
                     if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
-                        tabs.active?.let { folderShortcuts.clearTab(it.id); tabs.clearDeniedFilters(it) }
+                        tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
                     result = delivered
                     passiveResult = other?.takeIf { read ->
                         panePair()?.other(tabId) == read.tab.id &&
@@ -403,6 +406,7 @@ class MainActivity : Activity() {
                         val admitted = admitListingDelivery(read.listing,isGrantedTree(read.tab.root))
                         if (admitted == DirectoryResult.Failure(ListingFailure.DENIED)) {
                             folderShortcuts.clearTab(read.tab.id)
+                            recentPreviews.clearTab(read.tab.id)
                             tabs.clearDeniedFilters(read.tab)?.let { PaneObservation(it,admitted) }
                         } else read
                     }
@@ -433,6 +437,59 @@ class MainActivity : Activity() {
         if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot)) return
         dialog.dismiss()
         action()
+    }
+
+    private fun showRecentPreviews(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val rows = recentPreviews.visible(tab.id,tab.trail,snapshot)
+        propertiesDialog?.dismiss()
+        lateinit var listDialog: AlertDialog
+        val builder = AlertDialog.Builder(this).setTitle(R.string.recent_previews)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(if (recentPreviews.enabled) R.string.recent_disable else R.string.recent_enable,null)
+        if (recentPreviews.enabled) builder.setNeutralButton(R.string.recent_clear,null)
+        if (rows.isEmpty()) builder.setMessage(getString(if (recentPreviews.enabled)
+            R.string.recent_empty else R.string.recent_disabled))
+        else {
+            val content = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12),dp(8),dp(12),dp(8))
+                addView(TextView(this@MainActivity).apply { text = getString(R.string.recent_notice) })
+                addView(ListView(this@MainActivity).apply {
+                    adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,
+                        rows.map { DisplayLabel.safe(it.displayName).take(240) })
+                    isSaveEnabled = false
+                    setOnItemClickListener { _,_,index,_ ->
+                        val row = rows.getOrNull(index) ?: return@setOnItemClickListener
+                        val current = propertiesDialog ?: return@setOnItemClickListener
+                        // The listener must belong to this exact view's dialog.
+                        if (!current.isShowing || listDialog !== current) return@setOnItemClickListener
+                        consumeScopedDialog(current,tab,snapshot) {
+                            if (recentPreviews.visible(tab.id,tab.trail,snapshot).any { it === row })
+                                showProperties(row,snapshot)
+                        }
+                    }
+                },LinearLayout.LayoutParams(-1,dp(240)))
+            }
+            builder.setView(content)
+        }
+        val dialog = builder.create()
+        listDialog = dialog
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                recentPreviews.setRecording(!recentPreviews.enabled)
+                showRecentPreviews(tab,snapshot)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                recentPreviews.clear()
+                showRecentPreviews(tab,snapshot)
+            }
+        }
     }
 
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
@@ -1703,6 +1760,11 @@ class MainActivity : Activity() {
                         return@runOnUiThread
                     }
                     message = if (preview == null) failure else null
+                    // Only successful local read-only views, never draft, external handoff
+                    // or checksum operation. Do not retain content or record failed views.
+                    if (preview != null && mode in setOf(PreviewMode.TEXT,PreviewMode.HEX,
+                            PreviewMode.IMAGE,PreviewMode.ZIP,PreviewMode.APK,PreviewMode.SQLITE,PreviewMode.GIT_HEAD))
+                        recentPreviews.record(tabId,selectedTrail,entry,snapshot)
                     render()
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
@@ -2673,7 +2735,7 @@ class MainActivity : Activity() {
     private fun closeTree() {
         if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
-        tabs.active?.id?.let { folderShortcuts.clearTab(it); tabs.close(it) }
+        tabs.active?.id?.let { folderShortcuts.clearTab(it); recentPreviews.clearTab(it); tabs.close(it) }
         result = null
         message = null
         folderPickerNotice = null
@@ -2744,6 +2806,7 @@ class MainActivity : Activity() {
         exportSession.clear()
         cancelQuery()
         folderShortcuts.clear()
+        recentPreviews.endSession()
         tabs.clear()
         result = null
         worker.shutdownNow()
@@ -2885,6 +2948,11 @@ class MainActivity : Activity() {
             }
         }
         val listing = result
+        val recentTab = tabs.active
+        if (recentTab != null && listing is DirectoryResult.Entries) {
+            column.addView(button(R.string.recent_previews,active && !loading && !pickerOpen &&
+                !exportSession.busy) { showRecentPreviews(recentTab,listing) })
+        }
         val status = when {
             recoveryLoading -> getString(R.string.recovery_loading)
             exportLoading -> getString(R.string.export_loading)

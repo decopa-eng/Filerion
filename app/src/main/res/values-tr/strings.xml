@@ -425,6 +425,13 @@
     <string name="automation_incomplete">Klasör listesi eksik. Kural sonucu oluşturulmadı.</string>
     <string name="automation_invalid">Klasör üst verileri belirsiz veya desteklenen sınırı aşıyor.</string>
     <string name="automation_quota">İnceleme 32 dosyayı veya 128 MiB sınırını aşıyor. Kısmi sonuç oluşturulmadı.</string>
+    <string name="recent_previews">Son önizlemeler (oturum)</string>
+    <string name="recent_enable">Oturum geçmişini aç</string>
+    <string name="recent_disable">Kapat ve temizle</string>
+    <string name="recent_clear">Geçmişi temizle</string>
+    <string name="recent_disabled">Geçmiş varsayılan olarak kapalıdır. Bu ön plan oturumunda en fazla 16 başarılı yerel salt okunur önizlemeyi hatırlamak için açın. Diske kaydedilmez; uygulamadan ayrılınca kapanır ve temizlenir.</string>
+    <string name="recent_notice">Yalnızca bu klasör bağlamı ve eksiksiz güncel listedeki öğeler. İçerik saklanmaz veya otomatik açılmaz; uygulamadan ayrılınca geçmiş temizlenir. Diğer klasörler, erişimi kaldırılan kapsamlar ve değişen öğeler gösterilmez.</string>
+    <string name="recent_empty">Eksiksiz güncel klasör listesinde eşleşen son önizleme yok. Geçmiş yalnızca bu ön plan oturumu için açık.</string>
     <string name="folder_shortcuts_title">Oturum kısayolları</string>
     <string name="folder_shortcuts_notice">Uygulama ön plandayken bu sekmedeki klasörlere hızlı dönmek için kısayol kaydedin. En fazla 16 kısayol ve 16 klasör düzeyi; yeniden açarken her üst klasör denetlenir. Eksik veya değişmiş klasörler açılmaz. Uygulama arka plana geçince kısayollar temizlenir. Erişim izni saklanmaz, dosyalar değişmez.</string>
     <string name="folder_shortcut_add">Geçerli klasörü kaydet</string>
