@@ -736,3 +736,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified split plan (761 host tests)](quality/SPLIT-PLAN-BUILD-52364263289.json)
 - [Observed method identities and outcomes (761)](quality/JUNIT-METHODS-52364263289.json)
+
+- [Verified selected-part capture (762 host tests)](quality/SPLIT-SELECTED-PART-BUILD-52365339871.json)
+- [Observed method identities and outcomes (762)](quality/JUNIT-METHODS-52365339871.json)

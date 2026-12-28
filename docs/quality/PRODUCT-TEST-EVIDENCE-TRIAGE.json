@@ -2398,6 +2398,21 @@
       "host_run": 52364263289,
       "host_evidence": "docs/quality/SPLIT-PLAN-BUILD-52364263289.json",
       "method_index": "docs/quality/JUNIT-METHODS-52364263289.json"
+    },
+    {
+      "key": "split_selected_capture_exact",
+      "name": "SplitMergeTest",
+      "blob_sha": "a8b344d4a9f141d4b49a10f14b446ae0f6359b16",
+      "methods": [
+        "capturesOnlySelectedPartAfterWholeManifestAgreementAndClearsFailures"
+      ],
+      "covered": "One selected part captured only after all source part digests and whole digest match; nonselected corruption, wrong scope/length, invalid index, cancellation, close failure, short/excess read rejected and destination cleared.",
+      "gap": "Pure capture host method plus compile/lint only; actual provider, picker, expected-evidence checkpoint refinement, quota/restart, multi-part and merge publication not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SplitMergeTest.kt",
+      "app_source": "51a02b03e3a2c2f8605ee19c79d4ec9d1bcd7f01",
+      "host_run": 52365339871,
+      "host_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52365339871.json"
     }
   ],
   "rows": [
@@ -12462,14 +12477,15 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "split_plan_exact"
+        "split_plan_exact",
+        "split_selected_capture_exact"
       ],
       "device_scenarios": [
         "D3",
         "D4"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact synthetic integrity and read-only plan assertions only; selected-part journal/export and actual provider, restart, low capacity, target conflict and multi-part acceptance remain.",
+      "next_action": "Reuse exact synthetic split/merge, plan and selected capture assertions. Verify approved checkpoint refinement, actual provider/picker, quota/restart, multi-part and merge publication separately.",
       "host_method_refs": [
         {
           "group": "split_plan_exact",
@@ -12484,6 +12500,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual Android provider, selected-part staging/export, quota/low-space or restart, multi-part transaction/publication and target conflict qualification."
+        },
+        {
+          "group": "split_selected_capture_exact",
+          "methods": [
+            "capturesOnlySelectedPartAfterWholeManifestAgreementAndClearsFailures"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure capture host method plus compile/lint only; actual provider, picker, expected-evidence checkpoint refinement, quota/restart, multi-part and merge publication not qualified."
         }
       ]
     },
@@ -16647,6 +16674,25 @@
       ],
       "note": "761/761 exact integrated read-only split plan; TST-339 partial synthetic evidence only; no product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52364263289.json",
+      "rows_with_method_subsets": 220,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "51a02b03e3a2c2f8605ee19c79d4ec9d1bcd7f01",
+      "previous_counts": {
+        "direct_partial_host": 215,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 147,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "split_selected_capture_exact"
+      ],
+      "note": "762/762 exact selected part capture linked to existing TST-339 only; actual provider/picker not_run, later expected-evidence checkpoint source awaits CI.",
+      "method_index": "docs/quality/JUNIT-METHODS-52365339871.json",
       "rows_with_method_subsets": 220,
       "remaining_provisional_links": 0
     }

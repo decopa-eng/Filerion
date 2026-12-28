@@ -401,6 +401,7 @@
     ],
     "scope": "Exact 761 suite, synthetic integrity and read-only plan only",
     "evidence": "docs/quality/SPLIT-PLAN-BUILD-52364263289.json",
-    "remaining": "No actual Android provider, selected-part staging/export, quota/low-space or restart, multi-part transaction/publication and target conflict qualification."
+    "remaining": "Pure capture host method plus compile/lint only; actual provider, picker, expected-evidence checkpoint refinement, quota/restart, multi-part and merge publication not qualified.",
+    "follow_up_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json"
   }
 }

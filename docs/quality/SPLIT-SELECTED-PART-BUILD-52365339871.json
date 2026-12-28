@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "commit": "51a02b03e3a2c2f8605ee19c79d4ec9d1bcd7f01",
+  "run_id": 52365339871,
+  "job_id": 161968041321,
+  "conclusion": "success",
+  "planning_run": 52365339878,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 762,
+    "reports": 98,
+    "tests": 762,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "51a02b03e3a2c2f8605ee19c79d4ec9d1bcd7f01",
+    "apk_sha256": "3d7453a9285de6855831badcd217ff129508e6878f0588862c54c577c8e963cf",
+    "apk_bytes": 4512293,
+    "unit_tests": {
+      "tests": 762,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "51a02b03e3a2c2f8605ee19c79d4ec9d1bcd7f01",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "fc739809015913261f0f0037c3065e19aa80b2fe5b1b381b2f394069697a703d",
+    "apk_bytes": 4512413,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52365339871.json",
+  "method_count": 762,
+  "method_chunks": 31,
+  "scope": "Exact selected part capture and UI/staging integration source; pure host capture verifies all digests, length, close, cancellation, buffer clearing; compile/lint/static checks. No Android picker/provider execution or later expected-evidence checkpoint refinement."
+}
