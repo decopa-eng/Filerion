@@ -296,4 +296,8 @@
     <string name="compare_stopping">Durdurma istendi. Sağlayıcı işleminin sonuçlanması bekleniyor…</string>
     <string name="compare_stopped">Karşılaştırma durduruldu.</string>
     <string name="compare_failed">Karşılaştırma yapılamadı. Okuma iznini, dosya boyutunu ve sağlayıcı erişimini kontrol edin.</string>
+    <string name="hex_preview_title">HEX inceleyici</string>
+    <string name="hex_preview_notice">Salt okunur gözlem: %1$d bayt. Sabit sürüm doğrulaması değildir.</string>
+    <string name="hex_preview_truncated">Yalnızca ilk %1$d bayt. Devamında veri var. Salt okunur, sabit sürüm doğrulaması değildir.</string>
+    <string name="hex_preview_unavailable">HEX önizlemesi kullanılamıyor.</string>
 </resources>

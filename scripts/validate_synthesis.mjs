@@ -67,6 +67,15 @@ function validate(d){
    const candidate=d.thirdParty.components.find(x=>x.id==="DEP-012");
    ck(candidate?.adopted===false&&candidate.status==="research_candidate"&&va?.commit==="ca48c5992a25ca428c805658116f43541c84c18a"&&va.run_id===52246195213&&va.job_id===161566716267&&va.conclusion==="success"&&va.tests===3&&va.errors===0&&va.failures===0&&va.skipped===0&&va.android_compile==="passed"&&va.legacy_interop==="passed"&&va.android_runtime==="not_run"&&va.dependency_adoption===false&&va.license_clearance===false&&va.publisher_trust_verified===false&&vp?.run_id===52231489453&&vp.verified_binary_and_source_pairs===0&&vp.strict_signature_acceptance===false&&vp.full_closure===false&&vp.dependency_adoption===false,"Vault candidate boundary");
  }
+ const sync=W.get("WP-09"),se=d.syncEvidence,expert=W.get("WP-10");
+ if(["in_progress","accepted"].includes(sync.status))ck(sync.start_record==="docs/project/SYNC-EXECUTION.md","Sync start record");
+ if(sync.status==="accepted"){
+   ck(sync.acceptance_record==="docs/project/WP09-SOFTWARE-REVIEW.md"&&sync.accepted_commit==="65aadd91cd8ba2facaed38a9446f6a07a9ac600c"&&sync.evidence_record==="docs/quality/SYNC-BUILD-52262391889.json"&&sync.acceptance_scope==="bounded offline sync comparison, local checkpoint/index, PKCE and provider evidence contracts, explicit read-only document comparison; no live provider OAuth/token persistence, sync execution, deletion, restore, dependency adoption, device or release qualification","Sync acceptance record");
+   ck(se?.commit===sync.accepted_commit&&se.run_id===52262391889&&se.job_id===161619694718&&se.conclusion==="success"&&se.unit_tests?.tests===681&&se.unit_tests.failures===0&&se.unit_tests.errors===0&&se.unit_tests.skipped===0&&se.unit_test_reports===78&&se.permissions===0&&se.debug_signature_verified===true&&se.lint==="passed"&&se.device_runtime==="not_run"&&se.release==="not_run"&&se.dependency_adoption===false&&se.planning_run===52262391844&&se.planning_conclusion==="success","Sync evidence");
+   const candidate=se.connect_candidate;
+   ck(candidate?.commit===sync.accepted_commit&&candidate.package==="com.decopa.filerion.connecttest"&&same(candidate.permissions,["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"])&&candidate.lint==="passed"&&candidate.debug_signature_verified===true&&candidate.device_runtime==="not_run"&&candidate.release==="not_run"&&candidate.dependency_adoption===false,"Sync candidate boundary");
+ }
+ if(["in_progress","accepted"].includes(expert.status))ck(expert.start_record==="docs/project/EXPERT-EXECUTION.md","Expert start record");
  for(const [id,w] of W){
    ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
    if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
@@ -129,7 +138,12 @@ function negative(d){
  ["vault-missing-evidence","Vault acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-08").evidence_record}],
  ["vault-fabricated-device-pass","Vault evidence",x=>{x.vaultEvidence.device_runtime="passed"}],
  ["vault-candidate-adoption","Vault candidate boundary",x=>{x.thirdParty.components.find(y=>y.id==="DEP-012").adopted=true}],
- ["vault-fabricated-publisher-pass","Vault candidate boundary",x=>{x.vaultPublisher.strict_signature_acceptance=true}]
+ ["vault-fabricated-publisher-pass","Vault candidate boundary",x=>{x.vaultPublisher.strict_signature_acceptance=true}],
+ ["sync-missing-start","Sync start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-09").start_record}],
+ ["sync-missing-evidence","Sync acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-09").evidence_record}],
+ ["sync-fabricated-device-pass","Sync evidence",x=>{x.syncEvidence.device_runtime="passed"}],
+ ["sync-candidate-adoption","Sync candidate boundary",x=>{x.syncEvidence.connect_candidate.dependency_adoption=true}],
+ ["expert-missing-start","Expert start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-10").start_record}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -150,6 +164,7 @@ const files={
   "vaultEvidence": "docs/quality/VAULT-BUILD-52254709151.json",
   "vaultAdapter": "docs/quality/VAULT-SHARED-CORE-52246195213.json",
   "vaultPublisher": "docs/quality/VAULT-PUBLISHER-52231489453.json",
+  "syncEvidence": "docs/quality/SYNC-BUILD-52262391889.json",
   "thirdParty": "docs/project/third-party.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));

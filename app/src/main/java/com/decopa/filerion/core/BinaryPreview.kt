@@ -1,0 +1,65 @@
+package com.decopa.filerion.core
+
+import java.io.IOException
+import java.io.InputStream
+import java.io.InterruptedIOException
+
+internal data class HexPreview(val text: String, val bytes: Int, val truncated: Boolean)
+
+/** Explicit read-only prefix inspector. Never interprets file contents as
+ * commands or text encoding. No arbitrary seek, edit, or version guarantee. */
+internal object BinaryPreview {
+    const val MAX_BYTES = 1024
+    private const val HEX = "0123456789ABCDEF"
+
+    fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+        !entry.isDirectory && entry.mimeType != null && listing.entries.any { it === entry }
+
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): HexPreview {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted)
+                throw InterruptedIOException("Binary preview cancelled")
+        }
+        check()
+        val buffer = ByteArray(MAX_BYTES+1)
+        try {
+            var count = 0
+            open().use { input ->
+                while (count < buffer.size) {
+                    check()
+                    val remaining = buffer.size-count
+                    val n = input.read(buffer,count,remaining)
+                    check()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) throw IOException("Invalid stream progress")
+                    count += n
+                }
+            }
+            check()
+            val size = minOf(count,MAX_BYTES)
+            val text = buildString(((size+15)/16)*80) {
+                for (offset in 0 until size step 16) {
+                    if (offset != 0) append('\n')
+                    for (shift in 28 downTo 0 step 4) append(HEX[(offset ushr shift) and 15])
+                    append("  ")
+                    for (i in 0 until 16) {
+                        val index = offset+i
+                        if (index < size) {
+                            val byte = buffer[index].toInt() and 255
+                            append(HEX[byte ushr 4]).append(HEX[byte and 15])
+                        } else append("  ")
+                        append(' ')
+                    }
+                    append(" |")
+                    for (index in offset until minOf(offset+16,size)) {
+                        val byte = buffer[index].toInt() and 255
+                        append(if (byte in 32..126) byte.toChar() else '.')
+                    }
+                    append('|')
+                }
+            }
+            check()
+            return HexPreview(text,size,count>MAX_BYTES)
+        } finally { buffer.fill(0) }
+    }
+}

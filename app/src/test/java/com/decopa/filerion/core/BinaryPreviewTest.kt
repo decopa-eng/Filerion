@@ -1,0 +1,89 @@
+package com.decopa.filerion.core
+
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.io.InputStream
+import org.junit.Assert.*
+import org.junit.Test
+
+class BinaryPreviewTest {
+    private fun read(bytes: ByteArray) = BinaryPreview.read({ ByteArrayInputStream(bytes) })
+    private fun denied(action: () -> Unit) {
+        try { action(); fail("Unexpected preview") } catch (_: IOException) { }
+    }
+
+    @Test fun unsignedHexOffsetsAndAsciiAreExactAndSafe() {
+        val bytes = byteArrayOf(0,65,0x7f,0x80.toByte(),0xff.toByte(),10,32,126)
+        val preview = read(bytes)
+        assertEquals(8,preview.bytes)
+        assertFalse(preview.truncated)
+        assertTrue(preview.text.startsWith("00000000  00 41 7F 80 FF 0A 20 7E "))
+        assertTrue(preview.text.endsWith("|.A.... ~|"))
+        assertTrue(preview.text.all { it.code in 32..126 })
+        assertEquals(HexPreview("",0,false),read(byteArrayOf()))
+        val lines = read(ByteArray(17){it.toByte()}).text.lines()
+        assertEquals(2,lines.size)
+        assertTrue(lines[1].startsWith("00000010  10 "))
+    }
+
+    @Test fun boundedPrefixAndEligibilityNeverTrustDeclaredSize() {
+        val file = DirectoryEntry("id","x","application/octet-stream",Long.MAX_VALUE,null)
+        val snapshot = DirectoryResult.Entries(listOf(file),false)
+        assertTrue(BinaryPreview.eligible(file,snapshot))
+        assertFalse(BinaryPreview.eligible(file.copy(),snapshot))
+        for (mime in listOf(null,"vnd.android.document/directory")) {
+            val other=file.copy(mimeType=mime)
+            assertFalse(BinaryPreview.eligible(other,DirectoryResult.Entries(listOf(other),true)))
+        }
+        assertFalse(read(ByteArray(BinaryPreview.MAX_BYTES)).truncated)
+        var consumed=0
+        var closed=false
+        val preview=BinaryPreview.read({
+            object : InputStream() {
+                override fun read() = error("Bulk read expected")
+                override fun read(b: ByteArray,off: Int,len: Int): Int {
+                    b.fill(65,off,off+len); consumed+=len; return len
+                }
+                override fun close() { closed=true }
+            }
+        })
+        assertEquals(BinaryPreview.MAX_BYTES+1,consumed)
+        assertEquals(BinaryPreview.MAX_BYTES,preview.bytes)
+        assertEquals(64,preview.text.lines().size)
+        assertTrue(preview.truncated)
+        assertTrue(closed)
+    }
+
+    @Test fun cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult() {
+        denied { BinaryPreview.read({ error("Must not open") },{ true }) }
+        var stopped=false
+        var closed=false
+        denied {
+            BinaryPreview.read({
+                object : ByteArrayInputStream(byteArrayOf(1)) {
+                    override fun read(b: ByteArray,off: Int,len: Int): Int {
+                        stopped=true
+                        return super.read(b,off,len)
+                    }
+                    override fun close() { closed=true }
+                }
+            },{ stopped })
+        }
+        assertTrue(closed)
+        denied {
+            BinaryPreview.read({
+                object : InputStream() {
+                    override fun read() = 0
+                    override fun read(b: ByteArray,off: Int,len: Int) = 0
+                }
+            })
+        }
+        denied {
+            BinaryPreview.read({
+                object : ByteArrayInputStream(byteArrayOf(1)) {
+                    override fun close() { throw IOException("Synthetic close failure") }
+                }
+            })
+        }
+    }
+}

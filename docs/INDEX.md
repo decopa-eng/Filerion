@@ -614,3 +614,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Cloud read contract Foundation evidence](quality/SYNC-BUILD-52259823284.json)
 - [Document comparison Foundation evidence](quality/SYNC-BUILD-52260607355.json)
 - [Vault shared-core document comparison regression](quality/VAULT-SHARED-CORE-52260607452.json)
+- [WP-09 bounded software review](project/WP09-SOFTWARE-REVIEW.md)
+- [Sync checkpoint preview integration evidence](quality/SYNC-BUILD-52261616480.json)
+- [Final sync document comparison evidence](quality/SYNC-BUILD-52262391889.json)
+- [WP-10 Expert tools execution](project/EXPERT-EXECUTION.md)

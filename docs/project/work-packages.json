@@ -1,5 +1,5 @@
 {
-  "revision": 15,
+  "revision": 16,
   "packages": [
     {
       "id": "WP-00",
@@ -129,22 +129,27 @@
       "id": "WP-09",
       "title": "Cloud & Sync",
       "exit": "Provider semantics, OAuth, conflict/deletion protections and restore",
-      "status": "in_progress",
+      "status": "accepted",
       "depends_on": [
         "WP-07",
         "WP-08"
       ],
-      "start_record": "docs/project/SYNC-EXECUTION.md"
+      "start_record": "docs/project/SYNC-EXECUTION.md",
+      "accepted_commit": "65aadd91cd8ba2facaed38a9446f6a07a9ac600c",
+      "evidence_record": "docs/quality/SYNC-BUILD-52262391889.json",
+      "acceptance_record": "docs/project/WP09-SOFTWARE-REVIEW.md",
+      "acceptance_scope": "bounded offline sync comparison, local checkpoint/index, PKCE and provider evidence contracts, explicit read-only document comparison; no live provider OAuth/token persistence, sync execution, deletion, restore, dependency adoption, device or release qualification"
     },
     {
       "id": "WP-10",
       "title": "Expert tools",
       "exit": "APK/Git/HEX/SQLite/automation/root as approved and feasible",
-      "status": "pending",
+      "status": "in_progress",
       "depends_on": [
         "WP-05",
         "WP-08"
-      ]
+      ],
+      "start_record": "docs/project/EXPERT-EXECUTION.md"
     },
     {
       "id": "WP-11",

@@ -296,4 +296,8 @@
     <string name="compare_stopping">Stop requested. Waiting for the provider operation to return…</string>
     <string name="compare_stopped">Comparison stopped.</string>
     <string name="compare_failed">Comparison unavailable. Check read access, file size and provider availability.</string>
+    <string name="hex_preview_title">HEX inspector</string>
+    <string name="hex_preview_notice">Read-only observed prefix: %1$d bytes. Not a stable version check.</string>
+    <string name="hex_preview_truncated">First %1$d bytes only. More data follows. Read-only, not a stable version check.</string>
+    <string name="hex_preview_unavailable">HEX preview unavailable.</string>
 </resources>
