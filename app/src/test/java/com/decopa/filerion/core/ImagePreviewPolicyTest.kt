@@ -123,8 +123,35 @@ class ImagePreviewPolicyTest {
 
     @Test fun knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer() {
         val payload = byteArrayOf(1,2,3)
-        assertArrayEquals(payload,ImagePreviewPolicy.readObserved({ ByteArrayInputStream(payload) },3))
+        var exactBuffer: ByteArray? = null
+        val exact = ImagePreviewPolicy.readObserved({ object : ByteArrayInputStream(payload) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                exactBuffer = b
+                return super.read(b,off,len)
+            }
+        } },3)
+        assertArrayEquals(payload,exact)
+        assertEquals(4,requireNotNull(exactBuffer).size)
+        assertTrue(requireNotNull(exactBuffer).all { it == 0.toByte() })
         assertArrayEquals(payload,ImagePreviewPolicy.readObserved({ ByteArrayInputStream(payload) },null))
+        for (closeFails in listOf(false,true)) {
+            var closed = false
+            var scratch: ByteArray? = null
+            val stream = object : ByteArrayInputStream(payload) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    scratch = b
+                    return super.read(b,off,len)
+                }
+                override fun close() {
+                    closed = true
+                    if (closeFails) throw IOException("close failed")
+                }
+            }
+            expectIo { ImagePreviewPolicy.readObserved({ stream },3) { closed } }
+            assertTrue(closed)
+            assertEquals(4,requireNotNull(scratch).size)
+            assertTrue(requireNotNull(scratch).all { it == 0.toByte() })
+        }
         for (length in listOf(2L,4L)) {
             var borrowed: ByteArray? = null
             var closed = false
@@ -137,6 +164,7 @@ class ImagePreviewPolicyTest {
             }
             expectIo { ImagePreviewPolicy.readObserved({ stream },length) }
             assertTrue(closed)
+            assertEquals(length.toInt()+1,requireNotNull(borrowed).size)
             assertTrue(requireNotNull(borrowed).all { it == 0.toByte() })
         }
         for (length in listOf(-1L,0L,ImagePreviewPolicy.MAX_BYTES.toLong()+1))

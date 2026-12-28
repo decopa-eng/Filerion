@@ -12678,7 +12678,7 @@
         "D4"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact split/merge, bound publication, request-code and selection/progress host evidence. Actual provider/picker, restart, resource measurement and physical acceptance remain.",
+      "next_action": "Reuse exact split/merge, source binding, request-code and selection/progress host evidence; matching-result merge compile/lint passed. Actual result click, provider/picker, restart and resource/device acceptance remain.",
       "host_method_refs": [
         {
           "group": "split_plan_exact",
@@ -17220,6 +17220,23 @@
       ],
       "note": "772/772 exact nested-separator methods linked to TST-378 partial only; properties compile/lint, reviewed matching-result merge candidate integrated.",
       "method_index": "docs/quality/JUNIT-METHODS-52383712425.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "d35c3607172b2c8676da7ad2ea4d470175ea9d8d",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "772/772 exact matching-result merge compile/lint and unchanged host regression; no new host method or product-test promotion. Adaptive preview scratch candidate integrated, exact changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52384966704.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }

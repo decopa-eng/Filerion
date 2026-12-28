@@ -40,7 +40,10 @@ object PlainTextPreview {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Preview cancelled")
         }
         check()
-        val buffer = ByteArray(MAX_BYTES + 1)
+        // Clamp before conversion/addition; even Long.MAX_VALUE is safe.
+        // Preserve one sentinel beyond the declared size or byte limit.
+        val capacity = (expectedBytes?.coerceAtMost(MAX_BYTES.toLong())?.toInt() ?: MAX_BYTES) + 1
+        val buffer = ByteArray(capacity)
         try {
             var count = 0
             open().use { input ->
