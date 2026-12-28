@@ -2364,9 +2364,7 @@ class MainActivity : Activity() {
             .setNegativeButton(android.R.string.cancel, null)
         if (!loading && snapshot != null) {
             builder.setNeutralButton(R.string.address_title,null)
-            builder.setPositiveButton(R.string.folder_shortcuts_title) { _,_ ->
-                showFolderShortcuts(expected,tabId,snapshot)
-            }
+            builder.setPositiveButton(R.string.folder_shortcuts_title,null)
         }
         val dialog = builder.create()
         propertiesDialog = dialog
@@ -2378,6 +2376,13 @@ class MainActivity : Activity() {
                 tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
             dialog.dismiss()
             showChildAddress(expected,tabId,snapshot)
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            if (snapshot == null || propertiesDialog !== dialog || !dialog.isShowing ||
+                !active || loading || pickerOpen || exportSession.busy ||
+                tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
+            dialog.dismiss()
+            showFolderShortcuts(expected,tabId,snapshot)
         }
     }
 
@@ -2397,6 +2402,8 @@ class MainActivity : Activity() {
         if (!current()) return
         val saved = folderShortcuts.items(tabId)
         propertiesDialog?.dismiss()
+        fun validDialog(dialog: AlertDialog): Boolean =
+            propertiesDialog === dialog && dialog.isShowing && current()
         val builder = AlertDialog.Builder(this).setTitle(R.string.folder_shortcuts_title)
             .setNegativeButton(android.R.string.cancel,null)
         if (saved.isEmpty()) builder.setMessage(R.string.folder_shortcuts_notice)
@@ -2404,34 +2411,39 @@ class MainActivity : Activity() {
             shortcut.trail.labels().joinToString(" / ") {
                 DisplayLabel.safe(it).take(60).ifBlank { getString(R.string.unknown_name) }
             }
-        }.toTypedArray()) { _, index ->
-            val shortcut = saved.getOrNull(index)
-            if (current() && shortcut != null && folderShortcuts.contains(shortcut))
-                openFolderShortcut(shortcut,expected,snapshot)
-        }
+        }.toTypedArray(),null)
         if (expected.depth in 1..FolderShortcuts.MAX_DEPTH)
             builder.setPositiveButton(if (folderShortcuts.has(tabId,expected))
-                R.string.folder_shortcut_remove else R.string.folder_shortcut_add) { _,_ ->
-                if (current()) {
-                    message = when (folderShortcuts.toggle(tabId,expected)) {
-                        FolderShortcuts.Change.ADDED -> R.string.folder_shortcut_saved
-                        FolderShortcuts.Change.REMOVED -> R.string.folder_shortcut_removed
-                        FolderShortcuts.Change.LIMIT, FolderShortcuts.Change.UNSUPPORTED -> R.string.folder_shortcut_limit
-                    }
-                    render()
-                }
-            }
-        if (saved.isNotEmpty()) builder.setNeutralButton(R.string.folder_shortcut_clear) { _,_ ->
-            if (current()) {
-                folderShortcuts.clearTab(tabId)
-                message = R.string.folder_shortcuts_cleared
-                render()
-            }
-        }
+                R.string.folder_shortcut_remove else R.string.folder_shortcut_add,null)
+        if (saved.isNotEmpty()) builder.setNeutralButton(R.string.folder_shortcut_clear,null)
         val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.listView?.setOnItemClickListener { _,_,index,_ ->
+            if (!validDialog(dialog)) return@setOnItemClickListener
+            val shortcut = saved.getOrNull(index) ?: return@setOnItemClickListener
+            if (!folderShortcuts.contains(shortcut)) return@setOnItemClickListener
+            dialog.dismiss()
+            openFolderShortcut(shortcut,expected,snapshot)
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            if (!validDialog(dialog)) return@setOnClickListener
+            dialog.dismiss()
+            message = when (folderShortcuts.toggle(tabId,expected)) {
+                FolderShortcuts.Change.ADDED -> R.string.folder_shortcut_saved
+                FolderShortcuts.Change.REMOVED -> R.string.folder_shortcut_removed
+                FolderShortcuts.Change.LIMIT, FolderShortcuts.Change.UNSUPPORTED -> R.string.folder_shortcut_limit
+            }
+            render()
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            if (!validDialog(dialog)) return@setOnClickListener
+            dialog.dismiss()
+            folderShortcuts.clearTab(tabId)
+            message = R.string.folder_shortcuts_cleared
+            render()
+        }
     }
 
     private fun openFolderShortcut(shortcut: FolderShortcuts.Shortcut, expected: FolderTrail,
@@ -2442,6 +2454,9 @@ class MainActivity : Activity() {
             trail !== expected || shortcut.tabId != tabId || !folderShortcuts.contains(shortcut)) return
         selection.end()
         passiveResult = null
+        // A shortcut reobserves shared ancestry. Neither a failed nor a cancelled
+        // reobservation may reactivate the old directory snapshot.
+        result = null
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -2474,7 +2489,7 @@ class MainActivity : Activity() {
                 catch (_: RuntimeException) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
-                        tree != selected || trail !== expected || result !== snapshot ||
+                        tree != selected || trail !== expected || result != null ||
                         !folderShortcuts.contains(shortcut)) return@runOnUiThread
                     signal = null
                     task = null
