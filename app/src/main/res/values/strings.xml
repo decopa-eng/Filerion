@@ -300,4 +300,16 @@
     <string name="hex_preview_notice">Read-only observed prefix: %1$d bytes. Not a stable version check.</string>
     <string name="hex_preview_truncated">First %1$d bytes only. More data follows. Read-only, not a stable version check.</string>
     <string name="hex_preview_unavailable">HEX preview unavailable.</string>
+    <string name="sqlite_header_title">SQLite header inspector</string>
+    <string name="sqlite_header_unavailable">SQLite header unsupported, incomplete or unavailable.</string>
+    <string name="sqlite_header_notice">Only the first 100 bytes of the main file were inspected. This does not validate the database, its current contents, file length, or transaction consistency. WAL and rollback journals were not read.</string>
+    <string name="sqlite_header_page">Page size: %1$d bytes; reserved per page: %2$d bytes</string>
+    <string name="sqlite_header_wal">WAL format indicated (read %1$d, write %2$d). Main-file header may be stale.</string>
+    <string name="sqlite_header_rollback">Rollback format indicated (read %1$d, write %2$d). A journal may still be required.</string>
+    <string name="sqlite_header_pages">Conditional header page count: %1$s</string>
+    <string name="sqlite_header_schema">Schema format: %1$s</string>
+    <string name="sqlite_header_encoding">Text encoding: %1$s</string>
+    <string name="sqlite_header_user">User version (raw unsigned): %1$d</string>
+    <string name="sqlite_header_app">Application ID (raw unsigned): %1$d</string>
+    <string name="sqlite_header_writer">Last writer version number (header claim): %1$d</string>
 </resources>

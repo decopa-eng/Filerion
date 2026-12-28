@@ -300,4 +300,16 @@
     <string name="hex_preview_notice">Salt okunur gözlem: %1$d bayt. Sabit sürüm doğrulaması değildir.</string>
     <string name="hex_preview_truncated">Yalnızca ilk %1$d bayt. Devamında veri var. Salt okunur, sabit sürüm doğrulaması değildir.</string>
     <string name="hex_preview_unavailable">HEX önizlemesi kullanılamıyor.</string>
+    <string name="sqlite_header_title">SQLite başlık inceleyici</string>
+    <string name="sqlite_header_unavailable">SQLite başlığı desteklenmiyor, eksik veya erişilemiyor.</string>
+    <string name="sqlite_header_notice">Yalnızca ana dosyanın ilk 100 baytı incelendi. Veritabanı bütünlüğü, güncel içerik, dosya uzunluğu veya işlem tutarlılığı doğrulanmadı. WAL ve geri alma günlükleri okunmadı.</string>
+    <string name="sqlite_header_page">Sayfa boyutu: %1$d bayt; sayfa başına ayrılan: %2$d bayt</string>
+    <string name="sqlite_header_wal">WAL biçimi bildiriliyor (okuma %1$d, yazma %2$d). Ana dosya başlığı güncel olmayabilir.</string>
+    <string name="sqlite_header_rollback">Geri alma biçimi bildiriliyor (okuma %1$d, yazma %2$d). Günlük dosyası gerekebilir.</string>
+    <string name="sqlite_header_pages">Koşullu başlık sayfa sayısı: %1$s</string>
+    <string name="sqlite_header_schema">Şema biçimi: %1$s</string>
+    <string name="sqlite_header_encoding">Metin kodlaması: %1$s</string>
+    <string name="sqlite_header_user">Kullanıcı sürümü (ham işaretsiz): %1$d</string>
+    <string name="sqlite_header_app">Uygulama kimliği (ham işaretsiz): %1$d</string>
+    <string name="sqlite_header_writer">Son yazıcı sürüm numarası (başlık bildirimi): %1$d</string>
 </resources>

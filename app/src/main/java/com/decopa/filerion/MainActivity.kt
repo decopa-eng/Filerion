@@ -84,6 +84,8 @@ import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
 import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
+import com.decopa.filerion.core.SqliteHeader
+import com.decopa.filerion.core.SqliteHeaderPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
@@ -96,6 +98,7 @@ import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafBinaryReader
+import com.decopa.filerion.storage.SafSqliteHeaderReader
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
 import com.decopa.filerion.storage.SafRootReader
@@ -411,6 +414,13 @@ class MainActivity : Activity() {
             BinaryPreview.eligible(entry,snapshot)) {
             builder.setView(LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
+                if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.sqlite_header_title)
+                    setOnClickListener {
+                        propertiesDialog?.dismiss()
+                        preview(entry,snapshot,mode=PreviewMode.SQLITE)
+                    }
+                })
                 if (BinaryPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.hex_preview_title)
                     setOnClickListener {
@@ -1001,11 +1011,12 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE }
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
+        data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Image(val value: Bitmap) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val members: List<ZipMember>) : PreviewContent
@@ -1018,6 +1029,7 @@ class MainActivity : Activity() {
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
+            PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
@@ -1037,6 +1049,7 @@ class MainActivity : Activity() {
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
+            PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
@@ -1050,6 +1063,8 @@ class MainActivity : Activity() {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.SQLITE -> PreviewContent.Sqlite(SafSqliteHeaderReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
@@ -1093,6 +1108,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
+                        is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
@@ -1120,6 +1136,36 @@ class MainActivity : Activity() {
             message = R.string.access_denied
             render()
         }
+    }
+
+    private fun showSqliteHeader(header: SqliteHeader) {
+        val unknown = getString(R.string.metadata_unknown)
+        val encoding = when (header.encoding) {
+            1 -> "UTF-8"
+            2 -> "UTF-16LE"
+            3 -> "UTF-16BE"
+            else -> unknown
+        }
+        val format = if (header.readVersion == 2 || header.writeVersion == 2)
+            R.string.sqlite_header_wal else R.string.sqlite_header_rollback
+        val lines = listOf(
+            getString(R.string.sqlite_header_notice),
+            getString(R.string.sqlite_header_page,header.pageBytes,header.reservedBytes),
+            getString(format,header.readVersion,header.writeVersion),
+            getString(R.string.sqlite_header_pages,header.headerPages?.toString() ?: unknown),
+            getString(R.string.sqlite_header_schema,header.schemaFormat.toString().takeUnless { it == "0" } ?: unknown),
+            getString(R.string.sqlite_header_encoding,encoding),
+            getString(R.string.sqlite_header_user,header.userVersion),
+            getString(R.string.sqlite_header_app,header.applicationId),
+            getString(R.string.sqlite_header_writer,header.writerVersion)
+        )
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.sqlite_header_title)
+            .setMessage(lines.joinToString("\n\n"))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showHexPreview(preview: HexPreview) {
