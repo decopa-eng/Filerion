@@ -367,4 +367,153 @@ internal class VaultObjectStore(
             }
         } finally { entered.fill('\u0000') }
     }
+
+    private fun readBackupExact(input: InputStream, size: Int, cancelled: () -> Boolean): ByteArray {
+        val bytes = ByteArray(size)
+        var offset = 0
+        while (offset < size) {
+            check(cancelled)
+            val n = input.read(bytes, offset, size - offset)
+            check(cancelled)
+            if (n <= 0 || n > size - offset) throw rejected()
+            offset += n
+        }
+        return bytes
+    }
+
+    /** Restore only into a newly created, independent private directory.
+     * Expected identities come from explicit approval, not the archive.
+     * Authenticate recovery and inventory before any filesystem write.
+     * Copy ciphertext only, verify every staged object with the recovered
+     * key, require complete archive EOF and successful source close before
+     * linking any final names. Manifest last; no activation/device key
+     * provisioning, source deletion, automatic retry or freshness claim.
+     * On failure preserve the new directory for explicit reconciliation. */
+    @Synchronized
+    fun restoreBackup(expected: VaultManifestId, recoveryId: VaultRecoveryId,
+                      entered: CharArray, maxBackupBytes: Long,
+                      cipherFactory: (ByteArray) -> VaultObjectCipher,
+                      openBackup: () -> InputStream,
+                      cancelled: () -> Boolean = { false }): List<VaultStoredObject> {
+        try {
+            return checked {
+                if (active || recoveryId.vault != expected.vault ||
+                    recoveryId.generation != expected.generation ||
+                    maxBackupBytes < VaultBackup.HEADER_BYTES.toLong() +
+                        VaultRecovery.RECORD_BYTES + VaultManifest.encodedSize(0)) throw rejected()
+                active = true
+                try {
+                    check(cancelled)
+                    vacant(directory)
+                    val restored = openBackup().use { input ->
+                        val header = java.nio.ByteBuffer.wrap(
+                            readBackupExact(input, VaultBackup.HEADER_BYTES, cancelled))
+                        if (header.int != VaultBackup.MAGIC || header.get() != VaultBackup.VERSION)
+                            throw rejected()
+                        val manifestSize = header.int
+                        if (manifestSize !in VaultManifest.encodedSize(0)..VaultManifest.MAX_BYTES)
+                            throw rejected()
+                        val prefixSize = VaultBackup.HEADER_BYTES.toLong() +
+                            VaultRecovery.RECORD_BYTES + manifestSize
+                        if (prefixSize > maxBackupBytes || manifestSize.toLong() > maxStoredBytes / 2)
+                            throw rejected()
+                        val record = readBackupExact(input, VaultRecovery.RECORD_BYTES, cancelled)
+                        val manifest = readBackupExact(input, manifestSize, cancelled)
+                        val secret = VaultRecoveryCode.decode(entered) ?: throw rejected()
+                        val key = try { VaultRecovery.open(recoveryId, record, secret) }
+                        finally { secret.fill(0); entered.fill('\u0000') }
+                        try {
+                            val entries = VaultManifest.open(expected, key, manifest)
+                            // Conservative two-name/two-size headroom for every
+                            // member and the final manifest, including uncertainty.
+                            if (entries.size + 1 > maxEntries / 2) throw rejected()
+                            var archiveRemaining = maxBackupBytes - prefixSize
+                            var storageRemaining = maxStoredBytes / 2 - manifestSize
+                            for (entry in entries) {
+                                check(cancelled)
+                                if (entry.ciphertextBytes > archiveRemaining ||
+                                    entry.ciphertextBytes > storageRemaining) throw rejected()
+                                archiveRemaining -= entry.ciphertextBytes
+                                storageRemaining -= entry.ciphertextBytes
+                            }
+                            val cipher = cipherFactory(key)
+                            check(cancelled)
+                            // Atomic fresh directory creation, not initialize():
+                            // an existing directory is never an eligible target.
+                            Files.createDirectory(directory)
+                            if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+                            val buffer = ByteArray(64 * 1024)
+                            try {
+                                for (entry in entries) {
+                                    check(cancelled)
+                                    val pending = directory.resolve(stem(entry.context) + ".pending")
+                                    FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
+                                        var remaining = entry.ciphertextBytes
+                                        while (remaining > 0) {
+                                            check(cancelled)
+                                            val request = minOf(remaining, buffer.size.toLong()).toInt()
+                                            val n = input.read(buffer, 0, request)
+                                            check(cancelled)
+                                            if (n <= 0 || n > request) throw rejected()
+                                            val chunk = java.nio.ByteBuffer.wrap(buffer, 0, n)
+                                            while (chunk.hasRemaining()) {
+                                                check(cancelled)
+                                                if (channel.write(chunk) <= 0) throw rejected()
+                                            }
+                                            remaining -= n
+                                        }
+                                        channel.force(true)
+                                    }
+                                    if (!Files.isRegularFile(pending, NOFOLLOW_LINKS) ||
+                                        Files.size(pending) != entry.ciphertextBytes) throw rejected()
+                                    VaultObjectStreams.verifyStored(entry, cipher,
+                                        { Files.newInputStream(pending, NOFOLLOW_LINKS) }, cancelled)
+                                }
+                            } finally { buffer.fill(0) }
+                            check(cancelled)
+                            if (input.read() != -1) throw rejected()
+                            check(cancelled)
+                            entries to manifest
+                        } finally { key.fill(0) }
+                    }
+                    // Source close has succeeded. All payloads are authenticated.
+                    // Persist the exact authenticated manifest, not a re-seal
+                    // under the historical identity.
+                    val (entries, manifest) = restored
+                    val pendingManifest = directory.resolve(manifestStem(expected) + ".manifest.pending")
+                    val finalManifest = directory.resolve(manifestStem(expected) + ".manifest")
+                    check(cancelled)
+                    FileChannel.open(pendingManifest, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
+                        val bytes = java.nio.ByteBuffer.wrap(manifest)
+                        while (bytes.hasRemaining()) {
+                            check(cancelled)
+                            if (channel.write(bytes) <= 0) throw rejected()
+                        }
+                        channel.force(true)
+                    }
+                    if (!readManifest(pendingManifest, cancelled).contentEquals(manifest)) throw rejected()
+                    for (entry in entries) {
+                        check(cancelled)
+                        val pending = directory.resolve(stem(entry.context) + ".pending")
+                        val target = directory.resolve(stem(entry.context) + ".object")
+                        linkRestored(pending, target, entry.ciphertextBytes)
+                    }
+                    check(cancelled)
+                    // Last effect: only this exact manifest can authorize the
+                    // restored membership. No callbacks between link and return.
+                    linkRestored(pendingManifest, finalManifest, manifest.size.toLong())
+                    entries
+                } finally { active = false }
+            }
+        } finally { entered.fill('\u0000') }
+    }
+
+    private fun linkRestored(pending: Path, target: Path, size: Long) {
+        if (!Files.isRegularFile(pending, NOFOLLOW_LINKS) || Files.size(pending) != size)
+            throw rejected()
+        Files.createLink(target, pending)
+        if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
+            !Files.isSameFile(target, pending) || Files.size(target) != size) throw rejected()
+        Files.delete(pending)
+    }
 }

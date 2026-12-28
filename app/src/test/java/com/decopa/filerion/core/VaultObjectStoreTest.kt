@@ -262,6 +262,23 @@ class VaultObjectStoreTest {
                     assertTrue(code.all { it == '\u0000' })
                     assertArrayEquals(manifest, Files.readAllBytes(root.resolve(manifestStem(id) + ".manifest")))
                     assertEquals(setOf(a,b), store.openManifest(id,key,FixtureCipher(),8).toSet())
+                    val restoredRoot = temp.root.toPath().resolve("restored")
+                    val restored = VaultObjectStore(restoredRoot,4096,16)
+                    val reentry = VaultRecoveryCode.encode(secret)
+                    assertEquals(setOf(a,b), restored.restoreBackup(id,recovery,reentry,
+                        expected.size.toLong(), { recovered ->
+                            assertArrayEquals(key,recovered)
+                            FixtureCipher()
+                        }, { Files.newInputStream(target) }).toSet())
+                    assertTrue(reentry.all { it == '\u0000' })
+                    assertEquals(setOf(a,b), restored.openManifest(id,key,FixtureCipher(),8).toSet())
+                    assertArrayEquals(manifest, Files.readAllBytes(restoredRoot.resolve(manifestStem(id)+".manifest")))
+                    assertFalse(Files.exists(restoredRoot.resolve("unknown.object")))
+                    assertArrayEquals(expected, Files.readAllBytes(target))
+                    val repeatCode = VaultRecoveryCode.encode(secret)
+                    denied { restored.restoreBackup(id,recovery,repeatCode,expected.size.toLong(),
+                        { error("Must not create cipher") }, { error("Must not open backup") }) }
+                    assertTrue(repeatCode.all { it == '\u0000' })
                 } finally { secret.fill(0) }
             }
         } finally { key.fill(0) }
@@ -298,6 +315,57 @@ class VaultObjectStoreTest {
                     reject(VaultRecoveryCode.encode(secret),1)
                     Files.write(root.resolve(stem(ctx)+".object"),byteArrayOf(42,1,2,9))
                     reject(VaultRecoveryCode.encode(secret),4096)
+                } finally { secret.fill(0) }
+            }
+        } finally { key.fill(0) }
+    }
+
+    @Test fun restoreRejectsUnauthenticatedIncompleteAndTrailingBackup() {
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val recovery = VaultRecoveryId(ctx.vault,ctx.generation,UUID.randomUUID())
+        val source = VaultObjectStore(temp.newFolder().toPath(),4096,16)
+        try {
+            val a = source.seal(ctx,8,FixtureCipher(),::input)
+            val manifest = VaultManifest.seal(id,key,listOf(a))
+            VaultRecovery.create(recovery,key).use { material ->
+                val secret = material.takeSecret()
+                try {
+                    val prefix = VaultBackup.prefix(material.record(),manifest)
+                    val bundle = prefix + byteArrayOf(42,1,2,3)
+                    fun reject(name: String, bytes: ByteArray, code: CharArray = VaultRecoveryCode.encode(secret),
+                               limit: Long = 4096, expected: VaultManifestId = id,
+                               expectDirectory: Boolean = false, closeFails: Boolean = false) {
+                        val root = temp.root.toPath().resolve(name)
+                        val target = VaultObjectStore(root,4096,16)
+                        denied { target.restoreBackup(expected,recovery,code,limit,{ FixtureCipher() },{
+                            object : ByteArrayInputStream(bytes) {
+                                override fun close() {
+                                    if (closeFails) throw IOException("Fixture close failure")
+                                    super.close()
+                                }
+                            }
+                        }) }
+                        assertTrue(code.all { it == '\u0000' })
+                        assertEquals(expectDirectory,Files.exists(root))
+                        assertFalse(Files.exists(root.resolve(manifestStem(id)+".manifest")))
+                        assertFalse(Files.exists(root.resolve(stem(ctx)+".object")))
+                    }
+                    val wrong = VaultRecoveryCode.encode(secret).also {
+                        it[0] = if (it[0] == 'A') 'B' else 'A'
+                    }
+                    reject("wrong-code",bundle,wrong)
+                    reject("wrong-identity",bundle,expected=id.copy(sequence=2))
+                    reject("budget",bundle,limit=bundle.size.toLong()-1)
+                    reject("bad-header",bundle.copyOf().also { it[0]=0 })
+                    reject("oversize-header",bundle.copyOf().also {
+                        java.nio.ByteBuffer.wrap(it).putInt(5,Int.MAX_VALUE)
+                    })
+                    reject("truncated",bundle.copyOf(bundle.size-1),expectDirectory=true)
+                    reject("changed",bundle.copyOf().also { it[it.lastIndex]=9 },expectDirectory=true)
+                    reject("trailing",bundle+byteArrayOf(9),expectDirectory=true)
+                    reject("close-failure",bundle,expectDirectory=true,closeFails=true)
                 } finally { secret.fill(0) }
             }
         } finally { key.fill(0) }
