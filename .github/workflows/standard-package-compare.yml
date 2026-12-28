@@ -1,0 +1,50 @@
+name: Standard isolated R8 and resource size comparison
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/probe_standard_package.py'
+      - '.github/workflows/standard-package-compare.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: standard-package-compare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  passive:
+    if: github.repository == 'decopa-eng/Filerion' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Fetch exact public commit without credentials
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = decopa-eng/Filerion
+          test "$GITHUB_SERVER_URL" = https://github.com
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          export GIT_TERMINAL_PROMPT=0
+          git init -q .
+          git -c credential.helper= fetch --no-tags --depth=1 "https://github.com/decopa-eng/Filerion.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --quiet HEAD --
+          printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
+      - name: Fetch accepted source for exact app tree comparison
+        run: |
+          set -euo pipefail
+          GIT_TERMINAL_PROMPT=0 git -c credential.helper= fetch --no-tags --depth=1 https://github.com/decopa-eng/Filerion.git 485e40389920d4d6fd70edd52a855a072ba6dd9b
+          git diff --quiet 485e40389920d4d6fd70edd52a855a072ba6dd9b HEAD -- app settings.gradle.kts gradle.properties
+      - name: Compare standard APKs with and without shrinking
+        run: python3 -B scripts/probe_standard_package.py
+      - name: Ensure tracked files unchanged
+        if: always()
+        run: git diff --exit-code HEAD --

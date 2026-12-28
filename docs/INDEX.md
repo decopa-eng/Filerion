@@ -627,3 +627,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-10 bounded software review](project/WP10-SOFTWARE-REVIEW.md)
 - [Final Expert tools Foundation evidence](quality/EXPERT-BUILD-52268494488.json)
 - [WP-11 qualification execution](project/QUALIFICATION-EXECUTION.md)
+- [Standard paired package diagnostic](../scripts/probe_standard_package.py)
