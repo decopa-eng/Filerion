@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `2b43951fbade6cdcfde6ba6d3707e916d347aaa2`, 741/741, 90 reports, zero failures/errors/skips, signed standard debug APK 4358549 bytes, zero permissions. [Build](docs/quality/SAF-METADATA-BUILD-52333969053.json) and [method index](docs/quality/JUNIT-METHODS-52333969053.json); no retained APK. Shared SAF metadata predicate/build/lint passed; actual provider cursor, permission/profile, stable-version and external viewer acceptance not_run. No newer application change or pending Android run observed.
+
+455 proposed product IDs remain not_run; 201 direct partial host candidates, 206 with explicit method subsets, 161 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize bounded local user-facing gaps and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — shared metadata pending
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `221575c7878fcfc4b4ad2eff0fc68ea08a822ce5`, 740/740, 90 reports, zero failures/errors/skips, signed standard debug APK 4357373 bytes, zero permissions. [Build](docs/quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json) and [method index](docs/quality/JUNIT-METHODS-52332394693.json); no retained APK. HEX and encoded image length regressions passed. Current application source `2b43951fbade6cdcfde6ba6d3707e916d347aaa2` revalidates raw name/identity/type and known size/time, checks exact normalized pre/post metadata, existing scope guards and query count retained. 741 expected, workflows 52333969160 completed/success; 52333969053 in_progress/none at observation. Reviewed bitmap ownership (recycled after rejected final check) and private staging (verification withheld on failed scoped callback); no additional concrete defect in these paths. Actual Android/provider behavior, version guarantees and device acceptance not established.
 
 455 proposed product IDs remain not_run; 200 direct partial host candidates, 205 with explicit method subsets, 162 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe shared SAF metadata CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — metadata correction authored
 
@@ -1132,3 +1138,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52332394693/job161854536188 passed 740/740, 90 reports and unique method outcomes. Updated existing image/HEX method subsets. Shared SAF metadata CI 52333969160 completed/success; 52333969053 in_progress/none; reviewed image ownership and scoped staging failure handling. No new application code or duplicate Android run in this evidence review. No product promotion. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52333969053/job161859918606 passed 741/741, 90 reports and unique method identities. TST-085 predicate and TST-375 narrow scope/admission assertions linked; 161 unmatched. Reused existing test evidence without new host run. Actual provider/OS/profile/Vault/external retention acceptance remains open. Planning 52334941339 passed. No new indexed central instruction observed. WP-11 in progress.

@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 200 |
+| direct_partial_host | 201 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 162 |
+| unmatched_direct_evidence | 161 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -218,3 +218,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [738/738 text length build](TEXT-LENGTH-BUILD-52330253669.json) and [method index](JUNIT-METHODS-52330253669.json). TST-287 additional bounded length assertion linked; all 455 not_run. HEX and encoded image length refinements authored, 740 expected; actual device/provider acceptance separate.
 
 2026-12-28: [740/740 HEX/image length build](HEX-IMAGE-LENGTH-BUILD-52332394693.json) and [method index](JUNIT-METHODS-52332394693.json). Updated existing image/HEX exact method groups, no actual decode/orientation/seek or provider proof. All 455 not_run. Shared SAF metadata revalidation awaits 741-test CI.
+
+2026-12-28: [741/741 SAF metadata build](SAF-METADATA-BUILD-52333969053.json) and [method index](JUNIT-METHODS-52333969053.json). TST-085 metadata predicate; TST-375 narrow existing scope/admission and changed-metadata assertions. 206 method-subset rows, 161 unmatched. All 455 not_run; real provider, OS/profile/Vault/external grant/cache/retention unqualified.

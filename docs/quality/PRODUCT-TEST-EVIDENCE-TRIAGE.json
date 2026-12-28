@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 200,
+    "direct_partial_host": 201,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 162,
+    "unmatched_direct_evidence": 161,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2156,6 +2156,21 @@
       "host_run": 52332394693,
       "host_evidence": "docs/quality/HEX-IMAGE-LENGTH-BUILD-52332394693.json",
       "method_index": "docs/quality/JUNIT-METHODS-52332394693.json"
+    },
+    {
+      "key": "scoped_metadata_exact",
+      "name": "DirectoryListingTest",
+      "blob_sha": "cc2bfa2537b016bb4b8985f1069f92d8a2781744",
+      "methods": [
+        "revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata"
+      ],
+      "covered": "Pure predicate requires exact identity, raw name, MIME and previously known size/time; optional unknown values may become known.",
+      "gap": "No actual cursor/provider pre/post execution, stable content version, OS grant or profile lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt",
+      "app_source": "2b43951fbade6cdcfde6ba6d3707e916d347aaa2",
+      "host_run": 52333969053,
+      "host_evidence": "docs/quality/SAF-METADATA-BUILD-52333969053.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52333969053.json"
     }
   ],
   "rows": [
@@ -4847,7 +4862,8 @@
       "host_evidence_groups": [
         "read_scope_exact",
         "directory_bound_exact",
-        "properties_exact"
+        "properties_exact",
+        "scoped_metadata_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -4886,6 +4902,17 @@
             "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "scoped_metadata_exact",
+          "methods": [
+            "revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Metadata predicate only; actual versioned identity, cursor and permission lifecycle remain separate."
         }
       ]
     },
@@ -12831,11 +12858,56 @@
         "FLR-28"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "scoped_metadata_exact",
+        "read_scope_exact",
+        "external_view_exact"
+      ],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse narrow changed-metadata, pure grant/profile and external admission assertions. Actual revoke, locked Vault, cross-profile, Intent grants, cache and external retention remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "scoped_metadata_exact",
+          "methods": [
+            "revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata"
+          ],
+          "registry_steps": [
+            "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Known metadata changes only."
+        },
+        {
+          "group": "read_scope_exact",
+          "methods": [
+            "foreignProfile",
+            "revokedGrant",
+            "replacedObject"
+          ],
+          "registry_steps": [
+            "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure model only, not actual Android profile or revoke."
+        },
+        {
+          "group": "external_view_exact",
+          "methods": [
+            "noUnknownWildcardOrGenericBinaryGrant",
+            "executableAndActiveWebMimeNotAdmitted",
+            "staleEqualButForeignObjectRejected"
+          ],
+          "registry_steps": [
+            "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+          ],
+          "scope": "partial_host_only",
+          "residual": "MIME/object admission only, not Intent grant or external retention."
+        }
+      ]
     },
     {
       "id": "TST-376",
@@ -15637,6 +15709,25 @@
       "note": "740 exact image and HEX length methods passed. Updated narrow method subsets on existing rows; no device or product pass.",
       "method_index": "docs/quality/JUNIT-METHODS-52332394693.json",
       "rows_with_method_subsets": 205,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "1f7ff91c1d954e1f659d38f711a3621b69ab758b",
+      "previous_counts": {
+        "direct_partial_host": 200,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 162,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "scoped_metadata_exact"
+      ],
+      "note": "741 exact methods passed. TST-085 metadata predicate added; TST-375 narrow existing scope/admission methods and new predicate linked after assertion review. Actual Android/profile/Vault/external retention not tested.",
+      "method_index": "docs/quality/JUNIT-METHODS-52333969053.json",
+      "rows_with_method_subsets": 206,
       "remaining_provisional_links": 0
     }
   ]
