@@ -78,3 +78,5 @@ Shortcut UI refinement: confirm that starting reobservation immediately hides th
 Shortcut denial refinement: revoke root while the shortcut chooser is displayed and between worker completion and UI application; an observed denial must dismiss labels, clear references/current list and prevent navigation. No actual device run.
 
 Duplicate report logical accounting (D6/TST-357 partial): verify groups and row counts and observed logical byte sums, one-row-per-group additional logical bytes, zero-byte and partial/budget-skipped/failed rows; no selection, delete or reclaim estimate. Actual hardlinks, sparse/shared allocation and remote provider allocation remain unknown; never interpret additional logical bytes as physically reclaimable. No device run.
+
+D3/TST-067/396/372 partial image observation: show decoder-reported and rendered dimensions, encoded bytes, declared JPEG IFD0 orientation or unknown. Check both byte orders, conflicting/truncated EXIF and actual rotated fixtures, unchanged original and no GPS/timestamp or write capability. Header declaration is not rotation correctness or full EXIF qualification; device run not performed.

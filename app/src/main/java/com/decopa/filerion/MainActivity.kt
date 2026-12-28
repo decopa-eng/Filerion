@@ -5,7 +5,6 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
@@ -117,6 +116,7 @@ import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.storage.AppZipPreview
 import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
+import com.decopa.filerion.storage.ImageObservation
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafBinaryReader
 import com.decopa.filerion.storage.SafSqliteHeaderReader
@@ -1553,7 +1553,7 @@ class MainActivity : Activity() {
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
-        data class Image(val value: Bitmap) : PreviewContent
+        data class Image(val value: ImageObservation) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val members: List<ZipMember>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
@@ -1615,7 +1615,7 @@ class MainActivity : Activity() {
                         PreviewMode.GIT_HEAD -> PreviewContent.GitHead(SafGitHeadReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
-                            .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                            .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
                             .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.ZIP -> PreviewContent.Zip(AppZipPreview.read(applicationContext,
@@ -1643,7 +1643,7 @@ class MainActivity : Activity() {
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId || tree != selected ||
                         trail !== selectedTrail || result !== snapshot) {
-                        if (preview is PreviewContent.Image) preview.value.recycle()
+                        if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
                         return@runOnUiThread
                     }
                     loading = false
@@ -1661,7 +1661,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
-                        is PreviewContent.Image -> showImagePreview(preview.value)
+                        is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.members)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -2298,7 +2298,8 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showImagePreview(bitmap: Bitmap) {
+    private fun showImagePreview(observation: ImageObservation, jpeg: Boolean) {
+        val bitmap = observation.bitmap
         propertiesDialog?.dismiss()
         val image = ImageView(this).apply {
             contentDescription = getString(R.string.preview_image)
@@ -2311,11 +2312,19 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(8), dp(16), dp(8))
             addView(image, LinearLayout.LayoutParams(-1, -2))
-            addView(TextView(this@MainActivity).apply { text = getString(R.string.image_preview_notice) })
+            addView(TextView(this@MainActivity).apply {
+                val details = getString(R.string.image_preview_details,
+                    observation.decoderDimensions.width,observation.decoderDimensions.height,
+                    bitmap.width,bitmap.height,observation.encodedBytes)
+                text = getString(R.string.image_preview_notice) + "\n\n" + details +
+                    if (jpeg) "\n" + getString(R.string.image_preview_orientation,
+                        observation.jpegOrientation?.toString() ?: getString(R.string.metadata_unknown)) else ""
+                isSaveEnabled = false
+            })
         }
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.preview_image)
-            .setView(content)
+            .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog

@@ -70,6 +70,8 @@
     <string name="preview_truncated">Kısmi metin önizlemesi · en fazla 64 KiB okuma ve 8.192 karakter gösterimi.</string>
     <string name="preview_image">Görsel önizleme</string>
     <string name="image_preview_unavailable">Görsel önizleme kullanılamıyor. Yalnızca sınırlar içindeki durağan JPEG, PNG ve WebP desteklenir.</string>
+    <string name="image_preview_details">Kod çözücünün bildirdiği boyutlar: %1$d × %2$d. Önizleme: %3$d × %4$d. Gözlenen kodlanmış bayt: %5$d.</string>
+    <string name="image_preview_orientation">Bildirilen JPEG EXIF yönü (1–8): %1$s. Yalnızca başlık gözlemidir, görüntülenen dönüşü doğrulamaz. Diğer EXIF alanları incelenmez.</string>
     <string name="image_preview_notice">Salt okunur küçültülmüş önizleme. Özgün görsel değiştirilmez.</string>
     <string name="open_external">Birlikte aç…</string>
     <string name="external_warning">%1$s başka bir uygulamada açılsın mı? Seçilen uygulama bu dosyayı okuyabilir ve bir kopyasını saklayabilir. FILERION yazma veya klasör genelinde erişim izni vermez.</string>

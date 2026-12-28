@@ -8,16 +8,25 @@ import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ImagePreviewPolicy
+import com.decopa.filerion.core.JpegOrientation
 import com.decopa.filerion.core.PreviewDimensions
 import java.io.IOException
 import java.nio.ByteBuffer
+
+/** Only typed observations of the decoded header and owned encoded bytes. */
+internal data class ImageObservation(val bitmap: Bitmap, val encodedBytes: Int,
+    val decoderDimensions: PreviewDimensions, val jpegOrientation: Int?)
 
 /** Platform static-image decoder; never opens a second provider stream. */
 class SafImageReader(context: Context) {
     private val scoped = SafScopedReader(context)
 
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
-             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): Bitmap {
+             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): Bitmap =
+        readObservation(tree,parentId,entry,snapshot,cancellation).bitmap
+
+    internal fun readObservation(tree: Uri, parentId: String?, entry: DirectoryEntry,
+             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ImageObservation {
         if (!ImagePreviewPolicy.eligible(entry, snapshot)) throw IOException("Unsupported image preview")
         // Retain ownership until the scoped reader has revalidated metadata and
         // access after decoding, not merely after reading compressed bytes.
@@ -27,11 +36,14 @@ class SafImageReader(context: Context) {
                 val bytes = ImagePreviewPolicy.readObserved(open,observedSize,cancelled)
                 try {
                     cancellation.throwIfCanceled()
+                    val orientation = if (entry.mimeType == "image/jpeg") JpegOrientation.read(bytes) else null
+                    var reported: PreviewDimensions? = null
                     var target: PreviewDimensions? = null
                     val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
                         cancellation.throwIfCanceled()
                         if (info.mimeType != entry.mimeType) throw IOException("Decoded MIME type mismatch")
                         if (info.isAnimated) throw IOException("Animated image preview unsupported")
+                        reported = PreviewDimensions(info.size.width,info.size.height)
                         val size = ImagePreviewPolicy.dimensions(info.size.width, info.size.height)
                         target = size
                         decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
@@ -42,7 +54,7 @@ class SafImageReader(context: Context) {
                     cancellation.throwIfCanceled()
                     ImagePreviewPolicy.validateDecoded(bitmap.width, bitmap.height, bitmap.allocationByteCount,
                         target ?: throw IOException("Missing decoded dimensions"))
-                    bitmap
+                    ImageObservation(bitmap,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
                 } finally { bytes.fill(0) }
             }
             owned = null

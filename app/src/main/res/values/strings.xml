@@ -70,6 +70,8 @@
     <string name="preview_truncated">Partial text preview · maximum 64 KiB read and 8,192 displayed characters.</string>
     <string name="preview_image">Image preview</string>
     <string name="image_preview_unavailable">Image preview unavailable. Only bounded static JPEG, PNG and WebP are supported.</string>
+    <string name="image_preview_details">Decoder-reported dimensions: %1$d × %2$d. Preview: %3$d × %4$d. Observed encoded bytes: %5$d.</string>
+    <string name="image_preview_orientation">Declared JPEG EXIF orientation (1–8): %1$s. Header observation only, not verification of displayed rotation. Other EXIF fields are not inspected.</string>
     <string name="image_preview_notice">Read-only reduced preview. Original image is not modified.</string>
     <string name="open_external">Open with…</string>
     <string name="external_warning">Open %1$s in another app? The selected app receives read access to this file and may retain a copy. FILERION does not grant write or folder-wide access.</string>
