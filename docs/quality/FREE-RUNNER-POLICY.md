@@ -76,3 +76,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-28: 37th reviewed workflow standard-package-compare.yml, existing public-main standard Ubuntu read-only 20-minute cap, exact accepted app tree verification, temporary paired standard debug builds and lint, physical ZIP byte accounting, same manifest/signing boundaries. No new dependency, permission, upload, install, paid resource or release. CI pending.
 
 2026-12-28: 38th reviewed workflow standard-runtime-review.yml, public-main read-only standard hosted Ubuntu, 15-minute cap. Resolve only existing standard runtime graph, exact source and prior artifact comparison, passive JAR/POM and OSV evidence; no APK, candidate adoption, upload or release.
+
+2026-12-28: 39th reviewed workflow standard-build-review.yml, public-main standard hosted Ubuntu/read-only, 15-minute cap, exact app tree, three explicit build/test resolution graphs and bounded advisory lookup; no build/test repetition or adoption.
