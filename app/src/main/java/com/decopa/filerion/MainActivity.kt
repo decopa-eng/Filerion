@@ -94,6 +94,7 @@ import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
+import com.decopa.filerion.core.DraftReplaceSession
 import com.decopa.filerion.core.DraftExport
 import com.decopa.filerion.storage.SafDraftReader
 import com.decopa.filerion.core.ZipPreviewPolicy
@@ -1414,10 +1415,55 @@ class MainActivity : Activity() {
             setText(filename)
         }
         content.addView(name)
+        val replacementSession = DraftReplaceSession(draft)
+        var applyingReplacement = false
+        fun literalField(label: Int) = EditText(this).apply {
+            hint = getString(label)
+            contentDescription = getString(label)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter.LengthFilter(DraftReplaceSession.MAX_TERM))
+        }
+        val find = literalField(R.string.draft_find_literal)
+        val replacement = literalField(R.string.draft_replace_literal)
+        val reviewStatus = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        val previewButton = Button(this).apply { setText(R.string.draft_replace_preview) }
+        val applyButton = Button(this).apply { setText(R.string.draft_replace_apply); isEnabled = false }
+        val undoButton = Button(this).apply { setText(R.string.draft_replace_undo); isEnabled = false }
+        content.addView(find)
+        content.addView(replacement)
+        content.addView(previewButton)
+        content.addView(reviewStatus)
+        content.addView(applyButton)
+        content.addView(undoButton)
+        fun updateReplacementControls() {
+            applyButton.isEnabled = replacementSession.canApply
+            undoButton.isEnabled = replacementSession.canUndo
+        }
+        val termWatcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                replacementSession.invalidatePreview()
+                reviewStatus.text = ""
+                updateReplacementControls()
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        }
+        find.addTextChangedListener(termWatcher)
+        replacement.addTextChangedListener(termWatcher)
         editor.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 status.text = getString(R.string.draft_unchecked)
+                if (!applyingReplacement) replacementSession.edited()
+                reviewStatus.text = ""
+                updateReplacementControls()
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
@@ -1431,11 +1477,53 @@ class MainActivity : Activity() {
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener {
+            replacementSession.edited()
             editor.text?.clear()
             name.text?.clear()
+            find.text?.clear()
+            replacement.text?.clear()
+            reviewStatus.text = ""
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        fun currentDraft() = active && !loading && !pickerOpen && !exportSession.busy &&
+            tabs.active?.id == tabId && result === snapshot && propertiesDialog === dialog && dialog.isShowing
+        previewButton.setOnClickListener {
+            if (!currentDraft()) return@setOnClickListener
+            try {
+                val review = replacementSession.preview(editor.text.toString(),
+                    find.text.toString(),replacement.text.toString())
+                reviewStatus.text = if (review.matches == 0) getString(R.string.draft_replace_none)
+                    else getString(R.string.draft_replace_review,review.matches,review.bytes,review.excerpt)
+                if (review.first >= 0) editor.setSelection(review.first,review.end)
+            } catch (_: java.io.IOException) {
+                reviewStatus.text = getString(R.string.draft_replace_invalid)
+            }
+            updateReplacementControls()
+        }
+        fun setReplacementText(value: String) {
+            applyingReplacement = true
+            try { editor.setText(value) } finally { applyingReplacement = false }
+            updateReplacementControls()
+        }
+        applyButton.setOnClickListener {
+            if (!currentDraft()) return@setOnClickListener
+            val next = replacementSession.apply(editor.text.toString())
+            if (next != null) {
+                setReplacementText(next)
+                reviewStatus.text = getString(R.string.draft_replace_applied)
+            } else reviewStatus.text = getString(R.string.draft_replace_invalid)
+            updateReplacementControls()
+        }
+        undoButton.setOnClickListener {
+            if (!currentDraft()) return@setOnClickListener
+            val previous = replacementSession.undo(editor.text.toString())
+            if (previous != null) {
+                setReplacementText(previous)
+                reviewStatus.text = getString(R.string.draft_replace_undone)
+            } else reviewStatus.text = getString(R.string.draft_replace_invalid)
+            updateReplacementControls()
+        }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
             if (!active || loading || pickerOpen || exportSession.busy ||
                 tabs.active?.id != tabId || result !== snapshot || propertiesDialog !== dialog)

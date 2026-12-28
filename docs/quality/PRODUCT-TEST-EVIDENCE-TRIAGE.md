@@ -1,6 +1,6 @@
 # Product test evidence triage — 2026-12-28
 
-All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TRIAGE.json). No product status promotion. Default [696/696 exact build](DEVELOPMENT-BUILD-52289232767.json) on `b3334b23d829bdc82cf94932f12be0471ef89539`; selected range tests separately linked to [700/700 exact build](RANGE-SELECTION-BUILD-52298583198.json) on `9e89060e5d0f1488af266826686cec2f41e16cfd`. 83 reports in each run, individual XML not retained. Later extension/MIME source 917ba88 awaits its own result.
+All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TRIAGE.json). No product status promotion. Default [696/696 exact build](DEVELOPMENT-BUILD-52289232767.json) on `b3334b23d829bdc82cf94932f12be0471ef89539`; selected range tests separately linked to [700/700 exact build](RANGE-SELECTION-BUILD-52298583198.json) on `9e89060e5d0f1488af266826686cec2f41e16cfd`. 83 reports in each run, individual XML not retained. [704/704 metadata-selection build](METADATA-SELECTION-BUILD-52299183965.json) on exact 917ba88 is also verified; method identities are source-linked, not retained XML.
 
 | Classification | IDs |
 |---|---:|
@@ -71,6 +71,10 @@ Direct partial host = narrow relevant assertions only. Full-scope feature gated 
 - **WorkspaceQuotaTest** (workspace_quota) — Private workspace byte/entry admission charges unknown retained files and journal headroom; symlink/directory and reentrant mutation blocked. Residual: No eviction, scheduling fairness, device low-space measurement or real source access. [Exact source](https://github.com/decopa-eng/Filerion/blob/b3334b23d829bdc82cf94932f12be0471ef89539/app/src/test/java/com/decopa/filerion/core/WorkspaceQuotaTest.kt).
 - **ExplorerSelectionTest** (visible_range) — Inclusive forward/reverse visible selection; stale/cloned/hidden/duplicate rejected; changed order and other actions reset anchor. Residual: Exact 700-test source; actual long-press/TalkBack/render/device and subsequent 704-test extension/MIME revision not covered. [Exact source](https://github.com/decopa-eng/Filerion/blob/9e89060e5d0f1488af266826686cec2f41e16cfd/app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt).
 
+- **ExplorerSelectionTest** (metadata_selection) — exact visible extension/MIME selection, stale scope and anchor guards. [Exact source](https://github.com/decopa-eng/Filerion/blob/917ba885bcb0c16d0558fac7cecb560e3cb90bf8/app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt). No device acceptance.
+
 ## Preserve method evidence on the next necessary build
 
 Do not dispatch another Android build only to recover vanished reports. On the next required application or build-harness change, extend the existing JUnit XML loop to capture deterministic sorted suite/class/method identities and pass/fail/error/skip status, with report and testcase counts reconciled to the aggregate and exact GITHUB_SHA/run ID. Emit bounded structured log lines (or a narrowly scoped approved evidence artifact), not test stdout, stack traces, local paths or APK bytes. Check uniqueness, malformed reports, count mismatch and redaction using synthetic XML before adoption; never replace existing aggregate checks. Until observed, this is an implementation plan, not a working evidence collector.
+
+2026-12-28: method collector implemented in scripts/junit_evidence.py and invoked by Foundation after aggregate validation. Three local synthetic checks passed on exact locally tested candidate blobs 4587e0781ca87cab1131dc1bf548f04c21446a76 and 58569f2b26890956e4d1686848a2437c82163a80; actual runner integration pending. No test stdout/paths or APK uploaded.

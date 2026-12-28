@@ -723,6 +723,23 @@
       "app_source": "9e89060e5d0f1488af266826686cec2f41e16cfd",
       "host_run": 52298583198,
       "host_evidence": "docs/quality/RANGE-SELECTION-BUILD-52298583198.json"
+    },
+    {
+      "key": "metadata_selection",
+      "name": "ExplorerSelectionTest",
+      "blob_sha": "1ad81c502c74ac7a2649492e6a2d8419d31ba097",
+      "methods": [
+        "changedVisibleSubsetInvalidatesHiddenRangeAnchor",
+        "extensionMatchUsesFinalRawSuffixNotMimeAndOnlyVisibleFiles",
+        "mimeMatchIsExactCaseInsensitiveAndIndependentOfSuffix",
+        "matchingRejectsStaleScopeAndUnsupportedSuffixWithoutChangingSelection"
+      ],
+      "covered": "Exact visible final ASCII extension or declared case-insensitive MIME; cloned/hidden/stale inputs rejected and changed subset invalidates anchor.",
+      "gap": "No actual UI, OS provider or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt",
+      "app_source": "917ba885bcb0c16d0558fac7cecb560e3cb90bf8",
+      "host_run": 52299183965,
+      "host_evidence": "docs/quality/METADATA-SELECTION-BUILD-52299183965.json"
     }
   ],
   "rows": [
@@ -5248,7 +5265,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "visible_range"
+        "visible_range",
+        "metadata_selection"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -5284,7 +5302,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "search"
+        "search",
+        "metadata_selection"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",

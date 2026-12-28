@@ -83,3 +83,69 @@ internal object TextDraftPolicy {
         return TextDraft(original, bom)
     }
 }
+
+/** Dialog-local literal replacement. Never writes a file, evaluates a regex or executes code. */
+internal class DraftReplaceSession(private val draft: TextDraft) {
+    data class Review(val matches: Int, val first: Int, val end: Int,
+                      val bytes: Int, val excerpt: String)
+    private data class Plan(val before: String, val after: String)
+    private var pending: Plan? = null
+    private var undo: Plan? = null
+    val canApply: Boolean get() = pending != null
+    val canUndo: Boolean get() = undo != null
+
+    fun invalidatePreview() { pending = null }
+    fun edited() { pending = null; undo = null }
+
+    fun preview(input: String, find: String, replacement: String): Review {
+        pending = null
+        draft.check(input)
+        if (find.isEmpty() || find.length > MAX_TERM || replacement.length > MAX_TERM)
+            throw IOException("Invalid literal term length")
+        draft.check(find)
+        draft.check(replacement)
+        val out = StringBuilder(input.length)
+        var cursor = 0
+        var count = 0
+        var first = -1
+        while (true) {
+            val next = input.indexOf(find,cursor)
+            if (next < 0) break
+            if (out.length + (next-cursor) + replacement.length > TextDraftPolicy.MAX_CHARS)
+                throw IOException("Replacement exceeds draft limit")
+            if (first < 0) first = next
+            out.append(input,cursor,next).append(replacement)
+            cursor = next + find.length
+            count++
+        }
+        if (out.length + (input.length-cursor) > TextDraftPolicy.MAX_CHARS)
+            throw IOException("Replacement exceeds draft limit")
+        out.append(input,cursor,input.length)
+        val output = out.toString()
+        val stats = draft.check(output)
+        if (output != input) pending = Plan(input,output)
+        var start = maxOf(0,first-40)
+        if (start > 0 && start < output.length && Character.isLowSurrogate(output[start])) start--
+        var end = minOf(output.length,start+240)
+        if (end > start && end < output.length && Character.isHighSurrogate(output[end-1])) end--
+        val excerpt = if (first < 0) "" else
+            (if (start > 0) "…" else "") + output.substring(start,end) +
+                (if (end < output.length) "…" else "")
+        return Review(count,first,if (first < 0) -1 else first+find.length,stats.bytes,excerpt)
+    }
+
+    fun apply(current: String): String? {
+        val plan = pending.also { pending = null } ?: return null
+        if (current != plan.before) { undo = null; return null }
+        undo = plan
+        return plan.after
+    }
+
+    fun undo(current: String): String? {
+        pending = null
+        val plan = undo.also { undo = null } ?: return null
+        return if (current == plan.after) plan.before else null
+    }
+
+    companion object { const val MAX_TERM = 256 }
+}

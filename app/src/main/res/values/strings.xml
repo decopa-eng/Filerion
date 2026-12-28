@@ -116,6 +116,16 @@
     <string name="zip_folder_row">Folder · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s declared / %3$s compressed</string>
     <string name="draft_open">Text / code draft</string>
+    <string name="draft_find_literal">Find literal text (case-sensitive)</string>
+    <string name="draft_replace_literal">Replacement text (empty removes matches)</string>
+    <string name="draft_replace_preview">Preview replacement</string>
+    <string name="draft_replace_apply">Apply to draft</string>
+    <string name="draft_replace_undo">Undo last replacement</string>
+    <string name="draft_replace_none">No literal matches</string>
+    <string name="draft_replace_review">%1$d matches · result %2$d bytes\nResult excerpt: %3$s</string>
+    <string name="draft_replace_invalid">Invalid term, stale review or draft limit</string>
+    <string name="draft_replace_applied">Applied to draft only; original unchanged</string>
+    <string name="draft_replace_undone">Last replacement undone</string>
     <string name="draft_notice">Temporary draft. Check or export to a separate file; no in-place save or execution. A private recovery copy may remain once prepared. Interruption before preparation finishes may lose edits. Choose a new file, not an existing file, in the Android picker. Closing without export discards edits. UTF-8 · maximum 16,384 UTF-16 units.</string>
     <string name="draft_unavailable">Draft unavailable. Complete, bounded UTF-8 text with supported MIME and safe characters is required.</string>
     <string name="draft_check">Check draft</string>

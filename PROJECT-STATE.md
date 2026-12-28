@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest verified build (2026-12-28):** 917ba88, 704/704, 83 reports, signed zero-permission standard APK 4228512 bytes; [evidence](docs/quality/METADATA-SELECTION-BUILD-52299183965.json). New scoped literal draft search/replacement preview, apply and one-step undo plus method-level evidence capture authored, 708 expected; CI pending. No device/release/product pass.
+
 **Latest safety/range evidence review (2026-12-28):** 455-ID triage: 187 direct partial host, 50 full-scope gated, 177 unmatched. Default historical 696/696, separate 700/700 range evidence; current 704-test CI pending. All product statuses unchanged.
 
 **Latest verified range-selection build (2026-12-28):** [Foundation 52298583198](docs/quality/RANGE-SELECTION-BUILD-52298583198.json) exact source 9e89060 passed 700/700, 83 reports, lint and signed zero-permission standard APK (4221348 bytes). Current source 917ba88 704-test CI still in progress at observation. No device/release or product-test promotion. Historical 455-ID crosswalk remains pinned to b3334b2.
@@ -765,3 +767,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52299867741 on 4b7580a passed. Reviewed nine additional exact-source assertion groups, eight on historical b3334b2 and range on verified 9e89060/52298583198 (700/700). TST-255 direct partial, no device/product promotion; 917ba88 704-test Foundation 52299183965 still in_progress at observation. Updated crosswalk: 187 direct partial host, 50 full-scope gated, 177 unmatched. Preserve method-level evidence on next necessary build via scoped XML parsing plan, no new run solely for evidence. All 455 statuses not_run. No app or permission change. WP-11 in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Foundation 52299183965/job161742975812 passed 704/704 on 917ba88, zero failures/errors/skips, standard and isolated Connect assemble/lint/signature, no retained APK/XML. TST-255/257 metadata selection direct partial source group added. TST-386 bounded literal draft search/replace preview and explicit apply/one-step undo implemented, exact buffer and terms invalidated on changes; no regex/formatter/external write, original remains unchanged. Four targeted JUnit methods authored, expected 708. Foundation method evidence collector checks deterministic class/method/status and aggregate parity, emits bounded chunks without stdout, paths or APK. Local three synthetic collector tests passed; actual integration pending. WP-11 in progress, WP-12 pending.

@@ -116,6 +116,16 @@
     <string name="zip_folder_row">Klasör · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s beyan edilen / %3$s sıkıştırılmış</string>
     <string name="draft_open">Metin / kod taslağı</string>
+    <string name="draft_find_literal">Düz metin ara (büyük/küçük harf duyarlı)</string>
+    <string name="draft_replace_literal">Yeni metin (boş bırakmak eşleşmeleri siler)</string>
+    <string name="draft_replace_preview">Değişikliği önizle</string>
+    <string name="draft_replace_apply">Taslağa uygula</string>
+    <string name="draft_replace_undo">Son değiştirmeyi geri al</string>
+    <string name="draft_replace_none">Düz metin eşleşmesi yok</string>
+    <string name="draft_replace_review">%1$d eşleşme · sonuç %2$d bayt\nSonuçtan kesit: %3$s</string>
+    <string name="draft_replace_invalid">Geçersiz metin, eski önizleme veya taslak sınırı</string>
+    <string name="draft_replace_applied">Yalnızca taslağa uygulandı, özgün dosya değişmedi</string>
+    <string name="draft_replace_undone">Son değiştirme geri alındı</string>
     <string name="draft_notice">Geçici taslak. Denetle veya ayrı dosyaya aktar; yerinde kaydetme ve çalıştırma yok. Hazırlanan özel kurtarma kopyası kalabilir. Hazırlık bitmeden kesinti olursa düzenlemeler kaybolabilir. Android seçicisinde mevcut bir dosya değil, yeni dosya seç. Aktarmadan kapatmak düzenlemeleri atar. UTF-8 · en fazla 16.384 UTF-16 birimi.</string>
     <string name="draft_unavailable">Taslak açılamadı. Desteklenen MIME türünde, sınırlar içinde, güvenli karakterlerden oluşan eksiksiz UTF-8 metin gerekli.</string>
     <string name="draft_check">Taslağı denetle</string>

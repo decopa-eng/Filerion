@@ -8,13 +8,14 @@ import shutil
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
+from junit_evidence import collect as collect_junit_evidence
 from pathlib import Path
 from probe_toolchain import fetch, verify_sha
 from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
-EXPECTED_UNIT_TESTS = 704
+EXPECTED_UNIT_TESTS = 708
 
 def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
@@ -81,6 +82,15 @@ def main():
                     "expected":EXPECTED_UNIT_TESTS, "reports":len(results), **totals}),flush=True)
                 if not results or totals["tests"]!=EXPECTED_UNIT_TESTS or any(totals[k] for k in ("failures","errors","skipped")):
                     raise ValueError("Missing or failing Foundation tests")
+                method_totals, methods = collect_junit_evidence(results)
+                if method_totals != totals:
+                    raise ValueError("Method evidence disagrees with aggregate")
+                print("FOUNDATION_METHOD_INDEX "+json.dumps({
+                    "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+                    "reports":len(results),"count":len(methods)}),flush=True)
+                for offset in range(0,len(methods),25):
+                    print("FOUNDATION_METHODS "+json.dumps({
+                        "offset":offset,"cases":methods[offset:offset+25]},separators=(",",":")),flush=True)
                 print("FOUNDATION_UNIT_TESTS "+json.dumps(totals),flush=True)
         apks=list((proj/"app/build/outputs/apk/debug").glob("*.apk"))
         if len(apks)!=1: raise ValueError("Expected one debug APK")

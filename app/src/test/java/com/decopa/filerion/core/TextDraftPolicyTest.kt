@@ -79,4 +79,64 @@ class TextDraftPolicyTest {
         },null) }
         assertTrue(closed)
     }
+
+    @Test fun literalReplacePreviewApplyUndoPreserveOriginalAndLineEndings() {
+        val draft=read("\uFEFFa.*\r\na.*\nA.*")
+        val session=DraftReplaceSession(draft)
+        val review=session.preview(draft.original,"a.*","🙂")
+        assertEquals(2,review.matches)
+        assertEquals(0,review.first)
+        assertEquals(3,review.end)
+        assertTrue(session.canApply)
+        val result=requireNotNull(session.apply(draft.original))
+        assertEquals("🙂\r\n🙂\nA.*",result)
+        assertEquals(draft.check(result).bytes,review.bytes)
+        assertEquals("a.*\r\na.*\nA.*",draft.original)
+        assertNull(session.apply(result))
+        assertTrue(session.canUndo)
+        assertEquals(draft.original,session.undo(result))
+        assertNull(session.undo(draft.original))
+    }
+
+    @Test fun literalReplacementNonoverlapAndNoopAreExplicit() {
+        val draft=read("aaaa")
+        val session=DraftReplaceSession(draft)
+        assertEquals(2,session.preview(draft.original,"aa","").matches)
+        assertEquals("",session.apply(draft.original))
+        assertEquals(0,session.preview("x","z","q").matches)
+        assertFalse(session.canApply)
+        assertEquals(1,session.preview("x","x","x").matches)
+        assertFalse(session.canApply)
+    }
+
+    @Test fun literalReplacementRejectsStaleAndInvalidatedReviewAndUndo() {
+        val draft=read("a")
+        val session=DraftReplaceSession(draft)
+        session.preview("a","a","b")
+        assertNull(session.apply("changed"))
+        session.preview("a","a","b")
+        session.invalidatePreview()
+        assertNull(session.apply("a"))
+        session.preview("a","a","b")
+        assertEquals("b",session.apply("a"))
+        assertNull(session.undo("changed"))
+        session.preview("a","a","b")
+        assertEquals("b",session.apply("a"))
+        session.edited()
+        assertNull(session.undo("b"))
+    }
+
+    @Test fun literalReplacementBoundsAndMalformedTermsNeverLeavePendingPlan() {
+        val draft=read("a".repeat(TextDraftPolicy.MAX_CHARS))
+        val session=DraftReplaceSession(draft)
+        session.preview("a","a","b")
+        reject { session.preview(draft.original,"a","aa") }
+        assertFalse(session.canApply)
+        for (bad in listOf("","a".repeat(257),"\ud800","\u202e")) {
+            reject { session.preview("a",bad,"b") }
+            assertFalse(session.canApply)
+        }
+        reject { session.preview("a","a","\ud800") }
+        assertFalse(session.canApply)
+    }
 }
