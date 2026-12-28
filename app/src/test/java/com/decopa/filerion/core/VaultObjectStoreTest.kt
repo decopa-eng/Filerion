@@ -41,7 +41,11 @@ class VaultObjectStoreTest {
         val store = VaultObjectStore(root, 20, 8)
         val receipt = store.seal(ctx, 8, FixtureCipher(), ::input)
         val target = root.resolve(stem(ctx) + ".object")
-        assertEquals(VaultStoredObject(ctx, 4), receipt)
+        assertEquals(ctx, receipt.context)
+        assertEquals(4L, receipt.ciphertextBytes)
+        val hash = java.security.MessageDigest.getInstance("SHA-256").digest(byteArrayOf(42, 1, 2, 3))
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        assertEquals(hash, receipt.evidence.sha256)
         assertArrayEquals(byteArrayOf(42, 1, 2, 3), Files.readAllBytes(target))
         assertFalse(Files.exists(root.resolve(stem(ctx) + ".pending")))
         // A fresh owner cannot replace a prior object even if length matches.

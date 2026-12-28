@@ -12,10 +12,15 @@ import java.nio.file.Path
 import java.nio.file.StandardOpenOption.CREATE_NEW
 import java.nio.file.StandardOpenOption.WRITE
 import java.security.GeneralSecurityException
+import java.security.DigestInputStream
+import java.security.MessageDigest
 
 /** Observed exclusive ciphertext publication, not manifest membership or
  * authority to expose/delete plaintext. No plaintext digest or path persisted. */
-internal data class VaultStoredObject(val context: VaultObjectContext, val ciphertextBytes: Long)
+internal data class VaultStoredObject(val context: VaultObjectContext, val evidence: StagedCopyEvidence) {
+    init { require(evidence.bytes > context.plaintextBytes) }
+    val ciphertextBytes: Long get() = evidence.bytes
+}
 
 /** Unwired private ciphertext store. Trusted app-private parent, one process
  * owner, no concurrent external writers; callers provide explicit workspace
@@ -83,6 +88,12 @@ internal class VaultObjectStore(
     private class DiskStage(private val path: Path) : VaultEncryptedStage {
         private var opened = false
         private var forced = false
+        private var readDigest: MessageDigest? = null
+        fun evidence(bytes: Long): StagedCopyEvidence {
+            val digest = readDigest ?: throw IOException("Missing readback")
+            readDigest = null
+            return StagedCopyEvidence(bytes, digest.digest().joinToString("") { "%02x".format(it.toInt() and 255) })
+        }
         override fun openNewCiphertext(): OutputStream {
             if (opened) throw IOException("Stage already opened")
             val channel = FileChannel.open(path, CREATE_NEW, WRITE, NOFOLLOW_LINKS)
@@ -102,7 +113,11 @@ internal class VaultObjectStore(
         override fun reopenCiphertext(): InputStream {
             if (!forced || !Files.isRegularFile(path, NOFOLLOW_LINKS))
                 throw IOException("Stage not ready")
-            return Files.newInputStream(path, NOFOLLOW_LINKS)
+            if (readDigest != null) throw IOException("Stage already read")
+            val digest = MessageDigest.getInstance("SHA-256")
+            val input = Files.newInputStream(path, NOFOLLOW_LINKS)
+            readDigest = digest
+            return DigestInputStream(input, digest)
         }
     }
 
@@ -126,11 +141,13 @@ internal class VaultObjectStore(
             vacant(target)
             vacant(pending)
             admit(maxCiphertextBytes, cancelled)
+            val stage = DiskStage(pending)
             VaultObjectStreams.sealVerified(context, maxCiphertextBytes, cipher,
-                DiskStage(pending), openPlaintext, cancelled)
+                stage, openPlaintext, cancelled)
             if (!Files.isRegularFile(pending, NOFOLLOW_LINKS)) throw rejected()
             val size = Files.size(pending)
             if (size <= context.plaintextBytes || size > maxCiphertextBytes) throw rejected()
+            val evidence = stage.evidence(size)
             check(cancelled)
             // The trusted single-writer contract excludes changes between
             // verified readback and this exclusive same-directory hard link.
@@ -140,7 +157,7 @@ internal class VaultObjectStore(
                 throw rejected()
             // No caller callback after link. Cleanup only the owned stage name.
             Files.delete(pending)
-            VaultStoredObject(context, size)
+            VaultStoredObject(context, evidence)
         } finally { active = false }
     }
 }
