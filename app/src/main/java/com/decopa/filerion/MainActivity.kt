@@ -2392,6 +2392,8 @@ class MainActivity : Activity() {
             if (!active || loading || pickerOpen || exportSession.busy ||
                 tabs.active?.id != tabId || tree != selected || trail !== expected || result !== snapshot) return false
             if (!isGrantedTree(selected)) {
+                propertiesDialog?.dismiss()
+                propertiesDialog = null
                 clearDeniedListing()
                 message = R.string.access_denied
                 render()
@@ -2494,7 +2496,11 @@ class MainActivity : Activity() {
                     signal = null
                     task = null
                     loading = false
-                    if (observed != null) {
+                    if (!isGrantedTree(selected)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (observed != null) {
                         tabs.navigate(observed)
                         result = null
                         load()

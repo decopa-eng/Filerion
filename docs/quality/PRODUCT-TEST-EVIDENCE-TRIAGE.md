@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 205 |
+| direct_partial_host | 208 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 157 |
+| unmatched_direct_evidence | 154 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -228,3 +228,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [745/745 initial subtree build](SUBTREE-ANALYSIS-BUILD-52345057934.json) and [method index](JUNIT-METHODS-52345057934.json). TST-353 bounded traversal partial host evidence; 209 method-subset rows, 158 unmatched, all 455 not_run. Cap-boundary identity check refined using the existing regression; exact new CI required (745 unchanged).
 
 2026-12-28: [750/750 descriptor completion build](SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json) and [method index](JUNIT-METHODS-52349585606.json); [745/745 subtree cap refinement](SUBTREE-CAP-BUILD-52348365422.json) and [749/749 scoped length build](SAF-OBSERVED-LENGTH-BUILD-52348946777.json) also verified. TST-353 updated to exact cap refinement; TST-173 now has narrow synthetic close fault/journal/source-preservation evidence, not actual descriptor delivery or provider durability. TST-265 uses accepted platform Activity interpretation, historical requirement retained. 210 method-subset rows, 157 unmatched, all 455 not_run. No new host run or app change.
+
+2026-12-28: [752/752 initial foreground shortcuts](FOLDER-SHORTCUTS-BUILD-52352823355.json) and [method index](JUNIT-METHODS-52352823355.json); TST-017/260/296 partial bounded reference/reobservation assertions, 213 method-subset rows, 154 unmatched, all 455 not_run. No persistent favorites, real provider/profile or actual UI acceptance. Subsequent UI refinement requires exact CI.

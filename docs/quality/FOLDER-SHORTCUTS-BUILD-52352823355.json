@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "commit": "efcecbbb80fd5430226a2d3a76362d1cc2540822",
+  "run_id": 52352823355,
+  "job_id": 161924614593,
+  "conclusion": "success",
+  "planning_run": 52352823074,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 752,
+    "reports": 95,
+    "tests": 752,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "efcecbbb80fd5430226a2d3a76362d1cc2540822",
+    "apk_sha256": "762d3e85beef3d7b4cfacce16f9d2adf06e207e9e60944b792a4a57ca020f5d7",
+    "apk_bytes": 4429081,
+    "unit_tests": {
+      "tests": 752,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "efcecbbb80fd5430226a2d3a76362d1cc2540822",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "5508af3f61ca50c42f4e73426b673923b42f0ed7ef5dbb4950f012ab2896be4b",
+    "apk_bytes": 4429201,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52352823355.json",
+  "method_count": 752,
+  "method_chunks": 31,
+  "scope": "Initial foreground shortcuts; two exact host methods, compile/lint/static guards only. Actual provider/device and subsequent callback/snapshot refinement not qualified."
+}

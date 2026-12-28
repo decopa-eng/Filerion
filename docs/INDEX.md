@@ -703,3 +703,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (749)](quality/JUNIT-METHODS-52348946777.json)
 - [Verified saf descriptor completion (750 host tests)](quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json)
 - [Observed method identities and outcomes (750)](quality/JUNIT-METHODS-52349585606.json)
+
+- [Verified initial foreground shortcuts (752 host tests)](quality/FOLDER-SHORTCUTS-BUILD-52352823355.json)
+- [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52352823355.json)

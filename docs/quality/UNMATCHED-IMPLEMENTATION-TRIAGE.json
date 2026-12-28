@@ -3,22 +3,19 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 157,
+  "unmatched_count": 154,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
       "key": "user_facing_local",
       "next_action": "Prioritize bounded, read-only or separately staged user features. Current slice TST-049/360 filename heuristic authored; no content similarity or automatic deletion.",
       "ids": [
-        "TST-017",
         "TST-018",
         "TST-057",
         "TST-067",
-        "TST-260",
         "TST-286",
         "TST-291",
         "TST-295",
-        "TST-296",
         "TST-297",
         "TST-298",
         "TST-339",
@@ -359,5 +356,15 @@
     "scope": "750 exact host tests passed; synthetic close fault protects source and unresolved checkpoint only",
     "evidence": "docs/quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json",
     "remaining": "No actual Android reliable descriptor error delivery, positive acknowledgement, late/unsupported provider errors or durability."
+  },
+  "foreground_shortcuts_slice": {
+    "ids": [
+      "TST-017",
+      "TST-260",
+      "TST-296"
+    ],
+    "scope": "Initial 752 host tests passed, two scoped shortcut methods",
+    "evidence": "docs/quality/FOLDER-SHORTCUTS-BUILD-52352823355.json",
+    "remaining": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification."
   }
 }

@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 205,
+    "direct_partial_host": 208,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 157,
+    "unmatched_direct_evidence": 154,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2266,6 +2266,22 @@
       "host_run": 52349585606,
       "host_evidence": "docs/quality/SAF-DESCRIPTOR-COMPLETION-BUILD-52349585606.json",
       "method_index": "docs/quality/JUNIT-METHODS-52349585606.json"
+    },
+    {
+      "key": "foreground_shortcuts_exact",
+      "name": "FolderShortcutsTest",
+      "blob_sha": "c6fb9be08ec0ee60d4981fcae327b845f29cbbc3",
+      "methods": [
+        "shortcutsAreTabBoundLimitedAndClearedWithoutRelinking",
+        "reobservesExactCompleteAncestryAndRejectsStaleDeniedOrCancelledPaths"
+      ],
+      "covered": "Bounded tab-bound in-memory references, removal/clear, exact complete ancestor reobservation, changed name/identity/known metadata, partial/duplicate listing, denial, cancellation and time budget.",
+      "gap": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderShortcutsTest.kt",
+      "app_source": "efcecbbb80fd5430226a2d3a76362d1cc2540822",
+      "host_run": 52352823355,
+      "host_evidence": "docs/quality/FOLDER-SHORTCUTS-BUILD-52352823355.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52352823355.json"
     }
   ],
   "rows": [
@@ -2828,11 +2844,29 @@
         "FLR-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "foreground_shortcuts_exact"
+      ],
+      "device_scenarios": [
+        "D1"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse bounded foreground-only reference/reobservation assertions; actual provider lifecycle and unimplemented persistent/profile behavior remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "foreground_shortcuts_exact",
+          "methods": [
+            "shortcutsAreTabBoundLimitedAndClearedWithoutRelinking",
+            "reobservesExactCompleteAncestryAndRejectsStaleDeniedOrCancelledPaths"
+          ],
+          "registry_steps": [
+            "Scoped favorites/labels; mark unavailable references."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification."
+        }
+      ]
     },
     {
       "id": "TST-018",
@@ -10033,11 +10067,28 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "foreground_shortcuts_exact"
+      ],
+      "device_scenarios": [
+        "D1"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse bounded foreground-only reference/reobservation assertions; actual provider lifecycle and unimplemented persistent/profile behavior remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "foreground_shortcuts_exact",
+          "methods": [
+            "reobservesExactCompleteAncestryAndRejectsStaleDeniedOrCancelledPaths"
+          ],
+          "registry_steps": [
+            "Open shortcut before/after changes, attempt reconnect."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification."
+        }
+      ]
     },
     {
       "id": "TST-261",
@@ -10988,11 +11039,29 @@
         "FLR-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "foreground_shortcuts_exact"
+      ],
+      "device_scenarios": [
+        "D1"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse bounded foreground-only reference/reobservation assertions; actual provider lifecycle and unimplemented persistent/profile behavior remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "foreground_shortcuts_exact",
+          "methods": [
+            "shortcutsAreTabBoundLimitedAndClearedWithoutRelinking",
+            "reobservesExactCompleteAncestryAndRejectsStaleDeniedOrCancelledPaths"
+          ],
+          "registry_steps": [
+            "Create references; rename original; replace same path; revoke and remount different volume."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android/provider behavior, stable identity after reuse, persistent favorites/labels, profile or reconnect qualification."
+        }
+      ]
     },
     {
       "id": "TST-297",
@@ -15020,7 +15089,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance. Top-level 696-test build fields are historical baseline; active groups have exact source/run pins. Latest verified full host suite is 750, not 455 product acceptance.",
+  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance. Top-level 696-test build fields are historical baseline; active groups have exact source/run pins. Latest verified full host suite is 752, not 455 product acceptance.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -16050,6 +16119,25 @@
       "note": "Exact cap 745, scoped length 749, descriptor close 750 CI passed; TST-353 exact refinement and TST-173 narrow synthetic journal failure linked. No product promotion; no new run.",
       "method_index": "docs/quality/JUNIT-METHODS-52349585606.json",
       "rows_with_method_subsets": 210,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "efcecbbb80fd5430226a2d3a76362d1cc2540822",
+      "previous_counts": {
+        "direct_partial_host": 205,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 157,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "foreground_shortcuts_exact"
+      ],
+      "note": "Initial 752 exact host tests verified; TST-017/260/296 narrow foreground shortcuts only. Subsequent UI refinement pending exact build. No product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52352823355.json",
+      "rows_with_method_subsets": 213,
       "remaining_provisional_links": 0
     }
   ]
