@@ -482,4 +482,54 @@ class VaultObjectStoreTest {
             assertEquals(1,backend.creates)
         } finally { key.fill(0) }
     }
+
+    @Test fun boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious() {
+        val root=temp.newFolder().toPath()
+        val records=VaultDeviceRecordStore(temp.root.toPath().resolve("add-records"),
+            VaultDeviceKeys(BindingKeys()))
+        val store=VaultObjectStore(root,4096,16)
+        val ctx=context()
+        val key=ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id=VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val slot=VaultDeviceSlot(ctx.vault,ctx.generation,UUID.randomUUID())
+        val binding=VaultSnapshotBinding(id,slot)
+        val next=id.copy(sequence=2,id=UUID.randomUUID())
+        val added=ctx.copy(objectId=UUID.randomUUID())
+        try {
+            val first=store.seal(ctx,8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(first),FixtureCipher(),4)
+            records.provision(slot,key)
+            val oldPath=root.resolve(manifestStem(id)+".manifest")
+            val oldBytes=Files.readAllBytes(oldPath)
+            fun add(selected: VaultManifestId=next, member: VaultObjectContext=added,
+                    budget: Long=12, source: ()->InputStream=::input) =
+                store.addBoundObject(binding,selected,member,records,{ FixtureCipher() },8,budget,source)
+            denied { add(selected=next.copy(sequence=3),source={ error("Must not open") }) }
+            denied { add(member=ctx,source={ error("Must not open") }) }
+            denied { add(budget=11,source={ error("Must not open") }) }
+            denied { VaultObjectStore(root,4096,5).addBoundObject(binding,next,added,records,
+                { FixtureCipher() },8,12,{ error("Quota before source") }) }
+            val result=add(source={
+                denied { store.openBoundSnapshot(binding,records,{ FixtureCipher() },4) }
+                input()
+            })
+            assertEquals(VaultSnapshotBinding(next,slot),result.binding)
+            assertEquals(setOf(first,result.member),store.openBoundSnapshot(result.binding,records,
+                { FixtureCipher() },8).toSet())
+            assertEquals(listOf(first),store.openBoundSnapshot(binding,records,{ FixtureCipher() },4))
+            assertArrayEquals(oldBytes,Files.readAllBytes(oldPath))
+            denied { add(source={ error("Must not retry") }) }
+            val failed=next.copy(id=UUID.randomUUID())
+            val orphan=added.copy(objectId=UUID.randomUUID())
+            val firstPath=root.resolve(stem(ctx)+".object")
+            val original=Files.readAllBytes(firstPath)
+            Files.write(firstPath,byteArrayOf(42,1,2,9))
+            denied { add(failed,orphan) }
+            assertFalse(Files.exists(root.resolve(manifestStem(failed)+".manifest")))
+            assertTrue(Files.isRegularFile(root.resolve(stem(orphan)+".object")))
+            assertArrayEquals(oldBytes,Files.readAllBytes(oldPath))
+            Files.write(firstPath,original)
+            assertEquals(listOf(first),store.openBoundSnapshot(binding,records,{ FixtureCipher() },4))
+        } finally { key.fill(0) }
+    }
 }

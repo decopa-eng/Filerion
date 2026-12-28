@@ -581,3 +581,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Historical JSR305 reference implementation BSD license](research/JSR305-HISTORICAL-RI-BSD-LICENSE.txt)
 - [Residual source review failed observation](quality/VAULT-ORIGIN-52229560844-FAILURE.json)
 - [Vault creation ceremony](../app/src/main/java/com/decopa/filerion/core/VaultCreation.kt)
+- [Residual Vault origin evidence](quality/VAULT-ORIGIN-RESIDUAL-52229940619.json)

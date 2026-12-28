@@ -97,6 +97,15 @@ class TinkVaultBackupCandidateTest {
         } finally { key.fill(0) }
     }
 
+    private class DeviceKeys : VaultDeviceKeyStore {
+        private val keys=mutableMapOf<VaultDeviceSlot,javax.crypto.SecretKey>()
+        override fun createUnused(slot: VaultDeviceSlot) {
+            check(!keys.containsKey(slot))
+            keys[slot]=javax.crypto.spec.SecretKeySpec(ByteArray(32).also { SecureRandom().nextBytes(it) },"AES")
+        }
+        override fun existing(slot: VaultDeviceSlot)=keys[slot]
+    }
+
     @Test fun realPortableBackupRestoresIndependentEncryptedStore() {
         bundle(listOf(0, 131073)).use { backup ->
             val root = temp.root.toPath().resolve("restored")
@@ -142,6 +151,23 @@ class TinkVaultBackupCandidateTest {
                     }
                 }
             } finally { recovered.fill(0) }
+            val records=VaultDeviceRecordStore(temp.root.toPath().resolve("append-device"),VaultDeviceKeys(DeviceKeys()))
+            val slot=VaultDeviceSlot(backup.id.vault,backup.id.generation,UUID.randomUUID())
+            val bound=store.bindRecoveredSnapshot(backup.id,backup.recovery,backup.record,
+                VaultRecoveryCode.encode(backup.secret),slot,records,TinkVaultObjectCipherCandidate::fromDataKey,
+                backup.objectBytes)
+            val next=backup.id.copy(sequence=backup.id.sequence+1,id=UUID.randomUUID())
+            val context=VaultObjectContext(backup.id.vault,backup.id.generation,UUID.randomUUID(),1,8193)
+            val addition=store.addBoundObject(bound,next,context,records,TinkVaultObjectCipherCandidate::fromDataKey,
+                16384,backup.objectBytes+16384,{ ByteArrayInputStream(ByteArray(8193){7}) })
+            assertEquals(VaultSnapshotBinding(next,slot),addition.binding)
+            assertEquals((entries+addition.member).toSet(),store.openBoundSnapshot(addition.binding,records,
+                TinkVaultObjectCipherCandidate::fromDataKey,backup.objectBytes+16384).toSet())
+            assertEquals(entries,store.openBoundSnapshot(bound,records,
+                TinkVaultObjectCipherCandidate::fromDataKey,backup.objectBytes))
+            val added=store.readBoundObject(addition.binding,addition.member,records,
+                TinkVaultObjectCipherCandidate::fromDataKey,8193)
+            try { assertArrayEquals(ByteArray(8193){7},added) } finally { added.fill(0) }
             val repeat = VaultRecoveryCode.encode(backup.secret)
             denied { store.restoreBackup(backup.id,backup.recovery,repeat,backup.size,
                 { error("Existing store") }, { error("Must not read") }) }

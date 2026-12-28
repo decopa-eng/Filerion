@@ -25,6 +25,9 @@ internal data class VaultSnapshotBinding(val manifest: VaultManifestId, val slot
     init { require(manifest.vault == slot.vault && manifest.generation == slot.generation) }
 }
 
+/** A newly published snapshot and its new member, not a current pointer. */
+internal data class VaultAddition(val binding: VaultSnapshotBinding, val member: VaultStoredObject)
+
 /** Unwired private ciphertext store. Trusted app-private parent, one process
  * owner, no concurrent external writers; callers provide explicit workspace
  * and object budgets and an independently admitted cipher. No directory
@@ -71,14 +74,14 @@ internal class VaultObjectStore(
     /** Bounded, conservative logical quota. Existing hard-link aliases count
      * separately. Reserve two names and two logical sizes for uncertain
      * publication; no destructive cleanup or reliance on free-space estimates. */
-    private fun admit(bytes: Long, cancelled: () -> Boolean) {
-        if (bytes > maxStoredBytes / 2) throw rejected()
+    private fun admit(bytes: Long, cancelled: () -> Boolean, reservedNames: Int = 2) {
+        if (bytes < 0 || bytes > maxStoredBytes / 2 || reservedNames !in 2..maxEntries) throw rejected()
         var remaining = maxStoredBytes - bytes * 2
         var count = 0
         Files.newDirectoryStream(directory).use { entries ->
             for (entry in entries) {
                 check(cancelled)
-                if (++count > maxEntries - 2) throw rejected()
+                if (++count > maxEntries - reservedNames) throw rejected()
                 val attrs = Files.readAttributes(entry,
                     java.nio.file.attribute.BasicFileAttributes::class.java, NOFOLLOW_LINKS)
                 if (!attrs.isRegularFile || attrs.size() < 0 || attrs.size() > remaining)
@@ -131,31 +134,37 @@ internal class VaultObjectStore(
             maxCiphertextBytes > maxStoredBytes / 2) throw rejected()
         active = true
         try {
-            check(cancelled)
-            initialize()
-            val pending = directory.resolve(stem(context) + ".pending")
-            val target = directory.resolve(stem(context) + ".object")
-            vacant(target)
-            vacant(pending)
-            admit(maxCiphertextBytes, cancelled)
-            val stage = DiskStage(pending)
-            val evidence = VaultObjectStreams.sealVerified(context, maxCiphertextBytes, cipher,
-                stage, openPlaintext, cancelled)
-            if (!Files.isRegularFile(pending, NOFOLLOW_LINKS)) throw rejected()
-            val size = Files.size(pending)
-            if (size <= context.plaintextBytes || size > maxCiphertextBytes) throw rejected()
-            if (evidence.bytes != size) throw rejected()
-            check(cancelled)
-            // The trusted single-writer contract excludes changes between
-            // verified readback and this exclusive same-directory hard link.
-            Files.createLink(target, pending)
-            if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
-                !Files.isSameFile(pending, target) || Files.size(target) != size)
-                throw rejected()
-            // No caller callback after link. Cleanup only the owned stage name.
-            Files.delete(pending)
-            VaultStoredObject(context, evidence)
+            sealLocked(context,maxCiphertextBytes,cipher,openPlaintext,cancelled)
         } finally { active = false }
+    }
+
+    private fun sealLocked(context: VaultObjectContext, maxCiphertextBytes: Long,
+                           cipher: VaultObjectCipher, openPlaintext: () -> InputStream,
+                           cancelled: () -> Boolean): VaultStoredObject {
+        check(cancelled)
+        initialize()
+        val pending = directory.resolve(stem(context) + ".pending")
+        val target = directory.resolve(stem(context) + ".object")
+        vacant(target)
+        vacant(pending)
+        admit(maxCiphertextBytes, cancelled)
+        val stage = DiskStage(pending)
+        val evidence = VaultObjectStreams.sealVerified(context, maxCiphertextBytes, cipher,
+            stage, openPlaintext, cancelled)
+        if (!Files.isRegularFile(pending, NOFOLLOW_LINKS)) throw rejected()
+        val size = Files.size(pending)
+        if (size <= context.plaintextBytes || size > maxCiphertextBytes) throw rejected()
+        if (evidence.bytes != size) throw rejected()
+        check(cancelled)
+        // The trusted single-writer contract excludes changes between
+        // verified readback and this exclusive same-directory hard link.
+        Files.createLink(target, pending)
+        if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
+            !Files.isSameFile(pending, target) || Files.size(target) != size)
+            throw rejected()
+        // No caller callback after link. Cleanup only the owned stage name.
+        Files.delete(pending)
+        return VaultStoredObject(context, evidence)
     }
 
     /** Authenticate the independently selected snapshot before opening any
@@ -242,56 +251,62 @@ internal class VaultObjectStore(
         active = true
         val ownedKey = dataKey.copyOf()
         try {
-            check(cancelled)
-            val snapshot = entries.toList()
-            if (snapshot.size > VaultManifest.MAX_ENTRIES || snapshot.size > maxEntries)
-                throw rejected()
-            var remaining = maxVerifyBytes
-            val identities = HashSet<java.util.UUID>()
-            for (entry in snapshot) {
-                check(cancelled)
-                if (entry.context.vault != id.vault || entry.context.generation != id.generation ||
-                    !identities.add(entry.context.objectId) || entry.ciphertextBytes > remaining)
-                    throw rejected()
-                remaining -= entry.ciphertextBytes
-            }
-            initialize()
-            val stem = manifestStem(id)
-            val pending = directory.resolve(stem + ".manifest.pending")
-            val target = directory.resolve(stem + ".manifest")
-            vacant(pending)
-            vacant(target)
-            // Exact v1 encoded size (including header, IV, count and tag).
-            // Obtain it from the codec to avoid duplicating wire constants.
-            val size = VaultManifest.encodedSize(snapshot.size)
-            admit(size.toLong(), cancelled)
-            val encoded = FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
-                val bytes = VaultManifest.seal(id, ownedKey, snapshot)
-                if (bytes.size != size) throw rejected()
-                val buffer = java.nio.ByteBuffer.wrap(bytes)
-                while (buffer.hasRemaining()) {
-                    check(cancelled)
-                    if (channel.write(buffer) <= 0) throw rejected()
-                }
-                channel.force(true)
-                bytes
-            }
-            val observed = readManifest(pending, cancelled)
-            if (!observed.contentEquals(encoded)) throw rejected()
-            val verified = verifyEntries(VaultManifest.open(id, ownedKey, observed),
-                cipher, maxVerifyBytes, cancelled)
-            if (verified != snapshot.sortedBy { it.context.objectId }) throw rejected()
-            check(cancelled)
-            Files.createLink(target, pending)
-            if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
-                !Files.isSameFile(target, pending) || Files.size(target) != size.toLong())
-                throw rejected()
-            Files.delete(pending)
-            id
+            publishManifestLocked(id,ownedKey,entries,cipher,maxVerifyBytes,cancelled)
         } finally {
             ownedKey.fill(0)
             active = false
         }
+    }
+
+    private fun publishManifestLocked(id: VaultManifestId, dataKey: ByteArray,
+                                      entries: List<VaultStoredObject>, cipher: VaultObjectCipher,
+                                      maxVerifyBytes: Long, cancelled: () -> Boolean): VaultManifestId {
+        check(cancelled)
+        val snapshot = entries.toList()
+        if (snapshot.size > VaultManifest.MAX_ENTRIES || snapshot.size > maxEntries)
+            throw rejected()
+        var remaining = maxVerifyBytes
+        val identities = HashSet<java.util.UUID>()
+        for (entry in snapshot) {
+            check(cancelled)
+            if (entry.context.vault != id.vault || entry.context.generation != id.generation ||
+                !identities.add(entry.context.objectId) || entry.ciphertextBytes > remaining)
+                throw rejected()
+            remaining -= entry.ciphertextBytes
+        }
+        initialize()
+        val stem = manifestStem(id)
+        val pending = directory.resolve(stem + ".manifest.pending")
+        val target = directory.resolve(stem + ".manifest")
+        vacant(pending)
+        vacant(target)
+        // Exact v1 encoded size (including header, IV, count and tag).
+        // Obtain it from the codec to avoid duplicating wire constants.
+        val size = VaultManifest.encodedSize(snapshot.size)
+        admit(size.toLong(), cancelled)
+        val encoded = FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
+            val bytes = VaultManifest.seal(id, dataKey, snapshot)
+            if (bytes.size != size) throw rejected()
+            val buffer = java.nio.ByteBuffer.wrap(bytes)
+            while (buffer.hasRemaining()) {
+                check(cancelled)
+                if (channel.write(buffer) <= 0) throw rejected()
+            }
+            channel.force(true)
+            bytes
+        }
+        val observed = readManifest(pending, cancelled)
+        if (!observed.contentEquals(encoded)) throw rejected()
+        val verified = verifyEntries(VaultManifest.open(id, dataKey, observed),
+            cipher, maxVerifyBytes, cancelled)
+        if (verified != snapshot.sortedBy { it.context.objectId }) throw rejected()
+        check(cancelled)
+        Files.createLink(target, pending)
+        if (!Files.isRegularFile(target, NOFOLLOW_LINKS) ||
+            !Files.isSameFile(target, pending) || Files.size(target) != size.toLong())
+            throw rejected()
+        Files.delete(pending)
+        return id
     }
 
     /** Open only the explicitly expected final manifest name. Pending and
@@ -680,5 +695,64 @@ internal class VaultObjectStore(
             key.fill(0)
             active = false
         }
+    }
+
+    /** Add one new object to an explicitly selected authenticated snapshot.
+     * Old snapshots remain immutable. Caller chooses fresh IDs; a failed
+     * operation can leave an orphan ciphertext or pending record, never
+     * authorization to delete the source or retry the same identity.
+     * Hold the owner guard across both writes and all callbacks. */
+    @Synchronized
+    fun addBoundObject(binding: VaultSnapshotBinding, next: VaultManifestId,
+                       context: VaultObjectContext, records: VaultDeviceRecordStore,
+                       cipherFactory: (ByteArray) -> VaultObjectCipher,
+                       maxCiphertextBytes: Long, maxVerifyBytes: Long,
+                       openPlaintext: () -> InputStream,
+                       cancelled: () -> Boolean = { false }): VaultAddition = checked {
+        val old = binding.manifest
+        if (active || old.sequence == Long.MAX_VALUE || next.sequence != old.sequence + 1 ||
+            next.vault != old.vault || next.generation != old.generation || next.id == old.id ||
+            context.vault != old.vault || context.generation != old.generation ||
+            context.revision != 1L || maxCiphertextBytes <= context.plaintextBytes ||
+            maxCiphertextBytes > maxStoredBytes / 2 || maxVerifyBytes < 0 ||
+            maxVerifyBytes > maxStoredBytes) throw rejected()
+        active = true
+        try {
+            check(cancelled)
+            val key = records.open(binding.slot)
+            try {
+                if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
+                val prior = VaultManifest.open(old,key,
+                    readManifest(directory.resolve(manifestStem(old)+".manifest"),cancelled))
+                if (prior.size >= VaultManifest.MAX_ENTRIES || prior.size >= maxEntries ||
+                    prior.any { it.context.objectId == context.objectId }) throw rejected()
+                var remaining = maxVerifyBytes
+                for (entry in prior) {
+                    check(cancelled)
+                    if (entry.ciphertextBytes > remaining) throw rejected()
+                    remaining -= entry.ciphertextBytes
+                    val path = directory.resolve(stem(entry.context)+".object")
+                    if (!Files.isRegularFile(path, NOFOLLOW_LINKS) ||
+                        Files.size(path) != entry.ciphertextBytes) throw rejected()
+                }
+                if (maxCiphertextBytes > remaining) throw rejected()
+                val manifestBytes = VaultManifest.encodedSize(prior.size+1).toLong()
+                if (manifestBytes > maxStoredBytes / 2 - maxCiphertextBytes) throw rejected()
+                val nextStem = manifestStem(next)
+                vacant(directory.resolve(nextStem+".manifest"))
+                vacant(directory.resolve(nextStem+".manifest.pending"))
+                vacant(directory.resolve(stem(context)+".object"))
+                vacant(directory.resolve(stem(context)+".pending"))
+                // Conservative simultaneous headroom for both stages and links.
+                admit(maxCiphertextBytes+manifestBytes,cancelled,4)
+                val cipher = cipherFactory(key)
+                val member = sealLocked(context,maxCiphertextBytes,cipher,openPlaintext,cancelled)
+                // Full final authentication of all members once, after the
+                // object write. Corrupt old content leaves an orphan object,
+                // but never an accepted new snapshot. No prior full scan.
+                publishManifestLocked(next,key,prior+member,cipher,maxVerifyBytes,cancelled)
+                VaultAddition(VaultSnapshotBinding(next,binding.slot),member)
+            } finally { key.fill(0) }
+        } finally { active = false }
     }
 }
