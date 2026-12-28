@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest copy/recovery evidence review (2026-12-28):** 26 registry rows audited against observed 712-source methods, 85 rows now have explicit method subsets. Current checksum source 6f02a18 Foundation 52304485397 pending, planning 52304485300 passed. No new app changes or repeat Android run; all 455 product statuses unchanged.
+
 **Latest application change (2026-12-28):** single-file SHA-256 digest and strict manual comparison in properties, exact scoped known-size read up to 32 MiB; three targeted host tests authored (715 expected). Prior 712/712 on 43c9eab verified; new CI pending. No source authenticity, stable version, manifest parsing, device or release claim.
 
 **Latest verified build and assertion audit (2026-12-28):** 43c9eab passed 712/712, 84 reports and all 712 method identities retained; signed zero-permission standard APK 4266256 bytes. [Build](docs/quality/BATCH-RENAME-BUILD-52302361374.json), [method index](docs/quality/JUNIT-METHODS-52302361374.json). 26 Explorer/rename registry rows reviewed, 61 rows have explicit method subsets; broader historical associations provisional. All 455 product statuses not_run. WP-11 remains active.
@@ -800,3 +802,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52303825852 on dd9de48 passed. TST-159 partial implementation: exact selected file SHA-256, known observed size up to 32 MiB, existing scoped reader and bounded exact hash, no external writes; manual strict 64 ASCII hex comparison with explicit observed-byte/non-authenticity labels. EN/TR, stale dialog callback guard; three host regression tests for exact digest and malformed expected value, stale/unsupported scope, length/cancel/close. Expected 715, actual CI pending. No manifest support or full TST-337 acceptance. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. SHA-256 source review: exact bounded read and close/cancellation, no file writes, observed bytes not provenance; 715-test Foundation pending. Six exact 712-source test groups used to correct 52 coarse copy/stage/checkpoint links across 26 rows. No additional Android run. WP-11 in progress, WP-12 pending.
