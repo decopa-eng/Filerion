@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest evidence review (2026-12-28):** 455-ID triage: 83 direct partial host, 19 full-scope gated, 305 unmatched. All original product statuses unchanged; WP-11 in progress.
+
 **Latest product-test triage (2026-12-28):** [455-ID cross-reference](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md) indexed; 41 direct partial host matches, 357 unmatched direct evidence, all 455 not_run. Exact 696/696 host baseline unchanged. WP-11 in progress; WP-12 pending.
 
 **Latest verified development build (2026-12-28):** Gradle 9.9.4 canonical Foundation [52289232767](docs/quality/DEVELOPMENT-BUILD-52289232767.json) passed 696/696, lint, signed zero-permission standard APK; exact app b3334b2 unchanged. [Bounded device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md) prepared, no retained APK or device/release acceptance. WP-11 in progress; WP-12 pending.
@@ -730,3 +732,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52296522731 on 054924e passed. First-pass product test inventory triage: 455/455 stable IDs indexed in docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.json, 41 direct partial host IDs across five exact-source reviewed classes, 21 device-only partial references, 27 planning-review, 7 physical measurement, 2 owner decision, 357 unmatched direct evidence. Explicitly no full 696-method crosswalk or product-test promotions; individual XML reports were not retained, aggregate 696/696 verified. Unmatched does not imply absent implementation/test. Use existing phase reviews only for navigation, not direct evidence; no new tests until actual gap found. No app source or permission change, no repeated build. Next review unmatched IDs with priority to critical safety/current user-visible features; retain physical/release gates. WP-11 in_progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52296974196 on 076d192 passed. Reviewed ten additional exact-source JUnit classes (picker, selection, tabs/panes, recovery, stage evidence, ZIP, draft/export and batch preview) and documented full-scope capability gates. Updated [triage](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md): 83 direct partial host, 19 full-scope gated, 305 unmatched. All 455 product statuses remain not_run; 696/696 aggregate unchanged. No redundant test/build or application change. Next review remaining actual user-visible and network/Vault/Sync/expert assertions; identify actual implementation gaps. WP-11 in_progress, WP-12 pending.
