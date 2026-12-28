@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 196,
+    "direct_partial_host": 197,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 166,
+    "unmatched_direct_evidence": 165,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2027,6 +2027,22 @@
       "host_run": 52322125329,
       "host_evidence": "docs/quality/CLEANUP-REVIEW-BUILD-52322125329.json",
       "method_index": "docs/quality/JUNIT-METHODS-52322125329.json"
+    },
+    {
+      "key": "child_address_exact",
+      "name": "FolderAddressTest",
+      "blob_sha": "cb0cf4c5291d3b86900051ab762fd0ac22ac7197",
+      "methods": [
+        "exactUnicodeAndPercentNameResolveOnlyObservedOpaqueIdentity",
+        "rejectsPathsAliasesIncompleteDuplicateIdentityAndNonFolders"
+      ],
+      "covered": "Exact literal Unicode and percent-bearing child basename resolves retained observed opaque ID only; rejects paths, URI, unsupported name, aliases, duplicate identity, incomplete listing, non-folder and cycle.",
+      "gap": "No arbitrary multicomponent addresses, live provider freshness or actual device navigation/permission acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderAddressTest.kt",
+      "app_source": "399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8",
+      "host_run": 52323570301,
+      "host_evidence": "docs/quality/CHILD-ADDRESS-BUILD-52323570301.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52323570301.json"
     }
   ],
   "rows": [
@@ -9459,11 +9475,29 @@
         "FLR-01"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "child_address_exact"
+      ],
+      "device_scenarios": [
+        "D1"
+      ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact child-name resolution assertions; actual ancestor navigation/provider permission lifecycle and broader address resolution remain separate.",
+      "host_method_refs": [
+        {
+          "group": "child_address_exact",
+          "methods": [
+            "exactUnicodeAndPercentNameResolveOnlyObservedOpaqueIdentity",
+            "rejectsPathsAliasesIncompleteDuplicateIdentityAndNonFolders"
+          ],
+          "registry_steps": [
+            "Open valid address, traverse ancestor, then submit malformed/denied/stale address."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Exact observed single child name; no arbitrary path, actual provider freshness/revocation or device navigation acceptance."
+        }
+      ]
     },
     {
       "id": "TST-253",
@@ -15270,6 +15304,25 @@
       "note": "731 exact cleanup methods passed; TST-051 narrow partial host evidence only. TST-357/364 remain unmatched.",
       "method_index": "docs/quality/JUNIT-METHODS-52322125329.json",
       "rows_with_method_subsets": 201,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "031223dc438991dd2969f1feacc9a8813c181135",
+      "previous_counts": {
+        "direct_partial_host": 196,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 166,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "child_address_exact"
+      ],
+      "note": "733 exact child address source methods passed. TST-252 narrow partial host evidence. No device/product pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52323570301.json",
+      "rows_with_method_subsets": 202,
       "remaining_provisional_links": 0
     }
   ]

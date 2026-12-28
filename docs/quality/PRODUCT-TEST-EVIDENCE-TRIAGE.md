@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 196 |
+| direct_partial_host | 197 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 166 |
+| unmatched_direct_evidence | 165 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -206,3 +206,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [729/729 refined manifest build](CHECKSUM-SCOPE-BUILD-52320621745.json) and [method index](JUNIT-METHODS-52320621745.json) verified. TST-337 updated exact scope assertions; all 455 not_run. New TST-051 selected-row cleanup review authored, 731 expected; no protection/deletion eligibility or reclaimable capacity claim.
 
 2026-12-28: [731/731 selected cleanup review build](CLEANUP-REVIEW-BUILD-52322125329.json) and [method index](JUNIT-METHODS-52322125329.json). TST-051 narrow selected-row review evidence, not TST-357/364 protection or reclaim scenarios. 201 rows with methods; 166 unmatched. All 455 not_run. Exact child-name navigation awaits 733 CI.
+
+2026-12-28: [733/733 exact child-name build](CHILD-ADDRESS-BUILD-52323570301.json) and [method index](JUNIT-METHODS-52323570301.json). TST-252 narrow observed child selector assertions; no arbitrary address or real provider/device acceptance. 202 rows with methods; 165 unmatched. All 455 not_run. Literal search overflow correction awaits 734 CI.

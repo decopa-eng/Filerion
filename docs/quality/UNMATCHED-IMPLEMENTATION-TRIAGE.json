@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 166,
+  "unmatched_count": 165,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -15,7 +15,6 @@
         "TST-018",
         "TST-057",
         "TST-067",
-        "TST-252",
         "TST-259",
         "TST-260",
         "TST-285",
@@ -262,7 +261,15 @@
     "ids": [
       "TST-252"
     ],
-    "scope": "Exact child-name selector authored at 399c0e4eb4ddfb797700ff5bfdcfdf212f2dfac8; 733-test Foundation 52323570301 pending",
-    "remaining": "No arbitrary path/URI, provider freshness or actual device navigation acceptance."
+    "scope": "Exact child-name selector 733-source host methods passed; narrow partial evidence",
+    "evidence": "docs/quality/CHILD-ADDRESS-BUILD-52323570301.json",
+    "remaining": "No arbitrary multicomponent path/URI, actual provider freshness or device navigation acceptance."
+  },
+  "search_overflow_slice": {
+    "ids": [
+      "TST-285"
+    ],
+    "scope": "Literal oversized query correction authored at 031223dc438991dd2969f1feacc9a8813c181135; 734-test Foundation 52324807768 pending",
+    "remaining": "No regex, FTS, saved-query, real IME or provider acceptance."
   }
 }
