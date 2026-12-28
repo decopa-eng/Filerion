@@ -12,6 +12,18 @@ internal object ChecksumManifest {
         if (!FileChecksum.eligible(entry,snapshot) ||
             DestinationNamePolicy.rejection(entry.displayName) != null ||
             input.isEmpty() || input.length > MAX_CHARS) return Outcome.INVALID
+        // A basename manifest cannot distinguish two provider objects with the
+        // same portable name. A partial listing cannot establish uniqueness.
+        if (!snapshot.complete || observed.bytes > FileChecksum.MAX_BYTES ||
+            (entry.sizeBytes != null && entry.sizeBytes != observed.bytes)) return Outcome.INVALID
+        val selectedKey = DestinationNamePolicy.key(entry.displayName)
+        val ids = HashSet<String>()
+        var selectedNames = 0
+        for (row in snapshot.entries) {
+            if (!ids.add(row.documentId)) return Outcome.INVALID
+            if (DestinationNamePolicy.key(row.displayName) == selectedKey && ++selectedNames > 1)
+                return Outcome.INVALID
+        }
         // Only LF or CRLF record terminators; reject blank/interior malformed rows.
         val lines = input.split('\n')
         val count = if (lines.last().isEmpty()) lines.size-1 else lines.size
@@ -41,7 +53,7 @@ internal object ChecksumManifest {
     fun overflowReplacement(remaining: Int, inserted: Int): String? {
         require(remaining in 0..MAX_CHARS+1 && inserted >= 0)
         if (inserted <= MAX_CHARS-remaining) return null
-        // NUL is disallowed in every valid manifest row; user may replace it explicitly.
-        return if (remaining <= MAX_CHARS) "\u0000" else ""
+        // A visible backslash is invalid in every field of this grammar.
+        return if (remaining <= MAX_CHARS) "\\" else ""
     }
 }

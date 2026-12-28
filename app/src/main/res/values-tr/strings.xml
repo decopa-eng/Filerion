@@ -31,10 +31,10 @@
     <string name="filtered_count">%2$d öğeden %1$d eşleşme</string>
     <string name="filtered_partial">Yüklenen %2$d öğeden %1$d eşleşme · liste eksik (sınır veya yükleme).</string>
     <string name="manifest_title">SHA-256 manifesti</string>
-    <string name="manifest_notice">Yalnızca %1$s dosyasının önceden okunan baytları karşılaştırılır. Diğer öğeler okunmaz veya doğrulanmaz. Yalnızca dosya adı; en fazla 32 satır, 8192 karakter. Kaynak kimliği doğrulanmaz.</string>
+    <string name="manifest_notice">Yalnızca %1$s dosyasının önceden okunan baytları karşılaştırılır. Diğer öğeler okunmaz veya doğrulanmaz. Yalnızca dosya adı; en fazla 32 satır, 8192 karakter. Tam klasör listesi ve benzersiz seçili ad gerekir. Kaynak kimliği doğrulanmaz.</string>
     <string name="manifest_input">Özet ve dosya adı satırlarını yapıştırın</string>
     <string name="manifest_not_listed">Seçilen dosyanın tam adı listede bulunmuyor.</string>
-    <string name="manifest_invalid">Geçersiz veya belirsiz manifest. 64 onaltılık karakter, iki boşluk (veya boşluk ve yıldız), ardından taşınabilir dosya adı girin. Yol veya yinelenen ad kullanmayın.</string>
+    <string name="manifest_invalid">Geçersiz manifest veya belirsiz/eksik klasör kapsamı. 64 onaltılık karakter, iki boşluk (veya boşluk ve yıldız), ardından taşınabilir dosya adı girin. Yol veya yinelenen ad kullanmayın.</string>
     <string name="checksum_title">SHA-256 sağlama toplamı</string>
     <string name="checksum_notice">%1$d bayt okundu. Bu, okunan içeriğin özetidir; kaynak kimliği veya kalıcı dosya sürümü doğrulaması değildir.</string>
     <string name="checksum_expected">Beklenen SHA-256 (64 onaltılık karakter)</string>

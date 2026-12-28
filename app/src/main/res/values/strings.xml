@@ -31,10 +31,10 @@
     <string name="filtered_count">%1$d of %2$d entries</string>
     <string name="filtered_partial">%1$d of %2$d loaded entries · listing incomplete (limit or provider loading).</string>
     <string name="manifest_title">SHA-256 manifest</string>
-    <string name="manifest_notice">Only the already observed bytes of %1$s are compared. Other entries are not read or verified. Basenames only; max 32 rows, 8192 characters; no origin authentication.</string>
+    <string name="manifest_notice">Only the already observed bytes of %1$s are compared. Other entries are not read or verified. Basenames only; max 32 rows, 8192 characters. A complete loaded folder listing and a unique selected name are required. No origin authentication.</string>
     <string name="manifest_input">Paste hash and filename lines</string>
     <string name="manifest_not_listed">The exact selected filename is not listed.</string>
-    <string name="manifest_invalid">Invalid or ambiguous manifest. Use 64 hex digits, two spaces (or space and asterisk), then a portable basename. No paths or duplicate names.</string>
+    <string name="manifest_invalid">Invalid manifest or ambiguous/incomplete folder scope. Use 64 hex digits, two spaces (or space and asterisk), then a portable basename. No paths or duplicate names.</string>
     <string name="checksum_title">SHA-256 checksum</string>
     <string name="checksum_notice">Read %1$d bytes. This is an observed content digest, not verified origin or a stable file version.</string>
     <string name="checksum_expected">Expected SHA-256 (64 hex digits)</string>

@@ -42,4 +42,29 @@ class ChecksumManifestTest {
         assertEquals(ChecksumManifest.Outcome.INVALID,compare(good+marker))
         assertNull(ChecksumManifest.overflowReplacement(0,ChecksumManifest.MAX_CHARS))
     }
+
+    @Test fun incompleteAmbiguousOrInconsistentObservedScopeNeverMatches() {
+        val manifest = line("report.txt")
+        for (other in listOf(entry.copy(documentId="other"),
+            entry.copy(documentId="other",displayName="REPORT.TXT"),
+            entry.copy(documentId="other",displayName="ｒeport.txt"),
+            entry.copy(documentId="other",displayName="report.txt."),
+            entry.copy(displayName="different.txt"))) {
+            assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
+                evidence,entry,DirectoryResult.Entries(listOf(entry,other),true),manifest))
+        }
+        assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
+            evidence,entry,DirectoryResult.Entries(listOf(entry),false),manifest))
+        assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
+            StagedCopyEvidence(4,digest),entry,snapshot,manifest))
+        val unknown = entry.copy(sizeBytes=null)
+        val unknownListing = DirectoryResult.Entries(listOf(unknown),true)
+        assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
+            StagedCopyEvidence(FileChecksum.MAX_BYTES+1,digest),unknown,unknownListing,manifest))
+        assertEquals(ChecksumManifest.Outcome.MATCH,ChecksumManifest.compare(
+            evidence,unknown,unknownListing,manifest))
+        val marker=requireNotNull(ChecksumManifest.overflowReplacement(0,Int.MAX_VALUE))
+        assertEquals("\\",marker)
+        assertEquals(ChecksumManifest.Outcome.INVALID,compare(marker+manifest))
+    }
 }
