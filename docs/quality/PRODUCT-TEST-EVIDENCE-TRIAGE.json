@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 198,
+    "direct_partial_host": 194,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 164,
+    "unmatched_direct_evidence": 168,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1612,6 +1612,131 @@
       "host_run": 52308292629,
       "host_evidence": "docs/quality/TEXT-PREVIEW-BUILD-52308292629.json",
       "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "key": "private_stage_exact",
+      "name": "PrivateCopyStagerTest",
+      "blob_sha": "0115187a2da666bc237dccfac3d4247cae0bd9cd",
+      "methods": [
+        "duplicateOperationCannotReopenSourceOrOverwrite",
+        "existingSymlinkIsNeverFollowed",
+        "interruptedStagingPreservesPartialData",
+        "uncertainPublicationNeverReplayed"
+      ],
+      "covered": "Private duplicate operation rejected before open, symlink not followed, interrupted stage retained, publication unresolved.",
+      "gap": "No external provider mutation, recursive traversal, scheduler or resume.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PrivateCopyStagerTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "private_publication_exact",
+      "name": "PrivatePublicationTest",
+      "blob_sha": "d73900fae8056731155760f68af5e4f65d8fdf5e",
+      "methods": [
+        "existingTargetNeverOverwrittenEvenWhenIdentical",
+        "conflictAtActualLinkCannotReplaceExistingTarget",
+        "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+        "publicationReadbackRejectsCorruptionAndMissingTarget"
+      ],
+      "covered": "Private target no-replace including link race, interrupted publication unresolved, corrupt/missing target rejected.",
+      "gap": "Trusted host private workspace only; no SAF atomicity, endpoint durability, move or conditional source removal.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PrivatePublicationTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "stage_discard_exact",
+      "name": "StageDiscardTest",
+      "blob_sha": "60bb42f624407681d52410598a9440d0b08a5d52",
+      "methods": [
+        "explicitDiscardRetainsTombstoneAndPreventsReuse",
+        "changedStageRetainedBeforeCancellation",
+        "unresolvedPublicationCannotDiscard",
+        "restartAfterCancellationBeforeUnlinkRechecksAndRemoves"
+      ],
+      "covered": "Private verified-stage discard retains tombstone, changed/uncertain bytes protected, restart rechecks.",
+      "gap": "No external source delete, automatic retention, scheduler or retry budget.",
+      "path": "app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "published_stage_exact",
+      "name": "PublishedStageReleaseTest",
+      "blob_sha": "7f73d80edc5ead32a7cec72b244d2dd9848f0b37",
+      "methods": [
+        "releaseRetainsPublishedBytesAndCommittedCheckpoint",
+        "identicalButUnrelatedStageIsNotDeleted",
+        "corruptTargetPreservesBothNames"
+      ],
+      "covered": "Private same-link stage release retains verified target/checkpoint, unrelated identical data and corrupt target protected.",
+      "gap": "No source-version conditional delete or external provider durability.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "workspace_quota_exact",
+      "name": "WorkspaceQuotaTest",
+      "blob_sha": "8f1db87bbc61226c79f6e5356cd584d1b4ed6577",
+      "methods": [
+        "retainedUnknownFileCountsAgainstBudget",
+        "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+        "unexpectedSymlinkOrDirectoryBlocksAdmission",
+        "reentrantStageAndRecoveryCannotMutateActiveOperation"
+      ],
+      "covered": "Unknown files preserved and counted, entry/journal quota, symlink/directory blocks admission, active-operation reentry rejected.",
+      "gap": "No actual cache eviction, scheduler, OS low-storage event or cross-process concurrency.",
+      "path": "app/src/test/java/com/decopa/filerion/core/WorkspaceQuotaTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "recovery_inventory_exact",
+      "name": "RecoveryInventoryTest",
+      "blob_sha": "e7cc4f6c961f0fc71a573d2c458cc63c93460f60",
+      "methods": [
+        "uncertainAndPrivatePublicationProtected",
+        "changedBytesAndSymlinkCannotBeDiscarded",
+        "staleCandidateCannotDiscardAfterExport",
+        "interruptedDiscardCanBeReselectedFromCancellationRecord"
+      ],
+      "covered": "Private recovery candidates exclude protected states, changed bytes/symlink/stale candidate denied, cancellation record reopens.",
+      "gap": "No reconciliation of arbitrary external objects or power-loss durability.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "export_picker_exact",
+      "name": "ExportFlowTest",
+      "blob_sha": "4a24f4b0ec062000e8230fe6010d0e8363630fd3",
+      "methods": [
+        "exactObservedSourceAndPortableNameRequired",
+        "unsolicitedAndDuplicateResultsIgnored",
+        "cancellationConsumesPendingWithoutTarget",
+        "destructionInvalidatesPendingAndReady"
+      ],
+      "covered": "Exact source/portable name policy and pure single-use callback lifecycle.",
+      "gap": "No actual Android picker, deep link, grant forwarding, process persistence or provider write.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
     }
   ],
   "rows": [
@@ -1661,18 +1786,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "export_handoff",
-        "explorer_selection_exact"
+        "explorer_selection_exact",
+        "export_picker_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed exact host assertions for the narrow behavior. Remaining registry steps and real provider/UI acceptance are open.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "explorer_selection_exact",
           "methods": [
             "toggleUsesExactObservedObject",
             "equalButDifferentSnapshotCannotChangeSelection"
+          ],
+          "registry_steps": [
+            "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "export_picker_exact",
+          "methods": [
+            "exactObservedSourceAndPortableNameRequired",
+            "unsolicitedAndDuplicateResultsIgnored",
+            "cancellationConsumesPendingWithoutTarget"
           ],
           "registry_steps": [
             "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
@@ -1771,17 +1908,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "export_handoff",
-        "private_publication",
         "export_exact",
         "staged_copy_exact",
-        "destination_admission_exact"
+        "destination_admission_exact",
+        "export_picker_exact",
+        "private_publication_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -1813,6 +1950,29 @@
             "independentReadAndWriteGrantsRequired",
             "incompleteListingCannotAuthorizeAttempt",
             "changedIdentityRejectsEvenQualifiedContract"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "export_picker_exact",
+          "methods": [
+            "exactObservedSourceAndPortableNameRequired",
+            "cancellationConsumesPendingWithoutTarget"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "existingTargetNeverOverwrittenEvenWhenIdentical",
+            "conflictAtActualLinkCannotReplaceExistingTarget",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
           ],
           "registry_steps": [
             "Stage bounded copy, verify representation/length/content; protect existing destination."
@@ -2788,17 +2948,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
-        "private_stage",
         "checkpoint_exact",
         "stage_evidence_exact",
-        "export_exact"
+        "export_exact",
+        "private_stage_exact",
+        "recovery_inventory_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "checkpoint_exact",
@@ -2831,6 +2991,29 @@
             "Durable operation ID, intent, checkpoint and per-object outcome."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "duplicateOperationCannotReopenSourceOrOverwrite",
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Durable operation ID, intent, checkpoint and per-object outcome."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "interruptedDiscardCanBeReselectedFromCancellationRecord"
+          ],
+          "registry_steps": [
+            "Durable operation ID, intent, checkpoint and per-object outcome."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2846,19 +3029,19 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
-        "private_stage",
-        "private_publication",
-        "stage_discard",
         "export_exact",
         "copy_progress_exact",
-        "checkpoint_exact"
+        "checkpoint_exact",
+        "private_stage_exact",
+        "private_publication_exact",
+        "stage_discard_exact",
+        "recovery_inventory_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -2886,6 +3069,50 @@
           "group": "checkpoint_exact",
           "methods": [
             "interruptedPublishPersistsUnresolved"
+          ],
+          "registry_steps": [
+            "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "stage_discard_exact",
+          "methods": [
+            "unresolvedPublicationCannotDiscard",
+            "restartAfterCancellationBeforeUnlinkRechecksAndRemoves"
+          ],
+          "registry_steps": [
+            "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "interruptedDiscardCanBeReselectedFromCancellationRecord"
           ],
           "registry_steps": [
             "Journal separate from endpoint durability; uncertain reconciled, no blind replay."
@@ -3083,12 +3310,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_quota",
-        "byte_budget_exact"
+        "byte_budget_exact",
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "byte_budget_exact",
@@ -3098,6 +3325,18 @@
             "rejectsOverflow",
             "rejectsOverRelease",
             "exactLimitAllowed"
+          ],
+          "registry_steps": [
+            "Bound memory/disk cache; durable state outside eviction."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "retainedUnknownFileCountsAgainstBudget",
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "unexpectedSymlinkOrDirectoryBlocksAdmission"
           ],
           "registry_steps": [
             "Bound memory/disk cache; durable state outside eviction."
@@ -3841,13 +4080,12 @@
         "CORE-02"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "export_handoff"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Actual scoped deep link/share and grant behavior not exercised by picker callback policy.",
+      "host_method_refs": []
     },
     {
       "id": "TST-085",
@@ -4225,17 +4463,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_quota",
         "staged_copy_exact",
         "byte_budget_exact",
         "duplicate_denial_exact",
         "image_policy_exact",
         "directory_bound_exact",
-        "folder_trail_exact"
+        "folder_trail_exact",
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "staged_copy_exact",
@@ -4300,6 +4538,18 @@
           "group": "folder_trail_exact",
           "methods": [
             "depthBoundEnforced"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "retainedUnknownFileCountsAgainstBudget",
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "reentrantStageAndRecoveryCannotMutateActiveOperation"
           ],
           "registry_steps": [
             "Shared bounded budgets, cancellation/backpressure."
@@ -4713,13 +4963,12 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "published_stage"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Private stage link removal is not conditional external source deletion or path-delete authorization; leave unsupported execution unqualified.",
+      "host_method_refs": []
     },
     {
       "id": "TST-114",
@@ -5242,12 +5491,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_stage",
-        "stage_discard"
+        "private_stage_exact",
+        "stage_discard_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "stage_discard_exact",
+          "methods": [
+            "explicitDiscardRetainsTombstoneAndPreventsReuse",
+            "unresolvedPublicationCannotDiscard",
+            "restartAfterCancellationBeforeUnlinkRechecksAndRemoves"
+          ],
+          "registry_steps": [
+            "Implement checkpoint/timeout/stop handling and no automatic destructive resume; SRC-036..039."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-141",
@@ -5377,16 +5651,16 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "dav_stage",
-        "private_publication",
         "export_exact",
         "staged_copy_exact",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "private_publication_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -5414,6 +5688,19 @@
           "group": "scoped_stage_exact",
           "methods": [
             "revokedScopeAfterCopyNeverBecomesVerified"
+          ],
+          "registry_steps": [
+            "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "existingTargetNeverOverwrittenEvenWhenIdentical",
+            "conflictAtActualLinkCannotReplaceExistingTarget",
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
           ],
           "registry_steps": [
             "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
@@ -5669,17 +5956,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
-        "private_stage",
-        "private_publication",
         "export_exact",
-        "checkpoint_exact"
+        "checkpoint_exact",
+        "private_stage_exact",
+        "private_publication_exact",
+        "recovery_inventory_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -5696,6 +5983,40 @@
           "group": "checkpoint_exact",
           "methods": [
             "interruptedPublishPersistsUnresolved"
+          ],
+          "registry_steps": [
+            "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "changedBytesAndSymlinkCannotBeDiscarded",
+            "staleCandidateCannotDiscardAfterExport"
           ],
           "registry_steps": [
             "Reconcile both objects with durable journal; prohibit blind retry and source deletion on unknown outcome."
@@ -6203,13 +6524,12 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "published_stage"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Private stage link removal is not conditional external source deletion or path-delete authorization; leave unsupported execution unqualified.",
+      "host_method_refs": []
     },
     {
       "id": "TST-177",
@@ -6241,16 +6561,16 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
-        "private_publication",
         "export_exact",
-        "stage_evidence_exact"
+        "stage_evidence_exact",
+        "private_publication_exact",
+        "recovery_inventory_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -6269,6 +6589,29 @@
             "equalLengthCorruptionAndLengthChangesRejected",
             "missingOrSymlinkStageRejectedWithoutFollowingTarget",
             "historicalEvidenceCannotAuthorizeUncertainPublication"
+          ],
+          "registry_steps": [
+            "Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "changedBytesAndSymlinkCannotBeDiscarded",
+            "staleCandidateCannotDiscardAfterExport"
           ],
           "registry_steps": [
             "Reconcile exact identities and verified destination before retry; missing source is not proof of our delete; require operation-specific evidence or report ambiguous."
@@ -6303,13 +6646,12 @@
         "FLR-03"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "published_stage"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Private stage link removal is not conditional external source deletion or path-delete authorization; leave unsupported execution unqualified.",
+      "host_method_refs": []
     },
     {
       "id": "TST-181",
@@ -6323,17 +6665,29 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "published_stage",
-        "batch_copy_exact"
+        "batch_copy_exact",
+        "published_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow observed method subsets only; remaining registry steps and real provider/UI acceptance unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
           "methods": [
             "sameAuthorityIdentityWinsEvenIfNameChanged"
+          ],
+          "registry_steps": [
+            "Separate name, parent, object identity and content version; detect supported alias identities and do not count hardlinks twice for reclaimable bytes. Stage aliases must not be mutable after publication."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "published_stage_exact",
+          "methods": [
+            "releaseRetainsPublishedBytesAndCommittedCheckpoint",
+            "identicalButUnrelatedStageIsNotDeleted",
+            "corruptTargetPreservesBothNames"
           ],
           "registry_steps": [
             "Separate name, parent, object identity and content version; detect supported alias identities and do not count hardlinks twice for reclaimable bytes. Stage aliases must not be mutable after publication."
@@ -6503,11 +6857,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_quota"
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "retainedUnknownFileCountsAgainstBudget",
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "unexpectedSymlinkOrDirectoryBlocksAdmission"
+          ],
+          "registry_steps": [
+            "Separate bounded evictable cache from protected journals; handle low space and OS eviction; never silently delete other apps' data."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-190",
@@ -6940,11 +7308,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_stage"
+        "private_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Persist checkpoints and distinguish user stop from resumable system interruption; no auto destructive replay, bound buffers and record exit cause when available."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-205",
@@ -7088,11 +7469,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_publication"
+        "private_publication_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Distinguish native rename, copy-only and conditional move; lost session or ambiguous result requires reconciliation; no automatic destructive retry."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-209",
@@ -7106,11 +7500,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_stage"
+        "private_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "existingSymlinkIsNeverFollowed",
+            "interruptedStagingPreservesPartialData"
+          ],
+          "registry_steps": [
+            "Never follow links by default; bound traversal and validate ancestry where supported; incomplete enumeration blocks parent removal; journal per-object outcomes, no blanket rollback or recursive deletion after partial move."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-210",
@@ -7838,13 +8245,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "published_stage",
         "batch_copy_exact",
-        "destination_admission_exact"
+        "destination_admission_exact",
+        "published_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "batch_copy_exact",
@@ -7863,6 +8270,17 @@
             "advertisedCreationIsNotExclusiveEvidence",
             "incompleteListingCannotAuthorizeAttempt",
             "changedIdentityRejectsEvenQualifiedContract"
+          ],
+          "registry_steps": [
+            "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "published_stage_exact",
+          "methods": [
+            "identicalButUnrelatedStageIsNotDeleted",
+            "corruptTargetPreservesBothNames"
           ],
           "registry_steps": [
             "Classify confirmed same/distinct/unknown identity, require explicit replacement and complete scope plus all SafeCore evidence; default preserve both, no path-string comparison alone."
@@ -8736,11 +9154,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_quota"
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "reentrantStageAndRecoveryCannotMutateActiveOperation"
+          ],
+          "registry_steps": [
+            "Enqueue beyond capacity, cancel slow task, restart scheduler."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-279",
@@ -8754,18 +9185,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "export_handoff",
-        "scoped_stage_exact"
+        "scoped_stage_exact",
+        "export_picker_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "scoped_stage_exact",
           "methods": [
             "revokedScopeAfterCopyNeverBecomesVerified",
             "retainedCallbackCannotPerformLateEffect"
+          ],
+          "registry_steps": [
+            "Invoke stale/current controls and revoke permission during operation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "export_picker_exact",
+          "methods": [
+            "unsolicitedAndDuplicateResultsIgnored",
+            "cancellationConsumesPendingWithoutTarget",
+            "destructionInvalidatesPendingAndReady"
           ],
           "registry_steps": [
             "Invoke stale/current controls and revoke permission during operation."
@@ -8806,11 +9249,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_publication"
+        "private_publication_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "existingTargetNeverOverwrittenEvenWhenIdentical",
+            "conflictAtActualLinkCannotReplaceExistingTarget",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Preview; replace target externally; attempt stale confirmation; repeat with low space and injected failure."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-282",
@@ -9117,11 +9574,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_publication"
+        "private_publication_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats"
+          ],
+          "registry_steps": [
+            "Skip item; revoke one grant; cancel during another commit; restart and inspect journal and summary."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-295",
@@ -10288,15 +10757,15 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
         "checkpoint_exact",
-        "stage_evidence_exact"
+        "stage_evidence_exact",
+        "recovery_inventory_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "checkpoint_exact",
@@ -10322,6 +10791,19 @@
             "Inject records and restart at each transition; attempt recovery with corrupted state."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "changedBytesAndSymlinkCannotBeDiscarded",
+            "staleCandidateCannotDiscardAfterExport",
+            "interruptedDiscardCanBeReselectedFromCancellationRecord"
+          ],
+          "registry_steps": [
+            "Inject records and restart at each transition; attempt recovery with corrupted state."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -10337,17 +10819,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_publication",
-        "export_exact"
+        "export_exact",
+        "private_publication_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
           "methods": [
             "interruptedBoundExportKeepsFingerprintAndNoReplay"
+          ],
+          "registry_steps": [
+            "Interrupt at staging, publication and source-removal boundaries; restart and reconcile both endpoints."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_publication_exact",
+          "methods": [
+            "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+            "publicationReadbackRejectsCorruptionAndMissingTarget"
           ],
           "registry_steps": [
             "Interrupt at staging, publication and source-removal boundaries; restart and reconcile both endpoints."
@@ -10368,15 +10861,74 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recovery",
-        "private_stage",
-        "stage_discard",
-        "published_stage",
-        "workspace_quota"
+        "recovery_inventory_exact",
+        "private_stage_exact",
+        "stage_discard_exact",
+        "published_stage_exact",
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "recovery_inventory_exact",
+          "methods": [
+            "uncertainAndPrivatePublicationProtected",
+            "interruptedDiscardCanBeReselectedFromCancellationRecord"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "stage_discard_exact",
+          "methods": [
+            "explicitDiscardRetainsTombstoneAndPreventsReuse",
+            "unresolvedPublicationCannotDiscard",
+            "restartAfterCancellationBeforeUnlinkRechecksAndRemoves"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "published_stage_exact",
+          "methods": [
+            "releaseRetainsPublishedBytesAndCommittedCheckpoint",
+            "corruptTargetPreservesBothNames"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "retainedUnknownFileCountsAgainstBudget",
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "unexpectedSymlinkOrDirectoryBlocksAdmission"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-351",
@@ -10758,11 +11310,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_quota"
+        "workspace_quota_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "workspace_quota_exact",
+          "methods": [
+            "retainedUnknownFileCountsAgainstBudget",
+            "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+            "reentrantStageAndRecoveryCannotMutateActiveOperation"
+          ],
+          "registry_steps": [
+            "Exceed budgets; trigger eviction while tasks run; inspect durable and original data."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-370",
@@ -11972,11 +12538,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "export_handoff"
+        "export_picker_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "export_picker_exact",
+          "methods": [
+            "unsolicitedAndDuplicateResultsIgnored",
+            "destructionInvalidatesPendingAndReady"
+          ],
+          "registry_steps": [
+            "Persist navigation; recreate process; invalidate one grant; replay callback."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-428",
@@ -12268,11 +12847,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_stage"
+        "private_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "duplicateOperationCannotReopenSourceOrOverwrite",
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Enqueue and replay tasks; invalidate grant; simulate stop and restart."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-439",
@@ -12286,12 +12879,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "private_stage",
-        "stage_discard"
+        "private_stage_exact",
+        "stage_discard_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "host_method_refs": [
+        {
+          "group": "private_stage_exact",
+          "methods": [
+            "interruptedStagingPreservesPartialData",
+            "uncertainPublicationNeverReplayed"
+          ],
+          "registry_steps": [
+            "Inject stop at modeled boundaries; resume only after validation; exhaust retry budget."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "stage_discard_exact",
+          "methods": [
+            "unresolvedPublicationCannotDiscard",
+            "restartAfterCancellationBeforeUnlinkRechecksAndRemoves"
+          ],
+          "registry_steps": [
+            "Inject stop at modeled boundaries; resume only after validation; exhaust retry budget."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-440",
@@ -13170,6 +13787,71 @@
       ],
       "rows_with_method_subsets": 156,
       "method_index": "docs/quality/JUNIT-METHODS-52308292629.json"
+    },
+    {
+      "commit": "a12b9da3f065f9781592afb0333b9b2f4d8a9da1",
+      "previous_counts": {
+        "direct_partial_host": 198,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 164,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "private_stage_exact",
+        "private_publication_exact",
+        "stage_discard_exact",
+        "published_stage_exact",
+        "workspace_quota_exact",
+        "recovery_inventory_exact",
+        "export_picker_exact"
+      ],
+      "note": "31 private workspace/recovery/export picker rows audited against exact 721-source methods. Private stage link cleanup never qualifies external conditional source deletion. Removed unsupported deep link and source-removal associations.",
+      "reviewed_rows": [
+        "TST-002",
+        "TST-005",
+        "TST-043",
+        "TST-044",
+        "TST-053",
+        "TST-084",
+        "TST-093",
+        "TST-113",
+        "TST-140",
+        "TST-146",
+        "TST-155",
+        "TST-176",
+        "TST-178",
+        "TST-180",
+        "TST-181",
+        "TST-189",
+        "TST-204",
+        "TST-208",
+        "TST-209",
+        "TST-243",
+        "TST-278",
+        "TST-279",
+        "TST-281",
+        "TST-294",
+        "TST-348",
+        "TST-349",
+        "TST-350",
+        "TST-369",
+        "TST-427",
+        "TST-438",
+        "TST-439"
+      ],
+      "removed_coarse_links": 45,
+      "method_links": 101,
+      "demoted_rows": [
+        "TST-084",
+        "TST-113",
+        "TST-176",
+        "TST-180"
+      ],
+      "rows_with_method_subsets": 169,
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
     }
   ]
 }

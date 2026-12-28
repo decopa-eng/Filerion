@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb`, 721/721, 85 reports, no failures/errors/skips, signed standard debug APK 4282692 bytes, zero permissions. [Build](docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json) and [method index](docs/quality/JUNIT-METHODS-52310179229.json); no retained APK. Draft optimization regressions passed; actual CPU/RAM unmeasured. New image preview correction: decode inside verified scope, recycle rejected bitmap, wipe owned compressed bytes. One necessary buffer regression authored; 722 expected, Foundation 52311396406 in progress at observation; planning 52311396400 passed. Actual Android decoder/revoke behavior remains unverified.
+
+455 proposed product IDs remain not_run; 194 partial host candidates, 169 with explicit method subsets, 168 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize real software gaps and remaining assertion audit; physical qualification last.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — image correction authored
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb`, 721/721, 85 reports, no failures/errors/skips, signed standard debug APK 4282692 bytes, zero permissions. [Build](docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json) and [method index](docs/quality/JUNIT-METHODS-52310179229.json); no retained APK. Draft optimization regressions passed; actual CPU/RAM unmeasured. New image preview correction: decode inside verified scope, recycle rejected bitmap, wipe owned compressed bytes. One necessary buffer regression authored; 722 expected, new exact CI required. Actual Android decoder/revoke behavior remains unverified.
 
 455 proposed product IDs remain not_run; 198 partial host candidates, 156 with explicit method subsets, 164 unmatched, 51 full scope gated. Historical unreviewed links provisional. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next prioritize real software gaps and remaining assertion audit; physical qualification last.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — draft optimization pending
 
@@ -907,3 +913,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52310179229/job161778559855 passed 721/721, 85 reports and 721 unique method outcomes; draft UTF-8 and buffer cleanup regressions passed. Planning 52310756740 passed. SafImageReader decoded after final scoped check; decode now inside scoped action, post-decode metadata/access check, bitmap owned until success and recycled on failure, compressed bytes and temporary read buffer wiped. One targeted host test, 722 expected. No extra provider query relative to existing reader, no new permission, stable-version or device claim. WP-11 in progress.
+
+
+11-F 2026-12-28. Reviewed image scoped decode, ownership and main-thread stale-result recycle. No further source correction identified in reviewed path; exact 722 CI pending. Planning 52311396400 passed. 31 private-workspace/recovery/export picker rows audited against 721 observed methods; 45 broad links replaced with 101 method references. 4 unsupported classifications removed. 169 rows with explicit subsets. No additional Android build or product status promotion. WP-11 in progress.

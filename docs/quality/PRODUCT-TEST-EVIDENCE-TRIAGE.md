@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 198 |
+| direct_partial_host | 194 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 164 |
+| unmatched_direct_evidence | 168 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -166,3 +166,15 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **FolderTrailTest** (folder_trail_exact): Observed exact entry required, cycle and depth denied. Residual: No provider permission, history persistence or device breadcrumb UI. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt).
 - **RequestEpochTest** (request_epoch_exact): Pure request generation and display-only control/bidi sanitization; raw identity unchanged. Residual: No provider notifications, process restart, localization or accessibility render. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt).
 - **DestinationPreflightTest** (destination_admission_exact): Pure admission rejects unqualified exclusivity, missing read/write, partial listings, changed identity. Residual: No actual provider write/overwrite, exclusive creation, atomicity, durability or resume. [Exact source](https://github.com/decopa-eng/Filerion/blob/6cc810678231531598cd5fa95566b0f5070b2686/app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt).
+
+## Private workspace, publication and recovery assertion audit — 2026-12-28
+
+31 rows reviewed against exact 721-source methods; 45 coarse links replaced with 101 references. 169 rows have explicit method subsets. TST-084, TST-113, TST-176, TST-180 no longer counted as direct partial. Private workspace retention/link cleanup and pure picker callbacks are not external conditional mutation, durability or actual URI sharing evidence. All 455 remain not_run.
+
+- **PrivateCopyStagerTest** (private_stage_exact): Private duplicate operation rejected before open, symlink not followed, interrupted stage retained, publication unresolved. Residual: No external provider mutation, recursive traversal, scheduler or resume. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/PrivateCopyStagerTest.kt).
+- **PrivatePublicationTest** (private_publication_exact): Private target no-replace including link race, interrupted publication unresolved, corrupt/missing target rejected. Residual: Trusted host private workspace only; no SAF atomicity, endpoint durability, move or conditional source removal. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/PrivatePublicationTest.kt).
+- **StageDiscardTest** (stage_discard_exact): Private verified-stage discard retains tombstone, changed/uncertain bytes protected, restart rechecks. Residual: No external source delete, automatic retention, scheduler or retry budget. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt).
+- **PublishedStageReleaseTest** (published_stage_exact): Private same-link stage release retains verified target/checkpoint, unrelated identical data and corrupt target protected. Residual: No source-version conditional delete or external provider durability. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt).
+- **WorkspaceQuotaTest** (workspace_quota_exact): Unknown files preserved and counted, entry/journal quota, symlink/directory blocks admission, active-operation reentry rejected. Residual: No actual cache eviction, scheduler, OS low-storage event or cross-process concurrency. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/WorkspaceQuotaTest.kt).
+- **RecoveryInventoryTest** (recovery_inventory_exact): Private recovery candidates exclude protected states, changed bytes/symlink/stale candidate denied, cancellation record reopens. Residual: No reconciliation of arbitrary external objects or power-loss durability. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt).
+- **ExportFlowTest** (export_picker_exact): Exact source/portable name policy and pure single-use callback lifecycle. Residual: No actual Android picker, deep link, grant forwarding, process persistence or provider write. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt).
