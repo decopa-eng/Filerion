@@ -259,4 +259,7 @@
     <string name="filter_folders">Klasörler</string>
     <string name="filter_files">Türü bilinen dosyalar</string>
     <string name="filter_unknown">Türü bilinmeyenler</string>
+    <string name="sort_size_asc">Boyut · küçükten büyüğe</string>
+    <string name="sort_modified_asc">Değiştirilme · eskiden yeniye</string>
+    <string name="filter_clear">Filtreleri temizle</string>
 </resources>

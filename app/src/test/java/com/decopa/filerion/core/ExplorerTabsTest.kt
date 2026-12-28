@@ -138,4 +138,29 @@ class ExplorerTabsTest {
         assertNull(tabs.active)
         assertTrue(tabs.tabs.isEmpty())
     }
+
+    @Test fun clearFiltersPreservesNavigationOrderAndOtherTabs() {
+        val tabs=ExplorerTabs<String>()
+        tabs.open("a")
+        val first=tabs.active!!.id
+        tabs.setFilter("first")
+        tabs.setType(EntryFilter.IMAGE)
+        tabs.open("b")
+        val folder=DirectoryEntry("child","Child","vnd.android.document/directory",null,null)
+        val trail=requireNotNull(FolderTrail.root().enter(folder,DirectoryResult.Entries(listOf(folder),true)))
+        tabs.navigate(trail)
+        tabs.setFilter("second")
+        tabs.setType(EntryFilter.VIDEO)
+        tabs.setOrder(EntryOrder.MODIFIED_ASC)
+        val before=tabs.active!!
+        tabs.clearFilters()
+        assertEquals(before.id,tabs.active?.id)
+        assertSame(trail,tabs.active?.trail)
+        assertEquals(EntryOrder.MODIFIED_ASC,tabs.active?.order)
+        assertEquals("",tabs.active?.filter)
+        assertEquals(EntryFilter.ALL,tabs.active?.type)
+        assertTrue(tabs.switch(first))
+        assertEquals("first",tabs.active?.filter)
+        assertEquals(EntryFilter.IMAGE,tabs.active?.type)
+    }
 }

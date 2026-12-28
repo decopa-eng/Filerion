@@ -259,4 +259,7 @@
     <string name="filter_folders">Folders</string>
     <string name="filter_files">Known file types</string>
     <string name="filter_unknown">Unknown type</string>
+    <string name="sort_size_asc">Size · smallest first</string>
+    <string name="sort_modified_asc">Modified · oldest first</string>
+    <string name="filter_clear">Clear filters</string>
 </resources>

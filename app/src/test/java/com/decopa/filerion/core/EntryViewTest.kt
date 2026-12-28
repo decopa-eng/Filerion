@@ -100,4 +100,20 @@ class EntryViewTest {
         assertEquals(listOf(folder,image,image2,same,unknown).toSet(),
             prepared.select("",EntryOrder.NAME_ASC).toSet())
     }
+
+    @Test fun ascendingMetadataSortKeepsUnknownLastAndFoldersFirst() {
+        val folder=e("folder","Folder",true)
+        val zero=e("zero","File 2",size=0,modified=1)
+        val tie=e("tie","File 10",size=0,modified=1)
+        val max=e("max","Max",size=Long.MAX_VALUE,modified=Long.MAX_VALUE)
+        val unknown=e("unknown","A unknown")
+        val rows=listOf(unknown,tie,max,zero,folder)
+        val prepared=EntryView.Prepared(rows,Locale.ENGLISH)
+        for (order in listOf(EntryOrder.SIZE_ASC,EntryOrder.MODIFIED_ASC)) {
+            val expected=listOf(folder,zero,tie,max,unknown)
+            assertEquals(expected,view(rows,order=order))
+            assertEquals(expected,prepared.select("",order))
+            assertEquals(listOf(zero,tie),prepared.select("file",order,EntryFilter.FILES))
+        }
+    }
 }

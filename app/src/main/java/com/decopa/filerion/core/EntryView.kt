@@ -2,7 +2,7 @@ package com.decopa.filerion.core
 
 import java.util.Locale
 
-enum class EntryOrder { NAME_ASC, NAME_DESC, SIZE_DESC, MODIFIED_DESC }
+enum class EntryOrder { NAME_ASC, NAME_DESC, SIZE_DESC, MODIFIED_DESC, SIZE_ASC, MODIFIED_ASC }
 
 /** Provider-declared MIME categories, never inferred from file names. */
 enum class EntryFilter { ALL, FOLDERS, FILES, IMAGE, VIDEO, AUDIO, ARCHIVE, DOCUMENT, APPLICATION, OTHER, UNKNOWN;
@@ -75,11 +75,11 @@ object EntryView {
             val cmp = natural.compare(requireNotNull(keys[a]), requireNotNull(keys[b]))
             return if (cmp != 0) cmp else a.documentId.compareTo(b.documentId)
         }
-        fun descendingKnown(a: Long?, b: Long?): Int = when {
+        fun compareKnown(a: Long?, b: Long?, descending: Boolean): Int = when {
             a == null && b == null -> 0
             a == null -> 1
             b == null -> -1
-            else -> b.compareTo(a)
+            else -> if (descending) b.compareTo(a) else a.compareTo(b)
         }
         val comparator = Comparator<DirectoryEntry> { a, b ->
             if (a.isDirectory != b.isDirectory) {
@@ -88,8 +88,10 @@ object EntryView {
                 val primary = when (order) {
                     EntryOrder.NAME_ASC -> name(a, b)
                     EntryOrder.NAME_DESC -> name(b, a)
-                    EntryOrder.SIZE_DESC -> descendingKnown(a.sizeBytes, b.sizeBytes)
-                    EntryOrder.MODIFIED_DESC -> descendingKnown(a.modifiedMillis, b.modifiedMillis)
+                    EntryOrder.SIZE_DESC -> compareKnown(a.sizeBytes, b.sizeBytes, true)
+                    EntryOrder.MODIFIED_DESC -> compareKnown(a.modifiedMillis, b.modifiedMillis, true)
+                    EntryOrder.SIZE_ASC -> compareKnown(a.sizeBytes, b.sizeBytes, false)
+                    EntryOrder.MODIFIED_ASC -> compareKnown(a.modifiedMillis, b.modifiedMillis, false)
                 }
                 if (primary != 0) primary else name(a, b)
             }

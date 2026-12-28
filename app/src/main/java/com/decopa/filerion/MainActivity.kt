@@ -1616,6 +1616,7 @@ class MainActivity : Activity() {
             val entryAdapter = EntryAdapter(emptyList(), listing)
             var copyButton: Button? = null
             var batchButton: Button? = null
+            var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
             fun validSelection() = validListing() && selection.active(listing)
@@ -1654,6 +1655,7 @@ class MainActivity : Activity() {
                 if (result !== listing || renderIdentity !== identity) return
                 val visible = preparedEntries.select(filter, order, type)
                 entryAdapter.replace(visible)
+                clearFiltersButton?.isEnabled = validListing() && (filter.isNotEmpty() || type != EntryFilter.ALL)
                 if (selecting) refreshSelection()
                 statusView.text = if (recoveryLoading) {
                     getString(R.string.recovery_loading)
@@ -1702,8 +1704,16 @@ class MainActivity : Activity() {
                     override fun afterTextChanged(s: Editable?) = Unit
                 })
             }
-            val sortLabels = listOf(R.string.sort_name_asc, R.string.sort_name_desc,
-                R.string.sort_size_desc, R.string.sort_modified_desc).map { getString(it) }
+            val sortLabels = EntryOrder.entries.map { kind ->
+                getString(when (kind) {
+                    EntryOrder.NAME_ASC -> R.string.sort_name_asc
+                    EntryOrder.NAME_DESC -> R.string.sort_name_desc
+                    EntryOrder.SIZE_DESC -> R.string.sort_size_desc
+                    EntryOrder.MODIFIED_DESC -> R.string.sort_modified_desc
+                    EntryOrder.SIZE_ASC -> R.string.sort_size_asc
+                    EntryOrder.MODIFIED_ASC -> R.string.sort_modified_asc
+                })
+            }
             val sort = Spinner(this).apply {
                 isEnabled = canSelect
                 contentDescription = getString(R.string.sort_by)
@@ -1761,7 +1771,19 @@ class MainActivity : Activity() {
             } ?: getString(R.string.metadata_unknown)
             column.addView(text(getString(R.string.loaded_summary, summary.folders, summary.files,
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
-            column.addView(search)
+            val searchRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            searchRow.addView(search, LinearLayout.LayoutParams(0, -2, 1f))
+            clearFiltersButton = button(R.string.filter_clear,
+                canSelect && (filter.isNotEmpty() || type != EntryFilter.ALL)) {
+                if (validListing() && (filter.isNotEmpty() || type != EntryFilter.ALL)) {
+                    if (selection.active(listing)) selection.clear(listing)
+                    tabs.clearFilters()
+                    // Rebuild controls from one atomic tab state; old callbacks
+                    // cannot mutate the new render. No provider refresh.
+                    render()
+                }
+            }.also { searchRow.addView(it, LinearLayout.LayoutParams(-2, -2)) }
+            column.addView(searchRow)
             val viewOptions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             viewOptions.addView(typeFilter, LinearLayout.LayoutParams(0, -2, 1f))
             viewOptions.addView(sort, LinearLayout.LayoutParams(0, -2, 1f))
