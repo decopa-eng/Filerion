@@ -50,7 +50,7 @@ class DuplicateScanTest {
         val p = DuplicateScan.scan(listing(row("a"),row("b"),row("c"),row("d"))) { e, buffer ->
             when(e.documentId) {
                 "a" -> throw IOException("unreadable")
-                "b" -> throw SecurityException("revoked")
+                "b" -> throw IOException("unreadable")
                 else -> hash(byteArrayOf(1,2,3),e,buffer)
             }
         }
@@ -90,6 +90,23 @@ class DuplicateScanTest {
         assertEquals(48L*1024*1024+2,p.reservedBytes)
         assertTrue(p.groups.isEmpty())
     }
+    @Test fun deniedScopeAbortsScanAndClearsBufferWithoutLaterReads() {
+        val rows = listOf(row("a",1),row("b",1),row("c",2),row("d",2),row("e",2))
+        val calls = ArrayList<String>()
+        var captured: ByteArray? = null
+        try {
+            DuplicateScan.scan(DirectoryResult.Entries(rows,true)) { entry, buffer ->
+                calls.add(entry.documentId)
+                captured = buffer
+                if (entry.documentId == "c") throw SecurityException("Scope denied")
+                hash(byteArrayOf(7),entry,buffer)
+            }
+            fail("Denied scope must not return earlier matches")
+        } catch (_: SecurityException) { }
+        assertEquals(listOf("a","b","c"),calls)
+        assertTrue(requireNotNull(captured).all { it == 0.toByte() })
+    }
+
     @Test fun cancellationDiscardsPartialReport() {
         var cancelled = false
         reject { DuplicateScan.scan(listing(row("a"),row("b")), { cancelled }) { e, buffer ->

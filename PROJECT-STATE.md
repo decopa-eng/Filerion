@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** duplicate scan aborts on SecurityException instead of returning partial matches; transient tree grant checked before, during and after scan, buffer wiped, denied result clears listing. One targeted regression added and prior recoverable-I/O fixture corrected; 718 expected. 715/715 last verified, 717-test checksum refinement still in progress at observation. No provider/device acceptance claim.
+
 **Latest verified application build (2026-12-28):** 6f02a18 passed 715/715, 85 reports, 715 unique method outcomes retained, signed zero-permission standard APK 4280100 bytes. [Build](docs/quality/CHECKSUM-BUILD-52304485397.json), [method index](docs/quality/JUNIT-METHODS-52304485397.json). Current 5e64f6c checksum refinement 717-test CI 52305373732 pending; planning 52305373606 passed. 87 rows with method subsets; no device/release/product promotion.
 
 **Latest application change (2026-12-28):** checksum supports unknown reported size via existing bounded EOF hash (same 32 MiB cap), known-size exact path unchanged. Oversized input invalidates any prior comparison rather than retaining a valid digest. Two targeted regression methods authored; 717 expected. Prior 715 CI 52304485397 pending at observation; 712/712 last verified. No device/release promotion.
@@ -815,3 +817,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Foundation 52304485397/job161759259809 success on 6f02a181e7a4c8ae6ab193a43b0975b3734449f9: 715/715, 85 reports, 29 method chunks, zero failures/errors/skips; both candidates build/lint/signatures verified, standard zero permissions, no retained APK. Three checksum IDs linked to actual methods, handoff refreshed. Current 5e64f6c Foundation 52305373732 in_progress at observation; no additional Android run. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52305622182 on 5260fe9 passed. Exact duplicate scan source review found scope denial previously treated as a recoverable per-file failure. SecurityException now propagates, no later reads or earlier match report; buffer cleared on all exits. SAF checks transient tree grant before/after and before each read, existing scoped reader retains per-object checks. UI surfaces access denial and clears stale listing. Ordinary IO failures still consume budget and permit remaining rows. One targeted regression exercises denial after earlier matching group and verifies no later reads and cleared buffer; existing failure fixture uses two IO failures. Expected 718; previous 717 CI 52305373732 in_progress at observation. No real OS revoke timing guarantee, device/release or product status promotion. WP-11 in progress, WP-12 pending.

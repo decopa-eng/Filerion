@@ -803,6 +803,9 @@ class MainActivity : Activity() {
                 } catch (_: android.os.OperationCanceledException) {
                     failure = R.string.query_cancelled
                     null
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
                 } catch (_: java.io.IOException) {
                     null
                 } catch (_: RuntimeException) {
@@ -816,6 +819,7 @@ class MainActivity : Activity() {
                     loading = false
                     scanLoading = false
                     message = if (report == null) failure else null
+                    if (report == null && failure == R.string.access_denied) result = null
                     render()
                     if (report != null) showDuplicateReport(report)
                 }
