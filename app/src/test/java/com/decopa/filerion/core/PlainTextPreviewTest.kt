@@ -120,4 +120,23 @@ class PlainTextPreviewTest {
         assertNull(inspect("a".repeat(PlainTextPreview.MAX_CHARS) + "\u0000"))
         assertNull(inspect("sensitive", cancel = true))
     }
+
+    @Test fun declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix() {
+        fun observed(bytes: ByteArray, expected: Long?): TextPreview =
+            PlainTextPreview.readObserved({ ByteArrayInputStream(bytes) },expected)
+        val small = "abc".toByteArray()
+        assertEquals(TextPreview("abc",false),observed(small,3))
+        assertEquals(TextPreview("abc",false),observed(small,null))
+        assertEquals(TextPreview("",false),observed(byteArrayOf(),0))
+        for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE))
+            expectIo { observed(small,wrong) }
+        val cap = PlainTextPreview.MAX_BYTES
+        val prefix = ByteArray(cap+1) { 97 }
+        assertTrue(observed(prefix,Long.MAX_VALUE).truncated)
+        assertTrue(observed(prefix,(cap+1).toLong()).truncated)
+        expectIo { observed(prefix,cap.toLong()) }
+        expectIo { observed(prefix.copyOf(cap),(cap+1).toLong()) }
+        assertTrue(observed(prefix.copyOf(cap),cap.toLong()).truncated) // Display cap, not byte mismatch.
+        expectIo { PlainTextPreview.readObserved({ error("Must not open") },-1) }
+    }
 }

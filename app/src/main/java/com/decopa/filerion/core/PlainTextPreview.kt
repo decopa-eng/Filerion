@@ -17,7 +17,14 @@ object PlainTextPreview {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.mimeType == "text/plain" && listing.entries.any { it === entry }
 
-    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): TextPreview {
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): TextPreview =
+        readObserved(open, null, cancelled)
+
+    /** A declared length is a consistency check, not a content/version proof.
+     * Read one extra byte at the cap even if the provider declares less. */
+    internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
+                              cancelled: () -> Boolean = { false }): TextPreview {
+        if (expectedBytes != null && expectedBytes < 0) throw IOException("Invalid preview length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Preview cancelled")
         }
@@ -37,6 +44,8 @@ object PlainTextPreview {
                 }
             }
             check()
+            if (expectedBytes != null && count.toLong() != minOf(expectedBytes, buffer.size.toLong()))
+                throw IOException("Preview length changed")
             val truncated = count > MAX_BYTES
             val input = ByteBuffer.wrap(buffer, 0, minOf(count, MAX_BYTES))
             val chars = CharBuffer.allocate(minOf(count, MAX_BYTES))
