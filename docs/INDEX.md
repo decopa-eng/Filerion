@@ -706,3 +706,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified initial foreground shortcuts (752 host tests)](quality/FOLDER-SHORTCUTS-BUILD-52352823355.json)
 - [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52352823355.json)
+
+- [Verified shortcut snapshot and callback refinement (752 host tests)](quality/SHORTCUT-SNAPSHOT-BUILD-52353540531.json)
+- [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52353540531.json)

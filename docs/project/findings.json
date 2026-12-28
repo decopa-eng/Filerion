@@ -1858,7 +1858,7 @@
       "feature": "CORE-16",
       "research": "R-21",
       "status": "open",
-      "resolution": "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation. Corrected ComponentActivity fixture compiled and lint passed in RUN-018; no launch/recreation test yet.",
+      "resolution": "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation. Corrected ComponentActivity fixture compiled and lint passed in RUN-018; no launch/recreation test yet. G9 selected platform Activity/native Views, not the historical Compose fixture. Revised REQ-265/TST-265 require equivalent applicable lifecycle, stale-callback, focus and consent acceptance for the actual host; separate Compose qualification if adopted. Finding remains open.",
       "evidence": [
         "SRC-362",
         "SRC-364",

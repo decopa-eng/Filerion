@@ -1,5 +1,5 @@
 {
-  "revision": 19,
+  "revision": 20,
   "status": "planned_not_executed",
   "tests": [
     {
@@ -4353,11 +4353,11 @@
       "phase": "WP-02",
       "status": "not_run",
       "kind": "risk_regression",
-      "fixture": "Disposable research APK and exact resolved dependency graph.",
+      "fixture": "Exact signed standard candidate on an authorized device; synthetic granted folder, pending worker and picker/export session, keyboard/TalkBack focus and process recreation. Historical Compose research fixture is separate.",
       "steps": [
-        "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation."
+        "Qualify the selected Activity/UI host lifecycle and saved-state strategy. For the accepted platform Activity/native Views implementation, verify launch, rotation/recreation and process death, stable view identity only for deliberately restored state, visible semantic focus/actions, invalidated stale workers and picker results, no automatic export or renewed access authority; require fresh explicit selection where needed. If Compose is later adopted, qualify its actual host/dependency and saved-state contract separately. Compilation is not runtime acceptance."
       ],
-      "expected": "Record scoped observed evidence and explicitly block missing checks; no product runtime pass.",
+      "expected": "Record actual launch/recreation/process-death and focus observations; no stale result, replay, implicit grant or automatic export; restore only explicitly supported nonsecret state. Block missing evidence; no product runtime pass from compilation.",
       "evidence": []
     },
     {

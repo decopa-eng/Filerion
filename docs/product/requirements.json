@@ -1,5 +1,5 @@
 {
-  "revision": 48,
+  "revision": 49,
   "status": "accepted_planning_baseline",
   "baseline": "818d0d88d4b8049cc6de82cff134c44fb37bc50b",
   "requirements": [
@@ -13481,7 +13481,7 @@
       "component": "quality",
       "status": "proposed",
       "kind": "risk_regression",
-      "behavior": "Use ComponentActivity with explicit dependency, stable view ID and lifecycle strategy; verify actual start/recreation later, no claim of runtime correctness from compilation.",
+      "behavior": "Qualify the selected Activity/UI host lifecycle and saved-state strategy. For the accepted platform Activity/native Views implementation, verify launch, rotation/recreation and process death, stable view identity only for deliberately restored state, visible semantic focus/actions, invalidated stale workers and picker results, no automatic export or renewed access authority; require fresh explicit selection where needed. If Compose is later adopted, qualify its actual host/dependency and saved-state contract separately. Compilation is not runtime acceptance.",
       "research": [
         "R-21"
       ],
@@ -13497,7 +13497,7 @@
       "test_ids": [
         "TST-265"
       ],
-      "precondition": "Build success alone does not establish Compose lifecycle and saved-state host correctness.",
+      "precondition": "Build success alone does not establish lifecycle, saved-state, focus or permission/consent correctness for the selected UI host.",
       "failure_policy": "Keep affected capability unqualified; no inferred product pass.",
       "provenance": {
         "direct_finding_evidence": "recorded_in_finding",

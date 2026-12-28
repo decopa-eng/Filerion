@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "source_register": "docs/quality/tests.json",
-  "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
+  "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "app_source": "b3334b23d829bdc82cf94932f12be0471ef89539",
   "host_run": 52289232767,
   "host_evidence": "docs/quality/DEVELOPMENT-BUILD-52289232767.json",
@@ -10190,9 +10190,12 @@
       "product_status": "not_run",
       "classification": "planning_evidence_review",
       "host_evidence_groups": [],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D1",
+        "D5"
+      ],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Use accepted platform Activity/native Views architecture and D1/D5 lifecycle/focus scenarios; historical research criterion retained, no dependency migration or runtime pass."
+      "next_action": "Apply revised architecture-neutral REQ-265/TST-265 to accepted platform Activity/native Views; D1/D5 launch, recreation, stale picker/worker, focus and consent. Actual device acceptance remains not_run; Compose host separately qualified only if adopted."
     },
     {
       "id": "TST-266",
@@ -16137,6 +16140,13 @@
       ],
       "note": "Initial 752 exact host tests verified; TST-017/260/296 narrow foreground shortcuts only. Subsequent UI refinement pending exact build. No product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52352823355.json",
+      "rows_with_method_subsets": 213,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "5904f0ce9bd03923af31d9e446daf340b7852f7b",
+      "note": "Exact 752 shortcut UI refinement CI passed; historical ComponentActivity wording reconciled to accepted G9 host in REQ-265/TST-265. Register blob updated, no ID/classification/product status change.",
+      "method_index": "docs/quality/JUNIT-METHODS-52353540531.json",
       "rows_with_method_subsets": 213,
       "remaining_provisional_links": 0
     }
