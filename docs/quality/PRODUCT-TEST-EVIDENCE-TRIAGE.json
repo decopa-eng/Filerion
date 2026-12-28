@@ -2282,6 +2282,22 @@
       "host_run": 52352823355,
       "host_evidence": "docs/quality/FOLDER-SHORTCUTS-BUILD-52352823355.json",
       "method_index": "docs/quality/JUNIT-METHODS-52352823355.json"
+    },
+    {
+      "key": "scoped_observed_length_exact",
+      "name": "ScopedObservedLengthTest",
+      "blob_sha": "3837556271b13ca4bffa798d9bd838ca713498d0",
+      "methods": [
+        "checksumRetainsOriginalEligibilityButUsesNewlyObservedLength",
+        "stagingBindsNewLengthBeforeVerifiedAndRetainsPostCheck"
+      ],
+      "covered": "Exact newly observed length for originally unknown-sized checksum/staging sources, foreign snapshot rejection, short/long and oversized reads rejected; staging remains FAILED after post-read scope error.",
+      "gap": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ScopedObservedLengthTest.kt",
+      "app_source": "e51b64da1f579becddec61f76e10e92a99687251",
+      "host_run": 52348946777,
+      "host_evidence": "docs/quality/SAF-OBSERVED-LENGTH-BUILD-52348946777.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52348946777.json"
     }
   ],
   "rows": [
@@ -2457,7 +2473,8 @@
         "staged_copy_exact",
         "destination_admission_exact",
         "export_picker_exact",
-        "private_publication_exact"
+        "private_publication_exact",
+        "scoped_observed_length_exact"
       ],
       "device_scenarios": [
         "D4"
@@ -2523,6 +2540,17 @@
             "Stage bounded copy, verify representation/length/content; protect existing destination."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "scoped_observed_length_exact",
+          "methods": [
+            "stagingBindsNewLengthBeforeVerifiedAndRetainsPostCheck"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
         }
       ]
     },
@@ -4992,7 +5020,8 @@
         "read_scope_exact",
         "directory_bound_exact",
         "properties_exact",
-        "scoped_metadata_exact"
+        "scoped_metadata_exact",
+        "scoped_observed_length_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -5042,6 +5071,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Metadata predicate only; actual versioned identity, cursor and permission lifecycle remain separate."
+        },
+        {
+          "group": "scoped_observed_length_exact",
+          "methods": [
+            "checksumRetainsOriginalEligibilityButUsesNewlyObservedLength",
+            "stagingBindsNewLengthBeforeVerifiedAndRetainsPostCheck"
+          ],
+          "registry_steps": [
+            "Versioned identity/representation/list/read; distinguish absence/denial/unknown."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
         }
       ]
     },
@@ -7166,7 +7207,8 @@
         "checksum_refinement_exact",
         "duplicate_denial_exact",
         "dav_stage_exact",
-        "cloud_read_exact"
+        "cloud_read_exact",
+        "scoped_observed_length_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -7233,6 +7275,18 @@
             "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "scoped_observed_length_exact",
+          "methods": [
+            "checksumRetainsOriginalEligibilityButUsesNewlyObservedLength",
+            "stagingBindsNewLengthBeforeVerifiedAndRetainsPostCheck"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
         }
       ]
     },
@@ -16147,6 +16201,25 @@
       "commit": "5904f0ce9bd03923af31d9e446daf340b7852f7b",
       "note": "Exact 752 shortcut UI refinement CI passed; historical ComponentActivity wording reconciled to accepted G9 host in REQ-265/TST-265. Register blob updated, no ID/classification/product status change.",
       "method_index": "docs/quality/JUNIT-METHODS-52353540531.json",
+      "rows_with_method_subsets": 213,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "e14c395ecad7bcc7d728769d6cf0f1496ee94b16",
+      "previous_counts": {
+        "direct_partial_host": 208,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 154,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "scoped_observed_length_exact"
+      ],
+      "note": "Exact shortcut grant-loss CI 752/752; earlier 749-method scoped length proof reused for three already matched rows. No SQLite snapshot or Git full status/history/diff inference, no product promotion or new test.",
+      "method_index": "docs/quality/JUNIT-METHODS-52354491235.json",
       "rows_with_method_subsets": 213,
       "remaining_provisional_links": 0
     }

@@ -709,3 +709,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified shortcut snapshot and callback refinement (752 host tests)](quality/SHORTCUT-SNAPSHOT-BUILD-52353540531.json)
 - [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52353540531.json)
+
+- [Verified shortcut grant-loss refinement (752 host tests)](quality/SHORTCUT-GRANT-LOSS-BUILD-52354491235.json)
+- [Observed method identities and outcomes (752)](quality/JUNIT-METHODS-52354491235.json)
