@@ -86,7 +86,8 @@ class ScopedObservedLengthTest {
         })
         fun stage(id: UUID, selected: List<DirectoryEntry> = rows, plan: SplitMerge.Manifest = manifest,
                   payload: Map<String,ByteArray> = parts, failAfter: Boolean = false,
-                  stopAfter: Boolean = false, closeFailure: Boolean = false): PrivateStageReceipt =
+                  stopAfter: Boolean = false, closeFailure: Boolean = false,
+                  progress: (TransferProgress) -> Unit = {}): PrivateStageReceipt =
             SplitManifestImport.stageSetObserved(manifestEntry,selected,listing,plan,stager,id,sources,{ row, consume ->
                 consume(row.sizeBytes,{ object : ByteArrayInputStream(payload.getValue(row.documentId)) {
                     override fun close() { if (closeFailure) throw IOException("close failed") }
@@ -95,9 +96,14 @@ class ScopedObservedLengthTest {
                     if (failAfter) throw SecurityException("Late scope loss")
                     if (stopAfter) throw StagedCopy.Cancelled()
                 }
-            })
+            },progress=progress)
         val ok = UUID.randomUUID()
-        val receipt = stage(ok)
+        val samples = mutableListOf<TransferProgress>()
+        val receipt = stage(ok,progress={ samples.add(it) })
+        assertEquals(listOf(0L,3L,6L,7L),samples.filter { it.pass == TransferPass.COPY }.map { it.bytes })
+        assertEquals(listOf(0L,7L),samples.filter { it.pass == TransferPass.READBACK }.map { it.bytes })
+        assertTrue(samples.all { it.total == 7L })
+        assertEquals(TransferPass.READBACK,samples.last().pass)
         assertEquals(StagedCopyEvidence(7,manifest.sha256),receipt.evidence)
         assertEquals(CopyPhase.VERIFIED,stager.checkpoint(ok)?.progress?.phase)
         assertEquals(receipt,stager.revalidate(ok))
@@ -116,7 +122,9 @@ class ScopedObservedLengthTest {
         assertEquals(CopyPhase.FAILED,stager.checkpoint(whole)?.progress?.phase)
         assertNull(stager.checkpoint(whole)?.evidence)
         val denied = UUID.randomUUID()
-        try { stage(denied,failAfter=true); fail("Expected scope loss") } catch (_: SecurityException) { }
+        val deniedSamples = mutableListOf<TransferProgress>()
+        try { stage(denied,failAfter=true,progress={ deniedSamples.add(it) }); fail("Expected scope loss") } catch (_: SecurityException) { }
+        assertTrue(deniedSamples.all { it.pass == TransferPass.COPY })
         assertEquals(CopyPhase.FAILED,stager.checkpoint(denied)?.progress?.phase)
         assertNull(stager.checkpoint(denied)?.evidence)
         assertArrayEquals(bytes,java.nio.file.Files.readAllBytes(root.resolve("$denied.stage")))

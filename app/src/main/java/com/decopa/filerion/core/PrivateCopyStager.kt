@@ -133,16 +133,41 @@ class PrivateCopyStager(private val directory: Path,
     internal fun stageMergedParts(id: UUID, manifest: SplitMerge.Manifest,
                                   sources: MergeSourceExclusion,
                                   withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
-                                  cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+                                  cancelled: () -> Boolean = { false }): PrivateStageReceipt =
+        stageMergedPartsObserved(id,manifest,sources,withPart,{},cancelled)
+
+    @Synchronized
+    internal fun stageMergedPartsObserved(id: UUID, manifest: SplitMerge.Manifest,
+                                          sources: MergeSourceExclusion,
+                                          withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                                          progress: (TransferProgress) -> Unit,
+                                          cancelled: () -> Boolean = { false }): PrivateStageReceipt {
         if (staging) throw IOException("A staging operation is active")
         SplitMerge.encode(manifest)
         if (sources.count != manifest.parts.size + 1) throw IOException("Incomplete merge source binding")
         val approved = StagedCopyEvidence(manifest.bytes,manifest.sha256)
         staging = true
         try {
-            return stageOwned(id,SplitMerge.MAX_BYTES,approved.bytes,cancelled,{},
+            return stageOwned(id,SplitMerge.MAX_BYTES,approved.bytes,cancelled,progress,
                 { _ -> throw IOException("Unexpected stream adapter") },approved,
-                { output -> SplitMerge.writeVerifiedParts(manifest,withPart,output,cancelled) },sources.commitment)
+                { output ->
+                    var written = 0L
+                    progress(TransferProgress(TransferPass.COPY,0,approved.bytes))
+                    // Borrow the output. The journal owner alone forces/closes it.
+                    val counted = object : OutputStream() {
+                        override fun write(b: Int) {
+                            output.write(b)
+                            written++
+                            progress(TransferProgress(TransferPass.COPY,written,approved.bytes))
+                        }
+                        override fun write(b: ByteArray, off: Int, len: Int) {
+                            output.write(b,off,len)
+                            written += len
+                            progress(TransferProgress(TransferPass.COPY,written,approved.bytes))
+                        }
+                    }
+                    SplitMerge.writeVerifiedParts(manifest,withPart,counted,cancelled)
+                },sources.commitment)
         } finally { staging = false }
     }
 
@@ -170,7 +195,7 @@ class PrivateCopyStager(private val directory: Path,
                 if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                 createStage(path).use { output -> mergeOutput(output) }
                 if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-                verifyRetained(id,approved,cancelled)
+                verifyPath(stagePath(id),approved,cancelled,progress)
             } else {
                 var captured: StagedCopyEvidence? = null
                 var invoked = false
@@ -689,12 +714,12 @@ class PrivateCopyStager(private val directory: Path,
         verifyPath(stagePath(id), evidence, cancelled)
 
     private fun verifyPath(path: Path, evidence: StagedCopyEvidence,
-                           cancelled: () -> Boolean): StagedCopyEvidence {
-        return StagedCopy.revalidate({
+                           cancelled: () -> Boolean, progress: ((TransferProgress) -> Unit)? = null): StagedCopyEvidence {
+        return StagedCopy.revalidateObserved({
             val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
             if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
             Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-        }, evidence, cancelled)
+        }, evidence, cancelled, progress)
     }
 
     private fun createStage(path: Path): OutputStream {

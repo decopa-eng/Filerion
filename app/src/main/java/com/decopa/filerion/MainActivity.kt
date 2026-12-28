@@ -2135,13 +2135,17 @@ class MainActivity : Activity() {
             return if (raw.length > 240) raw.take(cut) + "…" else raw
         }
         val filePrompt = getString(R.string.split_verify_file)
-        val labelled = snapshot.entries.map { it to label(it) }
-        val labelCounts = labelled.groupingBy { it.second }.eachCount()
-        val lengths = parts.map { it.bytes }.toSet()
-        val candidates = if (!snapshot.complete) emptyList() else labelled.filter { (entry, name) ->
-            entry.documentId != manifestEntry.documentId && FileChecksum.eligible(entry,snapshot) &&
-                (entry.sizeBytes == null || entry.sizeBytes in lengths) &&
-                name.isNotBlank() && name != filePrompt && labelCounts[name] == 1
+        val admitted = SplitManifestImport.candidateRows(manifestEntry,snapshot,manifest)
+        // Label collisions must include all listed rows, even ineligible choices.
+        val labels = java.util.IdentityHashMap<DirectoryEntry,String>(snapshot.entries.size)
+        val labelCounts = HashMap<String,Int>()
+        if (admitted.isNotEmpty()) for (entry in snapshot.entries) {
+            val name = label(entry)
+            labels[entry] = name
+            labelCounts[name] = (labelCounts[name] ?: 0)+1
+        }
+        val candidates = admitted.map { it to labels.getValue(it) }.filter { (_, name) ->
+            name.isNotBlank() && name != filePrompt && labelCounts[name] == 1
         }
         fun chooser(labels: List<String>, description: Int) = Spinner(this).apply {
             adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,labels).apply {
@@ -2313,6 +2317,7 @@ class MainActivity : Activity() {
         exportNotice = null
         message = null
         render()
+        val observer = transferObserver(token)
         try {
             task = worker.submit {
                 var denied = false
@@ -2321,7 +2326,7 @@ class MainActivity : Activity() {
                     val sources = reader.mergeSources(selected,manifestEntry,ordered)
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = reader.stageImportedSet(selected,selectedTrail.currentId,manifestEntry,
-                        ordered,snapshot,cancellation,manifest,stager,UUID.randomUUID())
+                        ordered,snapshot,cancellation,manifest,stager,UUID.randomUUID(),observer)
                     cancellation.throwIfCanceled()
                     if (stager.checkpoint(receipt.operationId)?.mergeSourcesSha256 != sources.commitment)
                         throw java.io.IOException("Merge source binding mismatch")
