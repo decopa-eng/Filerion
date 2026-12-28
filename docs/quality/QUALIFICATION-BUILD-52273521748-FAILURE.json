@@ -1,0 +1,21 @@
+{
+  "run_id": 52273521748,
+  "job_id": 161656066661,
+  "commit": "6aef830e5c7ebc1067dd018d9d58ceb423d6a19b",
+  "conclusion": "failure",
+  "stage": ":app:compileDebugKotlin",
+  "failure": "source-generation replacement string expanded literal $& into matched source text in Kotlin MIME grammar and test oracle",
+  "unit_tests": "not_run",
+  "apk": "not_built",
+  "planning_run": 52273521651,
+  "planning_conclusion": "success",
+  "corrective_action": "Reconstruct affected files from intact parent using literal callback replacements; verify exact literals and full readback; standalone Kotlin JVM equivalence preflight; exact Android CI required",
+  "standalone_preflight": {
+    "compiler": "kotlinc-jvm 1.9.0",
+    "jdk": "21.0.12.1",
+    "scope": "isolated validator function and original regex, not Android app compilation or device runtime",
+    "cases": 133132,
+    "mismatches": 0,
+    "result": "passed"
+  }
+}

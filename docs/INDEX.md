@@ -631,3 +631,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Measured standard APK paired shrink evidence](quality/STANDARD-PACKAGE-52271444858.json)
 - [Storage ranking and copy hygiene Foundation evidence](quality/QUALIFICATION-BUILD-52272173988.json)
 - [Vault shared-core buffer regression](quality/VAULT-SHARED-CORE-52272173983.json)
+- [MIME optimization compile failure and corrective evidence](quality/QUALIFICATION-BUILD-52273521748-FAILURE.json)

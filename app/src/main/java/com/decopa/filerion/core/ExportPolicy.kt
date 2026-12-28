@@ -15,9 +15,7 @@ internal object ExportPolicy {
                 if (slash || i == 0 || i == mime.lastIndex) return false
                 slash = true
             } else if (c !in 'A'..'Z' && c !in 'a'..'z' && c !in '0'..'9' &&
-                c !in "!#    private val mimePattern = Regex("[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+")
-    fun validMime(mime: String): Boolean =
-        mime.length in 3..256 && mimePattern.matches(mime) && !mime.equals("vnd.android.document/directory", ignoreCase = true)^_.+-") return false
+                c !in "!#$&^_.+-") return false
         }
         return slash
     }

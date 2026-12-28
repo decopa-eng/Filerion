@@ -118,7 +118,7 @@ class EntryViewTest {
     }
 
     @Test fun allocationFreeMimeGrammarMatchesPreviousPolicyExactly() {
-        val old = Regex("[A-Za-z0-9!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-]+/[A-Za-z0-9!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-]+")
+        val old = Regex("[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+")
         fun check(mime: String) {
             val expected = mime.length in 3..256 && old.matches(mime) &&
                 !mime.equals("vnd.android.document/directory",ignoreCase=true)
@@ -135,7 +135,7 @@ class EntryViewTest {
             "VND.ANDROID.DOCUMENT/DIRECTORY","a/"+ "b".repeat(254),
             "a/"+ "b".repeat(255),"a/b\n","a/b; charset=UTF-8")) check(mime)
         val random = kotlin.random.Random(2026)
-        val alphabet = "AZaz09!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-/ ;\n"
+        val alphabet = "AZaz09!#$&^_.+-/ ;\n"
         repeat(2048) {
             check(buildString { repeat(random.nextInt(0,270)) {
                 append(alphabet[random.nextInt(alphabet.length)])
