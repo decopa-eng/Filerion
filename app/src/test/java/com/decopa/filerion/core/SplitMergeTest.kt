@@ -118,6 +118,76 @@ class SplitMergeTest {
         check(export.open().use { it.readBytes() }.contentEquals(body))
     }
 
+    @Test fun orderedImportedSetRequiresUniqueExactRowsAndWholeDigestAfterAllScopeChecks() {
+        val bytes = byteArrayOf(1,2,3,4,5,6,7)
+        val manifest = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })
+        val manifestEntry = DirectoryEntry("manifest","plan.parts","text/plain",200,null)
+        val entries = listOf(
+            DirectoryEntry("a","renamed-a","application/octet-stream",3,null),
+            DirectoryEntry("b","renamed-b","application/octet-stream",null,null),
+            DirectoryEntry("c","renamed-c","application/octet-stream",1,null))
+        val listing = DirectoryResult.Entries(listOf(manifestEntry)+entries,true)
+        val contents = mapOf("a" to byteArrayOf(1,2,3),"b" to byteArrayOf(4,5,6),"c" to byteArrayOf(7))
+        val opened = mutableListOf<String>()
+        fun verify(selected: List<DirectoryEntry> = entries, scope: DirectoryResult.Entries = listing,
+                   plan: SplitMerge.Manifest = manifest, payload: Map<String,ByteArray> = contents,
+                   lateFailure: Boolean = false, duplicateCall: Boolean = false, omit: Boolean = false,
+                   cancelled: () -> Boolean = { false }): Boolean {
+            opened.clear()
+            return SplitManifestImport.verifySetObserved(manifestEntry,selected,scope,plan,{ row, consume ->
+                if (!omit) {
+                    val open = {
+                        opened.add(row.documentId)
+                        ByteArrayInputStream(payload.getValue(row.documentId))
+                    }
+                    consume(row.sizeBytes,open,{ false })
+                    if (duplicateCall) try { consume(row.sizeBytes,open,{ false }) } catch (_: IOException) { }
+                }
+                if (lateFailure && row === entries.last()) throw IOException("Late scope failure")
+            },cancelled)
+        }
+        check(verify())
+        check(opened == listOf("a","b","c"))
+        check(!verify(selected=listOf(entries[1],entries[0],entries[2])))
+        check(opened == listOf("b"))
+        check(!verify(plan=SplitMerge.Manifest(7,3,"0".repeat(64),manifest.parts)))
+        check(opened.size == 3)
+        check(!verify(payload=contents + ("b" to byteArrayOf(4,5,9))))
+        rejected { verify(payload=contents + ("b" to byteArrayOf(4,5))) }
+        rejected { verify(payload=contents + ("b" to byteArrayOf(4,5,6,7))) }
+        rejected { verify(selected=listOf(entries[0],entries[0],entries[2])) }
+        check(opened.isEmpty())
+        rejected { verify(selected=entries.dropLast(1)) }
+        check(opened.isEmpty())
+        rejected { verify(selected=listOf(entries[0].copy(),entries[1],entries[2])) }
+        check(opened.isEmpty())
+        rejected { verify(scope=listing.copy(complete=false)) }
+        check(opened.isEmpty())
+        rejected { verify(lateFailure=true) }
+        rejected { verify(duplicateCall=true) }
+        rejected { verify(omit=true) }
+        rejected { verify(cancelled={ true }) }
+        check(opened.isEmpty())
+        rejected {
+            SplitManifestImport.verifySetObserved(manifestEntry,entries,listing,manifest,{ row, consume ->
+                consume(if (row === entries[1]) 2L else row.sizeBytes,{ ByteArrayInputStream(contents.getValue(row.documentId)) },{ false })
+            })
+        }
+        rejected {
+            SplitManifestImport.verifySetObserved(manifestEntry,entries,listing,manifest,{ row, consume ->
+                consume(row.sizeBytes,{ object : ByteArrayInputStream(contents.getValue(row.documentId)) {
+                    override fun close() { throw IOException("close failed") }
+                } },{ false })
+            })
+        }
+        val empty = SplitMerge.inspect(0,1,{ ByteArrayInputStream(byteArrayOf()) })
+        val zero = entries[0].copy(sizeBytes=0)
+        check(SplitManifestImport.verifySetObserved(manifestEntry,listOf(zero),
+            DirectoryResult.Entries(listOf(manifestEntry,zero),true),empty,{ _,consume ->
+                consume(0,{ ByteArrayInputStream(byteArrayOf()) },{ false })
+            }))
+    }
+
     @Test fun importedPartComparisonChecksExplicitRowLengthDigestAndClosure() {
         val bytes = byteArrayOf(1,2,3,4,5,6,7)
         val manifest = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })

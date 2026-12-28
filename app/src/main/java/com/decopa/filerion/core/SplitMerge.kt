@@ -220,6 +220,54 @@ internal object SplitMerge {
         } finally { buffer.fill(0) }
     }
 
+    /** Verify the ordered observations without creating an output. Each trusted
+     * synchronous scope adapter must finish its pre/post checks and call the
+     * consumer exactly once. No stable-version or provenance claim. */
+    fun verifyParts(manifest: Manifest,
+                    withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                    cancelled: () -> Boolean = { false }): Boolean {
+        val parts = validate(manifest)
+        val buffer = ByteArray(BUFFER_BYTES)
+        val whole = digest()
+        val owner = Thread.currentThread()
+        try {
+            for (part in parts) {
+                check(cancelled)
+                var invoked = false
+                var repeated = false
+                var complete = false
+                var matches = false
+                var accepting = true
+                try {
+                    withPart(part.index) { open, stopped ->
+                        if (Thread.currentThread() !== owner || !accepting)
+                            throw IOException("Part adapter must be synchronous")
+                        if (invoked) {
+                            repeated = true
+                            throw IOException("Repeated part adapter")
+                        }
+                        invoked = true
+                        val stop = { cancelled() || stopped() }
+                        check(stop)
+                        val hash = open().use { input ->
+                            val actual = transfer(input,null,part.bytes,buffer,stop,whole)
+                            eof(input,stop)
+                            actual
+                        }
+                        check(stop)
+                        matches = hash == part.sha256
+                        complete = true
+                    }
+                } finally { accepting = false }
+                check(cancelled)
+                if (!complete || repeated) throw IOException("Incomplete part observation")
+                if (!matches) return false
+            }
+            check(cancelled)
+            return hex(whole.digest()) == manifest.sha256
+        } finally { buffer.fill(0) }
+    }
+
     /** Merge only explicitly supplied ordered part streams into a new private
      * stage. Validate each digest and exact length, whole digest and readback.
      * A failure can leave a private prefix; never treat it as verified. */

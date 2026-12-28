@@ -40,6 +40,37 @@ internal object SplitManifestImport {
         } finally { buffer.fill(0) }
     }
 
+    /** No automatic file resolution, duplicate row reuse or incomplete mapping. */
+    fun setEligible(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                    listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest): Boolean {
+        val parts = manifest.parts
+        return entries.size == parts.size && entries.size in 1..SplitMerge.MAX_PARTS &&
+            entries.map { it.documentId }.toSet().size == entries.size &&
+            parts.indices.all { partEligible(manifestEntry,entries[it],listing,parts[it]) }
+    }
+
+    /** Consume each row only inside its own verified scope; a late scope failure
+     * invalidates the entire observation. No output or retained byte content. */
+    fun verifySetObserved(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                          listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                          withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                          cancelled: () -> Boolean = { false }): Boolean {
+        SplitMerge.encode(manifest)
+        val selected = entries.toList()
+        if (!setEligible(manifestEntry,selected,listing,manifest))
+            throw IOException("Incomplete or ambiguous part mapping")
+        val parts = manifest.parts
+        return SplitMerge.verifyParts(manifest,{ index, consume ->
+            val entry = selected[index]
+            withRow(entry) { size, open, stopped ->
+                if ((entry.sizeBytes != null && entry.sizeBytes != size) ||
+                    (size != null && size != parts[index].bytes))
+                    throw IOException("Part observation length changed")
+                consume(open,stopped)
+            }
+        },cancelled)
+    }
+
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries,
                      observedSize: Long?, open: () -> InputStream,
                      cancelled: () -> Boolean = { false }): SplitMerge.Manifest {
