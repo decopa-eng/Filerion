@@ -721,3 +721,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Verified pane listing admission (755 host tests)](quality/PANE-LISTING-DELIVERY-BUILD-52357640687.json)
 - [Observed method identities and outcomes (755)](quality/JUNIT-METHODS-52357640687.json)
+
+- [Verified scoped confirmation guards (755 host tests)](quality/SCOPED-CONFIRMATION-BUILD-52359306901.json)
+- [Observed method identities and outcomes (755)](quality/JUNIT-METHODS-52359306901.json)
