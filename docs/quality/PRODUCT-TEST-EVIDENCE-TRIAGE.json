@@ -17727,6 +17727,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52401075335.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "d4f277f174c0a0a304dc591706a129055f8eb9df",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact 774/774 bounded runtime notice inventory; neither selected JAR has a matching conventional entry. No license clearance or product host group. Packaged notice comparison integrated; exact changed-harness CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52402324854.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
     }
   ]
 }

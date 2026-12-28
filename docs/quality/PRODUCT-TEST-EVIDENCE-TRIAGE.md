@@ -290,3 +290,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [774/774 comma/semicolon CSV](CSV-SEMICOLON-BUILD-52399677064.json) and [method index](JUNIT-METHODS-52399677064.json) verified; TST-382 partial host only, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. Selected runtime input changed-harness CI required.
 
 2026-12-29: [774/774 runtime input evidence](RUNTIME-INPUT-EVIDENCE-BUILD-52401075335.json) and [method index](JUNIT-METHODS-52401075335.json) verified; no new host group, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. Embedded notice inventory changed-harness CI required; no license clearance claim.
+
+2026-12-29: [774/774 runtime notice inventory](RUNTIME-NOTICE-INVENTORY-BUILD-52402324854.json) and [method index](JUNIT-METHODS-52402324854.json) verified; no new host group, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. No matching conventional entries in either JAR; APK comparison changed-harness CI required, no license clearance claim.
