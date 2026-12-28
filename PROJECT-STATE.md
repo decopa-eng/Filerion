@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest safety/range evidence review (2026-12-28):** 455-ID triage: 187 direct partial host, 50 full-scope gated, 177 unmatched. Default historical 696/696, separate 700/700 range evidence; current 704-test CI pending. All product statuses unchanged.
+
 **Latest verified range-selection build (2026-12-28):** [Foundation 52298583198](docs/quality/RANGE-SELECTION-BUILD-52298583198.json) exact source 9e89060 passed 700/700, 83 reports, lint and signed zero-permission standard APK (4221348 bytes). Current source 917ba88 704-test CI still in progress at observation. No device/release or product-test promotion. Historical 455-ID crosswalk remains pinned to b3334b2.
 
 **Latest core evidence review (2026-12-28):** 455-ID historical b3334b2 triage: 169 direct partial host, 50 full-scope gated, 195 unmatched. Latest application source 917ba88; 704-test CI not yet observed. All product statuses unchanged; WP-11 in progress.
@@ -760,3 +762,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Observed successful exact range-selection Foundation 52298583198/job161739479367: 700/700, 83 reports, zero failures/errors/skips, assemble/lint and both debug signatures verified, standard zero permissions, isolated Connect only INTERNET/ACCESS_LOCAL_NETWORK. Artifact listing empty. Planning 52299753956 on 81956f8 passed. Current 917ba88 Foundation 52299183965 in_progress; no redundant build. Evidence docs/quality/RANGE-SELECTION-BUILD-52298583198.json. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52299867741 on 4b7580a passed. Reviewed nine additional exact-source assertion groups, eight on historical b3334b2 and range on verified 9e89060/52298583198 (700/700). TST-255 direct partial, no device/product promotion; 917ba88 704-test Foundation 52299183965 still in_progress at observation. Updated crosswalk: 187 direct partial host, 50 full-scope gated, 177 unmatched. Preserve method-level evidence on next necessary build via scoped XML parsing plan, no new run solely for evidence. All 455 statuses not_run. No app or permission change. WP-11 in_progress, WP-12 pending.
