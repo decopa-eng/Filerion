@@ -34,7 +34,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
 /** First manual foreground transfer slice; isolated network-enabled candidate only.
- * No discovery, external publication, path transfer or background listener. */
+ * Optional foreground discovery and explicit new-document save only;
+ * no automatic publication, path transfer or background listener. */
 internal class PeerTransferActivity : Activity() {
     companion object {
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
@@ -215,7 +216,8 @@ internal class PeerTransferActivity : Activity() {
             (preview.metadata?.let { "\n"+getString(R.string.peer_transfer_metadata,it.name,it.mime) } ?: "")
 
     private fun findReceiver(preview: PeerTransferCard.Preview, local: InetAddress) {
-        if (!active || busy || outgoing !== preview || !hasNetwork() || !PeerDiscovery.supported()) return
+        if (!active || busy || received != null || pickerOpen || savePicker.busy ||
+            outgoing !== preview || !hasNetwork() || !PeerDiscovery.supported()) return
         val work = Job()
         job = work; busy = true; notice = getString(R.string.peer_discovery_searching)
         render()
@@ -249,8 +251,7 @@ internal class PeerTransferActivity : Activity() {
     private fun transfer(preview: PeerTransferCard.Preview, receipt: PrivateStageReceipt?,
                          local: InetAddress, remote: InetAddress, port: Int, advertise: Boolean = false) {
         val expected = inventory ?: return
-        if (!active || busy || savePicker.busy || !hasNetwork()) return
-        received = null
+        if (!active || busy || received != null || pickerOpen || savePicker.busy || !hasNetwork()) return
         val work = Job()
         job = work; busy = true; outgoing = null; notice = getString(R.string.connect_working)
         render()
@@ -315,9 +316,13 @@ internal class PeerTransferActivity : Activity() {
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
                     job = null; busy = false
-                    if (!work.cancelled.get() && status == R.string.connect_staged)
+                    // A terminal verified receipt remains useful even if
+                    // Stop raced with the UI callback. Do not discard its
+                    // metadata or describe a completed exchange as undone.
+                    if (status == R.string.connect_staged)
                         result?.let { received = Received(it,preview.metadata) }
-                    notice = if (work.cancelled.get()) getString(R.string.connect_cancelled)
+                    val completed = status == R.string.connect_staged || status == R.string.peer_transfer_sent
+                    notice = if (!completed && work.cancelled.get()) getString(R.string.connect_cancelled)
                         else getString(status) + (result?.let { "\n"+it.operationId } ?: "")
                     render()
                 }
@@ -373,15 +378,18 @@ internal class PeerTransferActivity : Activity() {
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val mime = copy.metadata?.mime ?: "application/octet-stream"
                     SafNewDocumentExporter(applicationContext,stager)
-                        .exportPrivateCreated(copy.receipt,target,mime,work.signal)
+                        .exportPrivateCreatedWithCancellation(copy.receipt,target,mime,work.signal,
+                            work.cancelled::get)
                     true
                 } catch (_: Exception) { false }
                 runOnUiThread {
                     if (!active || job !== work) return@runOnUiThread
                     job = null; busy = false
                     if (saved) received = null
-                    notice = getString(if (work.cancelled.get()) R.string.connect_cancelled
-                        else if (saved) R.string.export_completed else R.string.export_failed)
+                    // Confirmed publication takes precedence over a late
+                    // stop request. An unconfirmed target may still remain.
+                    notice = getString(if (saved) R.string.export_completed
+                        else R.string.export_failed)
                     render()
                 }
             }
@@ -467,6 +475,15 @@ internal class PeerTransferActivity : Activity() {
             button(R.string.recovery_save) {
                 confirm(getString(R.string.peer_transfer_save_confirm),requiresNetwork = false) { chooseSave(copy) }
             }
+            button(R.string.peer_transfer_save_later) {
+                confirm(getString(R.string.peer_transfer_save_later_confirm),requiresNetwork = false) {
+                    if (received === copy) {
+                        received = null
+                        notice = getString(R.string.peer_transfer_saved_for_later)
+                        render()
+                    }
+                }
+            }
         }
         // Picker and cancellation controls remain available even after the
         // network disappears. Never request network while local save is busy.
@@ -479,6 +496,10 @@ internal class PeerTransferActivity : Activity() {
                     work.stop(); notice = getString(R.string.connect_cancelling); render()
                 }
             }
+        } else if (received != null) {
+            // Resolve the current receipt before offering another transfer.
+            // Keep the verified copy in the private recovery inventory if
+            // the user explicitly defers saving. No filesystem mutation.
         } else if (!network) {
             if (LocalNetworkAccess.needsRequest(this)) {
                 line(getString(R.string.connect_local_permission_notice))

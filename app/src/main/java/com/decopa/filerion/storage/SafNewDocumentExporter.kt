@@ -15,6 +15,7 @@ import com.decopa.filerion.core.NewDocumentReceipt
 import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
+import com.decopa.filerion.core.StagedCopy
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -81,10 +82,23 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                              progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt =
         exportCreatedInternal(receipt,result,null,null,mime,cancellation,progress)
 
+    /** A foreground owner may stop independently of asynchronous Android
+     * CancellationSignal delivery. Check both at the existing SafeCore and
+     * provider boundaries; the callback must be nonblocking/thread-safe. */
+    fun exportPrivateCreatedWithCancellation(receipt: PrivateStageReceipt, result: Intent, mime: String,
+                                             cancellation: CancellationSignal, cancelled: () -> Boolean): NewDocumentReceipt =
+        exportCreatedInternal(receipt,result,null,null,mime,cancellation,{},cancelled)
+
     private fun exportCreatedInternal(receipt: PrivateStageReceipt, result: Intent,
                       sourceAuthority: String?, sourceId: String?, mime: String,
                       cancellation: CancellationSignal,
-                      progress: (TransferProgress) -> Unit): NewDocumentReceipt {
+                      progress: (TransferProgress) -> Unit,
+                      cancelled: () -> Boolean = { false }): NewDocumentReceipt {
+        fun stopped() = cancelled() || cancellation.isCanceled || Thread.currentThread().isInterrupted
+        fun checkCancellation() {
+            if (stopped()) throw StagedCopy.Cancelled()
+        }
+        checkCancellation()
         require(ExportPolicy.validMime(mime))
         require((sourceAuthority == null) == (sourceId == null))
         val uri = result.data ?: throw IOException("Missing created document")
@@ -98,7 +112,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
         if ((result.flags and needed) != needed) throw SecurityException("Missing picker grants")
         val resolver = context.contentResolver
         fun checkGrants() {
-            cancellation.throwIfCanceled()
+            checkCancellation()
             if (context.checkUriPermission(uri, Process.myPid(), Process.myUid(), needed) !=
                 PackageManager.PERMISSION_GRANTED) throw SecurityException("Export grant revoked")
         }
@@ -138,6 +152,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                 // Recheck emptiness immediately before opening. Provider isolation is
                 // not guaranteed; only a newly created document is eligible.
                 checkEmpty()
+                checkGrants()
                 val fd = resolver.openFileDescriptor(uri, "w", cancellation)
                     ?: throw IOException("Missing export output")
                 return ParcelFileDescriptor.AutoCloseOutputStream(fd)
@@ -150,7 +165,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             }
             override fun checkAfter(expectedBytes: Long) = metadata(expectedBytes)
         }
-        return stager.exportNewDocumentObserved(receipt, target, progress) { cancellation.isCanceled }
+        return stager.exportNewDocumentObserved(receipt, target, progress, ::stopped)
     }
 
 }
