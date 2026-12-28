@@ -3,6 +3,7 @@
         android:icon="@drawable/ic_filerion" android:allowBackup="false"
         android:supportsRtl="true" android:enableOnBackInvokedCallback="true">
         <activity android:name=".VaultInspectionActivity" android:exported="false"/>
+        <activity android:name=".DocumentComparisonActivity" android:exported="false"/>
         <activity android:name=".ConnectActivity" android:exported="false"/>
         <activity android:name=".PeerPairingActivity" android:exported="false"/>
         <activity android:name=".PeerTransferActivity" android:exported="false"/>

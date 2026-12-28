@@ -1574,6 +1574,10 @@ class MainActivity : Activity() {
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,VaultInspectionActivity::class.java))
         })
+        column.addView(button(R.string.compare_title,navigationEnabled && !loading &&
+            !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
+            startActivity(Intent(this,DocumentComparisonActivity::class.java))
+        })
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
         if (tree == null && loading && active) {
             column.addView(button(R.string.cancel_read) { cancelCurrentRead() })

@@ -61,6 +61,17 @@ object StagedCopy {
         return chars.concatToString()
     }
 
+    /** One bounded stream observation, not a stable version or verified
+     * private stage. Caller owns and clears the reusable buffer. */
+    internal fun hashBounded(open: () -> InputStream, maxBytes: Long, buffer: ByteArray,
+                             cancelled: () -> Boolean): StagedCopyEvidence {
+        require(maxBytes >= 0 && buffer.size in 1..BUFFER_SIZE)
+        checkCancellation(cancelled)
+        val (count, hash) = open().use { scan(it,maxBytes,buffer,cancelled) }
+        checkCancellation(cancelled)
+        return StagedCopyEvidence(count,hex(hash))
+    }
+
     /** Bounded read-only hash of one exact-length stream, not stable object identity. */
     internal fun hashExact(open: () -> InputStream, expectedBytes: Long, buffer: ByteArray,
                            cancelled: () -> Boolean): StagedCopyEvidence {

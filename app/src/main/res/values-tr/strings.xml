@@ -278,4 +278,17 @@
     <string name="vault_inspect_stopping">Durdurma istendi. Mevcut sağlayıcı işleminin sonuçlanması bekleniyor…</string>
     <string name="vault_inspect_stopped">Kontrol durduruldu. Hiçbir kasa değiştirilmedi.</string>
     <string name="vault_inspect_progress_notice">İlerleme çubuğunun dolması başarılı kontrol anlamına gelmez. Şifreli içerik özetleri, dosya sonu ve başarılı kapatma da doğrulanmalıdır.</string>
+    <string name="compare_title">İki belgeyi karşılaştır</string>
+    <string name="compare_notice">Her biri en fazla 32 MiB olan iki belge seçin. Yalnızca okunan içerikler karşılaştırılır; hiçbir dosya değiştirilmez. Seçtiğiniz belge sağlayıcısı kendi ağ bağlantısını kullanabilir.</string>
+    <string name="compare_choose">İki belge seç</string>
+    <string name="compare_pair_required">Sistem seçicisinden tam olarak iki farklı belge seçin.</string>
+    <string name="compare_working">Belgeler okunuyor ve karşılaştırılıyor…</string>
+    <string name="compare_match">Okunan içerikler eşleşiyor (SHA-256 ve uzunluk).</string>
+    <string name="compare_different">Okunan içerikler farklı. Senkronizasyondan önce iki dosyayı inceleyin.</string>
+    <string name="compare_sizes">Okunan uzunluklar: %1$d ve %2$d bayt</string>
+    <string name="compare_result_notice">Bu salt okunur bir gözlemdir; sabit sürüm doğrulaması, senkronizasyon planı veya belge değiştirme yetkisi değildir.</string>
+    <string name="compare_stop">Karşılaştırmayı durdur</string>
+    <string name="compare_stopping">Durdurma istendi. Sağlayıcı işleminin sonuçlanması bekleniyor…</string>
+    <string name="compare_stopped">Karşılaştırma durduruldu.</string>
+    <string name="compare_failed">Karşılaştırma yapılamadı. Okuma iznini, dosya boyutunu ve sağlayıcı erişimini kontrol edin.</string>
 </resources>

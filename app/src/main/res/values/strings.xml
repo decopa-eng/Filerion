@@ -278,4 +278,17 @@
     <string name="vault_inspect_stopping">Stop requested. Waiting for the current provider operation to return…</string>
     <string name="vault_inspect_stopped">Check stopped. No vault was changed.</string>
     <string name="vault_inspect_progress_notice">A full progress bar is not a successful check. The check still requires all ciphertext hashes, end of file and successful close.</string>
+    <string name="compare_title">Compare two documents</string>
+    <string name="compare_notice">Choose exactly two documents, up to 32 MiB each. Only their observed contents are compared; no file is changed. Your selected document provider may use its own network connection.</string>
+    <string name="compare_choose">Choose two documents</string>
+    <string name="compare_pair_required">Select exactly two distinct documents using the system picker.</string>
+    <string name="compare_working">Reading and comparing documents…</string>
+    <string name="compare_match">Observed content matches (SHA-256 and length).</string>
+    <string name="compare_different">Observed content differs. Review both files before any synchronization.</string>
+    <string name="compare_sizes">Observed lengths: %1$d and %2$d bytes</string>
+    <string name="compare_result_notice">This is a read-only observation, not a stable version check, sync plan or permission to replace either document.</string>
+    <string name="compare_stop">Stop comparison</string>
+    <string name="compare_stopping">Stop requested. Waiting for the provider operation to return…</string>
+    <string name="compare_stopped">Comparison stopped.</string>
+    <string name="compare_failed">Comparison unavailable. Check read access, file size and provider availability.</string>
 </resources>
