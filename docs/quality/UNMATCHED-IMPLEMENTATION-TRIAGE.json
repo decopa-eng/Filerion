@@ -404,5 +404,12 @@
     "remaining": "Synthetic private-stage host method; actual source provider, target picker, physical low space, restart, multi-part transaction and merge publication remain unqualified.",
     "follow_up_evidence": "docs/quality/SPLIT-SELECTED-PART-BUILD-52365339871.json",
     "expected_checkpoint_evidence": "docs/quality/SPLIT-EXPECTED-EVIDENCE-BUILD-52365880719.json"
+  },
+  "subtitle_preview_slice": {
+    "ids": [
+      "TST-378"
+    ],
+    "scope": "Integrated bounded UTF-8 SRT read-only development source; 772 exact CI pending; no product status promotion.",
+    "remaining": "Exact changed-source CI, legacy encoding, media synchronization/track selection and actual UI/provider."
   }
 }

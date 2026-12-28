@@ -104,6 +104,7 @@ import com.decopa.filerion.storage.SafNewDocumentExporter
 import java.util.UUID
 import com.decopa.filerion.core.ImagePreviewPolicy
 import com.decopa.filerion.core.PlainTextPreview
+import com.decopa.filerion.core.SubtitlePreview
 import com.decopa.filerion.core.PreviewFind
 import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
@@ -127,6 +128,7 @@ import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
 import com.decopa.filerion.storage.ImageObservation
 import com.decopa.filerion.storage.SafTextReader
+import com.decopa.filerion.storage.SafSubtitleReader
 import com.decopa.filerion.storage.SafBinaryReader
 import com.decopa.filerion.storage.SafSqliteHeaderReader
 import com.decopa.filerion.storage.SafGitHeadReader
@@ -581,6 +583,10 @@ class MainActivity : Activity() {
                 if (SplitManifestPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.split_manifest_title)
                     setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_MANIFEST) } }
+                })
+                if (SubtitlePreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                    text = getString(R.string.subtitle_preview_title)
+                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE) } }
                 })
                 if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                     text = getString(R.string.git_head_title)
@@ -1692,7 +1698,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, SUBTITLE, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1702,6 +1708,7 @@ class MainActivity : Activity() {
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
+        data class Subtitle(val value: SubtitlePreview.Observation) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
@@ -1723,6 +1730,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
+            PreviewMode.SUBTITLE -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
@@ -1756,6 +1764,7 @@ class MainActivity : Activity() {
         render()
         val unavailable = when (mode) {
             PreviewMode.TEXT -> R.string.preview_unavailable
+            PreviewMode.SUBTITLE -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
@@ -1777,6 +1786,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.SUBTITLE -> PreviewContent.Subtitle(SafSubtitleReader(applicationContext)
+                            .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SPLIT_SET_CHECK -> {
@@ -1858,6 +1869,7 @@ class MainActivity : Activity() {
                     render()
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
+                        is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -1895,6 +1907,31 @@ class MainActivity : Activity() {
             clearDeniedListing()
             render()
         }
+    }
+
+    private fun showSubtitlePreview(value: SubtitlePreview.Observation) {
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.subtitle_preview_notice,value.cues) + "\n\n" +
+                    getString(if (value.prefixOnly) R.string.subtitle_preview_prefix else R.string.subtitle_preview_complete)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                text = value.text
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.subtitle_preview_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showGitHead(head: GitHeadPreview.Head) {

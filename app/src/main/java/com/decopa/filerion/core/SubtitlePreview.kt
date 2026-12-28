@@ -1,0 +1,90 @@
+package com.decopa.filerion.core
+
+import java.io.IOException
+import java.io.InputStream
+
+/** Explicit local SubRip subset. Preview only: no playback, active markup, track
+ * discovery, external fetch, legacy encoding guessing or content persistence. */
+internal object SubtitlePreview {
+    const val MAX_CUES = 256
+    private val mimes = setOf("application/x-subrip","text/srt","text/plain","application/octet-stream")
+    data class Observation(val cues: Int, val text: String, val prefixOnly: Boolean)
+
+    fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+        entry.displayName.endsWith(".srt",ignoreCase=true) && entry.mimeType in mimes &&
+            FileChecksum.eligible(entry,listing) && entry.sizeBytes != 0L
+
+    fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
+                     open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation {
+        if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
+            (observedSize != null && observedSize !in 1L..FileChecksum.MAX_BYTES))
+            throw IOException("Unsupported subtitle request")
+        val preview = PlainTextPreview.readObserved(open,observedSize,cancelled)
+        return parse(preview,cancelled)
+    }
+
+    private fun time(text: String, offset: Int): Long {
+        fun number(start: Int, count: Int): Int {
+            var value = 0
+            for (i in start until start+count) {
+                val c = text[offset+i]
+                if (c !in '0'..'9') throw IOException("Invalid subtitle time")
+                value = value*10+(c-'0')
+            }
+            return value
+        }
+        if (text[offset+2] != ':' || text[offset+5] != ':' || text[offset+8] != ',')
+            throw IOException("Invalid subtitle time")
+        val hours = number(0,2)
+        val minutes = number(3,2)
+        val seconds = number(6,2)
+        if (minutes >= 60 || seconds >= 60) throw IOException("Invalid subtitle time")
+        return ((hours*60L+minutes)*60+seconds)*1000+number(9,3)
+    }
+
+    private fun parse(preview: TextPreview, cancelled: () -> Boolean): Observation {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        }
+        check()
+        val normalized = preview.text.replace("\r\n","\n").replace('\r','\n')
+        // A clipped cue is never displayed as a complete cue.
+        val input = if (preview.truncated) {
+            val end = normalized.lastIndexOf("\n\n")
+            if (end < 0) throw IOException("No complete subtitle cue in prefix")
+            normalized.substring(0,end)
+        } else normalized
+        val lines = input.split('\n')
+        val output = StringBuilder(input.length)
+        var cursor = 0
+        var count = 0
+        var lastStart = -1L
+        fun blanks() { while (cursor < lines.size && lines[cursor].isBlank()) cursor++ }
+        blanks()
+        while (cursor < lines.size) {
+            check()
+            if (count == MAX_CUES) return Observation(count,output.toString(),true)
+            val index = lines[cursor++]
+            if (index != (count+1).toString() || cursor >= lines.size)
+                throw IOException("Unsupported subtitle sequence")
+            val timing = lines[cursor++]
+            if (timing.length != 29 || timing.substring(12,17) != " --> ")
+                throw IOException("Unsupported subtitle timing")
+            val start = time(timing,0)
+            val end = time(timing,17)
+            if (start < lastStart || end <= start) throw IOException("Unsupported subtitle interval")
+            val bodyStart = cursor
+            while (cursor < lines.size && !lines[cursor].isBlank()) cursor++
+            if (cursor == bodyStart) throw IOException("Missing subtitle text")
+            if (count > 0) output.append("\n\n")
+            output.append(index).append('\n').append(timing)
+            for (i in bodyStart until cursor) output.append('\n').append(lines[i])
+            count++
+            lastStart = start
+            blanks()
+        }
+        check()
+        if (count == 0) throw IOException("No subtitle cues")
+        return Observation(count,output.toString(),preview.truncated)
+    }
+}

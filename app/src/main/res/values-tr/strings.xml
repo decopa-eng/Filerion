@@ -473,4 +473,9 @@
     <string name="folder_shortcut_limit">Kısayol sınırına ulaşıldı (16 kısayol, 16 düzey).</string>
     <string name="folder_shortcuts_cleared">Sekme kısayolları temizlendi; dosyalar değiştirilmedi.</string>
     <string name="folder_shortcut_unavailable">Kısayol erişilemiyor veya değişmiş; kaldırıldı. Yeni kısayol için klasörü tekrar açın.</string>
+    <string name="subtitle_preview_title">Altyazı önizleme (SRT)</string>
+    <string name="subtitle_preview_notice">Önizlemede %1$d tam altyazı bölümü. Yalnızca UTF-8, sıralı bölüm numaraları ve standart zaman kodları desteklenir. Metin düz gösterilir; oynatma veya bağlantı işlemi yoktur.</string>
+    <string name="subtitle_preview_prefix">Yalnızca sınırlı başlangıç bölümü. Kalan altyazılar denetlenmedi.</string>
+    <string name="subtitle_preview_complete">Gözlemlenen dosya bu önizleme kapsamına uygun. Videoyla zaman eşleşmesi denetlenmedi.</string>
+    <string name="subtitle_preview_unavailable">Altyazı önizlemesi kullanılamıyor: desteklenmeyen kodlama, sözdizimi, erişim kapsamı veya önizleme sınırı.</string>
 </resources>
