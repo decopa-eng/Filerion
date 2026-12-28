@@ -2074,6 +2074,21 @@
       "host_run": 52324807768,
       "host_evidence": "docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json",
       "method_index": "docs/quality/JUNIT-METHODS-52324807768.json"
+    },
+    {
+      "key": "denied_tab_filter_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "b200865892a7477c07a4dc8238606ebd9c099879",
+      "methods": [
+        "deniedFiltersClearOnlyExactObservedTabWithoutChangingNavigation"
+      ],
+      "covered": "Explicit observed denial clears exact tab query/type, preserves root/trail/order and unrelated tab; stale/replaced tab instance cannot clear newer state.",
+      "gap": "No proactive OS revoke notification, actual Android UI callback ordering, provider-version or queued commit acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "9d8f7512568cf379baf709ab0bad57d82b18e3ac",
+      "host_run": 52325939961,
+      "host_evidence": "docs/quality/DENIED-TAB-FILTER-BUILD-52325939961.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52325939961.json"
     }
   ],
   "rows": [
@@ -5038,11 +5053,12 @@
         "scoped_stage_exact",
         "duplicate_denial_exact",
         "read_scope_exact",
-        "request_epoch_exact"
+        "request_epoch_exact",
+        "denied_tab_filter_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse the narrow assertion subset only; actual Android/provider or remaining scenario steps unqualified.",
+      "next_action": "Reuse narrow observed host assertions; actual grant/notification and UI lifecycle remain device acceptance.",
       "host_method_refs": [
         {
           "group": "dav_session",
@@ -5093,6 +5109,17 @@
             "Invalidate queued tasks/derivatives on revoke; no cached authority."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "denied_tab_filter_exact",
+          "methods": [
+            "deniedFiltersClearOnlyExactObservedTabWithoutChangingNavigation"
+          ],
+          "registry_steps": [
+            "Invalidate queued tasks/derivatives on revoke; no cached authority."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure exact-tab denial cleanup; actual Android revoke lifecycle, notifications and remaining scenario steps unqualified."
         }
       ]
     },
@@ -10357,13 +10384,14 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "literal_search_bound_exact",
-        "tab_query_bound_exact"
+        "tab_query_bound_exact",
+        "denied_tab_filter_exact"
       ],
       "device_scenarios": [
         "D2"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact literal search bounds; newer observed-denial cleanup requires its own CI and device acceptance.",
+      "next_action": "Reuse narrow observed host assertions; actual grant/notification and UI lifecycle remain device acceptance.",
       "host_method_refs": [
         {
           "group": "literal_search_bound_exact",
@@ -10387,6 +10415,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Literal bounded query only; regex, saved-query/revoke/export and actual IME behavior not qualified."
+        },
+        {
+          "group": "denied_tab_filter_exact",
+          "methods": [
+            "deniedFiltersClearOnlyExactObservedTabWithoutChangingNavigation"
+          ],
+          "registry_steps": [
+            "Run literal/regex variants; cancel expensive query; restart saved query; revoke scope and inspect export."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure exact-tab denial cleanup; actual Android revoke lifecycle, notifications and remaining scenario steps unqualified."
         }
       ]
     },
@@ -15403,6 +15442,25 @@
       ],
       "note": "734 exact methods passed. TST-285 narrow literal query bounds; no regex or saved-query acceptance. Observed-denial filter cleanup separately pending.",
       "method_index": "docs/quality/JUNIT-METHODS-52324807768.json",
+      "rows_with_method_subsets": 203,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "36592ccd0d479a2d9c6ee10ed88af5a54552a21d",
+      "previous_counts": {
+        "direct_partial_host": 198,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 164,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "denied_tab_filter_exact"
+      ],
+      "note": "735 exact methods passed. TST-092/285 narrow exact-tab query/type denial cleanup assertion linked. No new product pass.",
+      "method_index": "docs/quality/JUNIT-METHODS-52325939961.json",
       "rows_with_method_subsets": 203,
       "remaining_provisional_links": 0
     }

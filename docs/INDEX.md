@@ -677,4 +677,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (733)](quality/JUNIT-METHODS-52323570301.json)
 - [Verified literal search bounds (734 host tests)](quality/SEARCH-OVERFLOW-BUILD-52324807768.json)
 - [Observed method identities and outcomes (734)](quality/JUNIT-METHODS-52324807768.json)
+- [Verified denied-tab filter cleanup (735 host tests)](quality/DENIED-TAB-FILTER-BUILD-52325939961.json)
+- [Observed method identities and outcomes (735)](quality/JUNIT-METHODS-52325939961.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)

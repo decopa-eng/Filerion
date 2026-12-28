@@ -2,11 +2,17 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `9d8f7512568cf379baf709ab0bad57d82b18e3ac`, 735/735, 89 reports, zero failures/errors/skips, signed standard debug APK 4342465 bytes, zero permissions. [Build](docs/quality/DENIED-TAB-FILTER-BUILD-52325939961.json) and [method index](docs/quality/JUNIT-METHODS-52325939961.json); no retained APK. Exact denied-tab query/type cleanup host method passed; actual OS revoke not_run. Current application source `36592ccd0d479a2d9c6ee10ed88af5a54552a21d` adds shared scrollable header and weighted list space for single/split panes, 735 expected, workflows 52327135113 completed/success; 52327134960 in_progress/none at observation. No extra unit test or actual Android layout/focus claim.
+
+455 proposed product IDs remain not_run; 198 direct partial host candidates, 203 with explicit method subsets, 164 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe compact layout CI and prioritize bounded local user-facing gaps; no repetitive host runs.
+
+## Historical records (not current blockers)
+
+### Superseded snapshot — compact layout authored
+
 **Authoritative current snapshot — 2026-12-28.** WP-11 in progress; WP-12 pending. WP-03 through WP-10 and WP-13/G9 accepted only within recorded bounded scopes. Latest verified application source `031223dc438991dd2969f1feacc9a8813c181135`, 734/734, 89 reports, zero failures/errors/skips, signed standard debug APK 4341165 bytes, zero permissions. [Build](docs/quality/SEARCH-OVERFLOW-BUILD-52324807768.json) and [method index](docs/quality/JUNIT-METHODS-52324807768.json); no retained APK. Literal overflow host methods passed; no real IME or device acceptance. Current application source `9d8f7512568cf379baf709ab0bad57d82b18e3ac` clears query/type on exact observed denied active/passive tabs without changing unrelated contexts; 735 expected, workflows 52325939961 in_progress/none; 52325939881 completed/success at observation. No proactive OS revoke notification claim. New layout correction: shared scrollable header and weighted list space in both single and split panes, full-height scrollable controls when no list is available. Existing 735-test target unchanged; exact new build/lint required, actual compact/large-text UI deferred.
 
 455 proposed product IDs remain not_run; 198 direct partial host candidates, 203 with explicit method subsets, 164 unmatched, 51 full scope gated, 6 device-scenario partial, 7 physical measurement, 2 owner decisions, 27 planning review. Every active host group link has method refs; structural completeness is not full scenario acceptance. [Crosswalk](docs/quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md), [unmatched triage](docs/quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json), [device handoff](docs/project/STANDARD-DEVICE-HANDOFF.md), [qualification](docs/project/WP11-QUALIFICATION-REMAINING.md). 143 findings, 135 open incl. 18 critical; destructive/provider/Vault/cloud gates retained. Gradle 9.9.4 development-only exception; release provenance open; R8 not adopted. Device and release not run. Next observe denied-tab cleanup CI and prioritize bounded local user-facing gaps; no repetitive host runs.
-
-## Historical records (not current blockers)
 
 ### Superseded snapshot — denied filters pending
 
@@ -1069,3 +1075,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52326372258 passed. Source review identified fixed-height single-pane controls could consume the entire content viewport, especially landscape, compact displays and large text. Reuse a single scrollable header assembly for both modes, reserve 3/5 of available weighted height for list panels (2/5 controls), use full scrollable height when no list. No extra unit test: Android measurement/focus/scroll behavior needs actual device verification; existing build/lint sufficient for source integration. 735 expected, no new permissions/dependency or persistence. Favorites/shortcuts not admitted without verified identity and lifecycle. WP-11 in progress.
+
+
+11-F 2026-12-28. Foundation 52325939961/job161832322749 passed 735/735, 89 reports and 735 unique method identities. TST-092/285 exact-tab denial cleanup assertions linked, all product statuses unchanged. Compact layout correction exact build 52327135113 completed/success; 52327134960 in_progress/none. No additional JVM tests authored; real Android layout/focus deferred. WP-11 in progress.

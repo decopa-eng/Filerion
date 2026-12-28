@@ -210,3 +210,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [733/733 exact child-name build](CHILD-ADDRESS-BUILD-52323570301.json) and [method index](JUNIT-METHODS-52323570301.json). TST-252 narrow observed child selector assertions; no arbitrary address or real provider/device acceptance. 202 rows with methods; 165 unmatched. All 455 not_run. Literal search overflow correction awaits 734 CI.
 
 2026-12-28: [734/734 literal search overflow build](SEARCH-OVERFLOW-BUILD-52324807768.json) and [method index](JUNIT-METHODS-52324807768.json). TST-285 narrow literal query bound assertions; no regex/saved-query/IME acceptance. 203 rows with methods, 164 unmatched. All 455 not_run. Observed-denial filter cleanup awaits 735 CI.
+
+2026-12-28: [735/735 denied-tab filter build](DENIED-TAB-FILTER-BUILD-52325939961.json) and [method index](JUNIT-METHODS-52325939961.json). TST-092/285 exact tab cleanup linked; all 455 not_run, 203 rows with method subsets. Compact layout correction awaits exact build; actual Android permission/measurement/focus unqualified.

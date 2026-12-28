@@ -277,7 +277,15 @@
       "TST-092",
       "TST-285"
     ],
-    "scope": "Exact denied-tab filter cleanup authored at 9d8f7512568cf379baf709ab0bad57d82b18e3ac; Foundation 52325939961 pending",
+    "scope": "Exact 735-source denied-tab filter host evidence passed",
+    "evidence": "docs/quality/DENIED-TAB-FILTER-BUILD-52325939961.json",
     "remaining": "No proactive revoke notification or actual device acceptance."
+  },
+  "compact_layout_slice": {
+    "ids": [
+      "TST-082"
+    ],
+    "scope": "Single-pane scrollable header and list-space correction authored at 36592ccd0d479a2d9c6ee10ed88af5a54552a21d; exact Foundation 52327134960 pending",
+    "remaining": "Actual Android compact/large-text/keyboard/focus acceptance."
   }
 }
