@@ -17577,6 +17577,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52392029140.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "6f11adfbbf83570a576803bbe0b47ea5b392cea8",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact 772/772 packaged identity and component guard passed; no new runtime behavior or host group. Network policy override guard and locally checked synthetic parser self-check integrated; exact changed-harness CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52393531270.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
     }
   ]
 }
