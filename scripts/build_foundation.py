@@ -182,10 +182,7 @@ def packaged_identity(badging, package, expected_permissions):
             "min_sdk":29,"target_sdk":37,"debuggable":True,
             "launcher":ACTIVITY_PREFIX+"MainActivity","permissions":sorted(permissions)}
 
-def check_packaged_manifest(sdk,apk,badging,package,expected_permissions):
-    identity = packaged_identity(badging,package,expected_permissions)
-    xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",
-        str(apk),"AndroidManifest.xml"],text=True,timeout=30)
+def packaged_tree(xmltree):
     observed = {}
     # AAPT xmltree emits element attributes before child elements.
     # Check application flags on that element, not a nested component.
@@ -195,6 +192,10 @@ def check_packaged_manifest(sdk,apk,badging,package,expected_permissions):
     if len(applications) != 1:
         raise ValueError("Missing or ambiguous application element")
     application = applications[0]
+    # A network security config can supersede usesCleartextTraffic on our
+    # supported Android versions. No such override is currently approved.
+    if re.search(r'(?m)^[ \t]*A: android:networkSecurityConfig(?:\([^)]*\))?=',application):
+        raise ValueError("Unexpected network security config")
     if not re.search(r'(?m)^[ \t]*A: android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',application):
         raise ValueError("Packaged cleartext traffic is not disabled")
     for element in elements[1:]:
@@ -220,12 +221,65 @@ def check_packaged_manifest(sdk,apk,badging,package,expected_permissions):
             raise ValueError("Packaged backup rules missing: "+name)
     if re.search(r'android:backupAgent(?:\([^)]*\))?=',xmltree):
         raise ValueError("Unexpected packaged backup agent")
+    return observed
+
+def check_packaged_manifest(sdk,apk,badging,package,expected_permissions):
+    identity = packaged_identity(badging,package,expected_permissions)
+    xmltree=subprocess.check_output([str(sdk/"build-tools/36.0.0/aapt"),"dump","xmltree",
+        str(apk),"AndroidManifest.xml"],text=True,timeout=30)
+    observed = packaged_tree(xmltree)
     print("FOUNDATION_PACKAGE_IDENTITY "+json.dumps({
         "commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
         **identity,"activities":observed,"cleartext_traffic":False,
         "device_runtime":"not_run","release":"not_run"}),flush=True)
     print("FOUNDATION_BACKUP_MANIFEST "+json.dumps({"allow_backup":False,
         "rule_references_present":True,"device_restore":"not_run"}),flush=True)
+
+def self_check_packaged_policy():
+    # Small synthetic negative cases for the newly introduced manifest
+    # policy. No SDK invocation, APK build, network or additional fixture.
+    package = "com.decopa.filerion"
+    badging = ("package: name='com.decopa.filerion' versionCode='1' versionName='0.1.0-dev'\n"
+               "sdkVersion:'29'\ntargetSdkVersion:'37'\napplication-debuggable\n"
+               "launchable-activity: name='com.decopa.filerion.MainActivity'\n")
+    tree = ("E: manifest (line=1)\n  E: application (line=2)\n"
+            "    A: android:usesCleartextTraffic=(type 0x12)0x0\n"
+            "    A: android:allowBackup=(type 0x12)0x0\n"
+            "    A: android:fullBackupContent=@0x7f010001\n"
+            "    A: android:dataExtractionRules=@0x7f010002\n")
+    for name in ("MainActivity","VaultInspectionActivity","DocumentComparisonActivity",
+                 "ConnectActivity","PeerPairingActivity","PeerTransferActivity"):
+        flag = "0xffffffff" if name == "MainActivity" else "0x0"
+        tree += (f'    E: activity (line=3)\n      A: android:name="com.decopa.filerion.{name}"\n'
+                 f"      A: android:exported=(type 0x12){flag}\n")
+    packaged_identity(badging,package,[])
+    if packaged_tree(tree) != ACTIVITIES:
+        raise ValueError("Packaged policy fixture invalid")
+    cases = (
+        (lambda: packaged_identity(badging.replace("name='com.decopa.filerion'",
+                 "name='com.decopa.filerion.other'"),package,[]),"package or version"),
+        (lambda: packaged_identity(badging+"uses-permission: name='android.permission.INTERNET'\n",
+                 package,[]),"permissions"),
+        (lambda: packaged_tree(tree.replace("    A: android:allowBackup=",
+                 "    A: android:networkSecurityConfig=@0x7f010003\n    A: android:allowBackup=",1)),
+                 "network security config"),
+        (lambda: packaged_tree(tree.replace('      A: android:name="com.decopa.filerion.ConnectActivity"\n'
+                 "      A: android:exported=(type 0x12)0x0",
+                 '      A: android:name="com.decopa.filerion.ConnectActivity"\n'
+                 "      A: android:exported=(type 0x12)0xffffffff")),"activity surface"),
+        (lambda: packaged_tree(tree+"    E: provider (line=4)\n"),"component"),
+    )
+    for action, expected in cases:
+        try:
+            action()
+        except ValueError as exc:
+            if expected not in str(exc):
+                raise
+        else:
+            raise ValueError("Packaged policy accepted invalid fixture: "+expected)
+    print("FOUNDATION_PACKAGE_POLICY_SELF_CHECK "+json.dumps({
+        "positive":2,"rejected_mutations":len(cases),
+        "scope":"synthetic policy parser only"}),flush=True)
 
 def verified_debug_signer(sdk, apk, env):
     # Use the existing verification pass, not a second invocation. Only
@@ -251,6 +305,7 @@ def main():
     if (os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_REF"),
             os.environ.get("RUNNER_ENVIRONMENT")) != ("decopa-eng/Filerion", "refs/heads/main", "github-hosted"):
         raise SystemExit("Designated disposable public runner only")
+    self_check_packaged_policy()
     check_backup_policy(ROOT)
     profile = json.loads((ROOT/"docs/research/TOOLCHAIN-SPIKE-PROFILES.json").read_text())
     p = profile["candidate_profiles"][0]

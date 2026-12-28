@@ -134,3 +134,5 @@ D6 candidate: duplicate scan preplans only admitted whole groups; compare small/
 WP11-C/D candidate: record verified debug certificate SHA-256 directly from existing signature verification of each ephemeral APK. Do not infer future signer continuity or distribute either APK; actual delivery still requires authorized exact candidate and signer/manifest checks. No retained APK.
 
 WP11-C/D candidate: record exact package/version/min and target SDK/debug/launcher/permissions and six-activity export surface from existing packaged APK checks. No service/receiver/provider/alias admitted; no additional manifest dump. Actual Android launch and device behavior remain unqualified.
+
+WP11-C/D candidate: reject packaged application networkSecurityConfig override in current no-config contract; synthetic parser mutations are not actual device network acceptance.
