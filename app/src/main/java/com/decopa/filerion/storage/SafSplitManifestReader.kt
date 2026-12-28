@@ -51,6 +51,16 @@ internal class SafSplitManifestReader(context: Context) {
             }
         }
 
+    /** Compare one explicitly selected file to a previously reviewed claim.
+     * Only the candidate stream is opened; the displayed manifest is historical. */
+    fun verifyImportedPart(tree: Uri, parentId: String?, manifestEntry: DirectoryEntry,
+                           entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                           cancellation: CancellationSignal, manifest: SplitMerge.Manifest,
+                           index: Int): Boolean =
+        scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+            SplitManifestImport.verifyPartObserved(manifestEntry,entry,snapshot,size,manifest,index,open,stopped)
+        }
+
     fun readImported(tree: Uri, parentId: String?, entry: DirectoryEntry,
                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): SplitMerge.Manifest =
         scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->

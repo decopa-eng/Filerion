@@ -12,6 +12,9 @@ Selected-part export refinement: exact current dialog/tab/snapshot and root gran
 
 Follow-up TST-339: imported manifest inspection authored from exact integrated 25e2187 source. User-selected .parts row only, existing scoped read, 8 KiB cap, exact observed length if known, ASCII only, canonical version/ordered indices/length/digest grammar. Separate read-only dialog reports claims, not verified parts or provenance; no name-to-object resolution, grant, stage, write, automatic merge, new permission or dependency. One focused host method (765 expected) for exact canonical round trip, unknown/changed length, oversize, non-ASCII, stale row, close failure and cancellation. Exact changed-source CI required. Manifest export 764 run 52368369988 in progress at observation, planning 52368369526 passed. No manual rerun.
 
+
+TST-339 follow-up candidate (2026-12-28): explicitly select one part index and one distinct unambiguous file from a complete current listing. Compare the scoped observation to the reviewed historical manifest claim, exact expected length (including zero), SHA-256 and EOF/close; reject stale/foreign rows, incomplete or duplicate identity listings, known/observed length mismatch, cancellation and invalid index. Unknown metadata may be read only to the exact claimed length. No automatic name resolution, whole digest or provenance claim, writes, stage, merge, permissions or dependency. Current dialog/tab/trail/snapshot and root grant admission; reuse existing preview worker and result-delivery guard. One focused host method authored, 766 expected; candidate not compiled or tested locally. Base 47e04fbb Android run 52369498943 in progress at observation; do not bypass exact CI or merge until reviewed. Actual Android/provider behavior not_run.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI

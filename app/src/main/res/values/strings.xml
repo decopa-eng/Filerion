@@ -39,6 +39,14 @@
     <string name="split_import_title">Inspect part manifest</string>
     <string name="split_import_notice">Manifest claims %1$d parts, %2$d total bytes and %3$d bytes per full part. Format checked only; no parts were opened or verified. This is not proof of origin or permission to merge. No file was created or changed.</string>
     <string name="split_import_unavailable">Invalid, changed, unreadable or oversized part manifest (8 KiB maximum).</string>
+    <string name="split_verify_action">Compare selected part</string>
+    <string name="split_verify_file">Select a file explicitly</string>
+    <string name="split_verify_notice">Choose a part number and a file in this folder. Only that file is read against the displayed historical claim; names are not used to resolve parts. No merge or file change.</string>
+    <string name="split_verify_no_candidates">No unambiguous candidate in a complete folder listing.</string>
+    <string name="split_verify_selection">Select a part and a distinct file with compatible length.</string>
+    <string name="split_verify_unavailable">Part comparison unavailable: changed scope, unreadable file, incorrect length or incomplete read.</string>
+    <string name="split_verify_match">Part %1$d: %2$s matches the claimed length and SHA-256 of the observed bytes. Not proof of origin, stable version or whole-file integrity.</string>
+    <string name="split_verify_mismatch">Part %1$d: %2$s does not match the claimed SHA-256. No file was changed.</string>
     <string name="split_manifest_title">Split plan (read-only)</string>
     <string name="split_manifest_notice">Observed %1$d planned parts, %2$d bytes, using 1 MiB parts and SHA-256. No parts have been created. This is an observation, not a verified split or stable source version. Bulk split and merge are not enabled.</string>
     <string name="split_part_label">Part %1$d — %2$d bytes</string>

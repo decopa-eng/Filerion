@@ -118,6 +118,41 @@ class SplitMergeTest {
         check(export.open().use { it.readBytes() }.contentEquals(body))
     }
 
+    @Test fun importedPartComparisonChecksExplicitRowLengthDigestAndClosure() {
+        val bytes = byteArrayOf(1,2,3,4,5,6,7)
+        val manifest = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })
+        val manifestEntry = DirectoryEntry("manifest","plan.parts","text/plain",200,null)
+        val part = DirectoryEntry("part","renamed.bin","application/octet-stream",3,null)
+        val listing = DirectoryResult.Entries(listOf(manifestEntry,part),true)
+        fun verify(payload: ByteArray = byteArrayOf(4,5,6), observed: Long? = 3,
+                   selected: DirectoryEntry = part, scope: DirectoryResult.Entries = listing,
+                   index: Int = 1, open: () -> java.io.InputStream = { ByteArrayInputStream(payload) },
+                   cancelled: () -> Boolean = { false }): Boolean =
+            SplitManifestImport.verifyPartObserved(manifestEntry,selected,scope,observed,manifest,index,open,cancelled)
+        check(verify())
+        check(!verify(payload=byteArrayOf(4,5,9)))
+        check(!verify(index=0))
+        rejected { verify(payload=byteArrayOf(4,5)) }
+        rejected { verify(payload=byteArrayOf(4,5,6,7)) }
+        rejected { verify(observed=2,open={ error("opened") }) }
+        rejected { verify(selected=part.copy(),open={ error("opened") }) }
+        rejected { verify(scope=listing.copy(complete=false),open={ error("opened") }) }
+        rejected { verify(selected=manifestEntry,observed=200,open={ error("opened") }) }
+        rejected { verify(index=9,open={ error("opened") }) }
+        rejected { verify(scope=DirectoryResult.Entries(listOf(manifestEntry,part,part.copy()),true),
+            open={ error("opened") }) }
+        rejected { verify(cancelled={ true },open={ error("opened") }) }
+        rejected { verify(open={ object : ByteArrayInputStream(byteArrayOf(4,5,6)) {
+            override fun close() { throw IOException("close failed") }
+        } }) }
+        val unknown = part.copy(sizeBytes=null)
+        check(verify(observed=null,selected=unknown,scope=DirectoryResult.Entries(listOf(manifestEntry,unknown),true)))
+        val empty = SplitMerge.inspect(0,1,{ ByteArrayInputStream(byteArrayOf()) })
+        val zero = part.copy(sizeBytes=0)
+        check(SplitManifestImport.verifyPartObserved(manifestEntry,zero,
+            DirectoryResult.Entries(listOf(manifestEntry,zero),true),0,empty,0,{ ByteArrayInputStream(byteArrayOf()) }))
+    }
+
     @Test fun importedManifestRequiresExactBoundedCanonicalAsciiObservation() {
         val plan = SplitMerge.inspect(7,3,{ ByteArrayInputStream(byteArrayOf(1,2,3,4,5,6,7)) })
         val text = SplitMerge.encode(plan)
