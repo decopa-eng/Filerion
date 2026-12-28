@@ -2505,6 +2505,1372 @@
      ]
     }
    ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt",
+   "blob": "68b0a22021ed9f15cf4e721fa7b6e693f427718f",
+   "methods": [
+    {
+     "name": "cancelledResultCannotReplaceCurrentRootOrInvokeValidation",
+     "line": 7,
+     "assertions": [
+      "assertEquals(FolderSelection.Cancelled,"
+     ]
+    },
+    {
+     "name": "absentCandidateOrGrantIsDeniedWithoutValidation",
+     "line": 12,
+     "assertions": [
+      "assertEquals(FolderSelection.Denied,",
+      "assertEquals(FolderSelection.Denied,"
+     ]
+    },
+    {
+     "name": "invalidOrRevokedTreeCannotReplaceCurrentRoot",
+     "line": 19,
+     "assertions": [
+      "assertEquals(FolderSelection.Denied,"
+     ]
+    },
+    {
+     "name": "validResultPreservesExactOpaqueObject",
+     "line": 24,
+     "assertions": [
+      "assertSame(candidate, (result as FolderSelection.Selected).root)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt",
+   "blob": "869fe76cd1556d0268e10f5974a87aa22fe9e8b1",
+   "methods": [
+    {
+     "name": "rootHasNoParent",
+     "line": 10,
+     "assertions": [
+      "assertNull(root.currentId)",
+      "assertNull(root.up())"
+     ]
+    },
+    {
+     "name": "enterObservedFolder",
+     "line": 15,
+     "assertions": [
+      "assertEquals(\"opaque/a\", next.currentId)",
+      "assertEquals(\"display\", next.currentName)",
+      "assertNull(next.parentId)"
+     ]
+    },
+    {
+     "name": "backRestoresParent",
+     "line": 22,
+     "assertions": [
+      "assertEquals(\"a\", next.parentId)",
+      "assertEquals(\"a\", next.up()?.currentId)",
+      "assertEquals(0, next.up()?.up()?.depth)"
+     ]
+    },
+    {
+     "name": "unknownEntryCannotBeEntered",
+     "line": 30,
+     "assertions": [
+      "assertNull(FolderTrail.root().enter(folder(\"foreign\"), listing(folder(\"visible\"))))"
+     ]
+    },
+    {
+     "name": "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+     "line": 33,
+     "assertions": [
+      "assertNull(FolderTrail.root().enter(observed.copy(), listing(observed)))",
+      "assertNotNull(FolderTrail.root().enter(observed, listing(observed)))"
+     ]
+    },
+    {
+     "name": "changedMetadataCannotReuseSnapshotIdentity",
+     "line": 39,
+     "assertions": [
+      "assertNull(FolderTrail.root().enter(folder(\"a\", \"changed\"), listing(folder(\"a\"))))"
+     ]
+    },
+    {
+     "name": "filesCannotBeEntered",
+     "line": 42,
+     "assertions": [
+      "assertNull(FolderTrail.root().enter(file, listing(file)))"
+     ]
+    },
+    {
+     "name": "ancestorCycleRejected",
+     "line": 46,
+     "assertions": [
+      "assertNull(trail.enter(a, listing(a)))"
+     ]
+    },
+    {
+     "name": "depthBoundEnforced",
+     "line": 51,
+     "assertions": [
+      "assertNull(trail.enter(child, listing(child)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/FtpsReadOnlyTest.kt",
+   "blob": "9d73feba9f2151c165a2dc4ae5f5fe60ad740465",
+   "methods": [
+    {
+     "name": "machineFactsPreservePrecisionAndRejectAmbiguousOrMalformedFacts",
+     "line": 68,
+     "assertions": [
+      "assertEquals(\"Türkçe file.txt\",row.name)",
+      "assertEquals(3L,row.attributes.bytes)",
+      "assertEquals(\"20261227123456.123\",row.attributes.modified)"
+     ]
+    },
+    {
+     "name": "browserInvalidatesOldRowsAndCancellationWinsAfterPrivateVerification",
+     "line": 83,
+     "assertions": [
+      "assertNull(browser.refresh())",
+      "assertNull(browser.finish(first))",
+      "assertTrue(first.run())"
+     ]
+    },
+    {
+     "name": "onlyExactListedFileWithPositiveTerminalReplyAndUnchangedFactsCanVerify",
+     "line": 123,
+     "assertions": [
+      "assertEquals(\"payload.txt\",entry.name)",
+      "assertEquals(1,listing.skipped)",
+      "assertEquals(0,fixture.reads)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt",
+   "blob": "1826e65ecc81b8b90f4f3b8b017397caa8fc3759",
+   "methods": [
+    {
+     "name": "branchAndDetachedIdentifiersAreObservationsOnly",
+     "line": 15,
+     "assertions": [
+      "assertEquals(GitHeadPreview.Head(GitHeadPreview.Kind.BRANCH_REFERENCE,\"feature/a-1\"),",
+      "assertEquals(GitHeadPreview.Head(GitHeadPreview.Kind.DETACHED_OBJECT_ID,hash),read(hash))"
+     ]
+    },
+    {
+     "name": "boundedReadEligibilityAndCancellationFailClosed",
+     "line": 30,
+     "assertions": [
+      "assertTrue(GitHeadPreview.eligible(file,listing))",
+      "assertFalse(GitHeadPreview.eligible(file.copy(),listing))",
+      "assertFalse(GitHeadPreview.eligible(other,DirectoryResult.Entries(listOf(other),true)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/HttpsEndpointTest.kt",
+   "blob": "a8a5a93694ba581c2ccac9cdd01b0ad1d4209f0f",
+   "methods": [
+    {
+     "name": "canonicalOriginAndDefaultPort",
+     "line": 9,
+     "assertions": [
+      "assertEquals(\"nas.example\",a.host)",
+      "assertEquals(443,a.port)",
+      "assertTrue(a.sameOrigin(endpoint(\"https://nas.example:443\")))"
+     ]
+    },
+    {
+     "name": "acceptsLocalDnsAndCanonicalIpv4WithoutResolution",
+     "line": 18,
+     "assertions": [
+      "assertEquals(\"nas\",endpoint(\"https://nas\").host)",
+      "assertEquals(\"192.168.1.20\",endpoint(\"https://192.168.1.20:8443\").host)",
+      "assertEquals(8443,endpoint(\"https://192.168.1.20:8443\").port)"
+     ]
+    },
+    {
+     "name": "rejectsPlaintextCredentialsAndDecoratedOrigins",
+     "line": 24,
+     "assertions": [
+      "\"https://nas.example\\n\",\"https:opaque\")) assertNull(bad,HttpsEndpoint.parse(bad))"
+     ]
+    },
+    {
+     "name": "rejectsAmbiguousHostsAndPorts",
+     "line": 31,
+     "assertions": [
+      "\"https://[::1]\",\"https://örnek.example\")) assertNull(bad,HttpsEndpoint.parse(bad))"
+     ]
+    },
+    {
+     "name": "resourceEncodesUnicodeAndSpacesWithoutOriginChange",
+     "line": 39,
+     "assertions": [
+      "assertEquals(\"https\",uri.scheme)",
+      "assertEquals(\"nas.example\",uri.host)",
+      "assertEquals(8443,uri.port)"
+     ]
+    },
+    {
+     "name": "collectionAndFileSyntaxIsExplicit",
+     "line": 50,
+     "assertions": [
+      "assertEquals(\"https://nas.example/\",e.resource(emptyList(),true).toString())",
+      "assertEquals(\"/folder/\",e.resource(listOf(\"folder\"),true)?.path)",
+      "assertEquals(\"/folder\",e.resource(listOf(\"folder\"),false)?.path)"
+     ]
+    },
+    {
+     "name": "rejectsTraversalSeparatorsAndDoubleEncoding",
+     "line": 58,
+     "assertions": [
+      "assertNull(bad,e.resource(listOf(\"root\",bad),false))"
+     ]
+    },
+    {
+     "name": "pathDepthAndEncodedLengthAreBounded",
+     "line": 66,
+     "assertions": [
+      "assertNotNull(e.resource(List(32) {\"a\"},true))",
+      "assertNull(e.resource(List(33) {\"a\"},true))",
+      "assertNull(e.resource(List(32) {\"中\".repeat(85)},true))"
+     ]
+    },
+    {
+     "name": "hashCharacterIsEncodedNotAFragment",
+     "line": 74,
+     "assertions": [
+      "assertEquals(\"/a%23b\",u.rawPath)",
+      "assertEquals(\"/a#b\",u.path)",
+      "assertNull(u.rawFragment)"
+     ]
+    },
+    {
+     "name": "compatibilityPercentCannotBecomeEncodedEscape",
+     "line": 81,
+     "assertions": [
+      "assertNull(endpoint().resource(listOf(\"％2e％2e\"),false))"
+     ]
+    },
+    {
+     "name": "sftpApprovalSeparatesOriginRootAccountAndExactHostKey",
+     "line": 85,
+     "assertions": [
+      "assertEquals(\"nas.example\",approved.host)",
+      "assertEquals(22,approved.port)",
+      "assertEquals(\"a\",requireNotNull(spec(origin=\"sftp://a\")).host)"
+     ]
+    },
+    {
+     "name": "explicitFtpsApprovalRejectsPlaintextAndCommandInjection",
+     "line": 113,
+     "assertions": [
+      "assertEquals(\"nas.example\",spec.host)",
+      "assertEquals(21,spec.port)",
+      "assertEquals(\"/files/örnek.txt\",spec.resource(listOf(\"örnek.txt\"),false))"
+     ]
+    },
+    {
+     "name": "smbApprovalSeparatesShareAndRejectsAdministrativeOrAmbiguousPaths",
+     "line": 129,
+     "assertions": [
+      "assertEquals(\"nas.example\",approved.host)",
+      "assertEquals(445,approved.port)",
+      "assertEquals(\"Documents\",approved.share)"
+     ]
+    },
+    {
+     "name": "endpointLengthAndControlCharactersRejected",
+     "line": 154,
+     "assertions": [
+      "assertNull(HttpsEndpoint.parse(\"https://\"+\"a\".repeat(510)))",
+      "assertNull(HttpsEndpoint.parse(\"https://nas.example\\t\"))",
+      "assertNull(HttpsEndpoint.parse(\"https://nas.example%00\"))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+   "blob": "158bce72ec2068e785925d2d6079b73c37143a21",
+   "methods": [
+    {
+     "name": "exactImageTypesOnly",
+     "line": 17,
+     "assertions": [
+      "for (mime in listOf(\"image/jpeg\", \"image/png\", \"image/webp\")) assertTrue(eligible(entry(mime)))",
+      "assertFalse(eligible(entry(mime)))"
+     ]
+    },
+    {
+     "name": "observedObjectAndDeclaredSizeRequiredWhenKnown",
+     "line": 23,
+     "assertions": [
+      "assertFalse(ImagePreviewPolicy.eligible(e.copy(), DirectoryResult.Entries(listOf(e), true)))",
+      "assertFalse(eligible(entry(\"image/jpeg\", 0)))",
+      "assertFalse(eligible(entry(\"image/jpeg\", ImagePreviewPolicy.MAX_BYTES.toLong() + 1)))"
+     ]
+    },
+    {
+     "name": "smallImagesAreNotUpscaled",
+     "line": 30,
+     "assertions": [
+      "assertEquals(PreviewDimensions(320, 200), ImagePreviewPolicy.dimensions(320, 200))",
+      "assertEquals(PreviewDimensions(1, 1), ImagePreviewPolicy.dimensions(1, 1))"
+     ]
+    },
+    {
+     "name": "landscapeAndPortraitAspectBound",
+     "line": 34,
+     "assertions": [
+      "assertEquals(PreviewDimensions(1024, 768), ImagePreviewPolicy.dimensions(4000, 3000))",
+      "assertEquals(PreviewDimensions(768, 1024), ImagePreviewPolicy.dimensions(3000, 4000))",
+      "assertEquals(PreviewDimensions(1024, 1), ImagePreviewPolicy.dimensions(16384, 1))"
+     ]
+    },
+    {
+     "name": "rejectsExcessiveDimensionsAndPixelCount",
+     "line": 39,
+     "assertions": [
+      "expectIo { ImagePreviewPolicy.dimensions(w, h) }",
+      "assertEquals(PreviewDimensions(1024, 1024), ImagePreviewPolicy.dimensions(8192, 8192))"
+     ]
+    },
+    {
+     "name": "decoderOutputMustMatchPlanAndAllocationBound",
+     "line": 45,
+     "assertions": [
+      "expectIo { ImagePreviewPolicy.validateDecoded(512, 1024, 2097152, target) }",
+      "expectIo { ImagePreviewPolicy.validateDecoded(1024, 512, ImagePreviewPolicy.MAX_OUTPUT_BYTES + 1, target) }",
+      "expectIo { ImagePreviewPolicy.validateDecoded(1024, 512, 0, target) }"
+     ]
+    },
+    {
+     "name": "preservesExactEncodedBytesAndRejectsEmpty",
+     "line": 52,
+     "assertions": [
+      "assertArrayEquals(bytes, ImagePreviewPolicy.read({ ByteArrayInputStream(bytes) }))",
+      "expectIo { ImagePreviewPolicy.read({ ByteArrayInputStream(byteArrayOf()) }) }"
+     ]
+    },
+    {
+     "name": "exactEncodedLimitAccepted",
+     "line": 57,
+     "assertions": [
+      "assertArrayEquals(bytes, ImagePreviewPolicy.read({ ByteArrayInputStream(bytes) }))"
+     ]
+    },
+    {
+     "name": "oversizedStreamBoundedAndClosed",
+     "line": 61,
+     "assertions": [
+      "expectIo { ImagePreviewPolicy.read({ stream }) }",
+      "assertEquals(ImagePreviewPolicy.MAX_BYTES + 1, consumed)",
+      "assertTrue(closed)"
+     ]
+    },
+    {
+     "name": "cancellationBeforeOpenAndDuringReadCloses",
+     "line": 76,
+     "assertions": [
+      "expectIo { ImagePreviewPolicy.read({ error(\"Must not open\") }, { true }) }",
+      "expectIo { ImagePreviewPolicy.read({ stream }, { cancelled }) }",
+      "assertTrue(closed)"
+     ]
+    },
+    {
+     "name": "zeroProgressFails",
+     "line": 90,
+     "assertions": [
+      "expectIo { ImagePreviewPolicy.read({ stream }) }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/LoopbackHttpsTest.kt",
+   "blob": "b585dcab9053c13e504f55d79b1588cf1afcc493",
+   "methods": [
+    {
+     "name": "trustedLoopbackWithMatchingIpSanReadsExactBody",
+     "line": 135,
+     "assertions": [
+      "assertArrayEquals(\"abc\".toByteArray(),result.body)",
+      "assertEquals(\"text/plain\",result.contentType)"
+     ]
+    },
+    {
+     "name": "defaultTrustRejectsEphemeralUntrustedCertificate",
+     "line": 145,
+     "assertions": [
+      "assertEquals(0,server.requests.get())"
+     ]
+    },
+    {
+     "name": "trustedCertificateWithWrongSanStillRejected",
+     "line": 155,
+     "assertions": [
+      "assertEquals(0,server.requests.get())"
+     ]
+    },
+    {
+     "name": "realRedirectResponseIsRejectedWithoutSecondRequest",
+     "line": 165,
+     "assertions": []
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt",
+   "blob": "be272a663fb84c0de3885b187fe02c6e3dc5e38e",
+   "methods": [
+    {
+     "name": "exactExportBindsTargetBeforeWritingAndPreservesStage",
+     "line": 46,
+     "assertions": [
+      "assertEquals(CopyPhase.PUBLISHING, stager.checkpoint(id)?.progress?.phase)",
+      "assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)",
+      "assertEquals(NewDocumentReceipt(id, receipt.evidence, identity), stager.exportNewDocument(receipt, target))"
+     ]
+    },
+    {
+     "name": "exportCanCompleteAtOriginalStageAdmissionBoundary",
+     "line": 62,
+     "assertions": [
+      "assertEquals(receipt.evidence, stager.exportNewDocument(receipt, target).evidence)",
+      "assertEquals(1, target.opens)",
+      "assertEquals(CopyPhase.COMMITTED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "insufficientJournalHeadroomStopsBeforeExternalEffect",
+     "line": 73,
+     "assertions": [
+      "expectIo { limited.exportNewDocument(receipt, target) }",
+      "assertEquals(0, target.opens)",
+      "assertEquals(CopyPhase.VERIFIED, limited.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "nonemptyTargetNeverOpened",
+     "line": 84,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) }",
+      "assertEquals(0, target.opens)",
+      "assertArrayEquals(\"foreign\".toByteArray(), target.bytes)"
+     ]
+    },
+    {
+     "name": "corruptOutputIsUnresolvedAndCannotReplay",
+     "line": 94,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) }",
+      "assertEquals(CopyPhase.UNRESOLVED, reopened.checkpoint(id)?.progress?.phase)",
+      "assertEquals(identity, reopened.checkpoint(id)?.externalTargetSha256)"
+     ]
+    },
+    {
+     "name": "postCheckFailureNeverConfirms",
+     "line": 108,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(\"abc\".toByteArray(), target.bytes)"
+     ]
+    },
+    {
+     "name": "changedFingerprintAfterWriteNeverConfirms",
+     "line": 117,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)",
+      "assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)"
+     ]
+    },
+    {
+     "name": "cancellationBeforeEffectLeavesStageVerified",
+     "line": 127,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) { true } }",
+      "assertEquals(0, target.opens)",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "cancelledAfterWriteIsUnresolved",
+     "line": 136,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) { cancelled } }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "externalCommitCannotUsePrivatePublicationCleanup",
+     "line": 146,
+     "assertions": [
+      "expectIo { stager.revalidatePublication(id) }",
+      "expectIo { stager.releasePublishedStage(PrivatePublicationReceipt(id, receipt.evidence)) }",
+      "assertTrue(Files.exists(root.resolve(\"$id.stage\")))"
+     ]
+    },
+    {
+     "name": "interruptedBoundExportKeepsFingerprintAndNoReplay",
+     "line": 157,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, reopened.recoverInterrupted(id)?.progress?.phase)",
+      "assertEquals(identity, reopened.checkpoint(id)?.externalTargetSha256)",
+      "expectIo { reopened.exportNewDocument(receipt, Target(identity)) }"
+     ]
+    },
+    {
+     "name": "badFingerprintAndReceiptDoNotOpenTarget",
+     "line": 167,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, invalid) }",
+      "expectIo { stager.exportNewDocument(receipt.copy(evidence = receipt.evidence.copy(bytes = 2)), target) }",
+      "assertEquals(0, invalid.opens + target.opens)"
+     ]
+    },
+    {
+     "name": "outputOpenFailurePreservesBoundUncertainty",
+     "line": 178,
+     "assertions": [
+      "expectIo { stager.exportNewDocument(receipt, target) }",
+      "assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)",
+      "assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)"
+     ]
+    },
+    {
+     "name": "malformedVersionThreeRecordsFailClosed",
+     "line": 189,
+     "assertions": [
+      "expectIo { CopyCheckpointStore(root).read(id) }"
+     ]
+    },
+    {
+     "name": "zeroByteExportIsVerifiedAndBound",
+     "line": 207,
+     "assertions": [
+      "assertEquals(0L, stager.exportNewDocument(receipt, target).evidence.bytes)",
+      "assertEquals(1, target.opens)",
+      "assertEquals(CopyPhase.COMMITTED, stager.checkpoint(id)?.progress?.phase)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerReadGrantTest.kt",
+   "blob": "e4d8eafca1071ff754331968045fb9ea964fb426",
+   "methods": [
+    {
+     "name": "tokenIsIssuedOnceAndRedeemedOnce",
+     "line": 21,
+     "assertions": [
+      "assertEquals(32,token.size)",
+      "assertNull(grant.takeToken())",
+      "assertNotNull(grant.redeem(session,scope,peer,token))"
+     ]
+    },
+    {
+     "name": "exactSessionSnapshotAndPeerAreRequired",
+     "line": 33,
+     "assertions": [
+      "assertNull(grant.redeem(UUID.randomUUID(),scope,peer,token))",
+      "assertNull(grant.redeem(session,scope.copy(stageId=UUID.randomUUID()),peer,token))",
+      "assertNull(grant.redeem(session,scope.copy(bytes=4),peer,token))"
+     ]
+    },
+    {
+     "name": "denialDoesNotPreventLaterCorrectRedemptionBeforeBudget",
+     "line": 47,
+     "assertions": [
+      "assertNull(grant.redeem(session,scope,peer,wrong))",
+      "assertNull(grant.redeem(session,scope,peer,ByteArray(31)))",
+      "assertNotNull(grant.redeem(session,scope,peer,token))"
+     ]
+    },
+    {
+     "name": "expirationAtExactBoundaryAndNoLifetimeExtension",
+     "line": 59,
+     "assertions": [
+      "assertNull(grant.redeem(session,scope,peer,ByteArray(0)))",
+      "assertNull(grant.redeem(session,scope,peer,token))",
+      "assertNull(grant.redeem(session,scope,peer,token))"
+     ]
+    },
+    {
+     "name": "backwardsClockAndExplicitStopFailClosed",
+     "line": 77,
+     "assertions": [
+      "assertNull(grant.redeem(session,scope,peer,token))",
+      "assertNull(grant.redeem(session,scope,peer,token))",
+      "assertNull(grant.takeToken())"
+     ]
+    },
+    {
+     "name": "invalidScopeAndPeerAreRejectedAndInputsAreNotRetainedByReference",
+     "line": 98,
+     "assertions": [
+      "assertNull(PeerReadGrant.issue(session,scope.copy(bytes=-1),peer,source))",
+      "assertNull(PeerReadGrant.issue(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer,source))",
+      "assertNull(PeerReadGrant.issue(session,scope.copy(sha256=\"invalid\"),peer,source))"
+     ]
+    },
+    {
+     "name": "simultaneousRedemptionsHaveExactlyOneWinner",
+     "line": 114,
+     "assertions": [
+      "assertTrue(done.await(5,TimeUnit.SECONDS))",
+      "assertEquals(1,wins.get())"
+     ]
+    },
+    {
+     "name": "redeemedLeaseExpiresAtOriginalDeadlineWithoutRenewal",
+     "line": 136,
+     "assertions": [
+      "assertTrue(lease.isActive())",
+      "assertFalse(lease.isActive())",
+      "assertFalse(lease.isActive())"
+     ]
+    },
+    {
+     "name": "userStopRevokesAlreadyRedeemedLease",
+     "line": 152,
+     "assertions": [
+      "assertTrue(lease.isActive())",
+      "assertFalse(lease.isActive())",
+      "assertNull(grant.takeToken())"
+     ]
+    },
+    {
+     "name": "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal",
+     "line": 166,
+     "assertions": [
+      "repeat(8) { assertNull(grant.redeem(session,scope,peer,token)) }",
+      "assertTrue(lease.isActive())",
+      "assertEquals(\"PeerReadGrant.ReadLease(redacted)\",lease.toString())"
+     ]
+    },
+    {
+     "name": "clockFailureDuringActiveLeaseRevokesPermanently",
+     "line": 182,
+     "assertions": [
+      "assertTrue(lease.isActive())",
+      "assertFalse(lease.isActive())",
+      "assertFalse(lease.isActive())"
+     ]
+    },
+    {
+     "name": "issuanceClockFailureAndReentrantSamplingFailClosed",
+     "line": 201,
+     "assertions": [
+      "assertNull(PeerReadGrant.issue(session,scope,peer,source) { error(\"fixture clock\") })",
+      "if (reenter) assertNull(grant.takeToken())",
+      "assertNull(grant.takeToken())"
+     ]
+    },
+    {
+     "name": "closeDuringRedemptionClockSampleCannotMintLeaseWithClearedSecrets",
+     "line": 218,
+     "assertions": [
+      "assertNull(grant.redeem(session,scope,peer,token))",
+      "assertTrue(grant.transportCancelled())",
+      "assertNull(grant.redeem(session,scope,peer,token))"
+     ]
+    },
+    {
+     "name": "separateGrantsRejectCrossReplayAndRedactDescriptions",
+     "line": 237,
+     "assertions": [
+      "assertFalse(a.contentEquals(b))",
+      "assertNull(second.redeem(session,scope,peer,a))",
+      "assertNotNull(first.redeem(session,scope,peer,a))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerReceiveConsentTest.kt",
+   "blob": "2fddf1dfb790dbcb69293d5308685fd6748fa203",
+   "methods": [
+    {
+     "name": "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+     "line": 30,
+     "assertions": [
+      "assertNotEquals(scope.stageId,receipt.operationId)",
+      "assertEquals(StagedCopyEvidence(scope.bytes,scope.sha256),receipt.evidence)",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(receipt.operationId)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+     "line": 44,
+     "assertions": [
+      "denied { consent.receive(sid,manifest,fingerprint,stager) { fail(\"Must not open\") } }"
+     ]
+    },
+    {
+     "name": "expiredRevokedAndRolledBackApprovalsNeverOpenSource",
+     "line": 60,
+     "assertions": [
+      "denied { consent.receive(session,scope,peer,stager) { fail(\"Must not open\") } }",
+      "denied { consent.receive(session,scope,peer,stager) { fail(\"Must not open\") } }"
+     ]
+    },
+    {
+     "name": "revocationAfterBodyPreventsVerifiedAndReplay",
+     "line": 76,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "digestMismatchAndSourceFailureConsumeApproval",
+     "line": 95,
+     "assertions": []
+    },
+    {
+     "name": "invalidManifestAndFingerprintRejectedAndDescriptionRedacted",
+     "line": 111,
+     "assertions": [
+      "assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=-1),peer,stager))",
+      "assertNull(PeerReceiveConsent.approve(session,scope.copy(bytes=PeerReadGrant.MAX_BYTES+1),peer,stager))",
+      "assertNull(PeerReceiveConsent.approve(session,scope.copy(sha256=\"invalid\"),peer,stager))"
+     ]
+    },
+    {
+     "name": "issuanceClockFailureAndReentrantSamplingNeverAuthorizeReceive",
+     "line": 122,
+     "assertions": [
+      "assertNull(PeerReceiveConsent.approve(session,scope,peer,stager) { error(\"fixture clock\") })",
+      "if (reenter) assertTrue(consent.transportCancelled())",
+      "denied { consent.receive(session,scope,peer,stager) { fail(\"Must not open\") } }"
+     ]
+    },
+    {
+     "name": "closeDuringClaimClockSampleNeverOpensSource",
+     "line": 142,
+     "assertions": [
+      "denied { consent.receive(session,scope,ByteArray(32),stager) { fail(\"Must not open\") } }",
+      "assertTrue(consent.transportCancelled())",
+      "assertEquals(0L,Files.list(root).use { it.count() })"
+     ]
+    },
+    {
+     "name": "alreadyCancelledReceiveDoesNotCreateJournalOrOpenSource",
+     "line": 162,
+     "assertions": [
+      "fail(\"Must not open\")",
+      "assertEquals(0L,Files.list(root).use { it.count() })"
+     ]
+    },
+    {
+     "name": "wrongPrivateTargetConsumesApprovalWithoutCreatingAnyStage",
+     "line": 176,
+     "assertions": [
+      "denied { consent.receive(session,scope,peer,wrong) { fail(\"Must not open\") } }",
+      "assertEquals(0L,Files.list(approvedRoot).use { it.count() })",
+      "assertEquals(0L,Files.list(wrongRoot).use { it.count() })"
+     ]
+    },
+    {
+     "name": "senderAndReceiverRoundTripThroughSyntheticMemoryChannel",
+     "line": 189,
+     "assertions": [
+      "assertEquals(original.evidence,received.evidence)",
+      "assertNotEquals(original.operationId,received.operationId)",
+      "assertEquals(original,source.revalidate(original.operationId))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerSnapshotReceiveTest.kt",
+   "blob": "6d04eb4aa7d77a9e4b29dc4e6281bad2eebb904e",
+   "methods": [
+    {
+     "name": "exactDigestAndLengthBeforeVerified",
+     "line": 20,
+     "assertions": [
+      "assertEquals(CopyPhase.STAGING,stager.checkpoint(id)?.progress?.phase)",
+      "assertEquals(abc,receipt.evidence)",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "sameLengthWrongDigestNeverVerified",
+     "line": 34,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)",
+      "assertNull(stager.checkpoint(id)?.evidence)",
+      "assertFalse(Files.exists(root.resolve(\"$id.published\")))"
+     ]
+    },
+    {
+     "name": "shortAndOverlongPayloadsNeverVerified",
+     "line": 48,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "transportFailureAfterValidBodyPreventsVerification",
+     "line": 61,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "cancellationAfterBodyBeforeCommitIsTerminal",
+     "line": 73,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED,stager.checkpoint(id)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "oversizedManifestRejectedBeforeSourceOrJournal",
+     "line": 86,
+     "assertions": [
+      "fail(\"Must not open source\")",
+      "assertNull(stager.checkpoint(id))"
+     ]
+    },
+    {
+     "name": "duplicateOperationCannotOverwriteApprovedSnapshot",
+     "line": 97,
+     "assertions": [
+      "stager.stagePeerSnapshot(id,abc) { fail(\"Must not reopen source\") }",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)",
+      "assertArrayEquals(\"abc\".toByteArray(),Files.readAllBytes(root.resolve(\"$id.stage\")))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerStageStreamTest.kt",
+   "blob": "8e92b988a86436366e181693ea5795160b71a5d0",
+   "methods": [
+    {
+     "name": "streamsExactSnapshotOnceWithoutCheckpointMutation",
+     "line": 36,
+     "assertions": [
+      "assertArrayEquals(data,output.toByteArray())",
+      "assertFalse(lease.isActive())",
+      "assertArrayEquals(data,output.toByteArray())"
+     ]
+    },
+    {
+     "name": "differentReceiptCannotUseLease",
+     "line": 55,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertArrayEquals(\"abc\".toByteArray(),output.toByteArray())"
+     ]
+    },
+    {
+     "name": "identicalStageInDifferentWorkspaceCannotUseApprovedLease",
+     "line": 69,
+     "assertions": [
+      "assertEquals(receipt,duplicate)",
+      "assertFalse(lease.isActive())",
+      "assertEquals(0,sink.size())"
+     ]
+    },
+    {
+     "name": "tamperedStageFailsBeforeSendingAnyBytes",
+     "line": 88,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertFalse(lease.isActive())",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(receipt.operationId)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "revokedLeaseCannotReadOrWrite",
+     "line": 103,
+     "assertions": [
+      "assertEquals(0,output.size())"
+     ]
+    },
+    {
+     "name": "revocationDuringSinkWriteStopsNextChunkAndClosesLease",
+     "line": 115,
+     "assertions": [
+      "assertEquals(65_536,output.count)",
+      "assertFalse(lease.isActive())",
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(receipt.operationId)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "failedSinkConsumesLeaseAndLeavesPrivateStageIntact",
+     "line": 135,
+     "assertions": [
+      "assertFalse(lease.isActive())",
+      "assertEquals(receipt,stager.revalidate(receipt.operationId))"
+     ]
+    },
+    {
+     "name": "emptySnapshotIsSupportedWithoutClosingCallerSink",
+     "line": 150,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertFalse(output.closed)",
+      "assertFalse(lease.isActive())"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerSubnetTest.kt",
+   "blob": "b57e61bbba1c31742020034096ddd13bc8f02971",
+   "methods": [
+    {
+     "name": "onlyDistinctUsablePrivateHostsWithinSelectedPrefixAreAdmitted",
+     "line": 10,
+     "assertions": [
+      "assertTrue(admits(ip(192,168,12,254)))",
+      "assertTrue(admits(ip(192,168,15,1),20))",
+      "assertFalse(admits(ip(192,168,13,1)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerTlsTransportTest.kt",
+   "blob": "1844b172bf20f76391ca6cb0b2ded52fa0336480",
+   "methods": [
+    {
+     "name": "enrollmentRequiresExactDerAndIndependentlyVerifiedFullFingerprint",
+     "line": 96,
+     "assertions": [
+      "assertEquals(hex,PeerCertificateEnrollment.candidateFingerprint(der))",
+      "assertArrayEquals(cert.encoded,approved.encoded)",
+      "assertNull(PeerCertificateEnrollment.approve(der,wrong))"
+     ]
+    },
+    {
+     "name": "enrollmentRejectsTrailingCertificatesMalformedAndOversizedInput",
+     "line": 114,
+     "assertions": [
+      "assertNull(PeerCertificateEnrollment.candidateFingerprint(invalid))",
+      "assertNull(PeerCertificateEnrollment.approve(invalid,matching))"
+     ]
+    },
+    {
+     "name": "caAndNonSigningCertificatesCannotEnterTlsTrustContextEvenWithMatchingPin",
+     "line": 126,
+     "assertions": [
+      "assertNull(PeerCertificateEnrollment.candidateFingerprint(cert.encoded))",
+      "assertNull(PeerCertificateEnrollment.approve(cert.encoded,hex))",
+      "assertNull(PeerCertificateEnrollment.verify(cert.encoded,pin))"
+     ]
+    },
+    {
+     "name": "trustRecordPersistsExactPeerAndRequiresExplicitForgetBeforeReplacement",
+     "line": 145,
+     "assertions": [
+      "assertNull(store.read())",
+      "try { store.enroll(server,clientHex); fail(\"Wrong fingerprint accepted\") }",
+      "assertNull(store.read())"
+     ]
+    },
+    {
+     "name": "damagedTrustRecordFailsClosedAndCannotBeSilentlyReplaced",
+     "line": 174,
+     "assertions": [
+      "try { store.read(); fail(\"Damaged trust accepted\") } catch (_: IOException) {}",
+      "try { store.enroll(der,hex); fail(\"Damaged trust overwritten\") } catch (_: IOException) {}",
+      "try { store.forget(m.serverPin); fail(\"Damaged record deleted\") } catch (_: IOException) {}"
+     ]
+    },
+    {
+     "name": "trustBindingIsExclusiveSingleUseAndNeverRevivesAfterForget",
+     "line": 198,
+     "assertions": [
+      "assertNull(store.bind())",
+      "assertNull(store.bind())",
+      "assertTrue(binding.claim())"
+     ]
+    },
+    {
+     "name": "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse",
+     "line": 224,
+     "assertions": [
+      "assertTrue(ready.await(10,TimeUnit.SECONDS))",
+      "assertTrue(store.forget(m.serverPin))",
+      "try { receiver.get(3,TimeUnit.SECONDS); fail(\"Expected revoked trust exchange\") }"
+     ]
+    },
+    {
+     "name": "scopedLocalIdentityRejectsMismatchedKeyAndUnrelatedAlias",
+     "line": 277,
+     "assertions": [
+      "try { PeerLocalIdentity.create(key,other); fail(\"Mismatched key accepted\") }",
+      "assertNull(manager.getPrivateKey(\"unrelated\"))",
+      "assertNull(manager.getCertificateChain(\"unrelated\"))"
+     ]
+    },
+    {
+     "name": "exactKeyHandleAndStoredTrustBuildMutualTlsContexts",
+     "line": 295,
+     "assertions": [
+      "assertEquals(42,remote.get(10,TimeUnit.SECONDS).toInt())",
+      "try { PeerTlsContext.create(clientIdentity,clientBinding); fail(\"Revoked binding accepted\") }"
+     ]
+    },
+    {
+     "name": "p256IdentityUsesExactEnrolledContextForMutualTlsTransfer",
+     "line": 340,
+     "assertions": [
+      "assertEquals(receipt.evidence,retained.evidence)",
+      "assertEquals(retained,target.revalidate(retained.operationId))",
+      "assertTrue(socket.isClosed)"
+     ]
+    },
+    {
+     "name": "preparedSessionsTransferWithExactPeerAndCannotBeReused",
+     "line": 393,
+     "assertions": [
+      "assertTrue(bound > 0)",
+      "AutoCloseable { assertTrue(announcementClosed.compareAndSet(false,true)) }",
+      "assertNull(sender.executeConnect(java.net.InetSocketAddress(loopback,port.get(5,TimeUnit.SECONDS)),loopback))"
+     ]
+    },
+    {
+     "name": "manualTransferCardBindsBothPeersAndExactManifestWithoutNetwork",
+     "line": 443,
+     "assertions": [
+      "assertEquals(PeerTransferCard.TEXT_SIZE,card.length)",
+      "assertEquals(preview,PeerTransferCard.decode(card))",
+      "assertNull(PeerTransferCard.decode(card+\" \"))"
+     ]
+    },
+    {
+     "name": "publicPairingCardRoundTripsWithoutGrantingTrust",
+     "line": 480,
+     "assertions": [
+      "assertArrayEquals(der,imported)",
+      "assertNull(PeerPairingCard.decode(card+\"\\n\"))",
+      "assertNull(PeerPairingCard.decode(\"FILERION-PEER-2:\"+card.substringAfter(':')))"
+     ]
+    },
+    {
+     "name": "numericEndpointPolicyRejectsPublicWildcardUnresolvedAndIpv6",
+     "line": 500,
+     "assertions": [
+      "assertTrue(PeerSocketOpening.localAddress(valid))",
+      "assertFalse(PeerSocketOpening.localAddress(invalid))",
+      "try { PeerSocketOpening.connect(context,endpoint) { fail(\"Invalid endpoint reached socket opening\"); false }"
+     ]
+    },
+    {
+     "name": "cancelledOneShotListenerClosesBoundPort",
+     "line": 528,
+     "assertions": [
+      "assertTrue(bound > 0)",
+      "AutoCloseable { assertTrue(announcementClosed.compareAndSet(false,true)) }",
+      "fail(\"Cancelled accept succeeded\")"
+     ]
+    },
+    {
+     "name": "preparedSessionRejectsWrongPeerExpiredApprovalAndConnectFailure",
+     "line": 551,
+     "assertions": [
+      "fail(\"Wrong peer accepted\")",
+      "try { expired.execute { fail(\"Expired approval opened socket\"); error(\"unreachable\") }; fail(\"Expired approval accepted\") }",
+      "try { failed.execute { throw IOException(\"Fixture connect failure\") }; fail(\"Failure ignored\") }"
+     ]
+    },
+    {
+     "name": "revokedBindingDisablesPreviouslyCreatedKeyManager",
+     "line": 588,
+     "assertions": [
+      "assertNotNull(manager.getPrivateKey(alias))",
+      "assertTrue(store.forget(m.serverPin))",
+      "assertNull(manager.getClientAliases(\"RSA\",null))"
+     ]
+    },
+    {
+     "name": "enrolledContextsMutuallyAuthenticateWithoutDefaultTrust",
+     "line": 614,
+     "assertions": [
+      "assertEquals(\"TLSv1.3\",socket.session.protocol)",
+      "assertEquals(42,remote.get(10,TimeUnit.SECONDS).toInt())"
+     ]
+    },
+    {
+     "name": "contextRejectsWrongPinSelfIdentityAndAmbiguousKeyInventory",
+     "line": 646,
+     "assertions": [
+      "try { action(); fail(\"Expected context rejection\") } catch (_: IOException) {}"
+     ]
+    },
+    {
+     "name": "mutuallyAuthenticatedPinnedTlsTransfersExactPrivateSnapshot",
+     "line": 664,
+     "assertions": [
+      "assertTrue(socket.isClosed)",
+      "assertEquals(original.evidence,receipt.evidence)",
+      "assertEquals(receipt,target.revalidate(receipt.operationId))"
+     ]
+    },
+    {
+     "name": "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+     "line": 692,
+     "assertions": [
+      "assertEquals(-1,observer.get(10,TimeUnit.SECONDS).toInt())",
+      "assertTrue(socket.isClosed)",
+      "assertTrue(token.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "missingClientCertificateRejectsBeforeReceiverStage",
+     "line": 721,
+     "assertions": [
+      "assertEquals(0L,Files.list(targetRoot).use { it.count() })"
+     ]
+    },
+    {
+     "name": "directGrantRevocationClosesSocketWhileWaitingForReady",
+     "line": 744,
+     "assertions": [
+      "assertEquals(PeerTransferFrame.Kind.OFFER,PeerTransferFrame.decode(offer)?.kind)",
+      "assertTrue(offered.await(10,TimeUnit.SECONDS))",
+      "try { sender.get(3,TimeUnit.SECONDS); fail(\"Expected revoked TLS send\") }"
+     ]
+    },
+    {
+     "name": "originalConsentExpiryClosesSocketBeforeOfferArrives",
+     "line": 782,
+     "assertions": [
+      "assertTrue(handshake.await(10,TimeUnit.SECONDS))",
+      "try { receiver.get(3,TimeUnit.SECONDS); fail(\"Expected expired TLS receive\") }",
+      "catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }"
+     ]
+    },
+    {
+     "name": "processCapacityRejectsThirdExchangeAndRecoversAfterCleanup",
+     "line": 818,
+     "assertions": [
+      "assertTrue(ready.await(10,TimeUnit.SECONDS))",
+      "fail(\"Expected capacity rejection\")",
+      "assertEquals(\"Peer TLS capacity exhausted\",e.message)"
+     ]
+    },
+    {
+     "name": "cancellationClosesSocketWhileWaitingForPeerFrame",
+     "line": 901,
+     "assertions": [
+      "assertTrue(handshake.await(10,TimeUnit.SECONDS))",
+      "try { receiver.get(3,TimeUnit.SECONDS); fail(\"Expected cancelled TLS exchange\") }",
+      "catch (e: ExecutionException) { assertTrue(e.cause is StagedCopy.Cancelled) }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerTransferExchangeTest.kt",
+   "blob": "50b68030475af14ee5e23a1d4832cf1c0ca27f03",
+   "methods": [
+    {
+     "name": "actualDuplexStreamCompletesBothSidesWithBoundedPipe",
+     "line": 39,
+     "assertions": [
+      "assertEquals(original.evidence,result.evidence)",
+      "fun assertPass(samples: List<TransferProgress>, pass: TransferPass) {",
+      "assertTrue(samples.isNotEmpty())"
+     ]
+    },
+    {
+     "name": "wrongSourceCannotDiscloseEvenOfferMetadata",
+     "line": 92,
+     "assertions": [
+      "assertEquals(receipt,duplicate)",
+      "assertEquals(0,output.size())",
+      "assertTrue(token.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "changedApprovedSnapshotDoesNotDiscloseOfferMetadata",
+     "line": 113,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertTrue(token.all { it == 0.toByte() })",
+      "assertNull(grant.takeToken())"
+     ]
+    },
+    {
+     "name": "senderDoesNotSendBodyWithoutMatchingReady",
+     "line": 132,
+     "assertions": [
+      "assertTrue(samples.isEmpty())",
+      "assertArrayEquals(frame(offer,PeerTransferFrame.Kind.OFFER),output.toByteArray())",
+      "assertTrue(token.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "senderRejectsLostOrWrongVerificationReport",
+     "line": 150,
+     "assertions": [
+      "assertArrayEquals(frame(offer,PeerTransferFrame.Kind.OFFER)+\"abc\".toByteArray()+",
+      "assertEquals(receipt,source.revalidate(receipt.operationId))"
+     ]
+    },
+    {
+     "name": "receiverRejectsMismatchBeforeReadyOrPrivateStage",
+     "line": 168,
+     "assertions": [
+      "assertEquals(0,output.size())"
+     ]
+    },
+    {
+     "name": "unapprovedWorkspaceReceivesNeitherReadyNorBody",
+     "line": 181,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertEquals(0,output.size())"
+     ]
+    },
+    {
+     "name": "insufficientPrivateQuotaNeverSendsReadyOrCreatesCheckpoint",
+     "line": 200,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertEquals(0L,java.nio.file.Files.list(root).use { it.count() })"
+     ]
+    },
+    {
+     "name": "receiverNeverAcknowledgesWrongDigestTruncatedOrExtraBody",
+     "line": 219,
+     "assertions": [
+      "assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())"
+     ]
+    },
+    {
+     "name": "receiverRequiresExactEndFrameBeforeAcknowledgement",
+     "line": 235,
+     "assertions": [
+      "assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())"
+     ]
+    },
+    {
+     "name": "cancellationBeforeOfferDoesNotExposeMetadataOrKeepToken",
+     "line": 249,
+     "assertions": [
+      "assertEquals(0,output.size())",
+      "assertTrue(token.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "consentExpiryBeforeReadyDoesNotAdvertiseReadiness",
+     "line": 264,
+     "assertions": [
+      "assertEquals(0,output.size())"
+     ]
+    },
+    {
+     "name": "revocationWhileReadingEndFramePreventsAcknowledgement",
+     "line": 281,
+     "assertions": [
+      "assertArrayEquals(frame(offer,PeerTransferFrame.Kind.READY),output.toByteArray())"
+     ]
+    },
+    {
+     "name": "senderRejectsReportWhenOriginalGrantExpiresDuringAckRead",
+     "line": 302,
+     "assertions": [
+      "assertEquals(receipt,source.revalidate(receipt.operationId))",
+      "assertTrue(token.all { it == 0.toByte() })"
+     ]
+    },
+    {
+     "name": "receiverRevocationAfterVerifiedCheckpointDoesNotReportSuccess",
+     "line": 326,
+     "assertions": [
+      "assertEquals(CopyPhase.VERIFIED,target.checkpoint(id)?.progress?.phase)",
+      "assertEquals(receipt.evidence,target.revalidate(id).evidence)",
+      "assertEquals(PeerTransferFrame.SIZE*2,output.size())"
+     ]
+    },
+    {
+     "name": "lostAcknowledgementDoesNotEraseVerifiedReceiverStage",
+     "line": 354,
+     "assertions": [
+      "assertEquals(CopyPhase.VERIFIED,target.checkpoint(id)?.progress?.phase)",
+      "assertEquals(receipt.evidence,target.revalidate(id).evidence)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/PeerTransferFrameTest.kt",
+   "blob": "19d3977735462504560d6c9ad296a26cb7955e9d",
+   "methods": [
+    {
+     "name": "exactCanonicalOfferFrameAndRoundTrip",
+     "line": 16,
+     "assertions": [
+      "assertEquals(80,frame.size)",
+      "assertArrayEquals(byteArrayOf(70,76,82,80,1,1,0,0),frame.copyOfRange(0,8))",
+      "assertEquals(3L,ByteBuffer.wrap(frame).getLong(40))"
+     ]
+    },
+    {
+     "name": "allTruncationsAndTrailingBytesRejected",
+     "line": 27,
+     "assertions": [
+      "for (length in 0 until frame.size) assertNull(PeerTransferFrame.decode(frame.copyOf(length)))",
+      "assertNull(PeerTransferFrame.decode(frame+byteArrayOf(0)))",
+      "assertNull(PeerTransferFrame.decode(ByteArray(8192)))"
+     ]
+    },
+    {
+     "name": "wrongMagicVersionTypeAndReservedBitsRejected",
+     "line": 34,
+     "assertions": [
+      "assertNull(PeerTransferFrame.decode(frame))"
+     ]
+    },
+    {
+     "name": "sizeBoundsEnforcedOnEncodeAndDecode",
+     "line": 42,
+     "assertions": [
+      "assertNull(PeerTransferFrame.encode(offer.copy(scope=scope.copy(bytes=size))))",
+      "assertNull(PeerTransferFrame.decode(frame))",
+      "assertEquals(message,PeerTransferFrame.decode(requireNotNull(PeerTransferFrame.encode(message))))"
+     ]
+    },
+    {
+     "name": "malformedDigestCannotEncode",
+     "line": 55,
+     "assertions": [
+      "assertNull(PeerTransferFrame.encode(offer.copy(scope=scope.copy(sha256=value))))"
+     ]
+    },
+    {
+     "name": "privateVerificationMustMatchExactSessionScopeAndDirection",
+     "line": 61,
+     "assertions": [
+      "assertEquals(report,PeerTransferFrame.decode(requireNotNull(PeerTransferFrame.encode(report))))",
+      "assertTrue(PeerTransferFrame.matchesPrivateVerified(offer,report))",
+      "assertFalse(PeerTransferFrame.matchesPrivateVerified(offer,offer))"
+     ]
+    },
+    {
+     "name": "mutableInputCannotChangeDecodedIdentityAndDescriptionIsRedacted",
+     "line": 75,
+     "assertions": [
+      "assertEquals(offer,decoded)",
+      "assertEquals(\"PeerTransferFrame.Message(redacted)\",decoded.toString())"
+     ]
+    }
+   ]
   }
  ]
 }
