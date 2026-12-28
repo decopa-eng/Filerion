@@ -78,3 +78,5 @@ SFTP fixture prerequisite correction: if the installed sshd is absent, fetch onl
 2026-12-28: 38th reviewed workflow standard-runtime-review.yml, public-main read-only standard hosted Ubuntu, 15-minute cap. Resolve only existing standard runtime graph, exact source and prior artifact comparison, passive JAR/POM and OSV evidence; no APK, candidate adoption, upload or release.
 
 2026-12-28: 39th reviewed workflow standard-build-review.yml, public-main standard hosted Ubuntu/read-only, 15-minute cap, exact app tree, three explicit build/test resolution graphs and bounded advisory lookup; no build/test repetition or adoption.
+
+2026-12-28: 40th reviewed workflow gradle-security-update.yml, public-main read-only free hosted Ubuntu, 20-minute cap; exact source isolated Gradle 9.9.4 diagnostic and tool input inventory; no upload/install/adoption.

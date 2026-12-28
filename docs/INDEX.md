@@ -639,3 +639,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Build dependency graph diagnostic failure and correction](quality/STANDARD-BUILD-52280820640-FAILURE.json)
 - [Current build/test dependency and OSV evidence](quality/STANDARD-BUILD-52282668084.json)
 - [WP-11 remaining qualification and critical risk boundaries](project/WP11-QUALIFICATION-REMAINING.md)
+- [Gradle distribution security and free candidate](quality/GRADLE-DISTRIBUTION-SECURITY.md)
+- [Isolated Gradle security-update diagnostic](../scripts/probe_gradle_security_update.py)
