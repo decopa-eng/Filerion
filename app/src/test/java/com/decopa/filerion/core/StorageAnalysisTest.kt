@@ -98,6 +98,38 @@ class StorageAnalysisTest {
         assertEquals(p.knownBytes,p.buckets.fold(BigInteger.ZERO) { n,b -> n+b.knownBytes })
     }
 
+    @Test fun boundedTopMatchesFullSortWithMixedSizesTiesAndInputOrders() {
+        val rows = List(DirectoryListing.MAX_ENTRIES) { i ->
+            val size = when (i % 17) {
+                0 -> null
+                1 -> 0L
+                2 -> Long.MAX_VALUE
+                3 -> 100L
+                else -> ((i * 97) % 29).toLong()
+            }
+            row("id"+i.toString().padStart(3,'0'),
+                mime=when (i % 19) {
+                    0 -> null
+                    1 -> "vnd.android.document/directory"
+                    else -> "text/plain"
+                },size=size)
+        }
+        val expected = rows.filter { StorageAnalysis.kindOf(it) != null &&
+            (it.sizeBytes ?: 0L) > 0L }
+            .sortedWith(compareByDescending<DirectoryEntry> { requireNotNull(it.sizeBytes) }
+                .thenBy { it.documentId }).take(StorageAnalysis.MAX_LARGEST)
+        for (input in listOf(rows,rows.reversed(),rows.shuffled(kotlin.random.Random(2026)))) {
+            val actual = analyze(*input.toTypedArray()).largest
+            assertEquals(expected,actual)
+            for (i in expected.indices) assertSame(expected[i],actual[i])
+        }
+        // Ensure equal-size candidates cannot crowd out larger arrivals.
+        val mixed = List(512) { i -> row("mixed-$i",size=(i%23+1).toLong()) }
+        val sorted = mixed.sortedWith(compareByDescending<DirectoryEntry> { requireNotNull(it.sizeBytes) }
+            .thenBy { it.documentId }).take(StorageAnalysis.MAX_LARGEST)
+        assertEquals(sorted,analyze(*mixed.toTypedArray()).largest)
+    }
+
     @Test fun categoryActionsMatchExactlyTheReportedLoadedFiles() {
         val rows=listOf(row("i","image/png"),row("v","video/mp4"),
             row("a","audio/flac"),row("z","application/zip"),row("d","text/plain"),

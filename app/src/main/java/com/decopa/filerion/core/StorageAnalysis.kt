@@ -2,6 +2,7 @@ package com.decopa.filerion.core
 
 import java.math.BigInteger
 import java.util.Locale
+import java.util.PriorityQueue
 
 internal enum class StorageKind { IMAGE, VIDEO, AUDIO, ARCHIVE, DOCUMENT, APPLICATION, OTHER }
 internal data class StorageBucket(val kind: StorageKind, val files: Int, val unknownSizes: Int,
@@ -44,16 +45,21 @@ internal object StorageAnalysis {
 
     fun analyze(listing: DirectoryResult.Entries): StorageReport? {
         val rows = listing.entries
-        if (rows.size > DirectoryListing.MAX_ENTRIES ||
-            rows.map { it.documentId }.toSet().size != rows.size) return null
+        if (rows.size > DirectoryListing.MAX_ENTRIES) return null
+        val seen = HashSet<String>()
         val counts = IntArray(StorageKind.entries.size)
         val missing = IntArray(StorageKind.entries.size)
         val sizes = Array(StorageKind.entries.size) { BigInteger.ZERO }
-        val known = ArrayList<DirectoryEntry>()
+        // The report only displays ten positive-sized files. Keep the
+        // worst retained candidate at the heap head; never sort all rows.
+        val order = compareByDescending<DirectoryEntry> { requireNotNull(it.sizeBytes) }
+            .thenBy { it.documentId }
+        val top = PriorityQueue<DirectoryEntry>(MAX_LARGEST,order.reversed())
         var folders = 0
         var unknown = 0
         var empty = 0
         for (entry in rows) {
+            if (!seen.add(entry.documentId)) return null
             if (entry.isDirectory) {
                 folders++
                 continue
@@ -69,17 +75,19 @@ internal object StorageAnalysis {
             if (size == null) missing[index]++
             else {
                 sizes[index] = sizes[index].add(BigInteger.valueOf(size))
-                known.add(entry)
                 if (size == 0L) empty++
+                else if (top.size < MAX_LARGEST) top.add(entry)
+                else if (order.compare(entry,requireNotNull(top.peek())) < 0) {
+                    top.remove()
+                    top.add(entry)
+                }
             }
         }
         val buckets = StorageKind.entries.map { kind ->
             val i = kind.ordinal
             StorageBucket(kind, counts[i], missing[i], sizes[i])
         }.filter { it.files != 0 }
-        val largest = known.filter { requireNotNull(it.sizeBytes) > 0L }
-            .sortedWith(compareByDescending<DirectoryEntry> { requireNotNull(it.sizeBytes) }
-                .thenBy { it.documentId }).take(MAX_LARGEST)
+        val largest = top.sortedWith(order)
         return StorageReport(rows.size, folders, unknown, counts.sum(), missing.sum(), empty,
             sizes.fold(BigInteger.ZERO) { total, value -> total.add(value) },
             buckets, largest, listing.complete)

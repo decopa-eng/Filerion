@@ -84,6 +84,30 @@ class StagedCopyTest {
             readback = { stopped = true; ByteArrayInputStream(byteArrayOf(1)) }, cancelled = { stopped }) }
         assertTrue(failure is InterruptedIOException)
     }
+    @Test fun ownedCopyAndRevalidationBuffersAreClearedOnSuccessAndFailure() {
+        val bytes = byteArrayOf(11,22,33)
+        lateinit var captured: ByteArray
+        fun source(fail: Boolean = false): InputStream = object : ByteArrayInputStream(bytes) {
+            override fun read(b: ByteArray, off: Int, len: Int): Int {
+                captured = b
+                val n = super.read(b,off,len)
+                if (fail && n > 0) throw IOException("Synthetic read failure")
+                return n
+            }
+        }
+        val stage = ByteArrayOutputStream()
+        val evidence = StagedCopy.verify({ source() },{ stage },
+            { ByteArrayInputStream(stage.toByteArray()) },3,3)
+        assertTrue(captured.all { it == 0.toByte() })
+        expectIo { StagedCopy.verify({ source(true) },{ ByteArrayOutputStream() },
+            { error("Must not reopen") },3,3) }
+        assertTrue(captured.all { it == 0.toByte() })
+        assertEquals(evidence,StagedCopy.revalidate({ source() },evidence))
+        assertTrue(captured.all { it == 0.toByte() })
+        expectIo { StagedCopy.revalidate({ source(true) },evidence) }
+        assertTrue(captured.all { it == 0.toByte() })
+    }
+
     @Test fun writeFailureClosesSourceAndStageWithoutReopen() {
         var sourceClosed = false
         var stageClosed = false

@@ -118,14 +118,17 @@ object StagedCopy {
     fun revalidate(openStage: () -> InputStream, evidence: StagedCopyEvidence,
                    cancelled: () -> Boolean = { false }): StagedCopyEvidence {
         checkCancellation(cancelled)
-        val (count, hash) = openStage().use {
-            scan(it, evidence.bytes, ByteArray(BUFFER_SIZE), cancelled)
-        }
-        checkCancellation(cancelled)
-        if (count != evidence.bytes || hex(hash) != evidence.sha256) {
-            throw IOException("Historical stage evidence mismatch")
-        }
-        return evidence
+        val buffer = ByteArray(BUFFER_SIZE)
+        try {
+            val (count, hash) = openStage().use {
+                scan(it, evidence.bytes, buffer, cancelled)
+            }
+            checkCancellation(cancelled)
+            if (count != evidence.bytes || hex(hash) != evidence.sha256) {
+                throw IOException("Historical stage evidence mismatch")
+            }
+            return evidence
+        } finally { buffer.fill(0) }
     }
 
     @Throws(IOException::class)
@@ -151,26 +154,28 @@ object StagedCopy {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val buffer = ByteArray(BUFFER_SIZE)
-        checkCancellation(cancelled)
-        val (count, sourceHash) = openSource().use { input ->
+        try {
             checkCancellation(cancelled)
-            openStage().use { output ->
-                progress(TransferProgress(TransferPass.COPY, 0, expectedBytes))
-                scan(input, expectedBytes ?: maxBytes, buffer, cancelled, output) {
-                    progress(TransferProgress(TransferPass.COPY, it, expectedBytes))
+            val (count, sourceHash) = openSource().use { input ->
+                checkCancellation(cancelled)
+                openStage().use { output ->
+                    progress(TransferProgress(TransferPass.COPY, 0, expectedBytes))
+                    scan(input, expectedBytes ?: maxBytes, buffer, cancelled, output) {
+                        progress(TransferProgress(TransferPass.COPY, it, expectedBytes))
+                    }
                 }
             }
-        }
-        checkCancellation(cancelled)
-        if (expectedBytes != null && count != expectedBytes) throw IOException("Source size changed")
-        val (actualCount, actualHash) = reopenStage().use { input ->
-            progress(TransferProgress(TransferPass.READBACK, 0, count))
-            scan(input, count, buffer, cancelled) { progress(TransferProgress(TransferPass.READBACK, it, count)) }
-        }
-        checkCancellation(cancelled)
-        if (actualCount != count || !MessageDigest.isEqual(sourceHash, actualHash)) {
-            throw IOException("Staging verification failed")
-        }
-        return StagedCopyEvidence(count, hex(sourceHash))
+            checkCancellation(cancelled)
+            if (expectedBytes != null && count != expectedBytes) throw IOException("Source size changed")
+            val (actualCount, actualHash) = reopenStage().use { input ->
+                progress(TransferProgress(TransferPass.READBACK, 0, count))
+                scan(input, count, buffer, cancelled) { progress(TransferProgress(TransferPass.READBACK, it, count)) }
+            }
+            checkCancellation(cancelled)
+            if (actualCount != count || !MessageDigest.isEqual(sourceHash, actualHash)) {
+                throw IOException("Staging verification failed")
+            }
+            return StagedCopyEvidence(count, hex(sourceHash))
+        } finally { buffer.fill(0) }
     }
 }
