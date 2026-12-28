@@ -1,0 +1,1104 @@
+{
+ "revision": 1,
+ "state": "source_inventory_in_progress",
+ "source_commit": "b3334b23d829bdc82cf94932f12be0471ef89539",
+ "aggregate_ci_run": 52274602448,
+ "aggregate_ci_job": 161659658389,
+ "aggregate_tests": 696,
+ "aggregate_reports": 83,
+ "limitations": "Method declarations and excerpts are source observations, not individual executed test receipts. No acceptance status change.",
+ "expected_paths": [
+  "app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/CloudAuthorizationTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/CloudCheckpointPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/CloudReadContractTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/CopyCheckpointStoreTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/CopyProgressTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavBasicCredentialTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavConnectionSpecTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavFileImporterTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavFolderClientTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DavSessionTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DestinationNamePolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DestinationPreflightTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DirectoryListingTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DraftExportTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/EntryViewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExplorerCopyUxTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExplorerNavigationOrderTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExplorerPanesTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExplorerSelectionTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/FtpsReadOnlyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/HttpsEndpointTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/LoopbackHttpsTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerReadGrantTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerReceiveConsentTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerSnapshotReceiveTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerStageStreamTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerSubnetTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerTlsTransportTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerTransferExchangeTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PeerTransferFrameTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PlatformDavTransportTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PrivateCopyStagerTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PrivatePublicationTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/PublishedStageReleaseTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ReadAccessTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/RequestEpochTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ScopedStageTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/SftpReadOnlyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/SmbReadOnlyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/SqliteHeaderPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/StageDiscardTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/StageEvidenceTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/StagedCopyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/StorageAnalysisTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/SyncCheckpointStoreTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/SyncPreviewTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/TransferProgressTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/TransferRateTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultBackupInspectionTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultDeviceKeysTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultDeviceRecordStoreTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultKeyWrapTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultManifestTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultObjectStreamsTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultRecoveryFilesTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultRecoveryHandoffTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/VaultRecoveryTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/WebDavListingTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/WorkspaceQuotaTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt",
+  "app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt"
+ ],
+ "files": [
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ApkLayoutPreviewTest.kt",
+   "blob": "c4630c8097e0252c6f84a63d30dacdcb240c33cc",
+   "methods": [
+    {
+     "name": "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+     "line": 21,
+     "assertions": [
+      "assertEquals(ApkLayout(14,3,true,4,listOf(\"arm64-v8a\",\"x86_64\"),1,2),",
+      "assertEquals(0,dir.toFile().list()!!.size)",
+      "assertEquals(0,ApkLayoutPreview.inspect(listOf(member(\"AndroidManifest.xml\"))).dexEntries)"
+     ]
+    },
+    {
+     "name": "missingManifestAmbiguousMetadataAndCancellationAreRejected",
+     "line": 43,
+     "assertions": [
+      "assertTrue(ApkLayoutPreview.eligible(a,listing))",
+      "assertFalse(ApkLayoutPreview.eligible(a.copy(),listing))",
+      "assertFalse(ApkLayoutPreview.eligible(huge,DirectoryResult.Entries(listOf(huge),true)))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt",
+   "blob": "666a835fc4260265056092ac8cad4f70305d308c",
+   "methods": [
+    {
+     "name": "onlyKnownMatchingFilesAppearInReadOnlyReview",
+     "line": 14,
+     "assertions": [
+      "assertEquals(listOf(AutomationPreview.Match(\"file-1\",0)),preview.matches)",
+      "assertEquals(0L,preview.totalBytes)",
+      "assertEquals(2,preview.uncertain)"
+     ]
+    },
+    {
+     "name": "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview",
+     "line": 38,
+     "assertions": [
+      "assertEquals(AutomationPreview.Result.Blocked(reason),AutomationPreview.evaluate(rule,rows))",
+      "assertEquals(AutomationPreview.MAX_TOTAL_BYTES,exact.totalBytes)",
+      "try { AutomationPreview.Rule(args.first,args.second,args.third); fail(\"Invalid rule\") }"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/BatchCopyPolicyTest.kt",
+   "blob": "153c06364d52df238becc59409dcd1180563f118",
+   "methods": [
+    {
+     "name": "emptySelectionAndForeignObjectRejected",
+     "line": 14,
+     "assertions": [
+      "assertNull(BatchCopyPolicy.plan(listing(a),emptyList(),listing(),false))",
+      "assertNull(BatchCopyPolicy.plan(listing(a),listOf(a.copy()),listing(),false))"
+     ]
+    },
+    {
+     "name": "duplicateIdsAndOversizedListingsRejected",
+     "line": 19,
+     "assertions": [
+      "assertNull(BatchCopyPolicy.plan(listing(a,a.copy()),listOf(a),listing(),false))",
+      "assertNull(BatchCopyPolicy.plan(listing(a),listOf(a,a),listing(),false))",
+      "assertNull(BatchCopyPolicy.plan(listing(a),listOf(a),listing(a,a.copy()),false))"
+     ]
+    },
+    {
+     "name": "availableRowsKeepExactObjectsAndByteCount",
+     "line": 27,
+     "assertions": [
+      "assertEquals(7L,p.availableBytes)",
+      "assertTrue(p.withinBudget)",
+      "assertSame(a,p.rows.first().source)"
+     ]
+    },
+    {
+     "name": "targetConflictsUseCompatibilityCaseAndTrailingDots",
+     "line": 36,
+     "assertions": [
+      "assertEquals(BatchCopyStatus.TARGET_CONFLICT,plan(listOf(a),listing(file(\"other\",name))).rows.single().status)"
+     ]
+    },
+    {
+     "name": "batchCollisionMarksBothRows",
+     "line": 42,
+     "assertions": [
+      "assertTrue(plan(rows).rows.all { it.status == BatchCopyStatus.BATCH_CONFLICT })"
+     ]
+    },
+    {
+     "name": "sameAuthorityIdentityWinsEvenIfNameChanged",
+     "line": 46,
+     "assertions": [
+      "assertEquals(BatchCopyStatus.SOURCE_ALIAS,plan(listOf(a),target,true).rows.single().status)",
+      "assertEquals(BatchCopyStatus.AVAILABLE_IN_SNAPSHOT,plan(listOf(a),target,false).rows.single().status)"
+     ]
+    },
+    {
+     "name": "incompleteTargetNeverAdmitsAvailableRow",
+     "line": 52,
+     "assertions": [
+      "assertEquals(BatchCopyStatus.TARGET_INCOMPLETE,plan(listOf(a),listing(complete=false)).rows.single().status)",
+      "assertEquals(BatchCopyStatus.TARGET_CONFLICT,plan(listOf(a),listing(file(\"b\",\"a\"),complete=false)).rows.single().status)"
+     ]
+    },
+    {
+     "name": "unsupportedAndUnknownSizesSeparate",
+     "line": 57,
+     "assertions": [
+      "assertEquals(listOf(BatchCopyStatus.UNSUPPORTED_SOURCE,BatchCopyStatus.UNSUPPORTED_SOURCE,BatchCopyStatus.UNKNOWN_SIZE),p.rows.map { it.status })",
+      "assertEquals(0L,p.availableBytes)"
+     ]
+    },
+    {
+     "name": "aggregateBudgetBoundary",
+     "line": 63,
+     "assertions": [
+      "assertTrue(plan(rows.take(4)).withinBudget)",
+      "assertFalse(plan(rows).withinBudget)",
+      "assertEquals(160L*1024*1024,plan(rows).availableBytes)"
+     ]
+    },
+    {
+     "name": "fullBoundAndPartialSourceStillCountOnlySelectedRows",
+     "line": 69,
+     "assertions": [
+      "assertEquals(4,preview.rows.size)",
+      "assertEquals(BatchCopyPolicy.MAX_TOTAL_BYTES,preview.availableBytes)",
+      "assertTrue(preview.withinBudget)"
+     ]
+    },
+    {
+     "name": "selectionMustBeEntirelyVisibleAndObserved",
+     "line": 84,
+     "assertions": [
+      "assertNull(s.selectedVisible(listOf(a),l))",
+      "assertNull(s.selectedVisible(listOf(a,b.copy()),l))",
+      "assertNull(s.selectedVisible(listOf(a,b),l.copy()))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+   "blob": "352b31583e2578d41006a55da4f6e008688d608d",
+   "methods": [
+    {
+     "name": "unsignedHexOffsetsAndAsciiAreExactAndSafe",
+     "line": 15,
+     "assertions": [
+      "assertEquals(8,preview.bytes)",
+      "assertFalse(preview.truncated)",
+      "assertTrue(preview.text.startsWith(\"00000000  00 41 7F 80 FF 0A 20 7E \"))"
+     ]
+    },
+    {
+     "name": "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+     "line": 29,
+     "assertions": [
+      "assertTrue(BinaryPreview.eligible(file,snapshot))",
+      "assertFalse(BinaryPreview.eligible(file.copy(),snapshot))",
+      "assertFalse(BinaryPreview.eligible(other,DirectoryResult.Entries(listOf(other),true)))"
+     ]
+    },
+    {
+     "name": "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult",
+     "line": 57,
+     "assertions": [
+      "assertTrue(closed)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/BoundedHttpsReaderTest.kt",
+   "blob": "58b7c34e55458cbd66359053c18b154d1b11b232",
+   "methods": [
+    {
+     "name": "exactResponseAndConnectionSettings",
+     "line": 70,
+     "assertions": [
+      "assertArrayEquals(byteArrayOf(1,2,3),result.body)",
+      "assertEquals(\"text/plain\",result.contentType)",
+      "assertTrue(f.settingsChecked && f.closedBody && f.disconnected)"
+     ]
+    },
+    {
+     "name": "redirectsAndOtherStatusesNeverOpenBody",
+     "line": 77,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)"
+     ]
+    },
+    {
+     "name": "wrongConnectionOriginIsRejectedBeforeResponse",
+     "line": 87,
+     "assertions": [
+      "assertFalse(f.settingsChecked)",
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)"
+     ]
+    },
+    {
+     "name": "unexpectedRangeAndMalformedHeaderNameAreRejected",
+     "line": 95,
+     "assertions": [
+      "assertFalse(f.openedBody)"
+     ]
+    },
+    {
+     "name": "cleanupFailureIsRedactedAndNeverReturnsSuccess",
+     "line": 103,
+     "assertions": [
+      "assertTrue(f.closedBody && f.disconnected)"
+     ]
+    },
+    {
+     "name": "changedResponseUrlRejected",
+     "line": 109,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)"
+     ]
+    },
+    {
+     "name": "compressedOrAmbiguousHeadersRejected",
+     "line": 116,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)"
+     ]
+    },
+    {
+     "name": "oversizedAndMalformedLengthRejectedBeforeOpening",
+     "line": 129,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertFalse(f.openedBody)"
+     ]
+    },
+    {
+     "name": "unknownLengthAndChunkedUseActualByteCap",
+     "line": 139,
+     "assertions": [
+      "assertEquals(BoundedHttpsReader.MAX_BODY,reader(good).get(endpoint,listOf(\"file\")).body.size)",
+      "assertTrue(bad.closedBody && bad.disconnected)"
+     ]
+    },
+    {
+     "name": "shortAndLongDeclaredBodiesFail",
+     "line": 146,
+     "assertions": [
+      "assertTrue(f.closedBody && f.disconnected)"
+     ]
+    },
+    {
+     "name": "emptyBodyIsValid",
+     "line": 153,
+     "assertions": [
+      "assertEquals(0,reader(f).get(endpoint,listOf(\"file\")).body.size)"
+     ]
+    },
+    {
+     "name": "cancellationAndInvalidPathDoNotOpenConnection",
+     "line": 157,
+     "assertions": []
+    },
+    {
+     "name": "deadlineAfterResponseAndCancellationDuringReadDiscardResult",
+     "line": 162,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)",
+      "assertTrue(g.disconnected)"
+     ]
+    },
+    {
+     "name": "metadataBoundsAndControlInjection",
+     "line": 181,
+     "assertions": [
+      "assertFalse(f.openedBody)"
+     ]
+    },
+    {
+     "name": "emptyHeaderValueListAndOversizedNameAreRejected",
+     "line": 190,
+     "assertions": [
+      "assertFalse(f.openedBody)",
+      "assertTrue(f.disconnected)"
+     ]
+    },
+    {
+     "name": "transportErrorsAreRedactedAndConnectionClosed",
+     "line": 199,
+     "assertions": [
+      "assertTrue(f.disconnected)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt",
+   "blob": "489b18313e395944697e595ab13056eb2b6df50f",
+   "methods": [
+    {
+     "name": "reserveAndRelease",
+     "line": 8,
+     "assertions": [
+      "assertEquals(ByteBudget(100, 40), ByteBudget(100).reserve(60)?.release(20))"
+     ]
+    },
+    {
+     "name": "rejectsOverBudget",
+     "line": 12,
+     "assertions": [
+      "assertNull(ByteBudget(100, 90).reserve(11))"
+     ]
+    },
+    {
+     "name": "rejectsOverflow",
+     "line": 16,
+     "assertions": [
+      "assertNull(ByteBudget(Long.MAX_VALUE, Long.MAX_VALUE - 1).reserve(Long.MAX_VALUE))"
+     ]
+    },
+    {
+     "name": "rejectsOverRelease",
+     "line": 20,
+     "assertions": [
+      "assertNull(ByteBudget(100, 10).release(11))"
+     ]
+    },
+    {
+     "name": "rejectsNegativeReservation",
+     "line": 24,
+     "assertions": []
+    },
+    {
+     "name": "exactLimitAllowed",
+     "line": 29,
+     "assertions": [
+      "assertEquals(ByteBudget(100, 100), ByteBudget(100, 90).reserve(10))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/CloudAuthorizationTest.kt",
+   "blob": "5683d78e671f27b36ce3af75cd5329f656137fad",
+   "methods": [
+    {
+     "name": "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+     "line": 21,
+     "assertions": [
+      "assertEquals(\"S256\",request.method)",
+      "assertEquals(43,request.state.length)",
+      "assertEquals(43,request.challenge.length)"
+     ]
+    },
+    {
+     "name": "malformedCrossScopeAndMixupCallbacksAreTerminal",
+     "line": 48,
+     "assertions": []
+    },
+    {
+     "name": "cancellationExpiryAndFailedExchangeNeverPermitRetry",
+     "line": 74,
+     "assertions": [
+      "denied { pending.useOnce { _,_ -> fail(\"Expired handoff\") } }",
+      "denied { pending.useOnce { _,_ -> fail(\"Expired handoff revived\") } }",
+      "assertTrue(captured.all { it=='\\u0000' })"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/CloudCheckpointPreviewTest.kt",
+   "blob": "b8b6cae09cef912e398033f773534d83784bcc94",
+   "methods": [
+    {
+     "name": "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+     "line": 25,
+     "assertions": [
+      "assertEquals(terminal.checkpoint.revision,observed.snapshot.generation)",
+      "assertEquals(bytes,observed.snapshot[id(110)]?.content)",
+      "assertEquals(id(100).toString(),observed.snapshot[id(110)]?.version)"
+     ]
+    },
+    {
+     "name": "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed",
+     "line": 55,
+     "assertions": [
+      "assertEquals(CloudReadContract.Result.Blocked(reason),result)",
+      "assertTrue(preview() is CloudReadContract.Result.Preview)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/CloudReadContractTest.kt",
+   "blob": "e4b90ab35ba0ecc55e243e9c31308e7ebab5b893",
+   "methods": [
+    {
+     "name": "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+     "line": 24,
+     "assertions": [
+      "assertNull(item(snapshot(row())).content)",
+      "assertEquals(bytes,item(snapshot(row(read=receipt))).content)",
+      "assertNull(item(snapshot(row(other))).content)"
+     ]
+    },
+    {
+     "name": "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority",
+     "line": 49,
+     "assertions": [
+      "assertNull(item(CloudReadContract.snapshot(b,b,1,true,listOf(row(o)))).content)",
+      "assertEquals(CloudReadContract.Result.Blocked(CloudReadContract.Block.EVIDENCE),",
+      "assertEquals(CloudReadContract.Result.Blocked(CloudReadContract.Block.SCOPE),"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/CopyCheckpointStoreTest.kt",
+   "blob": "5ea69b64183dda6aef23c24c8ac1308b38433d2e",
+   "methods": [
+    {
+     "name": "reopenPreservesCheckpoint",
+     "line": 16,
+     "assertions": [
+      "assertEquals(CopyPhase.STAGING, saved?.progress?.phase)",
+      "assertEquals(saved, CopyCheckpointStore(root).read(id))"
+     ]
+    },
+    {
+     "name": "staleRevisionAndDuplicateBeginDenied",
+     "line": 25,
+     "assertions": [
+      "assertNull(store.begin(id))",
+      "assertNull(store.advance(id, 0, CopyEvent.VERIFY))",
+      "assertEquals(saved, store.read(id))"
+     ]
+    },
+    {
+     "name": "invalidPublishDoesNotChangeCheckpoint",
+     "line": 34,
+     "assertions": [
+      "assertNull(store.advance(id, 0, CopyEvent.BEGIN_PUBLISH))",
+      "assertEquals(saved, store.read(id))"
+     ]
+    },
+    {
+     "name": "interruptedPublishPersistsUnresolved",
+     "line": 41,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, unresolved?.progress?.phase)",
+      "assertNull(reopened.advance(id, 4, CopyEvent.BEGIN_PUBLISH))",
+      "assertEquals(unresolved, reopened.read(id))"
+     ]
+    },
+    {
+     "name": "malformedRecordRejected",
+     "line": 55,
+     "assertions": []
+    },
+    {
+     "name": "wrongIdentityRejected",
+     "line": 62,
+     "assertions": []
+    },
+    {
+     "name": "inconsistentPhaseRejected",
+     "line": 69,
+     "assertions": []
+    },
+    {
+     "name": "oversizedRecordRejected",
+     "line": 76,
+     "assertions": []
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/CopyProgressTest.kt",
+   "blob": "b3ccb8f0dcbb8ea35f42f7f3323d99a41548bb3f",
+   "methods": [
+    {
+     "name": "validSequence",
+     "line": 8,
+     "assertions": [
+      "assertEquals(CopyPhase.COMMITTED, state.phase)"
+     ]
+    },
+    {
+     "name": "unverifiedPublishDenied",
+     "line": 16,
+     "assertions": [
+      "assertNull(CopyProgress(CopyPhase.STAGING).advance(CopyEvent.BEGIN_PUBLISH))"
+     ]
+    },
+    {
+     "name": "prematureConfirmationDenied",
+     "line": 20,
+     "assertions": [
+      "assertNull(CopyProgress(CopyPhase.VERIFIED).advance(CopyEvent.CONFIRM))"
+     ]
+    },
+    {
+     "name": "cancellationBeforePublish",
+     "line": 24,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED, CopyProgress(CopyPhase.STAGING).advance(CopyEvent.CANCEL)?.phase)"
+     ]
+    },
+    {
+     "name": "cancellationDuringPublishIsUnresolved",
+     "line": 28,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, CopyProgress(CopyPhase.PUBLISHING).advance(CopyEvent.CANCEL)?.phase)"
+     ]
+    },
+    {
+     "name": "interruptedPublishIsUnresolved",
+     "line": 32,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, CopyProgress(CopyPhase.PUBLISHING).advance(CopyEvent.INTERRUPTED)?.phase)"
+     ]
+    },
+    {
+     "name": "failedPublishIsUnresolved",
+     "line": 36,
+     "assertions": [
+      "assertEquals(CopyPhase.UNRESOLVED, CopyProgress(CopyPhase.PUBLISHING).advance(CopyEvent.FAIL)?.phase)"
+     ]
+    },
+    {
+     "name": "terminalStatesCannotReplay",
+     "line": 40,
+     "assertions": [
+      "for (event in CopyEvent.entries) assertNull(CopyProgress(phase).advance(event))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavBasicCredentialTest.kt",
+   "blob": "538f56d89743e8ee02fee6dc5ad872b46756c1d4",
+   "methods": [
+    {
+     "name": "exactBasicEncodingAndOneShot",
+     "line": 21,
+     "assertions": [
+      "assertTrue(c.tryClaim())",
+      "assertEquals(\"Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==\",c.take(target))",
+      "assertTrue(c.wasConsumed())"
+     ]
+    },
+    {
+     "name": "originAndPathAndCollectionAreBound",
+     "line": 29,
+     "assertions": [
+      "assertTrue(c.tryClaim())",
+      "assertFalse(c.permits(URI(url)))"
+     ]
+    },
+    {
+     "name": "rejectsInvalidAndOverlongCredentials",
+     "line": 40,
+     "assertions": [
+      "assertNull(DavBasicCredential.create(endpoint,folder,u.toCharArray(),\"p\".toCharArray()))",
+      "assertNull(DavBasicCredential.create(endpoint,folder,\"u\".toCharArray(),v.toCharArray()))",
+      "assertNotNull(DavBasicCredential.create(endpoint,folder,\"a\".repeat(128).toCharArray(),\"p\".repeat(512).toCharArray())?.also { it.close() })"
+     ]
+    },
+    {
+     "name": "passwordMayContainColonAndInputCopiesAreIndependent",
+     "line": 47,
+     "assertions": [
+      "assertTrue(c.tryClaim())",
+      "assertEquals(\"Basic YTpiOmM=\",c.take(target))"
+     ]
+    },
+    {
+     "name": "closedCredentialNeverReopensAndDoesNotPrintSecret",
+     "line": 55,
+     "assertions": [
+      "assertEquals(\"DavBasicCredential(redacted)\",c.toString())",
+      "assertEquals(\"DavPropfindRequest(redacted)\",request.toString())",
+      "assertFalse(c.wasConsumed())"
+     ]
+    },
+    {
+     "name": "explicitAuthenticatedListingConsumesOnce",
+     "line": 64,
+     "assertions": [
+      "assertEquals(\"Basic dXNlcjpwYXNz\",req.takeBasicAuthorization())",
+      "assertTrue(client.listAuthenticated(endpoint,folder,c).complete)"
+     ]
+    },
+    {
+     "name": "anonymousAndIgnoredCredentialsAreNotConfused",
+     "line": 73,
+     "assertions": [
+      "assertTrue(DavFolderClient { req,_ ->",
+      "assertNull(req.takeBasicAuthorization()); reply(req)"
+     ]
+    },
+    {
+     "name": "mismatchAndCancellationCloseBeforeTransport",
+     "line": 82,
+     "assertions": []
+    },
+    {
+     "name": "challengeAndTransportFailureDoNotRetryOrExposeSecret",
+     "line": 91,
+     "assertions": [
+      "assertEquals(1,calls)",
+      "fail(\"Expected IOException\")",
+      "} catch (e: IOException) { assertEquals(\"WebDAV listing request failed\",e.message); assertNull(e.cause) }"
+     ]
+    },
+    {
+     "name": "unclaimedCredentialCannotExposeHeader",
+     "line": 106,
+     "assertions": [
+      "assertFalse(c.tryClaim())",
+      "assertFalse(c.wasConsumed())"
+     ]
+    },
+    {
+     "name": "competingListingCannotClaimOrInvalidateFirst",
+     "line": 112,
+     "assertions": [
+      "assertEquals(\"Basic dXNlcjpwYXNz\",req.takeBasicAuthorization())",
+      "assertTrue(first.listAuthenticated(endpoint,folder,c).complete)",
+      "assertFalse(c.tryClaim())"
+     ]
+    },
+    {
+     "name": "invalidFolderAndMutableFolderAreSafe",
+     "line": 123,
+     "assertions": [
+      "assertNull(DavBasicCredential.create(endpoint,listOf(\"..\"),\"u\".toCharArray(),\"p\".toCharArray()))",
+      "assertNull(DavBasicCredential.create(endpoint,List(33) { \"a\" },\"u\".toCharArray(),\"p\".toCharArray()))",
+      "assertTrue(c.permits(target))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavConnectionSpecTest.kt",
+   "blob": "49e59f59bb17e4d4292556ba6cc5ce39ff56e3a6",
+   "methods": [
+    {
+     "name": "originAndRawUnicodeRootAreCanonicalized",
+     "line": 11,
+     "assertions": [
+      "assertEquals(listOf(\"Türkçe dosya\",\"alt\"),spec.root)",
+      "assertEquals(\"https://nas.example/T%C3%BCrk%C3%A7e%20dosya/alt/\",spec.rootUri.toASCIIString())",
+      "assertEquals(DavAuthMode.BASIC,spec.authMode)"
+     ]
+    },
+    {
+     "name": "serverOriginCannotContainCredentialsPathOrToken",
+     "line": 19,
+     "assertions": [
+      "assertNull(DavConnectionSpec.create(value,\"/\",DavAuthMode.ANONYMOUS))"
+     ]
+    },
+    {
+     "name": "rawPathRejectsTraversalEmptySegmentsAndEncodedInput",
+     "line": 26,
+     "assertions": [
+      "assertNull(path,DavConnectionSpec.create(\"https://nas.example\",path,DavAuthMode.BASIC))"
+     ]
+    },
+    {
+     "name": "rootAndExplicitPortAndDepthBoundary",
+     "line": 33,
+     "assertions": [
+      "assertTrue(spec.root.isEmpty())",
+      "assertEquals(\"https://127.0.0.1:8443/\",spec.rootUri.toASCIIString())",
+      "assertNotNull(DavConnectionSpec.create(\"https://nas.example\",\"/\"+List(32){\"a\"}.joinToString(\"/\"),DavAuthMode.BASIC))"
+     ]
+    },
+    {
+     "name": "rootSnapshotCannotBeMutatedAndSessionDoesNotConnectOnCreation",
+     "line": 40,
+     "assertions": [
+      "fail(\"Mutable root\")",
+      "assertFalse(s.busy)",
+      "assertNull(s.current)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavFileImporterTest.kt",
+   "blob": "bedd3bbd79e223526a38a982266bd308a64edf65",
+   "methods": [
+    {
+     "name": "copiesRealPrivateBytesAndClosesBeforeVerified",
+     "line": 55,
+     "assertions": [
+      "reply.onClose = { assertEquals(CopyPhase.STAGING,phase(stager)); assertTrue(reply.bodyClosed) }",
+      "assertEquals(target,req.uri)",
+      "assertEquals(\"GET\",req.method)"
+     ]
+    },
+    {
+     "name": "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+     "line": 78,
+     "assertions": [
+      "assertNull(phase(stager))"
+     ]
+    },
+    {
+     "name": "directoryUnknownOversizeAndNoncanonicalSourceRejected",
+     "line": 89,
+     "assertions": [
+      "assertNull(phase(stager))"
+     ]
+    },
+    {
+     "name": "mismatchedResponseNeverOpensBodyAndCloses",
+     "line": 100,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED,phase(stager))",
+      "assertEquals(0,reply.opens)",
+      "assertEquals(1,reply.closes)"
+     ]
+    },
+    {
+     "name": "shortAndOverlongBodiesFailWithoutPublication",
+     "line": 113,
+     "assertions": [
+      "assertEquals(CopyPhase.FAILED,phase(stager))",
+      "assertTrue(Files.size(root.resolve(\"$id.stage\")) <= 3)",
+      "assertFalse(Files.exists(root.resolve(\"$id.published\")))"
+     ]
+    },
+    {
+     "name": "unknownResponseLengthAndPartialListingCanImportKnownRow",
+     "line": 127,
+     "assertions": [
+      "assertEquals(3L,receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.VERIFIED,phase(stager))"
+     ]
+    },
+    {
+     "name": "closeFailurePreventsVerificationAndRedactsError",
+     "line": 135,
+     "assertions": [
+      "fail(\"Expected IOException\")",
+      "} catch (e: IOException) { assertEquals(\"WebDAV file import rejected\",e.message); assertNull(e.cause) }",
+      "assertEquals(CopyPhase.FAILED,phase(stager))"
+     ]
+    },
+    {
+     "name": "cancellationBeforeAndDuringReadDoesNotVerify",
+     "line": 146,
+     "assertions": [
+      "assertNull(phase(stager))",
+      "assertEquals(CopyPhase.CANCELLED,phase(stager))",
+      "assertEquals(1,reply.closes)"
+     ]
+    },
+    {
+     "name": "authenticatedReadAndNoReplay",
+     "line": 166,
+     "assertions": [
+      "assertEquals(\"Basic dXNlcjpwYXNz\",req.takeBasicAuthorization())",
+      "assertEquals(3L,importer.stageAuthenticated(endpoint,parent,snapshot,entry,id,c).evidence.bytes)",
+      "assertFalse(c.tryClaim())"
+     ]
+    },
+    {
+     "name": "collectionCredentialAndIgnoredCredentialCannotAuthorizeFile",
+     "line": 178,
+     "assertions": [
+      "assertNull(phase(stager))",
+      "assertEquals(CopyPhase.FAILED,phase(stager))",
+      "assertEquals(0,reply.opens)"
+     ]
+    },
+    {
+     "name": "quotaAndDuplicateOperationNeverOpenSecondConnection",
+     "line": 193,
+     "assertions": [
+      "assertNull(phase(small))",
+      "assertEquals(1,calls)",
+      "assertEquals(CopyPhase.VERIFIED,phase(stager))"
+     ]
+    },
+    {
+     "name": "cancellationDuringClosePreventsVerified",
+     "line": 207,
+     "assertions": [
+      "assertEquals(CopyPhase.CANCELLED,phase(stager))",
+      "assertTrue(reply.bodyClosed)",
+      "assertEquals(1,reply.closes)"
+     ]
+    },
+    {
+     "name": "cancellationWithCloseFailureDoesNotLeakTransportDetails",
+     "line": 218,
+     "assertions": [
+      "fail(\"Expected cancellation\")",
+      "assertTrue(e.suppressed.isEmpty())",
+      "assertNull(e.cause)"
+     ]
+    },
+    {
+     "name": "zeroByteObservedFileIsValid",
+     "line": 240,
+     "assertions": [
+      "assertEquals(0L,receipt.evidence.bytes)",
+      "assertEquals(CopyPhase.VERIFIED,phase(stager))"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavFolderClientTest.kt",
+   "blob": "92bbee527682da5df88b1548be1856b52da3a83e",
+   "methods": [
+    {
+     "name": "exactRequestAndListing",
+     "line": 17,
+     "assertions": [
+      "assertEquals(\"https://nas.example:8443/root/\",req.uri.toASCIIString())",
+      "assertEquals(\"PROPFIND\",req.method)",
+      "assertEquals(\"1\",req.depth)"
+     ]
+    },
+    {
+     "name": "noNetworkCallForInvalidPathOrCancelledRequest",
+     "line": 38,
+     "assertions": []
+    },
+    {
+     "name": "rejectsDifferentOriginOrResourceEvenWithValidXml",
+     "line": 44,
+     "assertions": []
+    },
+    {
+     "name": "exact207OnlyAndNoAutomaticRetry",
+     "line": 50,
+     "assertions": [
+      "assertEquals(1,calls)"
+     ]
+    },
+    {
+     "name": "onlyExplicitUtf8XmlTypesAccepted",
+     "line": 57,
+     "assertions": [
+      "assertEquals(1,DavFolderClient { req,_ -> response(req).copy(contentType=type) }.list(endpoint,listOf(\"root\")).entries.size)"
+     ]
+    },
+    {
+     "name": "rejectsEmptyOversizedOrMalformedBodies",
+     "line": 66,
+     "assertions": []
+    },
+    {
+     "name": "transportCancellationDiscardsResult",
+     "line": 71,
+     "assertions": [
+      "fail(\"Expected cancellation\")"
+     ]
+    },
+    {
+     "name": "callerPathMutationDoesNotChangeRequestScope",
+     "line": 78,
+     "assertions": [
+      "assertEquals(\"a\",report.entries.single().name)"
+     ]
+    },
+    {
+     "name": "transportErrorIsRedacted",
+     "line": 86,
+     "assertions": [
+      "fail(\"Expected IOException\")",
+      "assertEquals(\"WebDAV listing request failed\",e.message)",
+      "assertNull(e.cause)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/DavNavigationTest.kt",
+   "blob": "21bf529d31ef2265d322926c299b58f20c91b162",
+   "methods": [
+    {
+     "name": "fixedRootAndObservedChildNavigation",
+     "line": 20,
+     "assertions": [
+      "assertEquals(listOf(\"share\",\"folder\"),ticket.path)",
+      "assertEquals(0,n.depth)",
+      "assertTrue(n.loading)"
+     ]
+    },
+    {
+     "name": "staleViewAndCopiedEntryCannotNavigate",
+     "line": 39,
+     "assertions": [
+      "assertNull(n.enter(old,child))",
+      "assertNull(n.enter(current,child.copy()))",
+      "assertNotNull(n.enter(current,child))"
+     ]
+    },
+    {
+     "name": "supersededAndDuplicateResultsIgnored",
+     "line": 49,
+     "assertions": [
+      "assertFalse(n.accept(result(old)))",
+      "assertFalse(n.fail(old))",
+      "assertTrue(n.loading)"
+     ]
+    },
+    {
+     "name": "failedChildRetainsConfirmedParentButInvalidatesSelection",
+     "line": 62,
+     "assertions": [
+      "assertTrue(n.fail(load))",
+      "assertEquals(0,n.depth)",
+      "assertNull(n.current)"
+     ]
+    },
+    {
+     "name": "differentSessionCannotPublishEvenAtSameOriginAndPath",
+     "line": 75,
+     "assertions": [
+      "assertFalse(a.accept(result(tb)))",
+      "assertFalse(a.fail(tb))",
+      "assertTrue(a.accept(result(ta)))"
+     ]
+    },
+    {
+     "name": "rootAndPublishedListsDefensivelyCopied",
+     "line": 86,
+     "assertions": [
+      "assertEquals(listOf(\"share\"),load.path)",
+      "assertTrue(n.accept(DavNavigation.Loaded(load,DavListing(rows,0))))",
+      "assertEquals(1,n.current?.listing?.entries?.size)"
+     ]
+    },
+    {
+     "name": "invalidListingsFailClosed",
+     "line": 106,
+     "assertions": [
+      "assertFalse(n.accept(DavNavigation.Loaded(load,bad)))",
+      "assertNull(n.current)",
+      "assertFalse(n.loading)"
+     ]
+    },
+    {
+     "name": "partialListAllowsOnlyObservedKnownBoundedFile",
+     "line": 124,
+     "assertions": [
+      "assertTrue(n.accept(result(load,good,unknown,tooLarge,folder,failed=2)))",
+      "assertFalse(v.listing.complete)",
+      "assertTrue(n.canRead(v,good))"
+     ]
+    },
+    {
+     "name": "invalidRootsAndDepthBoundaryRejected",
+     "line": 144,
+     "assertions": [
+      "assertNull(DavNavigation.start(ep,listOf(\"..\")))",
+      "assertNull(DavNavigation.start(ep,List(33) {\"a\"}))",
+      "assertTrue(n.accept(result(ticket)))"
+     ]
+    },
+    {
+     "name": "closedSessionRejectsAllFutureResults",
+     "line": 154,
+     "assertions": [
+      "assertFalse(n.accept(result(load)))",
+      "assertFalse(n.fail(load))",
+      "assertNull(n.refresh())"
+     ]
+    },
+    {
+     "name": "workerUsesExactTicketPathAndReturnsBoundResult",
+     "line": 166,
+     "assertions": [
+      "assertEquals(\"https://nas.example:8443/share/\",req.uri.toASCIIString())",
+      "assertTrue(n.accept(loaded))",
+      "assertTrue(requireNotNull(n.current).listing.complete)"
+     ]
+    },
+    {
+     "name": "breadcrumbCannotEscapeRootOrJumpForward",
+     "line": 178,
+     "assertions": [
+      "assertTrue(n.accept(result(t,b)))",
+      "assertTrue(n.accept(result(u)))",
+      "assertEquals(2,n.depth)"
+     ]
+    }
+   ]
+  }
+ ]
+}
