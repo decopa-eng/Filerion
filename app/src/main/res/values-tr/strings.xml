@@ -39,6 +39,14 @@
     <string name="split_import_title">Parça manifestini incele</string>
     <string name="split_import_notice">Manifest %1$d parça, toplam %2$d bayt ve tam parça başına %3$d bayt bildiriyor. Yalnızca biçim denetlendi; parçalar açılmadı veya doğrulanmadı. Kaynak kanıtı ya da birleştirme yetkisi değildir. Dosya oluşturulmadı veya değiştirilmedi.</string>
     <string name="split_import_unavailable">Geçersiz, değişmiş, okunamayan veya fazla büyük parça manifesti (en fazla 8 KiB).</string>
+    <string name="split_verify_action">Seçili parçayı karşılaştır</string>
+    <string name="split_verify_file">Bir dosyayı açıkça seçin</string>
+    <string name="split_verify_notice">Bu klasörden bir parça numarası ve dosya seçin. Yalnızca seçilen dosya, görüntülenen önceki manifest bilgisine göre okunur; adlardan parça eşleştirilmez. Birleştirme veya dosya değişikliği yapılmaz.</string>
+    <string name="split_verify_no_candidates">Tam klasör listesinde belirsiz olmayan aday yok.</string>
+    <string name="split_verify_selection">Bir parça ve boyutu uyumlu farklı bir dosya seçin.</string>
+    <string name="split_verify_unavailable">Parça karşılaştırılamadı: kapsam değişti, dosya okunamadı, boyut yanlış veya okuma eksik.</string>
+    <string name="split_verify_match">Parça %1$d: %2$s dosyasının okunan baytları bildirilen uzunluk ve SHA-256 ile eşleşiyor. Kaynak, sabit sürüm veya tüm dosya bütünlüğü kanıtı değildir.</string>
+    <string name="split_verify_mismatch">Parça %1$d: %2$s dosyası bildirilen SHA-256 ile eşleşmiyor. Dosya değiştirilmedi.</string>
     <string name="split_manifest_title">Bölme planı (salt okunur)</string>
     <string name="split_manifest_notice">1 MiB parçalar ve SHA-256 ile %1$d planlanan parça, %2$d bayt gözlendi. Henüz parça oluşturulmadı. Bu bir gözlemdir; doğrulanmış bölme veya sabit kaynak sürümü değildir. Toplu bölme ve birleştirme etkin değildir.</string>
     <string name="split_part_label">Parça %1$d — %2$d bayt</string>

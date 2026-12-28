@@ -1659,7 +1659,10 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT }
+    private enum class PreviewMode { TEXT, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK }
+
+    private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
+                                         val manifest: SplitMerge.Manifest, val index: Int)
 
     private sealed interface PreviewContent {
         data class Text(val value: TextPreview) : PreviewContent
@@ -1667,6 +1670,7 @@ class MainActivity : Activity() {
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class ImportedManifest(val value: SplitMerge.Manifest) : PreviewContent
+        data class ImportedPartResult(val matches: Boolean, val index: Int) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1677,7 +1681,7 @@ class MainActivity : Activity() {
     }
 
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
-                        mode: PreviewMode = PreviewMode.TEXT) {
+                        mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null) {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
@@ -1685,6 +1689,11 @@ class MainActivity : Activity() {
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
             PreviewMode.SPLIT_IMPORT -> SplitManifestImport.eligible(entry,snapshot)
+            PreviewMode.SPLIT_PART_CHECK -> partCheck?.let { check ->
+                check.manifest.parts.getOrNull(check.index)?.let {
+                    SplitManifestImport.partEligible(check.manifestEntry,entry,snapshot,it)
+                }
+            } == true
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
@@ -1710,6 +1719,7 @@ class MainActivity : Activity() {
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
             PreviewMode.SPLIT_IMPORT -> R.string.split_import_unavailable
+            PreviewMode.SPLIT_PART_CHECK -> R.string.split_verify_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
@@ -1727,6 +1737,12 @@ class MainActivity : Activity() {
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.SPLIT_PART_CHECK -> {
+                            val check = requireNotNull(partCheck)
+                            PreviewContent.ImportedPartResult(SafSplitManifestReader(applicationContext)
+                                .verifyImportedPart(selected,selectedTrail.currentId,check.manifestEntry,
+                                    entry,snapshot,cancellation,check.manifest,check.index),check.index)
+                        }
                         PreviewMode.SPLIT_IMPORT -> PreviewContent.ImportedManifest(SafSplitManifestReader(applicationContext)
                             .readImported(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SPLIT_MANIFEST -> PreviewContent.SplitManifest(SafSplitManifestReader(applicationContext)
@@ -1797,7 +1813,8 @@ class MainActivity : Activity() {
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
-                        is PreviewContent.ImportedManifest -> showImportedManifest(preview.value)
+                        is PreviewContent.ImportedManifest -> showImportedManifest(preview.value,entry,snapshot)
+                        is PreviewContent.ImportedPartResult -> showImportedPartResult(preview.matches,preview.index,entry)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2055,15 +2072,58 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showImportedManifest(manifest: SplitMerge.Manifest) {
+    private fun showImportedManifest(manifest: SplitMerge.Manifest, manifestEntry: DirectoryEntry,
+                                     snapshot: DirectoryResult.Entries) {
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !SplitManifestImport.eligible(manifestEntry,snapshot)) return
+        val selectedTrail = trail
         propertiesDialog?.dismiss()
+        val parts = manifest.parts
+        // Show bounded labels; do not let visually identical choices identify different objects.
+        fun label(entry: DirectoryEntry): String {
+            val raw = DisplayLabel.safe(entry.displayName)
+            val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
+            return if (raw.length > 240) raw.take(cut) + "…" else raw
+        }
+        val filePrompt = getString(R.string.split_verify_file)
+        val labelled = snapshot.entries.map { it to label(it) }
+        val labelCounts = labelled.groupingBy { it.second }.eachCount()
+        val lengths = parts.map { it.bytes }.toSet()
+        val candidates = if (!snapshot.complete) emptyList() else labelled.filter { (entry, name) ->
+            entry.documentId != manifestEntry.documentId && FileChecksum.eligible(entry,snapshot) &&
+                (entry.sizeBytes == null || entry.sizeBytes in lengths) &&
+                name.isNotBlank() && name != filePrompt && labelCounts[name] == 1
+        }
+        fun chooser(labels: List<String>, description: Int) = Spinner(this).apply {
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,labels).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            contentDescription = getString(description)
+            isSaveEnabled = false
+        }
+        val partPicker = chooser(listOf(getString(R.string.split_part_choose)) +
+            parts.map { getString(R.string.split_part_label,it.index+1,it.bytes) },R.string.split_part_choose)
+        val filePicker = chooser(listOf(filePrompt) +
+            candidates.map { it.second },R.string.split_verify_file)
+        val compare = Button(this).apply {
+            text = getString(R.string.split_verify_action)
+            isEnabled = candidates.isNotEmpty()
+        }
+        val status = TextView(this).apply {
+            isSaveEnabled = false
+            text = getString(if (candidates.isEmpty()) R.string.split_verify_no_candidates else R.string.split_verify_notice)
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.split_import_notice,manifest.parts.size,manifest.bytes,manifest.partBytes)
+                text = getString(R.string.split_import_notice,parts.size,manifest.bytes,manifest.partBytes)
                 isSaveEnabled = false
             })
+            addView(status)
+            addView(partPicker)
+            addView(filePicker)
+            addView(compare)
             addView(TextView(this@MainActivity).apply {
                 text = SplitMerge.encode(manifest)
                 typeface = Typeface.MONOSPACE
@@ -2073,6 +2133,31 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.split_import_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        compare.setOnClickListener {
+            if (!dialog.isShowing || propertiesDialog !== dialog || trail !== selectedTrail ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            val part = parts.getOrNull(partPicker.selectedItemPosition-1)
+            val candidate = candidates.getOrNull(filePicker.selectedItemPosition-1)?.first
+            if (part == null || candidate == null ||
+                !SplitManifestImport.partEligible(manifestEntry,candidate,snapshot,part)) {
+                status.text = getString(R.string.split_verify_selection)
+                return@setOnClickListener
+            }
+            dialog.dismiss()
+            preview(candidate,snapshot,PreviewMode.SPLIT_PART_CHECK,
+                ImportedPartCheck(manifestEntry,manifest,part.index))
+        }
+        dialog.show()
+    }
+
+    private fun showImportedPartResult(matches: Boolean, index: Int, entry: DirectoryEntry) {
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.split_verify_action)
+            .setMessage(getString(if (matches) R.string.split_verify_match else R.string.split_verify_mismatch,
+                index+1,DisplayLabel.safe(entry.displayName)))
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }

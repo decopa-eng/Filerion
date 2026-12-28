@@ -13,6 +13,33 @@ internal object SplitManifestImport {
             entry.displayName.endsWith(".parts",ignoreCase=true) &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX.toLong())
 
+    /** Compare only an explicitly selected distinct row with one reviewed part claim.
+     * Names never resolve objects. No whole-file or manifest authenticity claim. */
+    fun partEligible(manifestEntry: DirectoryEntry, entry: DirectoryEntry,
+                     listing: DirectoryResult.Entries, part: SplitMerge.Part): Boolean =
+        listing.complete && eligible(manifestEntry,listing) &&
+            entry.documentId != manifestEntry.documentId && FileChecksum.eligible(entry,listing) &&
+            part.index in 0 until SplitMerge.MAX_PARTS && part.bytes in 0L..SplitMerge.MAX_BYTES &&
+            (entry.sizeBytes == null || entry.sizeBytes == part.bytes)
+
+    fun verifyPartObserved(manifestEntry: DirectoryEntry, entry: DirectoryEntry,
+                           listing: DirectoryResult.Entries, observedSize: Long?,
+                           manifest: SplitMerge.Manifest, index: Int, open: () -> InputStream,
+                           cancelled: () -> Boolean = { false }): Boolean {
+        // Validate even a caller-constructed manifest before opening a stream.
+        SplitMerge.encode(manifest)
+        val part = manifest.parts.getOrNull(index) ?: throw IOException("Invalid part index")
+        if (!partEligible(manifestEntry,entry,listing,part) ||
+            (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
+            (observedSize != null && observedSize != part.bytes))
+            throw IOException("Unsupported part observation")
+        val buffer = ByteArray(64 * 1024)
+        try {
+            val evidence = StagedCopy.hashExact(open,part.bytes,buffer,cancelled)
+            return evidence.sha256 == part.sha256
+        } finally { buffer.fill(0) }
+    }
+
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries,
                      observedSize: Long?, open: () -> InputStream,
                      cancelled: () -> Boolean = { false }): SplitMerge.Manifest {
