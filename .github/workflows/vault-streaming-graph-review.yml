@@ -6,15 +6,15 @@ on:
     paths:
       - 'scripts/probe_vault_streaming_graph.py'
       - 'docs/quality/probes/ConnectGraphProbe.gradle.kts'
-      - '.github/workflows/vault-streaming-graph-review.yml'
+      - 'docs/quality/VAULT-TINK-PASSIVE-52221290903.json'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: smb-graph-license-${{ github.ref }}
-  cancel-in-progress: true
+  group: vault-streaming-graph-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -39,8 +39,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Complete SMB license observations using unchanged verified graph
-        run: python3 -B scripts/probe_vault_streaming_graph.py --resume-observed-graph
+      - name: Resolve Tink Android graph and notice evidence
+        run: python3 -B scripts/probe_vault_streaming_graph.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --
