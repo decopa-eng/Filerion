@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-29",
+  "ci_date_utc": "2026-12-28",
+  "commit": "64742c0101694713eeab196711b0800abc111429",
+  "run_id": 52408343297,
+  "job_id": 162113863602,
+  "conclusion": "success",
+  "planning_run": 52408343363,
+  "planning_status": "completed",
+  "planning_conclusion": "success",
+  "records": [
+    {
+      "commit": "64742c0101694713eeab196711b0800abc111429",
+      "run_id": "52408343297",
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/annotations/13.0/",
+      "historical_run": 52287893680,
+      "jar_bytes": 17536,
+      "jar_sha256_verified": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "pom": {
+        "bytes": 4930,
+        "sha256": "965aeb2bedff369819bdde1bf7a0b3b89b8247dd69c88b86375d76163bb8c397",
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "declared_licenses": [
+          {
+            "name": "The Apache Software License, Version 2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "status": "observed"
+      },
+      "binary_presence": {
+        "classes": 32,
+        "jetbrains_annotations_classes": 7,
+        "intellij_annotations_classes": 25
+      },
+      "sources": {
+        "bytes": 17566,
+        "sha256": "42a5e144b8e81d50d6913d1007b695e62e614705268d8cf9f13dbdc478c2c68e",
+        "selected_source_files": 16,
+        "selected_uncompressed_bytes": 32246,
+        "apache_header_leads": 16,
+        "copyright_header_leads": 16,
+        "other_notice_leads": 0,
+        "pinned_source_blob_comparisons": {},
+        "source_license_audit_complete": false
+      },
+      "publisher_trust_verified": false,
+      "source_binary_equivalence_verified": false,
+      "license_clearance": false,
+      "release": "not_run"
+    },
+    {
+      "commit": "64742c0101694713eeab196711b0800abc111429",
+      "run_id": "52408343297",
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "origin": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.4.20/",
+      "historical_run": 52287893680,
+      "jar_bytes": 1853314,
+      "jar_sha256_verified": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+      "pom": {
+        "bytes": 2301,
+        "sha256": "bd69b382dba8e2b7ae3846375eb2f1389017eb908987277051ae4e3acec8c938",
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "declared_licenses": [
+          {
+            "name": "Apache-2.0",
+            "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+          }
+        ],
+        "status": "observed"
+      },
+      "binary_presence": {
+        "classes": 995,
+        "collections_classes": 153,
+        "time_classes": 54,
+        "math_jvm_facade": true,
+        "unsigned_facade": true
+      },
+      "sources": {
+        "bytes": 767009,
+        "sha256": "9a2ce1266925b3cb0ff361392b91c3e288d3e78ca0961bb39e33e27aa6d1749a",
+        "selected_source_files": 70,
+        "selected_uncompressed_bytes": 569352,
+        "apache_header_leads": 70,
+        "copyright_header_leads": 70,
+        "other_notice_leads": 4,
+        "pinned_source_blob_comparisons": {
+          "MathJVM.kt": [
+            {
+              "entry": "jvmMain/kotlin/util/MathJVM.kt",
+              "git_blob_sha1": "a9cfe97940cc4ad24c2db5e887faccd09c32df9f",
+              "matches_pinned_upstream_blob": true
+            }
+          ],
+          "UnsignedJVM.kt": [
+            {
+              "entry": "jvmMain/kotlin/util/UnsignedJVM.kt",
+              "git_blob_sha1": "585d420f572daa232ce2814a0f5526398c9e4402",
+              "matches_pinned_upstream_blob": true
+            }
+          ]
+        },
+        "source_license_audit_complete": false
+      },
+      "publisher_trust_verified": false,
+      "source_binary_equivalence_verified": false,
+      "license_clearance": false,
+      "release": "not_run"
+    }
+  ],
+  "scope": {
+    "coordinates": 2,
+    "build": "not_run",
+    "artifact_execution": "not_run",
+    "artifacts_retained": false,
+    "release": "not_run"
+  },
+  "artifacts_retained": false,
+  "assessment": "Direct Maven Central exact-coordinate POM and source archive fingerprints observed; both historical binary JAR digests match. Two Kotlin source entries match pinned upstream Git blobs. Package/facade presence is not compiler provenance or proof of APK inclusion. Header counts are leads, not exhaustive source review. Publisher trust and license clearance remain false."
+}

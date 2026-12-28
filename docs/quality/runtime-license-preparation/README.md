@@ -36,3 +36,7 @@ See [version-specific evidence](../RUNTIME-LICENSE-EVIDENCE-2026-12-29.md) and [
 ## Exact artifact follow-up
 
 A narrowly scoped [runtime source evidence probe](../../../scripts/probe_runtime_license_sources.py) observes the two exact Central JAR/POM/source triples after historical binary digest verification. The direct POM and source retrieval is pending actual CI; no license clearance or source-to-binary equivalence is inferred.
+
+## 2026-12-29 — direct Central artifact evidence
+
+[Exact passive CI evidence](../RUNTIME-LICENSE-SOURCES-52408343297.json) resolves the previous direct POM/source retrieval blocker. Both downloaded JARs match historical fingerprints and both POMs declare Apache 2.0. Source archive fingerprints are recorded. The Kotlin MathJVM.kt and UnsignedJVM.kt entries match their exact upstream source blobs; collections/time classes and both facades occur in the observed JAR. Annotations has 16 selected Java sources with Apache and copyright header leads. These observations strengthen the draft source attribution, but do not establish full source audit, independent publisher verification, build equivalence, or exact APK inclusion. The additional Kotlin source-level license leads remain applicable review items despite the POM declaration. No distribution or app license decision. No Android build repeated.

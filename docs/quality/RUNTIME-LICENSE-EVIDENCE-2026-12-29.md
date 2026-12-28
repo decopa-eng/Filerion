@@ -30,3 +30,7 @@ No application or build harness changed in this pass. Reuse exact successful CI;
 ## 2026-12-29 follow-up — source-level license preparation
 
 The immutable Kotlin release license inventory adds common/JVM stdlib GWT, Guava, ThreeTenBP and Boost attribution leads. See [prepared license texts and limitations](runtime-license-preparation/README.md). Artifact-level Apache-2.0 declarations must not be interpreted as exhaustive per-file terms. Direct original POM access remains blocked. Prior evidence-only planning run 52405833420 succeeded; no application changes or repeat Android run.
+
+## 2026-12-29 — direct Central artifact evidence
+
+[Exact passive CI evidence](RUNTIME-LICENSE-SOURCES-52408343297.json) resolves the previous direct POM/source retrieval blocker. Both downloaded JARs match historical fingerprints and both POMs declare Apache 2.0. Source archive fingerprints are recorded. The Kotlin MathJVM.kt and UnsignedJVM.kt entries match their exact upstream source blobs; collections/time classes and both facades occur in the observed JAR. Annotations has 16 selected Java sources with Apache and copyright header leads. These observations strengthen the draft source attribution, but do not establish full source audit, independent publisher verification, build equivalence, or exact APK inclusion. The additional Kotlin source-level license leads remain applicable review items despite the POM declaration. No distribution or app license decision. No Android build repeated.
