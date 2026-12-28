@@ -1096,6 +1096,23 @@
       "host_run": 52302361374,
       "host_evidence": "docs/quality/BATCH-RENAME-BUILD-52302361374.json",
       "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "key": "checksum_exact",
+      "name": "FileChecksumTest",
+      "blob_sha": "d82eb73200e5b924161e0a4526d14ed2ac8fa0af",
+      "methods": [
+        "exactObservedBytesAndStrictExpectedDigestComparison",
+        "staleUnknownFolderAndOversizeNeverOpenSource",
+        "changedLengthAndLateCancellationDoNotReturnEvidence"
+      ],
+      "covered": "Observed SHA-256 reference digest and strict expected hexadecimal comparison; stale, unknown-length, unsupported and oversized requests rejected before read; short/long/cancelled reads produce no evidence.",
+      "gap": "Exact historical known-size implementation only. Unknown-size and input overflow UI revision pending separate CI. No SHA-512, manifest parsing, stable provider version, provenance or Android grant lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FileChecksumTest.kt",
+      "app_source": "6f02a181e7a4c8ae6ab193a43b0975b3734449f9",
+      "host_run": 52304485397,
+      "host_evidence": "docs/quality/CHECKSUM-BUILD-52304485397.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52304485397.json"
     }
   ],
   "rows": [
@@ -1986,12 +2003,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicates",
+        "checksum_exact"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
-      "host_method_refs": []
+      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
+      "host_method_refs": [
+        {
+          "group": "checksum_exact",
+          "methods": [
+            "exactObservedBytesAndStrictExpectedDigestComparison",
+            "staleUnknownFolderAndOversizeNeverOpenSource",
+            "changedLengthAndLateCancellationDoNotReturnEvidence"
+          ],
+          "registry_steps": [
+            "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-038",
@@ -4538,11 +4571,14 @@
         "duplicates",
         "dav_stage",
         "cloud_read",
-        "stage_evidence_exact"
+        "stage_evidence_exact",
+        "checksum_exact"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
       "host_method_refs": [
         {
           "group": "stage_evidence_exact",
@@ -4550,6 +4586,18 @@
             "atomicEvidenceSurvivesReopen",
             "equalLengthCorruptionAndLengthChangesRejected",
             "historicalEvidenceCannotAuthorizeUncertainPublication"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "checksum_exact",
+          "methods": [
+            "exactObservedBytesAndStrictExpectedDigestComparison",
+            "staleUnknownFolderAndOversizeNeverOpenSource",
+            "changedLengthAndLateCancellationDoNotReturnEvidence"
           ],
           "registry_steps": [
             "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
@@ -8184,11 +8232,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicates",
+        "checksum_exact"
       ],
-      "device_scenarios": [],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
+      "host_method_refs": [
+        {
+          "group": "checksum_exact",
+          "methods": [
+            "exactObservedBytesAndStrictExpectedDigestComparison",
+            "changedLengthAndLateCancellationDoNotReturnEvidence"
+          ],
+          "registry_steps": [
+            "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-337",
@@ -10759,6 +10823,24 @@
       "method_links": 84,
       "rows_with_method_subsets": 85,
       "method_index": "docs/quality/JUNIT-METHODS-52302361374.json"
+    },
+    {
+      "commit": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "previous_counts": {
+        "direct_partial_host": 205,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 158,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_exact"
+      ],
+      "note": "715 exact method outcomes observed; checksum assertion subsets linked to three existing partial IDs. Unknown-size and overflow correction pending 717 CI.",
+      "method_index": "docs/quality/JUNIT-METHODS-52304485397.json",
+      "rows_with_method_subsets": 87
     }
   ]
 }

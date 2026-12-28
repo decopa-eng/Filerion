@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest verified application build (2026-12-28):** 6f02a18 passed 715/715, 85 reports, 715 unique method outcomes retained, signed zero-permission standard APK 4280100 bytes. [Build](docs/quality/CHECKSUM-BUILD-52304485397.json), [method index](docs/quality/JUNIT-METHODS-52304485397.json). Current 5e64f6c checksum refinement 717-test CI 52305373732 pending; planning 52305373606 passed. 87 rows with method subsets; no device/release/product promotion.
+
 **Latest application change (2026-12-28):** checksum supports unknown reported size via existing bounded EOF hash (same 32 MiB cap), known-size exact path unchanged. Oversized input invalidates any prior comparison rather than retaining a valid digest. Two targeted regression methods authored; 717 expected. Prior 715 CI 52304485397 pending at observation; 712/712 last verified. No device/release promotion.
 
 **Latest copy/recovery evidence review (2026-12-28):** 26 registry rows audited against observed 712-source methods, 85 rows now have explicit method subsets. Current checksum source 6f02a18 Foundation 52304485397 pending, planning 52304485300 passed. No new app changes or repeat Android run; all 455 product statuses unchanged.
@@ -810,3 +812,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. Planning 52304921612 on 2895f19 passed. Review of checksum UI identified oversized rejected paste retaining previous valid digest; replace overflow with invalid marker (max 65 chars) and clear displayed comparison via existing text watcher. Extend TST-037/159 bounded SHA-256 observation to unknown reported length using existing hashBounded through EOF, reject >32 MiB, distinguish unknown metadata in UI, retain known-length check and exact scoped reader. Two targeted tests authored, expected 717. Prior 715 Foundation 52304485397 in progress at observation. No manifest, source provenance, stable version, new permission or mutation authority. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Foundation 52304485397/job161759259809 success on 6f02a181e7a4c8ae6ab193a43b0975b3734449f9: 715/715, 85 reports, 29 method chunks, zero failures/errors/skips; both candidates build/lint/signatures verified, standard zero permissions, no retained APK. Three checksum IDs linked to actual methods, handoff refreshed. Current 5e64f6c Foundation 52305373732 in_progress at observation; no additional Android run. WP-11 in progress, WP-12 pending.
