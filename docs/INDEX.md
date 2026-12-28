@@ -636,3 +636,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Standard runtime dependency review](../scripts/probe_standard_runtime_graph.py)
 - [Standard runtime graph and OSV evidence](quality/STANDARD-RUNTIME-52276982708.json)
 - [Standard build dependency graph diagnostic](../scripts/probe_standard_build_graph.py)
+- [Build dependency graph diagnostic failure and correction](quality/STANDARD-BUILD-52280820640-FAILURE.json)

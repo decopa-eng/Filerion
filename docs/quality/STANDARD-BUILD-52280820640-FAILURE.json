@@ -1,0 +1,15 @@
+{
+  "run_id": 52280820640,
+  "job_id": 161680451355,
+  "commit": "367adbd2dcefb8ba41d380729d831f2bd3446c98",
+  "conclusion": "failure",
+  "stage": ":app:standardBuildGraphProbe",
+  "observed_error": "Unexpected component",
+  "cause_assessment": "Likely synthetic Gradle buildscript resolution root not covered by module/project identifier classifier; original error did not identify its class or scope, so exact root cause awaits corrected run.",
+  "advisory": "not_run",
+  "apk": "not_built",
+  "unit_tests": "not_run",
+  "planning_run": 52280820638,
+  "planning_conclusion": "success",
+  "corrective_action": "Identify actual resolution root by rootComponent.id equality; reject unsupported non-root IDs and duplicate normalized nodes; preserve complete edges; improve scoped diagnostics; rerun only corrected diagnostic."
+}

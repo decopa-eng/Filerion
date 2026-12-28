@@ -63,10 +63,14 @@ def main():
         verify_sha(dist,p["gradle_bin_sha256_expected"])
         subprocess.run(["unzip","-q",str(dist),"-d",str(work)],check=True,timeout=60)
         cmd=[str(work/"gradle-9.5.1/bin/gradle"),"--no-daemon","--no-configuration-cache",
-             "--console=plain","--project-dir",str(proj),":app:standardBuildGraphProbe"]
+             "--console=plain","--stacktrace","--project-dir",str(proj),":app:standardBuildGraphProbe"]
         proc=subprocess.run(cmd,env=env,stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=300)
         if proc.returncode:
-            print(proc.stdout[-12000:],proc.stderr[-12000:],flush=True)
+            # Preserve completed scope markers even if a later scope fails.
+            for line in proc.stdout.splitlines():
+                if line.startswith("STANDARD_BUILD_GRAPH "):
+                    print(line,flush=True)
+            print(proc.stdout[-4000:],proc.stderr[-16000:],flush=True)
             raise ValueError("Resolution failed")
         lines=[x for x in proc.stdout.splitlines() if x.startswith("STANDARD_BUILD_GRAPH ")]
         if len(lines)!=3:
@@ -80,12 +84,12 @@ def main():
             scope=graph["scope"]
             nodes=graph["nodes"]
             if (len(nodes)!=len(set(nodes)) or not 2<=len(nodes)<=600 or
-                nodes.count("project::app")!=1 or len(graph["edges"])>4000 or
-                any(n!="project::app" and not re.fullmatch(r"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+",n) for n in nodes) or
+                nodes.count("root")!=1 or len(graph["edges"])>4000 or
+                any(n!="root" and not re.fullmatch(r"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+",n) for n in nodes) or
                 any(e["from"] not in nodes or e["to"] not in nodes for e in graph["edges"])):
                 raise ValueError("Invalid graph: "+scope)
             for n in nodes:
-                if n!="project::app":
+                if n!="root":
                     coords.setdefault(n,[]).append(scope)
             print("STANDARD_BUILD_SCOPE "+json.dumps(graph),flush=True)
         selected={g["scope"]:set(g["nodes"]) for g in graphs}
@@ -103,6 +107,8 @@ def main():
         queries=[{"package":{"name":k.rsplit(":",1)[0],"ecosystem":"Maven"},
                   "version":k.rsplit(":",1)[1]} for k in keys]
         observed=collect(queries)
+        if set(observed)!=set(range(len(keys))):
+            raise ValueError("Incomplete advisory coverage")
         hits=[{"coordinate":k,"scopes":coords[k],"advisories":observed[i]}
               for i,k in enumerate(keys) if observed[i]]
         if license_fingerprint(sdk)!=before:
