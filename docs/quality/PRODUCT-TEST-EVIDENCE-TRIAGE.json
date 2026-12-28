@@ -2565,6 +2565,22 @@
       "host_run": 52379789907,
       "host_evidence": "docs/quality/SUBTITLE-UTF8-BUILD-52379789907.json",
       "method_index": "docs/quality/JUNIT-METHODS-52379789907.json"
+    },
+    {
+      "key": "subtitle_legacy_boundary_exact",
+      "name": "SubtitlePreviewTest",
+      "blob_sha": "aa4d941add688b9ef19902b1b0ae458214cd513b",
+      "methods": [
+        "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+        "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+      ],
+      "covered": "Prior UTF-8 assertions plus explicit Windows-1254 Turkish roundtrip, wrong UTF-8 selection, BOM conflict, invalid control/length, clipped legacy cue, whitespace-only separator and conservative trailing CR boundary.",
+      "gap": "Actual Android charset implementation/provider/UI, media track selection and synchronization, physical acceptance not qualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SubtitlePreviewTest.kt",
+      "app_source": "a7061afd4f43a8e0a4e0afa66b02c6317dfadc92",
+      "host_run": 52381773636,
+      "host_evidence": "docs/quality/SUBTITLE-LEGACY-BUILD-52381773636.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52381773636.json"
     }
   ],
   "rows": [
@@ -13863,11 +13879,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "subtitle_utf8_preview_exact"
+        "subtitle_utf8_preview_exact",
+        "subtitle_legacy_boundary_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact UTF-8 evidence; obtain changed-source Windows-1254/boundary CI, actual Android UI and media track/encoding/sync acceptance.",
+      "next_action": "Reuse exact UTF-8 and legacy/boundary evidence; obtain changed-source nested-separator/properties CI, actual Android UI/charset behavior and media track/sync acceptance.",
       "host_method_refs": [
         {
           "group": "subtitle_utf8_preview_exact",
@@ -13880,6 +13897,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, legacy encoding, track selection, media synchronization and physical acceptance not qualified."
+        },
+        {
+          "group": "subtitle_legacy_boundary_exact",
+          "methods": [
+            "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+            "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+          ],
+          "registry_steps": [
+            "Select tracks and subtitle; test encoding and timing; inspect render and network."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android charset implementation/provider/UI, media track selection and synchronization, physical acceptance not qualified."
         }
       ]
     },
@@ -17124,6 +17153,25 @@
       ],
       "note": "772/772 exact UTF-8 SRT preview linked to TST-378 partial host only; explicit legacy and boundary candidate integrated.",
       "method_index": "docs/quality/JUNIT-METHODS-52379789907.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "a7061afd4f43a8e0a4e0afa66b02c6317dfadc92",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "subtitle_legacy_boundary_exact"
+      ],
+      "note": "772/772 exact explicit legacy encoding/boundary extended methods linked to TST-378 partial only; nested-separator/properties candidate integrated.",
+      "method_index": "docs/quality/JUNIT-METHODS-52381773636.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }

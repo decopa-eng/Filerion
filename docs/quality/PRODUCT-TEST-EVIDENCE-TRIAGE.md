@@ -266,3 +266,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [770/770 selection/progress](SPLIT-MERGE-SELECTION-PROGRESS-BUILD-52376408694.json) and [method index](JUNIT-METHODS-52376408694.json) verified; TST-339 partial host only, 220 method-subset rows, 147 unmatched, all 455 product statuses not_run. Tool-input evidence harness requires changed-harness CI; no release promotion.
 
 2026-12-28: [772/772 UTF-8 SRT](SUBTITLE-UTF8-BUILD-52379789907.json) and [method index](JUNIT-METHODS-52379789907.json) verified; TST-378 partial host only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Windows-1254/boundary changed-source CI required.
+
+2026-12-28: [772/772 explicit legacy SRT](SUBTITLE-LEGACY-BUILD-52381773636.json) and [method index](JUNIT-METHODS-52381773636.json) verified; TST-378 partial host only, 216 direct partial host, 221 method-subset rows, 146 unmatched, all 455 product statuses not_run. Nested-separator/properties changed-source CI required.

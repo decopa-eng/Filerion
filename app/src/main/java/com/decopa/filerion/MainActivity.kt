@@ -552,7 +552,6 @@ class MainActivity : Activity() {
         fun runAction(action: () -> Unit) = consumeScopedDialog(dialog,tab,snapshot,action)
         val builder = AlertDialog.Builder(this)
             .setTitle(R.string.properties)
-            .setMessage(description)
             .setPositiveButton(android.R.string.ok, null)
         val neutralMode = when {
             PlainTextPreview.eligible(entry,snapshot) -> PreviewMode.TEXT
@@ -568,60 +567,67 @@ class MainActivity : Activity() {
         }
         val canOpenExternal = ExternalViewPolicy.eligible(entry,snapshot)
         if (canOpenExternal) builder.setNegativeButton(R.string.open_external,null)
-        if (ExportPolicy.eligible(entry, snapshot) || TextDraftPolicy.eligible(entry, snapshot) ||
-            BinaryPreview.eligible(entry,snapshot) || FileChecksum.eligible(entry,snapshot)) {
-            builder.setView(LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                if (FileChecksum.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.checksum_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
-                })
-                if (SplitManifestImport.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.split_import_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_IMPORT) } }
-                })
-                if (SplitManifestPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.split_manifest_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_MANIFEST) } }
-                })
-                if (SubtitlePreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.subtitle_preview_utf8)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE) } }
-                })
-                if (SubtitlePreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.subtitle_preview_windows1254)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE_WINDOWS1254) } }
-                })
-                if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.git_head_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_HEAD) } }
-                })
-                if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.apk_layout_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.APK) } }
-                })
-                if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.sqlite_header_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SQLITE) } }
-                })
-                if (BinaryPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.hex_preview_title)
-                    setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.HEX) } }
-                })
-                if (TextDraftPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.draft_open)
-                    setOnClickListener { runAction { preview(entry, snapshot, mode = PreviewMode.DRAFT) } }
-                })
-                if (ExportPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.export_copy)
-                    setOnClickListener { runAction { confirmCopy(entry,snapshot) } }
-                })
-                if (ExportPolicy.eligible(entry, snapshot) && peerTransferAvailable()) addView(Button(this@MainActivity).apply {
-                    text = getString(R.string.peer_send_local)
-                    setOnClickListener { runAction { confirmCopy(entry,snapshot,peerTransfer=true) } }
-                })
+        // Keep metadata and all actions on one scrolling surface.
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = description
+                isSaveEnabled = false
+            })
+            val canChecksum = FileChecksum.eligible(entry,snapshot)
+            val canExport = ExportPolicy.eligible(entry,snapshot)
+            val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
+            if (canChecksum) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.checksum_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
+            })
+            if (SplitManifestImport.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.split_import_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_IMPORT) } }
+            })
+            if (SplitManifestPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.split_manifest_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_MANIFEST) } }
+            })
+            if (canSubtitle) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.subtitle_preview_utf8)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE) } }
+            })
+            if (canSubtitle) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.subtitle_preview_windows1254)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE_WINDOWS1254) } }
+            })
+            if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.git_head_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_HEAD) } }
+            })
+            if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.apk_layout_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.APK) } }
+            })
+            if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.sqlite_header_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SQLITE) } }
+            })
+            if (BinaryPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.hex_preview_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.HEX) } }
+            })
+            if (TextDraftPolicy.eligible(entry, snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.draft_open)
+                setOnClickListener { runAction { preview(entry, snapshot, mode = PreviewMode.DRAFT) } }
+            })
+            if (canExport) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.export_copy)
+                setOnClickListener { runAction { confirmCopy(entry,snapshot) } }
+            })
+            if (canExport && peerTransferAvailable()) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.peer_send_local)
+                setOnClickListener { runAction { confirmCopy(entry,snapshot,peerTransfer=true) } }
             })
         }
+        builder.setView(ScrollView(this).apply { addView(content) })
         dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
