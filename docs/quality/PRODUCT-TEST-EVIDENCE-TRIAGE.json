@@ -2627,6 +2627,53 @@
       "host_run": 52386976422,
       "host_evidence": "docs/quality/ADAPTIVE-PREVIEW-BUFFERS-BUILD-52386976422.json",
       "method_index": "docs/quality/JUNIT-METHODS-52386976422.json"
+    },
+    {
+      "key": "adaptive_draft_scratch_exact",
+      "name": "TextDraftPolicyTest",
+      "blob_sha": "6b703fd3a4dfe597d58ae60dc748cb4c1247b460",
+      "methods": [
+        "unknownSizeRequiresActualCompleteRead",
+        "draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel"
+      ],
+      "covered": "Known draft size plus EOF sentinel; known short buffer cleared on success, wrong size, invalid text, late cancel and close failure; unknown size original bound.",
+      "gap": "Actual editor, provider, publication, device resource measurement unqualified.",
+      "path": "app/src/test/java/com/decopa/filerion/core/TextDraftPolicyTest.kt",
+      "app_source": "2a28e94e8553d2d089256839c0c880c87d95ae5b",
+      "host_run": 52389410357,
+      "host_evidence": "docs/quality/ADAPTIVE-DRAFT-HASH-BUFFERS-BUILD-52389410357.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52389410357.json"
+    },
+    {
+      "key": "adaptive_checksum_scratch_exact",
+      "name": "FileChecksumTest",
+      "blob_sha": "442a99efec0f9767fca8cd57722f15000a6a400d",
+      "methods": [
+        "exactObservedBytesAndStrictExpectedDigestComparison",
+        "changedLengthAndLateCancellationDoNotReturnEvidence"
+      ],
+      "covered": "Single exact SHA-256 of small known size, short scratch and wiping, early EOF/excess rejection, empty one-byte EOF probe.",
+      "gap": "Actual provider stream, UI and process resource measurement unqualified; not stable identity or provenance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FileChecksumTest.kt",
+      "app_source": "2a28e94e8553d2d089256839c0c880c87d95ae5b",
+      "host_run": 52389410357,
+      "host_evidence": "docs/quality/ADAPTIVE-DRAFT-HASH-BUFFERS-BUILD-52389410357.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52389410357.json"
+    },
+    {
+      "key": "adaptive_part_scratch_exact",
+      "name": "SplitMergeTest",
+      "blob_sha": "357d97da7e3a21fb96a5178efbcecaca75d63089",
+      "methods": [
+        "importedPartComparisonChecksExplicitRowLengthDigestAndClosure"
+      ],
+      "covered": "Selected exact part hash with short scratch and wiping on successful match and excess rejection; canonical manifest admission retained.",
+      "gap": "Actual selected file provider, picker, merge and resource measurement unqualified; not whole-file verification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SplitMergeTest.kt",
+      "app_source": "2a28e94e8553d2d089256839c0c880c87d95ae5b",
+      "host_run": 52389410357,
+      "host_evidence": "docs/quality/ADAPTIVE-DRAFT-HASH-BUFFERS-BUILD-52389410357.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52389410357.json"
     }
   ],
   "rows": [
@@ -3904,7 +3951,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checksum_refinement_exact",
-        "duplicate_denial_exact"
+        "duplicate_denial_exact",
+        "adaptive_checksum_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -3935,6 +3983,18 @@
             "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_checksum_scratch_exact",
+          "methods": [
+            "exactObservedBytesAndStrictExpectedDigestComparison",
+            "changedLengthAndLateCancellationDoNotReturnEvidence"
+          ],
+          "registry_steps": [
+            "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider stream, UI and process resource measurement unqualified; not stable identity or provenance."
         }
       ]
     },
@@ -4769,7 +4829,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "plain_text_optimized_exact",
-        "draft_optimized_exact"
+        "draft_optimized_exact",
+        "adaptive_draft_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4803,6 +4864,18 @@
             "Strict text decoding, BOM/EOL; explicit malformed conversion."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_draft_scratch_exact",
+          "methods": [
+            "unknownSizeRequiresActualCompleteRead",
+            "draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel"
+          ],
+          "registry_steps": [
+            "Strict text decoding, BOM/EOL; explicit malformed conversion."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual editor, provider, publication, device resource measurement unqualified."
         }
       ]
     },
@@ -12638,7 +12711,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checksum_refinement_exact",
-        "duplicate_denial_exact"
+        "duplicate_denial_exact",
+        "adaptive_checksum_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -12669,6 +12743,18 @@
             "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "adaptive_checksum_scratch_exact",
+          "methods": [
+            "exactObservedBytesAndStrictExpectedDigestComparison",
+            "changedLengthAndLateCancellationDoNotReturnEvidence"
+          ],
+          "registry_steps": [
+            "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider stream, UI and process resource measurement unqualified; not stable identity or provenance."
         }
       ]
     },
@@ -12761,7 +12847,8 @@
         "split_merge_source_binding_exact",
         "split_merge_picker_request_identity_exact",
         "split_import_index_exact",
-        "split_merge_progress_exact"
+        "split_merge_progress_exact",
+        "adaptive_part_scratch_exact"
       ],
       "device_scenarios": [
         "D3",
@@ -12894,6 +12981,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/picker, UI progress timing, physical low space and durability remain unqualified."
+        },
+        {
+          "group": "adaptive_part_scratch_exact",
+          "methods": [
+            "importedPartComparisonChecksExplicitRowLengthDigestAndClosure"
+          ],
+          "registry_steps": [
+            "Split and merge valid fixture; substitute parts; cancel and restart; inject target conflict and compare output digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual selected file provider, picker, merge and resource measurement unqualified; not whole-file verification."
         }
       ]
     },
@@ -14244,7 +14342,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "draft_literal_replace",
-        "bounded_edit_exact"
+        "bounded_edit_exact",
+        "adaptive_draft_scratch_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -14276,6 +14375,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Pure bounded edit admission; actual dialog/IME and remaining scenario steps unqualified."
+        },
+        {
+          "group": "adaptive_draft_scratch_exact",
+          "methods": [
+            "unknownSizeRequiresActualCompleteRead",
+            "draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel"
+          ],
+          "registry_steps": [
+            "Search and preview replacement; change buffer; run unsupported formatter and cancel."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual editor, provider, publication, device resource measurement unqualified."
         }
       ]
     },
@@ -17359,6 +17470,27 @@
       ],
       "note": "772/772 exact adaptive image/text scratch length and cleanup linked to narrow existing host subsets; draft/hash candidate integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52386976422.json",
+      "rows_with_method_subsets": 221,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2a28e94e8553d2d089256839c0c880c87d95ae5b",
+      "previous_counts": {
+        "direct_partial_host": 216,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 146,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "adaptive_draft_scratch_exact",
+        "adaptive_checksum_scratch_exact",
+        "adaptive_part_scratch_exact"
+      ],
+      "note": "Exact 772/772 draft/hash adaptive scratch assertions linked to existing partial host rows; duplicate scan candidate integrated; no product promotion or process RAM measurement.",
+      "method_index": "docs/quality/JUNIT-METHODS-52389410357.json",
       "rows_with_method_subsets": 221,
       "remaining_provisional_links": 0
     }

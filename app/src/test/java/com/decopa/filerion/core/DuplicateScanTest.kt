@@ -28,12 +28,18 @@ class DuplicateScanTest {
         assertEquals(DuplicateLogicalSummary(2,6L,3L),p.logicalSummary())
         // Different sizes and different hashes remain separate groups. Count
         // only successfully matched rows, including zero-byte matches.
+        var shared: ByteArray? = null
         val mixed = DuplicateScan.scan(listing(row("a",1),row("b",1),row("c",1),
             row("d",2),row("e",2),row("f",2),row("g",2),
-            row("empty1",0),row("empty2",0))) { e, buffer ->
+            row("empty1",0),row("empty2",0),
+            *Array(4) { row("oversize$it",DuplicateScan.MAX_FILE_BYTES) })) { e, buffer ->
+            if (shared == null) shared = buffer else assertSame(shared,buffer)
+            assertEquals(3,buffer.size)
             val value = if (e.documentId == "c" || e.documentId == "f" || e.documentId == "g") 2 else 1
             hash(ByteArray(requireNotNull(e.sizeBytes).toInt()) { value.toByte() },e,buffer)
         }
+        assertEquals(4,mixed.budgetSkipped)
+        assertTrue(requireNotNull(shared).all { it == 0.toByte() })
         assertEquals(4,mixed.groups.size)
         assertEquals(DuplicateLogicalSummary(8,10L,5L),mixed.logicalSummary())
     }
@@ -84,7 +90,8 @@ class DuplicateScanTest {
         val rows = listOf(row("large1",DuplicateScan.MAX_FILE_BYTES),row("large2",DuplicateScan.MAX_FILE_BYTES),
             row("small1",1),row("small2",1))
         val calls = ArrayList<String>()
-        val p = DuplicateScan.scan(DirectoryResult.Entries(rows,true)) { e,_ ->
+        val p = DuplicateScan.scan(DirectoryResult.Entries(rows,true)) { e,buffer ->
+            assertEquals(64 * 1024,buffer.size)
             calls.add(e.documentId); throw IOException("failed")
         }
         assertEquals(listOf("small1","small2","large1","large2"),calls)
@@ -119,6 +126,7 @@ class DuplicateScanTest {
             fail("Denied scope must not return earlier matches")
         } catch (_: SecurityException) { }
         assertEquals(listOf("a","b","c"),calls)
+        assertEquals(3,requireNotNull(captured).size)
         assertTrue(requireNotNull(captured).all { it == 0.toByte() })
     }
 
@@ -161,6 +169,7 @@ class DuplicateScanTest {
         var first: ByteArray? = null
         val p = DuplicateScan.scan(DirectoryResult.Entries(rows,true)) { e, buffer ->
             if(first == null) first = buffer else assertSame(first,buffer)
+            assertEquals(1,buffer.size)
             hash(byteArrayOf(),e,buffer)
         }
         assertEquals(512,p.hashed)

@@ -51,30 +51,44 @@ internal object DuplicateScan {
             !it.isDirectory && it.mimeType?.let(ExportPolicy::validMime) == true &&
                 it.sizeBytes != null && it.sizeBytes <= MAX_FILE_BYTES
         }
-        val buffer = ByteArray(64 * 1024)
+        // Admission depends only on declared lengths and the fixed budget:
+        // failed reads still cost the full reservation. Plan once before
+        // allocating a single scratch buffer for the admitted groups.
+        var reserved = 0L
+        var unique = 0
+        var skipped = 0
+        var capacity = 0
+        val admitted = ArrayList<Pair<Long,List<DirectoryEntry>>>()
+        // Small groups first: deterministic and useful with a limited read budget.
+        for ((size, candidates) in eligible.groupBy { requireNotNull(it.sizeBytes) }.toSortedMap()) {
+            check()
+            if (candidates.size < 2) {
+                unique += candidates.size
+                continue
+            }
+            val cost = (size + 1) * candidates.size
+            if (cost > MAX_READ_BYTES - reserved) {
+                skipped += candidates.size
+                continue
+            }
+            reserved += cost
+            capacity = maxOf(capacity,minOf(64 * 1024L,size+1).toInt())
+            admitted.add(size to candidates)
+        }
+        check()
+        if (admitted.isEmpty())
+            return DuplicateReport(emptyList(),rows.size,rows.size-eligible.size,
+                unique,skipped,0,0,0L,listing.complete)
+        val buffer = ByteArray(capacity)
         try {
-            var reserved = 0L
-            var unique = 0
-            var skipped = 0
             var failed = 0
             var hashed = 0
             val matches = ArrayList<DuplicateGroup>()
-            // Small groups first: deterministic and useful with a limited read budget.
-            for ((size, candidates) in eligible.groupBy { requireNotNull(it.sizeBytes) }.toSortedMap()) {
+            for ((size, candidates) in admitted) {
                 check()
-                if (candidates.size < 2) {
-                    unique += candidates.size
-                    continue
-                }
-                val cost = (size + 1) * candidates.size
-                if (cost > MAX_READ_BYTES - reserved) {
-                    skipped += candidates.size
-                    continue
-                }
                 val hashes = LinkedHashMap<String, MutableList<DirectoryEntry>>()
                 for (entry in candidates) {
                     check()
-                    reserved += size + 1
                     val evidence = try {
                         read(entry, buffer)
                     } catch (e: InterruptedIOException) {
