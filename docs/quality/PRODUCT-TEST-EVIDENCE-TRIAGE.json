@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 194,
+    "direct_partial_host": 192,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 168,
+    "unmatched_direct_evidence": 170,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1737,6 +1737,190 @@
       "host_run": 52310179229,
       "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
       "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "peer_grant_exact",
+      "name": "PeerReadGrantTest",
+      "blob_sha": "e4d8eafca1071ff754331968045fb9ea964fb426",
+      "methods": [
+        "tokenIsIssuedOnceAndRedeemedOnce",
+        "exactSessionSnapshotAndPeerAreRequired",
+        "userStopRevokesAlreadyRedeemedLease",
+        "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+      ],
+      "covered": "One-shot token redemption, exact session/stage/digest/peer binding, active lease stopped or closed; sequential replay rejected.",
+      "gap": "No concurrent redemption, real network switch, provider identity verification or restart journal.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PeerReadGrantTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "dav_tls_exact",
+      "name": "PlatformDavTransportTest",
+      "blob_sha": "a7e33ede3a1d6597072bcea0df123880bd2fa446",
+      "methods": [
+        "redirectIsRejectedAndNeverFollowedWithCredentials",
+        "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+        "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent",
+        "truncatedBodyAndMalformedChunkNeverReachVerified"
+      ],
+      "covered": "Loopback HTTPS redirect rejected, untrusted and wrong-host TLS rejected before application request, truncated/malformed body not verified.",
+      "gap": "No SMB/SFTP/FTPS, real endpoint or actual Android trust store acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlatformDavTransportTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "dav_stage_exact",
+      "name": "DavFileImporterTest",
+      "blob_sha": "bedd3bbd79e223526a38a982266bd308a64edf65",
+      "methods": [
+        "copiesRealPrivateBytesAndClosesBeforeVerified",
+        "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+        "shortAndOverlongBodiesFailWithoutPublication",
+        "cancellationBeforeAndDuringReadDoesNotVerify"
+      ],
+      "covered": "Exact bounded observed DAV row stages private bytes and closes before verification; wrong scope, length and cancellation denied.",
+      "gap": "No external publication, version guarantee, remote resume or journal replay.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DavFileImporterTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "peer_receive_exact",
+      "name": "PeerReceiveConsentTest",
+      "blob_sha": "2fddf1dfb790dbcb69293d5308685fd6748fa203",
+      "methods": [
+        "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+        "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+        "revocationAfterBodyPreventsVerifiedAndReplay",
+        "digestMismatchAndSourceFailureConsumeApproval"
+      ],
+      "covered": "One-shot consent binds manifest/session/channel, private staged digest, late revocation and mismatch fail.",
+      "gap": "No target publication, transport variants, network switching or concurrency proof.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PeerReceiveConsentTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "vault_inspect_exact",
+      "name": "VaultBackupInspectionTest",
+      "blob_sha": "e1b0ac9ac70e71aba62950a08a470605681a85e2",
+      "methods": [
+        "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+        "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+      ],
+      "covered": "Read-only authenticated backup inspection and exact bounded readback, wrong code/tamper/truncation/close/cancel denied and recovery code wiped.",
+      "gap": "No restoration by this method, freshness anchor, backup chain, deletion or Android Keystore.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultBackupInspectionTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "cloud_auth_exact",
+      "name": "CloudAuthorizationTest",
+      "blob_sha": "5683d78e671f27b36ce3af75cd5329f656137fad",
+      "methods": [
+        "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+        "malformedCrossScopeAndMixupCallbacksAreTerminal"
+      ],
+      "covered": "Synthetic S256 PKCE one-shot handoff, code/verifier wipe, malformed callback/scope/issuer mixup terminal.",
+      "gap": "No provider token exchange, refresh, real account lifecycle, log audit or cache.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudAuthorizationTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "cloud_read_exact",
+      "name": "CloudReadContractTest",
+      "blob_sha": "e4b90ab35ba0ecc55e243e9c31308e7ebab5b893",
+      "methods": [
+        "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+        "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority"
+      ],
+      "covered": "Independent original-byte receipt must bind exact representation, version and account; provider hashes and incomplete/duplicate scope cannot certify content.",
+      "gap": "No actual provider byte read, pinning, offline cache or authorization lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudReadContractTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "cloud_checkpoint_exact",
+      "name": "CloudCheckpointPreviewTest",
+      "blob_sha": "b8b6cae09cef912e398033f773534d83784bcc94",
+      "methods": [
+        "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+        "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+      ],
+      "covered": "Reopened local checkpoint retains removed/unknown rows, blocks stale/incomplete/scope-mismatched preview.",
+      "gap": "No uploads, applied mutation, remote endpoint transaction or deletion.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CloudCheckpointPreviewTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "sync_store_exact",
+      "name": "SyncCheckpointStoreTest",
+      "blob_sha": "e763378c73ffcbf7606296b99de96e591e735ef9",
+      "methods": [
+        "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+        "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+      ],
+      "covered": "Local cursor and rows reopen together; stale/replayed/scope-invalid updates denied; reset retains unknown identities.",
+      "gap": "No database transaction fault injection, actual provider commit or applied sync.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SyncCheckpointStoreTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "sync_preview_exact",
+      "name": "SyncPreviewTest",
+      "blob_sha": "6a7ae7836155e731a46dcdcae033c9c5064d664b",
+      "methods": [
+        "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+        "scopeCompletenessAndObservationGenerationAreMandatory"
+      ],
+      "covered": "Three-way review never selects clock winner or infers deletion; scope, coverage, generation and mapping checked.",
+      "gap": "No conditional mutation, retention enforcement, deletion cap, executor or actual stale apply.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SyncPreviewTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "key": "automation_preview_exact",
+      "name": "AutomationPreviewTest",
+      "blob_sha": "666a835fc4260265056092ac8cad4f70305d308c",
+      "methods": [
+        "onlyKnownMatchingFilesAppearInReadOnlyReview",
+        "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview"
+      ],
+      "covered": "Known matching rows only, immutable bounded review, incomplete/duplicate/over-budget denied; invalid rule arguments rejected.",
+      "gap": "No imported executable rules, grant admission, scheduling or activation.",
+      "path": "app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt",
+      "app_source": "062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb",
+      "host_run": 52310179229,
+      "host_evidence": "docs/quality/DRAFT-OPTIMIZATION-BUILD-52310179229.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
     }
   ],
   "rows": [
@@ -2382,18 +2566,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "dav_session"
+        "dav_session",
+        "dav_tls_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "dav_session",
           "methods": [
             "basicSessionCannotSilentlyDowngradeToAnonymous"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "redirectIsRejectedAndNeverFollowedWithCredentials",
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Verify SMB2/3, SFTP and HTTPS WebDAV peers and negotiated security; no silent downgrade."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2409,19 +2605,41 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "dav_stage",
-        "dav_navigation"
+        "dav_navigation",
+        "dav_tls_exact",
+        "dav_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "dav_navigation",
           "methods": [
             "partialListAllowsOnlyObservedKnownBoundedFile"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "truncatedBodyAndMalformedChunkNeverReachVerified"
+          ],
+          "registry_steps": [
+            "Bound remote listing/transfer, reconcile partial response/version; FTPS conditional."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+            "shortAndOverlongBodiesFailWithoutPublication",
+            "cancellationBeforeAndDuringReadDoesNotVerify"
+          ],
+          "registry_steps": [
+            "Bound remote listing/transfer, reconcile partial response/version; FTPS conditional."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2479,12 +2697,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_auth",
-        "cloud_read"
+        "cloud_auth_exact",
+        "cloud_read_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Provider-scoped OAuth/identity and explicit export representation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "cloud_read_exact",
+          "methods": [
+            "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+            "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority"
+          ],
+          "registry_steps": [
+            "Provider-scoped OAuth/identity and explicit export representation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-026",
@@ -2498,12 +2740,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_store"
+        "cloud_checkpoint_exact",
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Confirmed upload range and atomic cursor/local changes; incomplete scan blocks deletion."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Confirmed upload range and atomic cursor/local changes; incomplete scan blocks deletion."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-027",
@@ -2517,13 +2783,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive",
-        "peer_tls"
+        "peer_tls",
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
@@ -2531,6 +2797,29 @@
             "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
             "publicPairingCardRoundTripsWithoutGrantingTrust"
           ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Verify peer with short-lived scoped pairing; reject replay/expiry."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Verify peer with short-lived scoped pairing; reject replay/expiry."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2546,19 +2835,40 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive",
-        "peer_tls"
+        "peer_tls",
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
           "methods": [
             "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
           ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Stop session on user request/network change; no out-of-scope access."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "revocationAfterBodyPreventsVerifiedAndReplay"
+          ],
+          "registry_steps": [
+            "Stop session on user request/network change; no out-of-scope access."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2660,13 +2970,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect",
         "vault_recovery_files",
-        "vault_wrap"
+        "vault_wrap",
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "vault_recovery_files",
@@ -2681,6 +2991,17 @@
             "authenticatedRewrapAndRecovery",
             "rejectWrongAuthorityMalformedAndTamperedEnvelope"
           ]
+        },
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Reviewed AEAD and independent portable recovery; wrong key/tamper no plaintext publication."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -2894,11 +3215,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_auth"
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Scoped protected credentials; no tokens/keys/session URLs in logs or exports."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-042",
@@ -2912,14 +3246,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "cloud_auth",
         "peer_tls",
-        "dav_session"
+        "dav_session",
+        "dav_tls_exact",
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
@@ -2933,6 +3267,28 @@
           "methods": [
             "staleViewAndClosedSessionCannotStartOrDeliver"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "redirectIsRejectedAndNeverFollowedWithCredentials",
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Verified TLS/SSH/OAuth lifecycle; account change/revoke invalidates session."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Verified TLS/SSH/OAuth lifecycle; account change/revoke invalidates session."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -3795,12 +4151,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect",
-        "vault_snapshot"
+        "vault_snapshot",
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "vault_snapshot",
@@ -3808,6 +4164,17 @@
             "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
             "failedAndInterruptedStagesNeverPublishOrReplace"
           ]
+        },
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Versioned consistent backup manifest, incomplete explicit, previous verified retained."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -3853,13 +4220,48 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_store",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_store_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Scoped version conflict handling and atomic cursor/local state."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Scoped version conflict handling and atomic cursor/local state."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Scoped version conflict handling and atomic cursor/local state."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-074",
@@ -3873,12 +4275,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Deletion off by default; complete fresh scan, retention, consent, conditional mutation and caps."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Deletion off by default; complete fresh scan, retention, consent, conditional mutation and caps."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-075",
@@ -3892,11 +4318,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "automation_preview"
+        "automation_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "automation_preview_exact",
+          "methods": [
+            "onlyKnownMatchingFilesAppearInReadOnlyReview",
+            "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview"
+          ],
+          "registry_steps": [
+            "Versioned declarative rules, preview and scoped quotas/grants."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-076",
@@ -4645,11 +5084,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "sync_store"
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Versioned DB transaction and scope-consistent cursor/index."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-098",
@@ -5030,14 +5482,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect",
         "vault_recovery_files",
         "vault_wrap",
-        "vault_device_keys"
+        "vault_device_keys",
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "vault_recovery_files",
@@ -5059,6 +5511,17 @@
             "lookupNeverProvisionsOrReplaces",
             "separateRecoverySlotDoesNotDestroyOldKey"
           ]
+        },
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Reviewed AEAD, key lifecycle and independent verified recovery before irreversible removal."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -5153,12 +5616,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Complete scoped scan, fresh plan, conditional mutation, retention and explicit consent with deletion guard."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Complete scoped scan, fresh plan, conditional mutation, retention and explicit consent with deletion guard."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-122",
@@ -5598,11 +6085,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Portable authenticated backup and verified restore before irreversible removal; SRC-046."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-145",
@@ -5650,17 +6150,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_stage",
         "export_exact",
         "staged_copy_exact",
         "scoped_stage_exact",
-        "private_publication_exact"
+        "private_publication_exact",
+        "dav_stage_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only private-workspace/pure-policy assertions; remaining scenario and external provider authority unqualified.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "export_exact",
@@ -5701,6 +6201,18 @@
             "conflictAtActualLinkCannotReplaceExistingTarget",
             "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
             "publicationReadbackRejectsCorruptionAndMissingTarget"
+          ],
+          "registry_steps": [
+            "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "copiesRealPrivateBytesAndClosesBeforeVerified",
+            "shortAndOverlongBodiesFailWithoutPublication",
+            "cancellationBeforeAndDuringReadDoesNotVerify"
           ],
           "registry_steps": [
             "Stage, verify, commit with provider-supported semantics, revalidate unchanged source; preserve source if durability uncertain."
@@ -5788,12 +6300,34 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Revalidate source/target identities and conflict decisions before mutation; invalidate stale plans."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Revalidate source/target identities and conflict decisions before mutation; invalidate stale plans."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-150",
@@ -5834,13 +6368,13 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive",
-        "peer_tls"
+        "peer_tls",
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
@@ -5848,6 +6382,30 @@
             "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
             "publicPairingCardRoundTripsWithoutGrantingTrust"
           ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Explicit peer pairing and verification, scoped expiring tokens and default-deny session."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Explicit peer pairing and verification, scoped expiring tokens and default-deny session."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -6097,11 +6655,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_auth"
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "External authorization agent, PKCE, scoped tokens, account isolation and revocation; exact provider flows to be verified."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-159",
@@ -6115,17 +6686,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_stage",
-        "cloud_read",
         "stage_evidence_exact",
         "checksum_refinement_exact",
-        "duplicate_denial_exact"
+        "duplicate_denial_exact",
+        "dav_stage_exact",
+        "cloud_read_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "stage_evidence_exact",
@@ -6164,6 +6735,28 @@
             "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "copiesRealPrivateBytesAndClosesBeforeVerified",
+            "shortAndOverlongBodiesFailWithoutPublication"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "cloud_read_exact",
+          "methods": [
+            "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+            "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -6179,11 +6772,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "sync_store"
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Use supported conditional mutation; reconcile ambiguous outcomes; persist cursor atomically with applied changes."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-161",
@@ -6197,18 +6803,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "peer_tls"
+        "peer_tls",
+        "dav_tls_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
           "methods": [
             "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "redirectIsRejectedAndNeverFollowedWithCredentials",
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Protocol-specific host verification and downgrade rules; reject invalid identity; no global trust-all."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -7660,18 +8278,30 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "dav_session"
+        "dav_session",
+        "dav_tls_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "dav_session",
           "methods": [
             "basicSessionCannotSilentlyDowngradeToAnonymous"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "redirectIsRejectedAndNeverFollowedWithCredentials",
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Require verified host identity and policy-compliant dialect, signing and encryption where needed; FTPS control/data protection; refuse silent guest/plaintext fallback."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -7703,12 +8333,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "dav_stage"
+        "dav_tls_exact",
+        "dav_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "truncatedBodyAndMalformedChunkNeverReachVerified"
+          ],
+          "registry_steps": [
+            "Parse bounded protocol response to completion, classify individual outcomes and reconcile exact version before retry; no delete source from status code alone."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "copiesRealPrivateBytesAndClosesBeforeVerified",
+            "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+            "shortAndOverlongBodiesFailWithoutPublication",
+            "cancellationBeforeAndDuringReadDoesNotVerify"
+          ],
+          "registry_steps": [
+            "Parse bounded protocol response to completion, classify individual outcomes and reconcile exact version before retry; no delete source from status code alone."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-217",
@@ -7738,12 +8393,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_store"
+        "cloud_checkpoint_exact",
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Atomically persist per-scope applied local index and expected cursor; reject stale page, mark reset as incomplete until reconciled; do not interpret absence as deletion."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Atomically persist per-scope applied local index and expected cursor; reject stale page, mark reset as incomplete until reconciled; do not interpret absence as deletion."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-219",
@@ -7757,11 +8436,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_read"
+        "cloud_read_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_read_exact",
+          "methods": [
+            "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+            "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority"
+          ],
+          "registry_steps": [
+            "Typed representation and integrity, least privilege, bounded retries and provider-specific quota/cost/consent; unsupported export or unavailable checksum must be explicit."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-220",
@@ -7775,12 +8467,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect",
-        "vault_wrap"
+        "vault_wrap",
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "vault_wrap",
@@ -7788,6 +8480,17 @@
             "authenticatedRewrapAndRecovery",
             "rejectWrongAuthorityMalformedAndTamperedEnvelope"
           ]
+        },
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Bind stable vault/object/version context and authenticated manifest; distinguish freshness from authenticity, define trusted state anchor and explicit rollback uncertainty on offline restore; do not promise rollback immunity."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -7803,11 +8506,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect"
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Use maintained reviewed streaming primitive with checked limits; distinguish authentication errors from EOF, stage full export and validate completion before publishing; no custom crypto implementation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-222",
@@ -8082,12 +8798,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Require complete authorized enumeration, fresh plan, exact scope and conditional mutation, verified recovery and explicit opt-in; absolute and fractional caps with manual review above threshold; no silent propagation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Require complete authorized enumeration, fresh plan, exact scope and conditional mutation, verified recovery and explicit opt-in; absolute and fractional caps with manual review above threshold; no silent propagation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-234",
@@ -8399,16 +9139,16 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_stage",
         "stage_evidence_exact",
         "staged_copy_exact",
-        "transfer_observation_exact"
+        "transfer_observation_exact",
+        "dav_stage_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "stage_evidence_exact",
@@ -8435,6 +9175,17 @@
           "methods": [
             "exactCopyAndReadbackCounts",
             "progressDoesNotCertifyCorruptReadback"
+          ],
+          "registry_steps": [
+            "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "copiesRealPrivateBytesAndClosesBeforeVerified",
+            "shortAndOverlongBodiesFailWithoutPublication"
           ],
           "registry_steps": [
             "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty."
@@ -9816,11 +10567,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls"
+        "dav_tls_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "redirectIsRejectedAndNeverFollowedWithCredentials",
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Connect to trusted endpoint; change identity or redirect; reconnect and inspect authentication attempts."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-305",
@@ -9861,11 +10626,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_stage"
+        "dav_stage_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "dav_stage_exact",
+          "methods": [
+            "shortAndOverlongBodiesFailWithoutPublication",
+            "cancellationBeforeAndDuringReadDoesNotVerify"
+          ],
+          "registry_steps": [
+            "Transfer; inject disconnect at commit boundaries; reconnect with stale offset and changed target; replay journal."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-307",
@@ -9981,15 +10759,28 @@
       "product_status": "not_run",
       "classification": "full_scope_feature_gated",
       "host_evidence_groups": [
-        "cloud_auth"
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Do not execute unsupported full-scope scenario until implemented/admitted; retain relevant negative and contract evidence.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "scope_gap": {
         "review": "docs/project/WP09-SOFTWARE-REVIEW.md",
         "reason": "Live account/token flow, upload and deletion execution not admitted."
-      }
+      },
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Authenticate with valid and mismatched responses; switch account; revoke; inspect token handling and local cache visibility."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-313",
@@ -10041,13 +10832,12 @@
         "FLR-13"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "cloud_read"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "No direct observed method for requested scenario; require implemented capability and exact evidence.",
+      "host_method_refs": []
     },
     {
       "id": "TST-316",
@@ -10061,12 +10851,37 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive"
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Create pairing for one peer; redeem concurrently; replay after expiration and change peer identity."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Create pairing for one peer; redeem concurrently; replay after expiration and change peer identity."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-317",
@@ -10080,19 +10895,39 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive",
-        "peer_tls"
+        "peer_tls",
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
           "methods": [
             "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
           ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "exactSessionSnapshotAndPeerAreRequired"
+          ],
+          "registry_steps": [
+            "Attempt transfer with each transport/origin variant; inspect whether content is transmitted before authorization."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Attempt transfer with each transport/origin variant; inspect whether content is transmitted before authorization."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -10108,11 +10943,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer_receive"
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+            "revocationAfterBodyPreventsVerifiedAndReplay",
+            "digestMismatchAndSourceFailureConsumeApproval"
+          ],
+          "registry_steps": [
+            "Approve manifest; change sender selection or destination; interrupt and retry; compare published bytes."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-319",
@@ -10126,19 +10976,40 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "peer",
-        "peer_receive",
-        "peer_tls"
+        "peer_tls",
+        "peer_grant_exact",
+        "peer_receive_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP07-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
           "methods": [
             "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
           ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Start multiple transfers; exceed budget; switch network and cancel; restart and inspect journal."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "revocationAfterBodyPreventsVerifiedAndReplay"
+          ],
+          "registry_steps": [
+            "Start multiple transfers; exceed budget; switch network and cancel; restart and inspect journal."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -10341,14 +11212,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "vault_inspect",
         "vault_recovery_files",
         "vault_wrap",
-        "vault_device_keys"
+        "vault_device_keys",
+        "vault_inspect_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "vault_recovery_files",
@@ -10369,6 +11240,17 @@
           "methods": [
             "separateRecoverySlotDoesNotDestroyOldKey"
           ]
+        },
+        {
+          "group": "vault_inspect_exact",
+          "methods": [
+            "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+            "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+          ],
+          "registry_steps": [
+            "Create recovery export; verify on isolated fresh key environment; corrupt export; restore older version; request source removal."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -10677,11 +11559,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_auth"
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Authenticate each account; invalidate key; remove account; attempt reuse from another scope."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-345",
@@ -10695,12 +11589,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "dav_tls",
-        "peer_tls"
+        "peer_tls",
+        "dav_tls_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant.",
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
       "host_method_refs": [
         {
           "group": "peer_tls",
@@ -10708,6 +11602,17 @@
             "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
             "publicPairingCardRoundTripsWithoutGrantingTrust"
           ]
+        },
+        {
+          "group": "dav_tls_exact",
+          "methods": [
+            "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+            "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent"
+          ],
+          "registry_steps": [
+            "Connect to trusted and changed hosts; import malformed/valid synthetic key; inspect diagnostics and backup."
+          ],
+          "scope": "partial_host_only"
         }
       ]
     },
@@ -10723,11 +11628,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_auth"
+        "cloud_auth_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_auth_exact",
+          "methods": [
+            "malformedCrossScopeAndMixupCallbacksAreTerminal"
+          ],
+          "registry_steps": [
+            "Trigger parallel refresh; revoke during refresh; deliver stale successful response; attempt redirect."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-347",
@@ -12069,13 +12986,12 @@
         "FLR-36"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "vault_inspect"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP08-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "No direct observed method for requested scenario; require implemented capability and exact evidence.",
+      "host_method_refs": []
     },
     {
       "id": "TST-406",
@@ -12157,12 +13073,34 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_preview"
+        "cloud_checkpoint_exact",
+        "sync_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Generate plan; change remote object; apply after stale confirmation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_preview_exact",
+          "methods": [
+            "scopeCompletenessAndObservationGenerationAreMandatory"
+          ],
+          "registry_steps": [
+            "Generate plan; change remote object; apply after stale confirmation."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-409",
@@ -12196,12 +13134,36 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "cloud_checkpoint",
-        "sync_store"
+        "cloud_checkpoint_exact",
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP09-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "cloud_checkpoint_exact",
+          "methods": [
+            "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+            "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed"
+          ],
+          "registry_steps": [
+            "Inject interruptions at commit/cursor boundaries; replay after changed endpoint."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Inject interruptions at commit/cursor boundaries; replay after changed endpoint."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-411",
@@ -12235,11 +13197,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "automation_preview"
+        "automation_preview_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "automation_preview_exact",
+          "methods": [
+            "onlyKnownMatchingFilesAppearInReadOnlyReview",
+            "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview"
+          ],
+          "registry_steps": [
+            "Import and preview valid/invalid rules; attempt activation without scope grant or with executable content."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-413",
@@ -12922,11 +13897,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "sync_store"
+        "sync_store_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse narrow observed assertions only; actual provider, platform or remaining execution scope remains unqualified.",
+      "host_method_refs": [
+        {
+          "group": "sync_store_exact",
+          "methods": [
+            "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+            "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch"
+          ],
+          "registry_steps": [
+            "Run schema fixtures; inject transaction failure; reopen and check invariants."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-441",
@@ -13851,6 +14839,92 @@
         "TST-180"
       ],
       "rows_with_method_subsets": 169,
+      "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
+    },
+    {
+      "commit": "dc3a54d0d80337100104b85de42ba0f9aed68c64",
+      "previous_counts": {
+        "direct_partial_host": 194,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 168,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "peer_grant_exact",
+        "dav_tls_exact",
+        "dav_stage_exact",
+        "peer_receive_exact",
+        "vault_inspect_exact",
+        "cloud_auth_exact",
+        "cloud_read_exact",
+        "cloud_checkpoint_exact",
+        "sync_store_exact",
+        "sync_preview_exact",
+        "automation_preview_exact"
+      ],
+      "note": "Last legacy group families audited using observed 721-source method assertions. Actual cloud cache/backup chain and mutation remain separate. Remaining per-row associations without method refs still provisional.",
+      "reviewed_rows": [
+        "TST-021",
+        "TST-022",
+        "TST-025",
+        "TST-026",
+        "TST-027",
+        "TST-028",
+        "TST-033",
+        "TST-041",
+        "TST-042",
+        "TST-071",
+        "TST-073",
+        "TST-074",
+        "TST-075",
+        "TST-097",
+        "TST-116",
+        "TST-121",
+        "TST-144",
+        "TST-146",
+        "TST-149",
+        "TST-151",
+        "TST-158",
+        "TST-159",
+        "TST-160",
+        "TST-161",
+        "TST-214",
+        "TST-216",
+        "TST-218",
+        "TST-219",
+        "TST-220",
+        "TST-221",
+        "TST-233",
+        "TST-246",
+        "TST-304",
+        "TST-306",
+        "TST-312",
+        "TST-315",
+        "TST-316",
+        "TST-317",
+        "TST-318",
+        "TST-319",
+        "TST-329",
+        "TST-344",
+        "TST-345",
+        "TST-346",
+        "TST-405",
+        "TST-408",
+        "TST-410",
+        "TST-412",
+        "TST-440"
+      ],
+      "removed_coarse_links": 70,
+      "method_links": 138,
+      "demoted_rows": [
+        "TST-315",
+        "TST-405"
+      ],
+      "rows_with_method_subsets": 197,
+      "remaining_provisional_links": 0,
       "method_index": "docs/quality/JUNIT-METHODS-52310179229.json"
     }
   ]
