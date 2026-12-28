@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 192,
+    "direct_partial_host": 194,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 170,
+    "unmatched_direct_evidence": 168,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1959,6 +1959,23 @@
       "host_run": 52311396406,
       "host_evidence": "docs/quality/IMAGE-SCOPE-BUILD-52311396406.json",
       "method_index": "docs/quality/JUNIT-METHODS-52311396406.json"
+    },
+    {
+      "key": "filename_similarity_exact",
+      "name": "NameSimilarityTest",
+      "blob_sha": "9a006024f074bbb1f493de117f2534ce38468876",
+      "methods": [
+        "thresholdAndOrderAreDeterministicAndDoNotAssertContentEquality",
+        "unknownUnsupportedAndLongNamesExcludedAndPartialCoverageExplicit",
+        "boundedTopAndCandidateLimitNeverSilentlyTruncatePopulation"
+      ],
+      "covered": "Deterministic filename-only normalized trigram threshold comparison, original rows unchanged, different suffix and unsupported/long/control-bearing names excluded, explicit partial coverage, bounded top list and population limit.",
+      "gap": "No file content read, image perceptual similarity or exact duplicate proof. No actual Android UI, memory measurement or destructive action qualification. TST-360 image fixture not exercised; narrow filename heuristic only.",
+      "path": "app/src/test/java/com/decopa/filerion/core/NameSimilarityTest.kt",
+      "app_source": "f91639a7410ed9eddacd7455e2705268889acaa1",
+      "host_run": 52317430200,
+      "host_evidence": "docs/quality/NAME-SIMILARITY-BUILD-52317430200.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52317430200.json"
     }
   ],
   "rows": [
@@ -3638,11 +3655,30 @@
         "FLR-25"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "filename_similarity_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact filename-only host methods; actual UI and content similarity residual remain open.",
+      "host_method_refs": [
+        {
+          "group": "filename_similarity_exact",
+          "methods": [
+            "thresholdAndOrderAreDeterministicAndDoNotAssertContentEquality",
+            "unknownUnsupportedAndLongNamesExcludedAndPartialCoverageExplicit",
+            "boundedTopAndCandidateLimitNeverSilentlyTruncatePopulation"
+          ],
+          "registry_steps": [
+            "Similarity review-only and distinct from duplicates."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Filename-only suggestion model, not content similarity or UI acceptance."
+        }
+      ]
     },
     {
       "id": "TST-050",
@@ -12125,11 +12161,30 @@
         "FLR-25"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "filename_similarity_exact"
+      ],
+      "device_scenarios": [
+        "D6"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact filename-only host methods; actual UI and content similarity residual remain open.",
+      "host_method_refs": [
+        {
+          "group": "filename_similarity_exact",
+          "methods": [
+            "thresholdAndOrderAreDeterministicAndDoNotAssertContentEquality",
+            "unknownUnsupportedAndLongNamesExcludedAndPartialCoverageExplicit",
+            "boundedTopAndCandidateLimitNeverSilentlyTruncatePopulation"
+          ],
+          "registry_steps": [
+            "Generate suggestions; change threshold; compare labels; attempt mutation directly from score."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Filename-only scoring, not near-identical image fixture or actual UI/mutation attempt."
+        }
+      ]
     },
     {
       "id": "TST-361",
@@ -14994,6 +15049,25 @@
       "note": "Exact 722-method source verified; image/draft subsets rebound to current assertions. All active links have explicit method subsets; no full scenario pass. 170 unmatched IDs remain.",
       "method_index": "docs/quality/JUNIT-METHODS-52311396406.json",
       "rows_with_method_subsets": 197,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "bd589fff08b9a53c85ae66ba6e10f54b6ceb8253",
+      "previous_counts": {
+        "direct_partial_host": 192,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 170,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "filename_similarity_exact"
+      ],
+      "note": "Exact 725-source filename similarity regressions observed passed. Two new narrow direct partial rows; TST-360 image fixture remains unexercised. All 455 product status values unchanged.",
+      "method_index": "docs/quality/JUNIT-METHODS-52317430200.json",
+      "rows_with_method_subsets": 199,
       "remaining_provisional_links": 0
     }
   ]

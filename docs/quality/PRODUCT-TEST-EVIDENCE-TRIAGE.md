@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 192 |
+| direct_partial_host | 194 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 170 |
+| unmatched_direct_evidence | 168 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -196,3 +196,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 - **AutomationPreviewTest** (automation_preview_exact): Known matching rows only, immutable bounded review, incomplete/duplicate/over-budget denied; invalid rule arguments rejected. Residual: No imported executable rules, grant admission, scheduling or activation. [Exact source](https://github.com/decopa-eng/Filerion/blob/062daa1b7a515cc3aef512a6a0ec1b2577b4c0cb/app/src/test/java/com/decopa/filerion/core/AutomationPreviewTest.kt).
 
 2026-12-28: [722/722 image scope build](IMAGE-SCOPE-BUILD-52311396406.json) and [method index](JUNIT-METHODS-52311396406.json) verified at a12b9da3f065f9781592afb0333b9b2f4d8a9da1. Updated image/draft method subsets. All active host evidence links carry explicit method references; 197 rows with subsets, 170 unmatched; all 455 not_run. No actual Android bitmap/permission or measured RAM/CPU claim. Next prioritize unmatched implementation gaps and distinct device/owner/qualification residuals.
+
+2026-12-28: [725/725 filename similarity build](NAME-SIMILARITY-BUILD-52317430200.json) and [method index](JUNIT-METHODS-52317430200.json) verified at f91639a7410ed9eddacd7455e2705268889acaa1. TST-049/360 narrow filename-only evidence linked; no content/image similarity or actual Android UI acceptance. 199 rows with method subsets; 168 unmatched. All 455 not_run. Backup rules revision bd589fff08b9a53c85ae66ba6e10f54b6ceb8253 awaits its exact result; no restore claim.
