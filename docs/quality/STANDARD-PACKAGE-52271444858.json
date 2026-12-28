@@ -1,0 +1,98 @@
+{
+  "run_id": 52271444858,
+  "job_id": 161649207056,
+  "conclusion": "success",
+  "commit": "730925157121459465fb0982d5b287f46c9be0a4",
+  "accepted_source": "485e40389920d4d6fd70edd52a855a072ba6dd9b",
+  "variants": [
+    {
+      "variant": "unminified",
+      "apk_bytes": 4218220,
+      "apk_sha256": "b409a465086ccef28c798f9533a4cb4aaec202f3e980a4af69820983f0337973",
+      "debug_signer_sha256": "a6222d545e182eadc1ad3985b8208d04d655e550d13f97b63b8baec1d4f77b56",
+      "permissions": 0,
+      "lint": "passed",
+      "debug_signature_verified": true,
+      "minified": false,
+      "resource_shrunk": false,
+      "obfuscation": false,
+      "zip_accounting": {
+        "total_bytes": 4218220,
+        "member_payload_bytes": 4211693,
+        "local_header_bytes": 1066,
+        "inter_member_gap_bytes": 4096,
+        "central_directory_and_tail_bytes": 1365,
+        "central_offset": 4216855,
+        "payload_by_group": {
+          "dex": 4133372,
+          "meta_inf": 51,
+          "other": 13435,
+          "resources": 64835
+        },
+        "largest_gaps": [
+          {
+            "offset": 4212759,
+            "bytes": 4096
+          }
+        ],
+        "nested_archives": []
+      }
+    },
+    {
+      "variant": "r8_resource_diagnostic",
+      "apk_bytes": 887207,
+      "apk_sha256": "eb34f0717a455c346df0df446c7eab27c9edead739b46495d076e3a804c120bf",
+      "debug_signer_sha256": "a6222d545e182eadc1ad3985b8208d04d655e550d13f97b63b8baec1d4f77b56",
+      "permissions": 0,
+      "lint": "passed",
+      "debug_signature_verified": true,
+      "minified": true,
+      "resource_shrunk": true,
+      "obfuscation": false,
+      "zip_accounting": {
+        "total_bytes": 887207,
+        "member_payload_bytes": 881189,
+        "local_header_bytes": 847,
+        "inter_member_gap_bytes": 4096,
+        "central_directory_and_tail_bytes": 1075,
+        "central_offset": 886132,
+        "payload_by_group": {
+          "dex": 802868,
+          "meta_inf": 51,
+          "other": 13435,
+          "resources": 64835
+        },
+        "largest_gaps": [
+          {
+            "offset": 882036,
+            "bytes": 4096
+          }
+        ],
+        "nested_archives": []
+      }
+    }
+  ],
+  "apk_bytes_saved": 3331013,
+  "byte_delta": {
+    "member_payload_bytes": 3330504,
+    "local_header_bytes": 219,
+    "inter_member_gap_bytes": 0,
+    "central_directory_and_tail_bytes": 290
+  },
+  "group_delta": {
+    "dex": 3330504,
+    "meta_inf": 0,
+    "other": 0,
+    "resources": 0
+  },
+  "same_manifest_except_display_resource_ids": true,
+  "same_debug_signer": true,
+  "clean_build_outputs": true,
+  "runtime": "not_run",
+  "release": "not_run",
+  "distribution": "not_authorized",
+  "dependency_adoption": false,
+  "optimization_adoption": false,
+  "planning_run": 52271444793,
+  "planning_conclusion": "success"
+}

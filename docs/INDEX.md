@@ -628,3 +628,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Final Expert tools Foundation evidence](quality/EXPERT-BUILD-52268494488.json)
 - [WP-11 qualification execution](project/QUALIFICATION-EXECUTION.md)
 - [Standard paired package diagnostic](../scripts/probe_standard_package.py)
+- [Measured standard APK paired shrink evidence](quality/STANDARD-PACKAGE-52271444858.json)
