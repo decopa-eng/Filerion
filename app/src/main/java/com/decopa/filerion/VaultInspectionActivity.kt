@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.os.Process
 import android.os.SystemClock
 import android.provider.DocumentsContract
@@ -23,6 +24,7 @@ import android.widget.TextView
 import com.decopa.filerion.core.VaultBackupInspection
 import com.decopa.filerion.core.VaultRecoveryCode
 import com.decopa.filerion.core.TransferProgress
+import com.decopa.filerion.core.StagedCopy
 import com.decopa.filerion.core.TransferSampler
 import java.io.IOException
 import java.io.InputStream
@@ -40,14 +42,40 @@ internal class VaultInspectionActivity : Activity() {
         private const val PICK = 731
         private val worker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
             SynchronousQueue<Runnable>())
+        private val cancellationWorker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
+            SynchronousQueue<Runnable>())
     }
+
+    /** Terminal cooperative flag plus best-effort provider-open cancellation
+     * off the main thread. No unbounded cancellation queue. */
+    private class Job {
+        private val cancelled = AtomicBoolean(false)
+        val signal = CancellationSignal()
+
+        fun stopped(): Boolean = cancelled.get()
+        fun stop(): Boolean {
+            if (!cancelled.compareAndSet(false,true)) return false
+            try {
+                cancellationWorker.execute {
+                    try { signal.cancel() } catch (_: RuntimeException) {
+                        // Cooperative cancellation remains terminal.
+                    }
+                }
+            } catch (_: RejectedExecutionException) {
+                // A previous provider may be blocking cancellation.
+                // Keep the terminal flag; no automatic retry.
+            }
+            return true
+        }
+    }
+
     private var active = false
     private var picker = false
     private var returned: Uri? = null
     private var selected: Uri? = null
     private var preview: VaultBackupInspection.Preview? = null
     private var result: VaultBackupInspection.Result? = null
-    private var job: AtomicBoolean? = null
+    private var job: Job? = null
     private var notice: Int? = null
     private var code: EditText? = null
     private var screen = Any()
@@ -70,7 +98,7 @@ internal class VaultInspectionActivity : Activity() {
 
     override fun onPause() {
         active = false
-        job?.set(true)
+        job?.stop()
         job = null
         code?.text?.clear()
         selected = null
@@ -83,7 +111,7 @@ internal class VaultInspectionActivity : Activity() {
 
     override fun onDestroy() {
         returned = null
-        job?.set(true)
+        job?.stop()
         code?.text?.clear()
         super.onDestroy()
     }
@@ -117,13 +145,23 @@ internal class VaultInspectionActivity : Activity() {
         } else if (active) render()
     }
 
-    private fun open(uri: Uri): InputStream {
+    private fun open(uri: Uri, work: Job): InputStream {
+        if (work.stopped()) throw StagedCopy.Cancelled()
         if (uri.scheme != "content" || uri.authority.isNullOrBlank() ||
             !DocumentsContract.isDocumentUri(this, uri) ||
             checkUriPermission(uri, Process.myPid(), Process.myUid(),
                 Intent.FLAG_GRANT_READ_URI_PERMISSION) != PackageManager.PERMISSION_GRANTED)
             throw IOException("Read unavailable")
-        return contentResolver.openInputStream(uri) ?: throw IOException("Read unavailable")
+        if (work.stopped()) throw StagedCopy.Cancelled()
+        val descriptor = contentResolver.openAssetFileDescriptor(uri,"r",work.signal)
+            ?: throw IOException("Read unavailable")
+        try {
+            if (work.stopped()) throw StagedCopy.Cancelled()
+            return descriptor.createInputStream()
+        } catch (failure: Exception) {
+            try { descriptor.close() } catch (_: Exception) { }
+            throw failure
+        }
     }
 
     private fun inspect(uri: Uri) {
@@ -131,7 +169,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
-        dispatch(null, { cancelled, _ -> VaultBackupInspection.inspect({ open(uri) }, cancelled) }) {
+        dispatch(null, { work, _ -> VaultBackupInspection.inspect({ open(uri,work) }, work::stopped) }) {
             selected = uri
             preview = it
         }
@@ -143,9 +181,9 @@ internal class VaultInspectionActivity : Activity() {
             return
         }
         result = null
-        dispatch(entered, { cancelled, progress ->
+        dispatch(entered, { work, progress ->
             VaultBackupInspection.verifyObserved(expected, entered, VaultBackupInspection.MAX_BYTES,
-                { open(uri) }, cancelled, progress)
+                { open(uri,work) }, work::stopped, progress)
         }) { result = it }
     }
 
@@ -161,9 +199,9 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     private fun <T> dispatch(entered: CharArray?,
-                             action: (() -> Boolean, (TransferProgress) -> Unit) -> T,
+                             action: (Job, (TransferProgress) -> Unit) -> T,
                              accept: (T) -> Unit) {
-        val token = AtomicBoolean(false)
+        val token = Job()
         job = token
         notice = R.string.vault_inspect_working
         render()
@@ -176,21 +214,21 @@ internal class VaultInspectionActivity : Activity() {
                     if (queued.compareAndSet(false,true)) runOnUiThread {
                         queued.set(false)
                         val current = latest.getAndSet(null) ?: return@runOnUiThread
-                        if (active && job === token && !token.get()) showProgress(current)
+                        if (active && job === token && !token.stopped()) showProgress(current)
                     }
                 }
-                val observed = try { action(token::get,sampler::accept) }
+                val observed = try { action(token,sampler::accept) }
                 catch (_: Exception) { null }
                 finally { entered?.fill('\u0000') }
                 runOnUiThread {
                     if (!active || job !== token) return@runOnUiThread
                     job = null
                     notice = when {
-                        token.get() -> R.string.vault_inspect_stopped
+                        token.stopped() -> R.string.vault_inspect_stopped
                         observed == null -> R.string.vault_inspect_failed
                         else -> null
                     }
-                    if (!token.get() && observed != null) accept(observed)
+                    if (!token.stopped() && observed != null) accept(observed)
                     render()
                 }
             }
@@ -271,7 +309,7 @@ internal class VaultInspectionActivity : Activity() {
             android.text.format.Formatter.formatFileSize(this,it.declaredPlaintextBytes))) }
         notice?.let { line(getString(it)) }
         job?.let { running ->
-            if (!running.get()) {
+            if (!running.stopped()) {
                 progressText = TextView(this).apply {
                     isSaveEnabled = false
                 }.also { column.addView(it) }
@@ -282,8 +320,8 @@ internal class VaultInspectionActivity : Activity() {
                 }.also { column.addView(it) }
                 line(getString(R.string.vault_inspect_progress_notice))
             }
-            button(R.string.vault_inspect_stop,!running.get()) {
-                if (job === running && running.compareAndSet(false,true)) {
+            button(R.string.vault_inspect_stop,!running.stopped()) {
+                if (job === running && running.stop()) {
                     notice = R.string.vault_inspect_stopping
                     render()
                 }
