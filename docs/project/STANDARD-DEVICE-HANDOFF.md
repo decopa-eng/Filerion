@@ -130,3 +130,5 @@ D3 candidate: compare known small and unknown-size image/text/SRT input; over/un
 D3 candidate: known small complete draft/checksum and selected part must preserve exact contents, digest, EOF excess rejection and cancellation/close checks with shorter scratch. Unknown size stays bounded; no process RAM or physical measurement claim.
 
 D6 candidate: duplicate scan preplans only admitted whole groups; compare small/empty group matches, skipped over-budget group, denial and cancellation with existing semantics. Scratch size verified by host assertions only after exact CI, device PSS not_run.
+
+WP11-C/D candidate: record verified debug certificate SHA-256 directly from existing signature verification of each ephemeral APK. Do not infer future signer continuity or distribute either APK; actual delivery still requires authorized exact candidate and signer/manifest checks. No retained APK.
