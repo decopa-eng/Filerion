@@ -228,6 +228,12 @@ class MainActivity : Activity() {
         super.onPause()
     }
 
+    private fun clearDeniedListing() {
+        selection.end()
+        passiveResult = null
+        result = null
+    }
+
     private fun cancelQuery() {
         selection.end()
         passiveResult = null
@@ -819,7 +825,7 @@ class MainActivity : Activity() {
                     loading = false
                     scanLoading = false
                     message = if (report == null) failure else null
-                    if (report == null && failure == R.string.access_denied) result = null
+                    if (report == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     if (report != null) showDuplicateReport(report)
                 }
@@ -1294,6 +1300,7 @@ class MainActivity : Activity() {
                     signal = null
                     task = null
                     message = if (preview == null) failure else null
+                    if (preview == null && failure == R.string.access_denied) clearDeniedListing()
                     render()
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
@@ -1327,6 +1334,7 @@ class MainActivity : Activity() {
             render()
         } catch (_: SecurityException) {
             message = R.string.access_denied
+            clearDeniedListing()
             render()
         }
     }

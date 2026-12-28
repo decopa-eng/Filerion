@@ -1113,6 +1113,25 @@
       "host_run": 52304485397,
       "host_evidence": "docs/quality/CHECKSUM-BUILD-52304485397.json",
       "method_index": "docs/quality/JUNIT-METHODS-52304485397.json"
+    },
+    {
+      "key": "checksum_refinement_exact",
+      "name": "FileChecksumTest",
+      "blob_sha": "8f5e5e27ea63067d89fc49609646a0b0437edcef",
+      "methods": [
+        "exactObservedBytesAndStrictExpectedDigestComparison",
+        "staleUnknownMimeFolderAndOversizeNeverOpenSource",
+        "changedLengthAndLateCancellationDoNotReturnEvidence",
+        "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence",
+        "oversizedDigestInsertionCannotRetainAnApparentlyValidValue"
+      ],
+      "covered": "Exact observed SHA-256; strict hex comparison; unknown reported size bounded through EOF and oversized stream rejected; stale/unsupported requests denied; cancellation and length mismatch fail; oversized insertion produces invalid marker.",
+      "gap": "Input filter core, not Android IME/render acceptance. No SHA-512, manifest, stable provider version, provenance or real grant lifecycle.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FileChecksumTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
     }
   ],
   "rows": [
@@ -2004,7 +2023,7 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "duplicates",
-        "checksum_exact"
+        "checksum_refinement_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -2013,11 +2032,12 @@
       "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
       "host_method_refs": [
         {
-          "group": "checksum_exact",
+          "group": "checksum_refinement_exact",
           "methods": [
             "exactObservedBytesAndStrictExpectedDigestComparison",
-            "staleUnknownFolderAndOversizeNeverOpenSource",
-            "changedLengthAndLateCancellationDoNotReturnEvidence"
+            "staleUnknownMimeFolderAndOversizeNeverOpenSource",
+            "changedLengthAndLateCancellationDoNotReturnEvidence",
+            "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence"
           ],
           "registry_steps": [
             "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
@@ -4572,7 +4592,7 @@
         "dav_stage",
         "cloud_read",
         "stage_evidence_exact",
-        "checksum_exact"
+        "checksum_refinement_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4593,11 +4613,13 @@
           "scope": "partial_host_only"
         },
         {
-          "group": "checksum_exact",
+          "group": "checksum_refinement_exact",
           "methods": [
             "exactObservedBytesAndStrictExpectedDigestComparison",
-            "staleUnknownFolderAndOversizeNeverOpenSource",
-            "changedLengthAndLateCancellationDoNotReturnEvidence"
+            "staleUnknownMimeFolderAndOversizeNeverOpenSource",
+            "changedLengthAndLateCancellationDoNotReturnEvidence",
+            "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence",
+            "oversizedDigestInsertionCannotRetainAnApparentlyValidValue"
           ],
           "registry_steps": [
             "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
@@ -8233,7 +8255,7 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "duplicates",
-        "checksum_exact"
+        "checksum_refinement_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -8242,10 +8264,11 @@
       "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
       "host_method_refs": [
         {
-          "group": "checksum_exact",
+          "group": "checksum_refinement_exact",
           "methods": [
             "exactObservedBytesAndStrictExpectedDigestComparison",
-            "changedLengthAndLateCancellationDoNotReturnEvidence"
+            "changedLengthAndLateCancellationDoNotReturnEvidence",
+            "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence"
           ],
           "registry_steps": [
             "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
@@ -10840,6 +10863,24 @@
       ],
       "note": "715 exact method outcomes observed; checksum assertion subsets linked to three existing partial IDs. Unknown-size and overflow correction pending 717 CI.",
       "method_index": "docs/quality/JUNIT-METHODS-52304485397.json",
+      "rows_with_method_subsets": 87
+    },
+    {
+      "commit": "4be100da65c25a1638d5368d1ceb81624d51d02d",
+      "previous_counts": {
+        "direct_partial_host": 205,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 158,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_refinement_exact"
+      ],
+      "note": "717 exact method outcomes; supersedes historical known-size checksum links for TST-037/159/336. Old group and original run retained for history.",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json",
       "rows_with_method_subsets": 87
     }
   ]

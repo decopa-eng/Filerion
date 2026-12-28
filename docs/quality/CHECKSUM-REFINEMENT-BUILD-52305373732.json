@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-28",
+  "commit": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+  "run_id": 52305373732,
+  "job_id": 161762271030,
+  "conclusion": "success",
+  "planning_run": 52305373606,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 717,
+    "reports": 85,
+    "tests": 717,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+    "apk_sha256": "b5e4940c4fc0113e9947838bc284f8d74eb6fde2a24f3046c542ca7ecab04f6f",
+    "apk_bytes": 4280928,
+    "unit_tests": {
+      "tests": 717,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "22b39fbe9dfd279cf83e5b7cfa12e8b7a9d0cd33ce386d40de1b93babb6b69f0",
+    "apk_bytes": 4281048,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52305373732.json",
+  "method_count": 717,
+  "method_chunks": 29,
+  "scope": "Exact checksum refinement; host, build, lint only; no device/release or full product acceptance."
+}
