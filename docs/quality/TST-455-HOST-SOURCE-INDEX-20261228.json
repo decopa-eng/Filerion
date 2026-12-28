@@ -1,6 +1,6 @@
 {
  "revision": 1,
- "state": "source_inventory_in_progress",
+ "state": "source_inventory_complete",
  "source_commit": "b3334b23d829bdc82cf94932f12be0471ef89539",
  "aggregate_ci_run": 52274602448,
  "aggregate_ci_job": 161659658389,
@@ -5992,6 +5992,262 @@
      ]
     }
    ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/WorkspaceQuotaTest.kt",
+   "blob": "8f1db87bbc61226c79f6e5356cd584d1b4ed6577",
+   "methods": [
+    {
+     "name": "exactAdmissionBoundaryAndOverflowSafe",
+     "line": 21,
+     "assertions": [
+      "expectIo { WorkspaceQuota(514, 3).admit(root, 3) }",
+      "expectIo { WorkspaceQuota(Long.MAX_VALUE, 3).admit(root, Long.MAX_VALUE) }"
+     ]
+    },
+    {
+     "name": "knownSizeUsesActualBoundRatherThanMaximum",
+     "line": 28,
+     "assertions": [
+      "assertEquals(3L, stager.stage(id(), ::source, Long.MAX_VALUE, expectedBytes = 3).evidence.bytes)"
+     ]
+    },
+    {
+     "name": "unknownSizeMustFitBeforeSourceOpens",
+     "line": 34,
+     "assertions": [
+      "expectIo { stager.stage(operation, { error(\"Must not open\") }, 4) }",
+      "assertNull(stager.checkpoint(operation))"
+     ]
+    },
+    {
+     "name": "retainedUnknownFileCountsAgainstBudget",
+     "line": 42,
+     "assertions": [
+      "expectIo { stager.stage(id(), { error(\"Must not open\") }, 3) }",
+      "assertEquals(10L, Files.size(unknown))"
+     ]
+    },
+    {
+     "name": "restartCountsExistingStagesAndJournals",
+     "line": 50,
+     "assertions": [
+      "expectIo { reopened.stage(second, { error(\"Must not open\") }, 3) }",
+      "assertNull(reopened.checkpoint(second))",
+      "assertEquals(CopyPhase.VERIFIED, reopened.checkpoint(first)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+     "line": 61,
+     "assertions": [
+      "expectIo { WorkspaceQuota(1024, 3).admit(root, 0) }"
+     ]
+    },
+    {
+     "name": "unexpectedSymlinkOrDirectoryBlocksAdmission",
+     "line": 68,
+     "assertions": [
+      "expectIo { WorkspaceQuota(1024, 8).admit(root, 0) }",
+      "expectIo { WorkspaceQuota(1024, 8).admit(root, 0) }"
+     ]
+    },
+    {
+     "name": "externalPublicationReservesOnlyOneJournalTemp",
+     "line": 78,
+     "assertions": [
+      "expectIo { WorkspaceQuota(611, 3).admitExternalPublication(root, journal) }",
+      "expectIo { WorkspaceQuota(612, 3).admit(root, 0) }",
+      "expectIo { WorkspaceQuota(612, 3).admitExternalPublication(root, journal) }"
+     ]
+    },
+    {
+     "name": "externalPublicationStillRejectsUnrecognizedEntries",
+     "line": 89,
+     "assertions": [
+      "expectIo { WorkspaceQuota(1024, 8).admitExternalPublication(root, journal) }"
+     ]
+    },
+    {
+     "name": "reentrantStageAndRecoveryCannotMutateActiveOperation",
+     "line": 96,
+     "assertions": [
+      "expectIo { stager.stage(second, { error(\"Must not open\") }, 3) }",
+      "expectIo { stager.recoverInterrupted(first) }",
+      "assertEquals(CopyPhase.VERIFIED, stager.checkpoint(first)?.progress?.phase)"
+     ]
+    },
+    {
+     "name": "failedOperationReleasesExecutionGuardButRetainsFiles",
+     "line": 110,
+     "assertions": [
+      "expectIo { stager.stage(first, ::source, 2) }",
+      "assertEquals(CopyPhase.FAILED, stager.checkpoint(first)?.progress?.phase)",
+      "assertEquals(3L, stager.stage(id(), ::source, 3).evidence.bytes)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt",
+   "blob": "6b85ad382976ec6cbf7e9547211154d0bb5c457e",
+   "methods": [
+    {
+     "name": "emptyAndNormalArchive",
+     "line": 42,
+     "assertions": [
+      "assertTrue(index(archive(emptyList())).isEmpty())",
+      "assertEquals(listOf(\"folder/\",\"folder/file.txt\",\"Türkçe.txt\"), rows.map { it.name })",
+      "assertTrue(rows.first().directory)"
+     ]
+    },
+    {
+     "name": "explicitDirectoryAfterImplicitIsAllowed",
+     "line": 50,
+     "assertions": [
+      "assertEquals(2,index(archive(listOf(\"dir/file\",\"dir/\"))).size)"
+     ]
+    },
+    {
+     "name": "maximumEntryAndCommentBounds",
+     "line": 53,
+     "assertions": [
+      "assertEquals(512,index(archive(List(512) { \"f$it\" })).size)",
+      "assertEquals(1,index(archive(listOf(\"file\"),\"x\".repeat(65535))).size)"
+     ]
+    },
+    {
+     "name": "traversalAndNonportableNamesRejected",
+     "line": 58,
+     "assertions": []
+    },
+    {
+     "name": "caseCompatibilityAndPrefixCollisionsRejected",
+     "line": 62,
+     "assertions": []
+    },
+    {
+     "name": "depthAndComponentBounds",
+     "line": 67,
+     "assertions": []
+    },
+    {
+     "name": "deepSharedPrefixesStayDistinctAndCaseAliasesFail",
+     "line": 71,
+     "assertions": [
+      "assertEquals(512,index(archive(List(512) { \"$prefix/f$it\" })).size)"
+     ]
+    },
+    {
+     "name": "invalidEndAndCentralSignature",
+     "line": 77,
+     "assertions": []
+    },
+    {
+     "name": "encryptedUnsupportedMethodAndZip64Rejected",
+     "line": 83,
+     "assertions": []
+    },
+    {
+     "name": "symlinkAndInvalidEncodingRejected",
+     "line": 89,
+     "assertions": []
+    },
+    {
+     "name": "cancellationAndNonregularStageRejected",
+     "line": 94,
+     "assertions": []
+    },
+    {
+     "name": "receiptBoundIndexDoesNotMutateCheckpointOrPayload",
+     "line": 101,
+     "assertions": [
+      "assertEquals(\"dir/file\",stager.inspectZip(receipt).single().name)",
+      "assertEquals(before,stager.checkpoint(receipt.operationId))",
+      "assertArrayEquals(bytes,Files.readAllBytes(root.resolve(\"${receipt.operationId}.stage\")))"
+     ]
+    },
+    {
+     "name": "tamperedOrUnownedReceiptCannotBeIndexed",
+     "line": 111,
+     "assertions": [
+      "assertEquals(CopyPhase.VERIFIED,stager.checkpoint(receipt.operationId)?.progress?.phase)"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt",
+   "blob": "ddbca8b6aa15cbe5c52f4c6da4c151080beadf1c",
+   "methods": [
+    {
+     "name": "repeatedSuccessDoesNotLeavePayloadOrJournal",
+     "line": 32,
+     "assertions": [
+      "assertEquals(\"file.txt\",workspace.read({ ByteArrayInputStream(bytes) },bytes.size.toLong()).single().name)",
+      "assertTrue(empty(root))"
+     ]
+    },
+    {
+     "name": "malformedArchiveAndSizeMismatchAreCleaned",
+     "line": 42,
+     "assertions": [
+      "assertTrue(empty(root))",
+      "assertTrue(empty(root))"
+     ]
+    },
+    {
+     "name": "cancelledCopyCleansOnlyItsOwnSlot",
+     "line": 52,
+     "assertions": [
+      "assertTrue(empty(root))"
+     ]
+    },
+    {
+     "name": "staleDisposableSlotCanBeReclaimedButUnknownFileCannot",
+     "line": 69,
+     "assertions": [
+      "assertArrayEquals(byteArrayOf(9),Files.readAllBytes(slot))",
+      "assertArrayEquals(byteArrayOf(7),Files.readAllBytes(unknown))",
+      "assertEquals(1,workspace.read({ ByteArrayInputStream(archive()) },null).size)"
+     ]
+    },
+    {
+     "name": "symlinkAndDirectoryInSlotNeverRemoved",
+     "line": 83,
+     "assertions": [
+      "assertTrue(Files.isSymbolicLink(slot))",
+      "assertArrayEquals(byteArrayOf(7),Files.readAllBytes(other))",
+      "assertTrue(Files.isDirectory(slot))"
+     ]
+    },
+    {
+     "name": "rejectedSizeOrAlreadyCancelledNeverOpensSource",
+     "line": 98,
+     "assertions": [
+      "assertTrue(empty(root))"
+     ]
+    },
+    {
+     "name": "reentrantReadIsDeniedWithoutReplacingActiveSlot",
+     "line": 107,
+     "assertions": [
+      "assertEquals(1,workspace.read({",
+      "assertTrue(empty(root))"
+     ]
+    },
+    {
+     "name": "policyRequiresExactObservedZipAndBoundedSize",
+     "line": 118,
+     "assertions": [
+      "assertTrue(ZipPreviewPolicy.eligible(entry,listing))",
+      "assertFalse(ZipPreviewPolicy.eligible(entry.copy(),listing))",
+      "assertFalse(ZipPreviewPolicy.eligible(other,DirectoryResult.Entries(listOf(other),true)))"
+     ]
+    }
+   ]
   }
- ]
+ ],
+ "observed_method_count": 696,
+ "observed_file_count": 83
 }
