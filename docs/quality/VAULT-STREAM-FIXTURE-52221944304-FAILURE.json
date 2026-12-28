@@ -1,0 +1,16 @@
+{
+  "run_id": 52221944304,
+  "job_id": 161489690820,
+  "attempt": 1,
+  "commit": "07d4c7726fe2c009e9455f7a451da2dc78fedd0e",
+  "conclusion": "failure",
+  "stage": "exact artifact retrieval",
+  "http_status": 429,
+  "compile": "not_run",
+  "fixture": "not_run",
+  "planning_run": 52221944313,
+  "planning_conclusion": "success",
+  "targeted_retry_requested": true,
+  "retry_job_id": 161490089173,
+  "observed_retry_status": "in_progress"
+}
