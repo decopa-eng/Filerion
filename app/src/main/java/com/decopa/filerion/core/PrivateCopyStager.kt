@@ -126,10 +126,29 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Journal-owned ordered merge. All selected streams, closure and scope
+     * post-checks must finish, and the private file must be reread before VERIFIED.
+     * No external target identity or publication authority is provided. */
+    @Synchronized
+    internal fun stageMergedParts(id: UUID, manifest: SplitMerge.Manifest,
+                                  withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                                  cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        if (staging) throw IOException("A staging operation is active")
+        SplitMerge.encode(manifest)
+        val approved = StagedCopyEvidence(manifest.bytes,manifest.sha256)
+        staging = true
+        try {
+            return stageOwned(id,SplitMerge.MAX_BYTES,approved.bytes,cancelled,{},
+                { _ -> throw IOException("Unexpected stream adapter") },approved,
+                { output -> SplitMerge.writeVerifiedParts(manifest,withPart,output,cancelled) })
+        } finally { staging = false }
+    }
+
     private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
                            cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
                            withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit,
-                           approvedEvidence: StagedCopyEvidence?): PrivateStageReceipt {
+                           approvedEvidence: StagedCopyEvidence?,
+                           mergeOutput: ((OutputStream) -> Unit)? = null): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
         val path = stagePath(id)
@@ -143,40 +162,48 @@ class PrivateCopyStager(private val directory: Path,
         val started = checkpoints.advance(id, 0, CopyEvent.START)
             ?: throw IOException("Cannot enter staging phase")
         val evidence = try {
-            var captured: StagedCopyEvidence? = null
-            var invoked = false
-            var repeated = false
-            val owner = Thread.currentThread()
-            var accepting = true
-            try {
-                if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
-                    throw StagedCopy.Cancelled()
-                withSource { openSource, sourceCancelled, observedBytes ->
-                    if (Thread.currentThread() !== owner || !accepting) {
-                        throw IOException("Source adapter must be synchronous")
+            if (mergeOutput != null) {
+                val approved = requireNotNull(approvedEvidence)
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                createStage(path).use { output -> mergeOutput(output) }
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                verifyRetained(id,approved,cancelled)
+            } else {
+                var captured: StagedCopyEvidence? = null
+                var invoked = false
+                var repeated = false
+                val owner = Thread.currentThread()
+                var accepting = true
+                try {
+                    if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
+                        throw StagedCopy.Cancelled()
+                    withSource { openSource, sourceCancelled, observedBytes ->
+                        if (Thread.currentThread() !== owner || !accepting) {
+                            throw IOException("Source adapter must be synchronous")
+                        }
+                        if (invoked) {
+                            repeated = true
+                            throw IOException("Source adapter repeated")
+                        }
+                        invoked = true
+                        if ((expectedBytes != null && expectedBytes != observedBytes) ||
+                            (observedBytes != null && observedBytes !in 0L..maxBytes))
+                            throw IOException("Scoped source length outside admitted bound")
+                        captured = StagedCopy.verifyObserved(openSource, { createStage(path) }, {
+                            if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
+                            Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
+                        }, maxBytes, observedBytes, progress) { cancelled() || sourceCancelled() }
                     }
-                    if (invoked) {
-                        repeated = true
-                        throw IOException("Source adapter repeated")
-                    }
-                    invoked = true
-                    if ((expectedBytes != null && expectedBytes != observedBytes) ||
-                        (observedBytes != null && observedBytes !in 0L..maxBytes))
-                        throw IOException("Scoped source length outside admitted bound")
-                    captured = StagedCopy.verifyObserved(openSource, { createStage(path) }, {
-                        if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
-                        Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-                    }, maxBytes, observedBytes, progress) { cancelled() || sourceCancelled() }
+                } finally {
+                    accepting = false
                 }
-            } finally {
-                accepting = false
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                if (repeated) throw IOException("Source adapter repeated")
+                val verified = captured ?: throw IOException("Source adapter did not complete verification")
+                if (approvedEvidence != null && approvedEvidence != verified)
+                    throw IOException("Approved stage evidence mismatch")
+                verified
             }
-            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            if (repeated) throw IOException("Source adapter repeated")
-            val verified = captured ?: throw IOException("Source adapter did not complete verification")
-            if (approvedEvidence != null && approvedEvidence != verified)
-                throw IOException("Approved stage evidence mismatch")
-            verified
         } catch (failure: Exception) {
             // Never remove a stage or repeat an effect after an uncertain journal write.
             val event = if (failure is StagedCopy.Cancelled) CopyEvent.CANCEL else CopyEvent.FAIL

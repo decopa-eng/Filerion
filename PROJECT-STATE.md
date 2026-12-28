@@ -21,6 +21,9 @@ TST-339 follow-up candidate (2026-12-28): explicit ordered distinct file mapping
 
 Candidate self-review: add explicit clear-all mapping action so incorrect permutations can be corrected even when every candidate is already assigned; clearing resets both selectors and disables set verification, guarded by same current dialog/tab/trail/root admission. Reuse mapping render; no provider work, persistence or new host method. Exact changed-source CI remains required.
 
+
+TST-339 candidate follow-up: internal-only ordered merge now reuses the existing PrivateCopyStager quota, exclusive app-private file creation, journal transition, force/close and independent readback, with the same explicit ordered row mapping and scoped stream checks as read-only verification. Validate each exact part and whole SHA-256 while streaming into a private file (one 64 KiB buffer), reject partial/mismatch/late scope failure; retain failed private stage under existing recovery policy and never mark VERIFIED without successful readback. Normalize cancellation to existing StagedCopy.Cancelled journal transition. One focused journal regression authored (768 total expected including prior set check). No UI path invokes merge; external picker still only excludes a single source identity and must be extended before enabling multi-source publication. No new grant/dependency, no writes to user/provider files, no physical or release claim. No local compilation/test; candidate CI required. Base 32b3cc3 Android run 52370884627 was pending at start; do not rerun unchanged baseline.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI

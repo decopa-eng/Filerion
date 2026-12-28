@@ -55,12 +55,31 @@ internal object SplitManifestImport {
                           listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
                           withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
                           cancelled: () -> Boolean = { false }): Boolean {
+        val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
+        return SplitMerge.verifyParts(manifest,adapter,cancelled)
+    }
+
+    /** Internal journal-owned merge only. No UI or external publication authority.
+     * Reuse the exact admission and per-row observation contract. */
+    fun stageSetObserved(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                         listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                         stager: PrivateCopyStager, id: java.util.UUID,
+                         withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                         cancelled: () -> Boolean = { false }): PrivateStageReceipt {
+        val adapter = orderedAdapter(manifestEntry,entries,listing,manifest,withRow)
+        return stager.stageMergedParts(id,manifest,adapter,cancelled)
+    }
+
+    private fun orderedAdapter(manifestEntry: DirectoryEntry, entries: List<DirectoryEntry>,
+                               listing: DirectoryResult.Entries, manifest: SplitMerge.Manifest,
+                               withRow: (DirectoryEntry, (Long?, () -> InputStream, () -> Boolean) -> Unit) -> Unit):
+                               (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit {
         SplitMerge.encode(manifest)
         val selected = entries.toList()
         if (!setEligible(manifestEntry,selected,listing,manifest))
             throw IOException("Incomplete or ambiguous part mapping")
         val parts = manifest.parts
-        return SplitMerge.verifyParts(manifest,{ index, consume ->
+        return { index, consume ->
             val entry = selected[index]
             withRow(entry) { size, open, stopped ->
                 if ((entry.sizeBytes != null && entry.sizeBytes != size) ||
@@ -68,7 +87,7 @@ internal object SplitManifestImport {
                     throw IOException("Part observation length changed")
                 consume(open,stopped)
             }
-        },cancelled)
+        }
     }
 
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries,

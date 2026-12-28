@@ -70,6 +70,69 @@ class ScopedObservedLengthTest {
         assertNull(stager.checkpoint(over))
     }
 
+    @Test fun orderedMergeUsesExistingJournalAndNeverVerifiesCorruptOrLateDeniedOutput() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val bytes = byteArrayOf(1,2,3,4,5,6,7)
+        val manifest = SplitMerge.inspect(7,3,{ ByteArrayInputStream(bytes) })
+        val manifestEntry = DirectoryEntry("manifest","plan.parts","text/plain",200,null)
+        val rows = listOf(DirectoryEntry("a","a.bin","application/octet-stream",3,null),
+            DirectoryEntry("b","b.bin","application/octet-stream",3,null),
+            DirectoryEntry("c","c.bin","application/octet-stream",1,null))
+        val listing = DirectoryResult.Entries(listOf(manifestEntry)+rows,true)
+        val parts = mapOf("a" to byteArrayOf(1,2,3),"b" to byteArrayOf(4,5,6),"c" to byteArrayOf(7))
+        fun stage(id: UUID, selected: List<DirectoryEntry> = rows, plan: SplitMerge.Manifest = manifest,
+                  payload: Map<String,ByteArray> = parts, failAfter: Boolean = false,
+                  stopAfter: Boolean = false, closeFailure: Boolean = false): PrivateStageReceipt =
+            SplitManifestImport.stageSetObserved(manifestEntry,selected,listing,plan,stager,id,{ row, consume ->
+                consume(row.sizeBytes,{ object : ByteArrayInputStream(payload.getValue(row.documentId)) {
+                    override fun close() { if (closeFailure) throw IOException("close failed") }
+                } },{ false })
+                if (row === rows.last()) {
+                    if (failAfter) throw SecurityException("Late scope loss")
+                    if (stopAfter) throw StagedCopy.Cancelled()
+                }
+            })
+        val ok = UUID.randomUUID()
+        val receipt = stage(ok)
+        assertEquals(StagedCopyEvidence(7,manifest.sha256),receipt.evidence)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(ok)?.progress?.phase)
+        assertEquals(receipt,stager.revalidate(ok))
+        assertArrayEquals(bytes,java.nio.file.Files.readAllBytes(root.resolve("$ok.stage")))
+        for (payload in listOf(parts+("b" to byteArrayOf(4,5,9)),
+                               parts+("b" to byteArrayOf(4,5)),
+                               parts+("b" to byteArrayOf(4,5,6,7)))) {
+            val id = UUID.randomUUID()
+            rejects { stage(id,payload=payload) }
+            assertEquals(CopyPhase.FAILED,stager.checkpoint(id)?.progress?.phase)
+            assertNull(stager.checkpoint(id)?.evidence)
+            rejects { stager.revalidate(id) }
+        }
+        val whole = UUID.randomUUID()
+        rejects { stage(whole,plan=SplitMerge.Manifest(7,3,"0".repeat(64),manifest.parts)) }
+        assertEquals(CopyPhase.FAILED,stager.checkpoint(whole)?.progress?.phase)
+        assertNull(stager.checkpoint(whole)?.evidence)
+        val denied = UUID.randomUUID()
+        try { stage(denied,failAfter=true); fail("Expected scope loss") } catch (_: SecurityException) { }
+        assertEquals(CopyPhase.FAILED,stager.checkpoint(denied)?.progress?.phase)
+        assertNull(stager.checkpoint(denied)?.evidence)
+        assertArrayEquals(bytes,java.nio.file.Files.readAllBytes(root.resolve("$denied.stage")))
+        val stopped = UUID.randomUUID()
+        rejects { stage(stopped,stopAfter=true) }
+        assertEquals(CopyPhase.CANCELLED,stager.checkpoint(stopped)?.progress?.phase)
+        assertNull(stager.checkpoint(stopped)?.evidence)
+        val closed = UUID.randomUUID()
+        rejects { stage(closed,closeFailure=true) }
+        assertEquals(CopyPhase.FAILED,stager.checkpoint(closed)?.progress?.phase)
+        val reused = UUID.randomUUID()
+        rejects { stage(reused,selected=listOf(rows[0],rows[0],rows[2])) }
+        assertNull(stager.checkpoint(reused))
+        val quotaId = UUID.randomUUID()
+        val small = PrivateCopyStager(temporary.newFolder().toPath(),workspaceBytes=6)
+        rejects { small.stageMergedParts(quotaId,manifest,{ _,_ -> error("Must not read") }) }
+        assertNull(small.checkpoint(quotaId))
+    }
+
     @Test fun gitWholeReadRequiresExactObservedLength() {
         val head = "ref: refs/heads/main\n".toByteArray()
         fun read(size: Long?) = GitHeadPreview.readObserved({ ByteArrayInputStream(head) },size)

@@ -2,7 +2,6 @@ package com.decopa.filerion.core
 
 import java.io.IOException
 import java.io.InputStream
-import java.io.InterruptedIOException
 import java.io.OutputStream
 import java.security.MessageDigest
 
@@ -89,7 +88,7 @@ internal object SplitMerge {
     }
 
     private fun check(cancelled: () -> Boolean) {
-        if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Part operation cancelled")
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
     }
     private fun eof(input: InputStream, cancelled: () -> Boolean) {
         check(cancelled)
@@ -225,7 +224,21 @@ internal object SplitMerge {
      * consumer exactly once. No stable-version or provenance claim. */
     fun verifyParts(manifest: Manifest,
                     withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
-                    cancelled: () -> Boolean = { false }): Boolean {
+                    cancelled: () -> Boolean = { false }): Boolean =
+        observeParts(manifest,withPart,null,cancelled)
+
+    /** Borrow an app-private output; the journal owner must close and reread it
+     * before marking VERIFIED. Never use this to write to a provider target. */
+    fun writeVerifiedParts(manifest: Manifest,
+                           withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                           output: OutputStream, cancelled: () -> Boolean = { false }) {
+        if (!observeParts(manifest,withPart,output,cancelled))
+            throw IOException("Merged part or whole digest mismatch")
+    }
+
+    private fun observeParts(manifest: Manifest,
+                             withPart: (Int, (() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                             output: OutputStream?, cancelled: () -> Boolean): Boolean {
         val parts = validate(manifest)
         val buffer = ByteArray(BUFFER_BYTES)
         val whole = digest()
@@ -250,7 +263,7 @@ internal object SplitMerge {
                         val stop = { cancelled() || stopped() }
                         check(stop)
                         val hash = open().use { input ->
-                            val actual = transfer(input,null,part.bytes,buffer,stop,whole)
+                            val actual = transfer(input,output,part.bytes,buffer,stop,whole)
                             eof(input,stop)
                             actual
                         }
