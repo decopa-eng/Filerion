@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "f9b162eaaa7147ccb59c420618ffdb7ec1beaced",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 168,
+  "unmatched_count": 167,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -27,7 +27,6 @@
         "TST-296",
         "TST-297",
         "TST-298",
-        "TST-337",
         "TST-339",
         "TST-353",
         "TST-355",
@@ -248,7 +247,8 @@
     "ids": [
       "TST-337"
     ],
-    "scope": "Bounded pasted manifest comparison to observed selected file; implementation authored, exact 728-test CI pending",
-    "remaining": "No manifest-file reading, other entry verification, source authenticity, Android UI or full acceptance."
+    "scope": "Initial manifest comparison host methods passed; refined scope source 5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba awaits 729-test CI",
+    "evidence": "docs/quality/CHECKSUM-MANIFEST-BUILD-52319618849.json",
+    "remaining": "No whole-manifest verification, actual editor or provider freshness."
   }
 }

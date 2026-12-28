@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 194,
+    "direct_partial_host": 195,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 168,
+    "unmatched_direct_evidence": 167,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1976,6 +1976,23 @@
       "host_run": 52317430200,
       "host_evidence": "docs/quality/NAME-SIMILARITY-BUILD-52317430200.json",
       "method_index": "docs/quality/JUNIT-METHODS-52317430200.json"
+    },
+    {
+      "key": "checksum_manifest_exact",
+      "name": "ChecksumManifestTest",
+      "blob_sha": "9133a8cd23055431d74f273cb6d9a096e211e56a",
+      "methods": [
+        "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+        "rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch",
+        "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste"
+      ],
+      "covered": "Strict pasted GNU-style basename records, exact selected observed object and digest comparison, malformed/duplicate/path rejection, bounded input/row count.",
+      "gap": "Historical initial manifest implementation; full loaded-list uniqueness and observed-length refinement pending 729 CI. No manifest-file reading, other file verification, live provider freshness, source authentication or actual Android editor behavior.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ChecksumManifestTest.kt",
+      "app_source": "3d9e6e4bde6556580bbc0c14fd6cb4b5c07dccfd",
+      "host_run": 52319618849,
+      "host_evidence": "docs/quality/CHECKSUM-MANIFEST-BUILD-52319618849.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52319618849.json"
     }
   ],
   "rows": [
@@ -11536,11 +11553,30 @@
         "FLR-19"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
-      "device_scenarios": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "checksum_manifest_exact"
+      ],
+      "device_scenarios": [
+        "D3"
+      ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse narrow manifest assertions; verify refined scope and actual editor on their own evidence.",
+      "host_method_refs": [
+        {
+          "group": "checksum_manifest_exact",
+          "methods": [
+            "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+            "rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch",
+            "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste"
+          ],
+          "registry_steps": [
+            "Verify valid and malformed manifests; attempt outside-root target and conflicting entries; compare provenance labels."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pasted basename-only manifest comparing one already observed digest, not all manifest targets or provenance; later scope refinement requires exact CI."
+        }
+      ]
     },
     {
       "id": "TST-338",
@@ -15124,6 +15160,25 @@
       "static_evidence": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
       "method_index": "docs/quality/JUNIT-METHODS-52318269084.json",
       "rows_with_method_subsets": 199,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "5e96a57ec9ea512fdd3f5301d3ff010aba0c01ba",
+      "previous_counts": {
+        "direct_partial_host": 194,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 168,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_manifest_exact"
+      ],
+      "note": "728 exact initial manifest methods passed. TST-337 narrow partial evidence; newer ambiguity refinement pending. Product statuses unchanged.",
+      "method_index": "docs/quality/JUNIT-METHODS-52319618849.json",
+      "rows_with_method_subsets": 200,
       "remaining_provisional_links": 0
     }
   ]

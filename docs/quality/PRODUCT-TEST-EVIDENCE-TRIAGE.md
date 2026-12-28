@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 194 |
+| direct_partial_host | 195 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 168 |
+| unmatched_direct_evidence | 167 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -200,3 +200,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [725/725 filename similarity build](NAME-SIMILARITY-BUILD-52317430200.json) and [method index](JUNIT-METHODS-52317430200.json) verified at f91639a7410ed9eddacd7455e2705268889acaa1. TST-049/360 narrow filename-only evidence linked; no content/image similarity or actual Android UI acceptance. 199 rows with method subsets; 168 unmatched. All 455 not_run. Backup rules revision bd589fff08b9a53c85ae66ba6e10f54b6ceb8253 awaits its exact result; no restore claim.
 
 2026-12-28: [Backup exclusion build (725/725)](BACKUP-EXCLUSIONS-BUILD-52318269084.json) and [method index](JUNIT-METHODS-52318269084.json) verified at bd589fff08b9a53c85ae66ba6e10f54b6ceb8253. Three unmatched IDs TST-039/171/341 now have separately typed static evidence for source exclusions and both compiled manifest references; no JVM assertion mapping added, no actual restore or logs claim, all 455 not_run. 168 remain unmatched to direct methods. Manifest comparison awaits 728-test CI.
+
+2026-12-28: [728/728 initial manifest build](CHECKSUM-MANIFEST-BUILD-52319618849.json) and [method index](JUNIT-METHODS-52319618849.json). TST-337 narrow partial host evidence only; later full-list/unique-name and length consistency fix awaits 729 CI. 200 rows with explicit methods, 167 unmatched, all 455 not_run.

@@ -667,4 +667,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Observed method identities and outcomes (725)](quality/JUNIT-METHODS-52317430200.json)
 - [Verified backup exclusion build (725 host tests and static guards)](quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json)
 - [Observed method identities and outcomes (725, backup)](quality/JUNIT-METHODS-52318269084.json)
+- [Verified initial checksum manifest build (728 host tests)](quality/CHECKSUM-MANIFEST-BUILD-52319618849.json)
+- [Observed method identities and outcomes (728)](quality/JUNIT-METHODS-52319618849.json)
 - [Prioritized unmatched implementation triage](quality/UNMATCHED-IMPLEMENTATION-TRIAGE.json)
