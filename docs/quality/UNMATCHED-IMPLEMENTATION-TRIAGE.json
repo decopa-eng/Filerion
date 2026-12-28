@@ -242,5 +242,12 @@
     ],
     "scope": "Explicit legacy/cloud/device-transfer exclusions authored at bd589fff08b9a53c85ae66ba6e10f54b6ceb8253; exact Foundation 52318269084 pending at initial observation",
     "remaining": "Real OS restore, logs, permitted settings validation and OEM behavior remain unqualified."
+  },
+  "additional_slice": {
+    "ids": [
+      "TST-337"
+    ],
+    "scope": "Bounded pasted manifest comparison to observed selected file; implementation authored, exact 728-test CI pending",
+    "remaining": "No manifest-file reading, other entry verification, source authenticity, Android UI or full acceptance."
   }
 }

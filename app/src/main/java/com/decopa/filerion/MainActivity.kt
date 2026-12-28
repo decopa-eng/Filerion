@@ -42,6 +42,7 @@ import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.FileChecksum
+import com.decopa.filerion.core.ChecksumManifest
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.core.StorageAnalysis
@@ -1355,7 +1356,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
-                        is PreviewContent.Checksum -> showChecksum(preview.value,snapshot,tabId,entry.sizeBytes == null)
+                        is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -1545,8 +1546,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showChecksum(evidence: StagedCopyEvidence, snapshot: DirectoryResult.Entries, tabId: Long,
-                             unknownSize: Boolean) {
+    private fun showChecksum(evidence: StagedCopyEvidence, entry: DirectoryEntry,
+                             snapshot: DirectoryResult.Entries, tabId: Long) {
         if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
@@ -1554,7 +1555,7 @@ class MainActivity : Activity() {
             setPadding(dp(12),dp(8),dp(12),dp(8))
         }
         content.addView(TextView(this).apply {
-            text = getString(if (unknownSize) R.string.checksum_unknown_notice
+            text = getString(if (entry.sizeBytes == null) R.string.checksum_unknown_notice
                 else R.string.checksum_notice,evidence.bytes)
         })
         content.addView(TextView(this).apply {
@@ -1582,7 +1583,8 @@ class MainActivity : Activity() {
         content.addView(check)
         content.addView(status)
         val dialog = AlertDialog.Builder(this).setTitle(R.string.checksum_title)
-            .setView(content).setPositiveButton(android.R.string.ok,null).create()
+            .setView(content).setNeutralButton(R.string.manifest_title,null)
+            .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         expected.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -1600,6 +1602,70 @@ class MainActivity : Activity() {
         }
         dialog.setOnDismissListener {
             expected.text?.clear()
+            status.text = ""
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
+                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            dialog.dismiss()
+            showChecksumManifest(evidence,entry,snapshot,tabId)
+        }
+    }
+
+    private fun showChecksumManifest(evidence: StagedCopyEvidence, entry: DirectoryEntry,
+                                     snapshot: DirectoryResult.Entries, tabId: Long) {
+        if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
+            !FileChecksum.eligible(entry,snapshot)) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.manifest_notice,DisplayLabel.safe(entry.displayName))
+        })
+        val input = EditText(this).apply {
+            hint = getString(R.string.manifest_input)
+            contentDescription = getString(R.string.manifest_input)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            minLines = 3
+            maxLines = 6
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                ChecksumManifest.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val check = Button(this).apply { setText(R.string.checksum_compare) }
+        content.addView(input)
+        content.addView(check)
+        content.addView(status)
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { status.text = "" }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        check.setOnClickListener {
+            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
+                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            status.setText(when (ChecksumManifest.compare(evidence,entry,snapshot,input.text.toString())) {
+                ChecksumManifest.Outcome.MATCH -> R.string.checksum_match
+                ChecksumManifest.Outcome.MISMATCH -> R.string.checksum_mismatch
+                ChecksumManifest.Outcome.NOT_LISTED -> R.string.manifest_not_listed
+                ChecksumManifest.Outcome.INVALID -> R.string.manifest_invalid
+            })
+        }
+        dialog.setOnDismissListener {
+            input.text?.clear()
             status.text = ""
             if (propertiesDialog === dialog) propertiesDialog = null
         }

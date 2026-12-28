@@ -1,0 +1,47 @@
+package com.decopa.filerion.core
+
+/** Strict, bounded GNU-style SHA-256 manifest subset for one already observed file.
+ * No path resolution, stream opening, provider lookup, mutation or provenance claim. */
+internal object ChecksumManifest {
+    const val MAX_CHARS = 8192
+    const val MAX_ROWS = 32
+    enum class Outcome { INVALID, NOT_LISTED, MATCH, MISMATCH }
+
+    fun compare(observed: StagedCopyEvidence, entry: DirectoryEntry,
+                snapshot: DirectoryResult.Entries, input: String): Outcome {
+        if (!FileChecksum.eligible(entry,snapshot) ||
+            DestinationNamePolicy.rejection(entry.displayName) != null ||
+            input.isEmpty() || input.length > MAX_CHARS) return Outcome.INVALID
+        // Only LF or CRLF record terminators; reject blank/interior malformed rows.
+        val lines = input.split('\n')
+        val count = if (lines.last().isEmpty()) lines.size-1 else lines.size
+        if (count !in 1..MAX_ROWS) return Outcome.INVALID
+        val names = HashSet<String>()
+        var matched: Boolean? = null
+        for (i in 0 until count) {
+            val raw = lines[i]
+            val line = if (i < lines.lastIndex && raw.endsWith('\r')) raw.dropLast(1) else raw
+            // GNU text marker "  " or binary marker " *", not escaped paths.
+            if (line.length < 67 || line[64] != ' ' ||
+                (line[65] != ' ' && line[65] != '*')) return Outcome.INVALID
+            val same = FileChecksum.matches(observed,line.substring(0,64)) ?: return Outcome.INVALID
+            val name = line.substring(66)
+            if (DestinationNamePolicy.rejection(name) != null ||
+                !names.add(DestinationNamePolicy.key(name))) return Outcome.INVALID
+            if (name == entry.displayName) matched = same
+        }
+        return when (matched) {
+            true -> Outcome.MATCH
+            false -> Outcome.MISMATCH
+            null -> Outcome.NOT_LISTED
+        }
+    }
+
+    // Bound editor text without truncating invalid input into a valid manifest.
+    fun overflowReplacement(remaining: Int, inserted: Int): String? {
+        require(remaining in 0..MAX_CHARS+1 && inserted >= 0)
+        if (inserted <= MAX_CHARS-remaining) return null
+        // NUL is disallowed in every valid manifest row; user may replace it explicitly.
+        return if (remaining <= MAX_CHARS) "\u0000" else ""
+    }
+}
