@@ -80,6 +80,27 @@ class NewDocumentExportTest {
         assertArrayEquals(bytes,target.bytes)
         assertTrue(Files.size(root.resolve("$id.checkpoint")) <= 256)
         expectIo { reopened.exportMergedDocument(receipt,Target("f".repeat(64)),sources) }
+
+        // Exercise the largest canonical v4 record without allocating a 32 MiB fixture.
+        val boundary = UUID.randomUUID()
+        val checkpoints = CopyCheckpointStore(root)
+        val max = StagedCopyEvidence(SplitMerge.MAX_BYTES,"1".repeat(64))
+        assertNotNull(checkpoints.begin(boundary))
+        assertNotNull(checkpoints.advance(boundary,0,CopyEvent.START))
+        assertNotNull(checkpoints.recordVerified(boundary,1,max,sources.commitment))
+        assertNotNull(checkpoints.beginExternalPublication(boundary,2,target.fingerprint,sources.commitment))
+        assertNotNull(checkpoints.advance(boundary,3,CopyEvent.FAIL))
+        assertEquals(CopyPhase.UNRESOLVED,checkpoints.read(boundary)?.progress?.phase)
+        val path = root.resolve("$boundary.checkpoint")
+        val canonical = Files.readAllBytes(path).toString(Charsets.UTF_8)
+        assertEquals(255,canonical.toByteArray(Charsets.UTF_8).size)
+        assertEquals(sources.commitment,checkpoints.read(boundary)?.mergeSourcesSha256)
+        for (bad in listOf(canonical.substringBeforeLast('|')+"|bad",
+                           canonical.replace("|33554432|","|33554433|"),
+                           canonical.replace("|33554432|","|033554432|"))) {
+            Files.write(path,bad.toByteArray(Charsets.UTF_8))
+            expectIo { checkpoints.read(boundary) }
+        }
     }
 
     @Test fun exactExportBindsTargetBeforeWritingAndPreservesStage() {

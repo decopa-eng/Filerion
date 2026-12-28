@@ -30,6 +30,9 @@ TST-339 — 2026-12-28: exact selected-part comparison 32b3cc3 CI 52370884627/jo
 
 TST-339 candidate: bind distinct manifest/part canonical document URI fingerprints to a durable sorted-set SHA-256 commitment in v4 checkpoint at VERIFIED; v1–v3 unchanged. Bound record fits existing 256-byte limit for merge max 32 MiB; 512-byte journal headroom retained. Require matching live source set before any target effect; reject every known exact source target, missing/wrong set and generic private/export recovery path. Preserve commitment across transitions; bound verified recovery permits explicit private discard only (no lost proof bypass). SAF derives fingerprints from exact row identities, not names; no raw URI persisted. New bound exporter internal only; UI merge/picker activation deferred until exact CI and live handoff review. Hidden provider aliases, atomic identity/durability and actual Android remain unqualified. One focused regression (769 expected), including restart, all exact alias targets, wrong/absent proof, reordered equivalent set and committed record. Previous 768 CI pending at observation. No local compile/test, permissions, dependencies or paid runner.
 
+
+Source-binding self-review: exercise the largest v4 UNRESOLVED checkpoint (32 MiB claim, 255 bytes, no 32 MiB fixture allocation), canonical readback, malformed commitment, out-of-budget and noncanonical length rejection in the same new regression. Existing 256-byte read/512-byte peak bounds remain. No extra test method or provider operation. CI still required.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI
