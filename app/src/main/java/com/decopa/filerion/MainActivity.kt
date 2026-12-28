@@ -381,6 +381,7 @@ class MainActivity : Activity() {
                             val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
                             if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                                 tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
+                            recentPreviews.observeListing(tabId,selectedTrail,delivered)
                             result = delivered
                             render()
                         }
@@ -398,12 +399,14 @@ class MainActivity : Activity() {
                     val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
                     if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                         tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
+                    recentPreviews.observeListing(tabId,selectedTrail,delivered)
                     result = delivered
                     passiveResult = other?.takeIf { read ->
                         panePair()?.other(tabId) == read.tab.id &&
                             read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
                     }?.let { read ->
                         val admitted = admitListingDelivery(read.listing,isGrantedTree(read.tab.root))
+                        recentPreviews.observeListing(read.tab.id,read.tab.trail,admitted)
                         if (admitted == DirectoryResult.Failure(ListingFailure.DENIED)) {
                             folderShortcuts.clearTab(read.tab.id)
                             recentPreviews.clearTab(read.tab.id)

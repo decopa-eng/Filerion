@@ -31,18 +31,47 @@ internal class RecentPreviews {
         if (observations.size > MAX_ROWS) observations.removeAt(observations.lastIndex)
     }
 
-    /** No stale names returned; a foreign, incomplete or ambiguous listing cannot
-     * resolve history. Returned objects are from the present listing, not history. */
+    /** Reconcile at every admitted listing delivery, not just when history opens.
+     * Observed loss of an entry, incomplete/ambiguous data, or changed known
+     * metadata must not allow an old reference to reappear on a later listing.
+     * No extra provider observation or access authority is introduced. */
+    fun observeListing(tabId: Long, trail: FolderTrail, listing: DirectoryResult) {
+        if (!enabled || observations.none { it.tabId == tabId && it.trail === trail }) return
+        if (listing is DirectoryResult.Entries) visible(tabId,trail,listing)
+        else clearContext(tabId,trail)
+    }
+
+    private fun clearContext(tabId: Long, trail: FolderTrail) {
+        observations.removeAll { it.tabId == tabId && it.trail === trail }
+    }
+
+    /** Return only present listing objects. Newly known optional metadata is
+     * bound to the observation so a later loss/change cannot revive it. */
     fun visible(tabId: Long, trail: FolderTrail, listing: DirectoryResult.Entries): List<DirectoryEntry> {
-        if (!enabled || !listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES) return emptyList()
+        if (!enabled) return emptyList()
+        if (observations.none { it.tabId == tabId && it.trail === trail }) return emptyList()
+        if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES) {
+            clearContext(tabId,trail)
+            return emptyList()
+        }
         val rows = HashMap<String,DirectoryEntry>()
-        for (entry in listing.entries) if (rows.put(entry.documentId,entry) != null) return emptyList()
-        val current = observations.filter { it.tabId == tabId && it.trail === trail }
-        val result = ArrayList<DirectoryEntry>(current.size)
-        for (item in current) {
+        for (entry in listing.entries) {
+            if (rows.put(entry.documentId,entry) != null) {
+                clearContext(tabId,trail)
+                return emptyList()
+            }
+        }
+        val result = ArrayList<DirectoryEntry>()
+        val iterator = observations.listIterator()
+        while (iterator.hasNext()) {
+            val item = iterator.next()
+            if (item.tabId != tabId || item.trail !== trail) continue
             val row = rows[item.entry.documentId]
-            if (row == null || row.isDirectory || !item.entry.matchesKnownMetadata(row)) observations.remove(item)
-            else result.add(row)
+            if (row == null || row.isDirectory || !item.entry.matchesKnownMetadata(row)) iterator.remove()
+            else {
+                iterator.set(item.copy(entry=row))
+                result.add(row)
+            }
         }
         return result
     }
