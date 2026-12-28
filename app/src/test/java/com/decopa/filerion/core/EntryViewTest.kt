@@ -117,6 +117,32 @@ class EntryViewTest {
         }
     }
 
+    @Test fun allocationFreeMimeGrammarMatchesPreviousPolicyExactly() {
+        val old = Regex("[A-Za-z0-9!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-]+/[A-Za-z0-9!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-]+")
+        fun check(mime: String) {
+            val expected = mime.length in 3..256 && old.matches(mime) &&
+                !mime.equals("vnd.android.document/directory",ignoreCase=true)
+            assertEquals(expected,ExportPolicy.validMime(mime))
+        }
+        // Exhaust every UTF-16 unit in both token positions. Include the
+        // surrogate/control cases rather than relaxing the original grammar.
+        for (n in 0..65535) {
+            val c = n.toChar()
+            check("a${c}/b")
+            check("a/b${c}")
+        }
+        for (mime in listOf("","a","/","a/","/b","a//b","a/b/c",
+            "VND.ANDROID.DOCUMENT/DIRECTORY","a/"+ "b".repeat(254),
+            "a/"+ "b".repeat(255),"a/b\n","a/b; charset=UTF-8")) check(mime)
+        val random = kotlin.random.Random(2026)
+        val alphabet = "AZaz09!#    @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {^_.+-/ ;\n"
+        repeat(2048) {
+            check(buildString { repeat(random.nextInt(0,270)) {
+                append(alphabet[random.nextInt(alphabet.length)])
+            } })
+        }
+    }
+
     @Test fun metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates() {
         val a=e("a","A",true,size=100,modified=0)
         val b=e("b","B",true,size=1,modified=2)

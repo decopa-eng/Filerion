@@ -97,11 +97,13 @@ object EntryView {
         // Precompute metadata once for the relevant sort. Invalid file MIME
         // or directory sizes never become known file lengths. A zero date is
         // the same unavailable sentinel used by EntryProperties.
-        val sizeKeys = java.util.IdentityHashMap<DirectoryEntry, Long?>(visible.size)
-        if (order == EntryOrder.SIZE_ASC || order == EntryOrder.SIZE_DESC)
-            for (entry in visible)
-                sizeKeys[entry] = if (StorageAnalysis.kindOf(entry) != null) entry.sizeBytes else null
-        fun fileSize(entry: DirectoryEntry): Long? = sizeKeys[entry]
+        val sizeKeys = if (order == EntryOrder.SIZE_ASC || order == EntryOrder.SIZE_DESC)
+            java.util.IdentityHashMap<DirectoryEntry, Long?>(visible.size).apply {
+                for (entry in visible)
+                    put(entry,if (StorageAnalysis.kindOf(entry) != null) entry.sizeBytes else null)
+            }
+        else null
+        fun fileSize(entry: DirectoryEntry): Long? = requireNotNull(sizeKeys)[entry]
         fun knownModified(entry: DirectoryEntry): Long? = entry.modifiedMillis?.takeIf { it > 0 }
         val comparator = Comparator<DirectoryEntry> { a, b ->
             if (a.isDirectory != b.isDirectory) {

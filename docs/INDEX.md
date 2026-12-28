@@ -629,3 +629,5 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [WP-11 qualification execution](project/QUALIFICATION-EXECUTION.md)
 - [Standard paired package diagnostic](../scripts/probe_standard_package.py)
 - [Measured standard APK paired shrink evidence](quality/STANDARD-PACKAGE-52271444858.json)
+- [Storage ranking and copy hygiene Foundation evidence](quality/QUALIFICATION-BUILD-52272173988.json)
+- [Vault shared-core buffer regression](quality/VAULT-SHARED-CORE-52272173983.json)

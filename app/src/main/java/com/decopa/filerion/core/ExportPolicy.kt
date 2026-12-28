@@ -3,9 +3,24 @@ package com.decopa.filerion.core
 /** Initial bounded single-file export; no directory or unknown representation. */
 internal object ExportPolicy {
     const val MAX_BYTES = 32L * 1024 * 1024
-    private val mimePattern = Regex("[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+")
+    /** Same restricted ASCII grammar as the original pattern; scan without
+     * constructing a regular-expression matcher for each listing row. */
+    fun validMime(mime: String): Boolean {
+        if (mime.length !in 3..256 || mime.equals("vnd.android.document/directory",ignoreCase=true))
+            return false
+        var slash = false
+        for (i in mime.indices) {
+            val c = mime[i]
+            if (c == '/') {
+                if (slash || i == 0 || i == mime.lastIndex) return false
+                slash = true
+            } else if (c !in 'A'..'Z' && c !in 'a'..'z' && c !in '0'..'9' &&
+                c !in "!#    private val mimePattern = Regex("[A-Za-z0-9!#$&^_.+-]+/[A-Za-z0-9!#$&^_.+-]+")
     fun validMime(mime: String): Boolean =
-        mime.length in 3..256 && mimePattern.matches(mime) && !mime.equals("vnd.android.document/directory", ignoreCase = true)
+        mime.length in 3..256 && mimePattern.matches(mime) && !mime.equals("vnd.android.document/directory", ignoreCase = true)^_.+-") return false
+        }
+        return slash
+    }
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         listing.entries.any { it === entry } && !entry.isDirectory &&
             entry.mimeType?.let(::validMime) == true &&
