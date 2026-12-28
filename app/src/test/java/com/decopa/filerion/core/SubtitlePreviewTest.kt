@@ -65,7 +65,11 @@ class SubtitlePreviewTest {
                            cue.replace("00:00:02,500","00:00:00,000"),
                            cue.replace(" --> "," -> "),cue.substringBeforeLast('\n'),
                            cue+"\n\n2\n00:00:00,000 --> 00:00:01,000\nlate",
+                           cue+"\n2\n00:00:03,000 --> 00:00:04,000\nmissing separator",
                            cue+"\u0000")) rejects { read(bad) }
+        val literalNumber = read(cue+"\n42\nordinary text")
+        assertEquals(1,literalNumber.cues)
+        assertTrue(literalNumber.text.endsWith("42\nordinary text"))
         rejects { SubtitlePreview.readObserved(row,listing,null,{ ByteArrayInputStream(
             byteArrayOf(0xc3.toByte(),0x28)) }) }
         val prefix = read(cue+"\n\n2\n00:00:03,000 --> 00:00:04,000\n"+"x".repeat(PlainTextPreview.MAX_CHARS))

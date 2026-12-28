@@ -120,3 +120,5 @@ D3/D4 TST-339 selection/progress candidate: complete-list exact unique rows only
 TST-378 candidate: open explicit scoped SRT preview on synthetic UTF-8 fixture; verify timecodes and literal markup/URLs, prefix disclosure for long file, invalid encoding/syntax/denial/cancellation explicit. No playback or legacy encoding support claimed; actual device not_run.
 
 TST-378 follow-up candidate: choose explicit Windows-1254 with synthetic Turkish legacy SRT, compare displayed text/encoding label, wrong UTF-8 selection and UTF-8 BOM conflict reject, prefix disclosure unchanged. No automatic fallback, actual device not_run.
+
+Candidate WP11-D properties: on small screen and large font inspect long metadata, scroll to every admitted action, verify stale dialog or revoked scope cannot start work. SRT missing separator fails, numeric dialogue remains literal; actual device not_run.

@@ -97,7 +97,16 @@ internal object SubtitlePreview {
             val end = time(timing,17)
             if (start < lastStart || end <= start) throw IOException("Unsupported subtitle interval")
             val bodyStart = cursor
-            while (cursor < lines.size && !lines[cursor].isBlank()) cursor++
+            while (cursor < lines.size && !lines[cursor].isBlank()) {
+                // Reject ambiguous nested cue headers rather than treating a
+                // missing blank separator as ordinary subtitle dialogue.
+                val line = lines[cursor]
+                if (line.isNotEmpty() && line.all { it in '0'..'9' } &&
+                    cursor+1 < lines.size && lines[cursor+1].let {
+                        it.length == 29 && it.regionMatches(12," --> ",0,5)
+                    }) throw IOException("Missing subtitle separator")
+                cursor++
+            }
             if (cursor == bodyStart) throw IOException("Missing subtitle text")
             if (count > 0) output.append("\n\n")
             output.append(index).append('\n').append(timing)

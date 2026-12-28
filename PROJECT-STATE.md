@@ -75,6 +75,9 @@ TST-378 follow-up candidate (2026-12-28): add explicit Windows-1254 Turkish SRT 
 
 2026-12-28 — TST-378 exact UTF-8 SRT ae6edaa CI 52379789907/job162017069547 passed 772/772 in 99 reports, zero failures/errors/skips, lint, signed standard APK 4632837 bytes zero permissions, planning 52379789910 passed. Two exact host methods linked to TST-378 partial only. Tool input evidence retains external cacerts historical delta. Integrate fbe9419 explicit Windows-1254 compatibility with boundary self-review: only fully terminated whitespace-only separator lines admit a clipped cue, trailing clipped CR discarded conservatively, existing method extended for both boundaries. No automatic encoding detection or fallback, no new method (772 expected), permission, dependency, provider read, playback or synchronization. Actual Android charset implementation and provider/UI, physical acceptance and release not_run; exact changed-source CI required.
 
+
+TST-378 / WP11-D candidate: reject ambiguous nested SRT cue header without a blank separator; numeric dialogue without timing remains literal. Existing malformed-subtitle regression extended (772 expected, no new method). File properties metadata and all existing actions share one native scrolling surface; keep dialog identity, scope guards, neutral/negative/positive actions, and reuse eligibility booleans for checksum, export and subtitle choices. No new provider access, permission, dependency or background work. Actual small-screen/large-font/rotation/accessibility behavior needs final device acceptance. Separate candidate while a7061af CI pending; changed-source CI required, no local pass claimed.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI
