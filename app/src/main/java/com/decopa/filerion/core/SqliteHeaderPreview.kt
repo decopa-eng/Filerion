@@ -25,7 +25,13 @@ internal object SqliteHeaderPreview {
             name.endsWith(".sqlite") || name.endsWith(".sqlite3") || name.endsWith(".db")
     }
 
-    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): SqliteHeader {
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): SqliteHeader =
+        readObserved(open,null,cancelled)
+
+    /** Only the fixed header is consumed; a known smaller file cannot contain it. */
+    fun readObserved(open: () -> InputStream, expectedBytes: Long?,
+                     cancelled: () -> Boolean = { false }): SqliteHeader {
+        if (expectedBytes != null && expectedBytes < HEADER) throw IOException("SQLite header exceeds observed length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted)
                 throw InterruptedIOException("SQLite header inspection cancelled")

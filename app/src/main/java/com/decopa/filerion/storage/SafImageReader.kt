@@ -23,8 +23,8 @@ class SafImageReader(context: Context) {
         // access after decoding, not merely after reading compressed bytes.
         var owned: Bitmap? = null
         try {
-            val result = scoped.read(tree, parentId, entry, snapshot, cancellation) { open, cancelled ->
-                val bytes = ImagePreviewPolicy.readObserved(open,entry.sizeBytes,cancelled)
+            val result = scoped.read(tree, parentId, entry, snapshot, cancellation) { open, cancelled, observedSize ->
+                val bytes = ImagePreviewPolicy.readObserved(open,observedSize,cancelled)
                 try {
                     cancellation.throwIfCanceled()
                     var target: PreviewDimensions? = null

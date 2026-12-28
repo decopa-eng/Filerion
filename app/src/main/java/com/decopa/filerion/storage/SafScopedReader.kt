@@ -21,19 +21,19 @@ internal class SafScopedReader(private val context: Context) {
 
     fun <T> read(tree: Uri, parentId: String?, entry: DirectoryEntry,
                  snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
-                 consume: (() -> InputStream, () -> Boolean) -> T): T =
-        withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target ->
+                 consume: (() -> InputStream, () -> Boolean, Long?) -> T): T =
+        withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
             consume({
                 cancellation.throwIfCanceled()
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 ParcelFileDescriptor.AutoCloseInputStream(descriptor)
-            }, { cancellation.isCanceled })
+            }, { cancellation.isCanceled }, observed.sizeBytes)
         }
 
     fun <T> withVerifiedTarget(tree: Uri, parentId: String?, entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
-                               action: (Uri) -> T): T {
+                               action: (Uri, DirectoryEntry) -> T): T {
         if (entry.mimeType == null) throw IOException("Missing MIME type")
         if (entry.isDirectory || snapshot.entries.none { it === entry } || tree.scheme != "content" ||
             !DocumentsContract.isTreeUri(tree)) throw IOException("Unsupported preview request")
@@ -90,7 +90,7 @@ internal class SafScopedReader(private val context: Context) {
         checkScope()
         val before = checkMetadata()
         checkScope()
-        val preview = action(target)
+        val preview = action(target, before)
         if (checkMetadata() != before) throw IOException("Metadata changed during scoped read")
         checkScope()
         return preview

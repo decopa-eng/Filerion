@@ -15,8 +15,8 @@ internal class SafDraftReader(context: Context) {
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextDraft {
         if (!TextDraftPolicy.eligible(entry, snapshot)) throw IOException("Unsupported draft")
-        return scoped.read(tree, parentId, entry, snapshot, cancellation) { source, cancelled ->
-            TextDraftPolicy.read(source, entry.sizeBytes, cancelled)
+        return scoped.read(tree, parentId, entry, snapshot, cancellation) { source, cancelled, observedSize ->
+            TextDraftPolicy.read(source, observedSize, cancelled)
         }
     }
 }

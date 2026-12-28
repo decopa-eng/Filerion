@@ -15,11 +15,17 @@ internal object FileChecksum {
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 
     fun read(entry: DirectoryEntry, listing: DirectoryResult.Entries,
-             open: () -> InputStream, cancelled: () -> Boolean = { false }): StagedCopyEvidence {
-        if (!eligible(entry,listing)) throw IOException("Unsupported checksum request")
+             open: () -> InputStream, cancelled: () -> Boolean = { false }): StagedCopyEvidence =
+        readObserved(entry,listing,entry.sizeBytes,open,cancelled)
+
+    fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
+                     open: () -> InputStream, cancelled: () -> Boolean = { false }): StagedCopyEvidence {
+        if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
+            (observedSize != null && observedSize !in 0L..MAX_BYTES))
+            throw IOException("Unsupported checksum request")
         val buffer = ByteArray(64 * 1024)
         try {
-            val size = entry.sizeBytes
+            val size = observedSize
             return if (size == null) StagedCopy.hashBounded(open,MAX_BYTES,buffer,cancelled)
                 else StagedCopy.hashExact(open,size,buffer,cancelled)
         } finally { buffer.fill(0) }

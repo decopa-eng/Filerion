@@ -13,6 +13,8 @@ internal class SafGitHeadReader(context: Context) {
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): GitHeadPreview.Head {
         if (!GitHeadPreview.eligible(entry,snapshot)) throw IOException("Unsupported HEAD inspection")
-        return scoped.read(tree,parentId,entry,snapshot,cancellation,GitHeadPreview::read)
+        return scoped.read(tree,parentId,entry,snapshot,cancellation) { open,cancelled,observedSize ->
+            GitHeadPreview.readObserved(open,observedSize,cancelled)
+        }
     }
 }

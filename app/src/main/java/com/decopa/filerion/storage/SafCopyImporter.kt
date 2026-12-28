@@ -29,7 +29,7 @@ internal class SafCopyImporter(context: Context, private val stager: PrivateCopy
         }
         if (entry.sizeBytes != null && entry.sizeBytes > maxBytes) throw IOException("Source exceeds bound")
         cancellation.throwIfCanceled()
-        return stager.stageScopedObserved(operationId, maxBytes, entry.sizeBytes, { cancellation.isCanceled }, progress) { consume ->
+        return stager.stageScopedObservedLength(operationId, maxBytes, entry.sizeBytes, { cancellation.isCanceled }, progress) { consume ->
             scoped.read(tree, parentId, entry, snapshot, cancellation, consume)
         }
     }

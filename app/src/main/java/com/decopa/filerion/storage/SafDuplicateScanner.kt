@@ -25,8 +25,8 @@ internal class SafDuplicateScanner(private val context: Context) {
         checkGrant()
         val report = DuplicateScan.scan(snapshot, { cancellation.isCanceled }) { entry, buffer ->
             checkGrant()
-            scoped.read(tree, parentId, entry, snapshot, cancellation) { source, cancelled ->
-                StagedCopy.hashExact(source, requireNotNull(entry.sizeBytes), buffer, cancelled)
+            scoped.read(tree, parentId, entry, snapshot, cancellation) { source, cancelled, observedSize ->
+                StagedCopy.hashExact(source, requireNotNull(observedSize), buffer, cancelled)
             }
         }
         checkGrant()

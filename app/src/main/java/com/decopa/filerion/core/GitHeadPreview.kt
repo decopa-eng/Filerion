@@ -14,7 +14,13 @@ internal object GitHeadPreview {
         BinaryPreview.eligible(entry,listing) && entry.displayName == "HEAD" &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES.toLong())
 
-    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): Head {
+    fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): Head =
+        readObserved(open,null,cancelled)
+
+    fun readObserved(open: () -> InputStream, expectedBytes: Long?,
+                     cancelled: () -> Boolean = { false }): Head {
+        if (expectedBytes != null && expectedBytes !in 1L..MAX_BYTES.toLong())
+            throw IOException("Unsupported Git HEAD length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
@@ -35,7 +41,7 @@ internal object GitHeadPreview {
                 }
             }
             check()
-            if (count !in 1..MAX_BYTES) invalid()
+            if (count !in 1..MAX_BYTES || (expectedBytes != null && count.toLong() != expectedBytes)) invalid()
             // Narrow ASCII subset; avoid controls, bidi and ambiguity in UI.
             val size=if (raw[count-1] == 10.toByte()) count-1 else count
             if (size == 0 || (0 until size).any { raw[it].toInt() !in 32..126 }) invalid()

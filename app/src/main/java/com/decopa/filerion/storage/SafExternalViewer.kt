@@ -17,7 +17,7 @@ class SafExternalViewer(context: Context) {
                 snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): Intent {
         if (!ExternalViewPolicy.eligible(entry, snapshot)) throw IOException("Unsupported external view")
         val mime = entry.mimeType ?: throw IOException("Missing MIME")
-        return scoped.withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target ->
+        return scoped.withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, _ ->
             // A fresh ACTION_VIEW contains only one document URI and read permission.
             // No tree-root URI, prefix/write/persistable flag, extra URI or explicit package.
             Intent(Intent.ACTION_VIEW).apply {

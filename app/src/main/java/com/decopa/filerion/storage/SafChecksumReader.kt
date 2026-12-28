@@ -12,7 +12,7 @@ internal class SafChecksumReader(context: Context) {
     private val scoped = SafScopedReader(context)
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): StagedCopyEvidence =
-        scoped.read(tree,parentId,entry,snapshot,cancellation) { open, cancelled ->
-            FileChecksum.read(entry,snapshot,open,cancelled)
+        scoped.read(tree,parentId,entry,snapshot,cancellation) { open, cancelled, observedSize ->
+            FileChecksum.readObserved(entry,snapshot,observedSize,open,cancelled)
         }
 }

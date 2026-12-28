@@ -23,8 +23,8 @@ internal object AppZipPreview {
                 snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ApkLayout {
         if (!ApkLayoutPreview.eligible(entry,snapshot)) throw IOException("APK layout not eligible")
         cancellation.throwIfCanceled()
-        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,cancelled ->
-            ApkLayoutPreview.inspect(workspace(context).read(source,entry.sizeBytes,cancelled),cancelled)
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, observedSize ->
+            ApkLayoutPreview.inspect(workspace(context).read(source,observedSize,cancelled),cancelled)
         }
     }
 
@@ -32,8 +32,8 @@ internal object AppZipPreview {
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): List<ZipMember> {
         if (!ZipPreviewPolicy.eligible(entry, snapshot)) throw IOException("ZIP preview not eligible")
         cancellation.throwIfCanceled()
-        return SafScopedReader(context).read(tree, parentId, entry, snapshot, cancellation) { source, cancelled ->
-            workspace(context).read(source, entry.sizeBytes, cancelled)
+        return SafScopedReader(context).read(tree, parentId, entry, snapshot, cancellation) { source, cancelled, observedSize ->
+            workspace(context).read(source, observedSize, cancelled)
         }
     }
 }

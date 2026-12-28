@@ -65,7 +65,17 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     internal fun stageScopedObserved(id: UUID, maxBytes: Long, expectedBytes: Long?,
                                      cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
-                                     withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt {
+                                     withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit): PrivateStageReceipt =
+        stageScopedObservedLength(id,maxBytes,expectedBytes,cancelled,progress) { consume ->
+            withSource { open, stopped -> consume(open,stopped,expectedBytes) }
+        }
+
+    /** The trusted adapter may learn a length before opening the source. Reserve
+     * the original conservative quota and finish its post-check before VERIFIED. */
+    @Synchronized
+    internal fun stageScopedObservedLength(id: UUID, maxBytes: Long, expectedBytes: Long?,
+                                           cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
+                                           withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit): PrivateStageReceipt {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
@@ -92,7 +102,7 @@ class PrivateCopyStager(private val directory: Path,
         staging = true
         try {
             return stageOwned(id, PeerReadGrant.MAX_BYTES, approved.bytes, cancelled,
-                progress, withSource, approved)
+                progress, { consume -> withSource { open, stopped -> consume(open,stopped,approved.bytes) } }, approved)
         } finally {
             staging = false
         }
@@ -100,7 +110,7 @@ class PrivateCopyStager(private val directory: Path,
 
     private fun stageOwned(id: UUID, maxBytes: Long, expectedBytes: Long?,
                            cancelled: () -> Boolean, progress: (TransferProgress) -> Unit,
-                           withSource: ((() -> InputStream, () -> Boolean) -> Unit) -> Unit,
+                           withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit,
                            approvedEvidence: StagedCopyEvidence?): PrivateStageReceipt {
         require(maxBytes >= 0 && (expectedBytes == null || expectedBytes >= 0))
         if (expectedBytes != null && expectedBytes > maxBytes) throw IOException("Size exceeds staging budget")
@@ -123,7 +133,7 @@ class PrivateCopyStager(private val directory: Path,
             try {
                 if (approvedEvidence != null && (cancelled() || Thread.currentThread().isInterrupted))
                     throw StagedCopy.Cancelled()
-                withSource { openSource, sourceCancelled ->
+                withSource { openSource, sourceCancelled, observedBytes ->
                     if (Thread.currentThread() !== owner || !accepting) {
                         throw IOException("Source adapter must be synchronous")
                     }
@@ -132,10 +142,13 @@ class PrivateCopyStager(private val directory: Path,
                         throw IOException("Source adapter repeated")
                     }
                     invoked = true
+                    if ((expectedBytes != null && expectedBytes != observedBytes) ||
+                        (observedBytes != null && observedBytes !in 0L..maxBytes))
+                        throw IOException("Scoped source length outside admitted bound")
                     captured = StagedCopy.verifyObserved(openSource, { createStage(path) }, {
                         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
                         Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
-                    }, maxBytes, expectedBytes, progress) { cancelled() || sourceCancelled() }
+                    }, maxBytes, observedBytes, progress) { cancelled() || sourceCancelled() }
                 }
             } finally {
                 accepting = false
