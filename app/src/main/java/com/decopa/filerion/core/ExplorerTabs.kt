@@ -6,7 +6,8 @@ internal data class ExplorerTab<T : Any>(
     val root: T,
     val trail: FolderTrail = FolderTrail.root(),
     val filter: String = "",
-    val order: EntryOrder = EntryOrder.NAME_ASC
+    val order: EntryOrder = EntryOrder.NAME_ASC,
+    val type: EntryFilter = EntryFilter.ALL
 )
 
 internal class ExplorerTabs<T : Any> {
@@ -55,8 +56,9 @@ internal class ExplorerTabs<T : Any> {
         if (index >= 0) items[index] = change(items[index])
     }
 
-    fun navigate(trail: FolderTrail) = update { it.copy(trail = trail, filter = "") }
+    fun navigate(trail: FolderTrail) = update { it.copy(trail = trail, filter = "", type = EntryFilter.ALL) }
     fun setFilter(filter: String) = update { it.copy(filter = filter.take(256)) }
+    fun setType(type: EntryFilter) = update { it.copy(type = type) }
     fun setOrder(order: EntryOrder) = update { it.copy(order = order) }
     fun clear() { items.clear(); activeId = null }
 

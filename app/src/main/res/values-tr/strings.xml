@@ -254,4 +254,9 @@
     <string name="vault_inspect_working">Seçilen yedek okunuyor…</string>
     <string name="vault_inspect_failed">Yedek kontrolü başarısız oldu, kesildi veya sınırı aştı. Hiçbir kasa değiştirilmedi.</string>
     <string name="vault_inspect_busy">Başka bir okuma henüz bitmedi. Bitince tekrar deneyin.</string>
+    <string name="filter_type">Yüklenen öğeleri türe göre filtrele</string>
+    <string name="filter_all">Tüm türler</string>
+    <string name="filter_folders">Klasörler</string>
+    <string name="filter_files">Türü bilinen dosyalar</string>
+    <string name="filter_unknown">Türü bilinmeyenler</string>
 </resources>

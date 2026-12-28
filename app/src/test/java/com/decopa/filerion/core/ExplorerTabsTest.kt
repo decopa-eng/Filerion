@@ -21,13 +21,16 @@ class ExplorerTabsTest {
         val trail = requireNotNull(FolderTrail.root().enter(folder, DirectoryResult.Entries(listOf(folder), true)))
         tabs.navigate(trail)
         tabs.setFilter("query")
+        tabs.setType(EntryFilter.IMAGE)
         tabs.setOrder(EntryOrder.SIZE_DESC)
         tabs.open("b")
         assertEquals("", tabs.active?.filter)
         assertEquals(EntryOrder.NAME_ASC, tabs.active?.order)
+        assertEquals(EntryFilter.ALL, tabs.active?.type)
         assertTrue(tabs.switch(a))
         assertSame(trail, tabs.active?.trail)
         assertEquals("query", tabs.active?.filter)
+        assertEquals(EntryFilter.IMAGE, tabs.active?.type)
         assertEquals(EntryOrder.SIZE_DESC, tabs.active?.order)
     }
 
@@ -100,10 +103,12 @@ class ExplorerTabsTest {
         val tabs = ExplorerTabs<String>()
         tabs.open("a")
         tabs.setFilter("x")
+        tabs.setType(EntryFilter.VIDEO)
         tabs.setOrder(EntryOrder.NAME_DESC)
         tabs.navigate(FolderTrail.root())
         assertEquals("", tabs.active?.filter)
         assertEquals(EntryOrder.NAME_DESC, tabs.active?.order)
+        assertEquals(EntryFilter.ALL, tabs.active?.type)
     }
 
     @Test fun filterBoundAndSnapshotIsolation() {

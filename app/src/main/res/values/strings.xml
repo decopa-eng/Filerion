@@ -254,4 +254,9 @@
     <string name="vault_inspect_working">Reading selected backup…</string>
     <string name="vault_inspect_failed">Backup check failed, was interrupted, or exceeded the limit. No vault was changed.</string>
     <string name="vault_inspect_busy">Another read has not yet ended. Try again after it ends.</string>
+    <string name="filter_type">Filter loaded entries by type</string>
+    <string name="filter_all">All types</string>
+    <string name="filter_folders">Folders</string>
+    <string name="filter_files">Known file types</string>
+    <string name="filter_unknown">Unknown type</string>
 </resources>

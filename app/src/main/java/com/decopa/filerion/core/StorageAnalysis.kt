@@ -33,6 +33,15 @@ internal object StorageAnalysis {
         else -> StorageKind.OTHER
     }
 
+    /** Shared classification for analysis and presentation filtering.
+     * A directory or invalid/unknown provider MIME is not a known file type. */
+    internal fun kindOf(entry: DirectoryEntry): StorageKind? {
+        if (entry.isDirectory) return null
+        val mime = entry.mimeType ?: return null
+        if (!ExportPolicy.validMime(mime)) return null
+        return classify(mime.lowercase(Locale.ROOT))
+    }
+
     fun analyze(listing: DirectoryResult.Entries): StorageReport? {
         val rows = listing.entries
         if (rows.size > DirectoryListing.MAX_ENTRIES ||
@@ -49,12 +58,12 @@ internal object StorageAnalysis {
                 folders++
                 continue
             }
-            val mime = entry.mimeType
-            if (mime == null || !ExportPolicy.validMime(mime)) {
+            val kind = kindOf(entry)
+            if (kind == null) {
                 unknown++
                 continue
             }
-            val index = classify(mime.lowercase(Locale.ROOT)).ordinal
+            val index = kind.ordinal
             counts[index]++
             val size = entry.sizeBytes
             if (size == null) missing[index]++

@@ -56,6 +56,7 @@ import android.content.pm.PackageManager
 import android.os.Process
 import com.decopa.filerion.core.EntryView
 import com.decopa.filerion.core.EntryOrder
+import com.decopa.filerion.core.EntryFilter
 import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
@@ -121,6 +122,7 @@ class MainActivity : Activity() {
     private val trail: FolderTrail get() = tabs.active?.trail ?: FolderTrail.root()
     private val filter: String get() = tabs.active?.filter.orEmpty()
     private val order: EntryOrder get() = tabs.active?.order ?: EntryOrder.NAME_ASC
+    private val type: EntryFilter get() = tabs.active?.type ?: EntryFilter.ALL
     private var openNewTab = false
     private var result: DirectoryResult? = null
     private var loading = false
@@ -1649,7 +1651,7 @@ class MainActivity : Activity() {
             }
             fun updateVisible() {
                 if (result !== listing) return
-                val visible = EntryView.select(listing.entries, filter, order)
+                val visible = EntryView.select(listing.entries, filter, order, type = type)
                 entryAdapter.replace(visible)
                 if (selecting) refreshSelection()
                 statusView.text = if (recoveryLoading) {
@@ -1668,7 +1670,7 @@ class MainActivity : Activity() {
                     getString(requireNotNull(message))
                 } else if (!listing.complete) {
                     getString(R.string.filtered_partial, visible.size, listing.entries.size)
-                } else if (filter.isNotBlank()) {
+                } else if (filter.isNotBlank() || type != EntryFilter.ALL) {
                     getString(R.string.filtered_count, visible.size, listing.entries.size)
                 } else {
                     getString(R.string.entry_count, listing.entries.size)
@@ -1719,6 +1721,39 @@ class MainActivity : Activity() {
                     }
                 }
             }
+            val typeLabels = EntryFilter.entries.map { kind ->
+                getString(when (kind) {
+                    EntryFilter.ALL -> R.string.filter_all
+                    EntryFilter.FOLDERS -> R.string.filter_folders
+                    EntryFilter.FILES -> R.string.filter_files
+                    EntryFilter.IMAGE -> R.string.storage_image
+                    EntryFilter.VIDEO -> R.string.storage_video
+                    EntryFilter.AUDIO -> R.string.storage_audio
+                    EntryFilter.ARCHIVE -> R.string.storage_archive
+                    EntryFilter.DOCUMENT -> R.string.storage_document
+                    EntryFilter.APPLICATION -> R.string.storage_application
+                    EntryFilter.OTHER -> R.string.storage_other
+                    EntryFilter.UNKNOWN -> R.string.filter_unknown
+                })
+            }
+            val typeFilter = Spinner(this).apply {
+                isEnabled = canSelect
+                contentDescription = getString(R.string.filter_type)
+                adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_item,
+                    typeLabels).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+                setSelection(type.ordinal, false)
+                onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+                    override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                        if (!validListing()) return
+                        val next = EntryFilter.entries.getOrNull(position) ?: return
+                        if (next == type) return
+                        if (selection.active(listing)) selection.clear(listing)
+                        tabs.setType(next)
+                        updateVisible()
+                    }
+                }
+            }
             val summary = FolderSummary.from(listing)
             val knownSize = summary.knownFileBytes?.let {
                 android.text.format.Formatter.formatFileSize(this, it)
@@ -1726,7 +1761,10 @@ class MainActivity : Activity() {
             column.addView(text(getString(R.string.loaded_summary, summary.folders, summary.files,
                 summary.unknownKind, knownSize, summary.unknownFileSizes), 13f, muted))
             column.addView(search)
-            column.addView(sort)
+            val viewOptions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            viewOptions.addView(typeFilter, LinearLayout.LayoutParams(0, -2, 1f))
+            viewOptions.addView(sort, LinearLayout.LayoutParams(0, -2, 1f))
+            column.addView(viewOptions)
             val analysisActions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             analysisActions.addView(button(R.string.storage_analysis, canSelect) {
                 if (validListing()) showStorageAnalysis(listing)
@@ -1791,7 +1829,7 @@ class MainActivity : Activity() {
                 val other = passiveResult?.takeIf { it.matches(peer) }?.listing
                 when (other) {
                     is DirectoryResult.Entries -> {
-                        val visible = EntryView.select(other.entries, peer.filter, peer.order)
+                        val visible = EntryView.select(other.entries, peer.filter, peer.order, type = peer.type)
                         secondary.addView(text(getString(if (other.complete) R.string.pane_count
                             else R.string.pane_partial, visible.size, other.entries.size), 12f, muted))
                         if (visible.isNotEmpty()) {

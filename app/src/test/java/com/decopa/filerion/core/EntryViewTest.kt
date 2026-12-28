@@ -46,4 +46,27 @@ class EntryViewTest {
     }
     @Test(expected=IllegalArgumentException::class)
     fun oversizedListingRejected() { view(List(513) { e(it.toString(),"a") }) }
+
+    @Test fun typeFilterUsesDeclaredMimeAndCombinesWithSearchAndOrdering() {
+        val folder=e("folder","photo",true)
+        val image=DirectoryEntry("image","photo.jpg","image/jpeg",10,1)
+        val video=DirectoryEntry("video","photo.mp4","video/mp4",20,2)
+        val fake=DirectoryEntry("fake","photo.jpg","text/plain",30,3)
+        val unknown=DirectoryEntry("unknown","photo.jpg",null,null,null)
+        val invalid=DirectoryEntry("invalid","photo.jpg","invalid mime",null,null)
+        val archive=DirectoryEntry("zip","backup.zip","application/zip",40,4)
+        val rows=listOf(folder,image,video,fake,unknown,invalid,archive)
+        fun select(type: EntryFilter, query: String="") =
+            EntryView.select(rows,query,EntryOrder.SIZE_DESC,Locale.ENGLISH,type)
+        assertEquals(listOf(folder),select(EntryFilter.FOLDERS))
+        assertEquals(listOf(image),select(EntryFilter.IMAGE,"PHOTO"))
+        assertEquals(listOf(video),select(EntryFilter.VIDEO))
+        assertEquals(listOf(fake),select(EntryFilter.DOCUMENT))
+        assertEquals(listOf(archive),select(EntryFilter.ARCHIVE))
+        assertEquals(listOf(archive,fake,video,image),select(EntryFilter.FILES))
+        assertEquals(setOf(unknown,invalid),select(EntryFilter.UNKNOWN).toSet())
+        assertTrue(select(EntryFilter.IMAGE,"backup").isEmpty())
+        assertSame(image,select(EntryFilter.IMAGE).single())
+        assertEquals(rows.size,select(EntryFilter.ALL).size)
+    }
 }
