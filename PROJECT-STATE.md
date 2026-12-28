@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Latest application change (2026-12-28):** checksum supports unknown reported size via existing bounded EOF hash (same 32 MiB cap), known-size exact path unchanged. Oversized input invalidates any prior comparison rather than retaining a valid digest. Two targeted regression methods authored; 717 expected. Prior 715 CI 52304485397 pending at observation; 712/712 last verified. No device/release promotion.
+
 **Latest copy/recovery evidence review (2026-12-28):** 26 registry rows audited against observed 712-source methods, 85 rows now have explicit method subsets. Current checksum source 6f02a18 Foundation 52304485397 pending, planning 52304485300 passed. No new app changes or repeat Android run; all 455 product statuses unchanged.
 
 **Latest application change (2026-12-28):** single-file SHA-256 digest and strict manual comparison in properties, exact scoped known-size read up to 32 MiB; three targeted host tests authored (715 expected). Prior 712/712 on 43c9eab verified; new CI pending. No source authenticity, stable version, manifest parsing, device or release claim.
@@ -805,3 +807,6 @@ WP-07-D: exact feeea07 planning CI 52167506054 succeeded; isolated SMB Android j
 
 
 11-F 2026-12-28. SHA-256 source review: exact bounded read and close/cancellation, no file writes, observed bytes not provenance; 715-test Foundation pending. Six exact 712-source test groups used to correct 52 coarse copy/stage/checkpoint links across 26 rows. No additional Android run. WP-11 in progress, WP-12 pending.
+
+
+11-F 2026-12-28. Planning 52304921612 on 2895f19 passed. Review of checksum UI identified oversized rejected paste retaining previous valid digest; replace overflow with invalid marker (max 65 chars) and clear displayed comparison via existing text watcher. Extend TST-037/159 bounded SHA-256 observation to unknown reported length using existing hashBounded through EOF, reject >32 MiB, distinguish unknown metadata in UI, retain known-length check and exact scoped reader. Two targeted tests authored, expected 717. Prior 715 Foundation 52304485397 in progress at observation. No manifest, source provenance, stable version, new permission or mutation authority. WP-11 in progress, WP-12 pending.

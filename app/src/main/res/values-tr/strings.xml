@@ -37,7 +37,8 @@
     <string name="checksum_match">Okunan baytlarla eşleşiyor; kaynak doğrulanmış değil.</string>
     <string name="checksum_mismatch">Okunan baytlarla eşleşmiyor.</string>
     <string name="checksum_invalid">Tam 64 ASCII onaltılık karakter girin.</string>
-    <string name="checksum_unavailable">Sağlama toplamı kullanılamıyor: bilinen boyut en fazla 32 MiB olmalı ve kapsamlı okuma tamamlanmalı.</string>
+    <string name="checksum_unknown_notice">Sağlayıcı boyutu bilinmiyor. Sınır içinde dosya sonuna kadar %1$d bayt okundu. Özet, okunan baytları gösterir; kaynak kimliğini veya kalıcı sürümü doğrulamaz.</string>
+    <string name="checksum_unavailable">Sağlama toplamı kullanılamıyor: 32 MiB sınırı içinde kapsamlı okuma tamamlanmalı.</string>
     <string name="properties">Özellikler</string>
     <string name="metadata_unknown">Bilinmiyor / kullanılamıyor</string>
     <string name="kind_file">Dosya</string>

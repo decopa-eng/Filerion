@@ -12,15 +12,26 @@ internal object FileChecksum {
             listing.entries.count { it.documentId == entry.documentId } == 1 &&
             listing.entries.any { it === entry } &&
             !entry.isDirectory && entry.mimeType?.let(ExportPolicy::validMime) == true &&
-            entry.sizeBytes != null && entry.sizeBytes <= MAX_BYTES
+            (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 
     fun read(entry: DirectoryEntry, listing: DirectoryResult.Entries,
              open: () -> InputStream, cancelled: () -> Boolean = { false }): StagedCopyEvidence {
         if (!eligible(entry,listing)) throw IOException("Unsupported checksum request")
         val buffer = ByteArray(64 * 1024)
         try {
-            return StagedCopy.hashExact(open,requireNotNull(entry.sizeBytes),buffer,cancelled)
+            val size = entry.sizeBytes
+            return if (size == null) StagedCopy.hashBounded(open,MAX_BYTES,buffer,cancelled)
+                else StagedCopy.hashExact(open,size,buffer,cancelled)
         } finally { buffer.fill(0) }
+    }
+
+    /** Android input filter: replace an oversized insertion with a deliberately
+     * invalid marker rather than silently retaining an earlier valid digest.
+     * At most 65 characters; deleting/replacing the marker is a new user edit. */
+    fun overflowReplacement(remainingLength: Int, insertedLength: Int): String? {
+        require(remainingLength in 0..65 && insertedLength >= 0)
+        if (insertedLength <= 64 - remainingLength) return null
+        return if (remainingLength <= 64) "!" else ""
     }
 
     /** Exactly 64 ASCII hex digits, no filename, prefix, whitespace or manifest grammar. */

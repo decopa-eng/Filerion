@@ -24,11 +24,11 @@ class FileChecksumTest {
             "ａ"+expected.drop(1),"g"+expected.drop(1))) assertNull(FileChecksum.matches(result,bad))
     }
 
-    @Test fun staleUnknownFolderAndOversizeNeverOpenSource() {
+    @Test fun staleUnknownMimeFolderAndOversizeNeverOpenSource() {
         val row = file()
         assertFalse(FileChecksum.eligible(row.copy(),listing(row)))
         assertFalse(FileChecksum.eligible(row,listing(row,row.copy())))
-        for (bad in listOf(file(null),file(FileChecksum.MAX_BYTES+1),
+        for (bad in listOf(file(FileChecksum.MAX_BYTES+1),
             row.copy(mimeType=null),row.copy(mimeType="vnd.android.document/directory"),
             row.copy(mimeType="invalid mime"))) {
             assertFalse(FileChecksum.eligible(bad,listing(bad)))
@@ -58,5 +58,46 @@ class FileChecksumTest {
         val empty=file(0)
         assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             FileChecksum.read(empty,listing(empty),{ ByteArrayInputStream(byteArrayOf()) }).sha256)
+    }
+
+    @Test fun unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence() {
+        val row=file(null)
+        val l=listing(row)
+        assertTrue(FileChecksum.eligible(row,l))
+        val observed=FileChecksum.read(row,l,{ ByteArrayInputStream("abc".toByteArray()) })
+        assertEquals(3L,observed.bytes)
+        assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",observed.sha256)
+        var remaining=FileChecksum.MAX_BYTES+1
+        var closed=false
+        rejects { FileChecksum.read(row,l,{
+            object : java.io.InputStream() {
+                override fun read(): Int = error("Use bounded buffered reads")
+                override fun read(b: ByteArray, off: Int, len: Int): Int {
+                    if (remaining==0L) return -1
+                    val n=minOf(remaining,len.toLong()).toInt()
+                    java.util.Arrays.fill(b,off,off+n,0.toByte())
+                    remaining-=n
+                    return n
+                }
+                override fun close() { closed=true }
+            }
+        }) }
+        assertEquals(0L,remaining)
+        assertTrue(closed)
+    }
+
+    @Test fun oversizedDigestInsertionCannotRetainAnApparentlyValidValue() {
+        val expected="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        val observed=StagedCopyEvidence(3,expected)
+        assertNull(FileChecksum.overflowReplacement(0,64))
+        assertNull(FileChecksum.overflowReplacement(63,1))
+        for ((remaining,inserted) in listOf(0 to 65,32 to 64,64 to 1,0 to Int.MAX_VALUE)) {
+            val marker=requireNotNull(FileChecksum.overflowReplacement(remaining,inserted))
+            val value=expected.take(remaining)+marker
+            assertTrue(value.length<=65)
+            assertNull(FileChecksum.matches(observed,value))
+        }
+        assertEquals("",FileChecksum.overflowReplacement(65,1))
+        assertNull(FileChecksum.overflowReplacement(64,0))
     }
 }

@@ -1294,7 +1294,7 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
-                        is PreviewContent.Checksum -> showChecksum(preview.value,snapshot,tabId)
+                        is PreviewContent.Checksum -> showChecksum(preview.value,snapshot,tabId,entry.sizeBytes == null)
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -1483,14 +1483,18 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showChecksum(evidence: StagedCopyEvidence, snapshot: DirectoryResult.Entries, tabId: Long) {
+    private fun showChecksum(evidence: StagedCopyEvidence, snapshot: DirectoryResult.Entries, tabId: Long,
+                             unknownSize: Boolean) {
         if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
         }
-        content.addView(TextView(this).apply { text = getString(R.string.checksum_notice,evidence.bytes) })
+        content.addView(TextView(this).apply {
+            text = getString(if (unknownSize) R.string.checksum_unknown_notice
+                else R.string.checksum_notice,evidence.bytes)
+        })
         content.addView(TextView(this).apply {
             text = evidence.sha256
             typeface = Typeface.MONOSPACE
@@ -1505,10 +1509,9 @@ class MainActivity : Activity() {
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
-            // Do not silently truncate a longer pasted checksum into a valid one.
-            filters = arrayOf(InputFilter { source,start,end,dest,dstart,dend ->
-                if (dest.length - (dend-dstart) + (end-start) > 64)
-                    dest.subSequence(dstart,dend) else null
+            // An oversized paste must invalidate any previous valid value.
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                FileChecksum.overflowReplacement(dest.length - (dend-dstart),end-start)
             })
         }
         val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
