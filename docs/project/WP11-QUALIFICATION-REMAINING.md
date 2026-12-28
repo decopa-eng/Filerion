@@ -1,10 +1,11 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-28
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Application source `b3334b23d829bdc82cf94932f12be0471ef89539`; current graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; latest verified application source `5e64f6c7ffa2347fd057ae64d185d51cda06209f` (717/717); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
 
-- [Final standard Android build](../quality/QUALIFICATION-BUILD-52274602448.json): 696/696 host tests, 83 reports, no failures/errors/skips, lint, signed 4,218,432-byte debug APK, zero declared permissions. Isolated Connect candidate has only INTERNET and ACCESS_LOCAL_NETWORK; not the standard application.
+- [Latest verified standard Android build](../quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json): 717/717, 85 reports, signed 4,280,928-byte debug APK, zero requested permissions; [individual method outcomes](../quality/JUNIT-METHODS-52305373732.json). Newer denial fixes await exact 718-test results; no retained APK or device acceptance.
+- [Historical standard Android build](../quality/QUALIFICATION-BUILD-52274602448.json): 696/696 host tests, 83 reports, no failures/errors/skips, lint, signed 4,218,432-byte debug APK, zero declared permissions. Isolated Connect candidate has only INTERNET and ACCESS_LOCAL_NETWORK; not the standard application.
 - [Runtime graph](../quality/STANDARD-RUNTIME-52276982708.json): two resolved artifacts, exact previous graph and independently retrieved JAR hashes/lengths, 0/2 OSV coordinate matches.
 - [Build/test graphs](../quality/STANDARD-BUILD-52282668084.json): 111 buildscript, 68 lint, 4 test-runtime Maven coordinates; 126 unique across all scopes, 124 fresh OSV queries + two same-day runtime observations, no matched coordinates. Full nodes/edges retained. Does not establish complete execution classpaths, actual bundled binaries, distribution/JDK/SDK advisories, provenance or licensing clearance.
 - [Paired package measurement](../quality/STANDARD-PACKAGE-52271444858.json): 4,218,220 to 887,207 bytes on prior exact source 485e403; 78.97% measured size decrease, diagnostic not adopted. Current source differs; no equivalence, runtime or RAM/CPU claim.
@@ -21,7 +22,7 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 | SQLite snapshot and backup retention | FIND-053, FIND-120 | Header inspection only for SQLite; no live snapshot consistency claim or automatic deletion of last recoverable backup. |
 | Journal and durability | FIND-060 | Retain uncertain checkpoints and require explicit review; host atomic record and digest evidence is not external provider durability. |
 
-Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 696 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
+Machine registers remain authoritative: 143 findings, 135 open and 8 resolved_planning; all 18 critical open. No invented resolution. The 455 proposed product test IDs remain not_run; the 717 observed JVM tests are different evidence. Some proposed capabilities are not implemented; do not run their physical tests or mark them passed for a narrower build.
 
 ## Remaining execution order
 

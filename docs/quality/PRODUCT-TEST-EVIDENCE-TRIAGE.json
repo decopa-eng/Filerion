@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 205,
+    "direct_partial_host": 204,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 158,
+    "unmatched_direct_evidence": 159,
     "device_scenario_partial": 5,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -1132,6 +1132,104 @@
       "host_run": 52305373732,
       "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
       "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "duplicate_observation_exact",
+      "name": "DuplicateScanTest",
+      "blob_sha": "77669669f54722d3b7553589dcb6bcbf979a3319",
+      "methods": [
+        "sameSizeSameBytesMatchButDifferentBytesDoNot",
+        "uniqueSizeAndExcludedRowsAreNeverOpened",
+        "partialListingAndEmptyFiles",
+        "duplicateIdentityAndOversizedListingFailBeforeRead",
+        "wholeSizeGroupSkippedWhenOverBudget",
+        "failedReadsStillPreventLaterGroupFromExceedingBudget",
+        "cancellationDiscardsPartialReport",
+        "exactHashRejectsShortLongAndInvalidProgress",
+        "exactHashMatchesKnownShaAndClosesStream",
+        "mismatchedReaderEvidenceNeverAdmitted"
+      ],
+      "covered": "Observed-size filtering and exact SHA-256 matching; duplicate/oversized snapshot, budget, invalid progress, length and cancellation guards.",
+      "gap": "Historical 717-source behavior only; no alias/reclaim, stable provider version, SHA-512 or grant-revoke proof. Denial correction is awaiting its own build.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "storage_metrics_exact",
+      "name": "StorageAnalysisTest",
+      "blob_sha": "04b97419c602e6087a766e1643a33ae6a522a657",
+      "methods": [
+        "emptyAndPartialListing",
+        "kindsAndKnownBytesAccountForEveryLoadedRow",
+        "unknownAndZeroSizeAreNotConfused",
+        "overflowDoesNotWrapOrLoseDeclaredBytes",
+        "duplicateIdentityAndOversizedSnapshotRejected",
+        "boundedTopMatchesFullSortWithMixedSizesTiesAndInputOrders",
+        "categoryActionsMatchExactlyTheReportedLoadedFiles"
+      ],
+      "covered": "Loaded logical metadata and unknown coverage, exact BigInteger sums, duplicate identity rejection, bounded ranking and category filtering.",
+      "gap": "No allocated/free-space/recursive accounting, hardlink alias or reclaim, cancellation/provider reauthorization, cleanup or actual UI.",
+      "path": "app/src/test/java/com/decopa/filerion/core/StorageAnalysisTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "document_comparison_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "7bd88a784b1950cb97c5e498089896f4cab619f0",
+      "methods": [
+        "observedBytesRatherThanDeclaredMetadataDetermineResult",
+        "boundedReadAndCancellationNeverReturnPartialComparison"
+      ],
+      "covered": "Exact observed length/digest equality, over-budget/cancel/close failure rejects comparison.",
+      "gap": "No normalized text comparison, stable provider version, merge/split, or real OS grants.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "transfer_observation_exact",
+      "name": "TransferProgressTest",
+      "blob_sha": "704007e92e33b5ab2210a5358238d423aa5df6e6",
+      "methods": [
+        "exactCopyAndReadbackCounts",
+        "unknownCopyTotalNotInvented",
+        "progressDoesNotCertifyCorruptReadback",
+        "cancellationStillStopsObservedCopy"
+      ],
+      "covered": "Separate exact copy/readback counts, unknown totals, full progress not evidence of integrity, cancellation stops copy.",
+      "gap": "No durable queue, pause/resume, actual UI, provider durability or measured throughput.",
+      "path": "app/src/test/java/com/decopa/filerion/core/TransferProgressTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
+    },
+    {
+      "key": "byte_budget_exact",
+      "name": "ByteBudgetTest",
+      "blob_sha": "489b18313e395944697e595ab13056eb2b6df50f",
+      "methods": [
+        "reserveAndRelease",
+        "rejectsOverBudget",
+        "rejectsOverflow",
+        "rejectsOverRelease",
+        "exactLimitAllowed"
+      ],
+      "covered": "Pure bounded accounting, reserve/release, overflow/over-release rejection.",
+      "gap": "No concurrent scheduler, eviction, actual failed-task release or process persistence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt",
+      "app_source": "5e64f6c7ffa2347fd057ae64d185d51cda06209f",
+      "host_run": 52305373732,
+      "host_evidence": "docs/quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
     }
   ],
   "rows": [
@@ -1309,11 +1407,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "transfer_progress"
+        "transfer_observation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "transfer_observation_exact",
+          "methods": [
+            "exactCopyAndReadbackCounts",
+            "unknownCopyTotalNotInvented",
+            "cancellationStillStopsObservedCopy"
+          ],
+          "registry_steps": [
+            "Persist bounded queue and progress; user stop pauses."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-008",
@@ -2022,14 +2134,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates",
-        "checksum_refinement_exact"
+        "checksum_refinement_exact",
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "checksum_refinement_exact",
@@ -2038,6 +2150,17 @@
             "staleUnknownMimeFolderAndOversizeNeverOpenSource",
             "changedLengthAndLateCancellationDoNotReturnEvidence",
             "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence"
+          ],
+          "registry_steps": [
+            "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "exactHashRejectsShortLongAndInvalidProgress",
+            "exactHashMatchesKnownShaAndClosesStream"
           ],
           "registry_steps": [
             "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
@@ -2058,11 +2181,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "document_compare"
+        "document_comparison_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "document_comparison_exact",
+          "methods": [
+            "observedBytesRatherThanDeclaredMetadataDetermineResult",
+            "boundedReadAndCancellationNeverReturnPartialComparison"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-039",
@@ -2280,12 +2416,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis",
-        "entry_properties"
+        "entry_properties",
+        "storage_metrics_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "emptyAndPartialListing",
+            "kindsAndKnownBytesAccountForEveryLoadedRow",
+            "unknownAndZeroSizeAreNotConfused",
+            "overflowDoesNotWrapOrLoseDeclaredBytes"
+          ],
+          "registry_steps": [
+            "Report logical/allocated/free separately and label unknown coverage."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-046",
@@ -2317,13 +2468,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [
         "D6"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "sameSizeSameBytesMatchButDifferentBytesDoNot",
+            "duplicateIdentityAndOversizedListingFailBeforeRead",
+            "exactHashRejectsShortLongAndInvalidProgress",
+            "mismatchedReaderEvidenceNeverAdmitted"
+          ],
+          "registry_steps": [
+            "Exact duplicate verification, hardlinks not separate reclaimable objects."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-048",
@@ -2417,12 +2583,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "byte_budget",
-        "workspace_quota"
+        "workspace_quota",
+        "byte_budget_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "byte_budget_exact",
+          "methods": [
+            "reserveAndRelease",
+            "rejectsOverBudget",
+            "rejectsOverflow",
+            "rejectsOverRelease",
+            "exactLimitAllowed"
+          ],
+          "registry_steps": [
+            "Bound memory/disk cache; durable state outside eviction."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-054",
@@ -3246,22 +3428,48 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "byte_budget",
         "directory_listing",
         "image_preview",
         "folder_trail",
         "workspace_quota",
-        "staged_copy_exact"
+        "staged_copy_exact",
+        "byte_budget_exact",
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "staged_copy_exact",
           "methods": [
             "sourceOverBudgetNeverWritesPastLimit",
             "cancellationDuringReadbackCannotProduceEvidence"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "byte_budget_exact",
+          "methods": [
+            "reserveAndRelease",
+            "rejectsOverBudget",
+            "rejectsOverflow",
+            "exactLimitAllowed"
+          ],
+          "registry_steps": [
+            "Shared bounded budgets, cancellation/backpressure."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "wholeSizeGroupSkippedWhenOverBudget",
+            "failedReadsStillPreventLaterGroupFromExceedingBudget",
+            "cancellationDiscardsPartialReport"
           ],
           "registry_steps": [
             "Shared bounded budgets, cancellation/backpressure."
@@ -3998,11 +4206,25 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "storage_metrics_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "emptyAndPartialListing",
+            "kindsAndKnownBytesAccountForEveryLoadedRow",
+            "unknownAndZeroSizeAreNotConfused"
+          ],
+          "registry_steps": [
+            "Expose scope, unknown coverage and reauthorization; test partial, revoke and empty states. SRC-017."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-134",
@@ -4588,17 +4810,17 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates",
         "dav_stage",
         "cloud_read",
         "stage_evidence_exact",
-        "checksum_refinement_exact"
+        "checksum_refinement_exact",
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "stage_evidence_exact",
@@ -4620,6 +4842,18 @@
             "changedLengthAndLateCancellationDoNotReturnEvidence",
             "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence",
             "oversizedDigestInsertionCannotRetainAnApparentlyValidValue"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "exactHashRejectsShortLongAndInvalidProgress",
+            "exactHashMatchesKnownShaAndClosesStream",
+            "mismatchedReaderEvidenceNeverAdmitted"
           ],
           "registry_steps": [
             "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
@@ -5193,13 +5427,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "storage_metrics_exact"
       ],
       "device_scenarios": [
         "D6"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "kindsAndKnownBytesAccountForEveryLoadedRow",
+            "unknownAndZeroSizeAreNotConfused",
+            "overflowDoesNotWrapOrLoseDeclaredBytes",
+            "duplicateIdentityAndOversizedSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Report typed metrics and uncertainty; deduplicate supported identity, detect aliases, avoid promising reclaimed bytes on sparse/reflink/remote storage."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-188",
@@ -5441,20 +5690,54 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates",
-        "document_compare",
-        "transfer_progress",
-        "staged_copy_exact"
+        "staged_copy_exact",
+        "document_comparison_exact",
+        "transfer_observation_exact",
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "staged_copy_exact",
           "methods": [
             "sameLengthCorruptionFails",
             "cancellationDuringReadbackCannotProduceEvidence"
+          ],
+          "registry_steps": [
+            "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "document_comparison_exact",
+          "methods": [
+            "observedBytesRatherThanDeclaredMetadataDetermineResult",
+            "boundedReadAndCancellationNeverReturnPartialComparison"
+          ],
+          "registry_steps": [
+            "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "transfer_observation_exact",
+          "methods": [
+            "progressDoesNotCertifyCorruptReadback",
+            "cancellationStillStopsObservedCopy"
+          ],
+          "registry_steps": [
+            "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "wholeSizeGroupSkippedWhenOverBudget",
+            "failedReadsStillPreventLaterGroupFromExceedingBudget",
+            "cancellationDiscardsPartialReport"
           ],
           "registry_steps": [
             "Expose verification level and cost; separate content match from durability and trust; adaptive concurrency and cancellation."
@@ -6387,15 +6670,15 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "dav_stage",
-        "transfer_progress",
         "stage_evidence_exact",
-        "staged_copy_exact"
+        "staged_copy_exact",
+        "transfer_observation_exact"
       ],
       "device_scenarios": [
         "D4"
       ],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse narrow listed host assertion subsets; full scenario and other historical links remain unqualified.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "stage_evidence_exact",
@@ -6411,6 +6694,17 @@
           "group": "staged_copy_exact",
           "methods": [
             "sameLengthCorruptionFails"
+          ],
+          "registry_steps": [
+            "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "transfer_observation_exact",
+          "methods": [
+            "exactCopyAndReadbackCounts",
+            "progressDoesNotCertifyCorruptReadback"
           ],
           "registry_steps": [
             "Verify actual output length/digest and distinguish transfer outcome from storage reclamation; actionable redacted diagnosis with explicit uncertainty."
@@ -7491,14 +7785,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis",
-        "entry_properties"
+        "entry_properties",
+        "storage_metrics_exact"
       ],
       "device_scenarios": [
         "D6"
       ],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "emptyAndPartialListing",
+            "kindsAndKnownBytesAccountForEveryLoadedRow",
+            "duplicateIdentityAndOversizedSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Build summaries; interrupt enumeration; revoke provider and refresh; compare exact known identities."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-300",
@@ -8254,14 +8562,14 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates",
-        "checksum_refinement_exact"
+        "checksum_refinement_exact",
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact SHA-256 method subset; scope and provenance residual remain open.",
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
       "host_method_refs": [
         {
           "group": "checksum_refinement_exact",
@@ -8269,6 +8577,18 @@
             "exactObservedBytesAndStrictExpectedDigestComparison",
             "changedLengthAndLateCancellationDoNotReturnEvidence",
             "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence"
+          ],
+          "registry_steps": [
+            "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "cancellationDiscardsPartialReport",
+            "exactHashRejectsShortLongAndInvalidProgress",
+            "exactHashMatchesKnownShaAndClosesStream"
           ],
           "registry_steps": [
             "Compute reference digests; change source during read; compare legacy and provider evidence; cancel large input."
@@ -8305,11 +8625,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "document_compare"
+        "document_comparison_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "document_comparison_exact",
+          "methods": [
+            "observedBytesRatherThanDeclaredMetadataDetermineResult",
+            "boundedReadAndCancellationNeverReturnPartialComparison"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-339",
@@ -8603,12 +8936,28 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis",
-        "directory_listing"
+        "directory_listing",
+        "storage_metrics_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "emptyAndPartialListing",
+            "kindsAndKnownBytesAccountForEveryLoadedRow",
+            "unknownAndZeroSizeAreNotConfused",
+            "overflowDoesNotWrapOrLoseDeclaredBytes",
+            "duplicateIdentityAndOversizedSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Scan fixture and compare typed metrics; interrupt enumeration; inspect partial coverage."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-353",
@@ -8638,11 +8987,24 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "analysis"
+        "storage_metrics_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "storage_metrics_exact",
+          "methods": [
+            "boundedTopMatchesFullSortWithMixedSizesTiesAndInputOrders",
+            "categoryActionsMatchExactlyTheReportedLoadedFiles"
+          ],
+          "registry_steps": [
+            "Filter and sort candidates; replace target; initiate cleanup from stale result."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-355",
@@ -8654,13 +9016,12 @@
         "FLR-23"
       ],
       "product_status": "not_run",
-      "classification": "direct_partial_host",
-      "host_evidence_groups": [
-        "analysis"
-      ],
+      "classification": "unmatched_direct_evidence",
+      "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "No exact direct assertion for scan refresh/cancel/reopen reviewed; identify actual lifecycle evidence before adding tests.",
+      "host_method_refs": []
     },
     {
       "id": "TST-356",
@@ -8674,11 +9035,26 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "sameSizeSameBytesMatchButDifferentBytesDoNot",
+            "uniqueSizeAndExcludedRowsAreNeverOpened",
+            "exactHashRejectsShortLongAndInvalidProgress",
+            "mismatchedReaderEvidenceNeverAdmitted"
+          ],
+          "registry_steps": [
+            "Run candidate filtering then full verification; mutate one item during read."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-357",
@@ -8724,11 +9100,23 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "duplicates"
+        "duplicate_observation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse stated host evidence for exact covered assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "duplicate_observation_exact",
+          "methods": [
+            "cancellationDiscardsPartialReport"
+          ],
+          "registry_steps": [
+            "Cancel and resume; modify one member; revoke provider; inspect cached groups."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-360",
@@ -10202,11 +10590,27 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "byte_budget"
+        "byte_budget_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Reuse exact covered host assertions; assess residual and actual provider/UI only when relevant."
+      "next_action": "Reuse only the listed narrow observed host assertions; full scenario residual open.",
+      "host_method_refs": [
+        {
+          "group": "byte_budget_exact",
+          "methods": [
+            "reserveAndRelease",
+            "rejectsOverBudget",
+            "rejectsOverflow",
+            "rejectsOverRelease",
+            "exactLimitAllowed"
+          ],
+          "registry_steps": [
+            "Reserve and release budgets concurrently; exceed cap; inject failed task."
+          ],
+          "scope": "partial_host_only"
+        }
+      ]
     },
     {
       "id": "TST-437",
@@ -10882,6 +11286,53 @@
       "note": "717 exact method outcomes; supersedes historical known-size checksum links for TST-037/159/336. Old group and original run retained for history.",
       "method_index": "docs/quality/JUNIT-METHODS-52305373732.json",
       "rows_with_method_subsets": 87
+    },
+    {
+      "commit": "0228b0dcfdd40ecb639c29fe386ffdcfb5f3a95e",
+      "previous_counts": {
+        "direct_partial_host": 205,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 158,
+        "device_scenario_partial": 5,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "duplicate_observation_exact",
+        "storage_metrics_exact",
+        "document_comparison_exact",
+        "transfer_observation_exact",
+        "byte_budget_exact"
+      ],
+      "note": "21 registry rows audited against exact 717-source assertions; unsupported TST-355 link removed, no forced coverage. Historical duplicate denial behavior not current claim.",
+      "reviewed_rows": [
+        "TST-007",
+        "TST-037",
+        "TST-038",
+        "TST-045",
+        "TST-047",
+        "TST-053",
+        "TST-093",
+        "TST-133",
+        "TST-159",
+        "TST-187",
+        "TST-198",
+        "TST-246",
+        "TST-299",
+        "TST-336",
+        "TST-338",
+        "TST-352",
+        "TST-354",
+        "TST-355",
+        "TST-356",
+        "TST-359",
+        "TST-436"
+      ],
+      "removed_coarse_links": 23,
+      "method_links": 71,
+      "rows_with_method_subsets": 101,
+      "method_index": "docs/quality/JUNIT-METHODS-52305373732.json"
     }
   ]
 }

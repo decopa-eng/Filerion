@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 205 |
+| direct_partial_host | 204 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 158 |
+| unmatched_direct_evidence | 159 |
 | device_scenario_partial | 5 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -120,3 +120,13 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-28: [715/715 checksum build](CHECKSUM-BUILD-52304485397.json) and [715 unique passed methods](JUNIT-METHODS-52304485397.json) observed at exact 6f02a181e7a4c8ae6ab193a43b0975b3734449f9. TST-037/159/336 linked to exact historical SHA-256 method subsets; 87 rows now carry explicit method subsets. Unknown-size support and invalidation of oversized digest input at 5e64f6c await their own 717-test CI. No product acceptance promotion.
 
 2026-12-28: [717/717 checksum refinement](CHECKSUM-REFINEMENT-BUILD-52305373732.json) and [717 unique passed methods](JUNIT-METHODS-52305373732.json) observed at exact 5e64f6c7ffa2347fd057ae64d185d51cda06209f. TST-037/159/336 now refer to updated exact method subsets; historical known-size group retained for audit only. All 455 product statuses remain not_run. Duplicate scope fix 4be100d awaits 718-test CI.
+
+## Analysis, comparison and resource assertion audit — 2026-12-28
+
+21 registry rows reviewed; 23 coarse references replaced with 71 method references; 101 rows now have explicit subsets. TST-355 returned to unmatched: pure metadata totals are not refresh/cancel/reopen evidence. Historical duplicate-scan group does not certify the newer denial correction. No full product promotion.
+
+- **DuplicateScanTest** (duplicate_observation_exact): Observed-size filtering and exact SHA-256 matching; duplicate/oversized snapshot, budget, invalid progress, length and cancellation guards. Residual: Historical 717-source behavior only; no alias/reclaim, stable provider version, SHA-512 or grant-revoke proof. Denial correction is awaiting its own build. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/DuplicateScanTest.kt).
+- **StorageAnalysisTest** (storage_metrics_exact): Loaded logical metadata and unknown coverage, exact BigInteger sums, duplicate identity rejection, bounded ranking and category filtering. Residual: No allocated/free-space/recursive accounting, hardlink alias or reclaim, cancellation/provider reauthorization, cleanup or actual UI. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/StorageAnalysisTest.kt).
+- **DocumentComparisonTest** (document_comparison_exact): Exact observed length/digest equality, over-budget/cancel/close failure rejects comparison. Residual: No normalized text comparison, stable provider version, merge/split, or real OS grants. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt).
+- **TransferProgressTest** (transfer_observation_exact): Separate exact copy/readback counts, unknown totals, full progress not evidence of integrity, cancellation stops copy. Residual: No durable queue, pause/resume, actual UI, provider durability or measured throughput. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/TransferProgressTest.kt).
+- **ByteBudgetTest** (byte_budget_exact): Pure bounded accounting, reserve/release, overflow/over-release rejection. Residual: No concurrent scheduler, eviction, actual failed-task release or process persistence. [Exact source](https://github.com/decopa-eng/Filerion/blob/5e64f6c7ffa2347fd057ae64d185d51cda06209f/app/src/test/java/com/decopa/filerion/core/ByteBudgetTest.kt).
