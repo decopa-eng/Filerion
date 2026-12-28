@@ -233,6 +233,7 @@ class MainActivity : Activity() {
     }
 
     private fun clearDeniedListing() {
+        tabs.active?.let { tabs.clearDeniedFilters(it) }
         selection.end()
         passiveResult = null
         result = null
@@ -364,6 +365,8 @@ class MainActivity : Activity() {
                     runOnUiThread {
                         if (active && epoch.isCurrent(token) && tabs.active?.id == tabId &&
                             tree == selected && trail === selectedTrail) {
+                            if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                                tabs.active?.let { tabs.clearDeniedFilters(it) }
                             result = listing
                             render()
                         }
@@ -378,10 +381,16 @@ class MainActivity : Activity() {
                     loading = false
                     signal = null
                     task = null
+                    if (listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                        tabs.active?.let { tabs.clearDeniedFilters(it) }
                     result = listing
                     passiveResult = other?.takeIf { read ->
                         panePair()?.other(tabId) == read.tab.id &&
                             read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
+                    }?.let { read ->
+                        if (read.listing == DirectoryResult.Failure(ListingFailure.DENIED))
+                            tabs.clearDeniedFilters(read.tab)?.let { PaneObservation(it,read.listing) }
+                        else read
                     }
                     render()
                 }

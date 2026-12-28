@@ -62,6 +62,17 @@ internal class ExplorerTabs<T : Any> {
     fun setOrder(order: EntryOrder) = update { it.copy(order = order) }
     fun showCategory(kind: StorageKind) = update { it.copy(filter = "", type = EntryFilter.fromStorageKind(kind)) }
     fun clearFilters() = update { it.copy(filter = "", type = EntryFilter.ALL) }
+    /** Observed denial invalidates query derivatives only for the exact tab
+     * context that received it. Late observations cannot clear a replacement. */
+    fun clearDeniedFilters(expected: ExplorerTab<T>): ExplorerTab<T>? {
+        val index = items.indexOfFirst { it === expected }
+        if (index < 0) return null
+        if (expected.filter.isEmpty() && expected.type == EntryFilter.ALL) return expected
+        val cleared = expected.copy(filter = "", type = EntryFilter.ALL)
+        items[index] = cleared
+        return cleared
+    }
+
     fun clear() { items.clear(); activeId = null }
 
     companion object { const val MAX_TABS = 8 }

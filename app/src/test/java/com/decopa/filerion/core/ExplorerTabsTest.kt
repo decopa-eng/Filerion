@@ -170,4 +170,36 @@ class ExplorerTabsTest {
         assertEquals("first",tabs.active?.filter)
         assertEquals(EntryFilter.IMAGE,tabs.active?.type)
     }
+
+    @Test fun deniedFiltersClearOnlyExactObservedTabWithoutChangingNavigation() {
+        val tabs=ExplorerTabs<String>()
+        tabs.open("a")
+        tabs.setFilter("private query")
+        tabs.setType(EntryFilter.IMAGE)
+        tabs.setOrder(EntryOrder.SIZE_DESC)
+        val old=tabs.active!!
+        tabs.open("b")
+        tabs.setFilter("other query")
+        tabs.setType(EntryFilter.VIDEO)
+        val other=tabs.active!!
+        val cleared=requireNotNull(tabs.clearDeniedFilters(old))
+        assertEquals("",cleared.filter)
+        assertEquals(EntryFilter.ALL,cleared.type)
+        assertEquals(old.id,cleared.id)
+        assertEquals(old.root,cleared.root)
+        assertSame(old.trail,cleared.trail)
+        assertEquals(old.order,cleared.order)
+        assertSame(other,tabs.active)
+        assertNull(tabs.clearDeniedFilters(old))
+        assertSame(cleared,tabs.clearDeniedFilters(cleared))
+        assertTrue(tabs.switch(cleared.id))
+        tabs.setFilter("new query")
+        val newer=tabs.active!!
+        assertNull(tabs.clearDeniedFilters(cleared))
+        assertSame(newer,tabs.active)
+        assertEquals("new query",newer.filter)
+        tabs.replaceRoot("a")
+        assertNull(tabs.clearDeniedFilters(newer))
+        assertEquals("",tabs.active?.filter)
+    }
 }

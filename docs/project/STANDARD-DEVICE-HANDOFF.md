@@ -42,3 +42,5 @@ Selected-row cleanup review (D6/TST-051): explicitly select synthetic files, fol
 Exact child address (D1/TST-252): use synthetic sibling folders with percent and Unicode names; open exact observed child, jump ancestor, reject path/URI, same-name aliases, partial listing and stale dialog. Revoke grant before opening and confirm existing loader denies. No arbitrary path resolution or grant expansion; actual device not_run.
 
 Literal search overflow (D2/TST-285): paste a query longer than 256 UTF-16 units whose prefix matches a synthetic filename. Verify explicit invalid state and no results, including passive pane, then clear or shorten and verify normal literal matching. No actual IME privacy compliance, regex, saved-query or content-search acceptance.
+
+Observed-denial filter cleanup (D2/TST-092/285): enter different synthetic queries and type filters in two tabs; deny one active or passive listing or a scoped read. Confirm affected query and type are reset, unrelated tab remains unchanged, stale results do not clear newer state, and fresh grant does not resurrect the old query. No proactive OS revocation or real IME guarantee; actual device not_run.
