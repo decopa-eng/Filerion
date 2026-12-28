@@ -109,6 +109,14 @@
     <string name="clear_selection">Clear</string>
     <string name="selection_row_checked">✓ %1$s · selected</string>
     <string name="selection_row_unchecked">○ %1$s</string>
+    <string name="address_title">Open child by name</string>
+    <string name="address_notice">Enter the exact name of one child folder in the complete loaded listing. No paths, URIs or new grants. Access is checked again when opening.</string>
+    <string name="address_input">Exact child folder name</string>
+    <string name="address_open">Open folder</string>
+    <string name="address_invalid">Invalid or unsupported folder name.</string>
+    <string name="address_incomplete">The loaded listing is incomplete; refresh or browse visible folders.</string>
+    <string name="address_ambiguous">The name or provider identity is ambiguous.</string>
+    <string name="address_not_found">No folder with that exact name is listed.</string>
     <string name="folder_path">Folder path · jump to ancestor</string>
     <string name="path_button">Location: %1$s</string>
     <string name="path_level">%1$d · %2$s</string>

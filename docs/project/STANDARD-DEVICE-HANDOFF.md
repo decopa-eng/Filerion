@@ -38,3 +38,5 @@ Manifest comparison (D3/TST-337): paste synthetic valid, wrong, malformed and co
 Manifest ambiguity (D3/TST-337): include same-name, case-equivalent and compatibility-equivalent synthetic provider entries, an incomplete loaded listing, and oversized paste after a successful comparison. Manifest must reject; direct manual digest comparison remains separately available. No stable provider identity/version guarantee or whole-manifest verification.
 
 Selected-row cleanup review (D6/TST-051): explicitly select synthetic files, folder, unknown metadata and colliding names. Check exclusion reasons, selected-only declared logical total, partial-list exclusion, no automatic selection, delete action, protected status or reclaimed capacity claim. Actual cache/protection classification and alias-aware cleanup not admitted.
+
+Exact child address (D1/TST-252): use synthetic sibling folders with percent and Unicode names; open exact observed child, jump ancestor, reject path/URI, same-name aliases, partial listing and stale dialog. Revoke grant before opening and confirm existing loader denies. No arbitrary path resolution or grant expansion; actual device not_run.

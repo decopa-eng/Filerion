@@ -257,5 +257,12 @@
     ],
     "scope": "Explicit selected-row read-only cleanup review authored; exact 731-test CI pending",
     "remaining": "Protection/cache/vault classification, alias/reclaim measurement, actual UI and mutation remain unsupported."
+  },
+  "address_slice": {
+    "ids": [
+      "TST-252"
+    ],
+    "scope": "Exact child-name selector within complete loaded listing; authored, 733 expected",
+    "remaining": "No arbitrary multi-component path/URI resolution, actual provider freshness or Android navigation acceptance."
   }
 }

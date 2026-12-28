@@ -33,6 +33,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
@@ -1981,7 +1982,8 @@ class MainActivity : Activity() {
                 depth, name)
         }.toTypedArray()
         propertiesDialog?.dismiss()
-        val dialog = AlertDialog.Builder(this)
+        val snapshot = result as? DirectoryResult.Entries
+        val builder = AlertDialog.Builder(this)
             .setTitle(R.string.folder_path)
             .setItems(labels) { _, depth ->
                 if (active && !pickerOpen && !exportLoading && !exportSession.busy &&
@@ -1996,10 +1998,77 @@ class MainActivity : Activity() {
                 }
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .create()
+        if (!loading && snapshot != null) builder.setNeutralButton(R.string.address_title,null)
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            if (snapshot == null || propertiesDialog !== dialog || !dialog.isShowing ||
+                !active || loading || pickerOpen || exportSession.busy ||
+                tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
+            dialog.dismiss()
+            showChildAddress(expected,tabId,snapshot)
+        }
+    }
+
+    private fun showChildAddress(expected: FolderTrail, tabId: Long, snapshot: DirectoryResult.Entries) {
+        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
+            tabs.active?.id != tabId || trail !== expected) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+        }
+        content.addView(TextView(this).apply { setText(R.string.address_notice) })
+        val input = EditText(this).apply {
+            hint = getString(R.string.address_input)
+            contentDescription = getString(R.string.address_input)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                FolderAddress.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        content.addView(input)
+        content.addView(status)
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.address_title)
+            .setView(content).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.address_open,null).create()
+        propertiesDialog = dialog
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { status.text = "" }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing || !active || loading ||
+                pickerOpen || exportSession.busy || result !== snapshot ||
+                tabs.active?.id != tabId || trail !== expected) return@setOnClickListener
+            when (val resolved = FolderAddress.resolve(expected,snapshot,input.text.toString())) {
+                is FolderAddress.Result.Found -> {
+                    dialog.dismiss()
+                    cancelQuery()
+                    tabs.navigate(resolved.trail)
+                    load()
+                }
+                is FolderAddress.Result.Rejected -> status.setText(when (resolved) {
+                    FolderAddress.Result.Rejected.INVALID_NAME -> R.string.address_invalid
+                    FolderAddress.Result.Rejected.INCOMPLETE -> R.string.address_incomplete
+                    FolderAddress.Result.Rejected.AMBIGUOUS -> R.string.address_ambiguous
+                    FolderAddress.Result.Rejected.NOT_FOUND -> R.string.address_not_found
+                    FolderAddress.Result.Rejected.BLOCKED -> R.string.navigation_blocked
+                })
+            }
+        }
     }
 
     private fun cancelCurrentRead() {
