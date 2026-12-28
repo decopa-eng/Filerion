@@ -1724,7 +1724,7 @@ class MainActivity : Activity() {
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class ImportedManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class ImportedPartResult(val matches: Boolean, val index: Int) : PreviewContent
-        data class ImportedSetResult(val matches: Boolean, val count: Int, val bytes: Long) : PreviewContent
+        data class ImportedSetResult(val matches: Boolean) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1807,7 +1807,7 @@ class MainActivity : Activity() {
                             val check = requireNotNull(setCheck)
                             val matches = SafSplitManifestReader(applicationContext).verifyImportedSet(
                                 selected,selectedTrail.currentId,entry,check.entries,snapshot,cancellation,check.manifest)
-                            PreviewContent.ImportedSetResult(matches,check.entries.size,check.manifest.bytes)
+                            PreviewContent.ImportedSetResult(matches)
                         }
                         PreviewMode.SPLIT_PART_CHECK -> {
                             val check = requireNotNull(partCheck)
@@ -1888,7 +1888,8 @@ class MainActivity : Activity() {
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
                         is PreviewContent.ImportedManifest -> showImportedManifest(preview.value,entry,snapshot)
                         is PreviewContent.ImportedPartResult -> showImportedPartResult(preview.matches,preview.index,entry)
-                        is PreviewContent.ImportedSetResult -> showImportedSetResult(preview.matches,preview.count,preview.bytes)
+                        is PreviewContent.ImportedSetResult -> showImportedSetResult(preview.matches,entry,
+                            snapshot,requireNotNull(setCheck))
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2361,7 +2362,9 @@ class MainActivity : Activity() {
         val selectedTrail = tab.trail
         val ordered = entries.toList()
         val mime = "application/octet-stream"
-        val name = "merged-"+manifest.sha256+".bin"
+        // Do not disclose a content fingerprint through the suggested filename.
+        // The user can choose the actual name in the system document picker.
+        val name = "merged.bin"
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -2413,14 +2416,32 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showImportedSetResult(matches: Boolean, count: Int, bytes: Long) {
+    private fun showImportedSetResult(matches: Boolean, manifestEntry: DirectoryEntry,
+                                      snapshot: DirectoryResult.Entries, check: ImportedSetCheck) {
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !SplitManifestImport.setEligible(manifestEntry,check.entries,snapshot,check.manifest)) return
+        val selectedTrail = trail
+        val ordered = check.entries.toList()
         propertiesDialog?.dismiss()
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.split_set_action)
-            .setMessage(getString(if (matches) R.string.split_set_match else R.string.split_set_mismatch,count,bytes))
-            .setPositiveButton(android.R.string.ok,null).create()
+        val message = getString(if (matches) R.string.split_set_match else R.string.split_set_mismatch,
+            ordered.size,check.manifest.bytes)
+        val builder = AlertDialog.Builder(this).setTitle(R.string.split_set_action)
+            .setMessage(if (matches) message+"\n\n"+getString(R.string.split_merge_notice) else message)
+            .setPositiveButton(android.R.string.ok,null)
+        if (matches) builder.setNeutralButton(R.string.split_merge_save,null)
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        if (matches) dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            if (trail !== selectedTrail) return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) {
+                // A match is not publication authority. The normal merge path
+                // re-admits the exact rows, rereads and verifies all source bytes.
+                prepareImportedMerge(manifestEntry,ordered,snapshot,tab,check.manifest)
+            }
+        }
     }
 
     private fun showImportedPartResult(matches: Boolean, index: Int, entry: DirectoryEntry) {

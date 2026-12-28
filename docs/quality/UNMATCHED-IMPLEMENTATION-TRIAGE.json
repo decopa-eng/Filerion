@@ -409,10 +409,11 @@
       "TST-378"
     ],
     "scope": "Exact UTF-8 SRT source passed 772/772; narrow partial host evidence linked.",
-    "remaining": "Changed-source CI, actual UI/provider/charset behavior and media synchronization/track selection; all product statuses unchanged.",
+    "remaining": "Actual UI/provider/charset behavior, accessibility and media synchronization/track selection; all product statuses unchanged.",
     "follow_up": "Exact explicit Windows-1254 and boundary source passed 772/772; partial host linked.",
     "evidence": "docs/quality/SUBTITLE-UTF8-BUILD-52379789907.json",
-    "next_candidate": "Reject ambiguous missing separator, single scrollable properties surface integrated; 772 unchanged, exact CI pending.",
-    "follow_up_evidence": "docs/quality/SUBTITLE-LEGACY-BUILD-52381773636.json"
+    "next_candidate": "Exact missing separator and scrollable properties source passed 772/772; separator partial host linked, properties compile/lint only.",
+    "follow_up_evidence": "docs/quality/SUBTITLE-LEGACY-BUILD-52381773636.json",
+    "separator_evidence": "docs/quality/SUBTITLE-PROPERTIES-BUILD-52383712425.json"
   }
 }
