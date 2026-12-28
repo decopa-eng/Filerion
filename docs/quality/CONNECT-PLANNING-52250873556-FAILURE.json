@@ -1,0 +1,15 @@
+{
+  "run_id": 52250873556,
+  "job_id": 161581612504,
+  "commit": "7cf3832bb80ad6728f8e3c597bea4b9ed97efa4e",
+  "conclusion": "failure",
+  "python_registry": "passed",
+  "free_runner_policy": "passed",
+  "python_negative_cases": 15,
+  "node_positive": "passed",
+  "node_negative": "failed",
+  "error": "negative connect-missing-start expected Connect start record got ",
+  "root_cause": "start-record check only applied to in_progress, not accepted",
+  "app_build": "not_run",
+  "correction": "require start record for accepted/in_progress; pin exact acceptance evidence and candidate boundaries"
+}

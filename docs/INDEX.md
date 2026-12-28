@@ -602,3 +602,4 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault shared-core regression](quality/VAULT-SHARED-CORE-52246195213.json)
 - [WP-07 bounded software review](project/WP07-SOFTWARE-REVIEW.md)
 - [664-test Connect Foundation and isolated APK evidence](quality/CONNECT-BUILD-52247847975.json)
+- [Connect acceptance planning validator failure and correction](quality/CONNECT-PLANNING-52250873556-FAILURE.json)

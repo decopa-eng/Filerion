@@ -50,7 +50,14 @@ function validate(d){
    ck(professional.acceptance_record==="docs/project/WP06-SOFTWARE-REVIEW.md"&&professional.accepted_commit==="be0a3180a5cf904b086ac96a0dc73c8a4cd52b96"&&professional.evidence_record==="docs/quality/PROFESSIONAL-BUILD-52044969519.json"&&professional.acceptance_scope==="bounded ZIP metadata/preview, draft save-copy, batch dry-run, current-folder duplicate and storage analysis; no destructive, runtime or release qualification","Professional Explorer acceptance record");
    ck(pe?.commit===professional.accepted_commit&&pe.run_id===52044969519&&pe.job_id===160922287067&&pe.conclusion==="success"&&pe.unit_tests?.tests===387&&pe.unit_tests.failures===0&&pe.unit_tests.errors===0&&pe.unit_tests.skipped===0&&pe.permissions===0&&pe.debug_signature_verified===true&&pe.device_runtime==="not_run"&&pe.release==="not_run"&&pe.dependency_adoption===false,"Professional Explorer evidence");
  }
- if(W.get("WP-07").status==="in_progress")ck(W.get("WP-07").start_record==="docs/project/CONNECT-EXECUTION.md","Connect start record");
+ const connect=W.get("WP-07"),ce=d.connectEvidence;
+ if(["in_progress","accepted"].includes(connect.status))ck(connect.start_record==="docs/project/CONNECT-EXECUTION.md","Connect start record");
+ if(connect.status==="accepted"){
+   ck(connect.acceptance_record==="docs/project/WP07-SOFTWARE-REVIEW.md"&&connect.accepted_commit==="bd3b1b675b29efcd5dd1eba7e1b1c228854e2c20"&&connect.evidence_record==="docs/quality/CONNECT-BUILD-52247847975.json"&&connect.acceptance_scope==="bounded platform HTTPS/WebDAV and paired private transfer host contracts, separate permission-gated Connect debug APK; isolated SMB/SFTP/FTPS experiments only; no production network activation, dependency adoption, full feature, device or release qualification","Connect acceptance record");
+   ck(ce?.commit===connect.accepted_commit&&ce.run_id===52247847975&&ce.job_id===161571961587&&ce.conclusion==="success"&&ce.unit_tests?.tests===664&&ce.unit_tests.failures===0&&ce.unit_tests.errors===0&&ce.unit_tests.skipped===0&&ce.unit_test_reports===72&&ce.permissions===0&&ce.debug_signature_verified===true&&ce.lint==="passed"&&ce.device_runtime==="not_run"&&ce.release==="not_run"&&ce.dependency_adoption===false&&ce.planning_run===52247847988&&ce.planning_conclusion==="success","Connect evidence");
+   const candidate=ce.connect_candidate;
+   ck(candidate?.commit===connect.accepted_commit&&candidate.package==="com.decopa.filerion.connecttest"&&same(candidate.permissions,["android.permission.INTERNET","android.permission.ACCESS_LOCAL_NETWORK"])&&candidate.lint==="passed"&&candidate.debug_signature_verified===true&&candidate.device_runtime==="not_run"&&candidate.release==="not_run"&&candidate.dependency_adoption===false,"Connect candidate boundary");
+ }
  for(const [id,w] of W){
    ck(["pending","in_progress","accepted","blocked","deferred"].includes(w.status),"work status "+id);
    if(["accepted","in_progress"].includes(w.status))ck(w.depends_on.every(k=>W.get(k).status==="accepted"),"unaccepted prerequisite "+id);
@@ -102,7 +109,12 @@ function negative(d){
  ["wrong-professional-evidence","Professional Explorer evidence",x=>{x.professionalEvidence.commit="wrong"}],
  ["fabricated-professional-device-pass","Professional Explorer evidence",x=>{x.professionalEvidence.device_runtime="passed"}],
  ["connect-gate-bypass","Connect gate bypass",x=>{x.packages.packages.find(w=>w.id==="WP-07").depends_on=["WP-05"]}],
- ["connect-missing-start","Connect start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-07").start_record}]
+ ["connect-missing-start","Connect start record",x=>{delete x.packages.packages.find(w=>w.id==="WP-07").start_record}],
+ ["connect-missing-acceptance","Connect acceptance record",x=>{delete x.packages.packages.find(w=>w.id==="WP-07").evidence_record}],
+ ["connect-wrong-evidence","Connect evidence",x=>{x.connectEvidence.commit="wrong"}],
+ ["connect-fabricated-device-pass","Connect evidence",x=>{x.connectEvidence.device_runtime="passed"}],
+ ["connect-permission-expansion","Connect candidate boundary",x=>{x.connectEvidence.connect_candidate.permissions.push("android.permission.ACCESS_NETWORK_STATE")}],
+ ["connect-candidate-adoption","Connect candidate boundary",x=>{x.connectEvidence.connect_candidate.dependency_adoption=true}]
  ];const rejected=[];for(const [name,expected,mutate] of cases){const copy=JSON.parse(JSON.stringify(d));mutate(copy);let msg="";try{validate(copy)}catch(e){msg=String(e.message)}if(!msg.includes(expected))throw Error("negative "+name+" expected "+expected+" got "+msg);rejected.push(name)}return {negative_cases:cases.length,rejected};
 }
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
@@ -118,7 +130,8 @@ const files={
   "packages": "docs/project/work-packages.json",
   "safeCoreEvidence": "docs/quality/UNIVERSALFS-BUILD-52036312361.json",
   "explorerEvidence": "docs/quality/EXPLORER-BUILD-52039927165.json",
-  "professionalEvidence": "docs/quality/PROFESSIONAL-BUILD-52044969519.json"
+  "professionalEvidence": "docs/quality/PROFESSIONAL-BUILD-52044969519.json",
+  "connectEvidence": "docs/quality/CONNECT-BUILD-52247847975.json"
 };
 const data=Object.fromEntries(Object.entries(files).map(([k,p])=>[k,JSON.parse(readFileSync(resolve(root,p),"utf8"))]));
 console.log(JSON.stringify(validate(data)));
