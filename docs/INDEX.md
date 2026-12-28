@@ -551,3 +551,6 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 - [Vault object streams Foundation evidence](quality/VAULT-BUILD-52222281573.json)
 - [Vault Tink adapter integration evidence](quality/VAULT-ADAPTER-52222732937.json)
 - [Bounded encrypted vault manifest](../app/src/main/java/com/decopa/filerion/core/VaultManifest.kt)
+- [Private object store Foundation evidence](quality/VAULT-BUILD-52223062488.json)
+- [Tink adapter regression evidence](quality/VAULT-ADAPTER-52223768670.json)
+- [Tink private store integration](quality/probes/TinkVaultStoreCandidateTest.kt)

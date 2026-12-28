@@ -1,5 +1,5 @@
 {
-  "revision": 13,
+  "revision": 14,
   "components": [
     {
       "id": "DEP-001",
@@ -242,7 +242,8 @@
       "candidate_upstream_commit": "e0367100a393d8d08bdd9a24a3c33d9d3fa1001b",
       "candidate_graph_evidence": "docs/quality/VAULT-TINK-GRAPH-52221546696.json",
       "candidate_fixture_evidence": "docs/quality/VAULT-STREAM-FIXTURE-52221944304.json",
-      "candidate_adapter_evidence": "docs/quality/VAULT-ADAPTER-52222732937.json"
+      "candidate_adapter_evidence": "docs/quality/VAULT-ADAPTER-52222732937.json",
+      "candidate_adapter_regression_evidence": "docs/quality/VAULT-ADAPTER-52223768670.json"
     },
     {
       "id": "DEP-013",
