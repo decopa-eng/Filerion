@@ -17744,6 +17744,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52402324854.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "fb419ee5b347891294ff60632006941cb6e40419",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact 774/774 packaged notice comparison; no conventional entries in selected JARs/APKs, no source entries to compare. Partial version-specific license evidence recorded; no product promotion or new host group.",
+      "method_index": "docs/quality/JUNIT-METHODS-52404479835.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
     }
   ]
 }
