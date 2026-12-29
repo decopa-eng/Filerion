@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 144,
+  "unmatched_count": 143,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -12,7 +12,6 @@
       "ids": [
         "TST-057",
         "TST-286",
-        "TST-291",
         "TST-295",
         "TST-298"
       ]
@@ -430,5 +429,12 @@
     ],
     "scope": "Exact source-only literal HTML host assertion; not rendered or actual network/device qualification.",
     "evidence": "docs/quality/HTML-SOURCE-PREVIEW-BUILD-52416513363.json"
+  },
+  "workspace_view_preset_slice": {
+    "ids": [
+      "TST-291"
+    ],
+    "scope": "Exact host nonsecret view preset serialization and current tab admission only; no full workspace persistence/restoration or device qualification.",
+    "evidence": "docs/quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json"
   }
 }

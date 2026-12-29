@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 218,
+    "direct_partial_host": 219,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 144,
+    "unmatched_direct_evidence": 143,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3045,6 +3045,21 @@
       "host_run": 52494859478,
       "host_evidence": "docs/quality/SINGLE-PICKER-SHAPE-BUILD-52494859478.json",
       "method_index": "docs/quality/JUNIT-METHODS-52494859478.json"
+    },
+    {
+      "key": "workspace_view_preset_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "30c57bfe73cc79f12cc9d0f6c3beccff06ea15cb",
+      "methods": [
+        "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+      ],
+      "covered": "Exact enum-only versioned view preset encoding, malformed/oversized schema rejection, exact current tab instance admission, count mismatch and unchanged roots/IDs/query.",
+      "gap": "No Android storage or process restart, provider/profile/object identity restoration, revoked grant delivery, Vault/remote, collection export or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "3b74752ed8036efe1f4b5aeb9ca98e107a8a2093",
+      "host_run": 52496941757,
+      "host_evidence": "docs/quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52496941757.json"
     }
   ],
   "rows": [
@@ -12111,11 +12126,26 @@
         "FLR-07"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "workspace_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact nonsecret view-preset host assertion; full saved workspace restoration, persisted clearing, remote/Vault and real device acceptance remain open.",
+      "host_method_refs": [
+        {
+          "group": "workspace_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+          ],
+          "registry_steps": [
+            "Save/restore; clear saved data; inspect serialization; reopen revoked remote and locked vault after restart."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure enum preset serialization and in-memory exact current tab application only. Android persistence, actual clear and full restore scenario not_run."
+        }
+      ]
     },
     {
       "id": "TST-292",
@@ -18842,6 +18872,25 @@
       "note": "782/782 exact navigation dialog scope build; no new host method inferred from UI wiring. Subtree/duplicate scan scope follow-up integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52476075093.json",
       "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "3b74752ed8036efe1f4b5aeb9ca98e107a8a2093",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "workspace_view_preset_exact"
+      ],
+      "note": "784/784 exact nonsecret workspace view preset build; TST-291 narrow host evidence only, no product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52496941757.json",
+      "rows_with_method_subsets": 224,
       "remaining_provisional_links": 0
     }
   ]
