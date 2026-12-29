@@ -2848,6 +2848,21 @@
       "host_run": 52420352623,
       "host_evidence": "docs/quality/ARCHIVE-PREVIEW-DIGEST-BUILD-52420352623.json",
       "method_index": "docs/quality/JUNIT-METHODS-52420352623.json"
+    },
+    {
+      "key": "zip_local_envelope_exact",
+      "name": "ZipMetadataIndexTest",
+      "blob_sha": "46d7539d6a3298ba129d58e3310434e86bacd36b",
+      "methods": [
+        "localHeaderAndDescriptorMustAgreeWithCentralMetadata"
+      ],
+      "covered": "Restricted classic local/central agreement, signed/unsigned descriptors, stored/deflated entries, extent overlap rejection and gap acceptance.",
+      "gap": "Actual provider/device, payload CRC, full format support, extraction and signing-block verification not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ZipMetadataIndexTest.kt",
+      "app_source": "1cb4b3490b27490b05229c7a0aeb57fb9d6b0a5b",
+      "host_run": 52423174262,
+      "host_evidence": "docs/quality/ZIP-LOCAL-ENVELOPE-BUILD-52423174262.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52423174262.json"
     }
   ],
   "rows": [
@@ -3518,7 +3533,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "zip_metadata_exact"
+        "zip_metadata_exact",
+        "zip_local_envelope_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -3539,6 +3555,17 @@
             "Bounded isolated archive list/extract; reject unsafe names, links, collisions."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "zip_local_envelope_exact",
+          "methods": [
+            "localHeaderAndDescriptorMustAgreeWithCentralMetadata"
+          ],
+          "registry_steps": [
+            "Bounded isolated archive list/extract; reject unsafe names, links, collisions."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/device, payload CRC, full format support, extraction and signing-block verification not_run."
         }
       ]
     },
@@ -3554,7 +3581,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "zip_metadata_exact"
+        "zip_metadata_exact",
+        "zip_local_envelope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -3570,6 +3598,17 @@
             "Per-format/codec/encryption/seek capability; failed staging preserves archive/target."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "zip_local_envelope_exact",
+          "methods": [
+            "localHeaderAndDescriptorMustAgreeWithCentralMetadata"
+          ],
+          "registry_steps": [
+            "Per-format/codec/encryption/seek capability; failed staging preserves archive/target."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/device, payload CRC, full format support, extraction and signing-block verification not_run."
         }
       ]
     },
@@ -18137,6 +18176,25 @@
       "added_direct_groups": [],
       "note": "779/779 exact displayed ZIP name-filter assertion recorded in receipt. No new product group inferred. Local ZIP envelope hardening integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52421800610.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "1cb4b3490b27490b05229c7a0aeb57fb9d6b0a5b",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "zip_local_envelope_exact"
+      ],
+      "note": "780/780 exact ZIP local envelope evidence; complete hex digest follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52423174262.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }

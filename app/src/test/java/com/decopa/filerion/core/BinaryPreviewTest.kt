@@ -94,6 +94,27 @@ class BinaryPreviewTest {
         val small = byteArrayOf(1,2,3)
         assertEquals(read(small),observed(small,3))
         assertEquals(read(small),observed(small,null))
+        val digest = "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81"
+        for (length in listOf(null,3L)) {
+            var opens = 0
+            val result = BinaryPreview.readWithDigest({ opens++; ByteArrayInputStream(small) },length)
+            assertEquals(1,opens)
+            assertEquals(read(small).copy(sourceSha256=digest),result)
+        }
+        assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            BinaryPreview.readWithDigest({ ByteArrayInputStream(byteArrayOf()) },0L).sourceSha256)
+        assertEquals("5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            BinaryPreview.readWithDigest({ ByteArrayInputStream(ByteArray(cap)) },cap.toLong()).sourceSha256)
+        for (length in listOf(null,(cap+1).toLong(),Long.MAX_VALUE)) {
+            val result = BinaryPreview.readWithDigest({ ByteArrayInputStream(ByteArray(cap+1)) },length)
+            assertTrue(result.truncated)
+            assertNull(result.sourceSha256)
+        }
+        denied { BinaryPreview.readWithDigest({ ByteArrayInputStream(small) },2L) }
+        denied { BinaryPreview.readWithDigest({ error("Must not open") },3L,{ true }) }
+        denied { BinaryPreview.readWithDigest({ object : ByteArrayInputStream(small) {
+            override fun close() { throw IOException("Synthetic close failure") }
+        } },3L) }
         assertEquals(HexPreview("",0,false),observed(byteArrayOf(),0))
         for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE)) denied { observed(small,wrong) }
         assertFalse(observed(ByteArray(cap),cap.toLong()).truncated)
