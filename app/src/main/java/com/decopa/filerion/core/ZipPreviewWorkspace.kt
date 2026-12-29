@@ -7,6 +7,10 @@ import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
 
+/** Complete original archive bytes, already verified against the private
+ * stage. Does not attest member payloads, authenticity or a stable provider. */
+internal data class ArchivePreviewObservation<T>(val value: T, val evidence: StagedCopyEvidence)
+
 internal object ZipPreviewPolicy {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         listing.entries.any { it === entry } && !entry.isDirectory &&
@@ -36,9 +40,13 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
         Files.delete(slot)
     }
 
-    @Synchronized
     fun read(openSource: () -> InputStream, expectedBytes: Long?,
-             cancelled: () -> Boolean = { false }): List<ZipMember> {
+             cancelled: () -> Boolean = { false }): List<ZipMember> =
+        readObservation(openSource,expectedBytes,cancelled).value
+
+    @Synchronized
+    fun readObservation(openSource: () -> InputStream, expectedBytes: Long?,
+                        cancelled: () -> Boolean = { false }): ArchivePreviewObservation<List<ZipMember>> {
         if (busy) throw IOException("ZIP preview already active")
         if (expectedBytes != null && expectedBytes !in 22L..ZipMetadataIndex.MAX_ARCHIVE)
             throw IOException("ZIP preview size bound")
@@ -64,7 +72,7 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
                 val members = ZipMetadataIndex.readPrivate(slot, cancelled)
                 StagedCopy.revalidate({ Files.newInputStream(slot, LinkOption.NOFOLLOW_LINKS) }, evidence, cancelled)
                 check(cancelled)
-                return members
+                return ArchivePreviewObservation(members,evidence)
             } catch (t: Throwable) {
                 failure = t
                 throw t

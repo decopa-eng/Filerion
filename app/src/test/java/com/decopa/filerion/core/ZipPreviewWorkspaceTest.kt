@@ -33,10 +33,18 @@ class ZipPreviewWorkspaceTest {
         val root = temp.newFolder().toPath()
         val workspace = ZipPreviewWorkspace(root)
         val bytes = archive()
-        repeat(3) {
-            assertEquals("file.txt",workspace.read({ ByteArrayInputStream(bytes) },bytes.size.toLong()).single().name)
+        val expectedDigest = java.security.MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        for (length in listOf(null,bytes.size.toLong())) {
+            var opens = 0
+            val observed = workspace.readObservation({ opens++; ByteArrayInputStream(bytes) },length)
+            assertEquals("file.txt",observed.value.single().name)
+            assertEquals(StagedCopyEvidence(bytes.size.toLong(),expectedDigest),observed.evidence)
+            assertEquals(1,opens)
             assertTrue(empty(root))
         }
+        assertEquals("file.txt",workspace.read({ ByteArrayInputStream(bytes) },bytes.size.toLong()).single().name)
+        assertTrue(empty(root))
     }
 
     @Test fun malformedArchiveAndSizeMismatchAreCleaned() {

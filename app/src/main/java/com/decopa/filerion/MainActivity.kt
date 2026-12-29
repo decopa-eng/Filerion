@@ -113,6 +113,7 @@ import com.decopa.filerion.core.HexPreview
 import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
 import com.decopa.filerion.core.ApkLayout
+import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
@@ -1755,12 +1756,12 @@ class MainActivity : Activity() {
         data class ImportedPartResult(val matches: Boolean, val index: Int) : PreviewContent
         data class ImportedSetResult(val matches: Boolean) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
-        data class Apk(val value: ApkLayout) : PreviewContent
-        data class Office(val value: OfficePackagePreview.Layout) : PreviewContent
+        data class Apk(val value: ArchivePreviewObservation<ApkLayout>) : PreviewContent
+        data class Office(val value: ArchivePreviewObservation<OfficePackagePreview.Layout>) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
         data class Image(val value: ImageObservation) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
-        data class Zip(val members: List<ZipMember>) : PreviewContent
+        data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
     }
 
@@ -1941,12 +1942,12 @@ class MainActivity : Activity() {
                         is PreviewContent.ImportedSetResult -> showImportedSetResult(preview.matches,entry,
                             snapshot,requireNotNull(setCheck))
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
-                        is PreviewContent.Apk -> showApkLayout(preview.value)
-                        is PreviewContent.Office -> showOfficePackage(preview.value)
+                        is PreviewContent.Apk -> showApkLayout(preview.value,snapshot,tabId)
+                        is PreviewContent.Office -> showOfficePackage(preview.value,snapshot,tabId)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.External -> launchExternal(preview.intent)
-                        is PreviewContent.Zip -> showZipPreview(preview.members)
+                        is PreviewContent.Zip -> showZipPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
                         null -> Unit
                     }
@@ -2077,7 +2078,11 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showOfficePackage(layout: OfficePackagePreview.Layout) {
+    private fun showOfficePackage(observed: ArchivePreviewObservation<OfficePackagePreview.Layout>,
+                                snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val layout = observed.value
         val lines = listOf(
             getString(R.string.office_package_notice,layout.kind.name),
             getString(R.string.office_package_counts,layout.members,layout.fileMembers,layout.relationshipParts),
@@ -2085,14 +2090,20 @@ class MainActivity : Activity() {
         )
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.office_package_title)
-            .setMessage(lines.joinToString("\n\n"))
+            .setMessage((lines + getString(R.string.structured_preview_digest,observed.evidence.sha256)).joinToString("\n\n"))
+            .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
     }
 
-    private fun showApkLayout(layout: ApkLayout) {
+    private fun showApkLayout(observed: ArchivePreviewObservation<ApkLayout>,
+                                snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val layout = observed.value
         val lines = listOf(
             getString(R.string.apk_layout_notice),
             getString(R.string.apk_layout_counts,layout.entries,layout.dexEntries),
@@ -2105,11 +2116,13 @@ class MainActivity : Activity() {
         )
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.apk_layout_title)
-            .setMessage(lines.joinToString("\n\n"))
+            .setMessage((lines + getString(R.string.structured_preview_digest,observed.evidence.sha256)).joinToString("\n\n"))
+            .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
     }
 
     private fun showSqliteHeader(header: SqliteHeader) {
@@ -3137,8 +3150,13 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showZipPreview(members: List<ZipMember>) {
-        val notice = getString(R.string.zip_preview_notice, members.size)
+    private fun showZipPreview(observed: ArchivePreviewObservation<List<ZipMember>>,
+                               snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val members = observed.value
+        val notice = getString(R.string.zip_preview_notice, members.size) + "\n\n" +
+            getString(R.string.structured_preview_digest,observed.evidence.sha256)
         val rows = members.map { member ->
             val raw = DisplayLabel.safe(member.name)
             val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
@@ -3151,6 +3169,7 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val builder = AlertDialog.Builder(this)
             .setTitle(R.string.preview_zip)
+            .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok, null)
         if (rows.isEmpty()) builder.setMessage(notice + "\n\n" + getString(R.string.zip_empty))
         else {
@@ -3171,6 +3190,7 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
     }
 
     private fun showImagePreview(observation: ImageObservation, jpeg: Boolean) {

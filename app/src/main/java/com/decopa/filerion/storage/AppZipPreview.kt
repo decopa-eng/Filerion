@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.ApkLayout
+import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DirectoryResult
@@ -21,29 +22,31 @@ internal object AppZipPreview {
             .also { instance = it }
 
     fun readOffice(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
-                   snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): OfficePackagePreview.Layout {
+                   snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ArchivePreviewObservation<OfficePackagePreview.Layout> {
         val kind = OfficePackagePreview.kind(entry,snapshot) ?: throw IOException("Office package not eligible")
         cancellation.throwIfCanceled()
         return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, size ->
-            OfficePackagePreview.inspect(kind,workspace(context).read(source,size,cancelled),cancelled)
+            val observed = workspace(context).readObservation(source,size,cancelled)
+            ArchivePreviewObservation(OfficePackagePreview.inspect(kind,observed.value,cancelled),observed.evidence)
         }
     }
 
     fun readApk(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
-                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ApkLayout {
+                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ArchivePreviewObservation<ApkLayout> {
         if (!ApkLayoutPreview.eligible(entry,snapshot)) throw IOException("APK layout not eligible")
         cancellation.throwIfCanceled()
         return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, observedSize ->
-            ApkLayoutPreview.inspect(workspace(context).read(source,observedSize,cancelled),cancelled)
+            val observed = workspace(context).readObservation(source,observedSize,cancelled)
+            ArchivePreviewObservation(ApkLayoutPreview.inspect(observed.value,cancelled),observed.evidence)
         }
     }
 
     fun read(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
-             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): List<ZipMember> {
+             snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ArchivePreviewObservation<List<ZipMember>> {
         if (!ZipPreviewPolicy.eligible(entry, snapshot)) throw IOException("ZIP preview not eligible")
         cancellation.throwIfCanceled()
         return SafScopedReader(context).read(tree, parentId, entry, snapshot, cancellation) { source, cancelled, observedSize ->
-            workspace(context).read(source, observedSize, cancelled)
+            workspace(context).readObservation(source, observedSize, cancelled)
         }
     }
 }

@@ -154,3 +154,5 @@ TST-381 source-only HTML candidate: explicit selection, synthetic script/remote 
 TST-382 follow-up: complete preview direct observed digest compare (match/mismatch/malformed/oversize), no action on truncated preview; revoke root before comparison and verify denial. No new file read or external action. Actual device not_run.
 
 TST-382 Office package slice: test synthetic DOCX/XLSX/PPTX marker inspection, wrong extension/MIME and malformed ZIP refusal, no attachment/relationship action, explicit metadata-only label. Actual provider/device not_run; no rendered layout acceptance.
+
+TST-382 archive digest candidate: compare observed whole original ZIP/APK/Office bytes with an independent fixture digest, verify exact foreground grant before compare and no extra provider read; metadata is not payload validity. Actual device not_run.
