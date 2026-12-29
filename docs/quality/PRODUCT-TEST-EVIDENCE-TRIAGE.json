@@ -3030,6 +3030,21 @@
       "host_run": 52492159177,
       "host_evidence": "docs/quality/COMPARISON-SCOPE-BUILD-52492159177.json",
       "method_index": "docs/quality/JUNIT-METHODS-52492159177.json"
+    },
+    {
+      "key": "single_picker_result_shape_exact",
+      "name": "FolderPickerPolicyTest",
+      "blob_sha": "1d227fc8dd116569ef79ee21c7cd24471943092d",
+      "methods": [
+        "validResultPreservesExactOpaqueObject"
+      ],
+      "covered": "Synthetic single result shape requires data, rejects conflicting/multiple/empty clip, never accesses invalid clip count, preserves exact admitted data.",
+      "gap": "No actual Android callback, grant, destination or provider acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderPickerPolicyTest.kt",
+      "app_source": "7b8c060553ed8aea4b0bbe850b189200fff2192e",
+      "host_run": 52494859478,
+      "host_evidence": "docs/quality/SINGLE-PICKER-SHAPE-BUILD-52494859478.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52494859478.json"
     }
   ],
   "rows": [
@@ -3256,7 +3271,8 @@
         "export_picker_exact",
         "private_publication_exact",
         "scoped_observed_length_exact",
-        "export_unique_observed_row_exact"
+        "export_unique_observed_row_exact",
+        "single_picker_result_shape_exact"
       ],
       "device_scenarios": [
         "D4"
@@ -3344,6 +3360,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual Android URI grants, provider metadata and UI/device acceptance not_run."
+        },
+        {
+          "group": "single_picker_result_shape_exact",
+          "methods": [
+            "validResultPreservesExactOpaqueObject"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Single-picker shape only, not provider identity, actual grant, stable version or write protection."
         }
       ]
     },
@@ -9304,7 +9331,8 @@
       "host_evidence_groups": [
         "explorer_selection_exact",
         "explorer_panes_exact",
-        "document_comparison_pair_access_exact"
+        "document_comparison_pair_access_exact",
+        "single_picker_result_shape_exact"
       ],
       "device_scenarios": [
         "D2"
@@ -9343,6 +9371,17 @@
             "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "single_picker_result_shape_exact",
+          "methods": [
+            "validResultPreservesExactOpaqueObject"
+          ],
+          "registry_steps": [
+            "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Single-picker shape only, not provider identity, actual grant, stable version or write protection."
         }
       ]
     },

@@ -3728,6 +3728,25 @@ class MainActivity : Activity() {
         }
     }
 
+    /** Inspect the current tabs' root grants before reusing cached UI state.
+     * Do not query providers or allow a denied tab's derived view to survive. */
+    private fun workspaceViewsGranted(): Boolean {
+        val denied = tabs.tabs.filterNot { isGrantedTree(it.root) }
+        if (denied.isEmpty()) return true
+        for (tab in denied) {
+            folderShortcuts.clearTab(tab.id)
+            recentPreviews.clearTab(tab.id)
+            tabs.clearDeniedFilters(tab)
+        }
+        passiveResult = null
+        selection.end()
+        if (denied.any { it.id == tabs.active?.id }) {
+            result = null
+            message = R.string.access_denied
+        }
+        return false
+    }
+
     /** Explicit persistence of nonsecret view settings, not saved locations. */
     private fun showWorkspaceViews() {
         if (!active || loading || pickerOpen || exportSession.busy) return
@@ -3757,7 +3776,7 @@ class MainActivity : Activity() {
 
     private fun workspaceViews(action: Int, expected: List<ExplorerTab<Uri>>) {
         if (!active || loading || pickerOpen || exportSession.busy) return
-        if (action != 2 && (expected.isEmpty() || expected.any { !isGrantedTree(it.root) })) {
+        if (action != 2 && (expected.isEmpty() || !workspaceViewsGranted())) {
             folderPickerNotice = R.string.workspace_views_open
             render()
             return
@@ -3788,12 +3807,14 @@ class MainActivity : Activity() {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
                     task = null
                     loading = false
+                    // Check even on missing/failed settings or a completed save/forget:
+                    // the worker may have outlived an observed grant.
+                    val granted = workspaceViewsGranted()
                     val current = tabs.tabs
                     if (status == R.string.workspace_views_applied) {
                         val preset = requireNotNull(restored)
-                        if (current.size != expected.size ||
+                        if (!granted || current.size != expected.size ||
                             current.indices.any { current[it] !== expected[it] } ||
-                            current.any { !isGrantedTree(it.root) } ||
                             !tabs.applyViewPreset(expected,preset)) {
                             folderPickerNotice = R.string.workspace_views_open
                         } else {
