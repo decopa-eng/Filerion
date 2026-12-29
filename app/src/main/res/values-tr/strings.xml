@@ -129,6 +129,7 @@
     <string name="recovery_warning">%1$s kurtarma kopyası kaldırılsın mı? Yalnızca özel kopya kalıcı olarak kaldırılır; kaynak ve hedef değiştirilmez. Artık bu kurtarma kopyasına ihtiyacın olmadığından emin ol. Kaynak veya hedefin şu anda mevcut olduğu garanti edilmez.</string>
     <string name="recovery_failed">Kurtarma işlemi doğrulanamadı. Saklanan kopyaları kontrol etmek için yenile.</string>
     <string name="recovery_removed">Özel kurtarma kopyası kaldırıldı veya zaten yok. İşlem kaydı korundu.</string>
+    <string name="recovery_removed_refresh_failed">Özel kurtarma kopyası kaldırıldı veya zaten yok. İşlem kaydı korundu. Liste yenilenemedi; diğer kopyaları kontrol etmek için kurtarmayı yeniden aç.</string>
     <string name="recovery_loading">Özel kurtarma kopyaları denetleniyor…</string>
     <string name="transfer_wait">Veri bekleniyor…</string>
     <string name="transfer_copy">Baytlar kopyalanıyor</string>

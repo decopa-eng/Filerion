@@ -129,6 +129,7 @@
     <string name="recovery_warning">Remove recovery copy %1$s? This permanently removes only the private payload, not the source or destination. Check that you no longer need this recovery copy. Current source or destination availability is not guaranteed.</string>
     <string name="recovery_failed">Recovery operation not confirmed. Refresh to check retained copies.</string>
     <string name="recovery_removed">Private recovery copy removed or already absent. Operation record retained.</string>
+    <string name="recovery_removed_refresh_failed">Private recovery copy removed or already absent. Operation record retained. Inventory refresh failed; reopen recovery to check other copies.</string>
     <string name="recovery_loading">Checking private recovery copies…</string>
     <string name="transfer_wait">Waiting for data…</string>
     <string name="transfer_copy">Copying bytes</string>

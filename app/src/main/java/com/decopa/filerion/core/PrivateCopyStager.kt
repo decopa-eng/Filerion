@@ -615,11 +615,14 @@ class PrivateCopyStager(private val directory: Path,
                 throw IOException("Verified recovery copy missing")
             }
             verifyRetained(id, evidence, cancelled)
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             if (current.progress.phase == CopyPhase.VERIFIED &&
                 checkpoints.advance(id, current.revision, CopyEvent.CANCEL) == null) {
                 throw IOException("Recovery cancellation checkpoint rejected")
             }
-            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            // Cancellation after the durable tombstone must retain the payload
+            // for explicit reselection. It is not a successful removal.
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             Files.delete(path)
             return StageDiscardResult.REMOVED
         } finally {

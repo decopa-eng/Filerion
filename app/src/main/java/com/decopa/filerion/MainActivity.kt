@@ -681,9 +681,13 @@ class MainActivity : Activity() {
         render()
         try {
             task = worker.submit {
+                var discardConfirmed = false
                 val inventory = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
-                    if (candidate != null) stager.discardRecovery(candidate) { cancellation.isCanceled }
+                    if (candidate != null) {
+                        stager.discardRecovery(candidate) { cancellation.isCanceled }
+                        discardConfirmed = true
+                    }
                     stager.recoveryInventory { cancellation.isCanceled }
                 } catch (_: Exception) { null }
                 runOnUiThread {
@@ -693,8 +697,12 @@ class MainActivity : Activity() {
                     loading = false
                     exportLoading = false
                     recoveryLoading = false
-                    exportNotice = if (inventory == null) R.string.recovery_failed
-                        else if (candidate != null) R.string.recovery_removed else null
+                    exportNotice = when {
+                        discardConfirmed && inventory == null -> R.string.recovery_removed_refresh_failed
+                        inventory == null -> R.string.recovery_failed
+                        discardConfirmed -> R.string.recovery_removed
+                        else -> null
+                    }
                     render()
                     if (inventory != null) showRecovery(inventory)
                 }
@@ -706,6 +714,15 @@ class MainActivity : Activity() {
         }
     }
 
+    // Recovery copies are app-private; this admission requires the exact
+    // displayed dialog, not a SAF grant unrelated to the private workspace.
+    private fun consumePrivateDialog(dialog: AlertDialog, action: () -> Unit) {
+        if (!active || loading || pickerOpen || exportSession.busy ||
+            propertiesDialog !== dialog || !dialog.isShowing) return
+        dialog.dismiss()
+        action()
+    }
+
     private fun showRecovery(inventory: RecoveryInventory) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val summary = getString(R.string.recovery_summary,
@@ -714,6 +731,7 @@ class MainActivity : Activity() {
         val builder = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
             .setPositiveButton(android.R.string.ok, null)
         val candidates = inventory.candidates
+        lateinit var listDialog: AlertDialog
         if (candidates.isEmpty()) {
             builder.setMessage(summary + "\n\n" + getString(R.string.recovery_none))
         } else {
@@ -724,10 +742,14 @@ class MainActivity : Activity() {
                     android.text.format.Formatter.formatFileSize(this, it.bytes), getString(state))
             }.toTypedArray()
             builder.setTitle(getString(R.string.recovery_title) + "\n" + summary)
-            builder.setItems(labels) { _, index -> showRecoveryActions(candidates[index]) }
+            builder.setItems(labels) { _, index ->
+                val candidate = candidates.getOrNull(index) ?: return@setItems
+                consumePrivateDialog(listDialog) { showRecoveryActions(candidate) }
+            }
         }
         propertiesDialog?.dismiss()
         val dialog = builder.create()
+        listDialog = dialog
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -742,12 +764,18 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
             .setMessage(getString(R.string.recovery_save_warning,candidate.checkpoint.id.toString()))
-            .setPositiveButton(R.string.recovery_save) { _, _ -> prepareRecoveryExport(candidate) }
-            .setNeutralButton(R.string.recovery_remove) { _, _ -> confirmRecoveryDiscard(candidate) }
+            .setPositiveButton(R.string.recovery_save,null)
+            .setNeutralButton(R.string.recovery_remove,null)
             .setNegativeButton(android.R.string.cancel,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { prepareRecoveryExport(candidate) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { confirmRecoveryDiscard(candidate) }
+        }
     }
 
     private fun showNewTextTemplate() {
@@ -904,11 +932,14 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_remove)
             .setMessage(getString(R.string.recovery_warning, candidate.checkpoint.id.toString()))
             .setNegativeButton(android.R.string.cancel, null)
-            .setPositiveButton(R.string.recovery_remove) { _, _ -> manageRecovery(candidate) }
+            .setPositiveButton(R.string.recovery_remove,null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { manageRecovery(candidate) }
+        }
     }
 
     private fun formatKnownBytes(value: java.math.BigInteger): String =

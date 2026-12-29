@@ -154,5 +154,19 @@ class RecoveryInventoryTest {
         expectIo { stager.recoveryInventory { true } }
         expectIo { stager.discardRecovery(candidate) { true } }
         assertTrue(Files.exists(root.resolve("$id.stage")))
+        assertEquals(candidate.checkpoint,stager.checkpoint(id))
+
+        // Cancel immediately after the journal transition, not during the
+        // earlier readback. The payload must survive and remain selectable.
+        expectIo {
+            stager.discardRecovery(candidate) {
+                stager.checkpoint(id)?.progress?.phase == CopyPhase.CANCELLED
+            }
+        }
+        val retained = stager.recoveryInventory().candidates.single()
+        assertEquals(CopyPhase.CANCELLED,retained.checkpoint.progress.phase)
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
+        assertEquals(StageDiscardResult.REMOVED,stager.discardRecovery(retained))
+        assertTrue(stager.recoveryInventory().candidates.isEmpty())
     }
 }
