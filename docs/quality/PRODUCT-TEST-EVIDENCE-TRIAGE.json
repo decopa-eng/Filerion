@@ -7258,7 +7258,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-128",
@@ -7274,7 +7274,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-129",
@@ -7306,7 +7306,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-131",
@@ -7338,7 +7338,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-133",
@@ -7450,7 +7450,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-139",
@@ -8699,7 +8699,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-175",
@@ -9376,7 +9376,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-200",
@@ -10859,7 +10859,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect existing planning records and validator assertions before any new test."
+      "next_action": "Existing scoped planning receipt reviewed in docs/quality/PLANNING-EVIDENCE-RECONCILIATION.md; retain not_run and boundary, no duplicate historical run."
     },
     {
       "id": "TST-252",

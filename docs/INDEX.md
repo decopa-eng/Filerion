@@ -651,6 +651,7 @@ WP-13 follows WP-03 and precedes WP-04; stable numeric IDs do not imply executio
 
 - [Product-test evidence triage (455 stable IDs)](quality/PRODUCT-TEST-EVIDENCE-TRIAGE.md)
 - [Machine-readable per-ID evidence triage](quality/PRODUCT-TEST-EVIDENCE-TRIAGE.json)
+- [Existing planning evidence reconciliation](quality/PLANNING-EVIDENCE-RECONCILIATION.md)
 - [Verified checksum refinement build (717 host tests)](quality/CHECKSUM-REFINEMENT-BUILD-52305373732.json)
 - [Observed method identities and outcomes (717)](quality/JUNIT-METHODS-52305373732.json)
 - [Verified duplicate denial build (718 host tests)](quality/DUPLICATE-DENIAL-BUILD-52306109010.json)
