@@ -1,4 +1,6 @@
-# WP-11 — remaining qualification and release boundaries, 2026-12-28
+# WP-11 — remaining qualification and release boundaries, 2026-12-29
+
+Current evidence reconciliation HEAD: `aad9bbefd493e68969dfe7999892d812b25d2137`; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
 
 Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; historical verified application source `92b6b7ce0f8a1114b01bd462104fd666c2a83ad4` (782/782); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
