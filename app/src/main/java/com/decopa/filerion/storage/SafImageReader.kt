@@ -53,15 +53,13 @@ class SafImageReader(context: Context) {
                     owned = decoded
                     cancellation.throwIfCanceled()
                     val planned = target ?: throw IOException("Missing decoded dimensions")
-                    ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
-                        decoded.allocationByteCount,planned)
-                    // ImageDecoder applies JPEG EXIF orientation during full-image
-                    // decoding. A second Matrix transform would double-rotate some
-                    // images and allocate an unnecessary second bitmap.
+                    // ImageDecoder handles JPEG EXIF orientation; never apply a
+                    // second transform or allocate a second bitmap here.
                     ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
                         decoded.allocationByteCount,planned)
                     cancellation.throwIfCanceled()
-                    ImageObservation(decoded,bytes.size,reported ?: throw IOException("Missing image header"),orientation)                    ImageObservation(display,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
+                    ImageObservation(decoded,bytes.size,
+                        reported ?: throw IOException("Missing image header"),orientation)
                 } finally { bytes.fill(0) }
             }
             owned = null
