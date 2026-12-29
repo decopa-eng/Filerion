@@ -114,6 +114,7 @@ import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ApkLayoutPreview
+import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
@@ -623,6 +624,10 @@ class MainActivity : Activity() {
             if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.git_head_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_HEAD) } }
+            })
+            if (OfficePackagePreview.kind(entry,snapshot) != null) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.office_package_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.OFFICE_PACKAGE) } }
             })
             if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.apk_layout_title)
@@ -1730,7 +1735,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1751,6 +1756,7 @@ class MainActivity : Activity() {
         data class ImportedSetResult(val matches: Boolean) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
         data class Apk(val value: ApkLayout) : PreviewContent
+        data class Office(val value: OfficePackagePreview.Layout) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
         data class Image(val value: ImageObservation) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
@@ -1782,6 +1788,7 @@ class MainActivity : Activity() {
             } == true
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
+            PreviewMode.OFFICE_PACKAGE -> OfficePackagePreview.kind(entry,snapshot) != null
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
@@ -1812,6 +1819,7 @@ class MainActivity : Activity() {
             PreviewMode.SPLIT_SET_CHECK -> R.string.split_set_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
+            PreviewMode.OFFICE_PACKAGE -> R.string.office_package_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
@@ -1862,6 +1870,8 @@ class MainActivity : Activity() {
                         PreviewMode.SQLITE -> PreviewContent.Sqlite(SafSqliteHeaderReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.APK -> PreviewContent.Apk(AppZipPreview.readApk(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.OFFICE_PACKAGE -> PreviewContent.Office(AppZipPreview.readOffice(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.GIT_HEAD -> PreviewContent.GitHead(SafGitHeadReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
@@ -1932,6 +1942,7 @@ class MainActivity : Activity() {
                             snapshot,requireNotNull(setCheck))
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value)
+                        is PreviewContent.Office -> showOfficePackage(preview.value)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.External -> launchExternal(preview.intent)
@@ -2060,6 +2071,21 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.git_head_title)
             .setMessage(getString(label,head.value)+"\n\n"+getString(R.string.git_head_notice))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showOfficePackage(layout: OfficePackagePreview.Layout) {
+        val lines = listOf(
+            getString(R.string.office_package_notice,layout.kind.name),
+            getString(R.string.office_package_counts,layout.members,layout.fileMembers,layout.relationshipParts),
+            getString(R.string.office_package_named_parts,layout.mediaParts,layout.embeddingParts,layout.namedVbaParts)
+        )
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.office_package_title)
+            .setMessage(lines.joinToString("\n\n"))
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }

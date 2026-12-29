@@ -493,4 +493,9 @@
     <string name="html_source_preview_title">HTML source preview</string>
     <string name="html_source_preview_notice">Literal HTML source only. No page rendering, scripts, link launch or remote resource loading. Unsafe formatting characters may be replaced.</string>
     <string name="preview_digest_compare_notice">Compare against the bytes observed in the preview. No file reread; current content is not revalidated.</string>
+    <string name="office_package_title">Office package inspection</string>
+    <string name="office_package_notice">%1$s: conventional ZIP member names and declared metadata only. Document content is not opened or rendered. Format validity, safety and fidelity are not verified. Zero counts do not prove absence of active content.</string>
+    <string name="office_package_counts">Entries: %1$d · Files: %2$d · .rels members: %3$d</string>
+    <string name="office_package_named_parts">Conventional media paths: %1$d · Embedding paths: %2$d · vbaProject.bin names: %3$d</string>
+    <string name="office_package_unavailable">Office package unavailable: unsupported package, access or resource limit.</string>
 </resources>

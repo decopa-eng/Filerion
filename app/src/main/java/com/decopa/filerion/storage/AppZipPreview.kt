@@ -6,6 +6,7 @@ import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ApkLayoutPreview
+import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.core.ZipPreviewPolicy
@@ -18,6 +19,15 @@ internal object AppZipPreview {
     @Synchronized private fun workspace(context: Context): ZipPreviewWorkspace =
         instance ?: ZipPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("zip-preview-v1"))
             .also { instance = it }
+
+    fun readOffice(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
+                   snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): OfficePackagePreview.Layout {
+        val kind = OfficePackagePreview.kind(entry,snapshot) ?: throw IOException("Office package not eligible")
+        cancellation.throwIfCanceled()
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, size ->
+            OfficePackagePreview.inspect(kind,workspace(context).read(source,size,cancelled),cancelled)
+        }
+    }
 
     fun readApk(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
                 snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ApkLayout {

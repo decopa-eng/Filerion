@@ -493,4 +493,9 @@
     <string name="html_source_preview_title">HTML kaynak önizleme</string>
     <string name="html_source_preview_notice">Yalnızca HTML kaynak metni gösterilir. Sayfa oluşturulmaz; betikler, bağlantılar ve uzak kaynaklar çalıştırılmaz. Güvensiz biçim karakterleri değiştirilebilir.</string>
     <string name="preview_digest_compare_notice">Önizlemede okunan baytların özetiyle karşılaştırılır. Dosya yeniden okunmaz; güncel içeriğin aynı olduğu doğrulanmaz.</string>
+    <string name="office_package_title">Office paket incelemesi</string>
+    <string name="office_package_notice">%1$s: yalnızca bilinen ZIP bileşen adları ve bildirilen üstveri. Belge içeriği açılmaz veya oluşturulmaz. Biçim geçerliliği, güvenlik ve görünüm doğrulanmaz. Sıfır sayısı etkin içeriğin bulunmadığını kanıtlamaz.</string>
+    <string name="office_package_counts">Toplam kayıt: %1$d · Dosya: %2$d · .rels kaydı: %3$d</string>
+    <string name="office_package_named_parts">Bilinen medya yolu: %1$d · Gömülü nesne yolu: %2$d · vbaProject.bin adı: %3$d</string>
+    <string name="office_package_unavailable">Office paketi incelenemedi: desteklenmeyen paket, erişim veya boyut sınırı.</string>
 </resources>

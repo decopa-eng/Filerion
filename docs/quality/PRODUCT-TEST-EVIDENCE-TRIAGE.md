@@ -302,3 +302,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [776/776 complete plain text digest](PLAIN-TEXT-DIGEST-BUILD-52415306395.json) and [method index](JUNIT-METHODS-52415306395.json) verified; TST-382 partial host only, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. TST-381 source-only HTML changed-source CI required.
 
 2026-12-29: [776/776 HTML source](HTML-SOURCE-PREVIEW-BUILD-52416513363.json) and [method index](JUNIT-METHODS-52416513363.json) verified; TST-381 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Direct observed digest comparison changed-source CI required.
+
+2026-12-29: [776/776 preview digest comparison](PREVIEW-DIGEST-COMPARE-BUILD-52417826923.json) and [method index](JUNIT-METHODS-52417826923.json) verified; 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Office package changed-source CI required.
