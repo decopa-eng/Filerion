@@ -471,6 +471,9 @@
     <string name="apk_layout_native">Named native libraries: %1$d; recognized ABI names: %2$s; other ABI libraries: %3$d</string>
     <string name="apk_layout_legacy">Named legacy signature-related files: %1$d. Not a signature check; newer signing blocks were not inspected.</string>
     <string name="git_head_title">Git HEAD inspector</string>
+    <string name="git_object_title">Verify loose Git object</string>
+    <string name="git_object_unavailable">Invalid, mismatched, oversized or unsupported loose Git object.</string>
+    <string name="git_object_result">Declared type: %1$s\nPayload: %2$d bytes\nObject digest (%3$s): %4$s\n\nThe observed decompressed envelope matches its filename-derived ID. No repository, object graph, payload semantics, signature or author authenticity was verified. No commands or network access.</string>
     <string name="git_head_unavailable">HEAD format unsupported or unavailable.</string>
     <string name="git_head_branch">Declared branch reference: %1$s</string>
     <string name="git_head_detached">Declared detached object ID: %1$s</string>

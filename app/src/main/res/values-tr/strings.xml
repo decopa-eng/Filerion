@@ -471,6 +471,9 @@
     <string name="apk_layout_native">Yerel kitaplık adlı kayıtlar: %1$d; tanınan ABI adları: %2$s; diğer ABI kitaplıkları: %3$d</string>
     <string name="apk_layout_legacy">Eski imzayla ilişkili dosya adları: %1$d. İmza kontrolü değildir; yeni imza blokları incelenmedi.</string>
     <string name="git_head_title">Git HEAD inceleyici</string>
+    <string name="git_object_title">Gevşek Git nesnesini doğrula</string>
+    <string name="git_object_unavailable">Geçersiz, eşleşmeyen, çok büyük veya desteklenmeyen gevşek Git nesnesi.</string>
+    <string name="git_object_result">Bildirilen tür: %1$s\nİçerik: %2$d bayt\nNesne özeti (%3$s): %4$s\n\nOkunan sıkıştırılmış nesnenin açılmış biçimi dosya adından elde edilen kimlikle eşleşiyor. Depo, nesne grafiği, içerik yapısı, imza veya yazar kimliği doğrulanmadı. Komut ya da ağ erişimi yok.</string>
     <string name="git_head_unavailable">HEAD biçimi desteklenmiyor veya erişilemiyor.</string>
     <string name="git_head_branch">Bildirilen dal referansı: %1$s</string>
     <string name="git_head_detached">Bildirilen bağımsız nesne kimliği: %1$s</string>

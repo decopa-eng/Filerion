@@ -122,6 +122,7 @@ import com.decopa.filerion.core.ZipMemberView
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
+import com.decopa.filerion.core.GitLooseObject
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.TextDraft
 import com.decopa.filerion.core.TextDraftPolicy
@@ -645,6 +646,10 @@ class MainActivity : Activity() {
             if (canSubtitle) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.subtitle_preview_windows1254)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SUBTITLE_WINDOWS1254) } }
+            })
+            if (GitLooseObject.expectedId(entry,snapshot,tab.trail) != null) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.git_object_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_OBJECT) } }
             })
             if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.git_head_title)
@@ -1822,7 +1827,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -1849,6 +1854,7 @@ class MainActivity : Activity() {
         data class Apk(val value: ArchivePreviewObservation<ApkLayout>) : PreviewContent
         data class Office(val value: ArchivePreviewObservation<OfficePackagePreview.Layout>) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
+        data class GitObject(val value: GitLooseObject.Observation) : PreviewContent
         data class Image(val value: ImageObservation) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
@@ -1888,6 +1894,7 @@ class MainActivity : Activity() {
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.OFFICE_PACKAGE -> OfficePackagePreview.kind(entry,snapshot) != null
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
+            PreviewMode.GIT_OBJECT -> GitLooseObject.expectedId(entry,snapshot,tab.trail) != null
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
@@ -1921,6 +1928,7 @@ class MainActivity : Activity() {
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.OFFICE_PACKAGE -> R.string.office_package_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
+            PreviewMode.GIT_OBJECT -> R.string.git_object_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
@@ -1984,6 +1992,10 @@ class MainActivity : Activity() {
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.OFFICE_PACKAGE -> PreviewContent.Office(AppZipPreview.readOffice(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.GIT_OBJECT -> PreviewContent.GitObject(
+                            SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) { open,stopped,size ->
+                                GitLooseObject.read(requireNotNull(GitLooseObject.expectedId(entry,snapshot,selectedTrail)),size,open,stopped)
+                            })
                         PreviewMode.GIT_HEAD -> PreviewContent.GitHead(SafGitHeadReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
@@ -2064,6 +2076,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Apk -> showApkLayout(preview.value,snapshot,tabId)
                         is PreviewContent.Office -> showOfficePackage(preview.value,snapshot,tabId)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
+                        is PreviewContent.GitObject -> showGitObject(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,snapshot,tabId)
@@ -2179,6 +2192,17 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.subtitle_preview_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showGitObject(observation: GitLooseObject.Observation) {
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.git_object_title)
+            .setMessage(getString(R.string.git_object_result,observation.type,observation.bytes,
+                if (observation.objectId.length == 40) "SHA-1" else "SHA-256",observation.objectId))
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
