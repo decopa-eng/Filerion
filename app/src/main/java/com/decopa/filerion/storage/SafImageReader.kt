@@ -3,6 +3,7 @@ package com.decopa.filerion.storage
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
+import android.graphics.Matrix
 import android.net.Uri
 import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
@@ -39,7 +40,7 @@ class SafImageReader(context: Context) {
                     val orientation = if (entry.mimeType == "image/jpeg") JpegOrientation.read(bytes) else null
                     var reported: PreviewDimensions? = null
                     var target: PreviewDimensions? = null
-                    val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
+                    val decoded = ImageDecoder.decodeBitmap(ImageDecoder.createSource(ByteBuffer.wrap(bytes))) { decoder, info, _ ->
                         cancellation.throwIfCanceled()
                         if (info.mimeType != entry.mimeType) throw IOException("Decoded MIME type mismatch")
                         if (info.isAnimated) throw IOException("Animated image preview unsupported")
@@ -50,11 +51,26 @@ class SafImageReader(context: Context) {
                         decoder.setTargetSize(size.width, size.height)
                         decoder.setOnPartialImageListener { false }
                     }
-                    owned = bitmap
+                    owned = decoded
                     cancellation.throwIfCanceled()
-                    ImagePreviewPolicy.validateDecoded(bitmap.width, bitmap.height, bitmap.allocationByteCount,
-                        target ?: throw IOException("Missing decoded dimensions"))
-                    ImageObservation(bitmap,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
+                    val planned = target ?: throw IOException("Missing decoded dimensions")
+                    ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
+                        decoded.allocationByteCount,planned)
+                    val transform = orientation?.let {
+                        JpegOrientation.displayTransform(it,decoded.width,decoded.height)
+                    }
+                    val display = if (transform == null || orientation == 1) decoded else {
+                        val matrix = Matrix().apply { setValues(transform.values) }
+                        val rotated = Bitmap.createBitmap(decoded,0,0,decoded.width,decoded.height,matrix,true)
+                        if (rotated !== decoded) decoded.recycle()
+                        owned = rotated
+                        rotated
+                    }
+                    val expectedDisplay = transform?.dimensions ?: planned
+                    ImagePreviewPolicy.validateDecoded(display.width,display.height,
+                        display.allocationByteCount,expectedDisplay)
+                    cancellation.throwIfCanceled()
+                    ImageObservation(display,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
                 } finally { bytes.fill(0) }
             }
             owned = null

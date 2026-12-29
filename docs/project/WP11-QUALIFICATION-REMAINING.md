@@ -4,6 +4,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **JPEG orientation display candidate (2026-12-29):** applies all eight EXIF IFD0 transforms to bounded decoded preview bitmap; raw/transformed allocation limits checked and replaced bitmap recycled. Existing JPEG orientation test expanded, 803 expected. Read-only source; metadata editing/writeback not implemented. Exact changed-source CI required; actual Android decoder/provider/device rendering not yet qualified.
+
 - **Current verified build (2026-12-29):** [preview delivery grants](../quality/PREVIEW-DELIVERY-GRANTS-BUILD-52545909171.json), application source `0d16edab108969a2724c7e8473dcead24e60c2b0`, 803/803 in 106 reports, signed 4962821-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52545909171.json). Current repository HEAD `48897953d1e0ce5b6ab224ef235d5c4979802f2a` is an evidence-only descendant; the CI was run against the exact parent application source. Actual Android revocation timing and provider behavior remain unqualified.
 
 - **Historical verified build (2026-12-29):** [FLAC declared frame bounds](../quality/FLAC-FRAME-BOUNDS-BUILD-52545336894.json), source `d0ae60cfc42ad8f68fcb6428677661bc3187c153`, 803/803 in 106 reports, signed 4960385-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52545336894.json). TST-057/376 remain unqualified for playback/codec support; no actual frame read or integrity claim.

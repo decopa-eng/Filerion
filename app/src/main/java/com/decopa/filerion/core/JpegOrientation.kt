@@ -7,6 +7,30 @@ package com.decopa.filerion.core
  * Never determines decoder rotation or claims a complete EXIF parse.
  */
 internal object JpegOrientation {
+    /** EXIF IFD0 orientation -> exact source-pixel affine transform.
+     * Matrix maps source pixel coordinates into positive display bounds. */
+    internal data class DisplayTransform(
+        val values: FloatArray, val dimensions: PreviewDimensions
+    )
+
+    fun displayTransform(orientation: Int, width: Int, height: Int): DisplayTransform? {
+        if (orientation !in 1..8 || width < 1 || height < 1) return null
+        val swapped = orientation >= 5
+        val w = width.toFloat()
+        val h = height.toFloat()
+        val values = when (orientation) {
+            1 -> floatArrayOf(1f,0f,0f, 0f,1f,0f, 0f,0f,1f)
+            2 -> floatArrayOf(-1f,0f,w, 0f,1f,0f, 0f,0f,1f)
+            3 -> floatArrayOf(-1f,0f,w, 0f,-1f,h, 0f,0f,1f)
+            4 -> floatArrayOf(1f,0f,0f, 0f,-1f,h, 0f,0f,1f)
+            5 -> floatArrayOf(0f,1f,0f, 1f,0f,0f, 0f,0f,1f)
+            6 -> floatArrayOf(0f,-1f,h, 1f,0f,0f, 0f,0f,1f)
+            7 -> floatArrayOf(0f,-1f,h, -1f,0f,w, 0f,0f,1f)
+            else -> floatArrayOf(0f,1f,0f, -1f,0f,w, 0f,0f,1f)
+        }
+        return DisplayTransform(values,if (swapped) PreviewDimensions(height,width)
+            else PreviewDimensions(width,height))
+    }
     private const val MAX_MARKERS = 256
     private const val MAX_FIELDS = 512
 

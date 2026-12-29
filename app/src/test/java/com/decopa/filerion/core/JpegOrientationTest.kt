@@ -39,6 +39,25 @@ class JpegOrientationTest {
                 assertArrayEquals(original,bytes)
             }
         }
+        val expected = mapOf(
+            1 to listOf(1f,0f,0f,0f,1f,0f),
+            2 to listOf(-1f,0f,40f,0f,1f,0f),
+            3 to listOf(-1f,0f,40f,0f,-1f,20f),
+            4 to listOf(1f,0f,0f,0f,-1f,20f),
+            5 to listOf(0f,1f,0f,1f,0f,0f),
+            6 to listOf(0f,-1f,20f,1f,0f,0f),
+            7 to listOf(0f,-1f,20f,-1f,0f,40f),
+            8 to listOf(0f,1f,0f,-1f,0f,40f))
+        for (orientation in 1..8) {
+            val transform = requireNotNull(JpegOrientation.displayTransform(orientation,40,20))
+            assertEquals(expected.getValue(orientation),transform.values.take(6))
+            assertEquals(if (orientation >= 5) PreviewDimensions(20,40)
+                else PreviewDimensions(40,20),transform.dimensions)
+        }
+        assertNull(JpegOrientation.displayTransform(0,40,20))
+        assertNull(JpegOrientation.displayTransform(9,40,20))
+        assertNull(JpegOrientation.displayTransform(6,0,20))
+        assertNull(JpegOrientation.displayTransform(6,40,-1))
         assertNull(JpegOrientation.read(jpeg()))
         val xmp = byteArrayOf(0xff.toByte(),0xe1.toByte(),0,3,42)
         assertEquals(6,JpegOrientation.read(jpeg(xmp,app1(tiff(6)))) ?: -1)
