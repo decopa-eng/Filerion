@@ -2985,6 +2985,21 @@
       "host_run": 52461145499,
       "host_evidence": "docs/quality/DIRECTORY-SCOPE-BUILD-52461145499.json",
       "method_index": "docs/quality/JUNIT-METHODS-52461145499.json"
+    },
+    {
+      "key": "shared_tree_read_scope_exact",
+      "name": "FolderTrailTest",
+      "blob_sha": "f7478f80e3ef3f9a143ea91684adf558ba795b87",
+      "methods": [
+        "listingScopeRequiresRootAndParentContainmentAndLiveGrants"
+      ],
+      "covered": "Shared tree read scope, synthetic parent grant revocation after root target and after parent containment.",
+      "gap": "Actual Android provider containment/grant timing, file/dir UI and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FolderTrailTest.kt",
+      "app_source": "6f67fba2c2264722bed788f80ddc421551247eba",
+      "host_run": 52468677953,
+      "host_evidence": "docs/quality/SHARED-TREE-READ-SCOPE-BUILD-52468677953.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52468677953.json"
     }
   ],
   "rows": [
@@ -3002,7 +3017,8 @@
       "host_evidence_groups": [
         "folder_trail_exact",
         "listing_delivery_admission_exact",
-        "folder_listing_scope_exact"
+        "folder_listing_scope_exact",
+        "shared_tree_read_scope_exact"
       ],
       "device_scenarios": [
         "D1"
@@ -3044,6 +3060,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual Android canonical URI, provider containment/grant timing, navigation UI and device acceptance not_run."
+        },
+        {
+          "group": "shared_tree_read_scope_exact",
+          "methods": [
+            "listingScopeRequiresRootAndParentContainmentAndLiveGrants"
+          ],
+          "registry_steps": [
+            "Navigate authorized folders with breadcrumb/history/tree; mark denied or stale location unavailable."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android provider containment/grant timing, file/dir UI and device acceptance not_run."
         }
       ]
     },
@@ -5845,7 +5872,8 @@
         "explorer_tabs_exact",
         "folder_trail_exact",
         "request_epoch_exact",
-        "folder_listing_scope_exact"
+        "folder_listing_scope_exact",
+        "shared_tree_read_scope_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -5895,6 +5923,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual Android canonical URI, provider containment/grant timing, navigation UI and device acceptance not_run."
+        },
+        {
+          "group": "shared_tree_read_scope_exact",
+          "methods": [
+            "listingScopeRequiresRootAndParentContainmentAndLiveGrants"
+          ],
+          "registry_steps": [
+            "Typed scoped routes, valid restoration; stale URI never redirects."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android provider containment/grant timing, file/dir UI and device acceptance not_run."
         }
       ]
     },
@@ -18563,6 +18602,25 @@
       ],
       "note": "782/782 exact folder scope evidence; shared file/tree scope follow-up integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52461145499.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "6f67fba2c2264722bed788f80ddc421551247eba",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "shared_tree_read_scope_exact"
+      ],
+      "note": "782/782 exact shared tree read scope evidence; standalone checksum/manifest UI scope follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52468677953.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }

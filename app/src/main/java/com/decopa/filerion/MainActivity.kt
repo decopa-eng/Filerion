@@ -2817,7 +2817,8 @@ class MainActivity : Activity() {
 
     private fun showChecksum(evidence: StagedCopyEvidence, entry: DirectoryEntry,
                              snapshot: DirectoryResult.Entries, tabId: Long) {
-        if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId) return
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !FileChecksum.eligible(entry,snapshot)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -2832,6 +2833,7 @@ class MainActivity : Activity() {
             typeface = Typeface.MONOSPACE
             setTextIsSelectable(true)
             textDirection = View.TEXT_DIRECTION_LTR
+            isSaveEnabled = false
         })
         val expected = EditText(this).apply {
             hint = getString(R.string.checksum_expected)
@@ -2846,7 +2848,10 @@ class MainActivity : Activity() {
                 FileChecksum.overflowReplacement(dest.length - (dend-dstart),end-start)
             })
         }
-        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+        }
         val check = Button(this).apply { setText(R.string.checksum_compare) }
         content.addView(expected)
         content.addView(check)
@@ -2861,8 +2866,8 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: Editable?) = Unit
         })
         check.setOnClickListener {
-            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
-                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
             status.setText(when (FileChecksum.matches(evidence,expected.text.toString())) {
                 true -> R.string.checksum_match
                 false -> R.string.checksum_mismatch
@@ -2876,17 +2881,16 @@ class MainActivity : Activity() {
         }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
-                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
-            dialog.dismiss()
-            showChecksumManifest(evidence,entry,snapshot,tabId)
+            consumeScopedDialog(dialog,tab,snapshot) {
+                showChecksumManifest(evidence,entry,snapshot,tabId)
+            }
         }
     }
 
     private fun showChecksumManifest(evidence: StagedCopyEvidence, entry: DirectoryEntry,
                                      snapshot: DirectoryResult.Entries, tabId: Long) {
-        if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
-            !FileChecksum.eligible(entry,snapshot)) return
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !FileChecksum.eligible(entry,snapshot)) return
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
@@ -2909,7 +2913,10 @@ class MainActivity : Activity() {
                 ChecksumManifest.overflowReplacement(dest.length-(dend-dstart),end-start)
             })
         }
-        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+        }
         val check = Button(this).apply { setText(R.string.checksum_compare) }
         content.addView(input)
         content.addView(check)
@@ -2924,8 +2931,8 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: Editable?) = Unit
         })
         check.setOnClickListener {
-            if (!active || loading || pickerOpen || result !== snapshot || tabs.active?.id != tabId ||
-                propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
             status.setText(when (ChecksumManifest.compare(evidence,entry,snapshot,input.text.toString())) {
                 ChecksumManifest.Outcome.MATCH -> R.string.checksum_match
                 ChecksumManifest.Outcome.MISMATCH -> R.string.checksum_mismatch
