@@ -2141,6 +2141,13 @@ class MainActivity : Activity() {
         }
         val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
         content.addView(TextView(this).apply { text = notice })
+        val sourceDigest = preview.sourceSha256
+        content.addView(TextView(this).apply {
+            text = if (!preview.truncated && sourceDigest != null)
+                getString(R.string.structured_preview_digest,sourceDigest)
+            else getString(R.string.preview_digest_unavailable)
+            isSaveEnabled = false
+        })
         content.addView(TextView(this).apply { setText(R.string.preview_find_notice) })
         val input = EditText(this).apply {
             hint = getString(R.string.preview_find_input)

@@ -489,4 +489,5 @@
     <string name="json_preview_notice">%1$d values. Bounded UTF-8 read-only syntax formatting. Duplicate keys and numeric spellings retained. Escape sequences are not decoded; unsafe formatting characters may be replaced for display. No schema validation or code execution.</string>
     <string name="json_preview_unavailable">JSON preview unavailable: syntax, encoding, scope or resource limit.</string>
     <string name="structured_preview_digest">SHA-256 of observed original bytes (not formatted text): %1$s. This digest does not prove a stable file version or source authenticity.</string>
+    <string name="preview_digest_unavailable">Partial preview: no whole-file SHA-256 digest is displayed.</string>
 </resources>

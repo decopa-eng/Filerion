@@ -146,3 +146,5 @@ WP11-C candidate: compare conventional notice entry hashes in both ephemeral APK
 TST-382 JSON slice: explicit structured read-only UTF-8 JSON; verify literal number/escape forms, duplicate keys, refusal of malformed or over-limit document and no external action. Actual device not_run.
 
 TST-382 follow-up: compare displayed observed SHA-256 for valid JSON/CSV with independent synthetic fixture digest before/after preview, including BOM and CRLF. Same-stream digest is not an actual provider stability proof. Device not_run.
+
+TST-382 text candidate: check original-byte digest for complete plain text (including BOM and sanitized bidi), no whole-file digest on partial preview, independent before/after fixture hash. Actual device not_run.
