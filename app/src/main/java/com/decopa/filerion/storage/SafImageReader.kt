@@ -3,7 +3,6 @@ package com.decopa.filerion.storage
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
-import android.graphics.Matrix
 import android.net.Uri
 import android.os.CancellationSignal
 import com.decopa.filerion.core.DirectoryEntry
@@ -56,21 +55,13 @@ class SafImageReader(context: Context) {
                     val planned = target ?: throw IOException("Missing decoded dimensions")
                     ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
                         decoded.allocationByteCount,planned)
-                    val transform = orientation?.let {
-                        JpegOrientation.displayTransform(it,decoded.width,decoded.height)
-                    }
-                    val display = if (transform == null || orientation == 1) decoded else {
-                        val matrix = Matrix().apply { setValues(transform.values) }
-                        val rotated = Bitmap.createBitmap(decoded,0,0,decoded.width,decoded.height,matrix,true)
-                        if (rotated !== decoded) decoded.recycle()
-                        owned = rotated
-                        rotated
-                    }
-                    val expectedDisplay = transform?.dimensions ?: planned
-                    ImagePreviewPolicy.validateDecoded(display.width,display.height,
-                        display.allocationByteCount,expectedDisplay)
+                    // ImageDecoder applies JPEG EXIF orientation during full-image
+                    // decoding. A second Matrix transform would double-rotate some
+                    // images and allocate an unnecessary second bitmap.
+                    ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
+                        decoded.allocationByteCount,planned)
                     cancellation.throwIfCanceled()
-                    ImageObservation(display,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
+                    ImageObservation(decoded,bytes.size,reported ?: throw IOException("Missing image header"),orientation)                    ImageObservation(display,bytes.size,reported ?: throw IOException("Missing image header"),orientation)
                 } finally { bytes.fill(0) }
             }
             owned = null
