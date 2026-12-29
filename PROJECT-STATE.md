@@ -186,6 +186,9 @@ WP11-D / TST-046/093/357 follow-up candidate: preplan duplicate scan group admis
 
 2026-12-29 — TST-382 exact plain text digest CI 52415306395/job162137225973 at c9b6ddf passed 776/776, 101 reports, zero failures/errors/skips, lint, signed standard APK 4685045 bytes zero permissions, planning 52415306412 passed. Three exact methods linked to existing partial host row. TST-381 next: explicit HTML source-only preview for unique exact text/html .html/.htm rows; reuse bounded scoped UTF-8 text reader and existing literal find, same-stream digest only for complete preview. No HTML renderer/parser, WebView, script/attachment execution, link launch or remote fetch. Explicit EN/TR source-only label and display-sanitization disclosure; disable TextView autolink and state saving. Extend existing literal HTML test with exact row/duplicate/MIME/extension admission, script/remote image/link literal text, one-open and independent digest comparison. No new method (776 expected), dependency, permission or source mutation. Exact changed-source CI required, actual device network instrumentation and rendered HTML/PDF behavior not_run. All 455 product statuses unchanged. No redundant baseline run.
 
+
+2026-12-29 — TST-381 post-integration static recheck: hashExact requires explicit cancellation callback. Correct the new HTML fixture assertion to supply { false }; no app change, extra method or baseline manual rerun. Prior intermediate candidate CI is superseded for acceptance; final exact CI required.
+
 ## Historical records (not current blockers)
 
 ### Superseded snapshot — scoped length and descriptor completion awaiting CI

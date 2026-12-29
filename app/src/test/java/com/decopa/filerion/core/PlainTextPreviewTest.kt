@@ -68,7 +68,7 @@ class PlainTextPreviewTest {
         assertEquals(1,opens)
         assertEquals(html,observed.text)
         assertFalse(observed.truncated)
-        assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),ByteArray(64)).sha256,observed.sourceSha256)
+        assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),ByteArray(64)) { false }.sha256,observed.sourceSha256)
     }
     @Test fun byteLimitConsumesAtMostOneExtraByteAndCloses() {
         var consumed = 0
