@@ -139,6 +139,9 @@
     <string name="transfer_rate">%1$s · %2$s/s</string>
     <string name="new_tab">New tab</string>
     <string name="close_tab">Close tab</string>
+    <string name="workspace_clear_title">Clear workspace</string>
+    <string name="workspace_clear_confirm">Close %1$d open tabs and clear their filters, shortcuts and recent previews? Your files and private recovery data will not be deleted.</string>
+    <string name="workspace_cleared">Workspace cleared. No files were deleted.</string>
     <string name="tab_label">Tab %1$d · %2$s</string>
     <string name="tab_active">Active tab %1$d · %2$s</string>
     <string name="tab_limit">Tab limit reached.</string>

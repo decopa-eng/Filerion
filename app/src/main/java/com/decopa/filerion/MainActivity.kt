@@ -3693,6 +3693,40 @@ class MainActivity : Activity() {
         if (active && tree != null) load() else render()
     }
 
+    /** Clear the live navigation workspace, not documents or private recovery data. */
+    private fun confirmClearWorkspace() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val expected = tabs.tabs
+        val activeTab = tabs.active ?: return
+        if (expected.isEmpty()) return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.workspace_clear_title)
+            .setMessage(getString(R.string.workspace_clear_confirm,expected.size))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.workspace_clear_title,null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            consumePrivateDialog(dialog) {
+                val current = tabs.tabs
+                if (tabs.active !== activeTab || current.size != expected.size ||
+                    current.indices.any { current[it] !== expected[it] }) return@consumePrivateDialog
+                cancelQuery()
+                folderShortcuts.clear()
+                recentPreviews.endSession()
+                tabs.clear()
+                panes.setEnabled(false,null,emptyList())
+                result = null
+                message = null
+                folderPickerNotice = R.string.workspace_cleared
+                render()
+            }
+        }
+    }
+
     private fun togglePanes() {
         if (!active || pickerOpen || exportLoading || exportSession.busy || tabs.tabs.size < 2) return
         cancelQuery()
@@ -3879,6 +3913,9 @@ class MainActivity : Activity() {
                     navigationEnabled) { togglePanes() }, LinearLayout.LayoutParams(0, -2, 1f))
             }
             column.addView(actions)
+            column.addView(button(R.string.workspace_clear_title,navigationEnabled && !loading) {
+                confirmClearWorkspace()
+            })
             if (loading && active) {
                 column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
             }

@@ -139,6 +139,9 @@
     <string name="transfer_rate">%1$s · %2$s/sn</string>
     <string name="new_tab">Yeni sekme</string>
     <string name="close_tab">Sekmeyi kapat</string>
+    <string name="workspace_clear_title">Çalışma alanını temizle</string>
+    <string name="workspace_clear_confirm">Açık %1$d sekme kapatılsın ve filtreleri, kısayolları ve son önizlemeleri temizlensin mi? Dosyalarınız ve özel kurtarma verileriniz silinmez.</string>
+    <string name="workspace_cleared">Çalışma alanı temizlendi. Hiçbir dosya silinmedi.</string>
     <string name="tab_label">Sekme %1$d · %2$s</string>
     <string name="tab_active">Etkin sekme %1$d · %2$s</string>
     <string name="tab_limit">Sekme sınırına ulaşıldı.</string>
