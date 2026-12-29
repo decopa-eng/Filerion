@@ -152,6 +152,11 @@
     <string name="workspace_views_missing">Geçerli kayıtlı görünüm ayarı yok.</string>
     <string name="workspace_views_open">Önce erişim izni olan gerekli sayıda klasör açın.</string>
     <string name="workspace_views_failed">Görünüm ayarları okunamadı veya yazılamadı.</string>
+    <string name="workspace_views_export">Mevcut görünüm ayarlarını dosyaya aktar</string>
+    <string name="workspace_views_import">Görünüm ayarlarını içe al</string>
+    <string name="workspace_views_import_notice">Bu dosya yalnız %1$d sekmenin görünüm tercihlerini içerir. Sırayla uygulamak için aynı sayıda izinli klasör açın. Konum veya izin içe aktarılmaz. Hiçbir ayar otomatik kaydedilmez.</string>
+    <string name="workspace_views_import_row">Sekme %1$d: %2$s / %3$s</string>
+    <string name="workspace_views_import_failed">Geçersiz, çok büyük veya okunamayan görünüm ayarı dosyası.</string>
     <string name="tab_label">Sekme %1$d · %2$s</string>
     <string name="tab_active">Etkin sekme %1$d · %2$s</string>
     <string name="tab_limit">Sekme sınırına ulaşıldı.</string>

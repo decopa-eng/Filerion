@@ -38,6 +38,7 @@ import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.WorkspaceViewPreset
+import com.decopa.filerion.storage.SafScopedReader
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
@@ -624,6 +625,10 @@ class MainActivity : Activity() {
                 text = getString(R.string.checksum_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.CHECKSUM) } }
             })
+            if (WorkspaceViewPreset.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.workspace_views_import)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.WORKSPACE_PRESET) } }
+            })
             if (SplitManifestImport.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.split_import_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.SPLIT_IMPORT) } }
@@ -855,7 +860,12 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun prepareTemplateExport(template: TextTemplate) {
+    private fun prepareTemplateExport(template: TextTemplate) =
+        preparePrivateTextExport(template.suggestedName,template.mime,template.bytes,
+            TextDraftPolicy.MAX_BYTES.toLong(),template::open)
+
+    private fun preparePrivateTextExport(name: String, mime: String, bytes: Long,
+                                         maxBytes: Long, open: () -> java.io.InputStream) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         selection.end()
         val token = epoch.begin()
@@ -869,12 +879,10 @@ class MainActivity : Activity() {
             task = worker.submit {
                 val prepared = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
-                    val receipt = stager.stage(UUID.randomUUID(), template::open,
-                        TextDraftPolicy.MAX_BYTES.toLong(),template.bytes) { cancellation.isCanceled }
+                    val receipt = stager.stage(UUID.randomUUID(),open,maxBytes,bytes) { cancellation.isCanceled }
                     cancellation.throwIfCanceled()
-                    val request = SafNewDocumentExporter(applicationContext,stager)
-                        .createIntent(template.suggestedName,template.mime)
-                    PendingExport(receipt,null,null,template.mime) to request
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
+                    PendingExport(receipt,null,null,mime) to request
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -1812,7 +1820,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1829,6 +1837,7 @@ class MainActivity : Activity() {
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class ImportedManifest(val value: SplitMerge.Manifest) : PreviewContent
+        data class WorkspacePreset(val value: WorkspaceViewPreset) : PreviewContent
         data class ImportedPartResult(val matches: Boolean, val index: Int) : PreviewContent
         data class ImportedSetResult(val matches: Boolean) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
@@ -1857,6 +1866,7 @@ class MainActivity : Activity() {
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
             PreviewMode.SPLIT_IMPORT -> SplitManifestImport.eligible(entry,snapshot)
+            PreviewMode.WORKSPACE_PRESET -> WorkspaceViewPreset.eligible(entry,snapshot)
             PreviewMode.SPLIT_SET_CHECK -> setCheck?.let {
                 SplitManifestImport.setEligible(entry,it.entries,snapshot,it.manifest)
             } == true
@@ -1894,6 +1904,7 @@ class MainActivity : Activity() {
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
             PreviewMode.SPLIT_IMPORT -> R.string.split_import_unavailable
+            PreviewMode.WORKSPACE_PRESET -> R.string.workspace_views_import_failed
             PreviewMode.SPLIT_PART_CHECK -> R.string.split_verify_unavailable
             PreviewMode.SPLIT_SET_CHECK -> R.string.split_set_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
@@ -1940,6 +1951,10 @@ class MainActivity : Activity() {
                                 .verifyImportedPart(selected,selectedTrail.currentId,check.manifestEntry,
                                     entry,snapshot,cancellation,check.manifest,check.index),check.index)
                         }
+                        PreviewMode.WORKSPACE_PRESET -> PreviewContent.WorkspacePreset(
+                            SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) {
+                                open,stopped,size -> WorkspaceViewPreset.read(open,size,stopped)
+                            })
                         PreviewMode.SPLIT_IMPORT -> PreviewContent.ImportedManifest(SafSplitManifestReader(applicationContext)
                             .readImported(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.SPLIT_MANIFEST -> PreviewContent.SplitManifest(SafSplitManifestReader(applicationContext)
@@ -2023,6 +2038,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
                         is PreviewContent.ImportedManifest -> showImportedManifest(preview.value,entry,snapshot)
+                        is PreviewContent.WorkspacePreset -> showImportedWorkspacePreset(preview.value,tab,snapshot)
                         is PreviewContent.ImportedPartResult -> showImportedPartResult(preview.matches,preview.index,entry)
                         is PreviewContent.ImportedSetResult -> showImportedSetResult(preview.matches,entry,
                             snapshot,requireNotNull(setCheck))
@@ -3754,7 +3770,8 @@ class MainActivity : Activity() {
         val expected = tabs.tabs
         val expectedActive = tabs.active
         val options = arrayOf(getString(R.string.workspace_views_save),
-            getString(R.string.workspace_views_apply),getString(R.string.workspace_views_forget))
+            getString(R.string.workspace_views_apply),getString(R.string.workspace_views_forget),
+            getString(R.string.workspace_views_export))
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(this)
             .setTitle(R.string.workspace_views_title)
@@ -3763,8 +3780,8 @@ class MainActivity : Activity() {
                     val current = tabs.tabs
                     if (tabs.active !== expectedActive || current.size != expected.size ||
                         current.indices.any { current[it] !== expected[it] }) return@consumePrivateDialog
-                    if (index !in 0..2) return@consumePrivateDialog
-                    workspaceViews(index,expected)
+                    if (index !in 0..3) return@consumePrivateDialog
+                    if (index == 3) exportWorkspaceViews(expected) else workspaceViews(index,expected)
                 }
             }
             .setNegativeButton(android.R.string.cancel,null)
@@ -3772,6 +3789,55 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun exportWorkspaceViews(expected: List<ExplorerTab<Uri>>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        if (expected.isEmpty() || !workspaceViewsGranted()) {
+            folderPickerNotice = R.string.workspace_views_open
+            render()
+            return
+        }
+        val preset = WorkspaceViewPreset.capture(expected) ?: return
+        val bytes = preset.encode().toByteArray(Charsets.US_ASCII)
+        preparePrivateTextExport(WorkspaceViewPreset.FILE_NAME,WorkspaceViewPreset.MIME,
+            bytes.size.toLong(),WorkspaceViewPreset.MAX_CHARS.toLong()) { java.io.ByteArrayInputStream(bytes) }
+    }
+
+    /** Preview imported preferences only; never resolve a document reference or save automatically. */
+    private fun showImportedWorkspacePreset(preset: WorkspaceViewPreset, tab: ExplorerTab<Uri>,
+                                            snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val expected = tabs.tabs
+        propertiesDialog?.dismiss()
+        val description = getString(R.string.workspace_views_import_notice,preset.views.size) + "\n\n" +
+            preset.views.mapIndexed { i, view ->
+                getString(R.string.workspace_views_import_row,i+1,view.order.name,view.type.name)
+            }.joinToString("\n")
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.workspace_views_import)
+            .setMessage(description)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.workspace_views_apply,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        val apply = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        apply.isEnabled = expected.size == preset.views.size
+        apply.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                if (!workspaceViewsGranted() || !tabs.applyViewPreset(expected,preset)) {
+                    folderPickerNotice = R.string.workspace_views_open
+                    render()
+                } else finishWorkspaceViewApply()
+            }
+        }
+    }
+
+    private fun finishWorkspaceViewApply() {
+        selection.end()
+        passiveResult = null
+        folderPickerNotice = R.string.workspace_views_applied
+        if (panePair() != null) load() else render()
     }
 
     private fun workspaceViews(action: Int, expected: List<ExplorerTab<Uri>>) {
@@ -3818,9 +3884,8 @@ class MainActivity : Activity() {
                             !tabs.applyViewPreset(expected,preset)) {
                             folderPickerNotice = R.string.workspace_views_open
                         } else {
-                            selection.end()
-                            passiveResult = null
-                            folderPickerNotice = status
+                            finishWorkspaceViewApply()
+                            return@runOnUiThread
                         }
                     } else folderPickerNotice = status
                     render()

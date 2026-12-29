@@ -164,6 +164,42 @@ class ExplorerTabsTest {
         assertFalse(tabs.applyViewPreset(tabs.tabs,decoded))
     }
 
+    @Test fun workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields() {
+        val valid = "1|SIZE_DESC:IMAGE|NAME_ASC:ALL"
+        val bytes = valid.toByteArray(Charsets.US_ASCII)
+        val entry = DirectoryEntry("id",WorkspaceViewPreset.FILE_NAME,"text/plain",bytes.size.toLong(),null)
+        val listing = DirectoryResult.Entries(listOf(entry),false)
+        assertTrue(WorkspaceViewPreset.eligible(entry,listing))
+        assertFalse(WorkspaceViewPreset.eligible(entry.copy(),listing))
+        assertFalse(WorkspaceViewPreset.eligible(entry,DirectoryResult.Entries(listOf(entry,entry.copy()),true)))
+        assertEquals(valid,WorkspaceViewPreset.read({ java.io.ByteArrayInputStream(bytes) },null).encode())
+        assertEquals(valid,WorkspaceViewPreset.read({ java.io.ByteArrayInputStream(bytes) },bytes.size.toLong()).encode())
+        fun reject(payload: ByteArray, length: Long?, cancelOnClose: Boolean = false) {
+            var closed = false
+            try {
+                WorkspaceViewPreset.read({ object : java.io.ByteArrayInputStream(payload) {
+                    override fun close() { closed = true; super.close() }
+                } },length) { cancelOnClose && closed }
+                fail("Invalid view preset accepted")
+            } catch (_: java.io.IOException) { }
+            assertTrue(closed)
+        }
+        reject(bytes,bytes.size.toLong()-1)
+        reject(bytes,bytes.size.toLong()+1)
+        reject(bytes,null,true)
+        for (bad in listOf("1|NAME_ASC:ALL|token:secret","1|NAME_ASC:ALL\n",
+            "1|NAME_ASC:ALL|","1|NAME_ASC:ALL|profile:other","x".repeat(513)))
+            reject(bad.toByteArray(Charsets.UTF_8),null)
+        reject(bytes+byteArrayOf(0),null)
+        reject(bytes+byteArrayOf(0xff.toByte()),null)
+        var opened = false
+        try {
+            WorkspaceViewPreset.read({ opened = true; java.io.ByteArrayInputStream(bytes) },513)
+            fail("Oversized declared length accepted")
+        } catch (_: java.io.IOException) { }
+        assertFalse(opened)
+    }
+
     @Test fun emptyUpdatesDoNotCreateImplicitRoot() {
         val tabs = ExplorerTabs<String>()
         tabs.navigate(FolderTrail.root())

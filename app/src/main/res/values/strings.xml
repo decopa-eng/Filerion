@@ -152,6 +152,11 @@
     <string name="workspace_views_missing">No valid saved view settings.</string>
     <string name="workspace_views_open">Open the required number of folders with current access first.</string>
     <string name="workspace_views_failed">Unable to read or write view settings.</string>
+    <string name="workspace_views_export">Export current view settings to a file</string>
+    <string name="workspace_views_import">Import view settings</string>
+    <string name="workspace_views_import_notice">This file contains %1$d tab view preferences only. Open the same number of authorized folders to apply them in order. No locations or grants will be imported. Nothing is saved automatically.</string>
+    <string name="workspace_views_import_row">Tab %1$d: %2$s / %3$s</string>
+    <string name="workspace_views_import_failed">Invalid, oversized or unreadable view settings file.</string>
     <string name="tab_label">Tab %1$d · %2$s</string>
     <string name="tab_active">Active tab %1$d · %2$s</string>
     <string name="tab_limit">Tab limit reached.</string>

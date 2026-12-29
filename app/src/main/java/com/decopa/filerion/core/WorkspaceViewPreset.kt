@@ -9,7 +9,47 @@ internal class WorkspaceViewPreset private constructor(views: List<View>) {
     fun encode(): String = "1|" + views.joinToString("|") { it.order.name + ":" + it.type.name }
 
     companion object {
-        private const val MAX_CHARS = 512
+        const val MAX_CHARS = 512
+        const val FILE_NAME = "workspace.filerion-views.txt"
+        const val MIME = "text/plain"
+
+        fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+            entry.mimeType == MIME && entry.displayName.endsWith(".filerion-views.txt",ignoreCase=true) &&
+                !entry.isDirectory && DirectoryListing.containsUniqueRow(entry,listing) &&
+                (entry.sizeBytes == null || entry.sizeBytes in 3L..MAX_CHARS.toLong())
+
+        /** Read exact bounded ASCII; no truncation, fallback charset, or unknown fields. */
+        fun read(open: () -> java.io.InputStream, expectedBytes: Long?,
+                 cancelled: () -> Boolean = { false }): WorkspaceViewPreset {
+            fun check() {
+                if (cancelled() || Thread.currentThread().isInterrupted)
+                    throw java.io.InterruptedIOException("View preset cancelled")
+            }
+            if (expectedBytes != null && expectedBytes !in 3L..MAX_CHARS.toLong())
+                throw java.io.IOException("View preset size bound")
+            check()
+            val bytes = ByteArray((expectedBytes?.toInt() ?: MAX_CHARS)+1)
+            try {
+                var count = 0
+                open().use { input ->
+                    while (count < bytes.size) {
+                        check()
+                        val remaining = bytes.size-count
+                        val n = input.read(bytes,count,remaining)
+                        check()
+                        if (n == -1) break
+                        if (n <= 0 || n > remaining) throw java.io.IOException("Invalid stream progress")
+                        count += n
+                    }
+                }
+                check()
+                if (count > MAX_CHARS || (expectedBytes != null && count.toLong() != expectedBytes) ||
+                    (0 until count).any { bytes[it].toInt() !in 32..126 })
+                    throw java.io.IOException("Invalid view preset payload")
+                return decode(String(bytes,0,count,Charsets.US_ASCII))
+                    ?: throw java.io.IOException("Invalid view preset schema")
+            } finally { bytes.fill(0) }
+        }
 
         fun <T : Any> capture(tabs: List<ExplorerTab<T>>): WorkspaceViewPreset? =
             if (tabs.size in 1..ExplorerTabs.MAX_TABS)
