@@ -498,4 +498,10 @@
     <string name="office_package_counts">Toplam kayıt: %1$d · Dosya: %2$d · .rels kaydı: %3$d</string>
     <string name="office_package_named_parts">Bilinen medya yolu: %1$d · Gömülü nesne yolu: %2$d · vbaProject.bin adı: %3$d</string>
     <string name="office_package_unavailable">Office paketi incelenemedi: desteklenmeyen paket, erişim veya boyut sınırı.</string>
+    <string name="zip_filter_input">Görünen kayıt adında ara</string>
+    <string name="zip_filter_apply">Filtreyi uygula</string>
+    <string name="zip_filter_notice">Yalnızca görünen adlarda büyük/küçük harf duyarsız arama. Tüm kayıtlar için sorguyu boş bırakın. Gizli uzun ad bölümleri veya dosya içeriği aranmaz.</string>
+    <string name="zip_filter_count">Gösterilen kayıt: %1$d / %2$d</string>
+    <string name="zip_filter_pending">Sonuçları güncellemek için filtreyi uygulayın.</string>
+    <string name="zip_filter_invalid">Geçersiz veya çok uzun arama metni.</string>
 </resources>

@@ -47,6 +47,27 @@ class ZipPreviewWorkspaceTest {
         assertTrue(empty(root))
     }
 
+    @Test fun archiveFilteringUsesOnlyDisplayedLabelsAndRejectsInvalidQueries() {
+        val prefix = "a".repeat(239)
+        val members = listOf(
+            ZipMember("folder/Report.TXT",false,1,1,0,0),
+            ZipMember("folder/",true,0,0,0,0),
+            ZipMember(prefix+"😀hidden",false,1,1,0,0),
+            ZipMember("Türkçe.txt",false,1,1,0,0)
+        )
+        val labels = members.map(ZipMemberView::label)
+        assertEquals(prefix+"…",labels[2])
+        assertEquals(listOf(0,1,2,3),ZipMemberView.matchingIndices(labels,""))
+        assertEquals(listOf(0,1),ZipMemberView.matchingIndices(labels,"FOLDER/"))
+        assertEquals(listOf(0,3),ZipMemberView.matchingIndices(labels,".txt"))
+        assertEquals(emptyList<Int>(),ZipMemberView.matchingIndices(labels,"hidden"))
+        assertEquals(emptyList<Int>(),ZipMemberView.matchingIndices(labels,".*"))
+        for (bad in listOf("x".repeat(257),"\n","\uD800","\uDC00"))
+            assertNull(ZipMemberView.matchingIndices(labels,bad))
+        assertEquals(512,ZipMemberView.matchingIndices(List(512) { "file" },"file")!!.size)
+        assertNull(ZipMemberView.matchingIndices(List(513) { "file" },"file"))
+    }
+
     @Test fun malformedArchiveAndSizeMismatchAreCleaned() {
         val root = temp.newFolder().toPath()
         val workspace = ZipPreviewWorkspace(root)

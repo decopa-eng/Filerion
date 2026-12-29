@@ -114,6 +114,7 @@ import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
+import com.decopa.filerion.core.ZipMemberView
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
@@ -3157,10 +3158,9 @@ class MainActivity : Activity() {
         val members = observed.value
         val notice = getString(R.string.zip_preview_notice, members.size) + "\n\n" +
             getString(R.string.structured_preview_digest,observed.evidence.sha256)
-        val rows = members.map { member ->
-            val raw = DisplayLabel.safe(member.name)
-            val cut = if (raw.length > 240 && Character.isHighSurrogate(raw[239])) 239 else 240
-            val name = if (raw.length > 240) raw.take(cut) + "…" else raw
+        val labels = members.map(ZipMemberView::label)
+        val rows = members.mapIndexed { index, member ->
+            val name = labels[index]
             if (member.directory) getString(R.string.zip_folder_row, name)
             else getString(R.string.zip_file_row, name,
                 android.text.format.Formatter.formatFileSize(this, member.bytes),
@@ -3171,6 +3171,25 @@ class MainActivity : Activity() {
             .setTitle(R.string.preview_zip)
             .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok, null)
+        val input = EditText(this).apply {
+            hint = getString(R.string.zip_filter_input)
+            contentDescription = getString(R.string.zip_filter_input)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+            text = getString(R.string.zip_filter_count,rows.size,rows.size)
+        }
+        val applyFilter = Button(this).apply { setText(R.string.zip_filter_apply) }
+        val rowAdapter = ArrayAdapter(this,android.R.layout.simple_list_item_1,rows.toMutableList())
         if (rows.isEmpty()) builder.setMessage(notice + "\n\n" + getString(R.string.zip_empty))
         else {
             // Bounded virtual list; no selectable member actions or extraction.
@@ -3178,17 +3197,45 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(8), dp(12), dp(8))
                 addView(TextView(this@MainActivity).apply { text = notice })
+                addView(TextView(this@MainActivity).apply { setText(R.string.zip_filter_notice) })
+                addView(input)
+                addView(applyFilter)
+                addView(status)
                 addView(ListView(this@MainActivity).apply {
-                    adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
+                    adapter = rowAdapter
                     isClickable = false
                     isLongClickable = false
-                }, LinearLayout.LayoutParams(-1, dp(280)))
+                    isSaveEnabled = false
+                }, LinearLayout.LayoutParams(-1, dp(220)))
             }
-            builder.setView(content)
+            builder.setView(ScrollView(this).apply { addView(content) })
         }
         val dialog = builder.create()
         propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                status.setText(R.string.zip_filter_pending)
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        applyFilter.setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            val selected = ZipMemberView.matchingIndices(labels,input.text.toString())
+            rowAdapter.setNotifyOnChange(false)
+            rowAdapter.clear()
+            if (selected == null) status.setText(R.string.zip_filter_invalid)
+            else {
+                rowAdapter.addAll(selected.map { rows[it] })
+                status.text = getString(R.string.zip_filter_count,selected.size,rows.size)
+            }
+            rowAdapter.notifyDataSetChanged()
+        }
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
         dialog.show()
         bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
     }

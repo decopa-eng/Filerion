@@ -11,6 +11,35 @@ import java.nio.file.StandardOpenOption
  * stage. Does not attest member payloads, authenticity or a stable provider. */
 internal data class ArchivePreviewObservation<T>(val value: T, val evidence: StagedCopyEvidence)
 
+/** Literal filtering of the same bounded labels actually shown to the user.
+ * Never search unshown tails, sizes, raw bytes or provider identities. */
+internal object ZipMemberView {
+    private const val MAX_LABEL = 240
+
+    fun label(member: ZipMember): String {
+        val raw = DisplayLabel.safe(member.name)
+        if (raw.length <= MAX_LABEL) return raw
+        val cut = if (raw[MAX_LABEL-1].isHighSurrogate()) MAX_LABEL-1 else MAX_LABEL
+        return raw.take(cut) + "…"
+    }
+
+    fun matchingIndices(labels: List<String>, query: String): List<Int>? {
+        if (labels.size > ZipMetadataIndex.MAX_ENTRIES ||
+            labels.any { it.length > MAX_LABEL+1 } ||
+            query.length > EntryView.MAX_QUERY_CHARS) return null
+        var i = 0
+        while (i < query.length) {
+            val c = query[i++]
+            if (c.isISOControl()) return null
+            if (c.isHighSurrogate()) {
+                if (i >= query.length || !query[i].isLowSurrogate()) return null
+                i++
+            } else if (c.isLowSurrogate()) return null
+        }
+        return labels.indices.filter { labels[it].contains(query,ignoreCase=true) }
+    }
+}
+
 internal object ZipPreviewPolicy {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         listing.entries.any { it === entry } && !entry.isDirectory &&

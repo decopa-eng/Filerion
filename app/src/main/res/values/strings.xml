@@ -498,4 +498,10 @@
     <string name="office_package_counts">Entries: %1$d · Files: %2$d · .rels members: %3$d</string>
     <string name="office_package_named_parts">Conventional media paths: %1$d · Embedding paths: %2$d · vbaProject.bin names: %3$d</string>
     <string name="office_package_unavailable">Office package unavailable: unsupported package, access or resource limit.</string>
+    <string name="zip_filter_input">Find in displayed member names</string>
+    <string name="zip_filter_apply">Apply filter</string>
+    <string name="zip_filter_notice">Literal case-insensitive search of displayed names only. Leave empty for all entries. Hidden name tails and member contents are not searched.</string>
+    <string name="zip_filter_count">Showing %1$d of %2$d entries</string>
+    <string name="zip_filter_pending">Apply the filter to update the results.</string>
+    <string name="zip_filter_invalid">Invalid or oversized search text.</string>
 </resources>
