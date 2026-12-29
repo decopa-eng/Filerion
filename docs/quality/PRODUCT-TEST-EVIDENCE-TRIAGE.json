@@ -2878,6 +2878,37 @@
       "host_run": 52424479111,
       "host_evidence": "docs/quality/HEX-PREVIEW-DIGEST-BUILD-52424479111.json",
       "method_index": "docs/quality/JUNIT-METHODS-52424479111.json"
+    },
+    {
+      "key": "hex_unique_row_bound_exact",
+      "name": "BinaryPreviewTest",
+      "blob_sha": "1973aae2641efa0d46ff6f725c35c41a437acb36",
+      "methods": [
+        "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+        "knownLengthMustMatchObservedBoundedPrefix"
+      ],
+      "covered": "Exact unique row, observed ID ambiguity and listing cap rejection, declared length plus one sentinel read and closure.",
+      "gap": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+      "app_source": "8474019c9d60a5653a4de90e96ec8408788b60da",
+      "host_run": 52457794798,
+      "host_evidence": "docs/quality/SCOPED-PREVIEW-ADMISSION-BUILD-52457794798.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52457794798.json"
+    },
+    {
+      "key": "plain_unique_row_bound_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "f3dd6c7086ae0f1ddd1cd36c2c824cba48ea6564",
+      "methods": [
+        "onlyObservedPlainTextEligible"
+      ],
+      "covered": "Exact unique plain text row, observed ID ambiguity and listing cap rejection.",
+      "gap": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "8474019c9d60a5653a4de90e96ec8408788b60da",
+      "host_run": 52457794798,
+      "host_evidence": "docs/quality/SCOPED-PREVIEW-ADMISSION-BUILD-52457794798.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52457794798.json"
     }
   ],
   "rows": [
@@ -5164,7 +5195,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "binary_length_exact",
-        "hex_preview_original_digest_exact"
+        "hex_preview_original_digest_exact",
+        "hex_unique_row_bound_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -5192,6 +5224,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, independent before/after source digest comparison, arbitrary seek and device/release acceptance not_run."
+        },
+        {
+          "group": "hex_unique_row_bound_exact",
+          "methods": [
+            "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+            "knownLengthMustMatchObservedBoundedPrefix"
+          ],
+          "registry_steps": [
+            "Bounded hex range reads and offset arithmetic; seek limitations visible."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run."
         }
       ]
     },
@@ -14509,7 +14553,9 @@
         "preview_digest_comparison_exact",
         "office_package_metadata_exact",
         "archive_preview_original_digest_exact",
-        "hex_preview_original_digest_exact"
+        "hex_preview_original_digest_exact",
+        "hex_unique_row_bound_exact",
+        "plain_unique_row_bound_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -14630,6 +14676,29 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, independent before/after source digest comparison, arbitrary seek and device/release acceptance not_run."
+        },
+        {
+          "group": "hex_unique_row_bound_exact",
+          "methods": [
+            "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+            "knownLengthMustMatchObservedBoundedPrefix"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run."
+        },
+        {
+          "group": "plain_unique_row_bound_exact",
+          "methods": [
+            "onlyObservedPlainTextEligible"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run."
         }
       ]
     },
@@ -18253,6 +18322,26 @@
       ],
       "note": "780/780 exact complete hex digest evidence; common scoped row admission and small-length read bound integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52424479111.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "8474019c9d60a5653a4de90e96ec8408788b60da",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "hex_unique_row_bound_exact",
+        "plain_unique_row_bound_exact"
+      ],
+      "note": "780/780 exact scoped row admission and small-length read bound; reliable read completion follow-up integrated, 781 expected.",
+      "method_index": "docs/quality/JUNIT-METHODS-52457794798.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }

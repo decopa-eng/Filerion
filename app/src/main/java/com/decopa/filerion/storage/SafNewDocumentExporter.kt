@@ -16,6 +16,7 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.StagedCopy
+import com.decopa.filerion.core.closeWithReportedErrorCheck
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -171,16 +172,10 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                     override fun close() {
                         if (finished) return
                         finished = true
-                        try {
-                            if (fd.canDetectErrors()) fd.checkError()
-                        } catch (failure: Throwable) {
-                            try { super.close() }
-                            catch (cleanup: Throwable) {
-                                if (cleanup !== failure) failure.addSuppressed(cleanup)
-                            }
-                            throw failure
-                        }
-                        super.close()
+                        closeWithReportedErrorCheck(
+                            { if (fd.canDetectErrors()) fd.checkError() },
+                            { super.close() }
+                        )
                     }
                 }
             }
@@ -188,7 +183,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                 checkGrants()
                 val fd = resolver.openFileDescriptor(uri, "r", cancellation)
                     ?: throw IOException("Missing export input")
-                return ParcelFileDescriptor.AutoCloseInputStream(fd)
+                return fd.observedInputStream()
             }
             override fun checkAfter(expectedBytes: Long) = metadata(expectedBytes)
         }

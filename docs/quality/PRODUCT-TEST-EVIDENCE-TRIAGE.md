@@ -314,3 +314,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [780/780 ZIP local envelope](ZIP-LOCAL-ENVELOPE-BUILD-52423174262.json) and [method index](JUNIT-METHODS-52423174262.json) verified; TST-019/020 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Complete hex digest changed-source CI required.
 
 2026-12-29: [780/780 complete hex digest](HEX-PREVIEW-DIGEST-BUILD-52424479111.json) and [method index](JUNIT-METHODS-52424479111.json) verified; TST-063/382 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Scoped admission and small-length read bound changed-source CI required.
+
+2026-12-29: [780/780 scoped admission](SCOPED-PREVIEW-ADMISSION-BUILD-52457794798.json) and [method index](JUNIT-METHODS-52457794798.json) verified; TST-063/382 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Reliable read completion changed-source CI required.
