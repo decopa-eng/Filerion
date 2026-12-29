@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 228,
+    "direct_partial_host": 229,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 134,
+    "unmatched_direct_evidence": 133,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3513,6 +3513,44 @@
       "covered": "Host tests reject unauthenticated, incomplete and trailing custom vault backups; failed manifest publication preserves pending state and interrupted stages do not publish or replace a verified snapshot.",
       "gap": "This is the custom encrypted vault format, not Android OS backup restore. No OEM restore, app reinstall/device migration, restored settings allowlist/schema, session inspection after OS restore, or real device evidence.",
       "path": "app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "metadata_observation_properties",
+      "name": "EntryPropertiesTest",
+      "blob_sha": "ca21ff90ec369bb2fd845b0b8e6a98638790b9ac",
+      "methods": [
+        "observedFilePropertiesPreserveExactSizeAndTime",
+        "unobservedOrEqualButForeignSnapshotRejected",
+        "sanitizesDisplayFieldsWithoutExposingIdentity",
+        "foldersAndUnknownTypesDoNotClaimFileSize",
+        "invalidMimeIsUnknownAcrossPropertiesFolderAndAnalysis",
+        "partialListingNeverClaimsCompleteSummary"
+      ],
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt",
+      "covered": "Snapshot-only metadata display preserves observed name/MIME/size/modified time, rejects foreign or duplicate object identity, sanitizes display fields, treats unsupported MIME/type/size as unknown, and does not claim complete summaries for partial listings.",
+      "gap": "No metadata write/update, creation-time readback, coarse timestamp resolution behavior, actual SAF provider/UI or device evidence.",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "metadata_rename_preview_policy",
+      "name": "BatchRenamePolicyTest",
+      "blob_sha": "00940057b78ea581dcc8db8c63bb5ce786210f42",
+      "methods": [
+        "deterministicLiteralMappingPreservesOriginalAndIgnoresSelectionOrder",
+        "collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+        "invalidScopeAndExpansionBoundsRejectWithoutMutation",
+        "partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit"
+      ],
+      "path": "app/src/test/java/com/decopa/filerion/core/BatchRenamePolicyTest.kt",
+      "covered": "Pure rename preview policy uses deterministic literal mapping; detects existing, batch and normalized-name collisions; rejects invalid/unsupported and incomplete snapshots; leaves source names unchanged.",
+      "gap": "UI is preview-only; no DocumentsContract.renameDocument, provider-specific support detection, rename/readback, timestamp preservation or post-rename content digest verification.",
       "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
       "host_run": 52569175696,
       "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
@@ -12963,11 +13001,46 @@
         "FLR-08"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "metadata_observation_properties",
+        "metadata_rename_preview_policy"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test.",
+      "host_method_refs": [
+        {
+          "group": "metadata_observation_properties",
+          "methods": [
+            "observedFilePropertiesPreserveExactSizeAndTime",
+            "unobservedOrEqualButForeignSnapshotRejected",
+            "sanitizesDisplayFieldsWithoutExposingIdentity",
+            "foldersAndUnknownTypesDoNotClaimFileSize",
+            "invalidMimeIsUnknownAcrossPropertiesFolderAndAnalysis",
+            "partialListingNeverClaimsCompleteSummary"
+          ],
+          "registry_steps": [
+            "Preview requested metadata/name change; execute only supported provider variant; read back actual metadata and verify content digest unchanged."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No metadata write/update, creation-time readback, coarse timestamp resolution behavior, actual SAF provider/UI or device evidence."
+        },
+        {
+          "group": "metadata_rename_preview_policy",
+          "methods": [
+            "deterministicLiteralMappingPreservesOriginalAndIgnoresSelectionOrder",
+            "collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+            "invalidScopeAndExpansionBoundsRejectWithoutMutation",
+            "partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit"
+          ],
+          "registry_steps": [
+            "Preview requested metadata/name change; execute only supported provider variant; read back actual metadata and verify content digest unchanged."
+          ],
+          "scope": "partial_host_only",
+          "residual": "UI is preview-only; no DocumentsContract.renameDocument, provider-specific support detection, rename/readback, timestamp preservation or post-rename content digest verification."
+        }
+      ]
     },
     {
       "id": "TST-296",
@@ -20342,6 +20415,26 @@
       "note": "Mapped exact existing manifest/package checks to TST-171 and exact existing custom vault restore fail-closed methods to TST-341, partial host only. TST-039 remains unmatched because backup/logging secret exclusion was not directly tested. Product statuses unchanged.",
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
       "rows_with_method_subsets": 233,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "41f890dc80671ad9f492a1e454d148f3afc8c085",
+      "previous_counts": {
+        "direct_partial_host": 228,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 134,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "metadata_observation_properties",
+        "metadata_rename_preview_policy"
+      ],
+      "note": "Mapped EntryProperties snapshot-read and BatchRename pure-preview methods from exact 803/803 CI to TST-295 as partial host evidence only. No provider mutation/readback or unchanged-content proof; product status remains not_run.",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
+      "rows_with_method_subsets": 234,
       "remaining_provisional_links": 0
     }
   ]
