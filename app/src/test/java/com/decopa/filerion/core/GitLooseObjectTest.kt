@@ -71,6 +71,40 @@ class GitLooseObjectTest {
         reject { GitLooseObject.read(id(raw,"SHA-1"),GitLooseObject.MAX_COMPRESSED.toLong()+1,{ error("Must not open") }) }
     }
 
+    @Test fun completeSmallTreesShowDeclaredEntriesWithoutResolvingIds() {
+        for (algorithm in listOf("SHA-1","SHA-256")) {
+            val width = if (algorithm == "SHA-1") 20 else 32
+            val child = ByteArray(width) { 0xab.toByte() }
+            fun entry(mode: String, name: String, objectId: ByteArray = child) =
+                ("$mode $name\u0000").toByteArray(Charsets.UTF_8)+objectId
+            fun inspect(body: ByteArray): GitLooseObject.Observation {
+                val raw = ("tree "+body.size+"\u0000").toByteArray()+body
+                val encoded = compressed(raw)
+                return GitLooseObject.read(id(raw,algorithm),encoded.size.toLong(),{ ByteArrayInputStream(encoded) })
+            }
+            val entries = listOf("40000" to "src","100644" to "rapor-ç.txt",
+                "100755" to "run","120000" to "link","160000" to "module")
+            val valid = entries.fold(ByteArray(0)) { bytes, (mode,name) -> bytes+entry(mode,name) }
+            assertEquals(entries.map { (mode,name) -> GitLooseObject.TreeEntry(mode,name,"ab".repeat(width)) },
+                inspect(valid).treeEntries)
+            assertEquals(emptyList<GitLooseObject.TreeEntry>(),inspect(ByteArray(0)).treeEntries)
+            val max = (0 until GitLooseObject.MAX_TREE_ENTRIES).fold(ByteArray(0)) { bytes,i ->
+                bytes+entry("100644","file$i")
+            }
+            assertEquals(GitLooseObject.MAX_TREE_ENTRIES,inspect(max).treeEntries?.size)
+            for (bad in listOf(entry("100664","file"),entry("100644","../file"),
+                entry("100644",""),entry("100644","a")+entry("100644","A"),
+                entry("100644","file",ByteArray(width)),valid.copyOf(valid.size-1),
+                "100644 ".toByteArray()+byteArrayOf(0xff.toByte(),0)+child,
+                max+entry("100644","extra"),ByteArray(GitLooseObject.MAX_TREE_BYTES+1))) {
+                val observed = inspect(bad)
+                assertEquals("tree",observed.type)
+                assertEquals(bad.size.toLong(),observed.bytes)
+                assertNull(observed.treeEntries)
+            }
+        }
+    }
+
     @Test fun expectedIdOnlyFromObservedLooseObjectShapeAndExactRow() {
         val hash = "ab"+"c".repeat(38)
         var trail = FolderTrail.root()

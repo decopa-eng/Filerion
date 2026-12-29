@@ -2203,10 +2203,25 @@ class MainActivity : Activity() {
         val description = getString(R.string.git_object_result,observation.type,observation.bytes,
             if (observation.objectId.length == 40) "SHA-1" else "SHA-256",observation.objectId)
         val links = observation.commitLinks
-        val detail = if (observation.type != "commit") "" else if (links == null)
-            "\n\n"+getString(R.string.git_commit_links_unavailable)
-        else "\n\n"+getString(R.string.git_commit_links,links.tree,links.parents.size)+
-            links.parents.joinToString("") { "\n"+it }
+        val entries = observation.treeEntries
+        val detail = when (observation.type) {
+            "commit" -> if (links == null) "\n\n"+getString(R.string.git_commit_links_unavailable)
+                else "\n\n"+getString(R.string.git_commit_links,links.tree,links.parents.size)+
+                    links.parents.joinToString("") { "\n"+it }
+            "tree" -> if (entries == null) "\n\n"+getString(R.string.git_tree_unavailable)
+                else "\n\n"+getString(R.string.git_tree_entries,entries.size)+
+                    entries.joinToString("") { row ->
+                        val mode = getString(when (row.mode) {
+                            "40000" -> R.string.git_tree_directory
+                            "100644" -> R.string.git_tree_file
+                            "100755" -> R.string.git_tree_executable
+                            "120000" -> R.string.git_tree_symlink
+                            else -> R.string.git_tree_gitlink
+                        })
+                        "\n\n"+mode+": "+DisplayLabel.safe(row.name)+"\n"+row.objectId
+                    }
+            else -> ""
+        }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.git_object_title)
             .setMessage(description+detail)
             .setPositiveButton(android.R.string.ok,null).create()

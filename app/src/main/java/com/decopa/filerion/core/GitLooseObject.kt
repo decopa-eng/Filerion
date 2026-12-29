@@ -13,9 +13,55 @@ internal object GitLooseObject {
     const val MAX_PAYLOAD = 4 * 1024 * 1024
     const val MAX_COMMIT_PREFIX = 4096
     const val MAX_PARENTS = 16
+    const val MAX_TREE_BYTES = 16 * 1024
+    const val MAX_TREE_ENTRIES = 32
     data class CommitLinks(val tree: String, val parents: List<String>)
+    data class TreeEntry(val mode: String, val name: String, val objectId: String)
     data class Observation(val type: String, val bytes: Long, val objectId: String,
-                           val commitLinks: CommitLinks? = null)
+                           val commitLinks: CommitLinks? = null,
+                           val treeEntries: List<TreeEntry>? = null)
+
+    /** Complete small-tree preview of canonical modes and portable UTF-8
+     * names only. No path creation, symlink following or ID resolution.
+     * A rejected preview does not invalidate a matching envelope digest. */
+    private fun treeEntries(raw: ByteArray, width: Int): List<TreeEntry>? {
+        val rows = ArrayList<TreeEntry>()
+        val names = HashSet<String>()
+        val hexDigits = "0123456789abcdef"
+        var at = 0
+        while (at < raw.size) {
+            if (rows.size == MAX_TREE_ENTRIES) return null
+            val modeAt = at
+            while (at < raw.size && raw[at] != 32.toByte() && at-modeAt < 6) at++
+            if (at == raw.size || raw[at] != 32.toByte()) return null
+            val mode = String(raw,modeAt,at-modeAt,Charsets.US_ASCII)
+            if (mode !in setOf("40000","100644","100755","120000","160000")) return null
+            at++
+            val nameAt = at
+            while (at < raw.size && raw[at] != 0.toByte() &&
+                at-nameAt <= DestinationNamePolicy.MAX_UTF8_BYTES) at++
+            if (at == raw.size || raw[at] != 0.toByte() ||
+                at-nameAt !in 1..DestinationNamePolicy.MAX_UTF8_BYTES) return null
+            val name = try {
+                Charsets.UTF_8.newDecoder()
+                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(raw,nameAt,at-nameAt)).toString()
+            } catch (_: java.nio.charset.CharacterCodingException) { return null }
+            if (DestinationNamePolicy.rejection(name) != null ||
+                !names.add(DestinationNamePolicy.key(name))) return null
+            at++
+            if (raw.size-at < width) return null
+            val id = StringBuilder(width*2)
+            repeat(width) {
+                val byte = raw[at++].toInt() and 255
+                id.append(hexDigits[byte ushr 4]).append(hexDigits[byte and 15])
+            }
+            if (id.all { it == '0' }) return null
+            rows.add(TreeEntry(mode,name,id.toString()))
+        }
+        return java.util.Collections.unmodifiableList(rows)
+    }
 
     /** Only the leading tree and contiguous parent headers, followed by
      * an author header. Never decode/display personal data or resolve IDs. */
@@ -72,7 +118,7 @@ internal object GitLooseObject {
         val compressed = ByteArray((expectedBytes?.toInt() ?: MAX_COMPRESSED)+1)
         val output = ByteArray(8192)
         val header = ByteArray(64)
-        var commitPrefix: ByteArray? = null
+        var previewBytes: ByteArray? = null
         var prefixSize = 0
         val inflater = Inflater()
         try {
@@ -119,7 +165,9 @@ internal object GitLooseObject {
                             declared = fields[1].toLongOrNull() ?: invalid()
                             if (declared !in 0L..MAX_PAYLOAD.toLong()) invalid()
                             type = fields[0]
-                            if (type == "commit") commitPrefix = ByteArray(minOf(declared.toInt(),MAX_COMMIT_PREFIX))
+                            if (type == "commit") previewBytes = ByteArray(minOf(declared.toInt(),MAX_COMMIT_PREFIX))
+                            else if (type == "tree" && declared <= MAX_TREE_BYTES)
+                                previewBytes = ByteArray(declared.toInt())
                         } else {
                             if (headerSize == header.size || value.toInt() !in 32..126) invalid()
                             header[headerSize++] = value
@@ -128,7 +176,7 @@ internal object GitLooseObject {
                 }
                 payload += n-at
                 if (type != null && payload > declared) invalid()
-                commitPrefix?.let { prefix ->
+                previewBytes?.let { prefix ->
                     val copied = minOf(n-at,prefix.size-prefixSize)
                     output.copyInto(prefix,prefixSize,at,at+copied)
                     prefixSize += copied
@@ -139,15 +187,18 @@ internal object GitLooseObject {
             val actual = digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT,it.toInt() and 255) }
             if (actual != expectedId) invalid()
             check()
-            val links = commitPrefix?.let { commitLinks(it,prefixSize,expectedId.length) }
+            val links = if (type == "commit")
+                previewBytes?.let { commitLinks(it,prefixSize,expectedId.length) } else null
+            val entries = if (type == "tree")
+                previewBytes?.let { treeEntries(it,expectedId.length/2) } else null
             check()
-            return Observation(type,payload,actual,links)
+            return Observation(type,payload,actual,links,entries)
         } finally {
             inflater.end()
             compressed.fill(0)
             output.fill(0)
             header.fill(0)
-            commitPrefix?.fill(0)
+            previewBytes?.fill(0)
         }
     }
 }
