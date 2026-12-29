@@ -36,6 +36,9 @@
     <string name="manifest_export_notice">Aşağıdaki gözlemlenen özet ve dosya adı yeni bir dosyaya kaydedilsin mi? Özet yeni bir okuma, imza veya kaynak kimliği doğrulaması değildir. Dosya adı kayda dahildir. Kaynak yerine yeni hedef seçin; özel kurtarma kopyası kalabilir.\n\n%1$s</string>
     <string name="manifest_notice">Yalnızca %1$s dosyasının önceden okunan baytları karşılaştırılır. Diğer öğeler okunmaz veya doğrulanmaz. Yalnızca dosya adı; en fazla 32 satır, 8192 karakter. Tam klasör listesi ve benzersiz seçili ad gerekir. Kaynak kimliği doğrulanmaz.</string>
     <string name="manifest_input">Özet ve dosya adı satırlarını yapıştırın</string>
+    <string name="manifest_file_choose">Bu klasörden sağlama toplamı dosyası seç</string>
+    <string name="manifest_file_unavailable">UTF-8 sağlama toplamı dosyası boyut sınırı içinde tam olarak okunamadı.</string>
+    <string name="manifest_file_result">Manifest: %1$s\nDaha önce okunan baytları karşılaştırılan dosya: %2$s\n\n%3$s\n\nBaşka dosya okunmadı ve kaynak kimliği doğrulanmadı.</string>
     <string name="manifest_not_listed">Seçilen dosyanın tam adı listede bulunmuyor.</string>
     <string name="manifest_invalid">Geçersiz manifest veya belirsiz/eksik klasör kapsamı. 64 onaltılık karakter, iki boşluk (veya boşluk ve yıldız), ardından taşınabilir dosya adı girin. Yol veya yinelenen ad kullanmayın.</string>
     <string name="split_import_title">Parça manifestini incele</string>

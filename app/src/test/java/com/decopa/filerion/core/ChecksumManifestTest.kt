@@ -54,6 +54,54 @@ class ChecksumManifestTest {
         assertNull(ChecksumManifest.overflowReplacement(0,ChecksumManifest.MAX_CHARS))
     }
 
+    @Test fun manifestFileComparisonReadsOnlyExplicitObservedManifestAndRejectsInvalidInput() {
+        val manifest = DirectoryEntry("manifest","checksum.sha256.txt","text/plain",null,null)
+        val listing = DirectoryResult.Entries(listOf(entry,manifest),true)
+        val valid = line("report.txt")+"\r\n"
+        fun run(value: String, row: DirectoryEntry = manifest,
+                scope: DirectoryResult.Entries = listing): ChecksumManifest.Outcome =
+            ChecksumManifest.compareFile(evidence,entry,row,scope,null,
+                { java.io.ByteArrayInputStream(value.toByteArray(Charsets.UTF_8)) })
+        assertTrue(ChecksumManifest.importEligible(manifest,entry,listing))
+        assertEquals(ChecksumManifest.Outcome.MATCH,run(valid))
+        assertEquals(ChecksumManifest.Outcome.MISMATCH,run(line("report.txt","0".repeat(64))))
+        assertEquals(ChecksumManifest.Outcome.NOT_LISTED,run(line("other.txt")))
+        for (bad in listOf(valid+line("../other"),valid+line("REPORT.TXT"),
+            "\uFEFF"+valid,"x".repeat(8193))) assertEquals(ChecksumManifest.Outcome.INVALID,run(bad))
+        var opened = false
+        fun denied(row: DirectoryEntry, scope: DirectoryResult.Entries) {
+            assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compareFile(
+                evidence,entry,row,scope,null,{ opened=true; error("Unexpected open") }))
+            assertFalse(opened)
+        }
+        denied(manifest.copy(),listing)
+        denied(entry,listing)
+        denied(manifest,listing.copy(complete=false))
+        denied(manifest,listing.copy(entries=listOf(entry,manifest,manifest.copy(documentId="duplicate"))))
+        denied(manifest,listing.copy(entries=listOf(entry,manifest,entry.copy(documentId="alias"))))
+        for (name in listOf("checksum.sha256","checksum.sha256 (1).txt","CHECKSUM.SHA256.TXT")) {
+            val renamed=manifest.copy(displayName=name,mimeType="application/octet-stream")
+            assertTrue(ChecksumManifest.importEligible(renamed,entry,listing.copy(entries=listOf(entry,renamed))))
+        }
+        val wrong=manifest.copy(displayName="checksum.sha256.txt.exe")
+        denied(wrong,listing.copy(entries=listOf(entry,wrong)))
+        val bytes=valid.toByteArray()
+        fun reject(payload: ByteArray, length: Long?, cancelAfterClose: Boolean=false) {
+            var closed=false
+            try {
+                ChecksumManifest.compareFile(evidence,entry,manifest,listing,length,
+                    { object : java.io.ByteArrayInputStream(payload) {
+                        override fun close() { closed=true; super.close() }
+                    } },{ cancelAfterClose && closed })
+                fail("Invalid manifest stream accepted")
+            } catch (_: java.io.IOException) { }
+            assertTrue(closed)
+        }
+        reject(bytes,bytes.size.toLong()-1)
+        reject(bytes+byteArrayOf(0xff.toByte()),null)
+        reject(bytes,null,true)
+    }
+
     @Test fun incompleteAmbiguousOrInconsistentObservedScopeNeverMatches() {
         val manifest = line("report.txt")
         for (other in listOf(entry.copy(documentId="other"),

@@ -1822,7 +1822,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE }
+
+    private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1837,6 +1839,7 @@ class MainActivity : Activity() {
         data class Json(val value: JsonPreview.Observation) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
+        data class ManifestFileResult(val outcome: ChecksumManifest.Outcome) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class ImportedManifest(val value: SplitMerge.Manifest) : PreviewContent
         data class WorkspacePreset(val value: WorkspaceViewPreset) : PreviewContent
@@ -1854,7 +1857,7 @@ class MainActivity : Activity() {
 
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
                         mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null,
-                        setCheck: ImportedSetCheck? = null) {
+                        setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
@@ -1866,6 +1869,10 @@ class MainActivity : Activity() {
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
+            PreviewMode.CHECKSUM_MANIFEST_FILE -> manifestCheck?.let {
+                ChecksumManifest.importEligible(entry,it.source,snapshot) &&
+                    ChecksumManifest.generate(it.evidence,it.source,snapshot) != null
+            } == true
             PreviewMode.SPLIT_MANIFEST -> SplitManifestPreview.eligible(entry,snapshot)
             PreviewMode.SPLIT_IMPORT -> SplitManifestImport.eligible(entry,snapshot)
             PreviewMode.WORKSPACE_PRESET -> WorkspaceViewPreset.eligible(entry,snapshot)
@@ -1904,6 +1911,7 @@ class MainActivity : Activity() {
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
+            PreviewMode.CHECKSUM_MANIFEST_FILE -> R.string.manifest_file_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
             PreviewMode.SPLIT_IMPORT -> R.string.split_import_unavailable
             PreviewMode.WORKSPACE_PRESET -> R.string.workspace_views_import_failed
@@ -1941,6 +1949,13 @@ class MainActivity : Activity() {
                                     else SubtitlePreview.Encoding.WINDOWS1254))
                         PreviewMode.CHECKSUM -> PreviewContent.Checksum(SafChecksumReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.CHECKSUM_MANIFEST_FILE -> {
+                            val check = requireNotNull(manifestCheck)
+                            PreviewContent.ManifestFileResult(SafScopedReader(applicationContext)
+                                .read(selected,selectedTrail.currentId,entry,snapshot,cancellation) { open,stopped,size ->
+                                    ChecksumManifest.compareFile(check.evidence,check.source,entry,snapshot,size,open,stopped)
+                                })
+                        }
                         PreviewMode.SPLIT_SET_CHECK -> {
                             val check = requireNotNull(setCheck)
                             val matches = SafSplitManifestReader(applicationContext).verifyImportedSet(
@@ -2038,6 +2053,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Json -> showJsonPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.ManifestFileResult -> showManifestFileResult(preview.outcome,entry,snapshot,tab,requireNotNull(manifestCheck))
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
                         is PreviewContent.ImportedManifest -> showImportedManifest(preview.value,entry,snapshot)
                         is PreviewContent.WorkspacePreset -> showImportedWorkspacePreset(preview.value,tab,snapshot)
@@ -3036,6 +3052,14 @@ class MainActivity : Activity() {
         content.addView(check)
         content.addView(status)
         val generated = ChecksumManifest.generate(evidence,entry,snapshot)
+        val candidates = if (generated == null) emptyList() else snapshot.entries.filter {
+            ChecksumManifest.importEligible(it,entry,snapshot)
+        }
+        val choose = Button(this).apply {
+            setText(R.string.manifest_file_choose)
+            isEnabled = candidates.isNotEmpty()
+        }
+        content.addView(choose)
         val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_title)
             .setView(ScrollView(this).apply { addView(content) })
             .apply { if (generated != null) setNeutralButton(R.string.manifest_export,null) }
@@ -3062,11 +3086,53 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        choose.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                chooseManifestFile(ManifestFileCheck(entry,evidence),candidates,tab,snapshot)
+            }
+        }
         if (generated != null) dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
             consumeScopedDialog(dialog,tab,snapshot) {
                 confirmChecksumManifestExport(evidence,entry,snapshot,tab)
             }
         }
+    }
+
+    private fun chooseManifestFile(check: ManifestFileCheck, candidates: List<DirectoryEntry>,
+                                   tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot) || candidates.isEmpty()) return
+        propertiesDialog?.dismiss()
+        lateinit var dialog: AlertDialog
+        dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_file_choose)
+            .setItems(candidates.map { DisplayLabel.safe(it.displayName) }.toTypedArray()) { _, index ->
+                val manifest = candidates.getOrNull(index) ?: return@setItems
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    preview(manifest,snapshot,mode=PreviewMode.CHECKSUM_MANIFEST_FILE,manifestCheck=check)
+                }
+            }.setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showManifestFileResult(outcome: ChecksumManifest.Outcome, manifest: DirectoryEntry,
+                                       snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>,
+                                       check: ManifestFileCheck) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val status = getString(when (outcome) {
+            ChecksumManifest.Outcome.MATCH -> R.string.checksum_match
+            ChecksumManifest.Outcome.MISMATCH -> R.string.checksum_mismatch
+            ChecksumManifest.Outcome.NOT_LISTED -> R.string.manifest_not_listed
+            ChecksumManifest.Outcome.INVALID -> R.string.manifest_invalid
+        })
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_title)
+            .setMessage(getString(R.string.manifest_file_result,DisplayLabel.safe(manifest.displayName),
+                DisplayLabel.safe(check.source.displayName),status))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun confirmChecksumManifestExport(evidence: StagedCopyEvidence, entry: DirectoryEntry,

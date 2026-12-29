@@ -8,6 +8,44 @@ internal object ChecksumManifest {
     const val MAX_EXPORT_BYTES = 66 + DestinationNamePolicy.MAX_UTF8_BYTES + 1
     enum class Outcome { INVALID, NOT_LISTED, MATCH, MISMATCH }
 
+    /** Only a distinct, exact observed same-folder file. The filename is an
+     * admission hint, not content proof; never resolve a path in the manifest. */
+    fun importEligible(manifest: DirectoryEntry, source: DirectoryEntry,
+                       snapshot: DirectoryResult.Entries): Boolean {
+        if (!snapshot.complete || manifest.documentId == source.documentId ||
+            !FileChecksum.eligible(source,snapshot) ||
+            !DirectoryListing.containsUniqueRow(manifest,snapshot) ||
+            DestinationNamePolicy.rejection(manifest.displayName) != null ||
+            manifest.mimeType !in setOf("text/plain","application/octet-stream") ||
+            (manifest.sizeBytes != null && manifest.sizeBytes !in 1L..TextDraftPolicy.MAX_BYTES.toLong()))
+            return false
+        val name = manifest.displayName
+        val named = name.endsWith(".sha256",ignoreCase=true) ||
+            name.endsWith(".sha256.txt",ignoreCase=true) ||
+            (name.endsWith(").txt",ignoreCase=true) && name.lastIndexOf(" (").let { at ->
+                at >= 0 && name.substring(0,at).endsWith(".sha256",ignoreCase=true) &&
+                    name.substring(at+2,name.length-5).let { digits ->
+                        digits.length in 1..10 && digits.first() in '1'..'9' && digits.all { it in '0'..'9' }
+                    }
+            })
+        return named && snapshot.entries.count {
+            DestinationNamePolicy.key(it.displayName) == DestinationNamePolicy.key(name)
+        } == 1
+    }
+
+    /** Strict complete UTF-8, never compare a sanitized/truncated preview.
+     * Reuse the bounded draft reader (64 KiB); grammar caps remain 8192
+     * characters and 32 rows. No file access beyond the supplied stream. */
+    fun compareFile(observed: StagedCopyEvidence, source: DirectoryEntry, manifest: DirectoryEntry,
+                    snapshot: DirectoryResult.Entries, observedSize: Long?,
+                    open: () -> java.io.InputStream, cancelled: () -> Boolean = { false }): Outcome {
+        if (!importEligible(manifest,source,snapshot) || generate(observed,source,snapshot) == null ||
+            (manifest.sizeBytes != null && manifest.sizeBytes != observedSize))
+            return Outcome.INVALID
+        val draft = TextDraftPolicy.read(open,observedSize,cancelled)
+        return if (draft.bom) Outcome.INVALID else compare(observed,source,snapshot,draft.original)
+    }
+
     /** Emit only a manifest that this same strict basename policy accepts.
      * This is an already observed content digest, not a fresh read or signature. */
     fun generate(observed: StagedCopyEvidence, entry: DirectoryEntry,
