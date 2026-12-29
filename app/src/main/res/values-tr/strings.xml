@@ -97,7 +97,7 @@
     <string name="preview_loading">Önizleme okunuyor…</string>
     <string name="preview_unavailable">Metin önizlemesi kullanılamıyor. Yalnızca geçerli UTF-8 düz metin desteklenir.</string>
     <string name="preview_empty">Boş metin</string>
-    <string name="preview_notice">Salt okunur metin önizlemesi. Sağlayıcıdaki içerik değişebilir.</string>
+    <string name="preview_notice">Salt okunur metin önizlemesi. Sağlayıcıdaki içerik değişebilir. Güvensiz biçim karakterleri gösterimde değiştirilebilir.</string>
     <string name="preview_truncated">Kısmi metin önizlemesi · en fazla 64 KiB okuma ve 8.192 karakter gösterimi.</string>
     <string name="preview_image">Görsel önizleme</string>
     <string name="image_preview_unavailable">Görsel önizleme kullanılamıyor. Yalnızca sınırlar içindeki durağan JPEG, PNG ve WebP desteklenir.</string>
@@ -490,4 +490,6 @@
     <string name="json_preview_unavailable">JSON önizleme kullanılamıyor: sözdizimi, kodlama, erişim kapsamı veya kaynak sınırı.</string>
     <string name="structured_preview_digest">Okunan özgün baytların SHA-256 özeti (biçimlendirilmiş metnin değil): %1$s. Bu özet kalıcı dosya sürümü veya kaynak güvenilirliği kanıtı değildir.</string>
     <string name="preview_digest_unavailable">Kısmi önizleme: tam dosya SHA-256 özeti gösterilmez.</string>
+    <string name="html_source_preview_title">HTML kaynak önizleme</string>
+    <string name="html_source_preview_notice">Yalnızca HTML kaynak metni gösterilir. Sayfa oluşturulmaz; betikler, bağlantılar ve uzak kaynaklar çalıştırılmaz. Güvensiz biçim karakterleri değiştirilebilir.</string>
 </resources>

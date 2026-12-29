@@ -2770,6 +2770,23 @@
       "host_run": 52413894247,
       "host_evidence": "docs/quality/STRUCTURED-PREVIEW-DIGEST-BUILD-52413894247.json",
       "method_index": "docs/quality/JUNIT-METHODS-52413894247.json"
+    },
+    {
+      "key": "plain_text_original_digest_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "ab283c4eaf12d1360d1ef4511ab06135dc80a619",
+      "methods": [
+        "emptyAndBomHandled",
+        "exactCharacterLimitNotTruncated",
+        "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+      ],
+      "covered": "Complete same-stream original-byte digest including BOM and sanitized bidi, empty and known/unknown lengths, truncation suppression, mismatch/cancel/close failure.",
+      "gap": "Actual provider/UI, independent before/after source digest comparison, other representations and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "c9b6ddf9cccaebb2377525e9da9d301217c896d8",
+      "host_run": 52415306395,
+      "host_evidence": "docs/quality/PLAIN-TEXT-DIGEST-BUILD-52415306395.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52415306395.json"
     }
   ],
   "rows": [
@@ -14345,11 +14362,12 @@
         "csv_preview_semicolon_exact",
         "json_preview_lexical_exact",
         "json_preview_original_digest_exact",
-        "csv_preview_original_digest_exact"
+        "csv_preview_original_digest_exact",
+        "plain_text_original_digest_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact JSON/CSV original-byte digest host evidence; verify plain-text digest changed-source CI, actual provider/UI and independent before/after source digest comparison, other representations.",
+      "next_action": "Reuse exact plain text/JSON/CSV digest host evidence; actual provider/UI, independent before/after source digest comparison and other representations.",
       "host_method_refs": [
         {
           "group": "csv_preview_comma_exact",
@@ -14408,6 +14426,19 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, independent before/after source digest comparison, other document representations and device acceptance not_run."
+        },
+        {
+          "group": "plain_text_original_digest_exact",
+          "methods": [
+            "emptyAndBomHandled",
+            "exactCharacterLimitNotTruncated",
+            "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, other representations and device acceptance not_run."
         }
       ]
     },
@@ -17881,6 +17912,25 @@
       ],
       "note": "776/776 exact JSON/CSV original-byte digest host evidence; plain-text follow-up integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52413894247.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "c9b6ddf9cccaebb2377525e9da9d301217c896d8",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "plain_text_original_digest_exact"
+      ],
+      "note": "776/776 exact complete plain text digest evidence; source-only HTML candidate integrated; exact changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52415306395.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
     }

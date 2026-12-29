@@ -582,6 +582,10 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
+            if (PlainTextPreview.htmlSourceEligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.html_source_preview_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.HTML_SOURCE) } }
+            })
             if (JsonPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.json_preview_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.JSON) } }
@@ -1726,7 +1730,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
+    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1760,6 +1764,7 @@ class MainActivity : Activity() {
         val selected = tree ?: return
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
+            PreviewMode.HTML_SOURCE -> PlainTextPreview.htmlSourceEligible(entry,snapshot)
             PreviewMode.JSON -> JsonPreview.eligible(entry,snapshot)
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
@@ -1795,7 +1800,7 @@ class MainActivity : Activity() {
         message = null
         render()
         val unavailable = when (mode) {
-            PreviewMode.TEXT -> R.string.preview_unavailable
+            PreviewMode.TEXT, PreviewMode.HTML_SOURCE -> R.string.preview_unavailable
             PreviewMode.JSON -> R.string.json_preview_unavailable
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
@@ -1820,6 +1825,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.HTML_SOURCE -> PreviewContent.Text(SafTextReader(applicationContext)
+                            .readHtmlSource(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.JSON -> PreviewContent.Json(SafJsonReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON ->
@@ -1912,7 +1919,7 @@ class MainActivity : Activity() {
                         recentPreviews.record(tabId,selectedTrail,entry,snapshot)
                     render()
                     when (preview) {
-                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId)
+                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId,mode == PreviewMode.HTML_SOURCE)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
                         is PreviewContent.Csv -> showCsvPreview(preview.value)
                         is PreviewContent.Json -> showJsonPreview(preview.value)
@@ -2131,7 +2138,8 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long) {
+    private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long,
+                            htmlSource: Boolean) {
         if (!active || loading || pickerOpen || exportSession.busy ||
             result !== snapshot || tabs.active?.id != tabId) return
         propertiesDialog?.dismiss()
@@ -2141,6 +2149,7 @@ class MainActivity : Activity() {
         }
         val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
         content.addView(TextView(this).apply { text = notice })
+        if (htmlSource) content.addView(TextView(this).apply { setText(R.string.html_source_preview_notice) })
         val sourceDigest = preview.sourceSha256
         content.addView(TextView(this).apply {
             text = if (!preview.truncated && sourceDigest != null)
@@ -2164,6 +2173,10 @@ class MainActivity : Activity() {
         }
         val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         val shown = TextView(this).apply {
+            autoLinkMask = 0
+            linksClickable = false
+            isSaveEnabled = false
+            if (htmlSource) typeface = android.graphics.Typeface.MONOSPACE
             text = preview.text.ifEmpty { getString(R.string.preview_empty) }
         }
         val find = Button(this).apply { setText(R.string.preview_find) }
@@ -2172,7 +2185,7 @@ class MainActivity : Activity() {
         content.addView(status)
         content.addView(shown)
         val dialog = AlertDialog.Builder(this)
-            .setTitle(R.string.preview_text)
+            .setTitle(if (htmlSource) R.string.html_source_preview_title else R.string.preview_text)
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok, null)
             .create()

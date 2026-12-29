@@ -12,6 +12,14 @@ import java.io.IOException
 class SafTextReader(context: Context) {
     private val scoped = SafScopedReader(context)
 
+    internal fun readHtmlSource(tree: Uri, parentId: String?, entry: DirectoryEntry,
+                                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {
+        if (!PlainTextPreview.htmlSourceEligible(entry,snapshot)) throw IOException("Unsupported HTML source preview")
+        return scoped.read(tree,parentId,entry,snapshot,cancellation) { open, stopped, observedSize ->
+            PlainTextPreview.readWithDigest(open,observedSize,stopped)
+        }
+    }
+
     fun read(tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {
         if (!PlainTextPreview.eligible(entry, snapshot)) throw IOException("Unsupported text preview")

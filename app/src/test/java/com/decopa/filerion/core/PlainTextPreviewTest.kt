@@ -52,7 +52,23 @@ class PlainTextPreviewTest {
         assertEquals("a\ufffdb", read("a\u202eb".toByteArray()).text)
     }
     @Test fun htmlRemainsLiteralPlainText() {
-        assertEquals("<script>alert(1)</script>", read("<script>alert(1)</script>".toByteArray()).text)
+        val html = "<script>alert(1)</script><img src=\"https://example.invalid/a\"><a href=\"https://example.invalid\">link</a>"
+        val entry = DirectoryEntry("html","page.HTML","text/html",null,null)
+        val snapshot = DirectoryResult.Entries(listOf(entry),true)
+        assertTrue(PlainTextPreview.htmlSourceEligible(entry,snapshot))
+        assertFalse(PlainTextPreview.eligible(entry,snapshot))
+        assertFalse(PlainTextPreview.htmlSourceEligible(entry.copy(),snapshot))
+        assertFalse(PlainTextPreview.htmlSourceEligible(entry,snapshot.copy(entries=listOf(entry,entry.copy()))))
+        for (bad in listOf(entry.copy(displayName="page.pdf"),entry.copy(mimeType="text/plain"))) {
+            assertFalse(PlainTextPreview.htmlSourceEligible(bad,snapshot.copy(entries=listOf(bad))))
+        }
+        val bytes = html.toByteArray()
+        var opens = 0
+        val observed = PlainTextPreview.readWithDigest({ opens++; ByteArrayInputStream(bytes) },bytes.size.toLong())
+        assertEquals(1,opens)
+        assertEquals(html,observed.text)
+        assertFalse(observed.truncated)
+        assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),ByteArray(64)).sha256,observed.sourceSha256)
     }
     @Test fun byteLimitConsumesAtMostOneExtraByteAndCloses() {
         var consumed = 0

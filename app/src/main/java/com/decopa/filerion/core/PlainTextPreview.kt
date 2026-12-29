@@ -19,6 +19,13 @@ object PlainTextPreview {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.mimeType == "text/plain" && listing.entries.any { it === entry }
 
+    /** Explicit source-only mode, not a browser or an HTML parser. */
+    internal fun htmlSourceEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+        entry.mimeType == "text/html" &&
+            (entry.displayName.endsWith(".html",ignoreCase=true) ||
+                entry.displayName.endsWith(".htm",ignoreCase=true)) &&
+            FileChecksum.eligible(entry,listing)
+
     fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): TextPreview =
         readObserved(open, null, cancelled)
 

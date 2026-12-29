@@ -97,7 +97,7 @@
     <string name="preview_loading">Reading preview…</string>
     <string name="preview_unavailable">Text preview unavailable. Only valid UTF-8 plain text is supported.</string>
     <string name="preview_empty">Empty text</string>
-    <string name="preview_notice">Read-only text preview. Contents may change at the provider.</string>
+    <string name="preview_notice">Read-only text preview. Contents may change at the provider. Unsafe formatting characters may be replaced for display.</string>
     <string name="preview_truncated">Partial text preview · maximum 64 KiB read and 8,192 displayed characters.</string>
     <string name="preview_image">Image preview</string>
     <string name="image_preview_unavailable">Image preview unavailable. Only bounded static JPEG, PNG and WebP are supported.</string>
@@ -490,4 +490,6 @@
     <string name="json_preview_unavailable">JSON preview unavailable: syntax, encoding, scope or resource limit.</string>
     <string name="structured_preview_digest">SHA-256 of observed original bytes (not formatted text): %1$s. This digest does not prove a stable file version or source authenticity.</string>
     <string name="preview_digest_unavailable">Partial preview: no whole-file SHA-256 digest is displayed.</string>
+    <string name="html_source_preview_title">HTML source preview</string>
+    <string name="html_source_preview_notice">Literal HTML source only. No page rendering, scripts, link launch or remote resource loading. Unsafe formatting characters may be replaced.</string>
 </resources>
