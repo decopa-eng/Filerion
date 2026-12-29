@@ -4,6 +4,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Current verified build (2026-12-29):** [JPEG EXIF display orientation](../quality/JPEG-EXIF-DISPLAY-BUILD-52564688825.json), source `fb83a12fc3c7d294dfaef55ad34693ce4e8c8460`, 803/803 in 106 reports, signed 4966481-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52564688825.json). All eight EXIF transforms verified by host tests; actual OEM decoder/rendering and EXIF writeback remain unqualified.
+
 - **JPEG orientation display candidate (2026-12-29):** applies all eight EXIF IFD0 transforms to bounded decoded preview bitmap; raw/transformed allocation limits checked and replaced bitmap recycled. Existing JPEG orientation test expanded, 803 expected. Read-only source; metadata editing/writeback not implemented. Exact changed-source CI required; actual Android decoder/provider/device rendering not yet qualified.
 
 - **Current verified build (2026-12-29):** [preview delivery grants](../quality/PREVIEW-DELIVERY-GRANTS-BUILD-52545909171.json), application source `0d16edab108969a2724c7e8473dcead24e60c2b0`, 803/803 in 106 reports, signed 4962821-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52545909171.json). Current repository HEAD `48897953d1e0ce5b6ab224ef235d5c4979802f2a` is an evidence-only descendant; the CI was run against the exact parent application source. Actual Android revocation timing and provider behavior remain unqualified.
