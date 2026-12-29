@@ -10,12 +10,22 @@ internal object DocumentComparison {
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean)
 
     fun compare(first: () -> InputStream, second: () -> InputStream,
-                cancelled: () -> Boolean = { false }): Result {
+                cancelled: () -> Boolean = { false }): Result =
+        compareScoped(first,second,cancelled) {}
+
+    /** Caller supplies the current authorization check for both selected
+     * documents. Check before either read and again after both stream closes.
+     * A point-in-time check is not an atomic provider version or grant lease. */
+    fun compareScoped(first: () -> InputStream, second: () -> InputStream,
+                      cancelled: () -> Boolean, checkAccess: () -> Unit): Result {
         val buffer = ByteArray(64 * 1024)
         try {
+            checkAccess()
             val a = StagedCopy.hashBounded(first,MAX_BYTES,buffer,cancelled)
             buffer.fill(0)
+            checkAccess()
             val b = StagedCopy.hashBounded(second,MAX_BYTES,buffer,cancelled)
+            checkAccess()
             return Result(a.bytes,b.bytes,a == b)
         } finally { buffer.fill(0) }
     }

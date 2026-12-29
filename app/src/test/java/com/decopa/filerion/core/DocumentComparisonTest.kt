@@ -59,4 +59,33 @@ class DocumentComparisonTest {
             })
         }
     }
+
+    @Test fun pairAccessMustRemainAdmittedAcrossBothReadsAndClosure() {
+        for (denyAt in 1..3) {
+            var checks = 0
+            var opens = 0
+            var closes = 0
+            fun open(): InputStream {
+                opens++
+                return object : ByteArrayInputStream(byteArrayOf(1)) {
+                    override fun close() { closes++; super.close() }
+                }
+            }
+            try {
+                DocumentComparison.compareScoped(::open,::open,{ false }) {
+                    if (++checks == denyAt) throw SecurityException("Synthetic pair denial")
+                }
+                fail("Denied comparison returned a result")
+            } catch (_: SecurityException) { }
+            assertEquals(denyAt,checks)
+            assertEquals(denyAt-1,opens)
+            assertEquals(opens,closes)
+        }
+        var checks = 0
+        val result = DocumentComparison.compareScoped(
+            { ByteArrayInputStream(byteArrayOf(1)) },
+            { ByteArrayInputStream(byteArrayOf(1)) },{ false }) { checks++ }
+        assertTrue(result.matched)
+        assertEquals(3,checks)
+    }
 }

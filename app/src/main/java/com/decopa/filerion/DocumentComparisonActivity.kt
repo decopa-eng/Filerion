@@ -16,6 +16,8 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.DocumentComparison
 import com.decopa.filerion.core.StagedCopy
+import com.decopa.filerion.core.closeWithReportedErrorCheck
+import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.RejectedExecutionException
@@ -134,19 +136,44 @@ internal class DocumentComparisonActivity : Activity() {
         if (active) render()
     }
 
+    private fun hasRead(uri: Uri): Boolean =
+        uri.scheme == "content" && !uri.authority.isNullOrBlank() &&
+            checkUriPermission(uri,Process.myPid(),Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+
+    private fun hasPairRead(pair: Pair<Uri,Uri>): Boolean =
+        try { hasRead(pair.first) && hasRead(pair.second) }
+        catch (_: SecurityException) { false }
+
+    private fun clearDeniedPair() {
+        first = null
+        second = null
+        result = null
+        notice = R.string.access_denied
+    }
+
     private fun open(uri: Uri, owner: Job): InputStream {
         if (owner.cancelled()) throw StagedCopy.Cancelled()
-        if (uri.scheme != "content" || uri.authority.isNullOrBlank() ||
-            !DocumentsContract.isDocumentUri(this,uri) ||
-            checkUriPermission(uri,Process.myPid(),Process.myUid(),
-                Intent.FLAG_GRANT_READ_URI_PERMISSION) != PackageManager.PERMISSION_GRANTED)
-            throw IOException("Read unavailable")
+        if (!hasRead(uri)) throw SecurityException("Read unavailable")
+        if (!DocumentsContract.isDocumentUri(this,uri)) throw IOException("Unsupported document")
         if (owner.cancelled()) throw StagedCopy.Cancelled()
         val descriptor = contentResolver.openAssetFileDescriptor(uri,"r",owner.signal)
             ?: throw IOException("Read unavailable")
         try {
             if (owner.cancelled()) throw StagedCopy.Cancelled()
-            return descriptor.createInputStream()
+            val pfd = descriptor.parcelFileDescriptor
+            // Preserve AssetFileDescriptor offset/length semantics; check only
+            // already available peer errors before the owned stream closes.
+            return object : FilterInputStream(descriptor.createInputStream()) {
+                private var closed = false
+                override fun close() {
+                    if (closed) return
+                    closed = true
+                    closeWithReportedErrorCheck(
+                        { if (pfd.canDetectErrors()) pfd.checkError() },
+                        { super.close() })
+                }
+            }
         } catch (failure: Exception) {
             try { descriptor.close() } catch (_: Exception) { }
             throw failure
@@ -155,6 +182,11 @@ internal class DocumentComparisonActivity : Activity() {
     private fun compare(pair: Pair<Uri,Uri>) {
         if (!active || picking != null || job != null ||
             first != pair.first || second != pair.second || pair.first == pair.second) return
+        if (!hasPairRead(pair)) {
+            clearDeniedPair()
+            render()
+            return
+        }
         val owner = Job()
         job = owner
         result = null
@@ -162,13 +194,24 @@ internal class DocumentComparisonActivity : Activity() {
         render()
         try {
             worker.execute {
+                var denied = false
                 val observed = try {
-                    DocumentComparison.compare({ open(pair.first,owner) },
-                        { open(pair.second,owner) },owner::cancelled)
-                } catch (_: Exception) { null }
+                    DocumentComparison.compareScoped({ open(pair.first,owner) },
+                        { open(pair.second,owner) },owner::cancelled) {
+                        if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
+                    }
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || job !== owner) return@runOnUiThread
                     job = null
+                    // A denial observed by the worker is terminal for this pair,
+                    // even if the grant appears restored by result delivery.
+                    if (denied || !hasPairRead(pair)) {
+                        clearDeniedPair()
+                        render()
+                        return@runOnUiThread
+                    }
                     result = if (owner.cancelled()) null else observed
                     notice = when {
                         owner.cancelled() -> R.string.compare_stopped
