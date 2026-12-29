@@ -132,6 +132,38 @@ class ExplorerTabsTest {
         assertTrue(tabs.active!!.id > id)
     }
 
+    @Test fun workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("private-root")
+        tabs.setFilter("private-query")
+        tabs.setOrder(EntryOrder.SIZE_DESC)
+        tabs.setType(EntryFilter.IMAGE)
+        tabs.open("second-root")
+        tabs.setOrder(EntryOrder.MODIFIED_ASC)
+        val preset = requireNotNull(WorkspaceViewPreset.capture(tabs.tabs))
+        val encoded = preset.encode()
+        assertEquals("1|SIZE_DESC:IMAGE|MODIFIED_ASC:ALL",encoded)
+        val decoded = requireNotNull(WorkspaceViewPreset.decode(encoded))
+        assertEquals(encoded,decoded.encode())
+        for (bad in listOf("", "2|NAME_ASC:ALL", "1|NAME_ASC:ALL|",
+            "1|NAME_ASC:ALL:secret", "1|name_asc:ALL", "1|NAME_ASC:UNKNOWN_TYPE",
+            "1|"+"NAME_ASC:ALL|".repeat(8)+"NAME_ASC:ALL", "x".repeat(513)))
+            assertNull(WorkspaceViewPreset.decode(bad))
+        assertNull(WorkspaceViewPreset.capture(emptyList<ExplorerTab<String>>()))
+        val before = tabs.tabs
+        tabs.setOrder(EntryOrder.NAME_ASC)
+        assertFalse(tabs.applyViewPreset(before,decoded))
+        assertEquals(EntryOrder.NAME_ASC,tabs.active?.order)
+        val current = tabs.tabs
+        assertTrue(tabs.applyViewPreset(current,decoded))
+        assertEquals(EntryOrder.MODIFIED_ASC,tabs.active?.order)
+        assertEquals("private-query",tabs.tabs.first().filter)
+        assertEquals(current.map { it.root },tabs.tabs.map { it.root })
+        assertEquals(current.map { it.id },tabs.tabs.map { it.id })
+        tabs.close(tabs.active!!.id)
+        assertFalse(tabs.applyViewPreset(tabs.tabs,decoded))
+    }
+
     @Test fun emptyUpdatesDoNotCreateImplicitRoot() {
         val tabs = ExplorerTabs<String>()
         tabs.navigate(FolderTrail.root())

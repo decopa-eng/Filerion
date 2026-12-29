@@ -73,6 +73,18 @@ internal class ExplorerTabs<T : Any> {
         return cleared
     }
 
+    /** Apply preferences only to the exact current ordered tab instances.
+     * Never create, navigate, relink or grant access to a root. */
+    fun applyViewPreset(expected: List<ExplorerTab<T>>, preset: WorkspaceViewPreset): Boolean {
+        if (expected.size != items.size || preset.views.size != items.size ||
+            items.indices.any { items[it] !== expected[it] }) return false
+        for (i in items.indices) {
+            val view = preset.views[i]
+            items[i] = items[i].copy(order=view.order,type=view.type)
+        }
+        return true
+    }
+
     fun clear() { items.clear(); activeId = null }
 
     companion object { const val MAX_TABS = 8 }

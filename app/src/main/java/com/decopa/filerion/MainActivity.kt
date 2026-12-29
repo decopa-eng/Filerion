@@ -37,6 +37,7 @@ import com.decopa.filerion.core.FolderShortcuts
 import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
+import com.decopa.filerion.core.WorkspaceViewPreset
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
@@ -3727,6 +3728,90 @@ class MainActivity : Activity() {
         }
     }
 
+    /** Explicit persistence of nonsecret view settings, not saved locations. */
+    private fun showWorkspaceViews() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        propertiesDialog?.dismiss()
+        val expected = tabs.tabs
+        val expectedActive = tabs.active
+        val options = arrayOf(getString(R.string.workspace_views_save),
+            getString(R.string.workspace_views_apply),getString(R.string.workspace_views_forget))
+        lateinit var dialog: AlertDialog
+        dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.workspace_views_title)
+            .setItems(options) { _,index ->
+                consumePrivateDialog(dialog) {
+                    val current = tabs.tabs
+                    if (tabs.active !== expectedActive || current.size != expected.size ||
+                        current.indices.any { current[it] !== expected[it] }) return@consumePrivateDialog
+                    if (index !in 0..2) return@consumePrivateDialog
+                    workspaceViews(index,expected)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel,null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun workspaceViews(action: Int, expected: List<ExplorerTab<Uri>>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        if (action != 2 && (expected.isEmpty() || expected.any { !isGrantedTree(it.root) })) {
+            folderPickerNotice = R.string.workspace_views_open
+            render()
+            return
+        }
+        val captured = if (action == 0) WorkspaceViewPreset.capture(expected) ?: return else null
+        val token = epoch.begin()
+        loading = true
+        folderPickerNotice = null
+        render()
+        try {
+            task = worker.submit {
+                var restored: WorkspaceViewPreset? = null
+                val status = try {
+                    val preferences = getSharedPreferences("workspace_views_v1",MODE_PRIVATE)
+                    when (action) {
+                        0 -> if (preferences.edit().putString("preset",requireNotNull(captured).encode()).commit())
+                            R.string.workspace_views_saved else R.string.workspace_views_failed
+                        1 -> {
+                            restored = preferences.getString("preset",null)?.let(WorkspaceViewPreset::decode)
+                            if (restored == null) R.string.workspace_views_missing
+                            else R.string.workspace_views_applied
+                        }
+                        else -> if (preferences.edit().remove("preset").commit())
+                            R.string.workspace_views_forgotten else R.string.workspace_views_failed
+                    }
+                } catch (_: Exception) { R.string.workspace_views_failed }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    task = null
+                    loading = false
+                    val current = tabs.tabs
+                    if (status == R.string.workspace_views_applied) {
+                        val preset = requireNotNull(restored)
+                        if (current.size != expected.size ||
+                            current.indices.any { current[it] !== expected[it] } ||
+                            current.any { !isGrantedTree(it.root) } ||
+                            !tabs.applyViewPreset(expected,preset)) {
+                            folderPickerNotice = R.string.workspace_views_open
+                        } else {
+                            selection.end()
+                            passiveResult = null
+                            folderPickerNotice = status
+                        }
+                    } else folderPickerNotice = status
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            folderPickerNotice = R.string.workspace_views_failed
+            render()
+        }
+    }
+
     private fun togglePanes() {
         if (!active || pickerOpen || exportLoading || exportSession.busy || tabs.tabs.size < 2) return
         cancelQuery()
@@ -3885,6 +3970,9 @@ class MainActivity : Activity() {
         pickerRow.addView(button(R.string.new_tab, navigationEnabled && tabs.canOpen) { pick(newTab = true) },
             LinearLayout.LayoutParams(0, -2, 1f))
         column.addView(pickerRow)
+        column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
+            showWorkspaceViews()
+        })
         column.addView(button(R.string.connect_title,navigationEnabled && !loading &&
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,ConnectActivity::class.java))

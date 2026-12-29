@@ -142,6 +142,16 @@
     <string name="workspace_clear_title">Clear workspace</string>
     <string name="workspace_clear_confirm">Close %1$d open tabs and clear their filters, shortcuts and recent previews? Your files and private recovery data will not be deleted.</string>
     <string name="workspace_cleared">Workspace cleared. No files were deleted.</string>
+    <string name="workspace_views_title">Saved view settings</string>
+    <string name="workspace_views_save">Save current tab sort and category settings only</string>
+    <string name="workspace_views_apply">Apply settings to the currently open tabs in order</string>
+    <string name="workspace_views_forget">Forget saved settings</string>
+    <string name="workspace_views_saved">View settings saved. No locations, searches or grants stored.</string>
+    <string name="workspace_views_applied">View settings applied to current tabs.</string>
+    <string name="workspace_views_forgotten">Saved view settings removed. No files were deleted.</string>
+    <string name="workspace_views_missing">No valid saved view settings.</string>
+    <string name="workspace_views_open">Open the required number of folders with current access first.</string>
+    <string name="workspace_views_failed">Unable to read or write view settings.</string>
     <string name="tab_label">Tab %1$d · %2$s</string>
     <string name="tab_active">Active tab %1$d · %2$s</string>
     <string name="tab_limit">Tab limit reached.</string>

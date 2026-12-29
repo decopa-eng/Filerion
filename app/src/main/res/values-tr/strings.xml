@@ -142,6 +142,16 @@
     <string name="workspace_clear_title">Çalışma alanını temizle</string>
     <string name="workspace_clear_confirm">Açık %1$d sekme kapatılsın ve filtreleri, kısayolları ve son önizlemeleri temizlensin mi? Dosyalarınız ve özel kurtarma verileriniz silinmez.</string>
     <string name="workspace_cleared">Çalışma alanı temizlendi. Hiçbir dosya silinmedi.</string>
+    <string name="workspace_views_title">Kayıtlı görünüm ayarları</string>
+    <string name="workspace_views_save">Yalnız sekme sıralama ve kategori ayarlarını kaydet</string>
+    <string name="workspace_views_apply">Açık sekmelere ayarları sırayla uygula</string>
+    <string name="workspace_views_forget">Kayıtlı ayarları unut</string>
+    <string name="workspace_views_saved">Görünüm ayarları kaydedildi. Konum, arama ve izin kaydedilmedi.</string>
+    <string name="workspace_views_applied">Görünüm ayarları açık sekmelere uygulandı.</string>
+    <string name="workspace_views_forgotten">Kayıtlı görünüm ayarları kaldırıldı. Hiçbir dosya silinmedi.</string>
+    <string name="workspace_views_missing">Geçerli kayıtlı görünüm ayarı yok.</string>
+    <string name="workspace_views_open">Önce erişim izni olan gerekli sayıda klasör açın.</string>
+    <string name="workspace_views_failed">Görünüm ayarları okunamadı veya yazılamadı.</string>
     <string name="tab_label">Sekme %1$d · %2$s</string>
     <string name="tab_active">Etkin sekme %1$d · %2$s</string>
     <string name="tab_limit">Sekme sınırına ulaşıldı.</string>
