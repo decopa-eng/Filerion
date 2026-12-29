@@ -18691,6 +18691,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52473876631.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "92b6b7ce0f8a1114b01bd462104fd666c2a83ad4",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "782/782 exact navigation dialog scope build; no new host method inferred from UI wiring. Subtree/duplicate scan scope follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52476075093.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
     }
   ]
 }

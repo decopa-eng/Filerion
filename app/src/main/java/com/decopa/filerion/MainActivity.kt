@@ -1118,10 +1118,10 @@ class MainActivity : Activity() {
     }
 
     private fun scanSubtree(snapshot: DirectoryResult.Entries) {
-        val selected = tree ?: return
         val tab = tabs.active ?: return
-        val selectedTrail = trail
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -1134,6 +1134,8 @@ class MainActivity : Activity() {
             task = worker.submit {
                 var failure = R.string.duplicate_unavailable
                 val report = try {
+                    cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Scope denied")
                     val reader = SafRootReader(applicationContext)
                     val start = SystemClock.elapsedRealtime()
                     val scanned = SubtreeAnalysis.scan(selectedTrail,{ cancellation.isCanceled },
@@ -1173,7 +1175,7 @@ class MainActivity : Activity() {
                     }
                     message = if (report == null) failure else null
                     render()
-                    if (report != null) showSubtreeReport(report)
+                    if (report != null) showSubtreeReport(report,tab,snapshot)
                 }
             }
         } catch (_: RejectedExecutionException) {
@@ -1183,7 +1185,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showSubtreeReport(report: SubtreeAnalysis.Report) {
+    private fun showSubtreeReport(report: SubtreeAnalysis.Report, tab: ExplorerTab<Uri>,
+                                  snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val storage = report.storage
         val description = getString(R.string.subtree_result,report.queriedFolders,storage.loaded,
             storage.files,storage.folders,storage.unknownKind,storage.unknownSizes,
@@ -1216,10 +1220,10 @@ class MainActivity : Activity() {
     }
 
     private fun scanDuplicates(snapshot: DirectoryResult.Entries) {
-        val selected = tree ?: return
-        val tabId = tabs.active?.id ?: return
-        val selectedTrail = trail
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -1232,6 +1236,8 @@ class MainActivity : Activity() {
             task = worker.submit {
                 var failure = R.string.duplicate_unavailable
                 val report = try {
+                    cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Scope denied")
                     SafDuplicateScanner(applicationContext).scan(selected, selectedTrail.currentId, snapshot, cancellation)
                 } catch (_: java.io.InterruptedIOException) {
                     failure = R.string.query_cancelled
@@ -1248,7 +1254,7 @@ class MainActivity : Activity() {
                     null
                 }
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
                         tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
                     signal = null
                     task = null
@@ -1263,7 +1269,7 @@ class MainActivity : Activity() {
                     }
                     message = if (report == null) failure else null
                     render()
-                    if (report != null) showDuplicateReport(report)
+                    if (report != null) showDuplicateReport(report,tab,snapshot)
                 }
             }
         } catch (_: RejectedExecutionException) {
@@ -1273,7 +1279,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showDuplicateReport(report: DuplicateReport) {
+    private fun showDuplicateReport(report: DuplicateReport, tab: ExplorerTab<Uri>,
+                                    snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val logical = report.logicalSummary()
         val notice = getString(R.string.duplicate_notice, report.loaded, report.hashed,
             report.uniqueSize, report.excluded, report.budgetSkipped, report.failed) +
@@ -1298,8 +1306,12 @@ class MainActivity : Activity() {
             val content = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(8), dp(12), dp(8))
-                addView(TextView(this@MainActivity).apply { text = notice })
+                addView(TextView(this@MainActivity).apply {
+                    text = notice
+                    isSaveEnabled = false
+                })
                 addView(ListView(this@MainActivity).apply {
+                    isSaveEnabled = false
                     adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
                 }, LinearLayout.LayoutParams(-1, dp(240)))
             }

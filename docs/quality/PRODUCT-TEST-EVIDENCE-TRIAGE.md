@@ -332,3 +332,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [782/782 rename preview scope](RENAME-PREVIEW-SCOPE-BUILD-52472618293.json) and [method index](JUNIT-METHODS-52472618293.json) verified; existing host methods retained, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Advisory scope changed-source CI required.
 
 2026-12-29: [782/782 advisory view scope](ADVISORY-VIEW-SCOPE-BUILD-52473876631.json) and [method index](JUNIT-METHODS-52473876631.json) verified; existing host methods retained, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Navigation dialog scope changed-source CI required.
+
+2026-12-29: [782/782 navigation dialog scope](NAVIGATION-DIALOG-SCOPE-BUILD-52476075093.json) and [method index](JUNIT-METHODS-52476075093.json) verified; existing host methods retained, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Scan scope changed-source CI required.
