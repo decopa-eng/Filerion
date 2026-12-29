@@ -162,3 +162,5 @@ ZIP filter follow-up: apply literal displayed-name search, reset with empty quer
 ZIP structural hardening: reject synthetic local/central mismatch and overlapping local extents without extraction; verify ordinary stored/deflated archives and exact provider behavior at device stage. No payload integrity or signing-block validation claim.
 
 TST-063/382 hex candidate: compare complete <=1024-byte binary fixture digest, no compare for longer prefix, exact root grant before action; actual device not_run.
+
+SAF reliable read completion candidate: synthetic reported readback failure must not confirm even matching bytes; actual provider reliable descriptor failure/closure behavior deferred to device acceptance. No acknowledgement or durability claim.

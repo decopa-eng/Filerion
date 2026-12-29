@@ -225,6 +225,57 @@ class NewDocumentExportTest {
         expectIo { stager.exportNewDocument(receipt,target) }
     }
 
+    @Test fun reportedReadbackCompletionErrorNeverConfirmsAndCloses() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id, ::source, 3)
+        val peerFailure = IOException("Synthetic reported input failure")
+        val cleanupFailure = IOException("Synthetic close failure")
+        var checks = 0
+        var closes = 0
+        var after = false
+        var output = byteArrayOf()
+        val target = object : NewDocumentTarget {
+            override val fingerprint = identity
+            override fun checkEmpty() {}
+            override fun openOutput(): OutputStream = object : ByteArrayOutputStream() {
+                override fun close() { output = toByteArray() }
+            }
+            override fun openRead() = object : ByteArrayInputStream(output) {
+                override fun close() {
+                    closeWithReportedErrorCheck(
+                        { checks++; throw peerFailure },
+                        { closes++; super.close(); throw cleanupFailure }
+                    )
+                }
+            }
+            override fun checkAfter(expectedBytes: Long) { after = true }
+        }
+        try {
+            stager.exportNewDocument(receipt,target)
+            fail("Expected reported readback failure")
+        } catch (failure: IOException) {
+            assertSame(peerFailure,failure)
+            assertArrayEquals(arrayOf(cleanupFailure),failure.suppressed)
+        }
+        assertEquals(1,checks)
+        assertEquals(1,closes)
+        assertFalse(after)
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(id)?.progress?.phase)
+        assertEquals(identity,stager.checkpoint(id)?.externalTargetSha256)
+        assertArrayEquals("abc".toByteArray(),output)
+        assertArrayEquals(output,Files.readAllBytes(root.resolve("$id.stage")))
+        expectIo { stager.exportNewDocument(receipt,target) }
+
+        val events = mutableListOf<String>()
+        closeWithReportedErrorCheck({ events.add("check") },{ events.add("close") })
+        assertEquals(listOf("check","close"),events)
+        try {
+            closeWithReportedErrorCheck({}, { throw cleanupFailure })
+            fail("Expected close failure")
+        } catch (failure: IOException) { assertSame(cleanupFailure,failure) }
+    }
+
     @Test fun postCheckFailureNeverConfirms() {
         val stager = PrivateCopyStager(temporary.newFolder().toPath())
         val receipt = stager.stage(id, ::source, 3)

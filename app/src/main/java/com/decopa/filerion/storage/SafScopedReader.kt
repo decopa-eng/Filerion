@@ -5,7 +5,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.CancellationSignal
-import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.provider.DocumentsContract
 import com.decopa.filerion.core.DirectoryEntry
@@ -28,7 +27,7 @@ internal class SafScopedReader(private val context: Context) {
                 cancellation.throwIfCanceled()
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
-                ParcelFileDescriptor.AutoCloseInputStream(descriptor)
+                descriptor.observedInputStream()
             }, { cancellation.isCanceled }, observed.sizeBytes)
         }
 
