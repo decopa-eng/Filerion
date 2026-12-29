@@ -160,3 +160,5 @@ TST-382 archive digest candidate: compare observed whole original ZIP/APK/Office
 ZIP filter follow-up: apply literal displayed-name search, reset with empty query, reject oversize/malformed query, verify no additional provider read and deny after grant revoke. Actual device not_run.
 
 ZIP structural hardening: reject synthetic local/central mismatch and overlapping local extents without extraction; verify ordinary stored/deflated archives and exact provider behavior at device stage. No payload integrity or signing-block validation claim.
+
+TST-063/382 hex candidate: compare complete <=1024-byte binary fixture digest, no compare for longer prefix, exact root grant before action; actual device not_run.

@@ -16,7 +16,7 @@ internal class SafBinaryReader(context: Context) {
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): HexPreview {
         if (!BinaryPreview.eligible(entry,snapshot)) throw IOException("Unsupported binary preview")
         return scoped.read(tree,parentId,entry,snapshot,cancellation) { open, cancelled, observedSize ->
-            BinaryPreview.readObserved(open,observedSize,cancelled)
+            BinaryPreview.readWithDigest(open,observedSize,cancelled)
         }
     }
 }

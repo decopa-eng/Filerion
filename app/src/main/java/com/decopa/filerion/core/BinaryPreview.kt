@@ -4,7 +4,8 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.InterruptedIOException
 
-internal data class HexPreview(val text: String, val bytes: Int, val truncated: Boolean)
+internal data class HexPreview(val text: String, val bytes: Int, val truncated: Boolean,
+                               val sourceSha256: String? = null)
 
 /** Explicit read-only prefix inspector. Never interprets file contents as
  * commands or text encoding. No arbitrary seek, edit, or version guarantee. */
@@ -17,6 +18,15 @@ internal object BinaryPreview {
 
     fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): HexPreview =
         readObserved(open,null,cancelled)
+
+    /** Digest the exact same bounded read, never the formatted hex or a
+     * partial prefix. Preserve the existing prefix-only read contract. */
+    internal fun readWithDigest(open: () -> InputStream, expectedBytes: Long?,
+                                cancelled: () -> Boolean = { false }): HexPreview {
+        val digest = StructuredPreviewDigest(open)
+        val preview = readObserved(digest::open,expectedBytes,cancelled)
+        return if (preview.truncated) preview else preview.copy(sourceSha256=digest.finish())
+    }
 
     internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
                               cancelled: () -> Boolean = { false }): HexPreview {

@@ -1935,7 +1935,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
                         is PreviewContent.Csv -> showCsvPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Json -> showJsonPreview(preview.value,snapshot,tabId)
-                        is PreviewContent.Hex -> showHexPreview(preview.value)
+                        is PreviewContent.Hex -> showHexPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
                         is PreviewContent.ImportedManifest -> showImportedManifest(preview.value,entry,snapshot)
@@ -2156,7 +2156,10 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showHexPreview(preview: HexPreview) {
+    private fun showHexPreview(preview: HexPreview, snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val sourceDigest = preview.sourceSha256.takeUnless { preview.truncated }
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             val pad = (16 * resources.displayMetrics.density).toInt()
@@ -2164,6 +2167,12 @@ class MainActivity : Activity() {
             addView(TextView(this@MainActivity).apply {
                 text = getString(if (preview.truncated) R.string.hex_preview_truncated
                     else R.string.hex_preview_notice,preview.bytes)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                text = if (sourceDigest != null)
+                    getString(R.string.structured_preview_digest,sourceDigest)
+                else getString(R.string.preview_digest_unavailable)
                 isSaveEnabled = false
             })
             addView(android.widget.HorizontalScrollView(this@MainActivity).apply {
@@ -2179,11 +2188,13 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.hex_preview_title)
             .setView(ScrollView(this).apply { addView(body) })
+            .apply { if (sourceDigest != null) setNeutralButton(R.string.checksum_compare,null) }
             .setPositiveButton(android.R.string.ok,null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        if (sourceDigest != null) bindPreviewDigestComparison(dialog,tab,snapshot,sourceDigest)
     }
 
     private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long,
