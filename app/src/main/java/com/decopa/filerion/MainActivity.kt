@@ -196,7 +196,7 @@ class MainActivity : Activity() {
         }
     }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
-    private var exportRequestCodes = ExportRequestCodes()
+    private var pickerRequestCodes = ExportRequestCodes()
     private var exportLoading = false
     private var transferText: TextView? = null
     private var transferBar: ProgressBar? = null
@@ -246,14 +246,14 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        exportRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
-            EXPORT_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
+        pickerRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
+            PICKER_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         render()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         // No receipt, URI, source identity, or pending picker is restored.
-        outState.putInt(EXPORT_NEXT_CODE,exportRequestCodes.nextUnused)
+        outState.putInt(PICKER_NEXT_CODE,pickerRequestCodes.nextUnused)
         super.onSaveInstanceState(outState)
     }
 
@@ -317,6 +317,12 @@ class MainActivity : Activity() {
     private fun pick(newTab: Boolean = false) {
         if (!active || pickerOpen || exportLoading || exportSession.busy ||
             (newTab && !tabs.canOpen)) return
+        val requestCode = pickerRequestCodes.allocate()
+        if (requestCode == null) {
+            folderPickerNotice = R.string.picker_unavailable
+            render()
+            return
+        }
         cancelQuery()
         openNewTab = newTab
         // Keep the existing root/trail/filter until a valid replacement is accepted.
@@ -328,15 +334,18 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }, PICK_TREE)
-        } catch (_: ActivityNotFoundException) {
-            pickerOpen = false
-            folderPickerNotice = R.string.picker_unavailable
+            }, requestCode)
         } catch (_: SecurityException) {
             pickerOpen = false
             folderPickerNotice = R.string.access_denied
+        } catch (_: RuntimeException) {
+            pickerOpen = false
+            folderPickerNotice = R.string.picker_unavailable
         }
-        if (!pickerOpen) openNewTab = false
+        if (!pickerOpen) {
+            pickerRequestCodes.clear()
+            openNewTab = false
+        }
         if (!pickerOpen && active && tree != null) load() else render()
     }
 
@@ -353,8 +362,11 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (ExportRequestCodes.isExportCode(requestCode)) {
-            if (!exportRequestCodes.consume(requestCode)) return
+        // A single allocator serves both picker types. Only the live
+        // outstanding launch can consume its code; a stale result cannot
+        // reach either the folder or the export branch.
+        if (!pickerOpen || !pickerRequestCodes.consume(requestCode)) return
+        if (exportSession.busy) {
             val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
             if (!accepted) return
             pickerOpen = false
@@ -366,7 +378,6 @@ class MainActivity : Activity() {
             } else render()
             return
         }
-        if (requestCode != PICK_TREE || !pickerOpen || exportSession.busy) return
         pickerOpen = false
         val createTab = openNewTab
         openNewTab = false
@@ -1711,7 +1722,7 @@ class MainActivity : Activity() {
             render()
             return
         }
-        val requestCode = exportRequestCodes.allocate()
+        val requestCode = pickerRequestCodes.allocate()
         if (requestCode == null) {
             exportSession.clear()
             exportNotice = R.string.export_interrupted
@@ -1722,7 +1733,7 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(request, requestCode)
         } catch (_: RuntimeException) {
-            exportRequestCodes.clear()
+            pickerRequestCodes.clear()
             exportSession.clear()
             pickerOpen = false
             exportNotice = R.string.export_failed
@@ -3738,7 +3749,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
-        exportRequestCodes.clear()
+        pickerRequestCodes.clear()
         exportSession.clear()
         cancelQuery()
         folderShortcuts.clear()
@@ -4317,7 +4328,7 @@ class MainActivity : Activity() {
     }
 
     companion object {
-        private const val PICK_TREE = 101
-        private const val EXPORT_NEXT_CODE = "filerion.export.next_code"
+        // Preserve the old saved-state key and fail-closed counter migration.
+        private const val PICKER_NEXT_CODE = "filerion.export.next_code"
     }
 }

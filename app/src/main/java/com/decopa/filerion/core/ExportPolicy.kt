@@ -48,7 +48,7 @@ internal class MergeSourceExclusion(fingerprints: List<String>) {
 }
 
 /** Reserve a distinct Android request code for each explicit picker launch
- * within an Activity (export or comparison), including failed launches.
+ * within an Activity (folder, export or comparison), including failed launches.
  * Save only the next unused integer on recreation; never restore pending
  * authority. Exhaustion fails closed rather than reusing codes. */
 internal class ExportRequestCodes(next: Int = FIRST) {
