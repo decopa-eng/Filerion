@@ -2,6 +2,9 @@
 
 ## CURRENT — supersedes historical entries below
 
+**TST-286 profile-isolation design gate — 2026-12-29.** Source review found Explorer navigation tabs, vault IDs and provider roots are not application profile identities. A product decision is required between app-local workspace profile, Android OS user/work profile, or account/sync profile. Added a threat-bounded design, profile-owned data contract, grant/revocation and atomic index publication model, focused acceptance sequence and decision gates. No app code/test evidence or product PASS added; TST-286 remains not_run and unmatched. See `docs/project/TST-286-PROFILE-ISOLATION-DESIGN.md`.
+
+
 **TST-295 partial metadata evidence and TST-286 profile gap reviewed — 2026-12-29.** TST-295 now maps existing EntryProperties snapshot-read and BatchRename preview methods from verified application source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` / CI 803/803 as partial host evidence only. Actual provider rename, metadata readback and content digest invariance are not proven. TST-286 remains unmatched: Explorer navigation tabs are not isolated user profiles; profile identity, per-profile index and vault binding are not implemented in reviewed sources. TST-039 remains unmatched pending complete logging/dependency inventory or owner disposition. Crosswalk remains 455 rows: 229 partial host, 133 unmatched direct; 0 product PASS and all 455 not_run.
 
 

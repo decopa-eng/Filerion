@@ -18,3 +18,8 @@ Important provider distinction: Android's training page describes non-overwritin
 Accept WP-05 at exact 47507f4f8d1ebf00b2a7111a3cc2d0d68f2212ca, observed 314/314 host tests, strict lint, signed 3155588-byte debug APK and zero permissions. Evidence docs/quality/EXPLORER-BUILD-52039927165.json. This closes only bounded software, not FLR or product-test acceptance. WP-06 may start with read-only archive metadata and no extraction/publication.
 
 The 455 planned product tests remain not_run. Do not promote them from cumulative host JVM counts. Same-agent review, no claim of perfection. Future resource and runtime validation is separable per FIL-DIR-006.
+
+
+## TST-286 qualification boundary — 2026-12-29
+
+TST-286 remains not_run and unmatched. Explorer tabs are navigation contexts, not user profiles. No app profile identity, profile-scoped index, opted-in text store or Vault binding is claimed. A product-owner choice is required between app-local workspace profiles, Android OS user/work profiles, or account/sync profiles before architecture or code is approved. See [TST-286 profile isolation design gate](TST-286-PROFILE-ISOLATION-DESIGN.md). This does not change WP-05 bounded software acceptance.

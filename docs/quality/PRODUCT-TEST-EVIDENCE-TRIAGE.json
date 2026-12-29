@@ -12688,7 +12688,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Keep product status not_run and unmatched. Current ExplorerTabs are navigation tabs, not isolated user profiles; no profile identity, per-profile index/opt-in text store or profile-scoped Vault binding was found in reviewed application entry points. Requires an explicit profile data model and isolation design before any test mapping."
+      "next_action": "Owner decision required: select app-local workspace profile, Android OS user/work profile, or account/sync profile. Current tabs are navigation contexts, not profile identities. See docs/project/TST-286-PROFILE-ISOLATION-DESIGN.md. No implementation/test mapping until semantics and data ownership are approved."
     },
     {
       "id": "TST-287",

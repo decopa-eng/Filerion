@@ -6,6 +6,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **TST-286:** remains unmatched/not_run pending product-owner selection of profile semantics (app-local, Android OS user/work profile, or account/sync). Design gate: [TST-286 profile isolation](TST-286-PROFILE-ISOLATION-DESIGN.md). No speculative profile implementation or host test has been added.
+
 - **TST-295 partial host:** snapshot-only EntryProperties and pure BatchRename preview methods in verified 803/803 CI. Actual SAF provider mutation, metadata readback, creation-time support, timestamp resolution and unchanged content digest remain unqualified; product status `not_run`.
 - **TST-286 remains unmatched:** Explorer navigation tabs are not user profiles. No explicit profile identity, per-profile index/opt-in text isolation or profile-scoped Vault binding found in reviewed entry points. Requires product data-model implementation before a meaningful test; do not map tab tests as profile-isolation evidence.
 - **TST-039 remains unmatched:** focused source audit found no explicit log sink in sampled entry points; full source/transitive dependency inventory or owner-approved not-applicable disposition still required.
