@@ -3000,6 +3000,21 @@
       "host_run": 52468677953,
       "host_evidence": "docs/quality/SHARED-TREE-READ-SCOPE-BUILD-52468677953.json",
       "method_index": "docs/quality/JUNIT-METHODS-52468677953.json"
+    },
+    {
+      "key": "recovery_late_cancellation_exact",
+      "name": "RecoveryInventoryTest",
+      "blob_sha": "56bae60b01b0ec367f297f1d453bf970dd8cc1f2",
+      "methods": [
+        "cancelledInventoryOrDiscardHasNoEffect"
+      ],
+      "covered": "Synthetic cooperative cancellation before discard and after durable cancellation record; payload bytes retained, CANCELLED candidate explicitly reselected and removed.",
+      "gap": "No physical power-loss, provider trash, actual Android dialog callback or release acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecoveryInventoryTest.kt",
+      "app_source": "c6d8e6117b85406cc54504b27f0954e255a7543b",
+      "host_run": 52491180332,
+      "host_evidence": "docs/quality/RECOVERY-CANCELLATION-BUILD-52491180332.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52491180332.json"
     }
   ],
   "rows": [
@@ -13701,7 +13716,8 @@
       "host_evidence_groups": [
         "checkpoint_exact",
         "stage_evidence_exact",
-        "recovery_inventory_exact"
+        "recovery_inventory_exact",
+        "recovery_late_cancellation_exact"
       ],
       "device_scenarios": [
         "D4"
@@ -13741,6 +13757,16 @@
             "changedBytesAndSymlinkCannotBeDiscarded",
             "staleCandidateCannotDiscardAfterExport",
             "interruptedDiscardCanBeReselectedFromCancellationRecord"
+          ],
+          "registry_steps": [
+            "Inject records and restart at each transition; attempt recovery with corrupted state."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_late_cancellation_exact",
+          "methods": [
+            "cancelledInventoryOrDiscardHasNoEffect"
           ],
           "registry_steps": [
             "Inject records and restart at each transition; attempt recovery with corrupted state."
@@ -13807,7 +13833,8 @@
         "private_stage_exact",
         "stage_discard_exact",
         "published_stage_exact",
-        "workspace_quota_exact"
+        "workspace_quota_exact",
+        "recovery_late_cancellation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP04-SOFTWARE-REVIEW.md",
@@ -13864,6 +13891,16 @@
             "retainedUnknownFileCountsAgainstBudget",
             "entryLimitIncludesEmptyFilesAndJournalHeadroom",
             "unexpectedSymlinkOrDirectoryBlocksAdmission"
+          ],
+          "registry_steps": [
+            "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_late_cancellation_exact",
+          "methods": [
+            "cancelledInventoryOrDiscardHasNoEffect"
           ],
           "registry_steps": [
             "Apply retention; simulate storage shortage; export diagnostic snapshot; restart unresolved task."
@@ -16099,7 +16136,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checkpoint_exact",
-        "copy_progress_exact"
+        "copy_progress_exact",
+        "recovery_late_cancellation_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -16123,6 +16161,16 @@
             "unverifiedPublishDenied",
             "cancellationDuringPublishIsUnresolved",
             "terminalStatesCannotReplay"
+          ],
+          "registry_steps": [
+            "Exercise legal/illegal transitions and restart from each modeled checkpoint."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "recovery_late_cancellation_exact",
+          "methods": [
+            "cancelledInventoryOrDiscardHasNoEffect"
           ],
           "registry_steps": [
             "Exercise legal/illegal transitions and restart from each modeled checkpoint."
