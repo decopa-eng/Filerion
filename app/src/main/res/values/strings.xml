@@ -482,6 +482,9 @@
     <string name="git_tree_executable">Executable file</string>
     <string name="git_tree_symlink">Symbolic link</string>
     <string name="git_tree_gitlink">Gitlink</string>
+    <string name="git_blob_text">Literal UTF-8 blob content (formatting controls may be replaced)</string>
+    <string name="git_blob_empty">Empty content</string>
+    <string name="git_blob_unavailable">Text preview unavailable: binary, invalid UTF-8 or control characters, or more than 8 KiB. Envelope digest still matched.</string>
     <string name="git_object_result">Declared type: %1$s\nPayload: %2$d bytes\nObject digest (%3$s): %4$s\n\nThe observed decompressed envelope matches its filename-derived ID. No repository, object graph, payload semantics, signature or author authenticity was verified. No commands or network access.</string>
     <string name="git_head_unavailable">HEAD format unsupported or unavailable.</string>
     <string name="git_head_branch">Declared branch reference: %1$s</string>

@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [Git commit links](../quality/GIT-COMMIT-LINKS-BUILD-52509312143.json), source `eed7e2bf403c32a8cb6ab15bad291a12b18b507f`, 790/790 in 103 reports, signed 4848157-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52509312143.json). TST-423 exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Tree preview candidate Android 52510399726 in progress at review.
+- **Current verified build (2026-12-29):** [Git small tree](../quality/GIT-TREE-PREVIEW-BUILD-52510399726.json), source `b497f6ec4fbbefc97b06a2ae2952007f618e3114`, 791/791 in 103 reports, signed 4854473-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52510399726.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Small blob preview candidate requires exact CI.
+
+- **Historical verified build (2026-12-29):** [Git commit links](../quality/GIT-COMMIT-LINKS-BUILD-52509312143.json), source `eed7e2bf403c32a8cb6ab15bad291a12b18b507f`, 790/790 in 103 reports, signed 4848157-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52509312143.json). TST-423 exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Tree preview candidate Android 52510399726 in progress at review.
 
 - **Historical verified build (2026-12-29):** [Git loose envelope](../quality/GIT-LOOSE-OBJECT-BUILD-52507678123.json), source `d0081ce038c25ff3937375dd679a6af5ac642ceb`, 790/790, signed 4841697-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52507678123.json). TST-423 exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Commit-link preview candidate requires exact CI; actual provider, graph, signature and release unqualified.
 

@@ -25,7 +25,7 @@ class GitLooseObjectTest {
         val encoded = compressed(raw)
         for (algorithm in listOf("SHA-1","SHA-256")) {
             val hash = id(raw,algorithm)
-            assertEquals(GitLooseObject.Observation("blob",3,hash),
+            assertEquals(GitLooseObject.Observation("blob",3,hash,blobText="abc"),
                 GitLooseObject.read(hash,encoded.size.toLong(),{ ByteArrayInputStream(encoded) }))
             reject { GitLooseObject.read("a".repeat(hash.length),null,{ ByteArrayInputStream(encoded) }) }
             reject { GitLooseObject.read(hash,null,{ ByteArrayInputStream(encoded+byteArrayOf(0)) }) }
@@ -101,6 +101,27 @@ class GitLooseObjectTest {
                 assertEquals("tree",observed.type)
                 assertEquals(bad.size.toLong(),observed.bytes)
                 assertNull(observed.treeEntries)
+            }
+        }
+    }
+
+    @Test fun smallVerifiedBlobsPreviewOnlyCompleteLiteralUtf8() {
+        for (algorithm in listOf("SHA-1","SHA-256")) {
+            fun inspect(body: ByteArray): GitLooseObject.Observation {
+                val raw = ("blob "+body.size+"\u0000").toByteArray()+body
+                val encoded = compressed(raw)
+                return GitLooseObject.read(id(raw,algorithm),encoded.size.toLong(),{ ByteArrayInputStream(encoded) })
+            }
+            val literal = "<script>doNotRun()</script>\nTürkçe"
+            assertEquals(literal,inspect(literal.toByteArray(Charsets.UTF_8)).blobText)
+            assertEquals("",inspect(ByteArray(0)).blobText)
+            assertEquals("x".repeat(GitLooseObject.MAX_BLOB_TEXT_BYTES),
+                inspect(ByteArray(GitLooseObject.MAX_BLOB_TEXT_BYTES) { 120 }).blobText)
+            for (bad in listOf(byteArrayOf(0),byteArrayOf(0xff.toByte()),
+                ByteArray(GitLooseObject.MAX_BLOB_TEXT_BYTES+1) { 120 })) {
+                val observed = inspect(bad)
+                assertEquals(bad.size.toLong(),observed.bytes)
+                assertNull(observed.blobText)
             }
         }
     }

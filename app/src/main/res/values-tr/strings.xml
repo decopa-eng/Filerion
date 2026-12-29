@@ -482,6 +482,9 @@
     <string name="git_tree_executable">Çalıştırılabilir dosya</string>
     <string name="git_tree_symlink">Sembolik bağlantı</string>
     <string name="git_tree_gitlink">Git bağlantısı</string>
+    <string name="git_blob_text">UTF-8 blob kaynak metni (biçim denetim karakterleri değiştirilebilir)</string>
+    <string name="git_blob_empty">Boş içerik</string>
+    <string name="git_blob_unavailable">Metin önizlenemiyor: ikili veri, geçersiz UTF-8 veya denetim karakterleri ya da 8 KiB sınırı aşıldı. Nesne özeti eşleşti.</string>
     <string name="git_object_result">Bildirilen tür: %1$s\nİçerik: %2$d bayt\nNesne özeti (%3$s): %4$s\n\nOkunan sıkıştırılmış nesnenin açılmış biçimi dosya adından elde edilen kimlikle eşleşiyor. Depo, nesne grafiği, içerik yapısı, imza veya yazar kimliği doğrulanmadı. Komut ya da ağ erişimi yok.</string>
     <string name="git_head_unavailable">HEAD biçimi desteklenmiyor veya erişilemiyor.</string>
     <string name="git_head_branch">Bildirilen dal referansı: %1$s</string>

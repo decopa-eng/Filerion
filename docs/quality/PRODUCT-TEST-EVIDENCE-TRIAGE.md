@@ -364,3 +364,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [790/790 loose Git envelope](GIT-LOOSE-OBJECT-BUILD-52507678123.json) and [method index](JUNIT-METHODS-52507678123.json) verified. TST-423 narrow direct partial host; 225 direct, 137 unmatched, all 455 product statuses not_run. New commit-link preview requires exact changed-source CI; no graph or signature claims.
 
 2026-12-29: [790/790 Git commit links](GIT-COMMIT-LINKS-BUILD-52509312143.json) and [method index](JUNIT-METHODS-52509312143.json) verified. TST-423 declared link partial host only; 225 direct partial host, 137 unmatched, all 455 product statuses not_run. Tree preview candidate CI pending at review.
+
+2026-12-29: [791/791 Git small tree](GIT-TREE-PREVIEW-BUILD-52510399726.json) and [method index](JUNIT-METHODS-52510399726.json) verified. TST-423 exact partial host; TST-079 remains unmatched for status/history/diff; 225 direct, 137 unmatched, all 455 product statuses not_run. Small blob preview candidate requires exact CI.

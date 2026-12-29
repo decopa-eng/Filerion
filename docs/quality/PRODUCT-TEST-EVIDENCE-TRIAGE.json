@@ -3242,6 +3242,21 @@
       "host_run": 52509312143,
       "host_evidence": "docs/quality/GIT-COMMIT-LINKS-BUILD-52509312143.json",
       "method_index": "docs/quality/JUNIT-METHODS-52509312143.json"
+    },
+    {
+      "key": "git_tree_entries_exact",
+      "name": "GitLooseObjectTest",
+      "blob_sha": "25eb91b3fcd07568f96e29d12684cd329ac79589",
+      "methods": [
+        "completeSmallTreesShowDeclaredEntriesWithoutResolvingIds"
+      ],
+      "covered": "Complete small tree with canonical five modes, UTF-8 names and matching-width child IDs, empty tree and entry cap; unsupported names/modes/duplicate/truncated/oversized tree previews rejected without conflating envelope integrity.",
+      "gap": "No actual resolved child graph, canonical ordering, working tree, repository status/history/diff, signature or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitLooseObjectTest.kt",
+      "app_source": "b497f6ec4fbbefc97b06a2ae2952007f618e3114",
+      "host_run": 52510399726,
+      "host_evidence": "docs/quality/GIT-TREE-PREVIEW-BUILD-52510399726.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52510399726.json"
     }
   ],
   "rows": [
@@ -6107,7 +6122,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Header inspection does not prove the requested database/repository operation; require corresponding implementation and evidence.",
+      "next_action": "Verified declared tree/commit inspection is adjacent evidence only; direct bounded repository status/history/diff still needed. No graph traversal or command execution.",
       "host_method_refs": []
     },
     {
@@ -16481,7 +16496,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "git_loose_object_exact",
-        "git_commit_links_exact"
+        "git_commit_links_exact",
+        "git_tree_entries_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -16509,6 +16525,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Declared links only, digest does not establish authenticity or resolved graph."
+        },
+        {
+          "group": "git_tree_entries_exact",
+          "methods": [
+            "completeSmallTreesShowDeclaredEntriesWithoutResolvingIds"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Tree preview eligibility separate from digest; no resolved graph or trust."
         }
       ]
     },
@@ -19529,6 +19556,25 @@
       ],
       "note": "790/790 exact commit-link preview; TST-423 existing partial host, no classification/product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52509312143.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "b497f6ec4fbbefc97b06a2ae2952007f618e3114",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "git_tree_entries_exact"
+      ],
+      "note": "791/791 exact small tree preview; TST-423 partial host, TST-079 remains unmatched for actual status/history/diff.",
+      "method_index": "docs/quality/JUNIT-METHODS-52510399726.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

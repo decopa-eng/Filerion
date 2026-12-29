@@ -2220,6 +2220,10 @@ class MainActivity : Activity() {
                         })
                         "\n\n"+mode+": "+DisplayLabel.safe(row.name)+"\n"+row.objectId
                     }
+            "blob" -> observation.blobText?.let {
+                "\n\n"+getString(R.string.git_blob_text)+"\n\n"+
+                    it.ifEmpty { getString(R.string.git_blob_empty) }
+            } ?: "\n\n"+getString(R.string.git_blob_unavailable)
             else -> ""
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.git_object_title)

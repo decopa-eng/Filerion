@@ -15,11 +15,13 @@ internal object GitLooseObject {
     const val MAX_PARENTS = 16
     const val MAX_TREE_BYTES = 16 * 1024
     const val MAX_TREE_ENTRIES = 32
+    const val MAX_BLOB_TEXT_BYTES = 8192
     data class CommitLinks(val tree: String, val parents: List<String>)
     data class TreeEntry(val mode: String, val name: String, val objectId: String)
     data class Observation(val type: String, val bytes: Long, val objectId: String,
                            val commitLinks: CommitLinks? = null,
-                           val treeEntries: List<TreeEntry>? = null)
+                           val treeEntries: List<TreeEntry>? = null,
+                           val blobText: String? = null)
 
     /** Complete small-tree preview of canonical modes and portable UTF-8
      * names only. No path creation, symlink following or ID resolution.
@@ -166,7 +168,8 @@ internal object GitLooseObject {
                             if (declared !in 0L..MAX_PAYLOAD.toLong()) invalid()
                             type = fields[0]
                             if (type == "commit") previewBytes = ByteArray(minOf(declared.toInt(),MAX_COMMIT_PREFIX))
-                            else if (type == "tree" && declared <= MAX_TREE_BYTES)
+                            else if ((type == "tree" && declared <= MAX_TREE_BYTES) ||
+                                (type == "blob" && declared <= MAX_BLOB_TEXT_BYTES))
                                 previewBytes = ByteArray(declared.toInt())
                         } else {
                             if (headerSize == header.size || value.toInt() !in 32..126) invalid()
@@ -191,8 +194,19 @@ internal object GitLooseObject {
                 previewBytes?.let { commitLinks(it,prefixSize,expectedId.length) } else null
             val entries = if (type == "tree")
                 previewBytes?.let { treeEntries(it,expectedId.length/2) } else null
+            // Only complete, already digest-matched small blobs. Reuse the
+            // literal decoder and its control-character and display policy.
+            val text = if (type == "blob") previewBytes?.let { bytes ->
+                try {
+                    PlainTextPreview.readObserved({ java.io.ByteArrayInputStream(bytes) },
+                        bytes.size.toLong(),cancelled).takeUnless { it.truncated }?.text
+                } catch (_: IOException) {
+                    check()
+                    null
+                }
+            } else null
             check()
-            return Observation(type,payload,actual,links,entries)
+            return Observation(type,payload,actual,links,entries,text)
         } finally {
             inflater.end()
             compressed.fill(0)
