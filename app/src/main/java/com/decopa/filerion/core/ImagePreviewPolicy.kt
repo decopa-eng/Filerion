@@ -29,8 +29,11 @@ object ImagePreviewPolicy {
             maxOf(1, (height.toLong() * MAX_OUTPUT_EDGE / longest).toInt()))
     }
 
-    fun validateDecoded(width: Int, height: Int, allocationBytes: Int, target: PreviewDimensions) {
-        if (width != target.width || height != target.height ||
+    fun validateDecoded(width: Int, height: Int, allocationBytes: Int, target: PreviewDimensions,
+                        allowQuarterTurnSwap: Boolean = false) {
+        val exact = width == target.width && height == target.height
+        val swapped = allowQuarterTurnSwap && width == target.height && height == target.width
+        if ((!exact && !swapped) ||
             width !in 1..MAX_OUTPUT_EDGE || height !in 1..MAX_OUTPUT_EDGE ||
             allocationBytes !in 1..MAX_OUTPUT_BYTES) throw IOException("Decoded image exceeds preview bound")
     }

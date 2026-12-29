@@ -52,7 +52,14 @@ class ImagePreviewPolicyTest {
         val target = PreviewDimensions(1024, 512)
         ImagePreviewPolicy.validateDecoded(1024, 512, 2097152, target)
         expectIo { ImagePreviewPolicy.validateDecoded(512, 1024, 2097152, target) }
-        expectIo { ImagePreviewPolicy.validateDecoded(1024, 512, ImagePreviewPolicy.MAX_OUTPUT_BYTES + 1, target) }
+        // EXIF orientations 5–8 transpose final bitmap axes. Admit only
+        // the exact swapped target when the parsed orientation authorizes it.
+        ImagePreviewPolicy.validateDecoded(512,1024,2097152,target,allowQuarterTurnSwap=true)
+        expectIo { ImagePreviewPolicy.validateDecoded(512,1024,2097152,target) }
+        expectIo { ImagePreviewPolicy.validateDecoded(512,1023,2097152,target,allowQuarterTurnSwap=true) }
+        expectIo { ImagePreviewPolicy.validateDecoded(512,1024,ImagePreviewPolicy.MAX_OUTPUT_BYTES+1,
+            target,allowQuarterTurnSwap=true) }
+        expectIo { ImagePreviewPolicy.validateDecoded(1024,512,ImagePreviewPolicy.MAX_OUTPUT_BYTES + 1, target) }
         expectIo { ImagePreviewPolicy.validateDecoded(1024, 512, 0, target) }
     }
     @Test fun preservesExactEncodedBytesAndRejectsEmpty() {

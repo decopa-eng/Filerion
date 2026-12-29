@@ -56,7 +56,7 @@ class SafImageReader(context: Context) {
                     // ImageDecoder handles JPEG EXIF orientation; never apply a
                     // second transform or allocate a second bitmap here.
                     ImagePreviewPolicy.validateDecoded(decoded.width,decoded.height,
-                        decoded.allocationByteCount,planned)
+                        decoded.allocationByteCount,planned,allowQuarterTurnSwap = orientation in 5..8)
                     cancellation.throwIfCanceled()
                     ImageObservation(decoded,bytes.size,
                         reported ?: throw IOException("Missing image header"),orientation)
