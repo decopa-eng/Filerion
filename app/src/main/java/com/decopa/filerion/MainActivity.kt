@@ -1596,12 +1596,12 @@ class MainActivity : Activity() {
 
     private fun prepareCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
                             proposedHint: ExplorerTab<Uri>?, peerTransfer: Boolean = false) {
-        val selected = tree ?: return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !ExportPolicy.eligible(entry,snapshot)) return
+        val selected = tab.root
         val authority = selected.authority ?: return
         val mime = entry.mimeType ?: return
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
-            !ExportPolicy.eligible(entry, snapshot)) return
-        val selectedTrail = trail
+        val selectedTrail = tab.trail
         if (peerTransfer && !peerTransferAvailable()) return
         val hint = if (peerTransfer) null else proposedHint?.takeIf { it === copyHint() }
         selection.end()
@@ -1616,6 +1616,7 @@ class MainActivity : Activity() {
         val observer = transferObserver(token)
         try {
             task = worker.submit {
+                var denied = false
                 val prepared = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = SafCopyImporter(applicationContext, stager).stage(selected,
@@ -1629,17 +1630,20 @@ class MainActivity : Activity() {
                     }
                     cancellation.throwIfCanceled()
                     PendingExport(receipt, authority, entry.documentId, mime) to request
+                } catch (_: SecurityException) {
+                    denied = true
+                    null
                 } catch (_: Exception) {
                     null
                 }
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tree != selected ||
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
                         trail !== selectedTrail || result !== snapshot) return@runOnUiThread
                     signal = null
                     task = null
                     loading = false
                     exportLoading = false
-                    if (!isGrantedTree(selected)) {
+                    if (denied || !isGrantedTree(selected)) {
                         // Keep verified private stages under the existing recovery flow.
                         clearDeniedListing()
                         message = R.string.access_denied
@@ -1792,7 +1796,9 @@ class MainActivity : Activity() {
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
                         mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null,
                         setCheck: ImportedSetCheck? = null) {
-        val selected = tree ?: return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
             PreviewMode.HTML_SOURCE -> PlainTextPreview.htmlSourceEligible(entry,snapshot)
@@ -1820,9 +1826,9 @@ class MainActivity : Activity() {
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
         }
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot || !eligible) return
-        val tabId = tabs.active?.id ?: return
-        val selectedTrail = trail
+        if (!eligible) return
+        val tabId = tab.id
+        val selectedTrail = tab.trail
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -1927,7 +1933,7 @@ class MainActivity : Activity() {
                     null
                 }
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId || tree != selected ||
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
                         trail !== selectedTrail || result !== snapshot) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
                         return@runOnUiThread
@@ -1947,10 +1953,17 @@ class MainActivity : Activity() {
                         return@runOnUiThread
                     }
                     message = if (preview == null) failure else null
-                    // Only successful local read-only views, never draft, external handoff
-                    // or checksum operation. Do not retain content or record failed views.
-                    if (preview != null && mode in setOf(PreviewMode.TEXT,PreviewMode.HEX,
-                            PreviewMode.IMAGE,PreviewMode.ZIP,PreviewMode.APK,PreviewMode.SQLITE,PreviewMode.GIT_HEAD))
+                    // Record only successful local display previews, never operations,
+                    // external handoff, drafts or checksum/split comparisons.
+                    val recordRecent = when (mode) {
+                        PreviewMode.TEXT, PreviewMode.HTML_SOURCE, PreviewMode.JSON,
+                        PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
+                        PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE,
+                        PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE,
+                        PreviewMode.SQLITE, PreviewMode.GIT_HEAD -> true
+                        else -> false
+                    }
+                    if (preview != null && recordRecent)
                         recentPreviews.record(tabId,selectedTrail,entry,snapshot)
                     render()
                     when (preview) {
