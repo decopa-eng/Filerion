@@ -919,9 +919,8 @@ class MainActivity : Activity() {
     private fun showAutomationPreview(snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
         val identity = renderIdentity
-        fun current() = active && !loading && !pickerOpen && !exportSession.busy &&
-            !previewLoading && !scanLoading && !externalLoading && !recoveryLoading &&
-            !exportLoading && tabs.active === tab && result === snapshot && renderIdentity === identity
+        fun current() = !previewLoading && !scanLoading && !externalLoading && !recoveryLoading &&
+            !exportLoading && renderIdentity === identity && allowScopedSnapshot(tab,snapshot)
         if (!current()) return
         propertiesDialog?.dismiss()
         val labels = arrayOf(getString(R.string.automation_empty),getString(R.string.automation_medium))
@@ -964,8 +963,8 @@ class MainActivity : Activity() {
     }
 
     private fun showNameSimilarity(snapshot: DirectoryResult.Entries, threshold: Int) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
         val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val identity = renderIdentity
         val report = NameSimilarity.review(snapshot,threshold)
         val text = buildString {
@@ -995,23 +994,19 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            if (propertiesDialog !== dialog || !dialog.isShowing || !active || loading ||
-                pickerOpen || exportSession.busy || result !== snapshot || tabs.active !== tab ||
-                renderIdentity !== identity) return@setOnClickListener
-            dialog.dismiss()
-            showNameSimilarity(snapshot,next)
+            if (renderIdentity !== identity) return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) { showNameSimilarity(snapshot,next) }
         }
     }
 
     private fun showStorageAnalysis(snapshot: DirectoryResult.Entries) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
         val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val identity = renderIdentity
         val report = StorageAnalysis.analyze(snapshot) ?: return
         lateinit var dialog: AlertDialog
         fun current() = propertiesDialog === dialog && dialog.isShowing &&
-            renderIdentity === identity && tabs.active === tab && result === snapshot &&
-            active && !loading && !pickerOpen && !exportSession.busy
+            renderIdentity === identity && allowScopedSnapshot(tab,snapshot)
         fun size(value: java.math.BigInteger): String = formatKnownBytes(value)
         val notice = getString(R.string.storage_notice, report.loaded, report.files, report.folders,
             report.unknownKind, report.unknownSizes, report.emptyFiles, size(report.knownBytes)) +
@@ -1317,7 +1312,8 @@ class MainActivity : Activity() {
     }
 
     private fun showCleanupReview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val chosen = selection.selectedVisible(visible,snapshot) ?: return
         val report = CleanupReview.plan(snapshot,chosen) ?: return
         val rows = report.rows.map { row ->
@@ -1344,6 +1340,7 @@ class MainActivity : Activity() {
             setPadding(dp(12),dp(8),dp(12),dp(8))
             addView(TextView(this@MainActivity).apply { text = notice })
             addView(ListView(this@MainActivity).apply {
+                isSaveEnabled = false
                 adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,rows)
             },LinearLayout.LayoutParams(-1,dp(240)))
         }
@@ -1357,9 +1354,17 @@ class MainActivity : Activity() {
 
     private fun showBatchPreview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
         val activeTab = tabs.active ?: return
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        if (!allowScopedSnapshot(activeTab,snapshot)) return
         val peer = copyHint() ?: return
         val observation = passiveResult?.takeIf { it.matches(peer) } ?: return
+        if (!isGrantedTree(peer.root)) {
+            propertiesDialog?.dismiss()
+            propertiesDialog = null
+            passiveResult = null
+            message = R.string.access_denied
+            render()
+            return
+        }
         val target = observation.listing as? DirectoryResult.Entries ?: return
         val chosen = selection.selectedVisible(visible, snapshot) ?: return
         val authority = activeTab.root.authority ?: return
@@ -1395,6 +1400,7 @@ class MainActivity : Activity() {
             setPadding(dp(12), dp(8), dp(12), dp(8))
             addView(TextView(this@MainActivity).apply { text = notice })
             addView(ListView(this@MainActivity).apply {
+                isSaveEnabled = false
                 adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
             }, LinearLayout.LayoutParams(-1, dp(240)))
         }
