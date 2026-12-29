@@ -3409,6 +3409,21 @@
       "host_run": 52533042250,
       "host_evidence": "docs/quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json",
       "method_index": "docs/quality/JUNIT-METHODS-52533042250.json"
+    },
+    {
+      "key": "document_final_hash_cancel_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "6b8dd19bebcf0e9e34211425c806132a2257f75c",
+      "methods": [
+        "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
+      ],
+      "covered": "Expanded synthetic final SHA-256 authorization callback cancellation check plus existing pair access and closure assertions.",
+      "gap": "No actual Android provider revocation, atomic grant lease, stable version or UI/device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "1b97987e0d8a85a3ef336dd1ee556f115789d7eb",
+      "host_run": 52536940073,
+      "host_evidence": "docs/quality/COMPARISON-FINAL-CANCEL-BUILD-52536940073.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52536940073.json"
     }
   ],
   "rows": [
@@ -4871,7 +4886,8 @@
         "document_text_diff_exact",
         "document_text_alignment_exact",
         "document_declared_segment_exact",
-        "document_byte_positions_exact"
+        "document_byte_positions_exact",
+        "document_final_hash_cancel_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4942,6 +4958,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic sequential observations only; no real Android provider, stable version, UI/device or release qualification."
+        },
+        {
+          "group": "document_final_hash_cancel_exact",
+          "methods": [
+            "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android provider revocation, atomic grant lease, stable version or UI/device qualification."
         }
       ]
     },
@@ -14013,7 +14040,8 @@
         "document_normalized_text_exact",
         "document_declared_segment_exact",
         "document_utf16_comparison_exact",
-        "document_byte_positions_exact"
+        "document_byte_positions_exact",
+        "document_final_hash_cancel_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -14106,6 +14134,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic sequential observations only; no real Android provider, stable version, UI/device or release qualification."
+        },
+        {
+          "group": "document_final_hash_cancel_exact",
+          "methods": [
+            "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Android provider revocation, atomic grant lease, stable version or UI/device qualification."
         }
       ]
     },
@@ -20034,6 +20073,25 @@
       ],
       "note": "801/801 exact binary positions build; no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52533042250.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "1b97987e0d8a85a3ef336dd1ee556f115789d7eb",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_final_hash_cancel_exact"
+      ],
+      "note": "801/801 same-method exact final SHA-256 cancellation build; no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52536940073.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

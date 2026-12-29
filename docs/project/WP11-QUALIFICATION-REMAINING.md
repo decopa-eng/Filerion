@@ -4,11 +4,13 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Current verified build (2026-12-29):** [final hash cancellation](../quality/COMPARISON-FINAL-CANCEL-BUILD-52536940073.json), source `1b97987e0d8a85a3ef336dd1ee556f115789d7eb`, 801/801 in 104 reports, signed 4927733-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52536940073.json). TST-038/338 exact expanded synthetic pair-access assertion only. WAV candidates require their own CI.
+
 - **Extended WAV candidate (2026-12-29):** exact 18-byte PCM and 40-byte extensible PCM header subset, distinct valid/container bits, exact subformat and bounded mask validation; expanded existing method, 802 expected. No audio read, actual decoder or playback evidence. Exact changed-source CI required; previous 801-test receipt remains authoritative until newer exact evidence is observed.
 
 - **New source candidate (2026-12-29):** canonical integer PCM WAV header read-only inspection (TST-057 adjacent, not playback or codec qualification). One targeted method, 802 expected; new ordinary CI required. The prior verified 801-test receipt remains authoritative until exact changed-source CI is observed.
 
-- **Current verified build (2026-12-29):** [binary positions](../quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json), source `f7d10f154788e55d55dd5c7dd93d00119b442f7a`, 801/801 in 104 reports, signed 4927629-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52533042250.json). TST-038/338 exact partial host only. Final hash cancellation refinement requires exact CI; actual provider/device and release remain open.
+- **Historical verified build (2026-12-29):** [binary positions](../quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json), source `f7d10f154788e55d55dd5c7dd93d00119b442f7a`, 801/801 in 104 reports, signed 4927629-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52533042250.json). TST-038/338 exact partial host only. Final hash cancellation refinement requires exact CI; actual provider/device and release remain open.
 
 - **Historical verified build (2026-12-29):** [UTF-16 comparison](../quality/COMPARISON-UTF16-BUILD-52531126377.json), source `3b3581a78a147f1f1acbc5ddfa314ad4cfd77605`, 800/800 in 104 reports, signed 4918677-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52531126377.json). Exact TST-338 partial host only. Binary position candidate requires exact CI; real provider/device and release remain open.
 
