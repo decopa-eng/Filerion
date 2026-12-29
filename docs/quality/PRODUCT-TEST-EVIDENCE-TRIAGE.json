@@ -3120,6 +3120,66 @@
       "host_run": 52502118504,
       "host_evidence": "docs/quality/LITERAL-MARKUP-SOURCE-BUILD-52502118504.json",
       "method_index": "docs/quality/JUNIT-METHODS-52502118504.json"
+    },
+    {
+      "key": "properties_unique_row_exact",
+      "name": "EntryPropertiesTest",
+      "blob_sha": "ca21ff90ec369bb2fd845b0b8e6a98638790b9ac",
+      "methods": [
+        "unobservedOrEqualButForeignSnapshotRejected"
+      ],
+      "covered": "Exact observed row; duplicate/alias or oversized snapshots rejected, individually observed row within partial bound accepted.",
+      "gap": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EntryPropertiesTest.kt",
+      "app_source": "8d87b08d7cefb499faaa4bd782a1690fc5a514f0",
+      "host_run": 52503596101,
+      "host_evidence": "docs/quality/SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52503596101.json"
+    },
+    {
+      "key": "external_view_unique_row_exact",
+      "name": "ExternalViewPolicyTest",
+      "blob_sha": "ad74c7dc1d0dd299e03744b4fea3a1dad1d7b3c2",
+      "methods": [
+        "partialSnapshotAllowsOnlyActualObservedEntry"
+      ],
+      "covered": "Exact observed row; duplicate/alias or oversized snapshots rejected, individually observed row within partial bound accepted.",
+      "gap": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExternalViewPolicyTest.kt",
+      "app_source": "8d87b08d7cefb499faaa4bd782a1690fc5a514f0",
+      "host_run": 52503596101,
+      "host_evidence": "docs/quality/SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52503596101.json"
+    },
+    {
+      "key": "image_unique_row_exact",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "8798704d802f1bc74e554ad00e8e83b4359de96d",
+      "methods": [
+        "observedObjectAndDeclaredSizeRequiredWhenKnown"
+      ],
+      "covered": "Exact observed row; duplicate/alias or oversized snapshots rejected, individually observed row within partial bound accepted.",
+      "gap": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+      "app_source": "8d87b08d7cefb499faaa4bd782a1690fc5a514f0",
+      "host_run": 52503596101,
+      "host_evidence": "docs/quality/SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52503596101.json"
+    },
+    {
+      "key": "zip_unique_row_exact",
+      "name": "ZipPreviewWorkspaceTest",
+      "blob_sha": "f461c063918049928dc63b8d2f9c9a053832dc7a",
+      "methods": [
+        "policyRequiresExactObservedZipAndBoundedSize"
+      ],
+      "covered": "Exact observed row; duplicate/alias or oversized snapshots rejected, individually observed row within partial bound accepted.",
+      "gap": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ZipPreviewWorkspaceTest.kt",
+      "app_source": "8d87b08d7cefb499faaa4bd782a1690fc5a514f0",
+      "host_run": 52503596101,
+      "host_evidence": "docs/quality/SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52503596101.json"
     }
   ],
   "rows": [
@@ -3852,7 +3912,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "zip_metadata_exact",
-        "zip_local_envelope_exact"
+        "zip_local_envelope_exact",
+        "zip_unique_row_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -3884,6 +3945,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/device, payload CRC, full format support, extraction and signing-block verification not_run."
+        },
+        {
+          "group": "zip_unique_row_exact",
+          "methods": [
+            "policyRequiresExactObservedZipAndBoundedSize"
+          ],
+          "registry_steps": [
+            "Bounded isolated archive list/extract; reject unsafe names, links, collisions."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
         }
       ]
     },
@@ -3900,7 +3972,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "zip_metadata_exact",
-        "zip_local_envelope_exact"
+        "zip_local_envelope_exact",
+        "zip_unique_row_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -3927,6 +4000,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/device, payload CRC, full format support, extraction and signing-block verification not_run."
+        },
+        {
+          "group": "zip_unique_row_exact",
+          "methods": [
+            "policyRequiresExactObservedZipAndBoundedSize"
+          ],
+          "registry_steps": [
+            "Per-format/codec/encryption/seek capability; failed staging preserves archive/target."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
         }
       ]
     },
@@ -5270,7 +5354,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "external_view_exact"
+        "external_view_exact",
+        "external_view_unique_row_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -5289,6 +5374,17 @@
             "Unsupported decode/seek offers scoped external viewer; no hidden fallback."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "external_view_unique_row_exact",
+          "methods": [
+            "partialSnapshotAllowsOnlyActualObservedEntry"
+          ],
+          "registry_steps": [
+            "Unsupported decode/seek offers scoped external viewer; no hidden fallback."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
         }
       ]
     },
@@ -14853,7 +14949,9 @@
       "host_evidence_groups": [
         "scoped_metadata_exact",
         "read_scope_exact",
-        "external_view_exact"
+        "external_view_exact",
+        "properties_unique_row_exact",
+        "external_view_unique_row_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -14897,6 +14995,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "MIME/object admission only, not Intent grant or external retention."
+        },
+        {
+          "group": "properties_unique_row_exact",
+          "methods": [
+            "unobservedOrEqualButForeignSnapshotRejected"
+          ],
+          "registry_steps": [
+            "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
+        },
+        {
+          "group": "external_view_unique_row_exact",
+          "methods": [
+            "partialSnapshotAllowsOnlyActualObservedEntry"
+          ],
+          "registry_steps": [
+            "Preview; revoke; switch profiles; attempt handoff and inspect app-owned cache/grants."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
         }
       ]
     },
@@ -15002,7 +15122,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "external_view_exact"
+        "external_view_exact",
+        "external_view_unique_row_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -15017,6 +15138,17 @@
             "Request handoff; revoke or change source; inspect outgoing intent and URI grant."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "external_view_unique_row_exact",
+          "methods": [
+            "partialSnapshotAllowsOnlyActualObservedEntry"
+          ],
+          "registry_steps": [
+            "Request handoff; revoke or change source; inspect outgoing intent and URI grant."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
         }
       ]
     },
@@ -19184,6 +19316,28 @@
       ],
       "note": "787/787 exact literal markup source build; TST-381 partial host link, TST-056/373 remain unmatched for passive rendering, no promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52502118504.json",
+      "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "8d87b08d7cefb499faaa4bd782a1690fc5a514f0",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "properties_unique_row_exact",
+        "external_view_unique_row_exact",
+        "image_unique_row_exact",
+        "zip_unique_row_exact"
+      ],
+      "note": "787/787 exact row-admission build, four existing methods extended; no classification/product status changes.",
+      "method_index": "docs/quality/JUNIT-METHODS-52503596101.json",
       "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }
