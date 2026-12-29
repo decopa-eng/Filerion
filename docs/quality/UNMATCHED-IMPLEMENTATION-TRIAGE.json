@@ -78,7 +78,7 @@
     },
     {
       "key": "privacy_security_and_settings",
-      "next_action": "TST-171 now has partial evidence for explicit cloud/D2D manifest exclusions; TST-341 has partial evidence for custom vault restore fail-closed behavior. Actual OS restore, restart/session state, permitted settings schema and Android 16 QPR2 cross-platform transfer remain unqualified. TST-039 remains unmatched due absent direct log/privacy evidence.",
+      "next_action": "TST-171 and TST-341 have partial host evidence for backup exclusions and custom vault restore failure handling. TST-039 remains unmatched: sampled high-risk app sources showed no explicit log calls, but full repository-wide logging/privacy proof and owner disposition are still required.",
       "ids": [
         "TST-036",
         "TST-039",
@@ -202,13 +202,11 @@
   "baseline_crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
   "next_slice": {
     "ids": [
-      "TST-039",
-      "TST-171",
-      "TST-341"
+      "TST-039"
     ],
-    "scope": "Exact source and both packaged manifest checks observed passed; no direct method mapping",
-    "evidence": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
-    "remaining": "Actual OS restore, logs, permitted settings validation and OEM behavior remain unqualified."
+    "scope": "Direct evidence for exclusion of secrets, vault derivatives and live operation journals from ordinary logs/backups; current sampled app-source review found no explicit logging sink, but repository code-search index is incomplete and absence in sampled files is not a product proof.",
+    "evidence": "docs/quality/TST-039-LOG-PRIVACY-SOURCE-AUDIT-2026-12-29.md",
+    "remaining": "Complete a repository-wide source/build/manifest review and identify all actual diagnostic/exception paths; if no sinks exist, keep requirement blocked or record owner-approved not-applicable. If any sink exists, test redaction and ensure secrets/URIs/paths/document text/recovery material never reach logs. No product PASS without evidence."
   },
   "additional_slice": {
     "ids": [

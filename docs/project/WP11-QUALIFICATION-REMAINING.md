@@ -6,6 +6,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **TST-039 focused source audit (2026-12-29):** No explicit logging sink found in 16 reviewed sensitive entry points and app module configuration. GitHub code-search results are incomplete; this is not repository-wide proof or a redaction test. TST-039 remains unmatched/not_run pending full dependency/source inventory or owner-approved not-applicable decision. [Audit](../quality/TST-039-LOG-PRIVACY-SOURCE-AUDIT-2026-12-29.md).
+
 - **TST-171 partial host evidence:** exact backup exclusions plus standard/Connect manifest checks in [receipt](../quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json). Covers configured cloud/D2D exclusions only; OEM restore and Android 16 QPR2 cross-platform transfer are not qualified.
 - **TST-341 partial host evidence:** custom vault restore rejection and failed/interrupted publication tests in [803-test build](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json). This is not Android OS restore or post-restore session-state evidence.
 - **TST-039 remains unmatched:** no direct test of secret/derivative/live-journal exclusion from ordinary logs.
