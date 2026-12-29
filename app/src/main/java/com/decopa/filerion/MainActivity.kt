@@ -604,9 +604,9 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
-            if (PlainTextPreview.htmlSourceEligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
-                text = getString(R.string.html_source_preview_title)
-                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.HTML_SOURCE) } }
+            if (PlainTextPreview.literalSourceEligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.literal_source_preview_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.LITERAL_SOURCE) } }
             })
             if (JsonPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.json_preview_title)
@@ -1821,7 +1821,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, HTML_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET }
 
     private data class ImportedPartCheck(val manifestEntry: DirectoryEntry,
                                          val manifest: SplitMerge.Manifest, val index: Int)
@@ -1859,7 +1859,7 @@ class MainActivity : Activity() {
         val selected = tab.root
         val eligible = when (mode) {
             PreviewMode.TEXT -> PlainTextPreview.eligible(entry, snapshot)
-            PreviewMode.HTML_SOURCE -> PlainTextPreview.htmlSourceEligible(entry,snapshot)
+            PreviewMode.LITERAL_SOURCE -> PlainTextPreview.literalSourceEligible(entry,snapshot)
             PreviewMode.JSON -> JsonPreview.eligible(entry,snapshot)
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
@@ -1897,7 +1897,7 @@ class MainActivity : Activity() {
         message = null
         render()
         val unavailable = when (mode) {
-            PreviewMode.TEXT, PreviewMode.HTML_SOURCE -> R.string.preview_unavailable
+            PreviewMode.TEXT, PreviewMode.LITERAL_SOURCE -> R.string.preview_unavailable
             PreviewMode.JSON -> R.string.json_preview_unavailable
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
@@ -1924,8 +1924,8 @@ class MainActivity : Activity() {
                     when (mode) {
                         PreviewMode.TEXT -> PreviewContent.Text(SafTextReader(applicationContext)
                             .read(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                        PreviewMode.HTML_SOURCE -> PreviewContent.Text(SafTextReader(applicationContext)
-                            .readHtmlSource(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.LITERAL_SOURCE -> PreviewContent.Text(SafTextReader(applicationContext)
+                            .readLiteralSource(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.JSON -> PreviewContent.Json(SafJsonReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON ->
@@ -2020,7 +2020,7 @@ class MainActivity : Activity() {
                     // Record only successful local display previews, never operations,
                     // external handoff, drafts or checksum/split comparisons.
                     val recordRecent = when (mode) {
-                        PreviewMode.TEXT, PreviewMode.HTML_SOURCE, PreviewMode.JSON,
+                        PreviewMode.TEXT, PreviewMode.LITERAL_SOURCE, PreviewMode.JSON,
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
                         PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE,
                         PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE,
@@ -2031,7 +2031,7 @@ class MainActivity : Activity() {
                         recentPreviews.record(tabId,selectedTrail,entry,snapshot)
                     render()
                     when (preview) {
-                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId,mode == PreviewMode.HTML_SOURCE)
+                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId,mode == PreviewMode.LITERAL_SOURCE)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
                         is PreviewContent.Csv -> showCsvPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Json -> showJsonPreview(preview.value,snapshot,tabId)
@@ -2299,7 +2299,7 @@ class MainActivity : Activity() {
     }
 
     private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long,
-                            htmlSource: Boolean) {
+                            literalSource: Boolean) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
@@ -2309,7 +2309,7 @@ class MainActivity : Activity() {
         }
         val notice = getString(if (preview.truncated) R.string.preview_truncated else R.string.preview_notice)
         content.addView(TextView(this).apply { text = notice })
-        if (htmlSource) content.addView(TextView(this).apply { setText(R.string.html_source_preview_notice) })
+        if (literalSource) content.addView(TextView(this).apply { setText(R.string.literal_source_preview_notice) })
         val sourceDigest = preview.sourceSha256
         content.addView(TextView(this).apply {
             text = if (!preview.truncated && sourceDigest != null)
@@ -2336,7 +2336,7 @@ class MainActivity : Activity() {
             autoLinkMask = 0
             linksClickable = false
             isSaveEnabled = false
-            if (htmlSource) typeface = android.graphics.Typeface.MONOSPACE
+            if (literalSource) typeface = android.graphics.Typeface.MONOSPACE
             text = preview.text.ifEmpty { getString(R.string.preview_empty) }
         }
         val find = Button(this).apply { setText(R.string.preview_find) }
@@ -2345,7 +2345,7 @@ class MainActivity : Activity() {
         content.addView(status)
         content.addView(shown)
         val dialog = AlertDialog.Builder(this)
-            .setTitle(if (htmlSource) R.string.html_source_preview_title else R.string.preview_text)
+            .setTitle(if (literalSource) R.string.literal_source_preview_title else R.string.preview_text)
             .setView(ScrollView(this).apply { addView(content) })
             .apply {
                 if (!preview.truncated && sourceDigest != null)

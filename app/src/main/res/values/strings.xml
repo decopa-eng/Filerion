@@ -514,6 +514,8 @@
     <string name="structured_preview_digest">SHA-256 of observed original bytes (not formatted text): %1$s. This digest does not prove a stable file version or source authenticity.</string>
     <string name="preview_digest_unavailable">Partial preview: no whole-file SHA-256 digest is displayed.</string>
     <string name="html_source_preview_title">HTML source preview</string>
+    <string name="literal_source_preview_title">Source text preview</string>
+    <string name="literal_source_preview_notice">Literal source text only. No rendering, script execution, link launch, XML entity resolution or remote resource loading. Unsafe formatting characters may be replaced.</string>
     <string name="html_source_preview_notice">Literal HTML source only. No page rendering, scripts, link launch or remote resource loading. Unsafe formatting characters may be replaced.</string>
     <string name="preview_digest_compare_notice">Compare against the bytes observed in the preview. No file reread; current content is not revalidated.</string>
     <string name="office_package_title">Office package inspection</string>

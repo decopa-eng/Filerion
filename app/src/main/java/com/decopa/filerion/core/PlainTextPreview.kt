@@ -26,6 +26,22 @@ object PlainTextPreview {
                 entry.displayName.endsWith(".htm",ignoreCase=true)) &&
             FileChecksum.eligible(entry,listing)
 
+    /** Literal source preview, never an XML/SVG/Markdown renderer. Require an
+     * observed compatible name and declared MIME, then reuse the same strict
+     * bounded UTF-8 reader and digest path as HTML. */
+    internal fun literalSourceEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean {
+        if (htmlSourceEligible(entry,listing)) return true
+        val name = entry.displayName
+        val matches = when (entry.mimeType) {
+            "text/markdown" -> name.endsWith(".md",ignoreCase=true) ||
+                name.endsWith(".markdown",ignoreCase=true)
+            "application/xml", "text/xml" -> name.endsWith(".xml",ignoreCase=true)
+            "image/svg+xml" -> name.endsWith(".svg",ignoreCase=true)
+            else -> false
+        }
+        return matches && FileChecksum.eligible(entry,listing)
+    }
+
     fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): TextPreview =
         readObserved(open, null, cancelled)
 

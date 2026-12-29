@@ -76,6 +76,29 @@ class PlainTextPreviewTest {
         assertFalse(observed.truncated)
         assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),ByteArray(64)) { false }.sha256,observed.sourceSha256)
     }
+    @Test fun literalMarkupSourcesNeverRequireRenderingAndUseExactObservedRows() {
+        val fixtures = listOf(
+            Triple("page.html","text/html","<script>alert(1)</script>"),
+            Triple("readme.MD","text/markdown","![image](https://example.invalid/a)"),
+            Triple("document.xml","application/xml","<!DOCTYPE x SYSTEM \"https://example.invalid/dtd\"><x/>"),
+            Triple("diagram.SVG","image/svg+xml","<svg><script>alert(1)</script><image href=\"https://example.invalid/a\"/></svg>")
+        )
+        for ((name,mime,source) in fixtures) {
+            val row = DirectoryEntry("id",name,mime,source.toByteArray().size.toLong(),null)
+            val listing = DirectoryResult.Entries(listOf(row),true)
+            assertTrue(PlainTextPreview.literalSourceEligible(row,listing))
+            assertFalse(PlainTextPreview.literalSourceEligible(row.copy(),listing))
+            assertFalse(PlainTextPreview.literalSourceEligible(row,listing.copy(entries=listOf(row,row.copy()))))
+            for (bad in listOf(row.copy(displayName="wrong.bin"),row.copy(mimeType="application/octet-stream"))) {
+                assertFalse(PlainTextPreview.literalSourceEligible(bad,listing.copy(entries=listOf(bad))))
+            }
+            val bytes = source.toByteArray(Charsets.UTF_8)
+            val preview = PlainTextPreview.readWithDigest({ ByteArrayInputStream(bytes) },bytes.size.toLong())
+            assertEquals(source,preview.text)
+            assertFalse(preview.truncated)
+            assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),ByteArray(64)) { false }.sha256,preview.sourceSha256)
+        }
+    }
     @Test fun byteLimitConsumesAtMostOneExtraByteAndCloses() {
         var consumed = 0
         var closed = false
