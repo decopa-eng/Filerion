@@ -3394,6 +3394,21 @@
       "host_run": 52531126377,
       "host_evidence": "docs/quality/COMPARISON-UTF16-BUILD-52531126377.json",
       "method_index": "docs/quality/JUNIT-METHODS-52531126377.json"
+    },
+    {
+      "key": "document_byte_positions_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "e9e43091f02a7787e96f162657d086c37dc8cda7",
+      "methods": [
+        "bytePositionsCompareCompleteBoundedObservationsWithoutRetainingValues"
+      ],
+      "covered": "Exact bounded absolute-position differences, unmatched tails, length/cap boundaries, final access denial, cancellation and truncated segment rejection.",
+      "gap": "Synthetic sequential observations only; no real Android provider, stable version, UI/device or release qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "f7d10f154788e55d55dd5c7dd93d00119b442f7a",
+      "host_run": 52533042250,
+      "host_evidence": "docs/quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52533042250.json"
     }
   ],
   "rows": [
@@ -4855,7 +4870,8 @@
         "document_comparison_pair_access_exact",
         "document_text_diff_exact",
         "document_text_alignment_exact",
-        "document_declared_segment_exact"
+        "document_declared_segment_exact",
+        "document_byte_positions_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4915,6 +4931,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification."
+        },
+        {
+          "group": "document_byte_positions_exact",
+          "methods": [
+            "bytePositionsCompareCompleteBoundedObservationsWithoutRetainingValues"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic sequential observations only; no real Android provider, stable version, UI/device or release qualification."
         }
       ]
     },
@@ -13985,7 +14012,8 @@
         "document_text_alignment_exact",
         "document_normalized_text_exact",
         "document_declared_segment_exact",
-        "document_utf16_comparison_exact"
+        "document_utf16_comparison_exact",
+        "document_byte_positions_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -14067,6 +14095,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic strict decoder and comparison only; no actual Android UI/provider, stable version, or device qualification."
+        },
+        {
+          "group": "document_byte_positions_exact",
+          "methods": [
+            "bytePositionsCompareCompleteBoundedObservationsWithoutRetainingValues"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic sequential observations only; no real Android provider, stable version, UI/device or release qualification."
         }
       ]
     },
@@ -19976,6 +20015,25 @@
       ],
       "note": "800/800 exact UTF-16 comparison build; no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52531126377.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f7d10f154788e55d55dd5c7dd93d00119b442f7a",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_byte_positions_exact"
+      ],
+      "note": "801/801 exact binary positions build; no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52533042250.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

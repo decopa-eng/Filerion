@@ -378,3 +378,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [799/799 normalized comparison and declared segment](COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json) and [method index](JUNIT-METHODS-52524757577.json) verified. TST-038/338 exact partial host; 225 direct, 137 unmatched, 455 product statuses not_run. BOM-marked UTF-16 comparison candidate requires exact CI.
 
 2026-12-29: [800/800 UTF-16 comparison](COMPARISON-UTF16-BUILD-52531126377.json) and [method index](JUNIT-METHODS-52531126377.json) verified. TST-338 exact partial host only, counts unchanged. Binary position candidate requires exact CI.
+
+2026-12-29: [801/801 binary position comparison](COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json) and [method index](JUNIT-METHODS-52533042250.json) verified. TST-038/338 exact partial host only; classifications and all product statuses unchanged. Final hash cancellation candidate requires exact CI.

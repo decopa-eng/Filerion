@@ -256,6 +256,7 @@ internal object DocumentComparison {
             checkAccess()
             val b = StagedCopy.hashBounded(second,MAX_BYTES,buffer,cancelled)
             checkAccess()
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             return Result(a.bytes,b.bytes,a == b)
         } finally { buffer.fill(0) }
     }

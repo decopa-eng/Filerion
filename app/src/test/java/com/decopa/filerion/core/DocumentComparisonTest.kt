@@ -341,5 +341,18 @@ class DocumentComparisonTest {
             { ByteArrayInputStream(byteArrayOf(1)) },{ false }) { checks++ }
         assertTrue(result.matched)
         assertEquals(3,checks)
+        // The final authorization callback can itself observe cancellation.
+        // No hash result may escape after that last checkpoint.
+        var stopped = false
+        var finalChecks = 0
+        try {
+            DocumentComparison.compareScoped(
+                { ByteArrayInputStream(byteArrayOf(1)) },
+                { ByteArrayInputStream(byteArrayOf(1)) },{ stopped }) {
+                if (++finalChecks == 3) stopped = true
+            }
+            fail("Cancelled final hash comparison returned")
+        } catch (_: IOException) { }
+        assertEquals(3,finalChecks)
     }
 }

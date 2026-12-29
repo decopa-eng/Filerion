@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [UTF-16 comparison](../quality/COMPARISON-UTF16-BUILD-52531126377.json), source `3b3581a78a147f1f1acbc5ddfa314ad4cfd77605`, 800/800 in 104 reports, signed 4918677-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52531126377.json). Exact TST-338 partial host only. Binary position candidate requires exact CI; real provider/device and release remain open.
+- **Current verified build (2026-12-29):** [binary positions](../quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json), source `f7d10f154788e55d55dd5c7dd93d00119b442f7a`, 801/801 in 104 reports, signed 4927629-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52533042250.json). TST-038/338 exact partial host only. Final hash cancellation refinement requires exact CI; actual provider/device and release remain open.
+
+- **Historical verified build (2026-12-29):** [UTF-16 comparison](../quality/COMPARISON-UTF16-BUILD-52531126377.json), source `3b3581a78a147f1f1acbc5ddfa314ad4cfd77605`, 800/800 in 104 reports, signed 4918677-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52531126377.json). Exact TST-338 partial host only. Binary position candidate requires exact CI; real provider/device and release remain open.
 
 - **Historical verified build (2026-12-29):** [normalized comparison and declared segment](../quality/COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json), source `b4c19f64654db9cca67826afa73322e262a38cb1`, 799/799 in 104 reports, signed 4914549-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52524757577.json). Exact TST-038/338 partial host only, counts unchanged; BOM-marked UTF-16 candidate requires exact CI. No actual provider/UI/device or stable version qualification.
 
