@@ -17,7 +17,7 @@ internal data class ZipMember(val name: String, val directory: Boolean, val byte
                               val compressedBytes: Long, val crc32: Long, val method: Int)
 
 /** Restricted classic ZIP index for an owner-controlled private, immutable stage.
- * Preflight bounds central metadata before opening the platform ZipFile parser.
+ * Preflight bounds central and local metadata before opening the platform ZipFile parser.
  * Never opens member streams, extracts, creates paths or authorizes publication.
  */
 internal object ZipMetadataIndex {
@@ -25,6 +25,7 @@ internal object ZipMetadataIndex {
     const val MAX_CENTRAL = 1024L * 1024
     const val MAX_ENTRIES = 512
     private const val MAX_NAME = 4096
+    private const val MAX_LOCAL_METADATA = 1024L * 1024
     private const val MAX_DEPTH = 32
 
     private fun reject(reason: String): Nothing = throw IOException(reason)
@@ -66,6 +67,54 @@ internal object ZipMetadataIndex {
             if (tag == 0x0001 || tag == 0x7075 || tag == 0x9901 || tag == 0x0017) reject("Unsupported ZIP extra")
             pos += length
         }
+    }
+
+    private data class Extent(val start: Long, val end: Long, val metadataBytes: Long)
+
+    /** Cross-check the local envelope without reading or inflating its payload.
+     * Gaps are permitted (e.g. an APK signing block), overlaps are not. */
+    private fun localExtent(file: FileChannel, start: Long, centralStart: Long,
+                            central: ByteArray, name: ByteArray, budget: Long,
+                            cancelled: () -> Boolean): Extent {
+        if (budget < 30L || centralStart-start < 30L) reject("ZIP local header bound")
+        val local = file.readAt(start,30,cancelled)
+        val flags = central.u16(8)
+        if (local.u32(0) != 0x04034b50L || local.u16(6) != flags ||
+            local.u16(8) != central.u16(10)) reject("ZIP local header mismatch")
+        val nameLength = local.u16(26)
+        val extraLength = local.u16(28)
+        val headerBytes = 30L+nameLength+extraLength
+        if (nameLength != name.size || headerBytes > centralStart-start || headerBytes > budget)
+            reject("ZIP local metadata bound")
+        if (!file.readAt(start+30,nameLength,cancelled).contentEquals(name))
+            reject("ZIP local name mismatch")
+        extras(file.readAt(start+30+nameLength,extraLength,cancelled))
+        val crc = central.u32(16)
+        val compressed = central.u32(20)
+        val expanded = central.u32(24)
+        val descriptor = flags and 8 != 0
+        fun agrees(value: Long, expected: Long): Boolean =
+            value == expected || (descriptor && value == 0L)
+        if (!agrees(local.u32(14),crc) || !agrees(local.u32(18),compressed) ||
+            !agrees(local.u32(22),expanded)) reject("ZIP local size or CRC mismatch")
+        val payloadStart = start+headerBytes
+        if (compressed > centralStart-payloadStart) reject("ZIP local payload extent")
+        val payloadEnd = payloadStart+compressed
+        if (!descriptor) return Extent(start,payloadEnd,headerBytes)
+        // Classic data descriptors can have an optional four-byte signature.
+        // Reject inconsistent or ambiguous interpretations without reading data.
+        val remaining = minOf(centralStart-payloadEnd,budget-headerBytes,16L).toInt()
+        if (remaining < 12) reject("ZIP descriptor bound")
+        val data = file.readAt(payloadEnd,remaining,cancelled)
+        fun matches(at: Int): Boolean = data.size-at >= 12 &&
+            data.u32(at) == crc && data.u32(at+4) == compressed && data.u32(at+8) == expanded
+        val plain = matches(0)
+        val signed = data.size >= 16 && data.u32(0) == 0x08074b50L && matches(4)
+        if (plain == signed) reject("ZIP descriptor mismatch or ambiguity")
+        val length = if (signed) 16L else 12L
+        // Charge all observed descriptor bytes, even when an unsigned descriptor
+        // permits a bounded lookahead into the next metadata region.
+        return Extent(start,payloadEnd+length,headerBytes+remaining)
     }
 
     private class PathNode(val spelling: String, val directory: Boolean, var explicit: Boolean) {
@@ -124,6 +173,8 @@ internal object ZipMetadataIndex {
             val members = ArrayList<ZipMember>(count)
             val paths = PathNode("", true, false)
             val localOffsets = HashSet<Long>()
+            val extents = ArrayList<Extent>(count)
+            var localMetadata = 0L
             var cursor = offset
             repeat(count) {
                 check(cancelled)
@@ -147,7 +198,8 @@ internal object ZipMetadataIndex {
                 val extraLength = head.u16(30)
                 val record = 46L+nameLength+extraLength+head.u16(32)
                 if (nameLength !in 1..MAX_NAME || record > end-cursor) reject("ZIP record bound")
-                val name = decode(file.readAt(cursor+46, nameLength, cancelled), flags and 0x0800 != 0)
+                val rawName = file.readAt(cursor+46,nameLength,cancelled)
+                val name = decode(rawName,flags and 0x0800 != 0)
                 extras(file.readAt(cursor+46+nameLength, extraLength, cancelled))
                 val directory = name.endsWith('/')
                 // Reject known Unix special entries and DOS volume labels. Metadata may still lie.
@@ -158,8 +210,18 @@ internal object ZipMetadataIndex {
                 if (attrs and 8L != 0L || (attrs and 16L != 0L && !directory) ||
                     (directory && expanded != 0L)) reject("Invalid ZIP directory attributes")
                 admitName(name, paths)
+                val extent = localExtent(file,local,offset,head,rawName,
+                    MAX_LOCAL_METADATA-localMetadata,cancelled)
+                localMetadata += extent.metadataBytes
+                extents.add(extent)
                 members.add(ZipMember(name, directory, expanded, compressed, head.u32(16), method))
                 cursor += record
+            }
+            var previousEnd = 0L
+            for (extent in extents.sortedBy { it.start }) {
+                check(cancelled)
+                if (extent.start < previousEnd) reject("Overlapping ZIP local extents")
+                previousEnd = extent.end
             }
             if (cursor != end || file.size() != size) reject("ZIP central extent changed")
             check(cancelled)

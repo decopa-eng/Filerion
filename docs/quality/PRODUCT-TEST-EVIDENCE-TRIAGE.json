@@ -18122,6 +18122,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52420352623.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "7ea927a9f2ab84d18a3fd1c1cc3e357a39cf3b5e",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "779/779 exact displayed ZIP name-filter assertion recorded in receipt. No new product group inferred. Local ZIP envelope hardening integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52421800610.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
     }
   ]
 }

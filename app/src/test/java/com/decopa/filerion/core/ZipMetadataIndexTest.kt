@@ -91,6 +91,54 @@ class ZipMetadataIndexTest {
         reject { index(bytes.copyOf().also { it[central(it)+41] = 0xa0.toByte() }) }
         reject { index(bytes.copyOf().also { it[central(it)+46] = 0xff.toByte() }) }
     }
+    @Test fun localHeaderAndDescriptorMustAgreeWithCentralMetadata() {
+        val bytes = archive(listOf("file"))
+        val c = central(bytes)
+        assertEquals("file",index(bytes).single().name)
+        // Local signature, flags, method, name, size, descriptor CRC and size.
+        for (at in listOf(0,6,8,30,18,c-12,c-8)) {
+            reject { index(bytes.copyOf().also { it[at] = (it[at].toInt() xor 1).toByte() }) }
+        }
+        fun put32(b: ByteArray, at: Int, value: Int) {
+            for (n in 0..3) b[at+n] = (value ushr (8*n)).toByte()
+        }
+        // Remove the optional signature from this single-entry descriptor,
+        // retaining the central directory and correcting its EOCD offset.
+        val unsigned = bytes.copyOfRange(0,c-16)+bytes.copyOfRange(c-12,bytes.size)
+        put32(unsigned,unsigned.size-6,c-4)
+        assertEquals("file",index(unsigned).single().name)
+
+        val output = ByteArrayOutputStream()
+        ZipOutputStream(output).use { zip ->
+            for (name in listOf("a","b")) {
+                val payload = byteArrayOf(1,2,3)
+                val crc = java.util.zip.CRC32().apply { update(payload) }
+                zip.putNextEntry(ZipEntry(name).apply {
+                    method = ZipEntry.STORED
+                    size = payload.size.toLong()
+                    compressedSize = size
+                    this.crc = crc.value
+                })
+                zip.write(payload)
+                zip.closeEntry()
+            }
+        }
+        val stored = output.toByteArray()
+        assertEquals(2,index(stored).size)
+        reject { index(stored.copyOf().also { it[14] = (it[14].toInt() xor 1).toByte() }) }
+        // A self-consistent declared first stored extent now reaches inside
+        // the second local header. Neither payload CRC is computed here.
+        val overlap = stored.copyOf()
+        val cd = central(overlap)
+        for (at in listOf(18,22,cd+20,cd+24)) put32(overlap,at,4)
+        reject { index(overlap) }
+        // A permitted gap before the central directory models opaque signing
+        // block/alignment bytes; it is not interpreted or authenticated.
+        val gap = stored.copyOfRange(0,cd)+ByteArray(32)+stored.copyOfRange(cd,stored.size)
+        put32(gap,gap.size-6,cd+32)
+        assertEquals(2,index(gap).size)
+    }
+
     @Test fun cancellationAndNonregularStageRejected() {
         val p = path(archive(listOf("file")))
         reject { ZipMetadataIndex.readPrivate(p) { true } }

@@ -308,3 +308,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [778/778 Office metadata](OFFICE-PACKAGE-PREVIEW-BUILD-52419027929.json) and [method index](JUNIT-METHODS-52419027929.json) verified; 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Archive digest changed-source CI required.
 
 2026-12-29: [778/778 archive digest](ARCHIVE-PREVIEW-DIGEST-BUILD-52420352623.json) and [method index](JUNIT-METHODS-52420352623.json) verified; 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. ZIP filter changed-source CI required.
+
+2026-12-29: [779/779 ZIP member filter](ZIP-MEMBER-FILTER-BUILD-52421800610.json) and [method index](JUNIT-METHODS-52421800610.json) verified; 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Local envelope hardening changed-source CI required.
