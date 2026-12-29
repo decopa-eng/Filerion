@@ -342,3 +342,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [783/783 comparison picker](COMPARISON-PICKER-BUILD-52493864100.json) and [method index](JUNIT-METHODS-52493864100.json) verified. Existing allocator host method reused; actual Activity callback/recreation remains unqualified. Shared folder/export and result-shape descendant CI in progress; intermediate cancelled, no retry. All classifications and 455 product statuses unchanged.
 
 2026-12-29: [783/783 single-picker result shape](SINGLE-PICKER-SHAPE-BUILD-52494859478.json) and [method index](JUNIT-METHODS-52494859478.json) verified. Existing method extended; TST-005/197 narrow partial host evidence only. All classifications and 455 statuses unchanged. Workspace view changed-source CI required.
+
+2026-12-29: [783/783 live workspace clear](LIVE-WORKSPACE-CLEAR-BUILD-52495511752.json) and [method index](JUNIT-METHODS-52495511752.json) verified. Existing method set, compiled UI wiring only; TST-291 full saved workspace scenario remains unmatched/not_run. No classification or product status change. 784-method preset descendant CI in progress.
