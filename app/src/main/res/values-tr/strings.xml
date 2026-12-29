@@ -591,4 +591,12 @@
     <string name="wave_header_mask">Bildirilen hoparlör maskesi: %1$s</string>
     <string name="wave_header_declared">Bildirilen ses: %1$d bayt · Çerçeve: %2$d · RIFF kapsayıcı: %3$d bayt</string>
     <string name="wave_header_duration">Bildirilen süre (aşağı yuvarlanmış): %1$d ms</string>
+    <string name="flac_header_title">FLAC STREAMINFO</string>
+    <string name="flac_header_unavailable">Desteklenmeyen, tutarsız veya eksik yerel FLAC başlığı.</string>
+    <string name="flac_header_notice">Salt okunur yerel FLAC STREAMINFO bildirimi. Ses çerçeveleri, sonraki üst veriler, sağlama toplamı, oynatma ve kodek desteği doğrulanmadı.</string>
+    <string name="flac_header_format">Kanal: %1$d · Örnekleme hızı: %2$d Hz · Bit derinliği: %3$d</string>
+    <string name="flac_header_samples">Kanal başına bildirilen örnek: %1$s</string>
+    <string name="flac_header_duration">Bildirilen süre (ms, aşağı yuvarlanmış): %1$s</string>
+    <string name="flac_header_block">Bildirilen blok sınırları (örnek): %1$d–%2$d</string>
+    <string name="flac_header_frame">Bildirilen çerçeve sınırları (bayt): %1$s–%2$s</string>
 </resources>

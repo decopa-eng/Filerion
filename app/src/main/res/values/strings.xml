@@ -591,4 +591,12 @@
     <string name="wave_header_mask">Declared speaker mask: %1$s</string>
     <string name="wave_header_declared">Declared audio: %1$d bytes · Frames: %2$d · RIFF container: %3$d bytes</string>
     <string name="wave_header_duration">Declared duration (rounded down): %1$d ms</string>
+    <string name="flac_header_title">FLAC STREAMINFO</string>
+    <string name="flac_header_unavailable">Unsupported, inconsistent or incomplete native FLAC header.</string>
+    <string name="flac_header_notice">Read-only native FLAC STREAMINFO declaration. Audio frames, subsequent metadata, checksum, playback and codec support are not verified.</string>
+    <string name="flac_header_format">Channels: %1$d · Sample rate: %2$d Hz · Bit depth: %3$d</string>
+    <string name="flac_header_samples">Declared samples per channel: %1$s</string>
+    <string name="flac_header_duration">Declared duration (ms, rounded down): %1$s</string>
+    <string name="flac_header_block">Declared block bounds (samples): %1$d–%2$d</string>
+    <string name="flac_header_frame">Declared frame bounds (bytes): %1$s–%2$s</string>
 </resources>

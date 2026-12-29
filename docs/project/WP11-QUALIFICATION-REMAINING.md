@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [final hash cancellation](../quality/COMPARISON-FINAL-CANCEL-BUILD-52536940073.json), source `1b97987e0d8a85a3ef336dd1ee556f115789d7eb`, 801/801 in 104 reports, signed 4927733-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52536940073.json). TST-038/338 exact expanded synthetic pair-access assertion only. WAV candidates require their own CI.
+- **Current verified build (2026-12-29):** [canonical/extended WAV](../quality/WAVE-EXTENSIBLE-BUILD-52538254283.json), source `65900d9925b549c3712b48584bedc871ac441612`, 802/802 in 105 reports, signed 4945249-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52538254283.json). TST-057 adjacent prefix evidence only, no playback or codec qualification. Native FLAC STREAMINFO candidate requires exact CI (803 expected).
+
+- **Historical verified build (2026-12-29):** [final hash cancellation](../quality/COMPARISON-FINAL-CANCEL-BUILD-52536940073.json), source `1b97987e0d8a85a3ef336dd1ee556f115789d7eb`, 801/801 in 104 reports, signed 4927733-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52536940073.json). TST-038/338 exact expanded synthetic pair-access assertion only. WAV candidates require their own CI.
 
 - **Extended WAV candidate (2026-12-29):** exact 18-byte PCM and 40-byte extensible PCM header subset, distinct valid/container bits, exact subformat and bounded mask validation; expanded existing method, 802 expected. No audio read, actual decoder or playback evidence. Exact changed-source CI required; previous 801-test receipt remains authoritative until newer exact evidence is observed.
 
