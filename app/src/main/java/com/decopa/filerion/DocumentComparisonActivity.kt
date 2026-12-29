@@ -171,7 +171,7 @@ internal class DocumentComparisonActivity : Activity() {
         notice = R.string.access_denied
     }
 
-    private fun open(uri: Uri, owner: Job): InputStream {
+    private fun open(uri: Uri, owner: Job, maxBytes: Long): InputStream {
         if (owner.cancelled()) throw StagedCopy.Cancelled()
         if (!hasRead(uri)) throw SecurityException("Read unavailable")
         if (!DocumentsContract.isDocumentUri(this,uri)) throw IOException("Unsupported document")
@@ -180,10 +180,13 @@ internal class DocumentComparisonActivity : Activity() {
             ?: throw IOException("Read unavailable")
         try {
             if (owner.cancelled()) throw StagedCopy.Cancelled()
+            val declared = descriptor.declaredLength
+            if (declared < -1L || declared > maxBytes)
+                throw IOException("Unsupported document segment length")
             val pfd = descriptor.parcelFileDescriptor
             // Preserve AssetFileDescriptor offset/length semantics; check only
             // already available peer errors before the owned stream closes.
-            return object : FilterInputStream(descriptor.createInputStream()) {
+            val owned = object : FilterInputStream(descriptor.createInputStream()) {
                 private var closed = false
                 override fun close() {
                     if (closed) return
@@ -193,6 +196,7 @@ internal class DocumentComparisonActivity : Activity() {
                         { super.close() })
                 }
             }
+            return DocumentComparison.declaredLengthStream(owned,declared.takeIf { it >= 0L })
         } catch (failure: Exception) {
             try { descriptor.close() } catch (_: Exception) { }
             throw failure
@@ -216,8 +220,10 @@ internal class DocumentComparisonActivity : Activity() {
             worker.execute {
                 var denied = false
                 val observed = try {
-                    val firstRead = { open(pair.first,owner) }
-                    val secondRead = { open(pair.second,owner) }
+                    val limit = if (textMode) com.decopa.filerion.core.TextDraftPolicy.MAX_BYTES.toLong()
+                        else DocumentComparison.MAX_BYTES
+                    val firstRead = { open(pair.first,owner,limit) }
+                    val secondRead = { open(pair.second,owner,limit) }
                     val checkAccess = {
                         if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
                     }

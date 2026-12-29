@@ -173,6 +173,47 @@ class DocumentComparisonTest {
         } catch (_: IOException) { }
     }
 
+    @Test fun declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes() {
+        for (text in listOf(false,true)) {
+            for ((actual,declared) in listOf(2 to 3L,4 to 3L,0 to 1L,1 to 0L,3 to 3L,0 to 0L,3 to null)) {
+                var opened = 0
+                var closed = 0
+                fun source(): InputStream {
+                    opened++
+                    return DocumentComparison.declaredLengthStream(
+                        object : ByteArrayInputStream(ByteArray(actual) { 97 }) {
+                            override fun close() { closed++; super.close() }
+                        },declared)
+                }
+                val valid = declared == null || actual.toLong() == declared
+                val result = try {
+                    if (text) DocumentComparison.compareTextScoped(::source,::source,{ false },true) {}
+                    else DocumentComparison.compare(::source,::source)
+                } catch (_: IOException) { null }
+                assertEquals(valid,result != null)
+                if (valid) {
+                    assertTrue(requireNotNull(result).matched)
+                    assertEquals(actual.toLong(),result.firstBytes)
+                    if (text) assertEquals(true,result.normalizedMatched)
+                }
+                assertEquals(if (valid) 2 else 1,opened)
+                assertEquals(opened,closed)
+            }
+        }
+        val single = DocumentComparison.declaredLengthStream(ByteArrayInputStream(byteArrayOf(7)),2)
+        single.use {
+            assertEquals(7,it.read())
+            try { it.read(); fail("Early EOF accepted") } catch (_: IOException) { }
+        }
+        var closed = false
+        val abandoned = DocumentComparison.declaredLengthStream(
+            object : ByteArrayInputStream(byteArrayOf(1)) {
+                override fun close() { closed=true; super.close() }
+            },10)
+        abandoned.close()
+        assertTrue(closed)
+    }
+
     @Test fun pairAccessMustRemainAdmittedAcrossBothReadsAndClosure() {
         for (denyAt in 1..3) {
             var checks = 0

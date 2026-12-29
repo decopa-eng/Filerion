@@ -34,6 +34,45 @@ internal object DocumentComparison {
         return canonical
     }
 
+    /** Guard a provider-declared asset segment length. EOF before that
+     * length (or excess exposed bytes) is an error, not an equal prefix.
+     * Closing an abandoned read still closes the owned stream without
+     * attempting to consume the rest. Unknown length uses ordinary EOF.
+     * This cannot prove the physical backing object or a stable version. */
+    fun declaredLengthStream(input: InputStream, expectedBytes: Long?): InputStream {
+        if (expectedBytes == null) return input
+        require(expectedBytes >= 0)
+        return object : InputStream() {
+            private var observed = 0L
+            private fun account(count: Int) {
+                if (count == -1) {
+                    if (observed != expectedBytes)
+                        throw java.io.IOException("Incomplete declared document segment")
+                } else {
+                    if (count < 0 || count.toLong() > expectedBytes-observed)
+                        throw java.io.IOException("Document segment length mismatch")
+                    observed += count
+                }
+            }
+            override fun read(): Int {
+                val value = input.read()
+                if (value !in -1..255) throw java.io.IOException("Invalid document byte")
+                account(if (value == -1) -1 else 1)
+                return value
+            }
+            override fun read(bytes: ByteArray, offset: Int, length: Int): Int {
+                if (offset < 0 || length < 0 || offset > bytes.size-length)
+                    throw IndexOutOfBoundsException()
+                if (length == 0) return 0
+                val count = input.read(bytes,offset,length)
+                if (count > length) throw java.io.IOException("Invalid document read count")
+                account(count)
+                return count
+            }
+            override fun close() = input.close()
+        }
+    }
+
     private data class Line(val text: String, val ending: Ending)
 
     /** Preserve the actual line ending and distinguish empty files from
