@@ -3086,7 +3086,7 @@ class MainActivity : Activity() {
             consumeScopedDialog(dialog,tab,snapshot) {
                 val bytes = generated.toByteArray(Charsets.UTF_8)
                 preparePrivateTextExport("checksum.sha256.txt","text/plain",bytes.size.toLong(),
-                    (66+DestinationNamePolicy.MAX_UTF8_BYTES+1).toLong(),
+                    ChecksumManifest.MAX_EXPORT_BYTES.toLong(),
                     source=authority to entry.documentId) { java.io.ByteArrayInputStream(bytes) }
             }
         }

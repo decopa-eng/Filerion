@@ -5,6 +5,7 @@ package com.decopa.filerion.core
 internal object ChecksumManifest {
     const val MAX_CHARS = 8192
     const val MAX_ROWS = 32
+    const val MAX_EXPORT_BYTES = 66 + DestinationNamePolicy.MAX_UTF8_BYTES + 1
     enum class Outcome { INVALID, NOT_LISTED, MATCH, MISMATCH }
 
     /** Emit only a manifest that this same strict basename policy accepts.
