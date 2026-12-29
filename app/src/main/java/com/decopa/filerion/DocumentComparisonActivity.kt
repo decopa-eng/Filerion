@@ -54,6 +54,7 @@ internal class DocumentComparisonActivity : Activity() {
     private var second: Uri? = null
     private var job: Job? = null
     private var result: DocumentComparison.Result? = null
+    private var showMatchingLines = false
     private var notice: Int? = null
     private var screen = Any()
 
@@ -80,6 +81,7 @@ internal class DocumentComparisonActivity : Activity() {
         job?.stop()
         job = null
         result = null
+        showMatchingLines = false
         notice = null
         // Retain only the other explicitly selected URI while our own
         // system picker is outstanding. Ordinary backgrounding clears both.
@@ -207,6 +209,7 @@ internal class DocumentComparisonActivity : Activity() {
         val owner = Job()
         job = owner
         result = null
+        showMatchingLines = false
         notice = R.string.compare_working
         render()
         try {
@@ -308,16 +311,39 @@ internal class DocumentComparisonActivity : Activity() {
                 if (diff.firstBom != diff.secondBom)
                     line(getString(if (diff.firstBom) R.string.compare_text_bom_removed
                         else R.string.compare_text_bom_added))
-                for (change in diff.changes) {
-                    val ending = if (change.ending == DocumentComparison.Ending.NONE)
-                        getString(R.string.compare_text_no_ending) else change.ending.name
-                    val safe = buildString(change.text.length) {
-                        for (ch in change.text) append(if (ch == '\t') ch else
+                val removed = diff.rows.count { it.secondNumber == null }
+                val added = diff.rows.count { it.firstNumber == null }
+                val matching = diff.rows.size-removed-added
+                line(getString(R.string.compare_text_counts,removed,added,matching))
+                if (matching > 0) {
+                    button(if (showMatchingLines) R.string.compare_text_hide_matching
+                        else R.string.compare_text_show_matching,true) {
+                        if (a == null || b == null || !hasPairRead(a to b)) {
+                            clearDeniedPair()
+                            showMatchingLines = false
+                        } else showMatchingLines = !showMatchingLines
+                        render()
+                    }
+                }
+                val visibleRows = diff.rows.filter {
+                    showMatchingLines || it.firstNumber == null || it.secondNumber == null
+                }
+                if (visibleRows.isNotEmpty()) line(visibleRows.joinToString("\n\n") { row ->
+                    val ending = if (row.ending == DocumentComparison.Ending.NONE)
+                        getString(R.string.compare_text_no_ending) else row.ending.name
+                    val safe = buildString(row.text.length) {
+                        for (ch in row.text) append(if (ch == '\t') ch else
                             com.decopa.filerion.core.DisplayLabel.safeChar(ch))
                     }
-                    line(getString(if (change.removed) R.string.compare_text_removed
-                        else R.string.compare_text_added,change.number,ending,safe))
-                }
+                    when {
+                        row.secondNumber == null -> getString(R.string.compare_text_removed,
+                            requireNotNull(row.firstNumber),ending,safe)
+                        row.firstNumber == null -> getString(R.string.compare_text_added,
+                            row.secondNumber,ending,safe)
+                        else -> getString(R.string.compare_text_matching,row.firstNumber,
+                            row.secondNumber,ending,safe)
+                    }
+                })
                 line(getString(R.string.compare_text_display_notice))
             }
             line(getString(R.string.compare_result_notice))

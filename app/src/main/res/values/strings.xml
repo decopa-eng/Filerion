@@ -444,7 +444,11 @@
     <string name="compare_text_no_ending">no line ending</string>
     <string name="compare_text_removed">− First line %1$d [%2$s]:\n%3$s</string>
     <string name="compare_text_added">+ Second line %1$d [%2$s]:\n%3$s</string>
-    <string name="compare_text_display_notice">Only changed lines are shown. Display formatting controls may be replaced. No patch is generated or applied.</string>
+    <string name="compare_text_display_notice">Changed lines are shown by default. Optional matching lines are held only for this foreground result. Display formatting controls may be replaced. No patch is generated or applied.</string>
+    <string name="compare_text_counts">Removed: %1$d · Added: %2$d · Matching: %3$d</string>
+    <string name="compare_text_show_matching">Show matching lines</string>
+    <string name="compare_text_hide_matching">Hide matching lines</string>
+    <string name="compare_text_matching">= First %1$d / second %2$d [%3$s]:\n%4$s</string>
     <string name="compare_clear">Clear selections</string>
     <string name="compare_pair_required">Choose one distinct document for each selection using the system picker.</string>
     <string name="compare_working">Reading and comparing documents…</string>

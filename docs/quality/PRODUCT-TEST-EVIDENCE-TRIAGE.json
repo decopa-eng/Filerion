@@ -3288,6 +3288,52 @@
       "host_run": 52513327150,
       "host_evidence": "docs/quality/GIT-PACKED-REFS-BUILD-52513327150.json",
       "method_index": "docs/quality/JUNIT-METHODS-52513327150.json"
+    },
+    {
+      "key": "document_text_diff_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "66927e0e3a9f28add72dfeaed4c40e7533e34c49",
+      "methods": [
+        "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers",
+        "textDiffDenialCancellationAndReadFailureNeverReturnPartialResult"
+      ],
+      "covered": "Exact complete UTF-8, BOM/line-ending difference, original line numbers, deterministic insert/remove, line cap, pair denial at four checkpoints, cancellation and malformed text rejection.",
+      "gap": "No normalized equality, stable version, actual Android UI/provider, repository status/history/diff, split/merge or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a",
+      "host_run": 52516216196,
+      "host_evidence": "docs/quality/TEXT-DIFF-BUILD-52516216196.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52516216196.json"
+    },
+    {
+      "key": "git_packed_sorted_exact",
+      "name": "GitPackedRefsPreviewTest",
+      "blob_sha": "28bd0568f1253000c6b2ff5297bf60ac98a420d4",
+      "methods": [
+        "completeRestrictedReferenceListAndPeeledIdsRemainDeclarations"
+      ],
+      "covered": "Declared sorted ASCII order now enforced; unsorted declarations without sorted trait remain supported.",
+      "gap": "No reference resolution, actual UI/provider, history, remote or signature trust.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitPackedRefsPreviewTest.kt",
+      "app_source": "d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a",
+      "host_run": 52516216196,
+      "host_evidence": "docs/quality/TEXT-DIFF-BUILD-52516216196.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52516216196.json"
+    },
+    {
+      "key": "git_loose_ref_exact",
+      "name": "GitHeadPreviewTest",
+      "blob_sha": "e056b65c47d2b6f05e97fe8f7c53fba62e058a4a",
+      "methods": [
+        "directLooseRefRequiresObservedTrailAndNeverResolvesSymbolicTargets"
+      ],
+      "covered": "Exact observed loose-ref row and displayed trail, valid direct SHA-1/SHA-256 ID, slash/invalid path rejection, unsupported symbolic target not resolved, cancellation.",
+      "gap": "No actual provider, current branch, reference resolution, signature/remote trust or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitHeadPreviewTest.kt",
+      "app_source": "d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a",
+      "host_run": 52516216196,
+      "host_evidence": "docs/quality/TEXT-DIFF-BUILD-52516216196.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52516216196.json"
     }
   ],
   "rows": [
@@ -4746,7 +4792,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "document_comparison_exact",
-        "document_comparison_pair_access_exact"
+        "document_comparison_pair_access_exact",
+        "document_text_diff_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4772,6 +4819,18 @@
             "Compare explicit content basis/version; split/merge staged and verified."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "document_text_diff_exact",
+          "methods": [
+            "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers",
+            "textDiffDenialCancellationAndReadFailureNeverReturnPartialResult"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No normalized equality, stable version, actual Android UI/provider, repository status/history/diff, split/merge or device qualification."
         }
       ]
     },
@@ -13837,7 +13896,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "document_comparison_exact",
-        "document_comparison_pair_access_exact"
+        "document_comparison_pair_access_exact",
+        "document_text_diff_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13863,6 +13923,18 @@
             "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "document_text_diff_exact",
+          "methods": [
+            "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers",
+            "textDiffDenialCancellationAndReadFailureNeverReturnPartialResult"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No normalized equality, stable version, actual Android UI/provider, repository status/history/diff, split/merge or device qualification."
         }
       ]
     },
@@ -16530,7 +16602,9 @@
         "git_commit_links_exact",
         "git_tree_entries_exact",
         "git_small_blob_text_exact",
-        "git_packed_refs_exact"
+        "git_packed_refs_exact",
+        "git_packed_sorted_exact",
+        "git_loose_ref_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -16592,6 +16666,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "Restricted declarations only, not object resolution or trust. Sorted trait refinement not in this receipt."
+        },
+        {
+          "group": "git_packed_sorted_exact",
+          "methods": [
+            "completeRestrictedReferenceListAndPeeledIdsRemainDeclarations"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No reference resolution, actual UI/provider, history, remote or signature trust."
+        },
+        {
+          "group": "git_loose_ref_exact",
+          "methods": [
+            "directLooseRefRequiresObservedTrailAndNeverResolvesSymbolicTargets"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual provider, current branch, reference resolution, signature/remote trust or device qualification."
         }
       ]
     },
@@ -19669,6 +19765,27 @@
       ],
       "note": "794/794 packed-ref declaration preview; exact source excludes later sorted-trait correction. TST-423 partial host only, no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52513327150.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_text_diff_exact",
+        "git_packed_sorted_exact",
+        "git_loose_ref_exact"
+      ],
+      "note": "797/797 exact descendant build, text difference and sorted/direct-ref scopes. No classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52516216196.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

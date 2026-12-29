@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [Git packed refs](../quality/GIT-PACKED-REFS-BUILD-52513327150.json), source `f8ee7ce8dfcc2f9973f3f027bc7dddc5b867e554`, 794/794 in 104 reports, signed 4875365-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52513327150.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Sorted-trait correction and loose-reference descendant CI remain separate; no reference resolution or trust claim.
+- **Current verified build (2026-12-29):** [text diff and Git references](../quality/TEXT-DIFF-BUILD-52516216196.json), source `d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a`, 797/797 in 104 reports, signed 4899529-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52516216196.json). Exact TST-038/338/423 partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Optional alignment context candidate requires exact CI; actual provider/device and Git history remain open.
+
+- **Historical verified build (2026-12-29):** [Git packed refs](../quality/GIT-PACKED-REFS-BUILD-52513327150.json), source `f8ee7ce8dfcc2f9973f3f027bc7dddc5b867e554`, 794/794 in 104 reports, signed 4875365-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52513327150.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Sorted-trait correction and loose-reference descendant CI remain separate; no reference resolution or trust claim.
 
 - **Historical verified build (2026-12-29):** [Git small blob](../quality/GIT-BLOB-PREVIEW-BUILD-52512553608.json), source `f1caf9be9e7c7b89710beb072eb2f2f71262e864`, 792/792 in 103 reports, signed 4857857-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52512553608.json). Exact partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Packed-ref descendant requires exact CI.
 

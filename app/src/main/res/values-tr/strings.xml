@@ -444,7 +444,11 @@
     <string name="compare_text_no_ending">satır sonu yok</string>
     <string name="compare_text_removed">− İlk belge, satır %1$d [%2$s]:\n%3$s</string>
     <string name="compare_text_added">+ İkinci belge, satır %1$d [%2$s]:\n%3$s</string>
-    <string name="compare_text_display_notice">Yalnız değişen satırlar gösterilir. Biçim denetim karakterleri görüntülemede değiştirilebilir. Yama oluşturulmaz veya uygulanmaz.</string>
+    <string name="compare_text_display_notice">Varsayılan olarak değişen satırlar gösterilir. İsteğe bağlı eşleşen satırlar yalnız bu ön plan sonucu için tutulur. Biçim denetim karakterleri görüntülemede değiştirilebilir. Yama oluşturulmaz veya uygulanmaz.</string>
+    <string name="compare_text_counts">Silinen: %1$d · Eklenen: %2$d · Eşleşen: %3$d</string>
+    <string name="compare_text_show_matching">Eşleşen satırları göster</string>
+    <string name="compare_text_hide_matching">Eşleşen satırları gizle</string>
+    <string name="compare_text_matching">= İlk %1$d / ikinci %2$d [%3$s]:\n%4$s</string>
     <string name="compare_clear">Seçimleri temizle</string>
     <string name="compare_pair_required">Sistem seçicisinden her seçim için bir farklı belge seçin.</string>
     <string name="compare_working">Belgeler okunuyor ve karşılaştırılıyor…</string>

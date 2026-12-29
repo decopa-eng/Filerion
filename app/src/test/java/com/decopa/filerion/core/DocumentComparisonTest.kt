@@ -81,8 +81,21 @@ class DocumentComparisonTest {
         assertTrue(compare("","").matched)
         val inserted = requireNotNull(compare("a\nb\n","a\nx\nb\n").difference)
         assertEquals(listOf(DocumentComparison.ChangedLine(false,2,"x",DocumentComparison.Ending.LF)),inserted.changes)
+        assertEquals(listOf(
+            DocumentComparison.AlignedLine(1,1,"a",DocumentComparison.Ending.LF),
+            DocumentComparison.AlignedLine(null,2,"x",DocumentComparison.Ending.LF),
+            DocumentComparison.AlignedLine(2,3,"b",DocumentComparison.Ending.LF)),inserted.rows)
+        val repeated = requireNotNull(compare("a\nx\na\n","a\na\nx\n").difference)
+        assertEquals(listOf("a","x","a"),repeated.rows.filter { it.firstNumber != null }.map { it.text })
+        assertEquals(listOf("a","a","x"),repeated.rows.filter { it.secondNumber != null }.map { it.text })
+        assertEquals(listOf(1,2,3),repeated.rows.mapNotNull { it.firstNumber })
+        assertEquals(listOf(1,2,3),repeated.rows.mapNotNull { it.secondNumber })
+        assertEquals(emptyList<DocumentComparison.AlignedLine>(),requireNotNull(compare("","").difference).rows)
         val max = "x\n".repeat(DocumentComparison.MAX_DIFF_LINES)
-        assertTrue(compare(max,max).matched)
+        val maxResult = compare(max,max)
+        assertTrue(maxResult.matched)
+        assertEquals(DocumentComparison.MAX_DIFF_LINES,requireNotNull(maxResult.difference).rows.size)
+        assertEquals(2*DocumentComparison.MAX_DIFF_LINES,requireNotNull(compare(max,"y\n".repeat(DocumentComparison.MAX_DIFF_LINES)).difference).rows.size)
         try { compare(max+"x",""); fail("Too many lines admitted") } catch (_: IOException) { }
         try { compare("x\u0000",""); fail("Binary content admitted") } catch (_: IOException) { }
     }

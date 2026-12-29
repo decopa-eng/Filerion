@@ -10,7 +10,16 @@ internal object DocumentComparison {
     const val MAX_DIFF_LINES = 128
     enum class Ending { NONE, LF, CRLF, CR }
     data class ChangedLine(val removed: Boolean, val number: Int, val text: String, val ending: Ending)
-    data class TextDifference(val firstBom: Boolean, val secondBom: Boolean, val changes: List<ChangedLine>)
+    data class AlignedLine(val firstNumber: Int?, val secondNumber: Int?, val text: String, val ending: Ending)
+    data class TextDifference(val firstBom: Boolean, val secondBom: Boolean, val rows: List<AlignedLine>) {
+        val changes: List<ChangedLine> get() = rows.mapNotNull { row ->
+            when {
+                row.secondNumber == null -> ChangedLine(true,requireNotNull(row.firstNumber),row.text,row.ending)
+                row.firstNumber == null -> ChangedLine(false,row.secondNumber,row.text,row.ending)
+                else -> null
+            }
+        }
+    }
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
                       val difference: TextDifference? = null)
 
@@ -66,26 +75,28 @@ internal object DocumentComparison {
                     else maxOf(lcs[i+1][j],lcs[i][j+1])
             }
         }
-        val changes = ArrayList<ChangedLine>()
+        val rows = ArrayList<AlignedLine>(left.size+right.size)
         var i = 0
         var j = 0
         while (i < left.size || j < right.size) {
             check()
             if (i < left.size && j < right.size && left[i] == right[j]) {
+                val line = left[i]
+                rows.add(AlignedLine(i+1,j+1,line.text,line.ending))
                 i++; j++
             } else if (i < left.size && (j == right.size || lcs[i+1][j] >= lcs[i][j+1])) {
                 val line = left[i]
-                changes.add(ChangedLine(true,i+1,line.text,line.ending))
+                rows.add(AlignedLine(i+1,null,line.text,line.ending))
                 i++
             } else {
                 val line = right[j]
-                changes.add(ChangedLine(false,j+1,line.text,line.ending))
+                rows.add(AlignedLine(null,j+1,line.text,line.ending))
                 j++
             }
         }
-        val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(changes))
+        val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(rows))
         val result = Result(a.check(a.original).bytes.toLong(),b.check(b.original).bytes.toLong(),
-            changes.isEmpty() && a.bom == b.bom,difference)
+            rows.all { it.firstNumber != null && it.secondNumber != null } && a.bom == b.bom,difference)
         check()
         checkAccess()
         check()
