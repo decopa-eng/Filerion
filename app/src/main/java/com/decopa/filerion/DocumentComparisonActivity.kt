@@ -15,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.DocumentComparison
+import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.StagedCopy
 import com.decopa.filerion.core.closeWithReportedErrorCheck
 import java.io.FilterInputStream
@@ -30,8 +31,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * version-bound SyncPreview baseline. No persisted grant or document data. */
 internal class DocumentComparisonActivity : Activity() {
     companion object {
-        private const val PICK_FIRST = 742
-        private const val PICK_SECOND = 743
+        private const val NEXT_PICKER_CODE = "comparison_next_picker_code"
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
         private val canceller = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
@@ -45,8 +45,10 @@ internal class DocumentComparisonActivity : Activity() {
             catch (_: RejectedExecutionException) { }
         }
     }
+    private enum class Slot { FIRST, SECOND }
     private var active = false
-    private var picking: Int? = null
+    private var picking: Slot? = null
+    private var pickerCodes = ExportRequestCodes()
     private var first: Uri? = null
     private var second: Uri? = null
     private var job: Job? = null
@@ -56,8 +58,16 @@ internal class DocumentComparisonActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Save only a monotonically advancing request counter, never the
+        // selected documents, slot, pending authority or comparison result.
+        pickerCodes = ExportRequestCodes(savedInstanceState?.getInt(
+            NEXT_PICKER_CODE, ExportRequestCodes.FIRST) ?: ExportRequestCodes.FIRST)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         render()
+    }
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt(NEXT_PICKER_CODE,pickerCodes.nextUnused)
+        super.onSaveInstanceState(outState)
     }
     override fun onResume() {
         super.onResume()
@@ -80,6 +90,7 @@ internal class DocumentComparisonActivity : Activity() {
         super.onPause()
     }
     override fun onDestroy() {
+        pickerCodes.clear()
         picking = null
         first = null
         second = null
@@ -87,14 +98,19 @@ internal class DocumentComparisonActivity : Activity() {
         super.onDestroy()
     }
     @Suppress("DEPRECATION")
-    private fun pick(slot: Int) {
-        if (!active || picking != null || job != null ||
-            (slot != PICK_FIRST && slot != PICK_SECOND)) return
+    private fun pick(slot: Slot) {
+        if (!active || picking != null || job != null) return
+        val code = pickerCodes.allocate()
+        if (code == null) {
+            notice = R.string.compare_failed
+            render()
+            return
+        }
         result = null
         notice = null
         // Never silently fall back to the previous selection after a
         // cancelled or rejected replacement.
-        if (slot == PICK_FIRST) first = null else second = null
+        if (slot == Slot.FIRST) first = null else second = null
         picking = slot
         render()
         try {
@@ -102,8 +118,9 @@ internal class DocumentComparisonActivity : Activity() {
                 type = "*/*"
                 addCategory(Intent.CATEGORY_OPENABLE)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            },slot)
+            },code)
         } catch (_: Exception) {
+            pickerCodes.clear()
             picking = null
             notice = R.string.compare_failed
             render()
@@ -112,8 +129,8 @@ internal class DocumentComparisonActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
-        if (requestCode != picking ||
-            (requestCode != PICK_FIRST && requestCode != PICK_SECOND)) return
+        val slot = picking ?: return
+        if (!pickerCodes.consume(requestCode)) return
         picking = null
         if (resultCode != RESULT_OK) {
             if (active) render()
@@ -123,7 +140,7 @@ internal class DocumentComparisonActivity : Activity() {
         val uri = data?.data
         // A single data URI is required; accept matching redundant ClipData
         // but never a conflicting or multi-item result.
-        val other = if (requestCode == PICK_FIRST) second else first
+        val other = if (slot == Slot.FIRST) second else first
         if (data == null || data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION == 0 ||
             uri == null || uri == other || uri.scheme != "content" ||
             uri.authority.isNullOrBlank() || (clip != null &&
@@ -132,7 +149,7 @@ internal class DocumentComparisonActivity : Activity() {
             if (active) render()
             return
         }
-        if (requestCode == PICK_FIRST) first = uri else second = uri
+        if (slot == Slot.FIRST) first = uri else second = uri
         if (active) render()
     }
 
@@ -260,9 +277,9 @@ internal class DocumentComparisonActivity : Activity() {
         line(getString(R.string.compare_notice))
         val selectable = picking == null && job == null
         button(if (first == null) R.string.compare_choose_first else R.string.compare_replace_first,
-            selectable) { pick(PICK_FIRST) }
+            selectable) { pick(Slot.FIRST) }
         button(if (second == null) R.string.compare_choose_second else R.string.compare_replace_second,
-            selectable) { pick(PICK_SECOND) }
+            selectable) { pick(Slot.SECOND) }
         val a = first
         val b = second
         button(R.string.compare_start,selectable && a != null && b != null && a != b) {
