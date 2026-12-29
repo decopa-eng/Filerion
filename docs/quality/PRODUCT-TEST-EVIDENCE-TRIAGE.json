@@ -3227,6 +3227,21 @@
       "host_run": 52507678123,
       "host_evidence": "docs/quality/GIT-LOOSE-OBJECT-BUILD-52507678123.json",
       "method_index": "docs/quality/JUNIT-METHODS-52507678123.json"
+    },
+    {
+      "key": "git_commit_links_exact",
+      "name": "GitLooseObjectTest",
+      "blob_sha": "f34ad348ee88b3e0ed788afeed4957cf2254d74a",
+      "methods": [
+        "verifiesBothObjectFormatsAndRejectsCorruptionWithoutTrustClaim"
+      ],
+      "covered": "Exact SHA-1/SHA-256 envelope digest, declared tree and contiguous parent header extraction, root commit and malformed/duplicate/wrong-width parent rejection, unsupported header distinct from digest match.",
+      "gap": "No complete commit grammar, signature/author trust, resolved graph, actual Android provider or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitLooseObjectTest.kt",
+      "app_source": "eed7e2bf403c32a8cb6ab15bad291a12b18b507f",
+      "host_run": 52509312143,
+      "host_evidence": "docs/quality/GIT-COMMIT-LINKS-BUILD-52509312143.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52509312143.json"
     }
   ],
   "rows": [
@@ -16465,11 +16480,12 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "git_loose_object_exact"
+        "git_loose_object_exact",
+        "git_commit_links_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact loose-object envelope assertions; verify bounded commit-header preview separately; signature/remote and actual Android provider acceptance remain open.",
+      "next_action": "Reuse exact envelope and declared commit-link assertions; actual signature/remote policy, resolved graph, Android provider and physical acceptance remain open.",
       "host_method_refs": [
         {
           "group": "git_loose_object_exact",
@@ -16482,6 +16498,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic envelope and selection only; actual labels, unsigned commits, remote denial and signature trust remain unqualified."
+        },
+        {
+          "group": "git_commit_links_exact",
+          "methods": [
+            "verifiesBothObjectFormatsAndRejectsCorruptionWithoutTrustClaim"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Declared links only, digest does not establish authenticity or resolved graph."
         }
       ]
     },
@@ -19483,6 +19510,25 @@
       ],
       "note": "790/790 exact Git loose-object envelope; TST-423 narrow partial host only.",
       "method_index": "docs/quality/JUNIT-METHODS-52507678123.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "eed7e2bf403c32a8cb6ab15bad291a12b18b507f",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "git_commit_links_exact"
+      ],
+      "note": "790/790 exact commit-link preview; TST-423 existing partial host, no classification/product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52509312143.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }
