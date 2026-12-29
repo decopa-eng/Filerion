@@ -7,7 +7,90 @@ import java.io.InputStream
  * a common version, provider authorization, or a sync mutation decision. */
 internal object DocumentComparison {
     const val MAX_BYTES = ExportPolicy.MAX_BYTES
-    data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean)
+    const val MAX_DIFF_LINES = 128
+    enum class Ending { NONE, LF, CRLF, CR }
+    data class ChangedLine(val removed: Boolean, val number: Int, val text: String, val ending: Ending)
+    data class TextDifference(val firstBom: Boolean, val secondBom: Boolean, val changes: List<ChangedLine>)
+    data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
+                      val difference: TextDifference? = null)
+
+    private data class Line(val text: String, val ending: Ending)
+
+    /** Preserve the actual line ending and distinguish empty files from
+     * empty terminated lines. No whitespace or Unicode normalization. */
+    private fun lines(text: String): List<Line> {
+        val result = ArrayList<Line>()
+        var start = 0
+        var at = 0
+        while (at < text.length) {
+            val ch = text[at]
+            if (ch == '\r' || ch == '\n') {
+                val ending = if (ch == '\n') Ending.LF
+                    else if (at+1 < text.length && text[at+1] == '\n') Ending.CRLF else Ending.CR
+                if (result.size == MAX_DIFF_LINES) throw java.io.IOException("Text diff line limit")
+                result.add(Line(text.substring(start,at),ending))
+                at += if (ending == Ending.CRLF) 2 else 1
+                start = at
+            } else at++
+        }
+        if (start < text.length) {
+            if (result.size == MAX_DIFF_LINES) throw java.io.IOException("Text diff line limit")
+            result.add(Line(text.substring(start),Ending.NONE))
+        }
+        return result
+    }
+
+    /** Explicit small-text mode; both complete strict UTF-8 drafts and
+     * their original BOM/line endings are compared, not sanitized previews.
+     * LCS is bounded to 129 x 129 cells; no patch or write authority. */
+    fun compareTextScoped(first: () -> InputStream, second: () -> InputStream,
+                          cancelled: () -> Boolean, checkAccess: () -> Unit): Result {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        }
+        check()
+        checkAccess()
+        val a = TextDraftPolicy.read(first,null,cancelled)
+        val left = lines(a.original)
+        check()
+        checkAccess()
+        val b = TextDraftPolicy.read(second,null,cancelled)
+        val right = lines(b.original)
+        check()
+        checkAccess()
+        val lcs = Array(left.size+1) { IntArray(right.size+1) }
+        for (i in left.indices.reversed()) {
+            check()
+            for (j in right.indices.reversed()) {
+                lcs[i][j] = if (left[i] == right[j]) 1+lcs[i+1][j+1]
+                    else maxOf(lcs[i+1][j],lcs[i][j+1])
+            }
+        }
+        val changes = ArrayList<ChangedLine>()
+        var i = 0
+        var j = 0
+        while (i < left.size || j < right.size) {
+            check()
+            if (i < left.size && j < right.size && left[i] == right[j]) {
+                i++; j++
+            } else if (i < left.size && (j == right.size || lcs[i+1][j] >= lcs[i][j+1])) {
+                val line = left[i]
+                changes.add(ChangedLine(true,i+1,line.text,line.ending))
+                i++
+            } else {
+                val line = right[j]
+                changes.add(ChangedLine(false,j+1,line.text,line.ending))
+                j++
+            }
+        }
+        val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(changes))
+        val result = Result(a.check(a.original).bytes.toLong(),b.check(b.original).bytes.toLong(),
+            changes.isEmpty() && a.bom == b.bom,difference)
+        check()
+        checkAccess()
+        check()
+        return result
+    }
 
     fun compare(first: () -> InputStream, second: () -> InputStream,
                 cancelled: () -> Boolean = { false }): Result =

@@ -196,7 +196,7 @@ internal class DocumentComparisonActivity : Activity() {
             throw failure
         }
     }
-    private fun compare(pair: Pair<Uri,Uri>) {
+    private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false) {
         if (!active || picking != null || job != null ||
             first != pair.first || second != pair.second || pair.first == pair.second) return
         if (!hasPairRead(pair)) {
@@ -213,10 +213,13 @@ internal class DocumentComparisonActivity : Activity() {
             worker.execute {
                 var denied = false
                 val observed = try {
-                    DocumentComparison.compareScoped({ open(pair.first,owner) },
-                        { open(pair.second,owner) },owner::cancelled) {
+                    val firstRead = { open(pair.first,owner) }
+                    val secondRead = { open(pair.second,owner) }
+                    val checkAccess = {
                         if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
                     }
+                    if (textMode) DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,checkAccess)
+                    else DocumentComparison.compareScoped(firstRead,secondRead,owner::cancelled,checkAccess)
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -232,7 +235,7 @@ internal class DocumentComparisonActivity : Activity() {
                     result = if (owner.cancelled()) null else observed
                     notice = when {
                         owner.cancelled() -> R.string.compare_stopped
-                        observed == null -> R.string.compare_failed
+                        observed == null -> if (textMode) R.string.compare_text_failed else R.string.compare_failed
                         else -> null
                     }
                     render()
@@ -285,6 +288,10 @@ internal class DocumentComparisonActivity : Activity() {
         button(R.string.compare_start,selectable && a != null && b != null && a != b) {
             if (a != null && b != null) compare(a to b)
         }
+        button(R.string.compare_text_start,selectable && a != null && b != null && a != b) {
+            if (a != null && b != null) compare(a to b,textMode=true)
+        }
+        line(getString(R.string.compare_text_limit))
         button(R.string.compare_clear,selectable && (a != null || b != null || result != null)) {
             first = null
             second = null
@@ -293,8 +300,26 @@ internal class DocumentComparisonActivity : Activity() {
             render()
         }
         result?.let {
-            line(getString(if (it.matched) R.string.compare_match else R.string.compare_different))
+            val diff = it.difference
+            line(getString(if (!it.matched) R.string.compare_different
+                else if (diff != null) R.string.compare_text_match else R.string.compare_match))
             line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
+            if (diff != null) {
+                if (diff.firstBom != diff.secondBom)
+                    line(getString(if (diff.firstBom) R.string.compare_text_bom_removed
+                        else R.string.compare_text_bom_added))
+                for (change in diff.changes) {
+                    val ending = if (change.ending == DocumentComparison.Ending.NONE)
+                        getString(R.string.compare_text_no_ending) else change.ending.name
+                    val safe = buildString(change.text.length) {
+                        for (ch in change.text) append(if (ch == '\t') ch else
+                            com.decopa.filerion.core.DisplayLabel.safeChar(ch))
+                    }
+                    line(getString(if (change.removed) R.string.compare_text_removed
+                        else R.string.compare_text_added,change.number,ending,safe))
+                }
+                line(getString(R.string.compare_text_display_notice))
+            }
             line(getString(R.string.compare_result_notice))
         }
         notice?.let { line(getString(it)) }

@@ -60,6 +60,69 @@ class DocumentComparisonTest {
         }
     }
 
+    @Test fun completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers() {
+        fun compare(a: String,b: String) = DocumentComparison.compareTextScoped(
+            { ByteArrayInputStream(a.toByteArray(Charsets.UTF_8)) },
+            { ByteArrayInputStream(b.toByteArray(Charsets.UTF_8)) },{ false }) {}
+        val result = compare("\uFEFFsame\r\nold\nlast","same\r\nnew\nlast\n")
+        assertFalse(result.matched)
+        val diff = requireNotNull(result.difference)
+        assertTrue(diff.firstBom)
+        assertFalse(diff.secondBom)
+        assertEquals(listOf(
+            DocumentComparison.ChangedLine(true,2,"old",DocumentComparison.Ending.LF),
+            DocumentComparison.ChangedLine(true,3,"last",DocumentComparison.Ending.NONE),
+            DocumentComparison.ChangedLine(false,2,"new",DocumentComparison.Ending.LF),
+            DocumentComparison.ChangedLine(false,3,"last",DocumentComparison.Ending.LF)),diff.changes)
+        assertTrue(compare("Türkçe\r","Türkçe\r").matched)
+        assertFalse(compare("a\r","a\n").matched)
+        assertFalse(compare("","\n").matched)
+        assertFalse(compare("\uFEFF","").matched)
+        assertTrue(compare("","").matched)
+        val inserted = requireNotNull(compare("a\nb\n","a\nx\nb\n").difference)
+        assertEquals(listOf(DocumentComparison.ChangedLine(false,2,"x",DocumentComparison.Ending.LF)),inserted.changes)
+        val max = "x\n".repeat(DocumentComparison.MAX_DIFF_LINES)
+        assertTrue(compare(max,max).matched)
+        try { compare(max+"x",""); fail("Too many lines admitted") } catch (_: IOException) { }
+        try { compare("x\u0000",""); fail("Binary content admitted") } catch (_: IOException) { }
+    }
+
+    @Test fun textDiffDenialCancellationAndReadFailureNeverReturnPartialResult() {
+        for (denyAt in 1..4) {
+            var checks = 0
+            var opens = 0
+            var closes = 0
+            fun open(): InputStream {
+                opens++
+                return object : ByteArrayInputStream("text".toByteArray()) {
+                    override fun close() { closes++; super.close() }
+                }
+            }
+            try {
+                DocumentComparison.compareTextScoped(::open,::open,{ false }) {
+                    if (++checks == denyAt) throw SecurityException("Synthetic pair denial")
+                }
+                fail("Denied text diff returned")
+            } catch (_: SecurityException) { }
+            assertEquals(minOf(denyAt-1,2),opens)
+            assertEquals(opens,closes)
+        }
+        var stopped = false
+        try {
+            DocumentComparison.compareTextScoped({
+                object : ByteArrayInputStream("x".toByteArray()) {
+                    override fun close() { stopped=true; super.close() }
+                }
+            },{ error("Must not open second") },{ stopped }) {}
+            fail("Cancelled text diff returned")
+        } catch (_: IOException) { }
+        try {
+            DocumentComparison.compareTextScoped({ ByteArrayInputStream("x".toByteArray()) },
+                { ByteArrayInputStream(byteArrayOf(0xff.toByte())) },{ false }) {}
+            fail("Malformed UTF-8 admitted")
+        } catch (_: IOException) { }
+    }
+
     @Test fun pairAccessMustRemainAdmittedAcrossBothReadsAndClosure() {
         for (denyAt in 1..3) {
             var checks = 0
