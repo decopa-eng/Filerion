@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
-  "app_source": "b3334b23d829bdc82cf94932f12be0471ef89539",
-  "host_run": 52289232767,
-  "host_evidence": "docs/quality/DEVELOPMENT-BUILD-52289232767.json",
-  "host_suite_total": 696,
-  "host_suite_report_total": 83,
+  "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+  "host_run": 52569175696,
+  "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+  "host_suite_total": 803,
+  "host_suite_report_total": 106,
   "individual_junit_reports_retained": false,
   "product_tests_total": 455,
   "product_tests_passed": 0,
@@ -3424,6 +3424,21 @@
       "host_run": 52536940073,
       "host_evidence": "docs/quality/COMPARISON-FINAL-CANCEL-BUILD-52536940073.json",
       "method_index": "docs/quality/JUNIT-METHODS-52536940073.json"
+    },
+    {
+      "key": "image_exif_transposed_bounds_exact",
+      "name": "ImagePreviewPolicyTest",
+      "blob_sha": "74359eca97f672269e0d6e293c3a08fa3dbec153",
+      "methods": [
+        "decoderOutputMustMatchPlanAndAllocationBound"
+      ],
+      "covered": "Exact decoded output dimensions or opt-in exact width/height transpose, with hard edge and allocation bounds. The same exact CI source includes ImageDecoder JPEG EXIF 5–8 authorization wiring.",
+      "gap": "Synthetic policy assertion and compilation only; no OEM decoder pixel orientation, actual SAF provider, image rendering, full EXIF/GPS/timestamp/edit/writeback or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ImagePreviewPolicyTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
     }
   ],
   "rows": [
@@ -5997,7 +6012,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "jpeg_orientation_exact"
+        "jpeg_orientation_exact",
+        "image_exif_transposed_bounds_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -6016,6 +6032,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic orientation declaration only, not decoder rotation, full EXIF fields, GPS/timestamp validation, edit preview/write/readback or actual provider/device behavior."
+        },
+        {
+          "group": "image_exif_transposed_bounds_exact",
+          "methods": [
+            "decoderOutputMustMatchPlanAndAllocationBound"
+          ],
+          "registry_steps": [
+            "Format-specific metadata read/write; preserve unsupported fields."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic policy assertion and compilation only; no OEM decoder pixel orientation, actual SAF provider, image rendering, full EXIF/GPS/timestamp/edit/writeback or device acceptance."
         }
       ]
     },
@@ -16168,7 +16195,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "jpeg_orientation_exact"
+        "jpeg_orientation_exact",
+        "image_exif_transposed_bounds_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -16187,6 +16215,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic orientation declaration only, not decoder rotation, full EXIF fields, GPS/timestamp validation, edit preview/write/readback or actual provider/device behavior."
+        },
+        {
+          "group": "image_exif_transposed_bounds_exact",
+          "methods": [
+            "decoderOutputMustMatchPlanAndAllocationBound"
+          ],
+          "registry_steps": [
+            "Read and preview supported edits; attempt unsupported field; inspect unchanged original."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic policy assertion and compilation only; no OEM decoder pixel orientation, actual SAF provider, image rendering, full EXIF/GPS/timestamp/edit/writeback or device acceptance."
         }
       ]
     },
@@ -20092,6 +20131,25 @@
       ],
       "note": "801/801 same-method exact final SHA-256 cancellation build; no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52536940073.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "182fd71cc41a3db6885784bd82a4ba0a092be7ad",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "image_exif_transposed_bounds_exact"
+      ],
+      "note": "Reused exact 803/803 EXIF-transposed bounds CI. TST-067/396 receive one narrow partial host method link only; product statuses and classification unchanged.",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }
