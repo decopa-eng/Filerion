@@ -6754,11 +6754,15 @@
       "phase": "WP-03",
       "status": "not_run",
       "kind": "feature_slice",
-      "fixture": "Compact and expanded windows, large font, RTL, keyboard focus and screen-reader fixture.",
+      "fixture": "Authorized signed standard build; compact and expanded/resized windows; portrait/landscape; TR and EN with RTL/LTR directional long names; Android 14+ default and maximum 200% nonlinear font scale; TalkBack and hardware keyboard; consent and file-action screens.",
       "steps": [
-        "Exercise resize and font scaling; traverse focus order; compare action semantics."
+        "On each recorded window/orientation/locale/font combination, enumerate every interactive control and measure its actual hit region (not only visual bounds): minimum 48×48 dp; target separation aim ≥8 dp; reject overlapping hit regions. Use Accessibility Scanner or equivalent on-device measurement and record exceptions with rationale.",
+        "Set system font to default and maximum 200% on Android 14+; verify text uses scalable sizing in actual rendered UI and that essential labels, filenames, dialogs, consent copy and actions do not clip, overlap or become unreachable in compact/expanded windows and portrait/landscape.",
+        "Traverse all interactive elements with TalkBack and hardware keyboard; verify logical, repeatable focus order, visible keyboard focus, accurate role/label/state/action announcements, no focus trap, and no stale or hidden action remains reachable.",
+        "Switch TR/EN and test RTL/LTR directional text and long names; verify order, punctuation and controls remain understandable. Verify consent remains explicit and its full meaning and both decision actions remain visible and operable.",
+        "Record device model/API, build commit, locale, font setting, window width/height dp, orientation, measured hit target dimensions/spacing, focus order and redacted observations. Repeat only failed combinations after a source fix."
       ],
-      "expected": "No inaccessible/clipped essential actions; focus and semantics stable; real Android accessibility evidence separately required.",
+      "expected": "Device-backed evidence for each recorded combination: every touch interaction target is at least 48×48 dp with no overlapping hit regions and preferably at least 8 dp separation; maximum 200% Android 14+ font scale causes no clipped or obscured essential content/actions; TalkBack and keyboard traversal are logical and visible with correct semantic announcements and no traps; TR/EN and RTL/LTR content remains usable; consent is fully visible and explicit. Any unmet or unmeasured criterion remains not_run/blocked; screenshots or host tests alone do not pass TST-425.",
       "evidence": []
     },
     {

@@ -2,6 +2,9 @@
 
 ## CURRENT — supersedes historical entries below
 
+**TST-425 / D5 accessibility acceptance protocol refined — 2026-12-29.** Device handoff and test registry now use measurable 48×48 dp touch hit regions, ≥8 dp target spacing goal, Android 14+ maximum 200% nonlinear font scale, compact/expanded/resized windows, portrait/landscape, TalkBack/keyboard focus and TR/EN plus RTL/LTR long text. This is a protocol change only; no app code, host method, product PASS or device execution. TST-425 remains not_run until authorized device observations are recorded. Official source: https://developer.android.com/guide/topics/ui/accessibility/views/apps-views and https://developer.android.com/about/versions/14/features#accessibility.
+
+
 **EXIF transposed output bounds exact verification — 2026-12-29.** Foundation 52569175696/job 162656412995 and planning 52569175661 passed on `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`: 803 unique methods, 106 reports, zero failures/errors/skips, signed 4963413-byte standard debug APK, zero permissions, no retained artifact. Existing ImagePreviewPolicyTest method covers exact output, exact transposed dimensions only with opt-in, mismatched axes, edge and allocation limits; no new test method. Android decoder/OEM/provider/device rendering remains not_run. Central audit issue #1: TST-173 close-error support already present in SafNewDocumentExporter using closeWithReportedErrorCheck and PFD.canDetectErrors/checkError, closes even after check failure and preserves primary error; historical focused 750-test CI at a993f6a is documented in issue handoff. Do not duplicate. TST-265 register is already aligned to accepted Activity/native Views lifecycle/recreation/focus; real device acceptance remains not_run. WP-11 in progress; all product statuses remain not_run.
 
 
