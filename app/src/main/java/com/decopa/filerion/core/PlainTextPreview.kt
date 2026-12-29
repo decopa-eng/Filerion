@@ -8,7 +8,7 @@ import java.nio.CharBuffer
 import java.nio.charset.CodingErrorAction
 import java.nio.charset.Charset
 
-data class TextPreview(val text: String, val truncated: Boolean)
+data class TextPreview(val text: String, val truncated: Boolean, val sourceSha256: String? = null)
 
 /** Bounded plain text; UTF-8 default, explicit subtitle-only legacy path.
  * No HTML interpretation, encoding guessing, execution or persistent cache. */
@@ -21,6 +21,15 @@ object PlainTextPreview {
 
     fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): TextPreview =
         readObserved(open, null, cancelled)
+
+    /** Whole observed bytes only; never label a partial display as a full
+     * source digest. Plain preview and legacy subtitle callers stay unchanged. */
+    internal fun readWithDigest(open: () -> InputStream, expectedBytes: Long?,
+                                cancelled: () -> Boolean = { false }): TextPreview {
+        val digest = StructuredPreviewDigest(open)
+        val preview = readObserved(digest::open,expectedBytes,cancelled)
+        return if (preview.truncated) preview else preview.copy(sourceSha256=digest.finish())
+    }
 
     /** A declared length is a consistency check, not a content/version proof.
      * Read one extra byte at the cap even if the provider declares less. */

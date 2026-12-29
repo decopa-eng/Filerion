@@ -29,6 +29,19 @@ class PlainTextPreviewTest {
     @Test fun emptyAndBomHandled() {
         assertEquals(TextPreview("", false), read(byteArrayOf()))
         assertEquals(TextPreview("abc", false), read("\uFEFFabc".toByteArray()))
+        val bytes = "\uFEFFA\nB\r\t\u202E😀".toByteArray()
+        for (size in listOf(null,bytes.size.toLong())) {
+            var opens = 0
+            val observation = PlainTextPreview.readWithDigest({
+                opens++
+                ByteArrayInputStream(bytes)
+            },size)
+            assertEquals(1,opens)
+            assertEquals(TextPreview("A\nB\r\t\uFFFD😀",false,
+                "b38928e1f1c22b1ff6c07bf469044ac1eced33f447636aa6f34976fa4457afbc"),observation)
+        }
+        assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            PlainTextPreview.readWithDigest({ ByteArrayInputStream(byteArrayOf()) },0).sourceSha256)
     }
     @Test fun malformedAndIncompleteUtf8RejectedAtEof() {
         expectIo { read(byteArrayOf(0xc3.toByte(), 0x28)) }
@@ -72,6 +85,12 @@ class PlainTextPreviewTest {
     }
     @Test fun exactCharacterLimitNotTruncated() {
         assertFalse(read("a".repeat(PlainTextPreview.MAX_CHARS).toByteArray()).truncated)
+        for (size in listOf(PlainTextPreview.MAX_CHARS+1,PlainTextPreview.MAX_BYTES+1)) {
+            val bytes = ByteArray(size) { 97 }
+            val observed = PlainTextPreview.readWithDigest({ ByteArrayInputStream(bytes) },size.toLong())
+            assertTrue(observed.truncated)
+            assertNull(observed.sourceSha256)
+        }
     }
     @Test fun cancellationBeforeOpenAndDuringReadCloses() {
         expectIo { PlainTextPreview.read({ error("Must not open") }, { true }) }
@@ -175,5 +194,10 @@ class PlainTextPreviewTest {
         expectIo { observed(prefix.copyOf(cap),(cap+1).toLong()) }
         assertTrue(observed(prefix.copyOf(cap),cap.toLong()).truncated) // Display cap, not byte mismatch.
         expectIo { PlainTextPreview.readObserved({ error("Must not open") },-1) }
+        expectIo { PlainTextPreview.readWithDigest({ ByteArrayInputStream(small) },2) }
+        expectIo { PlainTextPreview.readWithDigest({ error("Must not open") },3) { true } }
+        expectIo { PlainTextPreview.readWithDigest({ object : ByteArrayInputStream(small) {
+            override fun close() { throw IOException("close failed") }
+        } },3) }
     }
 }

@@ -296,3 +296,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [774/774 packaged notice comparison](PACKAGED-NOTICE-COMPARISON-BUILD-52404479835.json) and [method index](JUNIT-METHODS-52404479835.json) verified; no new host group, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. [Partial license evidence](RUNTIME-LICENSE-EVIDENCE-2026-12-29.md); no source entries to compare, no clearance claim.
 
 2026-12-29: [776/776 JSON preview](JSON-PREVIEW-BUILD-52412676309.json) and [method index](JUNIT-METHODS-52412676309.json) verified; TST-382 partial host only, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. Same-stream digest changed-source CI required.
+
+2026-12-29: [776/776 structured preview digest](STRUCTURED-PREVIEW-DIGEST-BUILD-52413894247.json) and [method index](JUNIT-METHODS-52413894247.json) verified; TST-382 partial host only, 217 direct partial host, 222 method-subset rows, 145 unmatched, all 455 product statuses not_run. Plain-text digest changed-source CI required.

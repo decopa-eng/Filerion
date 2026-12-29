@@ -16,7 +16,7 @@ class SafTextReader(context: Context) {
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {
         if (!PlainTextPreview.eligible(entry, snapshot)) throw IOException("Unsupported text preview")
         return scoped.read(tree, parentId, entry, snapshot, cancellation) { open, cancelled, observedSize ->
-            PlainTextPreview.readObserved(open, observedSize, cancelled)
+            PlainTextPreview.readWithDigest(open, observedSize, cancelled)
         }
     }
 }

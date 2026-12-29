@@ -2740,6 +2740,36 @@
       "host_run": 52412676309,
       "host_evidence": "docs/quality/JSON-PREVIEW-BUILD-52412676309.json",
       "method_index": "docs/quality/JUNIT-METHODS-52412676309.json"
+    },
+    {
+      "key": "json_preview_original_digest_exact",
+      "name": "JsonPreviewTest",
+      "blob_sha": "4eecd37478d71c8522119563fecaa71a4d50277f",
+      "methods": [
+        "syntaxFormattingPreservesOrderDuplicateKeysAndLexicalValues"
+      ],
+      "covered": "Same-stream original-byte SHA-256 fixed vector with BOM/UTF-8 or original delimiters/CRLF, known and unknown length one-open equality.",
+      "gap": "Actual provider/UI, independent before/after source digest comparison, other document representations and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/JsonPreviewTest.kt",
+      "app_source": "b90de3d217330f91c9d51fe28cb3bd8c14e43681",
+      "host_run": 52413894247,
+      "host_evidence": "docs/quality/STRUCTURED-PREVIEW-DIGEST-BUILD-52413894247.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52413894247.json"
+    },
+    {
+      "key": "csv_preview_original_digest_exact",
+      "name": "CsvPreviewTest",
+      "blob_sha": "073e9479951f79c56a7e96c7008c8cfce1d457c4",
+      "methods": [
+        "completeCsvPreservesQuotedCellsWithoutExecutingContent"
+      ],
+      "covered": "Same-stream original-byte SHA-256 fixed vector with BOM/UTF-8 or original delimiters/CRLF, known and unknown length one-open equality.",
+      "gap": "Actual provider/UI, independent before/after source digest comparison, other document representations and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/CsvPreviewTest.kt",
+      "app_source": "b90de3d217330f91c9d51fe28cb3bd8c14e43681",
+      "host_run": 52413894247,
+      "host_evidence": "docs/quality/STRUCTURED-PREVIEW-DIGEST-BUILD-52413894247.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52413894247.json"
     }
   ],
   "rows": [
@@ -14313,11 +14343,13 @@
       "host_evidence_groups": [
         "csv_preview_comma_exact",
         "csv_preview_semicolon_exact",
-        "json_preview_lexical_exact"
+        "json_preview_lexical_exact",
+        "json_preview_original_digest_exact",
+        "csv_preview_original_digest_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact JSON/CSV host methods; verify same-stream original SHA-256 changed-source CI and actual provider/UI, independent source digest comparison, other representations.",
+      "next_action": "Reuse exact JSON/CSV original-byte digest host evidence; verify plain-text digest changed-source CI, actual provider/UI and independent before/after source digest comparison, other representations.",
       "host_method_refs": [
         {
           "group": "csv_preview_comma_exact",
@@ -14354,6 +14386,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, independent source digest comparison, other document representations and device acceptance not_run."
+        },
+        {
+          "group": "json_preview_original_digest_exact",
+          "methods": [
+            "syntaxFormattingPreservesOrderDuplicateKeysAndLexicalValues"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, other document representations and device acceptance not_run."
+        },
+        {
+          "group": "csv_preview_original_digest_exact",
+          "methods": [
+            "completeCsvPreservesQuotedCellsWithoutExecutingContent"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, other document representations and device acceptance not_run."
         }
       ]
     },
@@ -17807,6 +17861,26 @@
       ],
       "note": "776/776 exact JSON host evidence; same-stream digest follow-up integrated; changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52412676309.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "b90de3d217330f91c9d51fe28cb3bd8c14e43681",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "json_preview_original_digest_exact",
+        "csv_preview_original_digest_exact"
+      ],
+      "note": "776/776 exact JSON/CSV original-byte digest host evidence; plain-text follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52413894247.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
     }
