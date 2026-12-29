@@ -10,6 +10,7 @@ import android.provider.DocumentsContract
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.TreeReadScope
 import java.io.InputStream
 import java.io.IOException
 
@@ -25,7 +26,10 @@ internal class SafScopedReader(private val context: Context) {
         withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
             consume({
                 cancellation.throwIfCanceled()
-                if (!hasRead(tree) || !hasRead(target)) throw SecurityException("Preview grant revoked")
+                val parent = parentId ?: DocumentsContract.getTreeDocumentId(tree)
+                val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree,parent)
+                if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+                    throw SecurityException("Preview grant revoked")
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 descriptor.observedInputStream()
@@ -43,10 +47,10 @@ internal class SafScopedReader(private val context: Context) {
         val root = DocumentsContract.getTreeDocumentId(tree)
         if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
             throw IOException("Noncanonical preview tree")
-        val parent = parentId ?: root
-        val id = entry.documentId
-        if (root.isBlank() || root.length > 4096 || parent.isBlank() || parent.length > 4096 ||
-            id == root || id == parent) throw IOException("Invalid preview identity")
+        val scope = TreeReadScope.resolve(root,entry.documentId,parentId)
+            ?: throw IOException("Invalid preview identity")
+        val parent = scope.parent
+        val id = scope.target
         val resolver = context.contentResolver
         val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
         val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree, parent)
@@ -56,16 +60,20 @@ internal class SafScopedReader(private val context: Context) {
             if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
                 throw SecurityException("Preview grant revoked")
         }
+        val uris = mapOf(root to rootUri,parent to parentUri,id to target)
         fun checkScope() {
-            checkReadGrants()
-            if ((parent != root && !DocumentsContract.isChildDocument(resolver, rootUri, parentUri)) ||
-                !DocumentsContract.isChildDocument(resolver, rootUri, target) ||
-                (parent != root && !DocumentsContract.isChildDocument(resolver, parentUri, target))) {
-                throw SecurityException("Preview outside granted scope")
-            }
+            if (!scope.permits(
+                    treeGranted = { cancellation.throwIfCanceled(); hasRead(tree) },
+                    documentGranted = { document -> cancellation.throwIfCanceled(); hasRead(uris.getValue(document)) },
+                    childOf = { ancestor,child ->
+                        cancellation.throwIfCanceled()
+                        DocumentsContract.isChildDocument(resolver,uris.getValue(ancestor),uris.getValue(child))
+                    }
+                )) throw SecurityException("Preview outside granted scope")
             cancellation.throwIfCanceled()
         }
         fun checkMetadata(): DirectoryEntry {
+            checkReadGrants()
             val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
                 DocumentsContract.Document.COLUMN_DISPLAY_NAME,
                 DocumentsContract.Document.COLUMN_MIME_TYPE,
@@ -102,7 +110,6 @@ internal class SafScopedReader(private val context: Context) {
         val preview = action(target, before)
         // Do not knowingly query provider metadata after a revoked grant.
         // The full containment check below remains necessary after metadata.
-        checkReadGrants()
         if (checkMetadata() != before) throw IOException("Metadata changed during scoped read")
         checkScope()
         return preview

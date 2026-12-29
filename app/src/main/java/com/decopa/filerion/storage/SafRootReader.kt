@@ -12,7 +12,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ListingFailure
-import com.decopa.filerion.core.FolderListingScope
+import com.decopa.filerion.core.TreeReadScope
 import java.io.FileNotFoundException
 
 /**
@@ -45,7 +45,7 @@ class SafRootReader(private val context: Context) {
             val authority = tree.authority?.takeIf { it.isNotBlank() }
                 ?: return failure(ListingFailure.INVALID_PROVIDER_DATA)
             val root = DocumentsContract.getTreeDocumentId(tree)
-            val scope = FolderListingScope.resolve(root,documentId,parentId)
+            val scope = TreeReadScope.resolve(root,documentId,parentId)
                 ?: return failure(ListingFailure.INVALID_PROVIDER_DATA)
             if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
                 return failure(ListingFailure.INVALID_PROVIDER_DATA)

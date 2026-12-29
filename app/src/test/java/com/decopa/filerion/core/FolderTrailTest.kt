@@ -55,9 +55,9 @@ class FolderTrailTest {
         assertNull(trail.enter(a, listing(a)))
     }
     @Test fun listingScopeRequiresRootAndParentContainmentAndLiveGrants() {
-        val root = requireNotNull(FolderListingScope.resolve("root",null,null))
-        val child = requireNotNull(FolderListingScope.resolve("root","child",null))
-        val nested = requireNotNull(FolderListingScope.resolve("root","child","parent"))
+        val root = requireNotNull(TreeReadScope.resolve("root",null,null))
+        val child = requireNotNull(TreeReadScope.resolve("root","child",null))
+        val nested = requireNotNull(TreeReadScope.resolve("root","child","parent"))
         assertTrue(root.permits({ true },{ it == "root" },{ _,_ -> error("No containment needed") }))
         assertFalse(root.permits({ true },{ false },{ _,_ -> error("No provider call") }))
         val calls = mutableListOf<Pair<String,String>>()
@@ -86,9 +86,28 @@ class FolderTrailTest {
             true
         })
         assertEquals(listOf("root" to "parent"),calls)
+        // A file target uses the same opaque containment contract. Revocation
+        // after root containment must prevent the subsequent parent query.
+        calls.clear()
+        val file = requireNotNull(TreeReadScope.resolve("root","file","parent"))
+        var parentGranted = true
+        assertFalse(file.permits({ true },{ it != "parent" || parentGranted }) { p,t ->
+            calls.add(p to t)
+            if (t == "file") parentGranted = false
+            true
+        })
+        assertEquals(listOf("root" to "parent","root" to "file"),calls)
+        calls.clear()
+        parentGranted = true
+        assertFalse(file.permits({ true },{ it != "parent" || parentGranted }) { p,t ->
+            calls.add(p to t)
+            if (p == "parent") parentGranted = false
+            true
+        })
+        assertEquals(listOf("root" to "parent","root" to "file","parent" to "file"),calls)
         for ((target,parent) in listOf(null to "parent","root" to null,"child" to "child",
             " " to null,"child" to " ","x".repeat(4097) to null)) {
-            assertNull(FolderListingScope.resolve("root",target,parent))
+            assertNull(TreeReadScope.resolve("root",target,parent))
         }
     }
     @Test fun depthBoundEnforced() {

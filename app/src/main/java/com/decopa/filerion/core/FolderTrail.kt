@@ -37,9 +37,9 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
     }
 }
 
-/** Bounded opaque directory identities; provider containment remains a live
+/** Bounded opaque tree read identities; provider containment remains a live
  * observation, not a proof of direct parenthood or immutable topology. */
-internal class FolderListingScope private constructor(val root: String, val target: String, val parent: String) {
+internal class TreeReadScope private constructor(val root: String, val target: String, val parent: String) {
     fun permits(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean,
                 childOf: (String,String) -> Boolean): Boolean {
         fun grants(): Boolean = treeGranted() && documentGranted(target) &&
@@ -53,7 +53,7 @@ internal class FolderListingScope private constructor(val root: String, val targ
     }
 
     companion object {
-        fun resolve(root: String, documentId: String?, parentId: String?): FolderListingScope? {
+        fun resolve(root: String, documentId: String?, parentId: String?): TreeReadScope? {
             fun valid(id: String) = id.isNotBlank() && id.length <= 4096
             if (!valid(root) || (documentId == null && parentId != null)) return null
             val target = documentId ?: root
@@ -61,7 +61,7 @@ internal class FolderListingScope private constructor(val root: String, val targ
             if (!valid(target) || !valid(parent) ||
                 (documentId != null && target == root) ||
                 (target != root && parent == target)) return null
-            return FolderListingScope(root,target,parent)
+            return TreeReadScope(root,target,parent)
         }
     }
 }
