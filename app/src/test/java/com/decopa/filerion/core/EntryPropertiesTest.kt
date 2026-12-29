@@ -21,6 +21,11 @@ class EntryPropertiesTest {
         val e = row("a")
         assertNull(EntryProperties.from(e, list(e.copy())))
         assertNull(EntryProperties.from(e, list(row("b"))))
+        assertNull(EntryProperties.from(e, list(e,e)))
+        assertNull(EntryProperties.from(e, list(e.copy(displayName = "alias"),e)))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { row("other-$it") }
+        assertNotNull(EntryProperties.from(e, DirectoryResult.Entries(others+e,false)))
+        assertNull(EntryProperties.from(e, DirectoryResult.Entries(others+e+row("extra"),false)))
     }
 
     @Test fun sanitizesDisplayFieldsWithoutExposingIdentity() {

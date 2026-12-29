@@ -149,6 +149,11 @@ class ZipPreviewWorkspaceTest {
         val listing = DirectoryResult.Entries(listOf(entry),true)
         assertTrue(ZipPreviewPolicy.eligible(entry,listing))
         assertFalse(ZipPreviewPolicy.eligible(entry.copy(),listing))
+        assertFalse(ZipPreviewPolicy.eligible(entry,listing.copy(entries=listOf(entry,entry))))
+        assertFalse(ZipPreviewPolicy.eligible(entry,listing.copy(entries=listOf(entry.copy(displayName="alias"),entry))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { entry.copy(documentId="other-$it") }
+        assertTrue(ZipPreviewPolicy.eligible(entry,listing.copy(entries=others+entry,complete=false)))
+        assertFalse(ZipPreviewPolicy.eligible(entry,listing.copy(entries=others+entry+entry.copy(documentId="extra"),complete=false)))
         for (other in listOf(entry.copy(mimeType="application/octet-stream"),
             entry.copy(sizeBytes=21),entry.copy(sizeBytes=ZipMetadataIndex.MAX_ARCHIVE+1))) {
             assertFalse(ZipPreviewPolicy.eligible(other,DirectoryResult.Entries(listOf(other),true)))

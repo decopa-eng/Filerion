@@ -42,7 +42,7 @@ internal object ZipMemberView {
 
 internal object ZipPreviewPolicy {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        listing.entries.any { it === entry } && !entry.isDirectory &&
+        DirectoryListing.containsUniqueRow(entry,listing) && !entry.isDirectory &&
             (entry.mimeType == "application/zip" || entry.mimeType == "application/x-zip-compressed") &&
             (entry.sizeBytes == null || entry.sizeBytes in 22L..ZipMetadataIndex.MAX_ARCHIVE)
 }

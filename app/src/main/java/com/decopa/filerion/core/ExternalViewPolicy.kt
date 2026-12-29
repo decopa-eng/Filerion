@@ -14,5 +14,5 @@ object ExternalViewPolicy {
     )
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType in types && listing.entries.any { it === entry }
+        entry.mimeType in types && DirectoryListing.containsUniqueRow(entry,listing)
 }

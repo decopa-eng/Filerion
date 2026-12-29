@@ -9,7 +9,7 @@ data class EntryProperties(val name: String, val kind: EntryKind,
                            val mime: String?, val bytes: Long?, val modifiedMillis: Long?) {
     companion object {
         fun from(entry: DirectoryEntry, listing: DirectoryResult.Entries): EntryProperties? {
-            if (listing.entries.none { it === entry }) return null
+            if (!DirectoryListing.containsUniqueRow(entry,listing)) return null
             val kind = when {
                 entry.isDirectory -> EntryKind.FOLDER
                 StorageAnalysis.kindOf(entry) == null -> EntryKind.UNKNOWN

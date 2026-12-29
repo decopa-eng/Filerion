@@ -16,7 +16,7 @@ object ImagePreviewPolicy {
     private val types = setOf("image/jpeg", "image/png", "image/webp")
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType in types && listing.entries.any { it === entry } &&
+        entry.mimeType in types && DirectoryListing.containsUniqueRow(entry,listing) &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES.toLong())
 
     fun dimensions(width: Int, height: Int): PreviewDimensions {

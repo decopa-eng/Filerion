@@ -23,6 +23,12 @@ class ImagePreviewPolicyTest {
     @Test fun observedObjectAndDeclaredSizeRequiredWhenKnown() {
         val e = entry("image/jpeg", 1)
         assertFalse(ImagePreviewPolicy.eligible(e.copy(), DirectoryResult.Entries(listOf(e), true)))
+        val listing = DirectoryResult.Entries(listOf(e),false)
+        assertFalse(ImagePreviewPolicy.eligible(e,listing.copy(entries=listOf(e,e))))
+        assertFalse(ImagePreviewPolicy.eligible(e,listing.copy(entries=listOf(e.copy(displayName="alias"),e))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { e.copy(documentId="other-$it") }
+        assertTrue(ImagePreviewPolicy.eligible(e,listing.copy(entries=others+e)))
+        assertFalse(ImagePreviewPolicy.eligible(e,listing.copy(entries=others+e+e.copy(documentId="extra"))))
         assertFalse(eligible(entry("image/jpeg", 0)))
         assertFalse(eligible(entry("image/jpeg", ImagePreviewPolicy.MAX_BYTES.toLong() + 1)))
         assertTrue(eligible(entry("image/jpeg", ImagePreviewPolicy.MAX_BYTES.toLong())))

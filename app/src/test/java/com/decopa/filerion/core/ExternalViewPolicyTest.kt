@@ -51,6 +51,11 @@ class ExternalViewPolicyTest {
         val snapshot = DirectoryResult.Entries(listOf(e), false)
         assertTrue(ExternalViewPolicy.eligible(e, snapshot))
         assertFalse(ExternalViewPolicy.eligible(e.copy(documentId = "other"), snapshot))
+        assertFalse(ExternalViewPolicy.eligible(e,snapshot.copy(entries=listOf(e,e))))
+        assertFalse(ExternalViewPolicy.eligible(e,snapshot.copy(entries=listOf(e.copy(displayName="alias"),e))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { e.copy(documentId="other-$it") }
+        assertTrue(ExternalViewPolicy.eligible(e,snapshot.copy(entries=others+e)))
+        assertFalse(ExternalViewPolicy.eligible(e,snapshot.copy(entries=others+e+e.copy(documentId="extra"))))
     }
 
     @Test fun noncanonicalMimeIsNotSilentlyExpanded() {
