@@ -3075,6 +3075,36 @@
       "host_run": 52499236960,
       "host_evidence": "docs/quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json",
       "method_index": "docs/quality/JUNIT-METHODS-52499236960.json"
+    },
+    {
+      "key": "root_view_preset_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "02034b51a62a5537b41ee163717c5485377c6d03",
+      "methods": [
+        "rootViewPresetMatchesExactReopenedRootsWithoutOrderFallback"
+      ],
+      "covered": "Exact complete reopened synthetic root fingerprint set matched independently of order; duplicate, different provider, unsupported subfolder and malformed/future schema rejected; original root identity unchanged.",
+      "gap": "No real OS grant/profile, provider ID reuse, Android persistence/restart or full location restoration. Hashes are correlation metadata, not authority.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "47c9b9ce856c88417dca79254a2bc4449552d85f",
+      "host_run": 52501149525,
+      "host_evidence": "docs/quality/ROOT-VIEW-PRESET-BUILD-52501149525.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52501149525.json"
+    },
+    {
+      "key": "portable_preset_numbered_names_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "02034b51a62a5537b41ee163717c5485377c6d03",
+      "methods": [
+        "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+      ],
+      "covered": "Exact observed portable preset rows admit normal and positive numbered collision names, reject malformed suffixes, ambiguous rows and invalid bounded stream content.",
+      "gap": "No actual picker filename behavior, provider import/export or complete collection resolution.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "47c9b9ce856c88417dca79254a2bc4449552d85f",
+      "host_run": 52501149525,
+      "host_evidence": "docs/quality/ROOT-VIEW-PRESET-BUILD-52501149525.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52501149525.json"
     }
   ],
   "rows": [
@@ -12115,7 +12145,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "explorer_tabs_exact"
+        "explorer_tabs_exact",
+        "root_view_preset_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -12132,6 +12163,17 @@
             "Save workspace; restart; remount different volume; revoke grant; switch tabs and try unresolved navigation."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "root_view_preset_exact",
+          "methods": [
+            "rootViewPresetMatchesExactReopenedRootsWithoutOrderFallback"
+          ],
+          "registry_steps": [
+            "Save workspace; restart; remount different volume; revoke grant; switch tabs and try unresolved navigation."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No real OS grant/profile, provider ID reuse, Android persistence/restart or full location restoration. Hashes are correlation metadata, not authority."
         }
       ]
     },
@@ -12212,7 +12254,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "workspace_view_preset_exact"
+        "workspace_view_preset_exact",
+        "root_view_preset_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -12228,6 +12271,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Pure enum preset serialization and in-memory exact current tab application only. Android persistence, actual clear and full restore scenario not_run."
+        },
+        {
+          "group": "root_view_preset_exact",
+          "methods": [
+            "rootViewPresetMatchesExactReopenedRootsWithoutOrderFallback"
+          ],
+          "registry_steps": [
+            "Save/restore; clear saved data; inspect serialization; reopen revoked remote and locked vault after restart."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No real OS grant/profile, provider ID reuse, Android persistence/restart or full location restoration. Hashes are correlation metadata, not authority."
         }
       ]
     },
@@ -12433,7 +12487,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "portable_view_preset_exact"
+        "portable_view_preset_exact",
+        "portable_preset_numbered_names_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -12449,6 +12504,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Enum-only preset file and synthetic stream; actual provider export/import and full collection resolution not_run."
+        },
+        {
+          "group": "portable_preset_numbered_names_exact",
+          "methods": [
+            "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+          ],
+          "registry_steps": [
+            "Export; inspect fields; import invalid and valid fixtures; attempt reference resolution without grant."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual picker filename behavior, provider import/export or complete collection resolution."
         }
       ]
     },
@@ -19052,6 +19118,26 @@
       "added_direct_groups": [],
       "note": "Reuse exact already verified view-preset/portable-file assertions for TST-099/100/109/442. No new runtime change, no new test and no product acceptance; network profile, OS backup/restart, concurrent persistence and actual migration not inferred.",
       "method_index": "docs/quality/JUNIT-METHODS-52499236960.json",
+      "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "47c9b9ce856c88417dca79254a2bc4449552d85f",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "root_view_preset_exact",
+        "portable_preset_numbered_names_exact"
+      ],
+      "note": "786/786 exact root view preset build; TST-288/291/298 retain partial host only, no classification or product status changes.",
+      "method_index": "docs/quality/JUNIT-METHODS-52501149525.json",
       "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }
