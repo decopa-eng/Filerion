@@ -38,6 +38,7 @@ import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.WorkspaceViewPreset
+import com.decopa.filerion.core.RootViewPreset
 import com.decopa.filerion.storage.SafScopedReader
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
@@ -3771,7 +3772,8 @@ class MainActivity : Activity() {
         val expectedActive = tabs.active
         val options = arrayOf(getString(R.string.workspace_views_save),
             getString(R.string.workspace_views_apply),getString(R.string.workspace_views_forget),
-            getString(R.string.workspace_views_export))
+            getString(R.string.workspace_views_export),getString(R.string.workspace_roots_save),
+            getString(R.string.workspace_roots_apply))
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(this)
             .setTitle(R.string.workspace_views_title)
@@ -3780,7 +3782,7 @@ class MainActivity : Activity() {
                     val current = tabs.tabs
                     if (tabs.active !== expectedActive || current.size != expected.size ||
                         current.indices.any { current[it] !== expected[it] }) return@consumePrivateDialog
-                    if (index !in 0..3) return@consumePrivateDialog
+                    if (index !in 0..5) return@consumePrivateDialog
                     if (index == 3) exportWorkspaceViews(expected) else workspaceViews(index,expected)
                 }
             }
@@ -3871,6 +3873,12 @@ class MainActivity : Activity() {
             return
         }
         val captured = if (action == 0) WorkspaceViewPreset.capture(expected) ?: return else null
+        val rootCaptured = if (action == 4) RootViewPreset.capture(expected,Uri::toString) else null
+        if (action == 4 && rootCaptured == null) {
+            folderPickerNotice = R.string.workspace_roots_mismatch
+            render()
+            return
+        }
         val token = epoch.begin()
         loading = true
         folderPickerNotice = null
@@ -3888,8 +3896,18 @@ class MainActivity : Activity() {
                             if (restored == null) R.string.workspace_views_missing
                             else R.string.workspace_views_applied
                         }
-                        else -> if (preferences.edit().remove("preset").commit())
+                        2 -> if (preferences.edit().remove("preset").remove("root_preset").commit())
                             R.string.workspace_views_forgotten else R.string.workspace_views_failed
+                        4 -> if (preferences.edit().putString("root_preset",requireNotNull(rootCaptured).encode()).commit())
+                            R.string.workspace_roots_saved else R.string.workspace_views_failed
+                        5 -> {
+                            val stored = preferences.getString("root_preset",null)?.let(RootViewPreset::decode)
+                            restored = stored?.match(expected,Uri::toString)
+                            if (stored == null) R.string.workspace_views_missing
+                            else if (restored == null) R.string.workspace_roots_mismatch
+                            else R.string.workspace_views_applied
+                        }
+                        else -> R.string.workspace_views_failed
                     }
                 } catch (_: Exception) { R.string.workspace_views_failed }
                 runOnUiThread {

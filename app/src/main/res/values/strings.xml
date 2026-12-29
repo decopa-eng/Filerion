@@ -153,6 +153,10 @@
     <string name="workspace_views_open">Open the required number of folders with current access first.</string>
     <string name="workspace_views_failed">Unable to read or write view settings.</string>
     <string name="workspace_views_export">Export current view settings to a file</string>
+    <string name="workspace_roots_save">Save settings for these exact root folders (local only)</string>
+    <string name="workspace_roots_apply">Apply settings to the same reopened root folders</string>
+    <string name="workspace_roots_saved">Root-specific settings saved locally as identity fingerprints, not locations or grants.</string>
+    <string name="workspace_roots_mismatch">Open the same distinct authorized root folders, at their roots, first. No settings were applied.</string>
     <string name="workspace_views_import">Import view settings</string>
     <string name="workspace_views_import_notice">This file contains %1$d tab view preferences only. Open the same number of authorized folders to apply them in order. No locations or grants will be imported. Nothing is saved automatically.</string>
     <string name="workspace_views_import_row">Tab %1$d: %2$s / %3$s</string>

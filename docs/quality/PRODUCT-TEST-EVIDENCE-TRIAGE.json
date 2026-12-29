@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 219,
+    "direct_partial_host": 220,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 143,
+    "unmatched_direct_evidence": 142,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3060,6 +3060,21 @@
       "host_run": 52496941757,
       "host_evidence": "docs/quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json",
       "method_index": "docs/quality/JUNIT-METHODS-52496941757.json"
+    },
+    {
+      "key": "portable_view_preset_exact",
+      "name": "ExplorerTabsTest",
+      "blob_sha": "9338e6491b87a135680a4ff70696e1ed0624ba78",
+      "methods": [
+        "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+      ],
+      "covered": "Exact bounded ASCII preset file, unique observed row, length/sentinel/cancellation and malformed credential/profile fields rejected; valid schema roundtrip.",
+      "gap": "No actual picker/provider, full collection references, foreign profile object resolution, device acceptance or release.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExplorerTabsTest.kt",
+      "app_source": "5c44234902e47f6dc8db24e7a513437152a7a00b",
+      "host_run": 52499236960,
+      "host_evidence": "docs/quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52499236960.json"
     }
   ],
   "rows": [
@@ -12347,11 +12362,26 @@
         "FLR-09"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "portable_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact portable nonsecret preset file assertions; full collection/reference import and actual provider acceptance remain open.",
+      "host_method_refs": [
+        {
+          "group": "portable_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+          ],
+          "registry_steps": [
+            "Export; inspect fields; import invalid and valid fixtures; attempt reference resolution without grant."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Enum-only preset file and synthetic stream; actual provider export/import and full collection resolution not_run."
+        }
+      ]
     },
     {
       "id": "TST-299",
@@ -18891,6 +18921,25 @@
       "note": "784/784 exact nonsecret workspace view preset build; TST-291 narrow host evidence only, no product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52496941757.json",
       "rows_with_method_subsets": 224,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "5c44234902e47f6dc8db24e7a513437152a7a00b",
+      "previous_counts": {
+        "direct_partial_host": 219,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 143,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "portable_view_preset_exact"
+      ],
+      "note": "785/785 exact portable preset build; TST-298 narrow partial host only.",
+      "method_index": "docs/quality/JUNIT-METHODS-52499236960.json",
+      "rows_with_method_subsets": 225,
       "remaining_provisional_links": 0
     }
   ]
