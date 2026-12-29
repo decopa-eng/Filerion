@@ -2358,7 +2358,10 @@ class MainActivity : Activity() {
     private fun showWaveHeader(header: WaveHeaderPreview.Header) {
         val lines = listOf(
             getString(R.string.wave_header_notice),
-            getString(R.string.wave_header_format,header.channels,header.sampleRate,header.bits),
+            getString(R.string.wave_header_format,header.channels,header.sampleRate,header.bits,header.validBits),
+            getString(R.string.wave_header_mask,header.channelMask?.takeUnless { it == 0L }?.let {
+                "0x"+java.lang.Long.toHexString(it).uppercase(java.util.Locale.ROOT)
+            } ?: getString(R.string.metadata_unknown)),
             getString(R.string.wave_header_declared,header.dataBytes,header.declaredFrames,header.declaredContainerBytes),
             getString(R.string.wave_header_duration,header.declaredDurationMillis)
         )

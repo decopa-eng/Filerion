@@ -5,14 +5,17 @@ import java.io.InputStream
 import java.io.InterruptedIOException
 import java.util.Locale
 
-/** Bounded RIFF/WAVE canonical integer PCM header inspection. The first
+/** Bounded RIFF/WAVE integer PCM header inspection, including exact extensible PCM. The first
  * data chunk is declared metadata, not observed audio or decoder capability. */
 internal object WaveHeaderPreview {
     const val MAX_PREFIX = 64 * 1024
     private const val MAX_CHUNKS = 64
+    // KSDATAFORMAT_SUBTYPE_PCM (00000001-0000-0010-8000-00AA00389B71), RIFF byte order.
+    private val pcmGuid = byteArrayOf(1,0,0,0,0,0,16,0,0x80.toByte(),0,0,0xaa.toByte(),0,0x38,0x9b.toByte(),0x71)
 
     data class Header(val channels: Int, val sampleRate: Long, val bits: Int,
-                      val blockAlign: Int, val dataBytes: Long, val declaredContainerBytes: Long) {
+                      val blockAlign: Int, val dataBytes: Long, val declaredContainerBytes: Long,
+                      val validBits: Int = bits, val channelMask: Long? = null) {
         val declaredFrames: Long get() = dataBytes / blockAlign
         val declaredDurationMillis: Long get() = declaredFrames * 1000L / sampleRate
     }
@@ -65,6 +68,8 @@ internal object WaveHeaderPreview {
                 var rate = 0L
                 var bits = 0
                 var align = 0
+                var validBits = 0
+                var channelMask: Long? = null
                 var formatSeen = false
                 var observed: Header? = null
                 for (chunk in 0 until MAX_CHUNKS) {
@@ -76,21 +81,40 @@ internal object WaveHeaderPreview {
                     if (padded > end-position) invalid()
                     when {
                         tag(0,"fmt ") -> {
-                            if (formatSeen || length != 16L) invalid()
-                            readExact(16)
+                            if (formatSeen || length !in setOf(16L,18L,40L)) invalid()
+                            readExact(length.toInt())
+                            val format = u16(0)
                             channels = u16(2)
                             rate = u32(4)
                             val byteRate = u32(8)
                             align = u16(12)
                             bits = u16(14)
-                            if (u16(0) != 1 || channels !in 1..32 || rate !in 1L..768000L ||
+                            if (channels !in 1..32 || rate !in 1L..768000L ||
                                 bits !in setOf(8,16,24,32) || align != channels*(bits/8) ||
                                 byteRate != rate*align) invalid()
+                            when (format) {
+                                1 -> {
+                                    if (length != 16L && (length != 18L || u16(16) != 0)) invalid()
+                                    validBits = bits
+                                }
+                                0xfffe -> {
+                                    if (length != 40L || u16(16) != 22 ||
+                                        pcmGuid.indices.any { scratch[24+it] != pcmGuid[it] }) invalid()
+                                    validBits = u16(18)
+                                    val mask = u32(20)
+                                    // Only standard speaker-position bits are admitted. Zero
+                                    // is unspecified; a nonzero mask must match channel count.
+                                    if (validBits !in 1..bits || mask and 0xfffc0000L != 0L ||
+                                        (mask != 0L && java.lang.Long.bitCount(mask) != channels)) invalid()
+                                    channelMask = mask
+                                }
+                                else -> invalid()
+                            }
                             formatSeen = true
                         }
                         tag(0,"data") -> {
                             if (!formatSeen || length % align != 0L) invalid()
-                            observed = Header(channels,rate,bits,align,length,end)
+                            observed = Header(channels,rate,bits,align,length,end,validBits,channelMask)
                             break
                         }
                         else -> {

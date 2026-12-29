@@ -21,6 +21,28 @@ class WaveHeaderPreviewTest {
         return b.array()
     }
 
+    private fun extended(extensible: Boolean): ByteArray {
+        val fmt = if (extensible) 40 else 18
+        val dataBytes = if (extensible) 48 else 8
+        val size = 12+8+fmt+8+dataBytes
+        val b = ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN)
+        fun tag(s: String) { b.put(s.toByteArray(Charsets.US_ASCII)) }
+        tag("RIFF"); b.putInt(size-8); tag("WAVE"); tag("fmt "); b.putInt(fmt)
+        if (extensible) {
+            b.putShort(0xfffe.toShort()); b.putShort(6); b.putInt(48000); b.putInt(1152000)
+            b.putShort(24); b.putShort(32); b.putShort(22); b.putShort(24); b.putInt(0x3f)
+            // Literal independently assembled GUID fields, not production parser constants.
+            b.putInt(1); b.putShort(0); b.putShort(0x10)
+            b.put(0x80.toByte()); b.put(0); b.put(0); b.put(0xaa.toByte())
+            b.put(0); b.put(0x38); b.put(0x9b.toByte()); b.put(0x71)
+        } else {
+            b.putShort(1); b.putShort(2); b.putInt(48000); b.putInt(192000)
+            b.putShort(4); b.putShort(16); b.putShort(0)
+        }
+        tag("data"); b.putInt(dataBytes)
+        return b.array()
+    }
+
     private fun denied(block: () -> Unit) {
         try { block(); fail("Invalid or cancelled WAVE inspection returned") }
         catch (_: IOException) { }
@@ -54,6 +76,17 @@ class WaveHeaderPreviewTest {
             22 to 0,24 to 0,29 to 0,32 to 3,34 to 12,36 to 0,40 to 7,40 to 12)) {
             denied { read(bytes.copyOf().also { it[offset] = value.toByte() }) }
         }
+        val ex = extended(true)
+        val standard = extended(false)
+        assertEquals(WaveHeaderPreview.Header(2,48000,16,4,8,standard.size.toLong()),read(standard))
+        assertEquals(WaveHeaderPreview.Header(6,48000,32,24,48,ex.size.toLong(),24,0x3f),read(ex))
+        assertEquals(0L,read(ex.copyOf().also {
+            ByteBuffer.wrap(it).order(ByteOrder.LITTLE_ENDIAN).putInt(40,0)
+        }).channelMask)
+        for ((offset,value) in listOf(36 to 21,38 to 0,38 to 33,40 to 1,42 to 4,44 to 3,59 to 0)) {
+            denied { read(ex.copyOf().also { it[offset] = value.toByte() }) }
+        }
+        denied { read(standard.copyOf().also { it[36]=1 }) }
         val huge = fixture(true).also {
             ByteBuffer.wrap(it).order(ByteOrder.LITTLE_ENDIAN).putInt(4,131072).putInt(16,65536)
         }

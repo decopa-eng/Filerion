@@ -4,6 +4,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Extended WAV candidate (2026-12-29):** exact 18-byte PCM and 40-byte extensible PCM header subset, distinct valid/container bits, exact subformat and bounded mask validation; expanded existing method, 802 expected. No audio read, actual decoder or playback evidence. Exact changed-source CI required; previous 801-test receipt remains authoritative until newer exact evidence is observed.
+
 - **New source candidate (2026-12-29):** canonical integer PCM WAV header read-only inspection (TST-057 adjacent, not playback or codec qualification). One targeted method, 802 expected; new ordinary CI required. The prior verified 801-test receipt remains authoritative until exact changed-source CI is observed.
 
 - **Current verified build (2026-12-29):** [binary positions](../quality/COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json), source `f7d10f154788e55d55dd5c7dd93d00119b442f7a`, 801/801 in 104 reports, signed 4927629-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52533042250.json). TST-038/338 exact partial host only. Final hash cancellation refinement requires exact CI; actual provider/device and release remain open.
