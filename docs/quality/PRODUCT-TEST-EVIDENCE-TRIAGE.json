@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 217,
+    "direct_partial_host": 218,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 145,
+    "unmatched_direct_evidence": 144,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -2787,6 +2787,21 @@
       "host_run": 52415306395,
       "host_evidence": "docs/quality/PLAIN-TEXT-DIGEST-BUILD-52415306395.json",
       "method_index": "docs/quality/JUNIT-METHODS-52415306395.json"
+    },
+    {
+      "key": "html_source_literal_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "8f603a01a5f9866e7e8075976fe1bc4edcafd2ab",
+      "methods": [
+        "htmlRemainsLiteralPlainText"
+      ],
+      "covered": "Unique exact HTML row admission and literal script/remote image/link source text; one-open original byte digest.",
+      "gap": "Actual provider/UI, network instrumentation, PDF actions and attachments, passive rendered documents and external action qualification not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "a2f439190ffd3c18efd39c916fe3406fae7ea21f",
+      "host_run": 52416513363,
+      "host_evidence": "docs/quality/HTML-SOURCE-PREVIEW-BUILD-52416513363.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52416513363.json"
     }
   ],
   "rows": [
@@ -14340,11 +14355,26 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "html_source_literal_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact HTML source-only host assertion; actual device/network and remaining document representation qualification not_run.",
+      "host_method_refs": [
+        {
+          "group": "html_source_literal_exact",
+          "methods": [
+            "htmlRemainsLiteralPlainText"
+          ],
+          "registry_steps": [
+            "Preview offline and with network instrumentation; attempt embedded action and explicit link."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, network instrumentation, PDF actions and attachments, passive rendered documents and external action qualification not_run."
+        }
+      ]
     },
     {
       "id": "TST-382",
@@ -17932,6 +17962,25 @@
       "note": "776/776 exact complete plain text digest evidence; source-only HTML candidate integrated; exact changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52415306395.json",
       "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "a2f439190ffd3c18efd39c916fe3406fae7ea21f",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "html_source_literal_exact"
+      ],
+      "note": "776/776 exact HTML source host evidence; direct observed digest comparison integrated; changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52416513363.json",
+      "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }
   ]

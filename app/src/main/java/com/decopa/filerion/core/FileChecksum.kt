@@ -47,9 +47,15 @@ internal object FileChecksum {
     }
 
     /** Exactly 64 ASCII hex digits, no filename, prefix, whitespace or manifest grammar. */
-    fun matches(observed: StagedCopyEvidence, expected: String): Boolean? {
-        if (expected.length != 64 || expected.any { it !in '0'..'9' &&
-                it !in 'a'..'f' && it !in 'A'..'F' }) return null
-        return observed.sha256.equals(expected,ignoreCase=true)
+    fun matches(observed: StagedCopyEvidence, expected: String): Boolean? =
+        matchesDigest(observed.sha256,expected)
+
+    /** Compare retained observation only; no file open or current-version assertion. */
+    fun matchesDigest(observedSha256: String, expected: String): Boolean? {
+        fun valid(value: String) = value.length == 64 && value.all {
+            it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F'
+        }
+        if (!valid(observedSha256) || !valid(expected)) return null
+        return observedSha256.equals(expected,ignoreCase=true)
     }
 }

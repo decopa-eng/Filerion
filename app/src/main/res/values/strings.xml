@@ -492,4 +492,5 @@
     <string name="preview_digest_unavailable">Partial preview: no whole-file SHA-256 digest is displayed.</string>
     <string name="html_source_preview_title">HTML source preview</string>
     <string name="html_source_preview_notice">Literal HTML source only. No page rendering, scripts, link launch or remote resource loading. Unsafe formatting characters may be replaced.</string>
+    <string name="preview_digest_compare_notice">Compare against the bytes observed in the preview. No file reread; current content is not revalidated.</string>
 </resources>

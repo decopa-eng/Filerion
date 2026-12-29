@@ -1921,8 +1921,8 @@ class MainActivity : Activity() {
                     when (preview) {
                         is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId,mode == PreviewMode.HTML_SOURCE)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
-                        is PreviewContent.Csv -> showCsvPreview(preview.value)
-                        is PreviewContent.Json -> showJsonPreview(preview.value)
+                        is PreviewContent.Csv -> showCsvPreview(preview.value,snapshot,tabId)
+                        is PreviewContent.Json -> showJsonPreview(preview.value,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -1963,7 +1963,9 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showJsonPreview(value: JsonPreview.Observation) {
+    private fun showJsonPreview(value: JsonPreview.Observation, snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1983,13 +1985,17 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.json_preview_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        bindPreviewDigestComparison(dialog,tab,snapshot,value.sourceSha256)
     }
 
-    private fun showCsvPreview(value: CsvPreview.Observation) {
+    private fun showCsvPreview(value: CsvPreview.Observation, snapshot: DirectoryResult.Entries, tabId: Long) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -2011,10 +2017,12 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.csv_preview_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        bindPreviewDigestComparison(dialog,tab,snapshot,value.sourceSha256)
     }
 
     private fun showSubtitlePreview(value: SubtitlePreview.Observation) {
@@ -2140,8 +2148,8 @@ class MainActivity : Activity() {
 
     private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long,
                             htmlSource: Boolean) {
-        if (!active || loading || pickerOpen || exportSession.busy ||
-            result !== snapshot || tabs.active?.id != tabId) return
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -2187,6 +2195,10 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this)
             .setTitle(if (htmlSource) R.string.html_source_preview_title else R.string.preview_text)
             .setView(ScrollView(this).apply { addView(content) })
+            .apply {
+                if (!preview.truncated && sourceDigest != null)
+                    setNeutralButton(R.string.checksum_compare,null)
+            }
             .setPositiveButton(android.R.string.ok, null)
             .create()
         propertiesDialog = dialog
@@ -2199,8 +2211,8 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: Editable?) = Unit
         })
         find.setOnClickListener {
-            if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
-                tabs.active?.id != tabId || propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
             val found = PreviewFind.find(preview,input.text.toString())
             if (found == null) {
                 status.setText(R.string.preview_find_invalid)
@@ -2227,6 +2239,80 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener {
             input.text?.clear()
             shown.text = ""
+            status.text = ""
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        if (!preview.truncated && sourceDigest != null)
+            bindPreviewDigestComparison(dialog,tab,snapshot,sourceDigest)
+    }
+
+    /** The comparison consumes this exact foreground dialog and retains only
+     * its already observed digest. It never reopens the provider. */
+    private fun bindPreviewDigestComparison(dialog: AlertDialog, tab: ExplorerTab<Uri>,
+                                            snapshot: DirectoryResult.Entries, digest: String) {
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                showPreviewDigestComparison(tab,snapshot,digest)
+            }
+        }
+    }
+
+    private fun showPreviewDigestComparison(tab: ExplorerTab<Uri>,
+                                            snapshot: DirectoryResult.Entries, digest: String) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.structured_preview_digest,digest)
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                setText(R.string.preview_digest_compare_notice)
+            })
+        }
+        val expected = EditText(this).apply {
+            hint = getString(R.string.checksum_expected)
+            contentDescription = getString(R.string.checksum_expected)
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            textDirection = View.TEXT_DIRECTION_LTR
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                FileChecksum.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+        }
+        val check = Button(this).apply { setText(R.string.checksum_compare) }
+        content.addView(expected)
+        content.addView(check)
+        content.addView(status)
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.checksum_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        expected.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { status.text = "" }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        check.setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            status.setText(when (FileChecksum.matchesDigest(digest,expected.text.toString())) {
+                true -> R.string.checksum_match
+                false -> R.string.checksum_mismatch
+                null -> R.string.checksum_invalid
+            })
+        }
+        dialog.setOnDismissListener {
+            expected.text?.clear()
             status.text = ""
             if (propertiesDialog === dialog) propertiesDialog = null
         }

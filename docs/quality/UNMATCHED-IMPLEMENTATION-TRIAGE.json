@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 145,
+  "unmatched_count": 144,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -149,7 +149,6 @@
         "TST-376",
         "TST-377",
         "TST-380",
-        "TST-381",
         "TST-383",
         "TST-405",
         "TST-423"
@@ -424,5 +423,12 @@
     "follow_up": "Exact explicit semicolon CSV passed 774/774; narrow partial host linked.",
     "evidence": "docs/quality/CSV-PREVIEW-BUILD-52397376891.json",
     "follow_up_evidence": "docs/quality/CSV-SEMICOLON-BUILD-52399677064.json"
+  },
+  "html_source_slice": {
+    "ids": [
+      "TST-381"
+    ],
+    "scope": "Exact source-only literal HTML host assertion; not rendered or actual network/device qualification.",
+    "evidence": "docs/quality/HTML-SOURCE-PREVIEW-BUILD-52416513363.json"
   }
 }

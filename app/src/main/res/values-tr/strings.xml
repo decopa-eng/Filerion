@@ -492,4 +492,5 @@
     <string name="preview_digest_unavailable">Kısmi önizleme: tam dosya SHA-256 özeti gösterilmez.</string>
     <string name="html_source_preview_title">HTML kaynak önizleme</string>
     <string name="html_source_preview_notice">Yalnızca HTML kaynak metni gösterilir. Sayfa oluşturulmaz; betikler, bağlantılar ve uzak kaynaklar çalıştırılmaz. Güvensiz biçim karakterleri değiştirilebilir.</string>
+    <string name="preview_digest_compare_notice">Önizlemede okunan baytların özetiyle karşılaştırılır. Dosya yeniden okunmaz; güncel içeriğin aynı olduğu doğrulanmaz.</string>
 </resources>

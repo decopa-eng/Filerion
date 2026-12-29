@@ -29,7 +29,13 @@ class FileChecksumTest {
         assertEquals(true,FileChecksum.matches(result,expected.uppercase(java.util.Locale.ROOT)))
         assertEquals(false,FileChecksum.matches(result,"0".repeat(64)))
         for (bad in listOf("",expected+" ",expected+"  example.txt","sha256:"+expected,
-            "ａ"+expected.drop(1),"g"+expected.drop(1))) assertNull(FileChecksum.matches(result,bad))
+            "ａ"+expected.drop(1),"g"+expected.drop(1))) {
+            assertNull(FileChecksum.matches(result,bad))
+            assertNull(FileChecksum.matchesDigest(expected,bad))
+            assertNull(FileChecksum.matchesDigest(bad,expected))
+        }
+        assertEquals(true,FileChecksum.matchesDigest(expected,expected.uppercase(java.util.Locale.ROOT)))
+        assertEquals(false,FileChecksum.matchesDigest(expected,"0".repeat(64)))
     }
 
     @Test fun staleUnknownMimeFolderAndOversizeNeverOpenSource() {
