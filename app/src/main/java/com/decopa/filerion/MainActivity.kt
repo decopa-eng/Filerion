@@ -3323,8 +3323,9 @@ class MainActivity : Activity() {
     }
 
     private fun enterFolder(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
-        if (!active || loading || pickerOpen || result !== snapshot || tree == null) return
-        val next = trail.enter(entry, snapshot)
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val next = tab.trail.enter(entry, snapshot)
         if (next == null) {
             message = R.string.navigation_blocked
             render()
@@ -3336,8 +3337,20 @@ class MainActivity : Activity() {
     }
 
     private fun showFolderPath(expected: FolderTrail, tabId: Long) {
-        if (!active || pickerOpen || exportLoading || exportSession.busy ||
-            tabs.active?.id != tabId || trail !== expected) return
+        val tab = tabs.active?.takeIf { it.id == tabId && it.trail === expected } ?: return
+        // Ancestor navigation is also available while a listing is loading.
+        // Do not require a completed snapshot for this read-only navigation.
+        fun currentPath(): Boolean {
+            if (!active || pickerOpen || exportLoading || exportSession.busy ||
+                tabs.active !== tab || trail !== expected || tree != tab.root) return false
+            if (isGrantedTree(tab.root)) return true
+            cancelQuery()
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return false
+        }
+        if (!currentPath()) return
         val names = listOf(getString(R.string.selected_root)) + expected.labels().map {
             DisplayLabel.safe(it).take(80).ifBlank { getString(R.string.unknown_name) }
         }
@@ -3349,18 +3362,7 @@ class MainActivity : Activity() {
         val snapshot = result as? DirectoryResult.Entries
         val builder = AlertDialog.Builder(this)
             .setTitle(R.string.folder_path)
-            .setItems(labels) { _, depth ->
-                if (active && !pickerOpen && !exportLoading && !exportSession.busy &&
-                    tabs.active?.id == tabId && trail === expected && depth != expected.depth) {
-                    val next = expected.ancestor(depth)
-                    if (next != null) {
-                        cancelQuery()
-                        tabs.navigate(next)
-                        result = null
-                        load()
-                    }
-                }
-            }
+            .setItems(labels,null)
             .setNegativeButton(android.R.string.cancel, null)
         if (!loading && snapshot != null) {
             builder.setNeutralButton(R.string.address_title,null)
@@ -3370,37 +3372,35 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.listView?.apply {
+            isSaveEnabled = false
+            setOnItemClickListener { _,_,depth,_ ->
+                if (propertiesDialog !== dialog || !dialog.isShowing || !currentPath())
+                    return@setOnItemClickListener
+                if (depth == expected.depth) {
+                    dialog.dismiss()
+                    return@setOnItemClickListener
+                }
+                val next = expected.ancestor(depth) ?: return@setOnItemClickListener
+                cancelQuery()
+                tabs.navigate(next)
+                result = null
+                load()
+            }
+        }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
-            if (snapshot == null || propertiesDialog !== dialog || !dialog.isShowing ||
-                !active || loading || pickerOpen || exportSession.busy ||
-                tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
-            dialog.dismiss()
-            showChildAddress(expected,tabId,snapshot)
+            if (snapshot == null || !currentPath()) return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) { showChildAddress(expected,tabId,snapshot) }
         }
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
-            if (snapshot == null || propertiesDialog !== dialog || !dialog.isShowing ||
-                !active || loading || pickerOpen || exportSession.busy ||
-                tabs.active?.id != tabId || trail !== expected || result !== snapshot) return@setOnClickListener
-            dialog.dismiss()
-            showFolderShortcuts(expected,tabId,snapshot)
+            if (snapshot == null || !currentPath()) return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) { showFolderShortcuts(expected,tabId,snapshot) }
         }
     }
 
     private fun showFolderShortcuts(expected: FolderTrail, tabId: Long, snapshot: DirectoryResult.Entries) {
-        val selected = tree ?: return
-        fun current(): Boolean {
-            if (!active || loading || pickerOpen || exportSession.busy ||
-                tabs.active?.id != tabId || tree != selected || trail !== expected || result !== snapshot) return false
-            if (!isGrantedTree(selected)) {
-                propertiesDialog?.dismiss()
-                propertiesDialog = null
-                clearDeniedListing()
-                message = R.string.access_denied
-                render()
-                return false
-            }
-            return true
-        }
+        val tab = tabs.active?.takeIf { it.id == tabId && it.trail === expected } ?: return
+        fun current(): Boolean = allowScopedSnapshot(tab,snapshot)
         if (!current()) return
         val saved = folderShortcuts.items(tabId)
         propertiesDialog?.dismiss()
@@ -3422,6 +3422,7 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.listView?.isSaveEnabled = false
         dialog.listView?.setOnItemClickListener { _,_,index,_ ->
             if (!validDialog(dialog)) return@setOnItemClickListener
             val shortcut = saved.getOrNull(index) ?: return@setOnItemClickListener
@@ -3450,10 +3451,10 @@ class MainActivity : Activity() {
 
     private fun openFolderShortcut(shortcut: FolderShortcuts.Shortcut, expected: FolderTrail,
                                    snapshot: DirectoryResult.Entries) {
-        val selected = tree ?: return
-        val tabId = tabs.active?.id ?: return
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
-            trail !== expected || shortcut.tabId != tabId || !folderShortcuts.contains(shortcut)) return
+        val tab = tabs.active?.takeIf { it.id == shortcut.tabId && it.trail === expected } ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !folderShortcuts.contains(shortcut)) return
+        val selected = tab.root
+        val tabId = tab.id
         selection.end()
         passiveResult = null
         // A shortcut reobserves shared ancestry. Neither a failed nor a cancelled
@@ -3520,8 +3521,9 @@ class MainActivity : Activity() {
     }
 
     private fun showChildAddress(expected: FolderTrail, tabId: Long, snapshot: DirectoryResult.Entries) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot ||
-            tabs.active?.id != tabId || trail !== expected) return
+        val tab = tabs.active?.takeIf { it.id == tabId && it.trail === expected } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
@@ -3539,7 +3541,10 @@ class MainActivity : Activity() {
                 FolderAddress.overflowReplacement(dest.length-(dend-dstart),end-start)
             })
         }
-        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+        }
         content.addView(input)
         content.addView(status)
         val dialog = AlertDialog.Builder(this).setTitle(R.string.address_title)
@@ -3557,9 +3562,8 @@ class MainActivity : Activity() {
         }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            if (propertiesDialog !== dialog || !dialog.isShowing || !active || loading ||
-                pickerOpen || exportSession.busy || result !== snapshot ||
-                tabs.active?.id != tabId || trail !== expected) return@setOnClickListener
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
             when (val resolved = FolderAddress.resolve(expected,snapshot,input.text.toString())) {
                 is FolderAddress.Result.Found -> {
                     dialog.dismiss()

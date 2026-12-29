@@ -18674,6 +18674,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52472618293.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "7d6e4c8f9a0c08adbadb06ec8995d6c5b15aafc7",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "782/782 exact advisory view scope build; no new host method inferred from UI wiring. Folder path/address/shortcut scope follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52473876631.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
     }
   ]
 }
