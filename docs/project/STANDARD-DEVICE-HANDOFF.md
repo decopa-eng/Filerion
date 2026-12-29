@@ -170,3 +170,5 @@ Scoped admission candidate: verify canonical tree and deny revoked grants before
 Directory navigation candidate: canonical root and nested parent containment, deny ambiguous folder IDs and revoked parent/tree grants before further provider queries; actual provider/UI not_run.
 
 Shared tree read scope follow-up: verify nested file parent grant revoked between containment checks and before metadata/stream open; actual provider timing and device not_run.
+
+Standalone checksum/manifest UI candidate: revoke root after displaying observed digest, attempt comparison and transition to manifest; both must deny, clear listing, and avoid any new provider read. Actual device not_run.
