@@ -3015,6 +3015,21 @@
       "host_run": 52491180332,
       "host_evidence": "docs/quality/RECOVERY-CANCELLATION-BUILD-52491180332.json",
       "method_index": "docs/quality/JUNIT-METHODS-52491180332.json"
+    },
+    {
+      "key": "document_comparison_pair_access_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "2793a519abfed9e5ffeb9180163381833bfa5072",
+      "methods": [
+        "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
+      ],
+      "covered": "Synthetic authorization checkpoints before first read, between reads and after second closure; denial prevents result and already opened streams close; admitted pair completes three checks.",
+      "gap": "No actual Android grants or descriptor error delivery, stable version, normalized comparison, provider/device or release acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "1fe20ea6b838776014e1e5f773d8b91105f8d4bc",
+      "host_run": 52492159177,
+      "host_evidence": "docs/quality/COMPARISON-SCOPE-BUILD-52492159177.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52492159177.json"
     }
   ],
   "rows": [
@@ -4436,7 +4451,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "document_comparison_exact"
+        "document_comparison_exact",
+        "document_comparison_pair_access_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4447,6 +4463,16 @@
           "methods": [
             "observedBytesRatherThanDeclaredMetadataDetermineResult",
             "boundedReadAndCancellationNeverReturnPartialComparison"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "document_comparison_pair_access_exact",
+          "methods": [
+            "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
           ],
           "registry_steps": [
             "Compare explicit content basis/version; split/merge staged and verified."
@@ -9277,7 +9303,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "explorer_selection_exact",
-        "explorer_panes_exact"
+        "explorer_panes_exact",
+        "document_comparison_pair_access_exact"
       ],
       "device_scenarios": [
         "D2"
@@ -9301,6 +9328,16 @@
           "group": "explorer_panes_exact",
           "methods": [
             "observationRejectsChangedContextEvenWithSameRootAndId"
+          ],
+          "registry_steps": [
+            "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "document_comparison_pair_access_exact",
+          "methods": [
+            "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
           ],
           "registry_steps": [
             "Bind operation to stable pane/object identity and version, show comparison basis; revalidate at commit; equal size or timestamp alone is not equality."
@@ -13321,7 +13358,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "document_comparison_exact"
+        "document_comparison_exact",
+        "document_comparison_pair_access_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13332,6 +13370,16 @@
           "methods": [
             "observedBytesRatherThanDeclaredMetadataDetermineResult",
             "boundedReadAndCancellationNeverReturnPartialComparison"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "document_comparison_pair_access_exact",
+          "methods": [
+            "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure"
           ],
           "registry_steps": [
             "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
