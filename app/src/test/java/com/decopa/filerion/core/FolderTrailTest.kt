@@ -34,6 +34,12 @@ class FolderTrailTest {
         val observed = folder("a")
         assertNull(FolderTrail.root().enter(observed.copy(), listing(observed)))
         assertNotNull(FolderTrail.root().enter(observed, listing(observed)))
+        assertNull(FolderTrail.root().enter(observed, listing(observed,observed)))
+        assertNull(FolderTrail.root().enter(observed, listing(observed.copy(),observed)))
+        assertNull(FolderTrail.root().enter(observed, listing(observed,observed.copy(displayName="alias"))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { folder("other"+it) }
+        assertNotNull(FolderTrail.root().enter(observed,DirectoryResult.Entries(others+observed,false)))
+        assertNull(FolderTrail.root().enter(observed,DirectoryResult.Entries(others+observed+folder("extra"),false)))
     }
 
     @Test fun changedMetadataCannotReuseSnapshotIdentity() {
@@ -47,6 +53,43 @@ class FolderTrailTest {
         val a = folder("a")
         val trail = requireNotNull(FolderTrail.root().enter(a, listing(a)))
         assertNull(trail.enter(a, listing(a)))
+    }
+    @Test fun listingScopeRequiresRootAndParentContainmentAndLiveGrants() {
+        val root = requireNotNull(FolderListingScope.resolve("root",null,null))
+        val child = requireNotNull(FolderListingScope.resolve("root","child",null))
+        val nested = requireNotNull(FolderListingScope.resolve("root","child","parent"))
+        assertTrue(root.permits({ true },{ it == "root" },{ _,_ -> error("No containment needed") }))
+        assertFalse(root.permits({ true },{ false },{ _,_ -> error("No provider call") }))
+        val calls = mutableListOf<Pair<String,String>>()
+        fun contains(parent: String, target: String): Boolean {
+            calls.add(parent to target)
+            return true
+        }
+        assertTrue(child.permits({ true },{ true },::contains))
+        assertEquals(listOf("root" to "child"),calls)
+        calls.clear()
+        assertTrue(nested.permits({ true },{ true },::contains))
+        assertEquals(listOf("root" to "parent","root" to "child","parent" to "child"),calls)
+        calls.clear()
+        assertFalse(nested.permits({ true },{ it != "parent" },::contains))
+        assertTrue(calls.isEmpty())
+        assertFalse(nested.permits({ true },{ true }) { p,t ->
+            calls.add(p to t)
+            false
+        })
+        assertEquals(listOf("root" to "parent"),calls)
+        calls.clear()
+        var granted = true
+        assertFalse(nested.permits({ granted },{ true }) { p,t ->
+            calls.add(p to t)
+            granted = false
+            true
+        })
+        assertEquals(listOf("root" to "parent"),calls)
+        for ((target,parent) in listOf(null to "parent","root" to null,"child" to "child",
+            " " to null,"child" to " ","x".repeat(4097) to null)) {
+            assertNull(FolderListingScope.resolve("root",target,parent))
+        }
     }
     @Test fun depthBoundEnforced() {
         var trail = FolderTrail.root()
