@@ -4,9 +4,11 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Current verified build (2026-12-29):** [EXIF transposed output bounds](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json), source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, 803/803 in 106 reports, signed 4963413-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52569175696.json). Synthetic exact-swap/edge/allocation regression passed; OEM/device rendering remains not_run.
+
 - **EXIF transposed-dimension candidate (2026-12-29):** accept only exact width/height swap for parsed EXIF orientations 5–8; retain strict edge/allocation bounds and exact dimensions otherwise. Existing image policy test expanded, 803 expected. Android CTS confirms ImageDecoder orientation correction; exact changed-source CI required.
 
-- **Current verified build (2026-12-29):** [JPEG EXIF platform correction](../quality/JPEG-EXIF-PLATFORM-CORRECTION-BUILD-52567151497.json), source `a74c39a69ac6a157b350aba2ef51b79a7c6c523b`, 803/803 in 106 reports, signed 4962921-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52567151497.json). OEM/device rendering remains unqualified.
+- **Historical verified build (2026-12-29):** [JPEG EXIF platform correction](../quality/JPEG-EXIF-PLATFORM-CORRECTION-BUILD-52567151497.json), source `a74c39a69ac6a157b350aba2ef51b79a7c6c523b`, 803/803 in 106 reports, signed 4962921-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52567151497.json). OEM/device rendering remains unqualified.
 
 - **JPEG orientation platform correction (supersedes prior candidate; 2026-12-29):** duplicate legacy return and duplicate validation found by readback in commit `44d1395` and corrected before acceptance. Current source removes manual transform and uses ImageDecoder native orientation once. Existing 803-test suite expected; exact corrected-source CI required.
 
