@@ -3804,6 +3804,29 @@ class MainActivity : Activity() {
             bytes.size.toLong(),WorkspaceViewPreset.MAX_CHARS.toLong()) { java.io.ByteArrayInputStream(bytes) }
     }
 
+    private fun orderLabel(kind: EntryOrder): String = getString(when (kind) {
+        EntryOrder.NAME_ASC -> R.string.sort_name_asc
+        EntryOrder.NAME_DESC -> R.string.sort_name_desc
+        EntryOrder.SIZE_DESC -> R.string.sort_size_desc
+        EntryOrder.MODIFIED_DESC -> R.string.sort_modified_desc
+        EntryOrder.SIZE_ASC -> R.string.sort_size_asc
+        EntryOrder.MODIFIED_ASC -> R.string.sort_modified_asc
+    })
+
+    private fun filterLabel(kind: EntryFilter): String = getString(when (kind) {
+        EntryFilter.ALL -> R.string.filter_all
+        EntryFilter.FOLDERS -> R.string.filter_folders
+        EntryFilter.FILES -> R.string.filter_files
+        EntryFilter.IMAGE -> R.string.storage_image
+        EntryFilter.VIDEO -> R.string.storage_video
+        EntryFilter.AUDIO -> R.string.storage_audio
+        EntryFilter.ARCHIVE -> R.string.storage_archive
+        EntryFilter.DOCUMENT -> R.string.storage_document
+        EntryFilter.APPLICATION -> R.string.storage_application
+        EntryFilter.OTHER -> R.string.storage_other
+        EntryFilter.UNKNOWN -> R.string.filter_unknown
+    })
+
     /** Preview imported preferences only; never resolve a document reference or save automatically. */
     private fun showImportedWorkspacePreset(preset: WorkspaceViewPreset, tab: ExplorerTab<Uri>,
                                             snapshot: DirectoryResult.Entries) {
@@ -3812,7 +3835,7 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val description = getString(R.string.workspace_views_import_notice,preset.views.size) + "\n\n" +
             preset.views.mapIndexed { i, view ->
-                getString(R.string.workspace_views_import_row,i+1,view.order.name,view.type.name)
+                getString(R.string.workspace_views_import_row,i+1,orderLabel(view.order),filterLabel(view.type))
             }.joinToString("\n")
         val dialog = AlertDialog.Builder(this).setTitle(R.string.workspace_views_import)
             .setMessage(description)
@@ -4280,16 +4303,7 @@ class MainActivity : Activity() {
                     override fun afterTextChanged(s: Editable?) = Unit
                 })
             }
-            val sortLabels = EntryOrder.entries.map { kind ->
-                getString(when (kind) {
-                    EntryOrder.NAME_ASC -> R.string.sort_name_asc
-                    EntryOrder.NAME_DESC -> R.string.sort_name_desc
-                    EntryOrder.SIZE_DESC -> R.string.sort_size_desc
-                    EntryOrder.MODIFIED_DESC -> R.string.sort_modified_desc
-                    EntryOrder.SIZE_ASC -> R.string.sort_size_asc
-                    EntryOrder.MODIFIED_ASC -> R.string.sort_modified_asc
-                })
-            }
+            val sortLabels = EntryOrder.entries.map(::orderLabel)
             val sort = Spinner(this).apply {
                 isEnabled = canSelect
                 contentDescription = getString(R.string.sort_by)
@@ -4309,21 +4323,7 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            val typeLabels = EntryFilter.entries.map { kind ->
-                getString(when (kind) {
-                    EntryFilter.ALL -> R.string.filter_all
-                    EntryFilter.FOLDERS -> R.string.filter_folders
-                    EntryFilter.FILES -> R.string.filter_files
-                    EntryFilter.IMAGE -> R.string.storage_image
-                    EntryFilter.VIDEO -> R.string.storage_video
-                    EntryFilter.AUDIO -> R.string.storage_audio
-                    EntryFilter.ARCHIVE -> R.string.storage_archive
-                    EntryFilter.DOCUMENT -> R.string.storage_document
-                    EntryFilter.APPLICATION -> R.string.storage_application
-                    EntryFilter.OTHER -> R.string.storage_other
-                    EntryFilter.UNKNOWN -> R.string.filter_unknown
-                })
-            }
+            val typeLabels = EntryFilter.entries.map(::filterLabel)
             val typeFilter = Spinner(this).apply {
                 isEnabled = canSelect
                 contentDescription = getString(R.string.filter_type)

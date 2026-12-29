@@ -13,8 +13,21 @@ internal class WorkspaceViewPreset private constructor(views: List<View>) {
         const val FILE_NAME = "workspace.filerion-views.txt"
         const val MIME = "text/plain"
 
+        /** Recognize the normal extension and the numbered collision names
+         * produced by document pickers, e.g. workspace.filerion-views (1).txt.
+         * The name is only a UI hint; content still requires the strict schema. */
+        private fun namedPreset(name: String): Boolean {
+            if (name.endsWith(".filerion-views.txt",ignoreCase=true)) return true
+            if (!name.endsWith(").txt",ignoreCase=true)) return false
+            val opening = name.lastIndexOf(" (")
+            if (opening < 0 || !name.substring(0,opening).endsWith(".filerion-views",ignoreCase=true))
+                return false
+            val digits = name.substring(opening+2,name.length-5)
+            return digits.length in 1..10 && digits.first() in '1'..'9' && digits.all { it in '0'..'9' }
+        }
+
         fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-            entry.mimeType == MIME && entry.displayName.endsWith(".filerion-views.txt",ignoreCase=true) &&
+            entry.mimeType == MIME && namedPreset(entry.displayName) &&
                 !entry.isDirectory && DirectoryListing.containsUniqueRow(entry,listing) &&
                 (entry.sizeBytes == null || entry.sizeBytes in 3L..MAX_CHARS.toLong())
 

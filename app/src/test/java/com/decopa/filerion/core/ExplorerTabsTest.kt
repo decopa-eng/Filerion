@@ -172,6 +172,18 @@ class ExplorerTabsTest {
         assertTrue(WorkspaceViewPreset.eligible(entry,listing))
         assertFalse(WorkspaceViewPreset.eligible(entry.copy(),listing))
         assertFalse(WorkspaceViewPreset.eligible(entry,DirectoryResult.Entries(listOf(entry,entry.copy()),true)))
+        for (name in listOf("workspace.filerion-views (1).txt","other.FILERION-VIEWS (123).TXT",
+            "renamed.filerion-views.txt")) {
+            val renamed = entry.copy(displayName=name)
+            assertTrue(WorkspaceViewPreset.eligible(renamed,DirectoryResult.Entries(listOf(renamed),true)))
+        }
+        for (name in listOf("workspace.filerion-views (0).txt","workspace.filerion-views (01).txt",
+            "workspace.filerion-views ().txt","workspace.filerion-views (x).txt",
+            "workspace.filerion-views (12345678901).txt","workspace.filerion-views (1).txt.exe",
+            "workspace.txt")) {
+            val renamed = entry.copy(displayName=name)
+            assertFalse(WorkspaceViewPreset.eligible(renamed,DirectoryResult.Entries(listOf(renamed),true)))
+        }
         assertEquals(valid,WorkspaceViewPreset.read({ java.io.ByteArrayInputStream(bytes) },null).encode())
         assertEquals(valid,WorkspaceViewPreset.read({ java.io.ByteArrayInputStream(bytes) },bytes.size.toLong()).encode())
         fun reject(payload: ByteArray, length: Long?, cancelOnClose: Boolean = false) {

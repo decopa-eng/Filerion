@@ -62,7 +62,7 @@ internal class DocumentComparisonActivity : Activity() {
         // Save only a monotonically advancing request counter, never the
         // selected documents, slot, pending authority or comparison result.
         pickerCodes = ExportRequestCodes(savedInstanceState?.getInt(
-            NEXT_PICKER_CODE, ExportRequestCodes.FIRST) ?: ExportRequestCodes.FIRST)
+            NEXT_PICKER_CODE, ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         render()
     }
