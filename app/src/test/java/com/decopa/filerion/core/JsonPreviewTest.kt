@@ -20,6 +20,14 @@ class JsonPreviewTest {
         val result = read(input,input.toByteArray().size.toLong())
         assertEquals("{\n  \"Türkçe\": [\n    1e+09,\n    -0,\n    9007199254740993,\n    true,\n    null\n  ],\n  \"Türkçe\": \"\\u0041\\nhttps://example.invalid\"\n}",result.text)
         assertEquals(8,result.values)
+        assertEquals("443f35fa629752bf5cd9abfd02653f41a7f4189dde79543734b0b368a5522aa5",result.sourceSha256)
+        var opens = 0
+        val unknown = JsonPreview.readObserved(row,listing,null,{
+            opens++
+            ByteArrayInputStream(input.toByteArray())
+        })
+        assertEquals(1,opens)
+        assertEquals(result,unknown)
         assertEquals("{}",read(" { } ").text)
         assertEquals("[]",read("[ ]").text)
         assertEquals("\"😀\"",read("\"😀\"").text)

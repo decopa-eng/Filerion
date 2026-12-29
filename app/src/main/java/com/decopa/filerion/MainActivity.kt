@@ -1962,7 +1962,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.json_preview_notice,value.values)
+                text = getString(R.string.json_preview_notice,value.values) + "\n\n" +
+                    getString(R.string.structured_preview_digest,value.sourceSha256)
                 isSaveEnabled = false
             })
             addView(TextView(this@MainActivity).apply {
@@ -1988,7 +1989,8 @@ class MainActivity : Activity() {
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
                 text = getString(R.string.csv_preview_notice,value.rows.size,value.columns,
-                    value.separator.character.toString())
+                    value.separator.character.toString()) + "\n\n" +
+                    getString(R.string.structured_preview_digest,value.sourceSha256)
                 isSaveEnabled = false
             })
             addView(TextView(this@MainActivity).apply {

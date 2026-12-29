@@ -19,6 +19,14 @@ class CsvPreviewTest {
         val text = "\uFEFF\"Türkçe, başlık\",\"a\"\"b\",c\r\n\"x\ny\",=1+1,\r\n"
         val observation = read(text,text.toByteArray().size.toLong())
         assertEquals(3,observation.columns)
+        assertEquals("60d6b97ae1a9d37e271e13a49138a826907a3415714b5a8404250664ec592f40",observation.sourceSha256)
+        var opens = 0
+        val unknown = CsvPreview.readObserved(row,listing,null,{
+            opens++
+            ByteArrayInputStream(text.toByteArray())
+        })
+        assertEquals(1,opens)
+        assertEquals(observation,unknown)
         assertEquals(CsvPreview.Separator.COMMA,observation.separator)
         assertEquals(listOf(listOf("Türkçe, başlık","a\"b","c"),
             listOf("x\ny","=1+1","")),observation.rows)
@@ -32,6 +40,7 @@ class CsvPreviewTest {
             CsvPreview.Separator.SEMICOLON,{ ByteArrayInputStream(bytes) })
         assertEquals(CsvPreview.Separator.SEMICOLON,regional.separator)
         assertEquals(3,regional.columns)
+        assertEquals("ec48ca35e2338ec044f60fac4b97957ae027f03913995609bd5ca6aa802653fc",regional.sourceSha256)
         assertEquals(listOf(listOf("Ad","Fiyat","Not"),listOf("Türkçe; ürün","12,50","a\"b")),
             regional.rows)
         rejects { read(semicolon) }

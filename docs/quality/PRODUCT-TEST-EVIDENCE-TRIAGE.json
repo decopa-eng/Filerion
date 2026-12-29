@@ -2724,6 +2724,22 @@
       "host_run": 52399677064,
       "host_evidence": "docs/quality/CSV-SEMICOLON-BUILD-52399677064.json",
       "method_index": "docs/quality/JUNIT-METHODS-52399677064.json"
+    },
+    {
+      "key": "json_preview_lexical_exact",
+      "name": "JsonPreviewTest",
+      "blob_sha": "04fb37905d9972e424f25421f10bab4b2452ae4b",
+      "methods": [
+        "syntaxFormattingPreservesOrderDuplicateKeysAndLexicalValues",
+        "invalidSyntaxLimitsLengthAndCancellationNeverReturnPartialJson"
+      ],
+      "covered": "Strict bounded UTF-8 JSON grammar, original lexical values/order/duplicate keys, explicit malformed/over-limit refusal, exact row admission, length/cancel/close guards.",
+      "gap": "Actual provider/UI, independent source digest comparison, other document representations and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/JsonPreviewTest.kt",
+      "app_source": "13a44dc59f79c6ca87bff0a3e5c75bc652c21adc",
+      "host_run": 52412676309,
+      "host_evidence": "docs/quality/JSON-PREVIEW-BUILD-52412676309.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52412676309.json"
     }
   ],
   "rows": [
@@ -14296,11 +14312,12 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "csv_preview_comma_exact",
-        "csv_preview_semicolon_exact"
+        "csv_preview_semicolon_exact",
+        "json_preview_lexical_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact comma and semicolon CSV host evidence; actual provider/UI, fidelity label, source digest comparison and other document representations remain unqualified.",
+      "next_action": "Reuse exact JSON/CSV host methods; verify same-stream original SHA-256 changed-source CI and actual provider/UI, independent source digest comparison, other representations.",
       "host_method_refs": [
         {
           "group": "csv_preview_comma_exact",
@@ -14325,6 +14342,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI and source digest comparison, fidelity of other representations (Office/PDF/JSON), physical acceptance remain unqualified."
+        },
+        {
+          "group": "json_preview_lexical_exact",
+          "methods": [
+            "syntaxFormattingPreservesOrderDuplicateKeysAndLexicalValues",
+            "invalidSyntaxLimitsLengthAndCancellationNeverReturnPartialJson"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent source digest comparison, other document representations and device acceptance not_run."
         }
       ]
     },
@@ -17759,6 +17788,25 @@
       "added_direct_groups": [],
       "note": "Exact 774/774 packaged notice comparison; no conventional entries in selected JARs/APKs, no source entries to compare. Partial version-specific license evidence recorded; no product promotion or new host group.",
       "method_index": "docs/quality/JUNIT-METHODS-52404479835.json",
+      "rows_with_method_subsets": 222,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "13a44dc59f79c6ca87bff0a3e5c75bc652c21adc",
+      "previous_counts": {
+        "direct_partial_host": 217,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 145,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "json_preview_lexical_exact"
+      ],
+      "note": "776/776 exact JSON host evidence; same-stream digest follow-up integrated; changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52412676309.json",
       "rows_with_method_subsets": 222,
       "remaining_provisional_links": 0
     }

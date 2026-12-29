@@ -488,4 +488,5 @@
     <string name="json_preview_title">JSON yapılandırılmış önizleme</string>
     <string name="json_preview_notice">%1$d değer. Sınırlı UTF-8, salt okunur sözdizimi biçimlendirmesi. Yinelenen anahtarlar ve sayı yazımları korunur. Kaçış dizileri çözülmez; güvensiz biçim karakterleri gösterimde değiştirilebilir. Şema doğrulaması veya kod çalıştırma yok.</string>
     <string name="json_preview_unavailable">JSON önizleme kullanılamıyor: sözdizimi, kodlama, erişim kapsamı veya kaynak sınırı.</string>
+    <string name="structured_preview_digest">Okunan özgün baytların SHA-256 özeti (biçimlendirilmiş metnin değil): %1$s. Bu özet kalıcı dosya sürümü veya kaynak güvenilirliği kanıtı değildir.</string>
 </resources>

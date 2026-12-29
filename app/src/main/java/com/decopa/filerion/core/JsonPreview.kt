@@ -10,7 +10,7 @@ internal object JsonPreview {
     const val MAX_VALUES = 512
     const val MAX_OUTPUT = 64 * 1024
     private val mimes = setOf("application/json","text/plain","application/octet-stream")
-    data class Observation(val text: String, val values: Int)
+    data class Observation(val text: String, val values: Int, val sourceSha256: String)
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.displayName.endsWith(".json",ignoreCase=true) && entry.mimeType in mimes &&
@@ -22,8 +22,9 @@ internal object JsonPreview {
         if (!eligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
             (observedSize != null && observedSize !in 1L..TextDraftPolicy.MAX_BYTES.toLong()))
             throw IOException("Unsupported JSON request")
-        val text = TextDraftPolicy.read(open,observedSize,cancelled).original
-        return Formatter(text,cancelled).format()
+        val digest = StructuredPreviewDigest(open)
+        val text = TextDraftPolicy.read(digest::open,observedSize,cancelled).original
+        return Formatter(text,cancelled).format(digest.finish())
     }
 
     private class Formatter(private val source: String, private val cancelled: () -> Boolean) {
@@ -139,12 +140,12 @@ internal object JsonPreview {
                 else -> invalid()
             }
         }
-        fun format(): Observation {
+        fun format(sourceSha256: String): Observation {
             value(0)
             whitespace()
             check()
             if (pos != source.length) invalid()
-            return Observation(out.toString(),values)
+            return Observation(out.toString(),values,sourceSha256)
         }
     }
 }
