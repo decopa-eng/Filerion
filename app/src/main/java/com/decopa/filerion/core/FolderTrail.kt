@@ -40,10 +40,15 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
 /** Bounded opaque tree read identities; provider containment remains a live
  * observation, not a proof of direct parenthood or immutable topology. */
 internal class TreeReadScope private constructor(val root: String, val target: String, val parent: String) {
+    /** Local permission observation only; no provider containment query.
+     * Reuse at UI delivery after a verified worker observation. */
+    fun grantsPresent(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean): Boolean =
+        treeGranted() && documentGranted(target) &&
+            (parent == target || documentGranted(parent))
+
     fun permits(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean,
                 childOf: (String,String) -> Boolean): Boolean {
-        fun grants(): Boolean = treeGranted() && documentGranted(target) &&
-            (parent == target || documentGranted(parent))
+        fun grants(): Boolean = grantsPresent(treeGranted,documentGranted)
         if (!grants()) return false
         if (target == root) return true
         if (parent != root && !childOf(root,parent)) return false

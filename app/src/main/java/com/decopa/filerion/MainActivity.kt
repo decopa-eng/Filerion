@@ -33,6 +33,7 @@ import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.admitListingDelivery
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
+import com.decopa.filerion.core.TreeReadScope
 import com.decopa.filerion.core.FolderShortcuts
 import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
@@ -365,6 +366,19 @@ class MainActivity : Activity() {
                 DocumentsContract.getTreeDocumentId(uri)) &&
             checkUriPermission(uri, Process.myPid(), Process.myUid(),
                 Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+    } catch (_: RuntimeException) { false }
+
+    /** Fast local grant recheck at result delivery. The worker already
+     * verified containment and metadata; this does not query the provider
+     * on the UI thread or claim an atomic permission lease. */
+    private fun previewGrantsPresent(root: Uri, parentId: String?, entry: DirectoryEntry): Boolean = try {
+        val scope = TreeReadScope.resolve(DocumentsContract.getTreeDocumentId(root),
+            entry.documentId,parentId)
+        scope != null && scope.grantsPresent({ isGrantedTree(root) }) { id ->
+            val uri = DocumentsContract.buildDocumentUriUsingTree(root,id)
+            checkUriPermission(uri,Process.myPid(),Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+        }
     } catch (_: RuntimeException) { false }
 
     @Deprecated("Platform activity result bridge; no external runtime dependency")
@@ -2082,10 +2096,21 @@ class MainActivity : Activity() {
                     externalLoading = false
                     signal = null
                     task = null
-                    // Revalidate the local root grant at result delivery, including
-                    // external viewer handoff. Never render an observed denied result.
-                    if (!isGrantedTree(selected) || (preview == null && failure == R.string.access_denied)) {
+                    // Revalidate local root, parent and selected target permission
+                    // before publishing any result, including external handoff.
+                    // For comparisons, include the retained manifest/source and
+                    // each explicitly selected part. No provider query on UI.
+                    val deliveryEntries = when (mode) {
+                        PreviewMode.SPLIT_SET_CHECK -> listOf(entry) + requireNotNull(setCheck).entries
+                        PreviewMode.SPLIT_PART_CHECK -> listOf(entry,requireNotNull(partCheck).manifestEntry)
+                        PreviewMode.CHECKSUM_MANIFEST_FILE -> listOf(entry,requireNotNull(manifestCheck).source)
+                        else -> listOf(entry)
+                    }
+                    if ((preview == null && failure == R.string.access_denied) ||
+                        deliveryEntries.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) }) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
+                        propertiesDialog?.dismiss()
+                        propertiesDialog = null
                         clearDeniedListing()
                         message = R.string.access_denied
                         render()
