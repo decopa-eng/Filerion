@@ -584,4 +584,10 @@
     <string name="zip_filter_count">Showing %1$d of %2$d entries</string>
     <string name="zip_filter_pending">Apply the filter to update the results.</string>
     <string name="zip_filter_invalid">Invalid or oversized search text.</string>
+    <string name="wave_header_title">WAV PCM header</string>
+    <string name="wave_header_unavailable">Unsupported, inconsistent or incomplete PCM WAV header.</string>
+    <string name="wave_header_notice">Read-only RIFF/WAVE integer PCM header. First data chunk declaration only; samples, later chunks, playback and codec support are not verified.</string>
+    <string name="wave_header_format">Channels: %1$d · Sample rate: %2$d Hz · Bit depth: %3$d</string>
+    <string name="wave_header_declared">Declared audio: %1$d bytes · Frames: %2$d · RIFF container: %3$d bytes</string>
+    <string name="wave_header_duration">Declared duration (rounded down): %1$d ms</string>
 </resources>

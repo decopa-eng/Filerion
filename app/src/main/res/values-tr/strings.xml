@@ -584,4 +584,10 @@
     <string name="zip_filter_count">Gösterilen kayıt: %1$d / %2$d</string>
     <string name="zip_filter_pending">Sonuçları güncellemek için filtreyi uygulayın.</string>
     <string name="zip_filter_invalid">Geçersiz veya çok uzun arama metni.</string>
+    <string name="wave_header_title">WAV PCM başlığı</string>
+    <string name="wave_header_unavailable">Desteklenmeyen, tutarsız veya eksik PCM WAV başlığı.</string>
+    <string name="wave_header_notice">Salt okunur RIFF/WAVE tamsayı PCM başlığı. Yalnızca ilk veri bloğu bildirimi; ses örnekleri, sonraki bloklar, oynatma ve kodek desteği doğrulanmadı.</string>
+    <string name="wave_header_format">Kanal: %1$d · Örnekleme hızı: %2$d Hz · Bit derinliği: %3$d</string>
+    <string name="wave_header_declared">Bildirilen ses: %1$d bayt · Çerçeve: %2$d · RIFF kapsayıcı: %3$d bayt</string>
+    <string name="wave_header_duration">Bildirilen süre (aşağı yuvarlanmış): %1$d ms</string>
 </resources>

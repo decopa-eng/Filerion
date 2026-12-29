@@ -116,6 +116,7 @@ import com.decopa.filerion.core.BinaryPreview
 import com.decopa.filerion.core.HexPreview
 import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
+import com.decopa.filerion.core.WaveHeaderPreview
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ZipMemberView
@@ -671,6 +672,10 @@ class MainActivity : Activity() {
             if (ApkLayoutPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.apk_layout_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.APK) } }
+            })
+            if (WaveHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.wave_header_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.WAVE_HEADER) } }
             })
             if (SqliteHeaderPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.sqlite_header_title)
@@ -1836,7 +1841,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -1860,6 +1865,7 @@ class MainActivity : Activity() {
         data class ImportedPartResult(val matches: Boolean, val index: Int) : PreviewContent
         data class ImportedSetResult(val matches: Boolean) : PreviewContent
         data class Sqlite(val value: SqliteHeader) : PreviewContent
+        data class Wave(val value: WaveHeaderPreview.Header) : PreviewContent
         data class Apk(val value: ArchivePreviewObservation<ApkLayout>) : PreviewContent
         data class Office(val value: ArchivePreviewObservation<OfficePackagePreview.Layout>) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
@@ -1902,6 +1908,7 @@ class MainActivity : Activity() {
                 }
             } == true
             PreviewMode.SQLITE -> SqliteHeaderPreview.eligible(entry,snapshot)
+            PreviewMode.WAVE_HEADER -> WaveHeaderPreview.eligible(entry,snapshot)
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.OFFICE_PACKAGE -> OfficePackagePreview.kind(entry,snapshot) != null
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
@@ -1938,6 +1945,7 @@ class MainActivity : Activity() {
             PreviewMode.SPLIT_PART_CHECK -> R.string.split_verify_unavailable
             PreviewMode.SPLIT_SET_CHECK -> R.string.split_set_unavailable
             PreviewMode.SQLITE -> R.string.sqlite_header_unavailable
+            PreviewMode.WAVE_HEADER -> R.string.wave_header_unavailable
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.OFFICE_PACKAGE -> R.string.office_package_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
@@ -2001,6 +2009,10 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.WAVE_HEADER -> PreviewContent.Wave(
+                            SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) {
+                                open,stopped,size -> WaveHeaderPreview.read(open,size,stopped)
+                            })
                         PreviewMode.SQLITE -> PreviewContent.Sqlite(SafSqliteHeaderReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.APK -> PreviewContent.Apk(AppZipPreview.readApk(applicationContext,
@@ -2075,7 +2087,7 @@ class MainActivity : Activity() {
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
                         PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE,
                         PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE,
-                        PreviewMode.SQLITE, PreviewMode.GIT_HEAD -> true
+                        PreviewMode.SQLITE, PreviewMode.GIT_HEAD, PreviewMode.WAVE_HEADER -> true
                         else -> false
                     }
                     if (preview != null && recordRecent)
@@ -2096,6 +2108,7 @@ class MainActivity : Activity() {
                         is PreviewContent.ImportedSetResult -> showImportedSetResult(preview.matches,entry,
                             snapshot,requireNotNull(setCheck))
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
+                        is PreviewContent.Wave -> showWaveHeader(preview.value)
                         is PreviewContent.Apk -> showApkLayout(preview.value,snapshot,tabId)
                         is PreviewContent.Office -> showOfficePackage(preview.value,snapshot,tabId)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
@@ -2340,6 +2353,22 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
+    }
+
+    private fun showWaveHeader(header: WaveHeaderPreview.Header) {
+        val lines = listOf(
+            getString(R.string.wave_header_notice),
+            getString(R.string.wave_header_format,header.channels,header.sampleRate,header.bits),
+            getString(R.string.wave_header_declared,header.dataBytes,header.declaredFrames,header.declaredContainerBytes),
+            getString(R.string.wave_header_duration,header.declaredDurationMillis)
+        )
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.wave_header_title)
+            .setMessage(lines.joinToString("\n\n"))
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showSqliteHeader(header: SqliteHeader) {
