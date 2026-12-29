@@ -2817,6 +2817,22 @@
       "host_run": 52417826923,
       "host_evidence": "docs/quality/PREVIEW-DIGEST-COMPARE-BUILD-52417826923.json",
       "method_index": "docs/quality/JUNIT-METHODS-52417826923.json"
+    },
+    {
+      "key": "office_package_metadata_exact",
+      "name": "OfficePackagePreviewTest",
+      "blob_sha": "25f3eaa70fd773f283bfd80853f9dd24b7e08721",
+      "methods": [
+        "actualPackagesExposeOnlyConventionalNamesAndCleanStage",
+        "misleadingAmbiguousMissingAndCancelledPackagesAreRejected"
+      ],
+      "covered": "Actual synthetic DOCX/XLSX/PPTX ZIP central metadata, conventional markers and named parts, cleanup, exact row admission and ambiguity/bounds/cancellation rejection.",
+      "gap": "Actual provider/UI, independent before/after source digest comparison, rendered Office fidelity and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/OfficePackagePreviewTest.kt",
+      "app_source": "2a88859720fe2dec4aec82b2739683d83b0454ba",
+      "host_run": 52419027929,
+      "host_evidence": "docs/quality/OFFICE-PACKAGE-PREVIEW-BUILD-52419027929.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52419027929.json"
     }
   ],
   "rows": [
@@ -14409,11 +14425,12 @@
         "json_preview_original_digest_exact",
         "csv_preview_original_digest_exact",
         "plain_text_original_digest_exact",
-        "preview_digest_comparison_exact"
+        "preview_digest_comparison_exact",
+        "office_package_metadata_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact digest comparison host assertions; Office package metadata changed-source CI and actual provider/UI, rendered fidelity and independent source digest comparison remain open.",
+      "next_action": "Reuse exact Office metadata and text/JSON/CSV digest host evidence; verify archive digest changed-source CI, actual provider/UI, rendered fidelity and independent source digest comparison.",
       "host_method_refs": [
         {
           "group": "csv_preview_comma_exact",
@@ -14496,6 +14513,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, grant revocation, independent before/after source digest comparison and rendered document fidelity not_run."
+        },
+        {
+          "group": "office_package_metadata_exact",
+          "methods": [
+            "actualPackagesExposeOnlyConventionalNamesAndCleanStage",
+            "misleadingAmbiguousMissingAndCancelledPackagesAreRejected"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, rendered Office fidelity and device acceptance not_run."
         }
       ]
     },
@@ -18026,6 +18055,25 @@
       ],
       "note": "776/776 exact digest comparison evidence; Office package metadata slice integrated, 778 expected.",
       "method_index": "docs/quality/JUNIT-METHODS-52417826923.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "2a88859720fe2dec4aec82b2739683d83b0454ba",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "office_package_metadata_exact"
+      ],
+      "note": "778/778 exact Office metadata evidence; archive digest follow-up integrated; exact changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52419027929.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }
