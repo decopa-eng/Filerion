@@ -6,6 +6,10 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **TST-295 partial host:** snapshot-only EntryProperties and pure BatchRename preview methods in verified 803/803 CI. Actual SAF provider mutation, metadata readback, creation-time support, timestamp resolution and unchanged content digest remain unqualified; product status `not_run`.
+- **TST-286 remains unmatched:** Explorer navigation tabs are not user profiles. No explicit profile identity, per-profile index/opt-in text isolation or profile-scoped Vault binding found in reviewed entry points. Requires product data-model implementation before a meaningful test; do not map tab tests as profile-isolation evidence.
+- **TST-039 remains unmatched:** focused source audit found no explicit log sink in sampled entry points; full source/transitive dependency inventory or owner-approved not-applicable disposition still required.
+
 - **TST-295 partial host evidence:** exact observed read-only metadata and pure rename-preview policy methods in [803-test CI](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json). No provider mutation/rename/readback, creation-time support, coarse timestamp tolerance or unchanged-content proof; TST-295 remains `not_run`.
 
 - **TST-039 focused source audit (2026-12-29):** No explicit logging sink found in 16 reviewed sensitive entry points and app module configuration. GitHub code-search results are incomplete; this is not repository-wide proof or a redaction test. TST-039 remains unmatched/not_run pending full dependency/source inventory or owner-approved not-applicable decision. [Audit](../quality/TST-039-LOG-PRIVACY-SOURCE-AUDIT-2026-12-29.md).

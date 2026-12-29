@@ -2,6 +2,9 @@
 
 ## CURRENT — supersedes historical entries below
 
+**TST-295 partial metadata evidence and TST-286 profile gap reviewed — 2026-12-29.** TST-295 now maps existing EntryProperties snapshot-read and BatchRename preview methods from verified application source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` / CI 803/803 as partial host evidence only. Actual provider rename, metadata readback and content digest invariance are not proven. TST-286 remains unmatched: Explorer navigation tabs are not isolated user profiles; profile identity, per-profile index and vault binding are not implemented in reviewed sources. TST-039 remains unmatched pending complete logging/dependency inventory or owner disposition. Crosswalk remains 455 rows: 229 partial host, 133 unmatched direct; 0 product PASS and all 455 not_run.
+
+
 **TST-295 partial metadata evidence linked — 2026-12-29.** Existing 803/803 Foundation CI at application source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` contains EntryProperties methods for exact observed size/time, safe display identity and unknown/partial metadata, plus BatchRename preview methods for deterministic mapping, normalized collisions and unchanged originals. Linked both to TST-295 as partial host evidence only. No SAF provider rename, metadata write/readback, coarse timestamp resolution or content-digest invariant is proven; TST-295 remains `not_run`. Crosswalk: 229 partial direct host links, 133 unmatched direct evidence, 455 total, zero product PASS.
 
 

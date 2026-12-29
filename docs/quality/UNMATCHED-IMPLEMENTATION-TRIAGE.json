@@ -8,7 +8,7 @@
   "groups": [
     {
       "key": "user_facing_local",
-      "next_action": "TST-295 now has partial host links for snapshot metadata observation and pure rename preview only. Provider mutation/readback, timestamp resolution and content digest invariance remain unqualified. Continue TST-286; keep TST-039 separately unmatched for log/privacy evidence.",
+      "next_action": "TST-286 remains unmatched: define actual profile identity and isolation for indexed/opted-in text, Vault items, grant revocation and interrupted updates. Do not equate Explorer navigation tabs to user profiles. TST-295 now has partial host evidence for snapshot metadata/rename preview only; provider rename/readback/content digest remain unqualified.",
       "ids": [
         "TST-286"
       ]

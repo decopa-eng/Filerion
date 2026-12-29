@@ -12688,7 +12688,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Keep product status not_run and unmatched. Current ExplorerTabs are navigation tabs, not isolated user profiles; no profile identity, per-profile index/opt-in text store or profile-scoped Vault binding was found in reviewed application entry points. Requires an explicit profile data model and isolation design before any test mapping."
     },
     {
       "id": "TST-287",
@@ -13008,7 +13008,7 @@
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test.",
+      "next_action": "Keep product status not_run. The current app provides a snapshot-only metadata view and pure rename preview; implement/qualify provider-supported rename only with exact grant/scope, explicit confirmation, provider capability check, returned-URI and metadata readback, coarse timestamp tolerance and unchanged content digest. Do not claim creation-time modification unless provider supports it. No actual SAF mutation evidence yet.",
       "host_method_refs": [
         {
           "group": "metadata_observation_properties",
