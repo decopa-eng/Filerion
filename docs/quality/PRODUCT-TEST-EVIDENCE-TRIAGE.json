@@ -3334,6 +3334,21 @@
       "host_run": 52516216196,
       "host_evidence": "docs/quality/TEXT-DIFF-BUILD-52516216196.json",
       "method_index": "docs/quality/JUNIT-METHODS-52516216196.json"
+    },
+    {
+      "key": "document_text_alignment_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "f6fd93939eb4a16d8fe85886fdaa65da0574c970",
+      "methods": [
+        "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers"
+      ],
+      "covered": "Exact aligned rows reconstruct both original line sequences including repeated lines, original per-side line numbers, empty and maximum bounded row cases.",
+      "gap": "No actual Android toggle/rendering performance or provider authorization, normalized comparison, stable version or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "feeb104362e0c9f5ed8f536600ebe2b28ce4111e",
+      "host_run": 52520725929,
+      "host_evidence": "docs/quality/TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52520725929.json"
     }
   ],
   "rows": [
@@ -4793,7 +4808,8 @@
       "host_evidence_groups": [
         "document_comparison_exact",
         "document_comparison_pair_access_exact",
-        "document_text_diff_exact"
+        "document_text_diff_exact",
+        "document_text_alignment_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4831,6 +4847,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No normalized equality, stable version, actual Android UI/provider, repository status/history/diff, split/merge or device qualification."
+        },
+        {
+          "group": "document_text_alignment_exact",
+          "methods": [
+            "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Exact synthetic alignment only; actual UI/provider/stable version and normalized mode still separate."
         }
       ]
     },
@@ -13897,7 +13924,8 @@
       "host_evidence_groups": [
         "document_comparison_exact",
         "document_comparison_pair_access_exact",
-        "document_text_diff_exact"
+        "document_text_diff_exact",
+        "document_text_alignment_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13935,6 +13963,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No normalized equality, stable version, actual Android UI/provider, repository status/history/diff, split/merge or device qualification."
+        },
+        {
+          "group": "document_text_alignment_exact",
+          "methods": [
+            "completeTextDiffPreservesLineEndingsBomAndOriginalLineNumbers"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Exact synthetic alignment only; actual UI/provider/stable version and normalized mode still separate."
         }
       ]
     },
@@ -19786,6 +19825,25 @@
       ],
       "note": "797/797 exact descendant build, text difference and sorted/direct-ref scopes. No classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52516216196.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "feeb104362e0c9f5ed8f536600ebe2b28ce4111e",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_text_alignment_exact"
+      ],
+      "note": "797/797 exact text alignment build, existing method extended; no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52520725929.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

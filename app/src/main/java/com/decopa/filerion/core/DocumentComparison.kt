@@ -21,7 +21,18 @@ internal object DocumentComparison {
         }
     }
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
-                      val difference: TextDifference? = null)
+                      val difference: TextDifference? = null, val normalizedMatched: Boolean? = null)
+
+    /** Explicit canonical comparison only: ignore a leading UTF-8 BOM
+     * (already separated by TextDraftPolicy), map CRLF/CR to LF and NFC.
+     * Preserve case, spaces, final line termination and compatibility forms. */
+    private fun canonicalText(text: String): String {
+        val canonical = java.text.Normalizer.normalize(
+            text.replace("\r\n","\n").replace('\r','\n'),java.text.Normalizer.Form.NFC)
+        if (canonical.length > TextDraftPolicy.MAX_CHARS)
+            throw java.io.IOException("Normalized text limit")
+        return canonical
+    }
 
     private data class Line(val text: String, val ending: Ending)
 
@@ -53,7 +64,8 @@ internal object DocumentComparison {
      * their original BOM/line endings are compared, not sanitized previews.
      * LCS is bounded to 129 x 129 cells; no patch or write authority. */
     fun compareTextScoped(first: () -> InputStream, second: () -> InputStream,
-                          cancelled: () -> Boolean, checkAccess: () -> Unit): Result {
+                          cancelled: () -> Boolean, normalize: Boolean = false,
+                          checkAccess: () -> Unit): Result {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
@@ -95,8 +107,17 @@ internal object DocumentComparison {
             }
         }
         val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(rows))
+        val normalized = if (normalize) {
+            check()
+            val leftCanonical = canonicalText(a.original)
+            check()
+            val rightCanonical = canonicalText(b.original)
+            check()
+            leftCanonical == rightCanonical
+        } else null
         val result = Result(a.check(a.original).bytes.toLong(),b.check(b.original).bytes.toLong(),
-            rows.all { it.firstNumber != null && it.secondNumber != null } && a.bom == b.bom,difference)
+            rows.all { it.firstNumber != null && it.secondNumber != null } && a.bom == b.bom,
+            difference,normalized)
         check()
         checkAccess()
         check()

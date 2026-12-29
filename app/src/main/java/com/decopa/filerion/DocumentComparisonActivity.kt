@@ -198,7 +198,7 @@ internal class DocumentComparisonActivity : Activity() {
             throw failure
         }
     }
-    private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false) {
+    private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false, normalize: Boolean = false) {
         if (!active || picking != null || job != null ||
             first != pair.first || second != pair.second || pair.first == pair.second) return
         if (!hasPairRead(pair)) {
@@ -221,7 +221,7 @@ internal class DocumentComparisonActivity : Activity() {
                     val checkAccess = {
                         if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
                     }
-                    if (textMode) DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,checkAccess)
+                    if (textMode) DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,normalize,checkAccess)
                     else DocumentComparison.compareScoped(firstRead,secondRead,owner::cancelled,checkAccess)
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
@@ -294,6 +294,10 @@ internal class DocumentComparisonActivity : Activity() {
         button(R.string.compare_text_start,selectable && a != null && b != null && a != b) {
             if (a != null && b != null) compare(a to b,textMode=true)
         }
+        button(R.string.compare_text_normalized_start,selectable && a != null && b != null && a != b) {
+            if (a != null && b != null) compare(a to b,textMode=true,normalize=true)
+        }
+        line(getString(R.string.compare_text_normalized_basis))
         line(getString(R.string.compare_text_limit))
         button(R.string.compare_clear,selectable && (a != null || b != null || result != null)) {
             first = null
@@ -304,8 +308,17 @@ internal class DocumentComparisonActivity : Activity() {
         }
         result?.let {
             val diff = it.difference
-            line(getString(if (!it.matched) R.string.compare_different
-                else if (diff != null) R.string.compare_text_match else R.string.compare_match))
+            line(getString(when {
+                diff != null && it.matched -> R.string.compare_text_match
+                diff != null -> R.string.compare_text_exact_different
+                it.matched -> R.string.compare_match
+                else -> R.string.compare_different
+            }))
+            it.normalizedMatched?.let { same ->
+                line(getString(if (same) R.string.compare_text_normalized_match
+                    else R.string.compare_text_normalized_different))
+                line(getString(R.string.compare_text_normalized_basis))
+            }
             line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
             if (diff != null) {
                 if (diff.firstBom != diff.secondBom)

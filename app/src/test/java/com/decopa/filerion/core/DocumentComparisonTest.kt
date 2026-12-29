@@ -100,6 +100,43 @@ class DocumentComparisonTest {
         try { compare("x\u0000",""); fail("Binary content admitted") } catch (_: IOException) { }
     }
 
+    @Test fun normalizedTextEqualityIsExplicitAndNeverChangesExactDiff() {
+        fun compare(a: String,b: String,normalize: Boolean = true) =
+            DocumentComparison.compareTextScoped(
+                { ByteArrayInputStream(a.toByteArray(Charsets.UTF_8)) },
+                { ByteArrayInputStream(b.toByteArray(Charsets.UTF_8)) },{ false },normalize) {}
+        val a = "\uFEFFcafe\u0301\r\nTürkçe\r"
+        val b = "café\nTürkçe\n"
+        val exact = compare(a,b,false)
+        val normalized = compare(a,b)
+        assertNull(exact.normalizedMatched)
+        assertEquals(true,normalized.normalizedMatched)
+        assertFalse(normalized.matched)
+        assertEquals(exact.difference,normalized.difference)
+        assertEquals(exact.firstBytes,normalized.firstBytes)
+        assertEquals(exact.secondBytes,normalized.secondBytes)
+        assertEquals(true,compare("","\uFEFF").normalizedMatched)
+        assertEquals(true,compare("same","same").normalizedMatched)
+        for ((left,right) in listOf("a" to "a\n","" to "\n","a " to "a",
+            "A" to "a","\uFB01" to "fi","a\n\n" to "a\n"))
+            assertEquals(false,compare(left,right).normalizedMatched)
+        val expands = "\u0344".repeat(TextDraftPolicy.MAX_CHARS)
+        assertTrue(compare(expands,expands,false).matched)
+        try { compare(expands,expands); fail("Normalization expansion admitted") }
+        catch (_: IOException) { }
+        // The same final pair check protects the optional normalized outcome.
+        var checks=0
+        try {
+            DocumentComparison.compareTextScoped(
+                { ByteArrayInputStream(a.toByteArray(Charsets.UTF_8)) },
+                { ByteArrayInputStream(b.toByteArray(Charsets.UTF_8)) },{ false },true) {
+                if (++checks == 4) throw SecurityException("Synthetic final pair denial")
+            }
+            fail("Denied normalized comparison returned")
+        } catch (_: SecurityException) { }
+        assertEquals(4,checks)
+    }
+
     @Test fun textDiffDenialCancellationAndReadFailureNeverReturnPartialResult() {
         for (denyAt in 1..4) {
             var checks = 0

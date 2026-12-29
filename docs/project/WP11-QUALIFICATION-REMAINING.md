@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [text diff and Git references](../quality/TEXT-DIFF-BUILD-52516216196.json), source `d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a`, 797/797 in 104 reports, signed 4899529-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52516216196.json). Exact TST-038/338/423 partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Optional alignment context candidate requires exact CI; actual provider/device and Git history remain open.
+- **Current verified build (2026-12-29):** [text alignment](../quality/TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json), source `feeb104362e0c9f5ed8f536600ebe2b28ce4111e`, 797/797 in 104 reports, signed 4907953-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52520725929.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Normalized text candidate requires exact CI; actual UI/provider, stable versions and release remain open.
+
+- **Historical verified build (2026-12-29):** [text diff and Git references](../quality/TEXT-DIFF-BUILD-52516216196.json), source `d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a`, 797/797 in 104 reports, signed 4899529-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52516216196.json). Exact TST-038/338/423 partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Optional alignment context candidate requires exact CI; actual provider/device and Git history remain open.
 
 - **Historical verified build (2026-12-29):** [Git packed refs](../quality/GIT-PACKED-REFS-BUILD-52513327150.json), source `f8ee7ce8dfcc2f9973f3f027bc7dddc5b867e554`, 794/794 in 104 reports, signed 4875365-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52513327150.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Sorted-trait correction and loose-reference descendant CI remain separate; no reference resolution or trust claim.
 

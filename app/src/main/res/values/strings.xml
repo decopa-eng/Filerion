@@ -436,6 +436,11 @@
     <string name="compare_replace_second">Second document selected — replace</string>
     <string name="compare_start">Compare selected documents</string>
     <string name="compare_text_start">Show text line differences</string>
+    <string name="compare_text_normalized_start">Compare exact and normalized text</string>
+    <string name="compare_text_exact_different">Observed exact UTF-8 content differs (including BOM and line endings).</string>
+    <string name="compare_text_normalized_match">Normalized text matches; this does not imply identical bytes.</string>
+    <string name="compare_text_normalized_different">Normalized text differs.</string>
+    <string name="compare_text_normalized_basis">Optional normalization: Unicode NFC, ignore leading UTF-8 BOM, convert CRLF/CR to LF. Case, spaces and final newline remain significant. The displayed line differences are always exact.</string>
     <string name="compare_text_limit">Text differences: complete UTF-8 only, up to 64 KiB, 16,384 characters and 128 lines per document.</string>
     <string name="compare_text_failed">Text comparison unavailable. Check UTF-8, size, line limits, read access and provider availability.</string>
     <string name="compare_text_match">Observed UTF-8 text matches exactly, including BOM and line endings.</string>

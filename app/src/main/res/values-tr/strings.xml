@@ -436,6 +436,11 @@
     <string name="compare_replace_second">İkinci belge seçildi — değiştir</string>
     <string name="compare_start">Seçilen belgeleri karşılaştır</string>
     <string name="compare_text_start">Metindeki satır farklarını göster</string>
+    <string name="compare_text_normalized_start">Tam ve normalleştirilmiş metni karşılaştır</string>
+    <string name="compare_text_exact_different">Okunan tam UTF-8 içerik farklı (BOM ve satır sonları dahil).</string>
+    <string name="compare_text_normalized_match">Normalleştirilmiş metin eşleşiyor; baytların aynı olduğu anlamına gelmez.</string>
+    <string name="compare_text_normalized_different">Normalleştirilmiş metin farklı.</string>
+    <string name="compare_text_normalized_basis">İsteğe bağlı normalleştirme: Unicode NFC, baştaki UTF-8 BOM yok sayılır, CRLF/CR yerine LF kullanılır. Harf büyüklüğü, boşluklar ve son satır sonu önemlidir. Gösterilen satır farkları her zaman tam karşılaştırmaya aittir.</string>
     <string name="compare_text_limit">Metin farkları: yalnız tam UTF-8; her belge en fazla 64 KiB, 16.384 karakter ve 128 satır.</string>
     <string name="compare_text_failed">Metin karşılaştırılamadı. UTF-8, boyut, satır sınırı, okuma izni ve sağlayıcı erişimini kontrol edin.</string>
     <string name="compare_text_match">Okunan UTF-8 metinler BOM ve satır sonları dahil tam olarak eşleşiyor.</string>
