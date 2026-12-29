@@ -656,6 +656,10 @@ class MainActivity : Activity() {
                 text = getString(R.string.git_packed_refs_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_PACKED_REFS) } }
             })
+            if (GitHeadPreview.looseRefName(entry,snapshot,tab.trail) != null) addView(Button(this@MainActivity).apply {
+                text = getString(R.string.git_loose_ref_title)
+                setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_LOOSE_REF) } }
+            })
             if (GitHeadPreview.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.git_head_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.GIT_HEAD) } }
@@ -1832,7 +1836,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -1859,6 +1863,7 @@ class MainActivity : Activity() {
         data class Apk(val value: ArchivePreviewObservation<ApkLayout>) : PreviewContent
         data class Office(val value: ArchivePreviewObservation<OfficePackagePreview.Layout>) : PreviewContent
         data class GitHead(val value: GitHeadPreview.Head) : PreviewContent
+        data class GitLooseRef(val value: GitHeadPreview.LooseRef) : PreviewContent
         data class GitObject(val value: GitLooseObject.Observation) : PreviewContent
         data class GitPackedRefs(val value: GitPackedRefsPreview.Observation) : PreviewContent
         data class Image(val value: ImageObservation) : PreviewContent
@@ -1900,6 +1905,7 @@ class MainActivity : Activity() {
             PreviewMode.APK -> ApkLayoutPreview.eligible(entry,snapshot)
             PreviewMode.OFFICE_PACKAGE -> OfficePackagePreview.kind(entry,snapshot) != null
             PreviewMode.GIT_HEAD -> GitHeadPreview.eligible(entry,snapshot)
+            PreviewMode.GIT_LOOSE_REF -> GitHeadPreview.looseRefName(entry,snapshot,tab.trail) != null
             PreviewMode.GIT_PACKED_REFS -> GitPackedRefsPreview.eligible(entry,snapshot,tab.trail)
             PreviewMode.GIT_OBJECT -> GitLooseObject.expectedId(entry,snapshot,tab.trail) != null
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
@@ -1935,6 +1941,7 @@ class MainActivity : Activity() {
             PreviewMode.APK -> R.string.apk_layout_unavailable
             PreviewMode.OFFICE_PACKAGE -> R.string.office_package_unavailable
             PreviewMode.GIT_HEAD -> R.string.git_head_unavailable
+            PreviewMode.GIT_LOOSE_REF -> R.string.git_loose_ref_unavailable
             PreviewMode.GIT_PACKED_REFS -> R.string.git_packed_refs_unavailable
             PreviewMode.GIT_OBJECT -> R.string.git_object_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
@@ -2007,6 +2014,10 @@ class MainActivity : Activity() {
                         PreviewMode.GIT_PACKED_REFS -> PreviewContent.GitPackedRefs(
                             SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) { open,stopped,size ->
                                 GitPackedRefsPreview.read(open,size,stopped)
+                            })
+                        PreviewMode.GIT_LOOSE_REF -> PreviewContent.GitLooseRef(
+                            SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) { open,stopped,size ->
+                                GitHeadPreview.readLooseRef(requireNotNull(GitHeadPreview.looseRefName(entry,snapshot,selectedTrail)),open,size,stopped)
                             })
                         PreviewMode.GIT_HEAD -> PreviewContent.GitHead(SafGitHeadReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
@@ -2088,6 +2099,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Apk -> showApkLayout(preview.value,snapshot,tabId)
                         is PreviewContent.Office -> showOfficePackage(preview.value,snapshot,tabId)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
+                        is PreviewContent.GitLooseRef -> showGitLooseRef(preview.value)
                         is PreviewContent.GitObject -> showGitObject(preview.value)
                         is PreviewContent.GitPackedRefs -> showGitPackedRefs(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
@@ -2256,6 +2268,16 @@ class MainActivity : Activity() {
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.git_packed_refs_title)
             .setMessage(description+rows).setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showGitLooseRef(reference: GitHeadPreview.LooseRef) {
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.git_loose_ref_title)
+            .setMessage(getString(R.string.git_loose_ref_result,reference.name,reference.objectId))
+            .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()

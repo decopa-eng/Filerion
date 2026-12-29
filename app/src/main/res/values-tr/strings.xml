@@ -471,6 +471,9 @@
     <string name="apk_layout_native">Yerel kitaplık adlı kayıtlar: %1$d; tanınan ABI adları: %2$s; diğer ABI kitaplıkları: %3$d</string>
     <string name="apk_layout_legacy">Eski imzayla ilişkili dosya adları: %1$d. İmza kontrolü değildir; yeni imza blokları incelenmedi.</string>
     <string name="git_head_title">Git HEAD inceleyici</string>
+    <string name="git_loose_ref_title">Ayrı Git referansını incele</string>
+    <string name="git_loose_ref_unavailable">Desteklenmeyen, sembolik, geçersiz veya okunamayan ayrı Git referansı.</string>
+    <string name="git_loose_ref_result">Görüntülenen referans: %1$s\nBildirilen nesne kimliği: %2$s\n\nYalnızca seçilen doğrudan referans dosyası okundu. Referans veya nesne çözümlenmedi, depo veya etkin dal doğrulanmadı, imza kontrolü veya ağ erişimi yapılmadı.</string>
     <string name="git_packed_refs_title">Paketlenmiş Git referanslarını incele</string>
     <string name="git_packed_refs_unavailable">Desteklenmeyen, belirsiz veya çok büyük packed-refs dosyası.</string>
     <string name="git_packed_refs_notice">Bildirilen paketlenmiş referanslar: %1$d. Yalnız bu dosya okundu (en fazla 16 KiB ve 64 referans). Ayrı referans dosyaları bu kayıtları geçersiz kılabilir; nesne, etkin dal, geçmiş, imza veya ağ doğrulaması yapılmadı.</string>

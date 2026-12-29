@@ -471,6 +471,9 @@
     <string name="apk_layout_native">Named native libraries: %1$d; recognized ABI names: %2$s; other ABI libraries: %3$d</string>
     <string name="apk_layout_legacy">Named legacy signature-related files: %1$d. Not a signature check; newer signing blocks were not inspected.</string>
     <string name="git_head_title">Git HEAD inspector</string>
+    <string name="git_loose_ref_title">Inspect loose Git reference</string>
+    <string name="git_loose_ref_unavailable">Unsupported, symbolic, invalid or unreadable loose Git reference.</string>
+    <string name="git_loose_ref_result">Displayed reference: %1$s\nDeclared object ID: %2$s\n\nOnly the selected direct reference file was read. No reference or object was resolved, repository or current branch verified, signature checked or network access performed.</string>
     <string name="git_packed_refs_title">Inspect packed Git references</string>
     <string name="git_packed_refs_unavailable">Unsupported, ambiguous or oversized packed-refs file.</string>
     <string name="git_packed_refs_notice">Declared packed references: %1$d. Only this file was read (up to 16 KiB and 64 references). Loose references may override these entries; no object resolution, current branch, history, signature or network verification.</string>

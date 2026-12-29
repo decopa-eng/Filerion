@@ -17,7 +17,7 @@ internal object GitPackedRefsPreview {
             BinaryPreview.eligible(entry,listing) &&
             (entry.sizeBytes == null || entry.sizeBytes in 0L..MAX_BYTES.toLong())
 
-    private fun validName(name: String): Boolean =
+    internal fun validName(name: String): Boolean =
         name.length in 6..MAX_NAME && name.startsWith("refs/") &&
             !name.endsWith('.') && ".." !in name &&
             name.split('/').all { part ->
