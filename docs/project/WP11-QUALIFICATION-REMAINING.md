@@ -2,9 +2,13 @@
 
 Latest evidence reconciliation commit: `ff4ebdb650e51ff1a30cc781710d0390bee8d1e1`; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
 
-Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; historical verified application source `92b6b7ce0f8a1114b01bd462104fd666c2a83ad4` (782/782); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
+Status: **in progress; no phase acceptance, release or product-test promotion**. TST-171/TST-341 gained narrow partial host traceability; TST-039 remains unmatched. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; historical verified application source `92b6b7ce0f8a1114b01bd462104fd666c2a83ad4` (782/782); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
+
+- **TST-171 partial host evidence:** exact backup exclusions plus standard/Connect manifest checks in [receipt](../quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json). Covers configured cloud/D2D exclusions only; OEM restore and Android 16 QPR2 cross-platform transfer are not qualified.
+- **TST-341 partial host evidence:** custom vault restore rejection and failed/interrupted publication tests in [803-test build](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json). This is not Android OS restore or post-restore session-state evidence.
+- **TST-039 remains unmatched:** no direct test of secret/derivative/live-journal exclusion from ordinary logs.
 
 - **TST-057 partial media-preview host evidence (2026-12-29):** Existing app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, Foundation CI `52569175696`, 803/803. WAV PCM header, FLAC STREAMINFO and bounded SRT cue methods linked. Codec decoding, actual media playback, subtitle synchronization and device/provider acceptance remain not_run.
 

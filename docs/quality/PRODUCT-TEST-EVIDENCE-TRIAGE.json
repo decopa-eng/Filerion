@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 226,
+    "direct_partial_host": 228,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 136,
+    "unmatched_direct_evidence": 134,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3481,6 +3481,38 @@
       "covered": "Bounded read-only SRT cue/text preview, UTF-8 BOM/CRLF, Turkish and literal markup/URL handling, explicit legacy encoding selection, exact row/size and malformed/incomplete input rejection.",
       "gap": "No media playback, subtitle track selection or synchronization, automatic encoding discovery, actual provider/UI rendering, device or product acceptance.",
       "path": "app/src/test/java/com/decopa/filerion/core/SubtitlePreviewTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "system_backup_exclusions_exact",
+      "name": "PackagedBackupExclusionEvidence",
+      "blob_sha": "1fa06acfcda3f03855bb63b13fdc15230cefd1ae",
+      "methods": [
+        "compiledManifestBackupPolicyAndRuleReferences"
+      ],
+      "covered": "Source legacy full-backup rules exclude root/file/database/sharedpref/external and device-protected domains; Android 12+ cloud-backup and device-transfer XML exclude the same domains; exact standard and Connect compiled manifest checks observed allowBackup=false and rule references present.",
+      "gap": "No Android OS backup or restore execution, OEM D2D behavior, logs privacy, permitted settings restore, or Android 16 QPR2 cross-platform transfer qualification. `allowBackup=false` alone is not assumed to disable all D2D OEM behavior.",
+      "path": "app/src/main/res/xml/data_extraction_rules.xml",
+      "app_source": "bd589fff08b9a53c85ae66ba6e10f54b6ceb8253",
+      "host_run": 52318269084,
+      "host_evidence": "docs/quality/BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52318269084.json"
+    },
+    {
+      "key": "vault_backup_restore_fail_closed",
+      "name": "VaultObjectStoreTest",
+      "blob_sha": "f4d9f2a3d78a2b98f99792a3d75b3e3c2d5a3fe4",
+      "methods": [
+        "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup",
+        "manifestFailurePreservesPendingAndNeverAuthorizesIt",
+        "failedAndInterruptedStagesNeverPublishOrReplace"
+      ],
+      "covered": "Host tests reject unauthenticated, incomplete and trailing custom vault backups; failed manifest publication preserves pending state and interrupted stages do not publish or replace a verified snapshot.",
+      "gap": "This is the custom encrypted vault format, not Android OS backup restore. No OEM restore, app reinstall/device migration, restored settings allowlist/schema, session inspection after OS restore, or real device evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/VaultObjectStoreTest.kt",
       "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
       "host_run": 52569175696,
       "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
@@ -9302,8 +9334,10 @@
         "FLR-20"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "system_backup_exclusions_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
       "next_action": "Reuse source/manifest static evidence; no direct JVM method or full product pass; qualify residual restore behavior at device stage and review remaining software controls.",
@@ -9318,6 +9352,19 @@
           ],
           "scope": "Partial static configuration and compiled manifest references only",
           "residual": "Actual cloud/D2D restore, permitted settings schema and no auto-resume remain unverified."
+        }
+      ],
+      "host_method_refs": [
+        {
+          "group": "system_backup_exclusions_exact",
+          "methods": [
+            "compiledManifestBackupPolicyAndRuleReferences"
+          ],
+          "registry_steps": [
+            "Explicit cloud and device-transfer exclusion rules and both packaged manifest policy checks."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android OS backup or restore execution, OEM D2D behavior, logs privacy, permitted settings restore, or Android 16 QPR2 cross-platform transfer qualification. `allowBackup=false` alone is not assumed to disable all D2D OEM behavior."
         }
       ]
     },
@@ -14457,8 +14504,10 @@
         "FLR-20"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "vault_backup_restore_fail_closed"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
       "next_action": "Reuse source/manifest static evidence; no direct JVM method or full product pass; qualify residual restore behavior at device stage and review remaining software controls.",
@@ -14473,6 +14522,21 @@
           ],
           "scope": "Partial static configuration and compiled manifest references only",
           "residual": "Valid/malformed restore fixtures and restart/session behavior remain unverified."
+        }
+      ],
+      "host_method_refs": [
+        {
+          "group": "vault_backup_restore_fail_closed",
+          "methods": [
+            "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup",
+            "manifestFailurePreservesPendingAndNeverAuthorizesIt",
+            "failedAndInterruptedStagesNeverPublishOrReplace"
+          ],
+          "registry_steps": [
+            "Reject malformed/unauthenticated/incomplete custom vault restore; preserve last verified snapshot across failed/interrupted staging."
+          ],
+          "scope": "partial_host_only",
+          "residual": "This is the custom encrypted vault format, not Android OS backup restore. No OEM restore, app reinstall/device migration, restored settings allowlist/schema, session inspection after OS restore, or real device evidence."
         }
       ]
     },
@@ -20258,6 +20322,26 @@
       "note": "Mapped existing exact 803/803 CI methods for bounded WAV and FLAC header inspection and SRT cue preview to TST-057 as partial host evidence only. Product status remains not_run; no playback or codec capability claim.",
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
       "rows_with_method_subsets": 231,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "31df1c4247b0c5cd51c690ab6dfb4a87b911d95b",
+      "previous_counts": {
+        "direct_partial_host": 226,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 136,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "system_backup_exclusions_exact",
+        "vault_backup_restore_fail_closed"
+      ],
+      "note": "Mapped exact existing manifest/package checks to TST-171 and exact existing custom vault restore fail-closed methods to TST-341, partial host only. TST-039 remains unmatched because backup/logging secret exclusion was not directly tested. Product statuses unchanged.",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
+      "rows_with_method_subsets": 233,
       "remaining_provisional_links": 0
     }
   ]

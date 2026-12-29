@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
-  "unmatched_count": 136,
+  "unmatched_count": 134,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -78,7 +78,7 @@
     },
     {
       "key": "privacy_security_and_settings",
-      "next_action": "Prioritize actual missing safeguards/settings/diagnostics; platform and release checks separate.",
+      "next_action": "TST-171 now has partial evidence for explicit cloud/D2D manifest exclusions; TST-341 has partial evidence for custom vault restore fail-closed behavior. Actual OS restore, restart/session state, permitted settings schema and Android 16 QPR2 cross-platform transfer remain unqualified. TST-039 remains unmatched due absent direct log/privacy evidence.",
       "ids": [
         "TST-036",
         "TST-039",
@@ -90,7 +90,6 @@
         "TST-103",
         "TST-104",
         "TST-107",
-        "TST-171",
         "TST-175",
         "TST-193",
         "TST-222",
@@ -100,7 +99,6 @@
         "TST-334",
         "TST-335",
         "TST-340",
-        "TST-341",
         "TST-342",
         "TST-343",
         "TST-347",
