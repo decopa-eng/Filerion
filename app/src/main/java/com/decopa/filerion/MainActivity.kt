@@ -1409,9 +1409,9 @@ class MainActivity : Activity() {
     }
 
     private fun showRenamePreview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
-        if (!active || loading || pickerOpen || exportSession.busy || result !== snapshot) return
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
         val chosen = selection.selectedVisible(visible,snapshot)?.takeIf { it.isNotEmpty() } ?: return
-        val tabId = tabs.active?.id ?: return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1434,7 +1434,10 @@ class MainActivity : Activity() {
         fun rejectedInput() = findGuard.rejected || replaceGuard.rejected
         val find = field(R.string.rename_find)
         val replacement = field(R.string.rename_replacement)
-        val status = TextView(this).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
+        val status = TextView(this).apply {
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
+        }
         val rows = ArrayAdapter<String>(this,android.R.layout.simple_list_item_1)
         val preview = Button(this).apply { setText(R.string.rename_generate) }
         val rejectedNotice = TextView(this).apply {
@@ -1464,7 +1467,10 @@ class MainActivity : Activity() {
         content.addView(replacement)
         content.addView(preview)
         content.addView(status)
-        content.addView(ListView(this).apply { adapter = rows },LinearLayout.LayoutParams(-1,dp(240)))
+        content.addView(ListView(this).apply {
+            adapter = rows
+            isSaveEnabled = false
+        },LinearLayout.LayoutParams(-1,dp(240)))
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.rename_preview)
             .setView(content)
@@ -1488,9 +1494,8 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         acknowledge.setOnClickListener {
-            if (!active || loading || pickerOpen || exportSession.busy ||
-                result !== snapshot || tabs.active?.id != tabId || propertiesDialog !== dialog ||
-                !dialog.isShowing || !rejectedInput()) return@setOnClickListener
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot) || !rejectedInput()) return@setOnClickListener
             findGuard.acknowledge()
             replaceGuard.acknowledge()
             rejectedNotice.visibility = View.GONE
@@ -1501,9 +1506,9 @@ class MainActivity : Activity() {
         preview.setOnClickListener {
             if (rejectedInput()) return@setOnClickListener
             rows.clear()
-            if (!active || loading || pickerOpen || exportSession.busy ||
-                result !== snapshot || tabs.active?.id != tabId || propertiesDialog !== dialog ||
-                !dialog.isShowing || selection.selectedVisible(visible,snapshot) != chosen) {
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+            if (selection.selectedVisible(visible,snapshot) != chosen) {
                 status.text = getString(R.string.rename_preview_invalid)
                 return@setOnClickListener
             }
