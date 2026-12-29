@@ -17,6 +17,7 @@ import android.widget.TextView
 import com.decopa.filerion.core.DocumentComparison
 import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.StagedCopy
+import com.decopa.filerion.core.SinglePickerResult
 import com.decopa.filerion.core.closeWithReportedErrorCheck
 import java.io.FilterInputStream
 import java.io.IOException
@@ -137,14 +138,13 @@ internal class DocumentComparisonActivity : Activity() {
             return
         }
         val clip = data?.clipData
-        val uri = data?.data
+        val uri = SinglePickerResult.resolve(data?.data,clip?.itemCount) { clip?.getItemAt(0)?.uri }
         // A single data URI is required; accept matching redundant ClipData
         // but never a conflicting or multi-item result.
         val other = if (slot == Slot.FIRST) second else first
         if (data == null || data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION == 0 ||
             uri == null || uri == other || uri.scheme != "content" ||
-            uri.authority.isNullOrBlank() || (clip != null &&
-                (clip.itemCount != 1 || clip.getItemAt(0).uri != uri))) {
+            uri.authority.isNullOrBlank()) {
             notice = R.string.compare_pair_required
             if (active) render()
             return

@@ -71,6 +71,7 @@ import android.widget.HorizontalScrollView
 import android.widget.ScrollView
 import com.decopa.filerion.core.FolderSelection
 import com.decopa.filerion.core.FolderPickerPolicy
+import com.decopa.filerion.core.SinglePickerResult
 import android.provider.DocumentsContract
 import android.content.pm.PackageManager
 import android.os.Process
@@ -383,7 +384,11 @@ class MainActivity : Activity() {
         openNewTab = false
         result = null
         val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
-        when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, data?.data,
+        val candidate = if (resultCode == RESULT_OK) {
+            val clip = data?.clipData
+            SinglePickerResult.resolve(data?.data,clip?.itemCount) { clip?.getItemAt(0)?.uri }
+        } else null
+        when (val selection = FolderPickerPolicy.resolve(resultCode == RESULT_OK, candidate,
             readGranted, ::isGrantedTree)) {
             is FolderSelection.Selected -> {
                 if (!createTab) tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id) }

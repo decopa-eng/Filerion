@@ -16,6 +16,7 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.StagedCopy
+import com.decopa.filerion.core.SinglePickerResult
 import com.decopa.filerion.core.closeWithReportedErrorCheck
 import java.io.IOException
 import java.io.InputStream
@@ -110,7 +111,9 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
         checkCancellation()
         require(ExportPolicy.validMime(mime))
         require((sourceAuthority == null) == (sourceId == null))
-        val uri = result.data ?: throw IOException("Missing created document")
+        val clip = result.clipData
+        val uri = SinglePickerResult.resolve(result.data,clip?.itemCount) { clip?.getItemAt(0)?.uri }
+            ?: throw IOException("Missing or ambiguous created document")
         val authority = uri.authority ?: throw IOException("Missing document authority")
         if (uri.scheme != "content" || DocumentsContract.isTreeUri(uri) ||
             !DocumentsContract.isDocumentUri(context, uri)) throw IOException("Invalid created document URI")
