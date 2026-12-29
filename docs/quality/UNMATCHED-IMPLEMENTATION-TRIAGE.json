@@ -1,16 +1,15 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
-  "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 137,
+  "crosswalk_commit": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+  "unmatched_count": 136,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
       "key": "user_facing_local",
-      "next_action": "Prioritize bounded, read-only or separately staged user features. Current slice TST-049/360 filename heuristic authored; no content similarity or automatic deletion.",
+      "next_action": "TST-057 now has partial host links for WAV/FLAC header inspection and bounded SRT preview only; actual codec capability, playback and subtitle synchronization remain unqualified. Continue TST-286/295 review; do not duplicate tests.",
       "ids": [
-        "TST-057",
         "TST-286",
         "TST-295"
       ]

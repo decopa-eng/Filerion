@@ -6,6 +6,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **TST-057 partial media-preview host evidence (2026-12-29):** Existing app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, Foundation CI `52569175696`, 803/803. Three linked groups cover bounded WAV PCM header, FLAC STREAMINFO prefix and SRT cue preview. This is not audio decoding, actual codec capability, playback or subtitle synchronization; TST-057 product status remains `not_run`. [Build](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json), [method index](../quality/JUNIT-METHODS-52569175696.json).
+
 - **Current verified build (2026-12-29):** [EXIF transposed output bounds](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json), source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, 803/803 in 106 reports, signed 4,963,413-byte standard debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52569175696.json). TST-067/396 partial host link now includes exact transposed-bounds policy only; metadata editing/writeback and device acceptance remain unqualified.
 
 - **Historical verified build (2026-12-29):** [EXIF transposed output bounds](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json), source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, 803/803 in 106 reports, signed 4963413-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52569175696.json). Synthetic exact-swap/edge/allocation regression passed; OEM/device rendering remains not_run.

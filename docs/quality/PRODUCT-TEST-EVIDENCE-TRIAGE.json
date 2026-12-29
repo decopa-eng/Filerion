@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 225,
+    "direct_partial_host": 226,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 137,
+    "unmatched_direct_evidence": 136,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3439,6 +3439,52 @@
       "host_run": 52569175696,
       "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "media_wav_header_preview",
+      "name": "WaveHeaderPreviewTest",
+      "blob_sha": "b402542c4b403bf27dcb5c4cdd9ceebe1461871b",
+      "methods": [
+        "canonicalPcmReadsOnlyBoundedPreDataAndRejectsUnsupportedHeaders"
+      ],
+      "covered": "Bounded read-only canonical and extensible integer PCM RIFF/WAVE header parsing; validates format arithmetic, chunk bounds, cancellation, exact provider size when supplied and data declaration without consuming samples.",
+      "gap": "No PCM sample decoding, playback, actual codec capability, provider/UI rendering, track synchronization, device or product acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/WaveHeaderPreviewTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "media_flac_streaminfo_preview",
+      "name": "FlacStreamInfoPreviewTest",
+      "blob_sha": "693029e6e633cd927bef8233483c910f0e4a8189",
+      "methods": [
+        "streamInfoDeclaresUnsignedFieldsWithoutReadingFrames"
+      ],
+      "covered": "Fixed 42-byte native FLAC STREAMINFO declaration, unsigned fields, channel/sample/bit metadata, bounded prefix, unknown fields, file-size/frame-bound consistency, cancellation and close handling.",
+      "gap": "No FLAC frame decode, checksum verification, playback, actual codec capability, provider/UI rendering, track synchronization, device or product acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FlacStreamInfoPreviewTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "media_srt_bounded_preview",
+      "name": "SubtitlePreviewTest",
+      "blob_sha": "f8aafbdd9bb156fd223616f3528290dde068dd39",
+      "methods": [
+        "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+        "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+      ],
+      "covered": "Bounded read-only SRT cue/text preview, UTF-8 BOM/CRLF, Turkish and literal markup/URL handling, explicit legacy encoding selection, exact row/size and malformed/incomplete input rejection.",
+      "gap": "No media playback, subtitle track selection or synchronization, automatic encoding discovery, actual provider/UI rendering, device or product acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/SubtitlePreviewTest.kt",
+      "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+      "host_run": 52569175696,
+      "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
     }
   ],
   "rows": [
@@ -5656,11 +5702,51 @@
         "FLR-29"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "media_wav_header_preview",
+        "media_flac_streaminfo_preview",
+        "media_srt_bounded_preview"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test.",
+      "host_method_refs": [
+        {
+          "group": "media_wav_header_preview",
+          "methods": [
+            "canonicalPcmReadsOnlyBoundedPreDataAndRejectsUnsupportedHeaders"
+          ],
+          "registry_steps": [
+            "Actual codec/container capability and bounded media playback/subtitles."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No PCM sample decoding, playback, actual codec capability, provider/UI rendering, track synchronization, device or product acceptance."
+        },
+        {
+          "group": "media_flac_streaminfo_preview",
+          "methods": [
+            "streamInfoDeclaresUnsignedFieldsWithoutReadingFrames"
+          ],
+          "registry_steps": [
+            "Actual codec/container capability and bounded media playback/subtitles."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No FLAC frame decode, checksum verification, playback, actual codec capability, provider/UI rendering, track synchronization, device or product acceptance."
+        },
+        {
+          "group": "media_srt_bounded_preview",
+          "methods": [
+            "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+            "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity"
+          ],
+          "registry_steps": [
+            "Actual codec/container capability and bounded media playback/subtitles."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No media playback, subtitle track selection or synchronization, automatic encoding discovery, actual provider/UI rendering, device or product acceptance."
+        }
+      ]
     },
     {
       "id": "TST-058",
@@ -20152,6 +20238,28 @@
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "38517424bfeaf9fa46a8dc3527e9bb70b9805896",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "media_wav_header_preview",
+        "media_flac_streaminfo_preview",
+        "media_srt_bounded_preview"
+      ],
+      "note": "Mapped existing exact 803/803 CI methods for bounded WAV and FLAC header inspection and SRT cue preview to TST-057 as partial host evidence only. Product status remains not_run; no playback or codec capability claim.",
+      "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
+      "rows_with_method_subsets": 231,
+      "remaining_provisional_links": 0
     }
-  ]
+  ],
+  "unmatched_count": null
 }

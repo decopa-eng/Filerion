@@ -2,6 +2,9 @@
 
 ## CURRENT — supersedes historical entries below
 
+**TST-057 bounded media-preview evidence linked — 2026-12-29.** Reused existing 803/803 Foundation CI at app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`: one bounded WAV PCM header method, one fixed-prefix FLAC STREAMINFO method, and two bounded SRT cue preview methods. Mapped all three direct groups to TST-057 as partial host evidence only. No audio decoding, actual codec capability, playback, subtitle track synchronization, Android provider/UI or device acceptance. TST-057 remains `not_run`. Crosswalk unmatched direct evidence 137→136; partial direct host links 225→226; all 455 product statuses remain not_run.
+
+
 **TST-425 / D5 accessibility acceptance protocol refined — 2026-12-29.** Device handoff and test registry now use measurable 48×48 dp touch hit regions, ≥8 dp target spacing goal, Android 14+ maximum 200% nonlinear font scale, compact/expanded/resized windows, portrait/landscape, TalkBack/keyboard focus and TR/EN plus RTL/LTR long text. This is a protocol change only; no app code, host method, product PASS or device execution. TST-425 remains not_run until authorized device observations are recorded. Official source: https://developer.android.com/guide/topics/ui/accessibility/views/apps-views and https://developer.android.com/about/versions/14/features#accessibility.
 
 
