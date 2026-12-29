@@ -32,6 +32,8 @@
     <string name="filtered_count">%1$d of %2$d entries</string>
     <string name="filtered_partial">%1$d of %2$d loaded entries · listing incomplete (limit or provider loading).</string>
     <string name="manifest_title">SHA-256 manifest</string>
+    <string name="manifest_export">Save checksum file</string>
+    <string name="manifest_export_notice">Save the following observed digest and filename to a new file? The digest is not a fresh read, signature or verified origin. The filename is included. Choose a new target, not the source; a private recovery copy may remain.\n\n%1$s</string>
     <string name="manifest_notice">Only the already observed bytes of %1$s are compared. Other entries are not read or verified. Basenames only; max 32 rows, 8192 characters. A complete loaded folder listing and a unique selected name are required. No origin authentication.</string>
     <string name="manifest_input">Paste hash and filename lines</string>
     <string name="manifest_not_listed">The exact selected filename is not listed.</string>

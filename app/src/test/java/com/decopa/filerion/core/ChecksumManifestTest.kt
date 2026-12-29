@@ -18,6 +18,17 @@ class ChecksumManifestTest {
         assertEquals(ChecksumManifest.Outcome.NOT_LISTED,compare(line("REPORT.TXT")))
         assertEquals(ChecksumManifest.Outcome.NOT_LISTED,compare(line("other.txt")))
         assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(evidence,entry.copy(),snapshot,line("report.txt")))
+        val generated = requireNotNull(ChecksumManifest.generate(evidence,entry,snapshot))
+        assertEquals(digest+" *report.txt\n",generated)
+        assertEquals(ChecksumManifest.Outcome.MATCH,compare(generated))
+        assertNull(ChecksumManifest.generate(evidence,entry.copy(),snapshot))
+        val unicode = entry.copy(displayName="rapor-ç.txt")
+        val unicodeListing = DirectoryResult.Entries(listOf(unicode),true)
+        val unicodeRecord = requireNotNull(ChecksumManifest.generate(evidence,unicode,unicodeListing))
+        assertEquals(digest+" *rapor-ç.txt\n",unicodeRecord)
+        assertEquals(ChecksumManifest.Outcome.MATCH,ChecksumManifest.compare(evidence,unicode,unicodeListing,unicodeRecord))
+        val invalid = entry.copy(displayName="../report.txt")
+        assertNull(ChecksumManifest.generate(evidence,invalid,DirectoryResult.Entries(listOf(invalid),true)))
     }
 
     @Test fun rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch() {
@@ -55,6 +66,11 @@ class ChecksumManifestTest {
         }
         assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
             evidence,entry,DirectoryResult.Entries(listOf(entry),false),manifest))
+        assertNull(ChecksumManifest.generate(evidence,entry,DirectoryResult.Entries(listOf(entry),false)))
+        assertNull(ChecksumManifest.generate(evidence,entry,
+            DirectoryResult.Entries(listOf(entry,entry.copy(documentId="other",displayName="REPORT.TXT")),true)))
+        assertNull(ChecksumManifest.generate(StagedCopyEvidence(4,digest),entry,snapshot))
+        assertNull(ChecksumManifest.generate(evidence,entry,DirectoryResult.Entries(listOf(entry,entry),true)))
         assertEquals(ChecksumManifest.Outcome.INVALID,ChecksumManifest.compare(
             StagedCopyEvidence(4,digest),entry,snapshot,manifest))
         val unknown = entry.copy(sizeBytes=null)

@@ -32,6 +32,8 @@
     <string name="filtered_count">%2$d öğeden %1$d eşleşme</string>
     <string name="filtered_partial">Yüklenen %2$d öğeden %1$d eşleşme · liste eksik (sınır veya yükleme).</string>
     <string name="manifest_title">SHA-256 manifesti</string>
+    <string name="manifest_export">Sağlama toplamı dosyasını kaydet</string>
+    <string name="manifest_export_notice">Aşağıdaki gözlemlenen özet ve dosya adı yeni bir dosyaya kaydedilsin mi? Özet yeni bir okuma, imza veya kaynak kimliği doğrulaması değildir. Dosya adı kayda dahildir. Kaynak yerine yeni hedef seçin; özel kurtarma kopyası kalabilir.\n\n%1$s</string>
     <string name="manifest_notice">Yalnızca %1$s dosyasının önceden okunan baytları karşılaştırılır. Diğer öğeler okunmaz veya doğrulanmaz. Yalnızca dosya adı; en fazla 32 satır, 8192 karakter. Tam klasör listesi ve benzersiz seçili ad gerekir. Kaynak kimliği doğrulanmaz.</string>
     <string name="manifest_input">Özet ve dosya adı satırlarını yapıştırın</string>
     <string name="manifest_not_listed">Seçilen dosyanın tam adı listede bulunmuyor.</string>

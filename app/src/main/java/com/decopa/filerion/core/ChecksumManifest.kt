@@ -7,6 +7,15 @@ internal object ChecksumManifest {
     const val MAX_ROWS = 32
     enum class Outcome { INVALID, NOT_LISTED, MATCH, MISMATCH }
 
+    /** Emit only a manifest that this same strict basename policy accepts.
+     * This is an already observed content digest, not a fresh read or signature. */
+    fun generate(observed: StagedCopyEvidence, entry: DirectoryEntry,
+                 snapshot: DirectoryResult.Entries): String? {
+        if (DestinationNamePolicy.rejection(entry.displayName) != null) return null
+        val record = observed.sha256 + " *" + entry.displayName + "\n"
+        return record.takeIf { compare(observed,entry,snapshot,it) == Outcome.MATCH }
+    }
+
     fun compare(observed: StagedCopyEvidence, entry: DirectoryEntry,
                 snapshot: DirectoryResult.Entries, input: String): Outcome {
         if (!FileChecksum.eligible(entry,snapshot) ||

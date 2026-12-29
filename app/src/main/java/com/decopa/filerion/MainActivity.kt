@@ -863,10 +863,11 @@ class MainActivity : Activity() {
 
     private fun prepareTemplateExport(template: TextTemplate) =
         preparePrivateTextExport(template.suggestedName,template.mime,template.bytes,
-            TextDraftPolicy.MAX_BYTES.toLong(),template::open)
+            TextDraftPolicy.MAX_BYTES.toLong(),open=template::open)
 
     private fun preparePrivateTextExport(name: String, mime: String, bytes: Long,
-                                         maxBytes: Long, open: () -> java.io.InputStream) {
+                                         maxBytes: Long, source: Pair<String,String>? = null,
+                                         open: () -> java.io.InputStream) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         selection.end()
         val token = epoch.begin()
@@ -883,7 +884,7 @@ class MainActivity : Activity() {
                     val receipt = stager.stage(UUID.randomUUID(),open,maxBytes,bytes) { cancellation.isCanceled }
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,null,null,mime) to request
+                    PendingExport(receipt,source?.first,source?.second,mime) to request
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -3034,8 +3035,10 @@ class MainActivity : Activity() {
         content.addView(input)
         content.addView(check)
         content.addView(status)
+        val generated = ChecksumManifest.generate(evidence,entry,snapshot)
         val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_title)
             .setView(ScrollView(this).apply { addView(content) })
+            .apply { if (generated != null) setNeutralButton(R.string.manifest_export,null) }
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         input.addTextChangedListener(object : TextWatcher {
@@ -3059,6 +3062,34 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        if (generated != null) dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                confirmChecksumManifestExport(evidence,entry,snapshot,tab)
+            }
+        }
+    }
+
+    private fun confirmChecksumManifestExport(evidence: StagedCopyEvidence, entry: DirectoryEntry,
+                                               snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val generated = ChecksumManifest.generate(evidence,entry,snapshot) ?: return
+        val authority = tab.root.authority ?: return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_export)
+            .setMessage(getString(R.string.manifest_export_notice,generated.trimEnd('\n')))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.export_prepare,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                val bytes = generated.toByteArray(Charsets.UTF_8)
+                preparePrivateTextExport("checksum.sha256.txt","text/plain",bytes.size.toLong(),
+                    (66+DestinationNamePolicy.MAX_UTF8_BYTES+1).toLong(),
+                    source=authority to entry.documentId) { java.io.ByteArrayInputStream(bytes) }
+            }
+        }
     }
 
     private fun showDraft(draft: TextDraft, entry: DirectoryEntry,
