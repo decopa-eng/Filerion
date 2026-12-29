@@ -1,6 +1,6 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-29
 
-Latest evidence reconciliation commit: `1687d80d4b3086d79b6795315db3bcde7975a6d8`; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
+Latest evidence reconciliation commit: `4a432bf615a6b4b804fabd13cd89543050e73855`; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
 
 Status: **in progress; no phase acceptance, release or product-test promotion**. TST-171/TST-341 gained narrow partial host traceability; TST-039 remains unmatched. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; historical verified application source `92b6b7ce0f8a1114b01bd462104fd666c2a83ad4` (782/782); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
