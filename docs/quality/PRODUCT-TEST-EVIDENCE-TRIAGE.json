@@ -18623,6 +18623,23 @@
       "method_index": "docs/quality/JUNIT-METHODS-52468677953.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
+    },
+    {
+      "commit": "3855f52918ecc10a1d5c5512746e5afb41ce888b",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "782/782 exact checksum dialog scope build; no new host method inferred from UI wiring. Source-bound draft scope follow-up integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52469980250.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
     }
   ]
 }

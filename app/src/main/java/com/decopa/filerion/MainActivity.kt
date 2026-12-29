@@ -2372,11 +2372,11 @@ class MainActivity : Activity() {
 
     private fun prepareDraftExport(payload: DraftExport, snapshot: DirectoryResult.Entries, tabId: Long,
                                    onPreparationFailed: () -> Unit) {
-        val selected = tree ?: return
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
         val authority = selected.authority ?: return
-        if (!active || loading || pickerOpen || exportSession.busy ||
-            tabs.active?.id != tabId || result !== snapshot) return
-        val selectedTrail = trail
+        val selectedTrail = tab.trail
         propertiesDialog?.dismiss()
         selection.end()
         val token = epoch.begin()
@@ -2389,23 +2389,35 @@ class MainActivity : Activity() {
         render()
         try {
             task = worker.submit {
+                var denied = false
                 val prepared = try {
+                    cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Draft scope denied")
                     val stager = AppCopyWorkspace.get(applicationContext)
                     val receipt = stager.stage(UUID.randomUUID(), payload::open,
                         TextDraftPolicy.MAX_BYTES.toLong(), payload.bytes) { cancellation.isCanceled }
                     cancellation.throwIfCanceled()
+                    if (!isGrantedTree(selected)) throw SecurityException("Draft scope denied")
                     val request = SafNewDocumentExporter(applicationContext, stager)
                         .createIntent(payload.name, payload.mime)
                     PendingExport(receipt, authority, payload.sourceId, payload.mime) to request
-                } catch (_: Exception) { null }
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
                 runOnUiThread {
-                    if (!active || !epoch.isCurrent(token) || tabs.active?.id != tabId ||
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
                         tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
                     signal = null
                     task = null
                     loading = false
                     exportLoading = false
-                    if (prepared == null) {
+                    if (denied || !isGrantedTree(selected)) {
+                        // As with a copied source, an already verified private
+                        // stage remains subject to the explicit recovery flow.
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
                         exportNotice = R.string.export_failed
                         render()
                         onPreparationFailed()
@@ -2416,7 +2428,7 @@ class MainActivity : Activity() {
             cancelQuery()
             exportNotice = R.string.export_failed
             render()
-            if (active && tabs.active?.id == tabId && result === snapshot) onPreparationFailed()
+            if (allowScopedSnapshot(tab,snapshot)) onPreparationFailed()
         }
     }
 
@@ -2953,6 +2965,8 @@ class MainActivity : Activity() {
                           edited: String = draft.original,
                           filename: String = DraftExport.suggestedName(entry.displayName),
                           restored: Boolean = false) {
+        val tab = tabs.active?.takeIf { it.id == tabId } ?: return
+        if (!allowScopedSnapshot(tab,snapshot) || !TextDraftPolicy.eligible(entry,snapshot)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -2979,6 +2993,7 @@ class MainActivity : Activity() {
         }
         val status = TextView(this).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
             text = getString(if (restored) R.string.draft_restored else R.string.draft_unchecked)
         }
         content.addView(editor, LinearLayout.LayoutParams(-1, dp(240)))
@@ -3011,6 +3026,7 @@ class MainActivity : Activity() {
         val replacement = literalField(R.string.draft_replace_literal)
         val reviewStatus = TextView(this).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            isSaveEnabled = false
         }
         val previewButton = Button(this).apply { setText(R.string.draft_replace_preview) }
         val applyButton = Button(this).apply { setText(R.string.draft_replace_apply); isEnabled = false }
@@ -3093,8 +3109,8 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
-        fun currentDraft() = active && !loading && !pickerOpen && !exportSession.busy &&
-            tabs.active?.id == tabId && result === snapshot && propertiesDialog === dialog && dialog.isShowing
+        fun currentDraft() = propertiesDialog === dialog && dialog.isShowing &&
+            allowScopedSnapshot(tab,snapshot)
         acknowledge.setOnClickListener {
             if (!currentDraft() || !rejectedInput()) return@setOnClickListener
             guards.forEach { it.acknowledge() }

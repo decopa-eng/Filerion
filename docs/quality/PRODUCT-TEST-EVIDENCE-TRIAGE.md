@@ -324,3 +324,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [782/782 directory scope](DIRECTORY-SCOPE-BUILD-52461145499.json) and [method index](JUNIT-METHODS-52461145499.json) verified; TST-001/083 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Shared file/tree scope changed-source CI required.
 
 2026-12-29: [782/782 shared tree read scope](SHARED-TREE-READ-SCOPE-BUILD-52468677953.json) and [method index](JUNIT-METHODS-52468677953.json) verified; TST-001/083 partial host only, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Standalone checksum/manifest UI scope changed-source CI required.
+
+2026-12-29: [782/782 checksum dialog scope](CHECKSUM-DIALOG-SCOPE-BUILD-52469980250.json) and [method index](JUNIT-METHODS-52469980250.json) verified; existing host methods retained, 218 direct partial host, 223 method-subset rows, 144 unmatched, all 455 product statuses not_run. Draft scope changed-source CI required.
