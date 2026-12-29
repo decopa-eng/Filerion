@@ -3379,6 +3379,21 @@
       "host_run": 52524757577,
       "host_evidence": "docs/quality/COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json",
       "method_index": "docs/quality/JUNIT-METHODS-52524757577.json"
+    },
+    {
+      "key": "document_utf16_comparison_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "d202fd05fd0e261eec0003b5e39ef1af1c19f9e1",
+      "methods": [
+        "explicitUtf16BomComparisonPreservesEncodingAndRawLengths"
+      ],
+      "covered": "Explicit BOM-selected UTF-16LE/BE, observed raw lengths, cross-encoding exact inequality and normalized equality, malformed/unsupported/oversized rejection, editor UTF-8 isolation.",
+      "gap": "Synthetic strict decoder and comparison only; no actual Android UI/provider, stable version, or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "3b3581a78a147f1f1acbc5ddfa314ad4cfd77605",
+      "host_run": 52531126377,
+      "host_evidence": "docs/quality/COMPARISON-UTF16-BUILD-52531126377.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52531126377.json"
     }
   ],
   "rows": [
@@ -13969,7 +13984,8 @@
         "document_text_diff_exact",
         "document_text_alignment_exact",
         "document_normalized_text_exact",
-        "document_declared_segment_exact"
+        "document_declared_segment_exact",
+        "document_utf16_comparison_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -14040,6 +14056,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification."
+        },
+        {
+          "group": "document_utf16_comparison_exact",
+          "methods": [
+            "explicitUtf16BomComparisonPreservesEncodingAndRawLengths"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic strict decoder and comparison only; no actual Android UI/provider, stable version, or device qualification."
         }
       ]
     },
@@ -19930,6 +19957,25 @@
       ],
       "note": "799/799 exact normalized and declared segment descendant build; no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52524757577.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "3b3581a78a147f1f1acbc5ddfa314ad4cfd77605",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_utf16_comparison_exact"
+      ],
+      "note": "800/800 exact UTF-16 comparison build; no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52531126377.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

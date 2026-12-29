@@ -435,6 +435,14 @@
     <string name="compare_choose_second">İkinci belgeyi seç</string>
     <string name="compare_replace_second">İkinci belge seçildi — değiştir</string>
     <string name="compare_start">Seçilen belgeleri karşılaştır</string>
+    <string name="compare_byte_start">Farklı bayt konumlarını bul</string>
+    <string name="compare_byte_limit">Bayt konumları: her belge en fazla 1 MiB; daha büyük dosyalar SHA-256 ile karşılaştırılabilir.</string>
+    <string name="compare_byte_match">Okunan tüm bayt konumları eşleşiyor.</string>
+    <string name="compare_byte_different">Okunan bayt konumları farklı.</string>
+    <string name="compare_byte_failed">Bayt konumları karşılaştırılamadı. 1 MiB sınırını, okuma iznini ve sağlayıcı erişimini kontrol edin.</string>
+    <string name="compare_byte_offset">İlk farklı bayt konumu (sıfır tabanlı): %1$d</string>
+    <string name="compare_byte_count">Farklı konum sayısı: %1$d</string>
+    <string name="compare_byte_basis">Mutlak konumlar karşılaştırılır; sondaki eksik baytlar fark sayılır. Ekleme/silme hizalaması değildir. Ham bayt değerleri gösterilmez.</string>
     <string name="compare_text_start">Metindeki satır farklarını göster</string>
     <string name="compare_text_normalized_start">Tam ve normalleştirilmiş metni karşılaştır</string>
     <string name="compare_text_exact_different">Okunan baytlar farklı (kodlama, BOM ve satır sonları dahil).</string>

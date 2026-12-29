@@ -202,7 +202,8 @@ internal class DocumentComparisonActivity : Activity() {
             throw failure
         }
     }
-    private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false, normalize: Boolean = false) {
+    private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false, normalize: Boolean = false,
+                        bytePositions: Boolean = false) {
         if (!active || picking != null || job != null ||
             first != pair.first || second != pair.second || pair.first == pair.second) return
         if (!hasPairRead(pair)) {
@@ -220,15 +221,21 @@ internal class DocumentComparisonActivity : Activity() {
             worker.execute {
                 var denied = false
                 val observed = try {
-                    val limit = if (textMode) com.decopa.filerion.core.TextDraftPolicy.MAX_BYTES.toLong()
-                        else DocumentComparison.MAX_BYTES
+                    val limit = when {
+                        textMode -> com.decopa.filerion.core.TextDraftPolicy.MAX_BYTES.toLong()
+                        bytePositions -> DocumentComparison.MAX_BYTE_DIFF_BYTES.toLong()
+                        else -> DocumentComparison.MAX_BYTES
+                    }
                     val firstRead = { open(pair.first,owner,limit) }
                     val secondRead = { open(pair.second,owner,limit) }
                     val checkAccess = {
                         if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
                     }
-                    if (textMode) DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,normalize,checkAccess)
-                    else DocumentComparison.compareScoped(firstRead,secondRead,owner::cancelled,checkAccess)
+                    when {
+                        textMode -> DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,normalize,checkAccess)
+                        bytePositions -> DocumentComparison.compareBytePositionsScoped(firstRead,secondRead,owner::cancelled,checkAccess)
+                        else -> DocumentComparison.compareScoped(firstRead,secondRead,owner::cancelled,checkAccess)
+                    }
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -244,7 +251,11 @@ internal class DocumentComparisonActivity : Activity() {
                     result = if (owner.cancelled()) null else observed
                     notice = when {
                         owner.cancelled() -> R.string.compare_stopped
-                        observed == null -> if (textMode) R.string.compare_text_failed else R.string.compare_failed
+                        observed == null -> when {
+                            textMode -> R.string.compare_text_failed
+                            bytePositions -> R.string.compare_byte_failed
+                            else -> R.string.compare_failed
+                        }
                         else -> null
                     }
                     render()
@@ -297,6 +308,10 @@ internal class DocumentComparisonActivity : Activity() {
         button(R.string.compare_start,selectable && a != null && b != null && a != b) {
             if (a != null && b != null) compare(a to b)
         }
+        button(R.string.compare_byte_start,selectable && a != null && b != null && a != b) {
+            if (a != null && b != null) compare(a to b,bytePositions=true)
+        }
+        line(getString(R.string.compare_byte_limit))
         button(R.string.compare_text_start,selectable && a != null && b != null && a != b) {
             if (a != null && b != null) compare(a to b,textMode=true)
         }
@@ -317,6 +332,8 @@ internal class DocumentComparisonActivity : Activity() {
             line(getString(when {
                 diff != null && it.matched -> R.string.compare_text_match
                 diff != null -> R.string.compare_text_exact_different
+                it.byteDifference != null && it.matched -> R.string.compare_byte_match
+                it.byteDifference != null -> R.string.compare_byte_different
                 it.matched -> R.string.compare_match
                 else -> R.string.compare_different
             }))
@@ -326,6 +343,13 @@ internal class DocumentComparisonActivity : Activity() {
                 line(getString(R.string.compare_text_normalized_basis))
             }
             line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
+            it.byteDifference?.let { detail ->
+                detail.firstOffset?.let { offset ->
+                    line(getString(R.string.compare_byte_offset,offset))
+                }
+                line(getString(R.string.compare_byte_count,detail.differingPositions))
+                line(getString(R.string.compare_byte_basis))
+            }
             if (diff != null) {
                 line(getString(R.string.compare_text_encodings,diff.firstEncoding,diff.secondEncoding))
                 if (diff.firstBom != diff.secondBom)

@@ -435,6 +435,14 @@
     <string name="compare_choose_second">Choose second document</string>
     <string name="compare_replace_second">Second document selected — replace</string>
     <string name="compare_start">Compare selected documents</string>
+    <string name="compare_byte_start">Locate different byte positions</string>
+    <string name="compare_byte_limit">Byte positions: up to 1 MiB per document; larger files can use the SHA-256 comparison.</string>
+    <string name="compare_byte_match">All observed byte positions match.</string>
+    <string name="compare_byte_different">Observed byte positions differ.</string>
+    <string name="compare_byte_failed">Byte position comparison unavailable. Check the 1 MiB limit, read access and provider availability.</string>
+    <string name="compare_byte_offset">First differing byte offset (zero-based): %1$d</string>
+    <string name="compare_byte_count">Differing positions: %1$d</string>
+    <string name="compare_byte_basis">Absolute offsets; missing trailing bytes count as differences. Not an insertion/deletion alignment. No raw byte values are displayed.</string>
     <string name="compare_text_start">Show text line differences</string>
     <string name="compare_text_normalized_start">Compare exact and normalized text</string>
     <string name="compare_text_exact_different">Observed exact bytes differ (including encoding, BOM and line endings).</string>

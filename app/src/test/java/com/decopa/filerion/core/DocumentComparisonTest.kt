@@ -214,6 +214,65 @@ class DocumentComparisonTest {
         }
     }
 
+    @Test fun bytePositionsCompareCompleteBoundedObservationsWithoutRetainingValues() {
+        fun compare(a: ByteArray,b: ByteArray,chunk: Int = 7): DocumentComparison.Result {
+            fun stream(bytes: ByteArray) = object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray,off: Int,len: Int): Int =
+                    super.read(b,off,minOf(len,chunk))
+            }
+            return DocumentComparison.compareBytePositionsScoped({ stream(a) },{ stream(b) },{ false }) {}
+        }
+        fun detail(a: ByteArray,b: ByteArray) = requireNotNull(compare(a,b).byteDifference)
+        assertEquals(DocumentComparison.ByteDifference(null,0),detail(byteArrayOf(),byteArrayOf()))
+        assertEquals(DocumentComparison.ByteDifference(1,2),detail(byteArrayOf(1,2,3),byteArrayOf(1,9,3,4)))
+        assertEquals(DocumentComparison.ByteDifference(1,2),detail(byteArrayOf(1,9,3,4),byteArrayOf(1,2,3)))
+        assertEquals(DocumentComparison.ByteDifference(0,1),detail(byteArrayOf(),byteArrayOf(1)))
+        val max = ByteArray(DocumentComparison.MAX_BYTE_DIFF_BYTES) { it.toByte() }
+        val equal = compare(max,max,16384)
+        assertTrue(equal.matched)
+        assertEquals(max.size.toLong(),equal.firstBytes)
+        val changed = max.copyOf().also { it[16384] = 7; it[it.lastIndex] = 0 }
+        assertEquals(DocumentComparison.ByteDifference(16384,2),detail(max,changed))
+        for (oversizeFirst in listOf(true,false)) {
+            val over = ByteArray(max.size+1)
+            try {
+                if (oversizeFirst) compare(over,max) else compare(max,over)
+                fail("Oversized byte comparison admitted")
+            } catch (_: IOException) { }
+        }
+        for (denyAt in 1..3) {
+            var checks=0; var opens=0; var closes=0
+            fun source(): InputStream {
+                opens++
+                return object : ByteArrayInputStream(byteArrayOf(1)) {
+                    override fun close() { closes++; super.close() }
+                }
+            }
+            try {
+                DocumentComparison.compareBytePositionsScoped(::source,::source,{ false }) {
+                    if (++checks == denyAt) throw SecurityException("Synthetic denial")
+                }
+                fail("Denied byte result returned")
+            } catch (_: SecurityException) { }
+            assertEquals(denyAt-1,opens)
+            assertEquals(opens,closes)
+        }
+        var closed = false
+        try {
+            DocumentComparison.compareBytePositionsScoped({
+                object : ByteArrayInputStream(byteArrayOf(1)) {
+                    override fun close() { closed=true; super.close() }
+                }
+            },{ error("Must not open second") },{ closed }) {}
+            fail("Cancelled byte comparison returned")
+        } catch (_: IOException) { }
+        try {
+            DocumentComparison.compareBytePositionsScoped({ ByteArrayInputStream(byteArrayOf(1)) },
+                { DocumentComparison.declaredLengthStream(ByteArrayInputStream(byteArrayOf(1)),2) },{ false }) {}
+            fail("Truncated second segment admitted")
+        } catch (_: IOException) { }
+    }
+
     @Test fun declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes() {
         for (text in listOf(false,true)) {
             for ((actual,declared) in listOf(2 to 3L,4 to 3L,0 to 1L,1 to 0L,3 to 3L,0 to 0L,3 to null)) {

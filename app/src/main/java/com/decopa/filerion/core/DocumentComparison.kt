@@ -8,6 +8,7 @@ import java.io.InputStream
 internal object DocumentComparison {
     const val MAX_BYTES = ExportPolicy.MAX_BYTES
     const val MAX_DIFF_LINES = 128
+    const val MAX_BYTE_DIFF_BYTES = 1024 * 1024
     enum class Ending { NONE, LF, CRLF, CR }
     data class ChangedLine(val removed: Boolean, val number: Int, val text: String, val ending: Ending)
     data class AlignedLine(val firstNumber: Int?, val secondNumber: Int?, val text: String, val ending: Ending)
@@ -21,8 +22,78 @@ internal object DocumentComparison {
             }
         }
     }
+    data class ByteDifference(val firstOffset: Long?, val differingPositions: Long)
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
-                      val difference: TextDifference? = null, val normalizedMatched: Boolean? = null)
+                      val difference: TextDifference? = null, val normalizedMatched: Boolean? = null,
+                      val byteDifference: ByteDifference? = null)
+
+    /** Explicit small binary mode. Retain one bounded first observation,
+     * stream the second once, compare absolute positions (not edit distance).
+     * Finish both streams and authorization checks before returning any result.
+     * No raw byte values are retained in the result or displayed. */
+    fun compareBytePositionsScoped(first: () -> InputStream, second: () -> InputStream,
+                                   cancelled: () -> Boolean, checkAccess: () -> Unit): Result {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        }
+        val left = ByteArray(MAX_BYTE_DIFF_BYTES+1)
+        val chunk = ByteArray(16 * 1024)
+        try {
+            check()
+            checkAccess()
+            var firstCount = 0
+            first().use { input ->
+                while (firstCount < left.size) {
+                    check()
+                    val remaining = left.size-firstCount
+                    val n = input.read(left,firstCount,remaining)
+                    check()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) throw java.io.IOException("Invalid comparison stream progress")
+                    firstCount += n
+                }
+            }
+            check()
+            if (firstCount > MAX_BYTE_DIFF_BYTES) throw java.io.IOException("Byte comparison limit")
+            checkAccess()
+            check()
+            var secondCount = 0
+            var firstOffset: Long? = null
+            var differing = 0L
+            fun difference(offset: Int) {
+                if (firstOffset == null) firstOffset = offset.toLong()
+                differing++
+            }
+            second().use { input ->
+                while (true) {
+                    check()
+                    val remaining = minOf(chunk.size,MAX_BYTE_DIFF_BYTES+1-secondCount)
+                    val n = input.read(chunk,0,remaining)
+                    check()
+                    if (n == -1) break
+                    if (n <= 0 || n > remaining) throw java.io.IOException("Invalid comparison stream progress")
+                    if (secondCount+n > MAX_BYTE_DIFF_BYTES) throw java.io.IOException("Byte comparison limit")
+                    for (i in 0 until n) {
+                        val offset = secondCount+i
+                        if (offset >= firstCount || left[offset] != chunk[i]) difference(offset)
+                    }
+                    secondCount += n
+                }
+            }
+            check()
+            if (firstCount > secondCount) {
+                if (firstOffset == null) firstOffset = secondCount.toLong()
+                differing += (firstCount-secondCount).toLong()
+            }
+            checkAccess()
+            check()
+            return Result(firstCount.toLong(),secondCount.toLong(),differing == 0L,
+                byteDifference=ByteDifference(firstOffset,differing))
+        } finally {
+            left.fill(0)
+            chunk.fill(0)
+        }
+    }
 
     /** Explicit canonical comparison only: ignore a leading encoding BOM
      * (already separated by TextDraftPolicy), map CRLF/CR to LF and NFC.
