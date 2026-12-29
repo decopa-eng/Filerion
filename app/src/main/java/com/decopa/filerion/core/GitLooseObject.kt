@@ -11,7 +11,38 @@ import java.util.zip.Inflater
 internal object GitLooseObject {
     const val MAX_COMPRESSED = 1024 * 1024
     const val MAX_PAYLOAD = 4 * 1024 * 1024
-    data class Observation(val type: String, val bytes: Long, val objectId: String)
+    const val MAX_COMMIT_PREFIX = 4096
+    const val MAX_PARENTS = 16
+    data class CommitLinks(val tree: String, val parents: List<String>)
+    data class Observation(val type: String, val bytes: Long, val objectId: String,
+                           val commitLinks: CommitLinks? = null)
+
+    /** Only the leading tree and contiguous parent headers, followed by
+     * an author header. Never decode/display personal data or resolve IDs. */
+    private fun commitLinks(prefix: ByteArray, size: Int, width: Int): CommitLinks? {
+        var at = 0
+        fun starts(value: String): Boolean = at+value.length <= size &&
+            value.indices.all { prefix[at+it].toInt() == value[it].code }
+        fun identifier(label: String): String? {
+            if (!starts(label)) return null
+            at += label.length
+            if (at+width >= size || prefix[at+width] != 10.toByte()) return null
+            val value = String(prefix,at,width,Charsets.US_ASCII)
+            if (!hex(value) || value.all { it == '0' }) return null
+            at += width+1
+            return value
+        }
+        val tree = identifier("tree ") ?: return null
+        val parents = ArrayList<String>()
+        while (starts("parent ")) {
+            if (parents.size == MAX_PARENTS) return null
+            val parent = identifier("parent ") ?: return null
+            if (parent in parents) return null
+            parents.add(parent)
+        }
+        if (!starts("author ") || at+7 >= size || prefix[at+7] == 10.toByte()) return null
+        return CommitLinks(tree,java.util.Collections.unmodifiableList(parents))
+    }
     private fun hex(value: String) = value.all { it in '0'..'9' || it in 'a'..'f' }
 
     /** Display-name shape is only a hint, not proof of a Git repository.
@@ -41,6 +72,8 @@ internal object GitLooseObject {
         val compressed = ByteArray((expectedBytes?.toInt() ?: MAX_COMPRESSED)+1)
         val output = ByteArray(8192)
         val header = ByteArray(64)
+        var commitPrefix: ByteArray? = null
+        var prefixSize = 0
         val inflater = Inflater()
         try {
             var count = 0
@@ -86,6 +119,7 @@ internal object GitLooseObject {
                             declared = fields[1].toLongOrNull() ?: invalid()
                             if (declared !in 0L..MAX_PAYLOAD.toLong()) invalid()
                             type = fields[0]
+                            if (type == "commit") commitPrefix = ByteArray(minOf(declared.toInt(),MAX_COMMIT_PREFIX))
                         } else {
                             if (headerSize == header.size || value.toInt() !in 32..126) invalid()
                             header[headerSize++] = value
@@ -94,18 +128,26 @@ internal object GitLooseObject {
                 }
                 payload += n-at
                 if (type != null && payload > declared) invalid()
+                commitPrefix?.let { prefix ->
+                    val copied = minOf(n-at,prefix.size-prefixSize)
+                    output.copyInto(prefix,prefixSize,at,at+copied)
+                    prefixSize += copied
+                }
             }
             check()
             if (inflater.remaining != 0 || type == null || payload != declared) invalid()
             val actual = digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT,it.toInt() and 255) }
             if (actual != expectedId) invalid()
             check()
-            return Observation(type,payload,actual)
+            val links = commitPrefix?.let { commitLinks(it,prefixSize,expectedId.length) }
+            check()
+            return Observation(type,payload,actual,links)
         } finally {
             inflater.end()
             compressed.fill(0)
             output.fill(0)
             header.fill(0)
+            commitPrefix?.fill(0)
         }
     }
 }

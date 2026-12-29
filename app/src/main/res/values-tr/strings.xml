@@ -473,6 +473,8 @@
     <string name="git_head_title">Git HEAD inceleyici</string>
     <string name="git_object_title">Gevşek Git nesnesini doğrula</string>
     <string name="git_object_unavailable">Geçersiz, eşleşmeyen, çok büyük veya desteklenmeyen gevşek Git nesnesi.</string>
+    <string name="git_commit_links">Bildirilen commit bağlantıları (çözümlenmedi):\nAğaç: %1$s\nÜst commit sayısı: %2$d</string>
+    <string name="git_commit_links_unavailable">Commit bağlantı başlığı desteklenmiyor veya önizleme sınırını aşıyor.</string>
     <string name="git_object_result">Bildirilen tür: %1$s\nİçerik: %2$d bayt\nNesne özeti (%3$s): %4$s\n\nOkunan sıkıştırılmış nesnenin açılmış biçimi dosya adından elde edilen kimlikle eşleşiyor. Depo, nesne grafiği, içerik yapısı, imza veya yazar kimliği doğrulanmadı. Komut ya da ağ erişimi yok.</string>
     <string name="git_head_unavailable">HEAD biçimi desteklenmiyor veya erişilemiyor.</string>
     <string name="git_head_branch">Bildirilen dal referansı: %1$s</string>

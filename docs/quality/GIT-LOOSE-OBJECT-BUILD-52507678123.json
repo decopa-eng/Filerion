@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-29",
+  "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+  "run_id": 52507678123,
+  "job_id": 162445212080,
+  "conclusion": "success",
+  "planning_run": 52507678089,
+  "planning_conclusion": "success",
+  "toolchain": {
+    "gradle": "9.9.4",
+    "sha256_expected": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "agp": "9.3.1",
+    "kotlin": "2.4.20",
+    "documented_full_kgp_support": false,
+    "scope": "development_only",
+    "release": "not_run"
+  },
+  "tool_inputs": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "run_id": "52507678123",
+    "historical_run": 52285672861,
+    "observed_before_build": {
+      "jdk_version": "21.0.13.1",
+      "jdk_runtime_version": "21.0.13.1+2-LTS",
+      "jdk_vendor": "Eclipse Adoptium",
+      "jdk_files": [
+        {
+          "path": "release",
+          "bytes": 1628,
+          "sha256_observed": "6e5af5fd8dd18811f37933a8f9be2d27ef64884b32f6f63a1df24d7a6c1299e0",
+          "external_link": false
+        },
+        {
+          "path": "bin/java",
+          "bytes": 12328,
+          "sha256_observed": "75fc4bd3b528a2058a94fa2249a620c73c0717d652e9a072be1e13ba2fcc10dc",
+          "external_link": false
+        },
+        {
+          "path": "lib/modules",
+          "bytes": 142530386,
+          "sha256_observed": "ce298990407d3a6e79ba7f9e158b5ce77614dc53dce6b1ca6a156be187969e92",
+          "external_link": false
+        },
+        {
+          "path": "lib/security/cacerts",
+          "bytes": 134280,
+          "sha256_observed": "ae624124572304c3bce198a5af37d008f65ef92da5eb013e2c738fb8cd01e287",
+          "external_link": true
+        }
+      ],
+      "sdk_build_tools_revision": "36.0.0",
+      "sdk_files": [
+        {
+          "path": "platforms/android-37.0/android.jar",
+          "bytes": 43044472,
+          "sha256_observed": "bf1b4387cc7ca94fc6ef684f040d9d16fbf16248e181819f020736ea2053f177",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/aapt",
+          "bytes": 1591768,
+          "sha256_observed": "c076aeeee8bd3ce58395a093747202265ab80c6c12e59358f598a30a81fde13b",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/aapt2",
+          "bytes": 5735384,
+          "sha256_observed": "1a6a396b9cd071f7040071fdd108718cb98c3c9f4960044f373b288993d19eb7",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/apksigner",
+          "bytes": 2959,
+          "sha256_observed": "b47549e373b895ce6ca620d0c7887e674d9615ffa837a86ac601dcfd04adb0f0",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/lib/apksigner.jar",
+          "bytes": 1100545,
+          "sha256_observed": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/d8",
+          "bytes": 2678,
+          "sha256_observed": "b773a721be3d4988dea9660815a9e441b76100e5b0f5c72b5893cfadadc76c6f",
+          "external_link": false
+        },
+        {
+          "path": "build-tools/36.0.0/lib/d8.jar",
+          "bytes": 17998582,
+          "sha256_observed": "4097ff9c46c185c6e7214da7fe9b1befb5adeea5cc9ca349270e0249904f9240",
+          "external_link": false
+        }
+      ]
+    },
+    "changed_from_historical": [
+      "jdk_files:lib/security/cacerts"
+    ],
+    "publisher_trust_verified": false,
+    "jdk_sdk_advisory_clearance": false,
+    "scope": "selected installed files; Gradle may use Maven tools; not complete runtime identity",
+    "release": "not_run"
+  },
+  "gradle_archive": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "run_id": "52507678123",
+    "version": "9.9.4",
+    "sha256_verified": "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b",
+    "publisher_trust_verified": false,
+    "scope": "pinned development archive",
+    "release": "not_run"
+  },
+  "runtime_inputs": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "run_id": "52507678123",
+    "historical_run": 52287893680,
+    "artifacts": [
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "name": "kotlin-stdlib-2.4.20.jar",
+        "bytes": 1853314,
+        "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+        "metadata_matches": true,
+        "embedded_notice_inventory": {
+          "entries": [],
+          "status": "no_matching_entry",
+          "scope": "embedded conventional license/notice filenames only"
+        }
+      },
+      {
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "name": "annotations-13.0.jar",
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+        "metadata_matches": true,
+        "embedded_notice_inventory": {
+          "entries": [],
+          "status": "no_matching_entry",
+          "scope": "embedded conventional license/notice filenames only"
+        }
+      }
+    ],
+    "scope": "selected cached JARs and generated metadata after both builds",
+    "complete_runtime_graph_verified": false,
+    "publisher_trust_verified": false,
+    "license_clearance": false,
+    "release": "not_run"
+  },
+  "packaged_notice_comparison": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "run_id": "52507678123",
+    "standard": {
+      "apk_sha256": "3c6aaae5f22dbecb48b31ab8644773394f76a3786ad0b0c02dbf5f1fb3d2fb9e",
+      "apk_bytes": 4841697,
+      "embedded_notice_inventory": {
+        "entries": [],
+        "status": "no_matching_entry",
+        "scope": "embedded conventional license/notice filenames only"
+      },
+      "source_inventories": [
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "status": "no_matching_entry",
+          "entry_count": 0
+        },
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "status": "no_matching_entry",
+          "entry_count": 0
+        }
+      ],
+      "source_entry_comparison": [],
+      "comparison_status": "no_source_entries_to_compare",
+      "scope": "exact matching bytes under conventional notice filenames only",
+      "license_clearance": false
+    },
+    "connect": {
+      "apk_sha256": "13e67432e81ef4ec1bfeca8f17fd3d518ab78e3c10c71c888b865eb3506905f4",
+      "apk_bytes": 4841817,
+      "embedded_notice_inventory": {
+        "entries": [],
+        "status": "no_matching_entry",
+        "scope": "embedded conventional license/notice filenames only"
+      },
+      "source_inventories": [
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+          "status": "no_matching_entry",
+          "entry_count": 0
+        },
+        {
+          "coordinate": "org.jetbrains:annotations:13.0",
+          "status": "no_matching_entry",
+          "entry_count": 0
+        }
+      ],
+      "source_entry_comparison": [],
+      "comparison_status": "no_source_entries_to_compare",
+      "scope": "exact matching bytes under conventional notice filenames only",
+      "license_clearance": false
+    },
+    "license_clearance": false,
+    "release": "not_run"
+  },
+  "unit_tests": {
+    "expected": 790,
+    "reports": 103,
+    "tests": 790,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "package_policy_self_check": {
+    "positive": 2,
+    "rejected_mutations": 5,
+    "scope": "synthetic policy parser only"
+  },
+  "standard": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "apk_sha256": "3c6aaae5f22dbecb48b31ab8644773394f76a3786ad0b0c02dbf5f1fb3d2fb9e",
+    "apk_bytes": 4841697,
+    "unit_tests": {
+      "tests": 790,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "signer_certificate_sha256": "4e151832733d73bbfc16aef04ea3a64bab48c217c6994fa5750823b1023b3ff6",
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "13e67432e81ef4ec1bfeca8f17fd3d518ab78e3c10c71c888b865eb3506905f4",
+    "apk_bytes": 4841817,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "signer_certificate_sha256": "4e151832733d73bbfc16aef04ea3a64bab48c217c6994fa5750823b1023b3ff6",
+    "same_signer_as_standard": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "package_identities": [
+    {
+      "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+      "run_id": "52507678123",
+      "package": "com.decopa.filerion",
+      "version_code": 1,
+      "version_name": "0.1.0-dev",
+      "min_sdk": 29,
+      "target_sdk": 37,
+      "debuggable": true,
+      "launcher": "com.decopa.filerion.MainActivity",
+      "permissions": [],
+      "activities": {
+        "com.decopa.filerion.VaultInspectionActivity": false,
+        "com.decopa.filerion.DocumentComparisonActivity": false,
+        "com.decopa.filerion.ConnectActivity": false,
+        "com.decopa.filerion.PeerPairingActivity": false,
+        "com.decopa.filerion.PeerTransferActivity": false,
+        "com.decopa.filerion.MainActivity": true
+      },
+      "cleartext_traffic": false,
+      "device_runtime": "not_run",
+      "release": "not_run"
+    },
+    {
+      "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+      "run_id": "52507678123",
+      "package": "com.decopa.filerion.connecttest",
+      "version_code": 1,
+      "version_name": "0.1.0-dev",
+      "min_sdk": 29,
+      "target_sdk": 37,
+      "debuggable": true,
+      "launcher": "com.decopa.filerion.MainActivity",
+      "permissions": [
+        "android.permission.ACCESS_LOCAL_NETWORK",
+        "android.permission.INTERNET"
+      ],
+      "activities": {
+        "com.decopa.filerion.VaultInspectionActivity": false,
+        "com.decopa.filerion.DocumentComparisonActivity": false,
+        "com.decopa.filerion.ConnectActivity": false,
+        "com.decopa.filerion.PeerPairingActivity": false,
+        "com.decopa.filerion.PeerTransferActivity": false,
+        "com.decopa.filerion.MainActivity": true
+      },
+      "cleartext_traffic": false,
+      "device_runtime": "not_run",
+      "release": "not_run"
+    }
+  ],
+  "backup_source": {
+    "allow_backup": false,
+    "legacy_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cloud_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "device_transfer_excluded_domains": [
+      "database",
+      "device_database",
+      "device_file",
+      "device_root",
+      "device_sharedpref",
+      "external",
+      "file",
+      "root",
+      "sharedpref"
+    ],
+    "cross_platform_opt_in": false,
+    "device_restore": "not_run"
+  },
+  "packaged_manifest_checks": [
+    {
+      "candidate": "standard",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    },
+    {
+      "candidate": "connect",
+      "allow_backup": false,
+      "rule_references_present": true,
+      "device_restore": "not_run"
+    }
+  ],
+  "artifacts_retained": false,
+  "method_index": "docs/quality/JUNIT-METHODS-52507678123.json",
+  "method_count": 790,
+  "method_chunks": 32,
+  "scope": "Selected loose-object envelope digest and exact observed row admission. No payload semantics, graph, signature trust, provider/device or release qualification."
+}

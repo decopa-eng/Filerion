@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [selected checksum manifest](../quality/CHECKSUM-MANIFEST-IMPORT-BUILD-52506296910.json), source `f49d8bf89d195ba1de569dfa6056b18ed94eaaf7`, 788/788 in 102 reports, signed 4826361-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52506296910.json). Exact TST-337 partial host only; 224 direct partial host, 138 unmatched, all 455 product statuses not_run. Git loose-object candidate Android 52507678123 in progress at observation.
+- **Current verified build (2026-12-29):** [Git loose envelope](../quality/GIT-LOOSE-OBJECT-BUILD-52507678123.json), source `d0081ce038c25ff3937375dd679a6af5ac642ceb`, 790/790, signed 4841697-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52507678123.json). TST-423 exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Commit-link preview candidate requires exact CI; actual provider, graph, signature and release unqualified.
+
+- **Historical verified build (2026-12-29):** [selected checksum manifest](../quality/CHECKSUM-MANIFEST-IMPORT-BUILD-52506296910.json), source `f49d8bf89d195ba1de569dfa6056b18ed94eaaf7`, 788/788 in 102 reports, signed 4826361-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52506296910.json). Exact TST-337 partial host only; 224 direct partial host, 138 unmatched, all 455 product statuses not_run. Git loose-object candidate Android 52507678123 in progress at observation.
 
 - **Historical verified build (2026-12-29):** [checksum manifest export](../quality/CHECKSUM-MANIFEST-EXPORT-BUILD-52504661162.json), source `3bb0b9cf952e330618df2869e25dc26e3755f39b`, 787/787 in 102 reports, signed 4810549-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52504661162.json). Exact TST-337 partial host generation; Git-specific TST-423 remains unmatched. Counts 224 direct partial host, 138 unmatched, all 455 product statuses not_run. Direct checksum import candidate Android 52506296910 in progress at review.
 

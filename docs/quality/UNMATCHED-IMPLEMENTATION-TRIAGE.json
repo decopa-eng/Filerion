@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 138,
+  "unmatched_count": 137,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -144,8 +144,7 @@
         "TST-377",
         "TST-380",
         "TST-383",
-        "TST-405",
-        "TST-423"
+        "TST-405"
       ]
     },
     {
@@ -451,5 +450,12 @@
       "docs/quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json",
       "docs/quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json"
     ]
+  },
+  "git_loose_object_slice": {
+    "ids": [
+      "TST-423"
+    ],
+    "scope": "Exact SHA-1/SHA-256 envelope integrity and observed row selection only.",
+    "evidence": "docs/quality/GIT-LOOSE-OBJECT-BUILD-52507678123.json"
   }
 }

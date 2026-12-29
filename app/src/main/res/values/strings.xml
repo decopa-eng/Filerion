@@ -473,6 +473,8 @@
     <string name="git_head_title">Git HEAD inspector</string>
     <string name="git_object_title">Verify loose Git object</string>
     <string name="git_object_unavailable">Invalid, mismatched, oversized or unsupported loose Git object.</string>
+    <string name="git_commit_links">Declared commit links (not resolved):\nTree: %1$s\nParents: %2$d</string>
+    <string name="git_commit_links_unavailable">Commit link header is unsupported or outside the preview limit.</string>
     <string name="git_object_result">Declared type: %1$s\nPayload: %2$d bytes\nObject digest (%3$s): %4$s\n\nThe observed decompressed envelope matches its filename-derived ID. No repository, object graph, payload semantics, signature or author authenticity was verified. No commands or network access.</string>
     <string name="git_head_unavailable">HEAD format unsupported or unavailable.</string>
     <string name="git_head_branch">Declared branch reference: %1$s</string>

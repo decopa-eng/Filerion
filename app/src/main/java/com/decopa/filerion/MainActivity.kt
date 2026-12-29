@@ -2200,9 +2200,15 @@ class MainActivity : Activity() {
 
     private fun showGitObject(observation: GitLooseObject.Observation) {
         propertiesDialog?.dismiss()
+        val description = getString(R.string.git_object_result,observation.type,observation.bytes,
+            if (observation.objectId.length == 40) "SHA-1" else "SHA-256",observation.objectId)
+        val links = observation.commitLinks
+        val detail = if (observation.type != "commit") "" else if (links == null)
+            "\n\n"+getString(R.string.git_commit_links_unavailable)
+        else "\n\n"+getString(R.string.git_commit_links,links.tree,links.parents.size)+
+            links.parents.joinToString("") { "\n"+it }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.git_object_title)
-            .setMessage(getString(R.string.git_object_result,observation.type,observation.bytes,
-                if (observation.objectId.length == 40) "SHA-1" else "SHA-256",observation.objectId))
+            .setMessage(description+detail)
             .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }

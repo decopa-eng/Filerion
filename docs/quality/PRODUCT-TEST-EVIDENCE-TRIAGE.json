@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 224,
+    "direct_partial_host": 225,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 138,
+    "unmatched_direct_evidence": 137,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3211,6 +3211,22 @@
       "host_run": 52506296910,
       "host_evidence": "docs/quality/CHECKSUM-MANIFEST-IMPORT-BUILD-52506296910.json",
       "method_index": "docs/quality/JUNIT-METHODS-52506296910.json"
+    },
+    {
+      "key": "git_loose_object_exact",
+      "name": "GitLooseObjectTest",
+      "blob_sha": "25ea10faf6a881ec0bea95c978d88db6c92a6eb8",
+      "methods": [
+        "verifiesBothObjectFormatsAndRejectsCorruptionWithoutTrustClaim",
+        "expectedIdOnlyFromObservedLooseObjectShapeAndExactRow"
+      ],
+      "covered": "Both digest lengths, exact selected row and displayed object-path shape, strict zlib envelope, mismatched digest, declared/actual size, corruption/trailing data and cancellation.",
+      "gap": "No actual repository graph, commit payload semantics, SHA-1 collision resistance, signature/author trust, network, Android provider or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitLooseObjectTest.kt",
+      "app_source": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+      "host_run": 52507678123,
+      "host_evidence": "docs/quality/GIT-LOOSE-OBJECT-BUILD-52507678123.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52507678123.json"
     }
   ],
   "rows": [
@@ -16447,11 +16463,27 @@
         "FLR-40"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "git_loose_object_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Git-specific SHA-1/SHA-256 object integrity, unsigned commits and remote/signature trust still require direct evidence. Ordinary checksum manifest export/import is adjacent only; do not promote this Git scenario based on basename tests."
+      "next_action": "Reuse exact loose-object envelope assertions; verify bounded commit-header preview separately; signature/remote and actual Android provider acceptance remain open.",
+      "host_method_refs": [
+        {
+          "group": "git_loose_object_exact",
+          "methods": [
+            "verifiesBothObjectFormatsAndRejectsCorruptionWithoutTrustClaim",
+            "expectedIdOnlyFromObservedLooseObjectShapeAndExactRow"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic envelope and selection only; actual labels, unsigned commits, remote denial and signature trust remain unqualified."
+        }
+      ]
     },
     {
       "id": "TST-424",
@@ -19433,6 +19465,25 @@
       "note": "788/788 exact selected checksum manifest build; TST-337 narrow partial host only. Git-specific TST-423 remains unmatched pending its own candidate CI.",
       "method_index": "docs/quality/JUNIT-METHODS-52506296910.json",
       "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "d0081ce038c25ff3937375dd679a6af5ac642ceb",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "git_loose_object_exact"
+      ],
+      "note": "790/790 exact Git loose-object envelope; TST-423 narrow partial host only.",
+      "method_index": "docs/quality/JUNIT-METHODS-52507678123.json",
+      "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }
   ]

@@ -37,6 +37,30 @@ class GitLooseObjectTest {
             val bytes = bad.toByteArray()
             reject { GitLooseObject.read(id(bytes,"SHA-256"),null,{ ByteArrayInputStream(compressed(bytes)) }) }
         }
+        // Digest success alone does not imply that commit headers are supported.
+        for (algorithm in listOf("SHA-1","SHA-256")) {
+            val width = if (algorithm == "SHA-1") 40 else 64
+            val tree = "b".repeat(width)
+            val parent = "c".repeat(width)
+            fun inspect(payload: String): GitLooseObject.Observation {
+                val body = payload.toByteArray(Charsets.UTF_8)
+                val objectBytes = ("commit "+body.size+"\u0000").toByteArray()+body
+                return GitLooseObject.read(id(objectBytes,algorithm),null,
+                    { ByteArrayInputStream(compressed(objectBytes)) })
+            }
+            val author = "author Synthetic <test@example.invalid> 0 +0000\n"
+            assertEquals(GitLooseObject.CommitLinks(tree,listOf(parent)),
+                inspect("tree $tree\nparent $parent\n"+author+"\nmessage").commitLinks)
+            assertEquals(GitLooseObject.CommitLinks(tree,emptyList()),
+                inspect("tree $tree\n"+author).commitLinks)
+            for (bad in listOf("tree $tree\nparent $parent\nparent $parent\n"+author,
+                "tree $tree\nparent "+"d".repeat(width-1)+"\n"+author,
+                "tree $tree\nparent "+"0".repeat(width)+"\n"+author,
+                "tree $tree\n"+"parent $parent\n".repeat(17)+author,
+                "tree $tree\n","tree $tree\nauthor \n")) {
+                assertNull(inspect(bad).commitLinks)
+            }
+        }
         var closed = false
         reject { GitLooseObject.read(id(raw,"SHA-1"),null,{
             object : ByteArrayInputStream(encoded) {
