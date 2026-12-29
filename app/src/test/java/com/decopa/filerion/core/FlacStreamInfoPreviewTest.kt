@@ -10,7 +10,8 @@ import org.junit.Test
 class FlacStreamInfoPreviewTest {
     private fun fixture(rate: Int = 96000, channels: Int = 6, bits: Int = 24,
                         samples: Long = 0x123456789L, last: Boolean = true): ByteArray {
-        val b = ByteBuffer.allocate(50)
+        // Leave room for the declared maximum frame. Tail is synthetic and never read.
+        val b = ByteBuffer.allocate(42+4096+(if (last) 0 else 4))
         b.put("fLaC".toByteArray(Charsets.US_ASCII))
         b.put(if (last) 0x80.toByte() else 0.toByte())
         b.put(byteArrayOf(0,0,34))
@@ -53,6 +54,19 @@ class FlacStreamInfoPreviewTest {
         denied { read(bytes,41) }
         denied { read(bytes.copyOf(41),null) }
         denied { read(unknown,45) }
+        assertEquals(false,read(unknown,46).lastMetadata)
+        val knownNoFrameBounds = bytes.copyOf().also { it.fill(0,12,18) }
+        denied { read(knownNoFrameBounds,42) }
+        assertEquals(0x123456789L,read(knownNoFrameBounds,43).declaredSamples)
+        denied { read(bytes,42+4095L) }
+        assertEquals(4096,read(bytes,42+4096L).maxFrame)
+        val moreMetadata = fixture(last=false)
+        denied { read(moreMetadata,42+4+4095L) }
+        assertEquals(4096,read(moreMetadata,42+4+4096L).maxFrame)
+        val minOnly = bytes.copyOf().also { it.fill(0,15,18) }
+        denied { read(minOnly,42+31L) }
+        assertEquals(32,read(minOnly,42+32L).minFrame)
+        assertEquals(4096,read(bytes.copyOf(42),null).maxFrame) // unknown length: no size inference
         denied { read(fixture(rate=0)) }
         denied { read(fixture(bits=3)) }
         for ((offset,value) in listOf(0 to 0,4 to 0x81,7 to 33,9 to 15,10 to 0,12 to 1)) {

@@ -23,7 +23,8 @@ internal object FlacStreamInfoPreview {
             (entry.sizeBytes == null || entry.sizeBytes >= PREFIX_BYTES)
 
     /** The fixed prefix is read once; unknown sample/frame counts stay unknown.
-     * Known size must admit the header and, when declared, another metadata header. */
+     * Known size must admit the header, minimum remaining metadata overhead,
+     * and each declared frame bound. This is an upper bound, not a frame read. */
     fun read(open: () -> InputStream, expectedBytes: Long?,
              cancelled: () -> Boolean = { false }): Header {
         fun invalid(): Nothing = throw IOException("Unsupported or incomplete native FLAC STREAMINFO")
@@ -52,7 +53,6 @@ internal object FlacStreamInfoPreview {
             if (u8(0)!=102 || u8(1)!=76 || u8(2)!=97 || u8(3)!=67 ||
                 (u8(4) and 127)!=0 || u24(5)!=34) invalid()
             val last = (u8(4) and 128)!=0
-            if (!last && expectedBytes != null && expectedBytes < PREFIX_BYTES+4L) invalid()
             val minBlock = u16(8)
             val maxBlock = u16(10)
             val minFrame = u24(12).takeUnless { it==0 }
@@ -65,6 +65,14 @@ internal object FlacStreamInfoPreview {
             if (minBlock < 16 || maxBlock < minBlock ||
                 (minFrame != null && maxFrame != null && minFrame > maxFrame) ||
                 rate==0 || bits !in 4..32) invalid()
+            if (expectedBytes != null) {
+                // Any later metadata consumes at least a four-byte block header.
+                // Actual later metadata may consume more; never infer frame integrity.
+                val available = expectedBytes - PREFIX_BYTES - (if (last) 0L else 4L)
+                if (available < 0L || (samples != null && available == 0L) ||
+                    (minFrame != null && minFrame.toLong() > available) ||
+                    (maxFrame != null && maxFrame.toLong() > available)) invalid()
+            }
             check()
             return Header(rate,channels,bits,samples,minBlock,maxBlock,minFrame,maxFrame,last)
         } finally { raw.fill(0) }
