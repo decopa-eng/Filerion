@@ -3105,6 +3105,21 @@
       "host_run": 52501149525,
       "host_evidence": "docs/quality/ROOT-VIEW-PRESET-BUILD-52501149525.json",
       "method_index": "docs/quality/JUNIT-METHODS-52501149525.json"
+    },
+    {
+      "key": "literal_markup_source_exact",
+      "name": "PlainTextPreviewTest",
+      "blob_sha": "3ea1061b14cec4a4f863c4c91362f184e0a12eca",
+      "methods": [
+        "literalMarkupSourcesNeverRequireRenderingAndUseExactObservedRows"
+      ],
+      "covered": "Exact synthetic literal HTML/Markdown/XML/SVG source with matching MIME/name and unique row, wrong types rejected, literal script/DTD/link strings and original digest preserved.",
+      "gap": "No renderer or animation, actual network instrumentation, provider/UI or device qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PlainTextPreviewTest.kt",
+      "app_source": "9865717a31ec056034433bc1434cf7071ec32ecf",
+      "host_run": 52502118504,
+      "host_evidence": "docs/quality/LITERAL-MARKUP-SOURCE-BUILD-52502118504.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52502118504.json"
     }
   ],
   "rows": [
@@ -5225,7 +5240,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Literal SVG source-only fallback now compiled and host-verified (docs/quality/LITERAL-MARKUP-SOURCE-BUILD-52502118504.json); reuse as adjacent evidence, not a rendered SVG/animation or actual network test. Actual passive renderer admission and resource bounds remain unqualified."
     },
     {
       "id": "TST-057",
@@ -14806,7 +14821,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Literal SVG source-only fallback now compiled and host-verified (docs/quality/LITERAL-MARKUP-SOURCE-BUILD-52502118504.json); reuse as adjacent evidence, not a rendered SVG/animation or actual network test. Actual passive renderer admission and resource bounds remain unqualified."
     },
     {
       "id": "TST-374",
@@ -15033,7 +15048,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "html_source_literal_exact"
+        "html_source_literal_exact",
+        "literal_markup_source_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -15049,6 +15065,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, network instrumentation, PDF actions and attachments, passive rendered documents and external action qualification not_run."
+        },
+        {
+          "group": "literal_markup_source_exact",
+          "methods": [
+            "literalMarkupSourcesNeverRequireRenderingAndUseExactObservedRows"
+          ],
+          "registry_steps": [
+            "Preview offline and with network instrumentation; attempt embedded action and explicit link."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Literal source-only host test; no rendering, actual network instrumentation or external action/device qualification."
         }
       ]
     },
@@ -19138,6 +19165,25 @@
       ],
       "note": "786/786 exact root view preset build; TST-288/291/298 retain partial host only, no classification or product status changes.",
       "method_index": "docs/quality/JUNIT-METHODS-52501149525.json",
+      "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "9865717a31ec056034433bc1434cf7071ec32ecf",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "literal_markup_source_exact"
+      ],
+      "note": "787/787 exact literal markup source build; TST-381 partial host link, TST-056/373 remain unmatched for passive rendering, no promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52502118504.json",
       "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }

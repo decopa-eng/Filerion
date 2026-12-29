@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [root-bound view preset](../quality/ROOT-VIEW-PRESET-BUILD-52501149525.json), source `47c9b9ce856c88417dca79254a2bc4449552d85f`, 786/786 in 102 reports, signed 4804105-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52501149525.json). Exact partial host matching/filename assertions only. Current 224 direct partial host, 138 unmatched, all 455 product statuses not_run. Literal source descendant Android 52502118504 in progress at observation.
+- **Current verified build (2026-12-29):** [literal markup source](../quality/LITERAL-MARKUP-SOURCE-BUILD-52502118504.json), source `9865717a31ec056034433bc1434cf7071ec32ecf`, 787/787 in 102 reports, signed 4805353-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52502118504.json). Exact literal source host only, not rendered SVG/animation or network/device acceptance. 224 direct partial host, 138 unmatched, 455 product statuses not_run. Snapshot row admission descendant CI pending at review.
+
+- **Historical verified build (2026-12-29):** [root-bound view preset](../quality/ROOT-VIEW-PRESET-BUILD-52501149525.json), source `47c9b9ce856c88417dca79254a2bc4449552d85f`, 786/786 in 102 reports, signed 4804105-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52501149525.json). Exact partial host matching/filename assertions only. Current 224 direct partial host, 138 unmatched, all 455 product statuses not_run. Literal source descendant Android 52502118504 in progress at observation.
 
 - **Evidence reuse review (2026-12-29):** TST-099/100/109/442 narrow exact host links to existing view-preset receipts. Current partition 224 direct partial host, 138 unmatched; all 455 product statuses not_run. No new runtime tests, actual migration, network profile, OS restore or device qualification. Root-bound candidate Android 52501149525 pending at observation.
 
