@@ -3349,6 +3349,36 @@
       "host_run": 52520725929,
       "host_evidence": "docs/quality/TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json",
       "method_index": "docs/quality/JUNIT-METHODS-52520725929.json"
+    },
+    {
+      "key": "document_normalized_text_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "6927e7386f07b25f561020d2eb91c757b4cb5d0e",
+      "methods": [
+        "normalizedTextEqualityIsExplicitAndNeverChangesExactDiff"
+      ],
+      "covered": "NFC, BOM and newline normalization distinct from exact alignment; case, whitespace, compatibility forms and final newline remain significant; expansion and final denial rejected.",
+      "gap": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "b4c19f64654db9cca67826afa73322e262a38cb1",
+      "host_run": 52524757577,
+      "host_evidence": "docs/quality/COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52524757577.json"
+    },
+    {
+      "key": "document_declared_segment_exact",
+      "name": "DocumentComparisonTest",
+      "blob_sha": "6927e7386f07b25f561020d2eb91c757b4cb5d0e",
+      "methods": [
+        "declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes"
+      ],
+      "covered": "Known exposed segment lengths reject early EOF/excess in binary and text comparison, preserve unknown length and owned close; no second read after failure.",
+      "gap": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DocumentComparisonTest.kt",
+      "app_source": "b4c19f64654db9cca67826afa73322e262a38cb1",
+      "host_run": 52524757577,
+      "host_evidence": "docs/quality/COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52524757577.json"
     }
   ],
   "rows": [
@@ -4809,7 +4839,8 @@
         "document_comparison_exact",
         "document_comparison_pair_access_exact",
         "document_text_diff_exact",
-        "document_text_alignment_exact"
+        "document_text_alignment_exact",
+        "document_declared_segment_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -4858,6 +4889,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Exact synthetic alignment only; actual UI/provider/stable version and normalized mode still separate."
+        },
+        {
+          "group": "document_declared_segment_exact",
+          "methods": [
+            "declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes"
+          ],
+          "registry_steps": [
+            "Compare explicit content basis/version; split/merge staged and verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification."
         }
       ]
     },
@@ -13925,7 +13967,9 @@
         "document_comparison_exact",
         "document_comparison_pair_access_exact",
         "document_text_diff_exact",
-        "document_text_alignment_exact"
+        "document_text_alignment_exact",
+        "document_normalized_text_exact",
+        "document_declared_segment_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13974,6 +14018,28 @@
           ],
           "scope": "partial_host_only",
           "residual": "Exact synthetic alignment only; actual UI/provider/stable version and normalized mode still separate."
+        },
+        {
+          "group": "document_normalized_text_exact",
+          "methods": [
+            "normalizedTextEqualityIsExplicitAndNeverChangesExactDiff"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification."
+        },
+        {
+          "group": "document_declared_segment_exact",
+          "methods": [
+            "declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes"
+          ],
+          "registry_steps": [
+            "Compare exact and normalized modes; interrupt scan; mutate one object; retry after version change."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Synthetic comparison only; no real Android asset/provider, stable version, descriptor peer delivery, UI/device or release qualification."
         }
       ]
     },
@@ -19844,6 +19910,26 @@
       ],
       "note": "797/797 exact text alignment build, existing method extended; no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52520725929.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "b4c19f64654db9cca67826afa73322e262a38cb1",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "document_normalized_text_exact",
+        "document_declared_segment_exact"
+      ],
+      "note": "799/799 exact normalized and declared segment descendant build; no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52524757577.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

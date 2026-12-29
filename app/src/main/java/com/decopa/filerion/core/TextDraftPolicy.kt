@@ -60,8 +60,19 @@ internal object TextDraftPolicy {
         return DraftStats(text.length, bytes, lines, changed)
     }
 
+    internal data class ObservedText(val draft: TextDraft, val encoding: String, val bytes: Int)
+
     fun read(open: () -> InputStream, expectedBytes: Long?,
-             cancelled: () -> Boolean = { false }): TextDraft {
+             cancelled: () -> Boolean = { false }): TextDraft =
+        readDecoded(open,expectedBytes,cancelled,false).draft
+
+    /** Comparison only: explicit UTF-16 BOM may select endianness.
+     * Editing and every other existing reader remain strict UTF-8. */
+    fun readForComparison(open: () -> InputStream, cancelled: () -> Boolean): ObservedText =
+        readDecoded(open,null,cancelled,true)
+
+    private fun readDecoded(open: () -> InputStream, expectedBytes: Long?,
+                            cancelled: () -> Boolean, allowUtf16: Boolean): ObservedText {
         if (expectedBytes != null && expectedBytes !in 0L..MAX_BYTES.toLong()) reject("Draft byte limit")
         fun checkCancellation() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Draft cancelled")
@@ -88,21 +99,28 @@ internal object TextDraftPolicy {
             // One extra UTF-16 unit admits a leading BOM, not an oversized draft.
             val chars = CharBuffer.allocate(minOf(size, MAX_CHARS + 1))
             try {
-                val decoder = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                val encoding = if (allowUtf16 && size >= 2 &&
+                    buffer[0] == 0xff.toByte() && buffer[1] == 0xfe.toByte()) Charsets.UTF_16LE
+                else if (allowUtf16 && size >= 2 &&
+                    buffer[0] == 0xfe.toByte() && buffer[1] == 0xff.toByte()) Charsets.UTF_16BE
+                else Charsets.UTF_8
+                val prefix = if (encoding == Charsets.UTF_8) 0 else 2
+                val decoder = encoding.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                     .onUnmappableCharacter(CodingErrorAction.REPORT)
-                val decoded = decoder.decode(ByteBuffer.wrap(buffer,0,size),chars,true)
+                val decoded = decoder.decode(ByteBuffer.wrap(buffer,prefix,size-prefix),chars,true)
                 if (decoded.isError) decoded.throwException()
                 if (decoded.isOverflow) reject("Draft character limit")
                 val flushed = decoder.flush(chars)
                 if (flushed.isError) flushed.throwException()
                 if (flushed.isOverflow) reject("Draft character limit")
                 chars.flip()
-                val bom = chars.hasRemaining() && chars.get(0) == '\uFEFF'
-                if (bom) chars.position(1)
+                val utf8Bom = prefix == 0 && chars.hasRemaining() && chars.get(0) == '\uFEFF'
+                val bom = prefix != 0 || utf8Bom
+                if (utf8Bom) chars.position(1)
                 val original = chars.toString()
                 check(original, bom, false)
                 checkCancellation()
-                return TextDraft(original, bom)
+                return ObservedText(TextDraft(original,bom),encoding.name(),size)
             } finally { chars.array().fill('\u0000') }
         } finally { buffer.fill(0) }
     }

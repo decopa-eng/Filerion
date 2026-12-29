@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [text alignment](../quality/TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json), source `feeb104362e0c9f5ed8f536600ebe2b28ce4111e`, 797/797 in 104 reports, signed 4907953-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52520725929.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Normalized text candidate requires exact CI; actual UI/provider, stable versions and release remain open.
+- **Current verified build (2026-12-29):** [normalized comparison and declared segment](../quality/COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json), source `b4c19f64654db9cca67826afa73322e262a38cb1`, 799/799 in 104 reports, signed 4914549-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52524757577.json). Exact TST-038/338 partial host only, counts unchanged; BOM-marked UTF-16 candidate requires exact CI. No actual provider/UI/device or stable version qualification.
+
+- **Historical verified build (2026-12-29):** [text alignment](../quality/TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json), source `feeb104362e0c9f5ed8f536600ebe2b28ce4111e`, 797/797 in 104 reports, signed 4907953-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52520725929.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Normalized text candidate requires exact CI; actual UI/provider, stable versions and release remain open.
 
 - **Historical verified build (2026-12-29):** [text diff and Git references](../quality/TEXT-DIFF-BUILD-52516216196.json), source `d3eedf92cd2ee1ad0a513e8d2d7a44676a9f2c6a`, 797/797 in 104 reports, signed 4899529-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52516216196.json). Exact TST-038/338/423 partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Optional alignment context candidate requires exact CI; actual provider/device and Git history remain open.
 

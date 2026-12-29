@@ -173,6 +173,47 @@ class DocumentComparisonTest {
         } catch (_: IOException) { }
     }
 
+    @Test fun explicitUtf16BomComparisonPreservesEncodingAndRawLengths() {
+        val content = "Türkçe\r\n😀\n"
+        val utf8 = content.toByteArray(Charsets.UTF_8)
+        val le = byteArrayOf(0xff.toByte(),0xfe.toByte())+content.toByteArray(Charsets.UTF_16LE)
+        val be = byteArrayOf(0xfe.toByte(),0xff.toByte())+content.toByteArray(Charsets.UTF_16BE)
+        fun compare(a: ByteArray,b: ByteArray,normalize: Boolean = true) =
+            DocumentComparison.compareTextScoped({ ByteArrayInputStream(a) },
+                { ByteArrayInputStream(b) },{ false },normalize) {}
+        for ((name,bytes) in listOf("UTF-16LE" to le,"UTF-16BE" to be)) {
+            val same = compare(bytes,bytes)
+            assertTrue(same.matched)
+            assertEquals(bytes.size.toLong(),same.firstBytes)
+            val other = compare(utf8,bytes)
+            assertFalse(other.matched)
+            assertEquals(true,other.normalizedMatched)
+            assertEquals(utf8.size.toLong(),other.firstBytes)
+            assertEquals(bytes.size.toLong(),other.secondBytes)
+            val diff = requireNotNull(other.difference)
+            assertEquals("UTF-8",diff.firstEncoding)
+            assertEquals(name,diff.secondEncoding)
+            assertFalse(diff.firstBom)
+            assertTrue(diff.secondBom)
+            assertTrue(diff.changes.isEmpty())
+            assertNull(compare(utf8,bytes,false).normalizedMatched)
+            try { TextDraftPolicy.read({ ByteArrayInputStream(bytes) },null); fail("Editor admitted UTF-16") }
+            catch (_: IOException) { }
+        }
+        assertFalse(compare(le,be).matched)
+        assertEquals(true,compare(le,be).normalizedMatched)
+        assertEquals(true,compare(byteArrayOf(),byteArrayOf(0xff.toByte(),0xfe.toByte())).normalizedMatched)
+        val malformed = listOf(le.copyOf(le.size-1),byteArrayOf(0xff.toByte(),0xfe.toByte(),0,0xd8.toByte()),
+            byteArrayOf(0xfe.toByte(),0xff.toByte(),0,0),content.toByteArray(Charsets.UTF_16LE),
+            byteArrayOf(0xff.toByte(),0xfe.toByte(),0,0),byteArrayOf(0,0,0xfe.toByte(),0xff.toByte()),
+            byteArrayOf(0xff.toByte(),0xfe.toByte(),0xff.toByte(),0xfe.toByte()),
+            byteArrayOf(0xff.toByte(),0xfe.toByte())+"x".repeat(TextDraftPolicy.MAX_CHARS+1).toByteArray(Charsets.UTF_16LE))
+        for (bad in malformed) {
+            try { compare(bad,utf8); fail("Invalid or oversized encoded text admitted") }
+            catch (_: IOException) { }
+        }
+    }
+
     @Test fun declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes() {
         for (text in listOf(false,true)) {
             for ((actual,declared) in listOf(2 to 3L,4 to 3L,0 to 1L,1 to 0L,3 to 3L,0 to 0L,3 to null)) {

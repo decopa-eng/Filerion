@@ -11,7 +11,8 @@ internal object DocumentComparison {
     enum class Ending { NONE, LF, CRLF, CR }
     data class ChangedLine(val removed: Boolean, val number: Int, val text: String, val ending: Ending)
     data class AlignedLine(val firstNumber: Int?, val secondNumber: Int?, val text: String, val ending: Ending)
-    data class TextDifference(val firstBom: Boolean, val secondBom: Boolean, val rows: List<AlignedLine>) {
+    data class TextDifference(val firstBom: Boolean, val secondBom: Boolean, val rows: List<AlignedLine>,
+                              val firstEncoding: String = "UTF-8", val secondEncoding: String = "UTF-8") {
         val changes: List<ChangedLine> get() = rows.mapNotNull { row ->
             when {
                 row.secondNumber == null -> ChangedLine(true,requireNotNull(row.firstNumber),row.text,row.ending)
@@ -23,7 +24,7 @@ internal object DocumentComparison {
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
                       val difference: TextDifference? = null, val normalizedMatched: Boolean? = null)
 
-    /** Explicit canonical comparison only: ignore a leading UTF-8 BOM
+    /** Explicit canonical comparison only: ignore a leading encoding BOM
      * (already separated by TextDraftPolicy), map CRLF/CR to LF and NFC.
      * Preserve case, spaces, final line termination and compatibility forms. */
     private fun canonicalText(text: String): String {
@@ -99,7 +100,7 @@ internal object DocumentComparison {
         return result
     }
 
-    /** Explicit small-text mode; both complete strict UTF-8 drafts and
+    /** Explicit small-text mode; complete UTF-8 or BOM-marked UTF-16 and
      * their original BOM/line endings are compared, not sanitized previews.
      * LCS is bounded to 129 x 129 cells; no patch or write authority. */
     fun compareTextScoped(first: () -> InputStream, second: () -> InputStream,
@@ -110,11 +111,13 @@ internal object DocumentComparison {
         }
         check()
         checkAccess()
-        val a = TextDraftPolicy.read(first,null,cancelled)
+        val firstText = TextDraftPolicy.readForComparison(first,cancelled)
+        val a = firstText.draft
         val left = lines(a.original)
         check()
         checkAccess()
-        val b = TextDraftPolicy.read(second,null,cancelled)
+        val secondText = TextDraftPolicy.readForComparison(second,cancelled)
+        val b = secondText.draft
         val right = lines(b.original)
         check()
         checkAccess()
@@ -145,7 +148,8 @@ internal object DocumentComparison {
                 j++
             }
         }
-        val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(rows))
+        val difference = TextDifference(a.bom,b.bom,java.util.Collections.unmodifiableList(rows),
+            firstText.encoding,secondText.encoding)
         val normalized = if (normalize) {
             check()
             val leftCanonical = canonicalText(a.original)
@@ -154,8 +158,9 @@ internal object DocumentComparison {
             check()
             leftCanonical == rightCanonical
         } else null
-        val result = Result(a.check(a.original).bytes.toLong(),b.check(b.original).bytes.toLong(),
-            rows.all { it.firstNumber != null && it.secondNumber != null } && a.bom == b.bom,
+        val result = Result(firstText.bytes.toLong(),secondText.bytes.toLong(),
+            rows.all { it.firstNumber != null && it.secondNumber != null } &&
+                a.bom == b.bom && firstText.encoding == secondText.encoding,
             difference,normalized)
         check()
         checkAccess()

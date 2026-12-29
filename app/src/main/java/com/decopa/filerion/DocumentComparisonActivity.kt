@@ -327,6 +327,7 @@ internal class DocumentComparisonActivity : Activity() {
             }
             line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
             if (diff != null) {
+                line(getString(R.string.compare_text_encodings,diff.firstEncoding,diff.secondEncoding))
                 if (diff.firstBom != diff.secondBom)
                     line(getString(if (diff.firstBom) R.string.compare_text_bom_removed
                         else R.string.compare_text_bom_added))

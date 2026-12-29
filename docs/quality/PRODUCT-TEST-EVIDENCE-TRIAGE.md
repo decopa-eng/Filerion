@@ -374,3 +374,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [797/797 text diff and Git reference descendant](TEXT-DIFF-BUILD-52516216196.json) and [method index](JUNIT-METHODS-52516216196.json) verified. TST-038/338/423 narrow partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Optional matching-line context candidate requires exact CI.
 
 2026-12-29: [797/797 exact text alignment](TEXT-DIFF-ALIGNMENT-BUILD-52520725929.json) and [method index](JUNIT-METHODS-52520725929.json) verified. TST-038/338 partial host only, 225 direct, 137 unmatched, all 455 product statuses not_run. Explicit normalized comparison candidate requires exact changed-source CI.
+
+2026-12-29: [799/799 normalized comparison and declared segment](COMPARISON-NORMALIZED-SEGMENT-BUILD-52524757577.json) and [method index](JUNIT-METHODS-52524757577.json) verified. TST-038/338 exact partial host; 225 direct, 137 unmatched, 455 product statuses not_run. BOM-marked UTF-16 comparison candidate requires exact CI.
