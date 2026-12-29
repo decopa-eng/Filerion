@@ -356,3 +356,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [787/787 literal markup source](LITERAL-MARKUP-SOURCE-BUILD-52502118504.json) and [method index](JUNIT-METHODS-52502118504.json) verified. TST-381 exact partial host only; TST-056/373 remain unmatched for rendered SVG/animation. Counts 224 direct partial host, 138 unmatched, 455 product statuses not_run. No rendering/network/device acceptance.
 
 2026-12-29: [787/787 snapshot admission](SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json) and [method index](JUNIT-METHODS-52503596101.json) verified. Four extended exact synthetic policy methods; existing classifications unchanged (224 direct partial host, 138 unmatched, 455 product statuses not_run). Actual provider/UI/device acceptance remains open.
+
+2026-12-29: [787/787 checksum manifest export](CHECKSUM-MANIFEST-EXPORT-BUILD-52504661162.json) and [method index](JUNIT-METHODS-52504661162.json) verified. Exact TST-337 partial host link; TST-423 Git-specific trust requirement remains unmatched (corrected recent task attribution). Counts unchanged: 224 direct partial host, 138 unmatched, all 455 product statuses not_run.

@@ -3180,6 +3180,22 @@
       "host_run": 52503596101,
       "host_evidence": "docs/quality/SNAPSHOT-ROW-ADMISSION-BUILD-52503596101.json",
       "method_index": "docs/quality/JUNIT-METHODS-52503596101.json"
+    },
+    {
+      "key": "checksum_manifest_export_exact",
+      "name": "ChecksumManifestTest",
+      "blob_sha": "93f5ce2829628a17a73204c26957a1779c1ccb81",
+      "methods": [
+        "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+        "incompleteAmbiguousOrInconsistentObservedScopeNeverMatches"
+      ],
+      "covered": "Generate accepted single basename SHA-256 binary-marker record from observed evidence; exact roundtrip, Unicode portable basename, invalid/foreign/partial/ambiguous/length mismatch rejected.",
+      "gap": "No actual Android picker/target/provider, source version or physical alias proof, Git integrity/signature, device or release qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ChecksumManifestTest.kt",
+      "app_source": "3bb0b9cf952e330618df2869e25dc26e3755f39b",
+      "host_run": 52504661162,
+      "host_evidence": "docs/quality/CHECKSUM-MANIFEST-EXPORT-BUILD-52504661162.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52504661162.json"
     }
   ],
   "rows": [
@@ -13667,7 +13683,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "checksum_manifest_scope_exact"
+        "checksum_manifest_scope_exact",
+        "checksum_manifest_export_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -13688,6 +13705,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Pasted basename-only comparison with unique name in complete observed listing; no whole-manifest verification, provenance or actual editor/provider freshness."
+        },
+        {
+          "group": "checksum_manifest_export_exact",
+          "methods": [
+            "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+            "incompleteAmbiguousOrInconsistentObservedScopeNeverMatches"
+          ],
+          "registry_steps": [
+            "Verify valid and malformed manifests; attempt outside-root target and conflicting entries; compare provenance labels."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Exact generated manifest and synthetic compare only; actual picker, provider writes and provenance not qualified."
         }
       ]
     },
@@ -16395,7 +16424,7 @@
       "host_evidence_groups": [],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Git-specific SHA-1/SHA-256 object integrity, unsigned commits and remote/signature trust still require direct evidence. Ordinary checksum manifest export/import is adjacent only; do not promote this Git scenario based on basename tests."
     },
     {
       "id": "TST-424",
@@ -19338,6 +19367,25 @@
       ],
       "note": "787/787 exact row-admission build, four existing methods extended; no classification/product status changes.",
       "method_index": "docs/quality/JUNIT-METHODS-52503596101.json",
+      "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "3bb0b9cf952e330618df2869e25dc26e3755f39b",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_manifest_export_exact"
+      ],
+      "note": "787/787 exact checksum manifest export; link TST-337 (actual manifest requirement). Earlier state cited TST-423 as adjacent integrity scope; Git-specific scenario remains unmatched. No classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52504661162.json",
       "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }
