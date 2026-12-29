@@ -4,6 +4,8 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Evidence reuse review (2026-12-29):** TST-099/100/109/442 narrow exact host links to existing view-preset receipts. Current partition 224 direct partial host, 138 unmatched; all 455 product statuses not_run. No new runtime tests, actual migration, network profile, OS restore or device qualification. Root-bound candidate Android 52501149525 pending at observation.
+
 - **Current verified build (2026-12-29):** [portable view preset](../quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json), source `5c44234902e47f6dc8db24e7a513437152a7a00b`, 785/785 in 102 reports, signed 4793553-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52499236960.json). TST-298 exact partial host, no actual provider or full collection reference restoration. 220 direct partial host, 142 unmatched, 455 product statuses not_run. Root-bound view settings candidate requires exact CI.
 
 - **Historical verified build (2026-12-29):** [workspace view preset](../quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json), source `3b74752ed8036efe1f4b5aeb9ca98e107a8a2093`, 784/784 in 102 reports, signed 4780697-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52496941757.json). TST-291 exact partial host, no Android persistence/restart, complete workspace restore or physical acceptance. Current counts 219 direct partial host, 143 unmatched, 455 product statuses not_run.

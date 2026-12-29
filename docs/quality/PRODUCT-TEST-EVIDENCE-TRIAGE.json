@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 220,
+    "direct_partial_host": 224,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 142,
+    "unmatched_direct_evidence": 138,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -6744,11 +6744,38 @@
         "CORE-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "workspace_view_preset_exact",
+        "portable_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact existing view-preset host assertions; Enum-only preferences omit identifiers, query and authority fields; portable file schema rejects token/profile fields. Actual complete settings/policy separation and provider export remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "workspace_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+          ],
+          "registry_steps": [
+            "Separate ordinary settings, policy/secrets; export nonsecret only."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Enum-only preferences omit identifiers, query and authority fields; portable file schema rejects token/profile fields. Actual complete settings/policy separation and provider export remain unqualified."
+        },
+        {
+          "group": "portable_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+          ],
+          "registry_steps": [
+            "Separate ordinary settings, policy/secrets; export nonsecret only."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Enum-only preferences omit identifiers, query and authority fields; portable file schema rejects token/profile fields. Actual complete settings/policy separation and provider export remain unqualified."
+        }
+      ]
     },
     {
       "id": "TST-100",
@@ -6760,11 +6787,38 @@
         "CORE-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "workspace_view_preset_exact",
+        "portable_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact existing view-preset host assertions; Malformed version/fields, oversized/truncated files, stale tab identity and count mismatch rejected in synthetic model. Actual disk corruption, replay, restart and migration remain unqualified.",
+      "host_method_refs": [
+        {
+          "group": "workspace_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+          ],
+          "registry_steps": [
+            "Corrupt/restored settings fail closed; no replay."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Malformed version/fields, oversized/truncated files, stale tab identity and count mismatch rejected in synthetic model. Actual disk corruption, replay, restart and migration remain unqualified."
+        },
+        {
+          "group": "portable_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+          ],
+          "registry_steps": [
+            "Corrupt/restored settings fail closed; no replay."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Malformed version/fields, oversized/truncated files, stale tab identity and count mismatch rejected in synthetic model. Actual disk corruption, replay, restart and migration remain unqualified."
+        }
+      ]
     },
     {
       "id": "TST-101",
@@ -6966,11 +7020,26 @@
         "CORE-15"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "workspace_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact existing view-preset host assertions; Versioned enum-only decoder rejects version 2; no migration, rollback or persistent storage claim.",
+      "host_method_refs": [
+        {
+          "group": "workspace_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+          ],
+          "registry_steps": [
+            "Version persisted formats and stage migration; reject future schema safely."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Versioned enum-only decoder rejects version 2; no migration, rollback or persistent storage claim."
+        }
+      ]
     },
     {
       "id": "TST-110",
@@ -16617,11 +16686,38 @@
         "CORE-10"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "workspace_view_preset_exact",
+        "portable_view_preset_exact"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse exact existing view-preset host assertions; Reject invalid enum, unknown/credential/profile fields; apply only view settings to exact current tabs, unchanged root/ID/query. No full configuration/security policy, actual foreign profile, provider, restart or mutation qualification.",
+      "host_method_refs": [
+        {
+          "group": "workspace_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs"
+          ],
+          "registry_steps": [
+            "Load/export/import settings; inject prohibited fields; inspect resulting policy state."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Reject invalid enum, unknown/credential/profile fields; apply only view settings to exact current tabs, unchanged root/ID/query. No full configuration/security policy, actual foreign profile, provider, restart or mutation qualification."
+        },
+        {
+          "group": "portable_view_preset_exact",
+          "methods": [
+            "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields"
+          ],
+          "registry_steps": [
+            "Load/export/import settings; inject prohibited fields; inspect resulting policy state."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Reject invalid enum, unknown/credential/profile fields; apply only view settings to exact current tabs, unchanged root/ID/query. No full configuration/security policy, actual foreign profile, provider, restart or mutation qualification."
+        }
+      ]
     },
     {
       "id": "TST-443",
@@ -18940,6 +19036,23 @@
       "note": "785/785 exact portable preset build; TST-298 narrow partial host only.",
       "method_index": "docs/quality/JUNIT-METHODS-52499236960.json",
       "rows_with_method_subsets": 225,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "47c9b9ce856c88417dca79254a2bc4449552d85f",
+      "previous_counts": {
+        "direct_partial_host": 220,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 142,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Reuse exact already verified view-preset/portable-file assertions for TST-099/100/109/442. No new runtime change, no new test and no product acceptance; network profile, OS backup/restart, concurrent persistence and actual migration not inferred.",
+      "method_index": "docs/quality/JUNIT-METHODS-52499236960.json",
+      "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }
   ]

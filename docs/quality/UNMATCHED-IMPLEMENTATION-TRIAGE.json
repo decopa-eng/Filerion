@@ -3,7 +3,7 @@
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
   "crosswalk_commit": "55151cf3add6568a0db549496ce3b81c3c2eb60e",
-  "unmatched_count": 142,
+  "unmatched_count": 138,
   "scope": "Prioritization only. Baseline crosswalk recorded; current unmatched IDs reconciled after filename evidence. All product statuses unchanged.",
   "groups": [
     {
@@ -86,14 +86,11 @@
         "TST-040",
         "TST-090",
         "TST-098",
-        "TST-099",
-        "TST-100",
         "TST-101",
         "TST-102",
         "TST-103",
         "TST-104",
         "TST-107",
-        "TST-109",
         "TST-171",
         "TST-175",
         "TST-193",
@@ -113,7 +110,6 @@
         "TST-426",
         "TST-433",
         "TST-441",
-        "TST-442",
         "TST-443",
         "TST-444",
         "TST-445",
@@ -442,5 +438,18 @@
     ],
     "scope": "Exact enum-only preset stream and schema; no collection reference resolution or provider/device qualification.",
     "evidence": "docs/quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json"
+  },
+  "view_settings_evidence_reuse_slice": {
+    "ids": [
+      "TST-099",
+      "TST-100",
+      "TST-109",
+      "TST-442"
+    ],
+    "scope": "Exact existing enum-only schema, malformed/future version rejection, exact tab admission and bounded portable stream; no real persistent migration/backup/replay or full policy qualification.",
+    "evidence": [
+      "docs/quality/WORKSPACE-VIEW-PRESET-BUILD-52496941757.json",
+      "docs/quality/PORTABLE-VIEW-PRESET-BUILD-52499236960.json"
+    ]
   }
 }
