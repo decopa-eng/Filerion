@@ -1,0 +1,3951 @@
+{
+  "date": "2026-12-29",
+  "commit": "f49d8bf89d195ba1de569dfa6056b18ed94eaaf7",
+  "run_id": 52506296910,
+  "job_id": 162440645309,
+  "report_count": 102,
+  "case_count": 788,
+  "source": "Validated successful CI method index and ordered chunks; no raw XML.",
+  "cases": [
+    {
+      "class": "com.decopa.filerion.core.ApkLayoutPreviewTest",
+      "method": "actualArchiveIndexReportsOnlyNamedLayoutAndCleansPrivateStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ApkLayoutPreviewTest",
+      "method": "missingManifestAmbiguousMetadataAndCancellationAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.AutomationPreviewTest",
+      "method": "incompleteAmbiguousAndOverBudgetListingsNeverReturnPartialReview",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.AutomationPreviewTest",
+      "method": "onlyKnownMatchingFilesAppearInReadOnlyReview",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "aggregateBudgetBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "availableRowsKeepExactObjectsAndByteCount",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "batchCollisionMarksBothRows",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "duplicateIdsAndOversizedListingsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "emptySelectionAndForeignObjectRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "fullBoundAndPartialSourceStillCountOnlySelectedRows",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "incompleteTargetNeverAdmitsAvailableRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "sameAuthorityIdentityWinsEvenIfNameChanged",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "selectionMustBeEntirelyVisibleAndObserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "targetConflictsUseCompatibilityCaseAndTrailingDots",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchCopyPolicyTest",
+      "method": "unsupportedAndUnknownSizesSeparate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchRenamePolicyTest",
+      "method": "collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchRenamePolicyTest",
+      "method": "deterministicLiteralMappingPreservesOriginalAndIgnoresSelectionOrder",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchRenamePolicyTest",
+      "method": "invalidScopeAndExpansionBoundsRejectWithoutMutation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BatchRenamePolicyTest",
+      "method": "partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BinaryPreviewTest",
+      "method": "boundedPrefixAndEligibilityNeverTrustDeclaredSize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BinaryPreviewTest",
+      "method": "cancellationInvalidProgressAndCloseFailureNeverReturnPartialResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BinaryPreviewTest",
+      "method": "knownLengthMustMatchObservedBoundedPrefix",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BinaryPreviewTest",
+      "method": "unsignedHexOffsetsAndAsciiAreExactAndSafe",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedEditTest",
+      "method": "rejectedReplacementPreservesSelectedTextAndBlocksUntilAcknowledged",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "cancellationAndInvalidPathDoNotOpenConnection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "changedResponseUrlRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "cleanupFailureIsRedactedAndNeverReturnsSuccess",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "compressedOrAmbiguousHeadersRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "deadlineAfterResponseAndCancellationDuringReadDiscardResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "emptyBodyIsValid",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "emptyHeaderValueListAndOversizedNameAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "exactResponseAndConnectionSettings",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "metadataBoundsAndControlInjection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "oversizedAndMalformedLengthRejectedBeforeOpening",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "redirectsAndOtherStatusesNeverOpenBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "shortAndLongDeclaredBodiesFail",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "transportErrorsAreRedactedAndConnectionClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "unexpectedRangeAndMalformedHeaderNameAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "unknownLengthAndChunkedUseActualByteCap",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.BoundedHttpsReaderTest",
+      "method": "wrongConnectionOriginIsRejectedBeforeResponse",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "exactLimitAllowed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "rejectsNegativeReservation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "rejectsOverBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "rejectsOverRelease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "rejectsOverflow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ByteBudgetTest",
+      "method": "reserveAndRelease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ChecksumManifestTest",
+      "method": "incompleteAmbiguousOrInconsistentObservedScopeNeverMatches",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ChecksumManifestTest",
+      "method": "inputAndRowLimitsDoNotSilentlyTruncateOrPreserveValidPaste",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ChecksumManifestTest",
+      "method": "manifestFileComparisonReadsOnlyExplicitObservedManifestAndRejectsInvalidInput",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ChecksumManifestTest",
+      "method": "onlyExactSelectedBasenameIsComparedAndOtherRowsNeverGrantAuthority",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ChecksumManifestTest",
+      "method": "rejectsMalformedOrAmbiguousManifestAsAWholeEvenAfterMatch",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CleanupReviewTest",
+      "method": "onlyExplicitExactSelectedRowsReviewedWithConservativeExclusions",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CleanupReviewTest",
+      "method": "partialAndAmbiguousIdentityNeverBecomeReviewable",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudAuthorizationTest",
+      "method": "cancellationExpiryAndFailedExchangeNeverPermitRetry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudAuthorizationTest",
+      "method": "malformedCrossScopeAndMixupCallbacksAreTerminal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudAuthorizationTest",
+      "method": "pkceChallengeAndHandoffAreExactOneShotAndWiped",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudCheckpointPreviewTest",
+      "method": "reopenedCheckpointRetainsRemovedAndUnknownWithoutSuggestingNewCopies",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudCheckpointPreviewTest",
+      "method": "stalePageIncompleteCoverageAndMismatchedEvidenceFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudReadContractTest",
+      "method": "onlyIndependentOriginalByteEvidenceForExactVersionCanReachSync",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CloudReadContractTest",
+      "method": "providerMetadataCoverageAndDuplicateIdentityNeverBecomeAuthority",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "inconsistentPhaseRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "interruptedPublishPersistsUnresolved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "invalidPublishDoesNotChangeCheckpoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "malformedRecordRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "oversizedRecordRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "reopenPreservesCheckpoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "staleRevisionAndDuplicateBeginDenied",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyCheckpointStoreTest",
+      "method": "wrongIdentityRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "cancellationBeforePublish",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "cancellationDuringPublishIsUnresolved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "failedPublishIsUnresolved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "interruptedPublishIsUnresolved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "prematureConfirmationDenied",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "terminalStatesCannotReplay",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "unverifiedPublishDenied",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CopyProgressTest",
+      "method": "validSequence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CsvPreviewTest",
+      "method": "completeCsvPreservesQuotedCellsWithoutExecutingContent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.CsvPreviewTest",
+      "method": "malformedOversizedOrIncompleteCsvFailsWithoutPartialTable",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "anonymousAndIgnoredCredentialsAreNotConfused",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "challengeAndTransportFailureDoNotRetryOrExposeSecret",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "closedCredentialNeverReopensAndDoesNotPrintSecret",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "competingListingCannotClaimOrInvalidateFirst",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "exactBasicEncodingAndOneShot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "explicitAuthenticatedListingConsumesOnce",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "invalidFolderAndMutableFolderAreSafe",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "mismatchAndCancellationCloseBeforeTransport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "originAndPathAndCollectionAreBound",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "passwordMayContainColonAndInputCopiesAreIndependent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "rejectsInvalidAndOverlongCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavBasicCredentialTest",
+      "method": "unclaimedCredentialCannotExposeHeader",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavConnectionSpecTest",
+      "method": "originAndRawUnicodeRootAreCanonicalized",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavConnectionSpecTest",
+      "method": "rawPathRejectsTraversalEmptySegmentsAndEncodedInput",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavConnectionSpecTest",
+      "method": "rootAndExplicitPortAndDepthBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavConnectionSpecTest",
+      "method": "rootSnapshotCannotBeMutatedAndSessionDoesNotConnectOnCreation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavConnectionSpecTest",
+      "method": "serverOriginCannotContainCredentialsPathOrToken",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "authenticatedReadAndNoReplay",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "cancellationBeforeAndDuringReadDoesNotVerify",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "cancellationDuringClosePreventsVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "cancellationWithCloseFailureDoesNotLeakTransportDetails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "closeFailurePreventsVerificationAndRedactsError",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "collectionCredentialAndIgnoredCredentialCannotAuthorizeFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "copiesRealPrivateBytesAndClosesBeforeVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "directoryUnknownOversizeAndNoncanonicalSourceRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "mismatchedResponseNeverOpensBodyAndCloses",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "quotaAndDuplicateOperationNeverOpenSecondConnection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "shortAndOverlongBodiesFailWithoutPublication",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "unknownResponseLengthAndPartialListingCanImportKnownRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "unobservedAndDuplicateRowsAndWrongParentNeverOpen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFileImporterTest",
+      "method": "zeroByteObservedFileIsValid",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "callerPathMutationDoesNotChangeRequestScope",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "exact207OnlyAndNoAutomaticRetry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "exactRequestAndListing",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "noNetworkCallForInvalidPathOrCancelledRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "onlyExplicitUtf8XmlTypesAccepted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "rejectsDifferentOriginOrResourceEvenWithValidXml",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "rejectsEmptyOversizedOrMalformedBodies",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "transportCancellationDiscardsResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavFolderClientTest",
+      "method": "transportErrorIsRedacted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "breadcrumbCannotEscapeRootOrJumpForward",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "closedSessionRejectsAllFutureResults",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "differentSessionCannotPublishEvenAtSameOriginAndPath",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "failedChildRetainsConfirmedParentButInvalidatesSelection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "fixedRootAndObservedChildNavigation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "invalidListingsFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "invalidRootsAndDepthBoundaryRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "partialListAllowsOnlyObservedKnownBoundedFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "rootAndPublishedListsDefensivelyCopied",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "staleViewAndCopiedEntryCannotNavigate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "supersededAndDuplicateResultsIgnored",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavNavigationTest",
+      "method": "workerUsesExactTicketPathAndReturnsBoundResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "anonymousSessionRejectsCredentialFactoryWithoutInvokingIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "basicSessionCannotSilentlyDowngradeToAnonymous",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "basicWorkBindsFolderAndFileAndClearsInput",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "cancellationBeforeRunDoesNotInvokeCredentialFactoryOrTransport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "credentialFactoryConsumedExactlyOnceAndClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "invalidCancelledAndDuplicateBasicDispatchClearInputs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "lateListingCancellationWinsAndOtherSessionCannotFinish",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "lateStageCancellationRetainsRecoveryWithoutReceipt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "oneOutstandingTaskAndOneWorkerExecution",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "rejectedExecutorCanAbandonOnlyNeverStartedTicket",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "runningCancellationKeepsSlotUntilWorkerReturns",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "stagedReceiptAndProgressOnlyDeliveredOnce",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "staleViewAndClosedSessionCannotStartOrDeliver",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DavSessionTest",
+      "method": "transportAndCredentialFailureNeverFallbackToAnonymous",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "boundedSuggestionsDoNotTruncateOrOverwrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "byteLimitNotCharacterCount",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "canonicalCaseAndCompatibilityCollisions",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "collisionComparisonIndependentOfDefaultLocale",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "controlBidiAndUnpairedSurrogateRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "edgeAndEmptyNamesRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "nextUnusedSuggestionPreservesExtensionAndDotfile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "nonCanonicalRequestNotSilentlyNormalized",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "partialOrOversizedListingCannotProveAvailability",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "pathAndForbiddenCharactersRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "reservedBasenamesAndCompatibilityFormsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationNamePolicyTest",
+      "method": "validUnicodeAndHiddenNamesPreservedExactly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "advertisedCreationIsNotExclusiveEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "changedIdentityRejectsEvenQualifiedContract",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "conflictSuggestionIsNotAnAuthorizedNewName",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "exactSizeLimitsIncludeEmptyAndRejectOversize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "incompleteListingCannotAuthorizeAttempt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "independentReadAndWriteGrantsRequired",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "invalidNameFailsBeforeAttempt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "negativePayloadNeverAdmitted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "qualifiedSyntheticAdapterCanAttemptExactNameOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DestinationPreflightTest",
+      "method": "unknownOrUnsupportedCreationFailsClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "cancellationDuringEmptyLookaheadDoesNotReportComplete",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "cancelledBeforeRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "deliveryDenialIsStickyWithinRequestAndIndependentAcrossTabs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "duplicateIdentityFailsClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "emptyIsComplete",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "equalDisplayNamesKeepDistinctIdentities",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "exactlyAtLimitIsComplete",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "limitUsesOneExtraRowAndReportsPartial",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "rejectsBlankIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "rejectsUnboundedLimit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DirectoryListingTest",
+      "method": "unknownMetadataIsNotFabricated",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DocumentComparisonTest",
+      "method": "boundedReadAndCancellationNeverReturnPartialComparison",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DocumentComparisonTest",
+      "method": "observedBytesRatherThanDeclaredMetadataDetermineResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DocumentComparisonTest",
+      "method": "pairAccessMustRemainAdmittedAcrossBothReadsAndClosure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "exactBytesWithBomAndMixedLineEndings",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "invalidDraftCannotCreateExportPayload",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "repeatedReadsAreIndependentAndEmptySupported",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "sourceMustBeExactObservedSupportedType",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "sourceNameAliasesRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "stageCancellationDoesNotPublish",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "suggestedNameAlwaysPortableAndDistinct",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DraftExportTest",
+      "method": "verifiedPrivateStagingUsesEditedBytesNotOriginal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "all512RowsReuseOneBufferAndAccountExactly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "cancellationDiscardsPartialReport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "deniedScopeAbortsScanAndClearsBufferWithoutLaterReads",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "duplicateIdentityAndOversizedListingFailBeforeRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "exactHashMatchesKnownShaAndClosesStream",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "exactHashRejectsShortLongAndInvalidProgress",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "failedReadsStillPreventLaterGroupFromExceedingBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "failuresCannotBecomeMatchesAndStillConsumeBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "mismatchedReaderEvidenceNeverAdmitted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "partialListingAndEmptyFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "sameSizeSameBytesMatchButDifferentBytesDoNot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "smallerGroupsFirstAndBudgetDoesNotResetAfterFailure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "uniqueSizeAndExcludedRowsAreNeverOpened",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.DuplicateScanTest",
+      "method": "wholeSizeGroupSkippedWhenOverBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "emptyListingIsZeroLoadedMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "foldersAndUnknownTypesDoNotClaimFileSize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "invalidMimeIsUnknownAcrossPropertiesFolderAndAnalysis",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "observedFilePropertiesPreserveExactSizeAndTime",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "partialListingNeverClaimsCompleteSummary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "rejectsOversizedSummary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "sanitizesDisplayFieldsWithoutExposingIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "sumBeyondLongRemainsExact",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "summarySeparatesUnknownsAndExcludesFolders",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "unobservedOrEqualButForeignSnapshotRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryPropertiesTest",
+      "method": "zeroByteFileNotConfusedWithUnknownSize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "allocationFreeMimeGrammarMatchesPreviousPolicyExactly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "ascendingMetadataSortKeepsUnknownLastAndFoldersFirst",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "dateSortUnknownLast",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "displayedControlReplacementIsSearchable",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "foldersFirstInBothNameOrders",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "identicalNamesPreserveDistinctOriginalEntries",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "metadataOrderingDoesNotTrustFolderSizesInvalidMimeOrZeroDates",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "noMatchReturnsEmpty",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "oversizedListingRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "oversizedQueryNeverSearchesTruncatedPrefixAndRecoveryIsExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "preparedSnapshotPreservesOrderIdentityAndDoesNotExposeItsCache",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "searchIsCaseInsensitiveAndLiteral",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "sizeSortDoesNotTreatUnknownAsZero",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "turkishDottedCase",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.EntryViewTest",
+      "method": "typeFilterUsesDeclaredMimeAndCombinesWithSearchAndOrdering",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "changedOrClosedPeerCannotSuggestLocation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "endOrRebindInvalidatesSingleSelection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "exactObservedPeerCanOnlySuggestLocation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "failedPeerReadCannotSuggestLocation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "hiddenStaleClonedOrDuplicateItemsCannotBecomeCopySource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "onlyOneVisibleSelectedObjectIsReturned",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "selectedFolderAndOversizedFileStillNotEligibleForExport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerCopyUxTest",
+      "method": "wrongPairAndActiveTabNeverSuggestLocation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "allDepthsAtMaximumTrail",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "ancestorJumpsRetainOpaqueIdsAndParent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "comparatorTransitivityMixedTokens",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "equalSanitizedLabelsTieByOpaqueIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "foldersFirstAndUnknownSizeTieUsesNaturalOrder",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "hugeDigitRunsAndLeadingZeros",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "localizedTextCollationPreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "longAlternatingRunsStayOrderedAtFullListingBound",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "multipleNumericRunsAndPrefix",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "naturalNumbersAscendingAndDescending",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerNavigationOrderTest",
+      "method": "outOfRangeAncestorRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "activatesTwoExistingTabsAndStableSlots",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "closeActiveUsesRemainingTabAndMaintainsSlot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "closedPeerReplacedByLiveTab",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "collapseAtOneTabDoesNotAutomaticallyReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "disableResetsOldPair",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "disabledDoesNotAllocatePair",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "observationRejectsChangedContextEvenWithSameRootAndId",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "requiresTwoDistinctLiveTabs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "responsiveBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerPanesTest",
+      "method": "thirdTabReplacesOnlyPreviouslyActiveSlot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "changedVisibleSubsetInvalidatesHiddenRangeAnchor",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "duplicateOrOversizedSnapshotFailsClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "equalButDifferentSnapshotCannotChangeSelection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "extensionMatchUsesFinalRawSuffixNotMimeAndOnlyVisibleFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "filterClearAndEndInvalidatePreviousActions",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "fullBoundSelectionAndInverse",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "inactiveSelectionCannotAct",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "invalidVisibleInputIsAtomic",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "inverseRemovesHiddenSelection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "matchingRejectsStaleScopeAndUnsupportedSuffixWithoutChangingSelection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "mimeMatchIsExactCaseInsensitiveAndIndependentOfSuffix",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "rangeAnchorClearsOnOtherSelectionActionsAndRebind",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "rangeOrderChangesAndExplicitResetNeverUseOldAnchor",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "rangeRejectsClonedHiddenDuplicateAndStaleInputs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "rangeSelectsOnlyVisibleItemsInEitherDirection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "rebindClearsSameIdAcrossRoots",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "selectionSummaryIsExactVisibleOnlyAndNeverRecursive",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "toggleUsesExactObservedObject",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerSelectionTest",
+      "method": "visibleOnlySelectionOnPartialListing",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "capacityDoesNotEvictExistingTabs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "clearAndReopenNeverReuseIds",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "clearFiltersPreservesNavigationOrderAndOtherTabs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "closeActiveSelectsAdjacentTab",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "closeInactivePreservesActiveContext",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "deniedFiltersClearOnlyExactObservedTabWithoutChangingNavigation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "emptyStateAndFirstRoot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "emptyUpdatesDoNotCreateImplicitRoot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "equalRootsHaveDistinctTabIdentities",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "filterBoundAndSnapshotIsolation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "navigationResetsFilterButNotOrder",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "replaceResetsContextAndRejectsOldId",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "rootViewPresetMatchesExactReopenedRootsWithoutOrderFallback",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "separateTabContextsPreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "unknownIdsHaveNoEffect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExplorerTabsTest",
+      "method": "workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "cancellationConsumesPendingWithoutTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "concreteMimeRequired",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "destructionInvalidatesPendingAndReady",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "exactObservedSourceAndPortableNameRequired",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "resultCanWaitForResumeWithoutSecondConsumption",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "secondPickerCannotReplacePendingOrReadySession",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "sizeCeilingAndUnknownSize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExportFlowTest",
+      "method": "unsolicitedAndDuplicateResultsIgnored",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "executableAndActiveWebMimeNotAdmitted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "filenameDoesNotDetermineMimeOrAuthority",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "folderAndArchivesNotAdmitted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "knownDocumentMediaAndOfficeTypesAccepted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "noUnknownWildcardOrGenericBinaryGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "noncanonicalMimeIsNotSilentlyExpanded",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "partialSnapshotAllowsOnlyActualObservedEntry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ExternalViewPolicyTest",
+      "method": "staleEqualButForeignObjectRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FileChecksumTest",
+      "method": "changedLengthAndLateCancellationDoNotReturnEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FileChecksumTest",
+      "method": "exactObservedBytesAndStrictExpectedDigestComparison",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FileChecksumTest",
+      "method": "oversizedDigestInsertionCannotRetainAnApparentlyValidValue",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FileChecksumTest",
+      "method": "staleUnknownMimeFolderAndOversizeNeverOpenSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FileChecksumTest",
+      "method": "unknownSizeReadsActualBytesAndRejectsOverflowWithoutEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderAddressTest",
+      "method": "exactUnicodeAndPercentNameResolveOnlyObservedOpaqueIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderAddressTest",
+      "method": "rejectsPathsAliasesIncompleteDuplicateIdentityAndNonFolders",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderPickerPolicyTest",
+      "method": "absentCandidateOrGrantIsDeniedWithoutValidation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderPickerPolicyTest",
+      "method": "cancelledResultCannotReplaceCurrentRootOrInvokeValidation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderPickerPolicyTest",
+      "method": "invalidOrRevokedTreeCannotReplaceCurrentRoot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderPickerPolicyTest",
+      "method": "validResultPreservesExactOpaqueObject",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderShortcutsTest",
+      "method": "reobservesExactCompleteAncestryAndRejectsStaleDeniedOrCancelledPaths",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderShortcutsTest",
+      "method": "shortcutsAreTabBoundLimitedAndClearedWithoutRelinking",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "ancestorCycleRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "backRestoresParent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "changedMetadataCannotReuseSnapshotIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "depthBoundEnforced",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "enterObservedFolder",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "equalButUnobservedObjectCannotReuseSnapshotIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "filesCannotBeEntered",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "listingScopeRequiresRootAndParentContainmentAndLiveGrants",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "rootHasNoParent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FolderTrailTest",
+      "method": "unknownEntryCannotBeEntered",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FtpsReadOnlyTest",
+      "method": "browserInvalidatesOldRowsAndCancellationWinsAfterPrivateVerification",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FtpsReadOnlyTest",
+      "method": "machineFactsPreservePrecisionAndRejectAmbiguousOrMalformedFacts",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.FtpsReadOnlyTest",
+      "method": "onlyExactListedFileWithPositiveTerminalReplyAndUnchangedFactsCanVerify",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.GitHeadPreviewTest",
+      "method": "boundedReadEligibilityAndCancellationFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.GitHeadPreviewTest",
+      "method": "branchAndDetachedIdentifiersAreObservationsOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "acceptsLocalDnsAndCanonicalIpv4WithoutResolution",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "canonicalOriginAndDefaultPort",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "collectionAndFileSyntaxIsExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "compatibilityPercentCannotBecomeEncodedEscape",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "endpointLengthAndControlCharactersRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "explicitFtpsApprovalRejectsPlaintextAndCommandInjection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "hashCharacterIsEncodedNotAFragment",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "pathDepthAndEncodedLengthAreBounded",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "rejectsAmbiguousHostsAndPorts",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "rejectsPlaintextCredentialsAndDecoratedOrigins",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "rejectsTraversalSeparatorsAndDoubleEncoding",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "resourceEncodesUnicodeAndSpacesWithoutOriginChange",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "sftpApprovalSeparatesOriginRootAccountAndExactHostKey",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.HttpsEndpointTest",
+      "method": "smbApprovalSeparatesShareAndRejectsAdministrativeOrAmbiguousPaths",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "cancellationBeforeOpenAndDuringReadCloses",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "decoderOutputMustMatchPlanAndAllocationBound",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "exactEncodedLimitAccepted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "exactImageTypesOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "knownEncodedLengthMismatchFailsBeforeDecodeAndWipesBuffer",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "landscapeAndPortraitAspectBound",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "observedObjectAndDeclaredSizeRequiredWhenKnown",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "oversizedStreamBoundedAndClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "preservesExactEncodedBytesAndRejectsEmpty",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "rejectsExcessiveDimensionsAndPixelCount",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "smallImagesAreNotUpscaled",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "temporaryEncodedBufferClearedOnSuccessErrorAndCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ImagePreviewPolicyTest",
+      "method": "zeroProgressFails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.JpegOrientationTest",
+      "method": "malformedAmbiguousAndOutOfBudgetMetadataNeverBecomesOrientation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.JpegOrientationTest",
+      "method": "readsOnlyDeclaredIfd0OrientationInBothByteOrdersWithoutChangingBytes",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.JsonPreviewTest",
+      "method": "invalidSyntaxLimitsLengthAndCancellationNeverReturnPartialJson",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.JsonPreviewTest",
+      "method": "syntaxFormattingPreservesOrderDuplicateKeysAndLexicalValues",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.LoopbackHttpsTest",
+      "method": "defaultTrustRejectsEphemeralUntrustedCertificate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.LoopbackHttpsTest",
+      "method": "realRedirectResponseIsRejectedWithoutSecondRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.LoopbackHttpsTest",
+      "method": "trustedCertificateWithWrongSanStillRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.LoopbackHttpsTest",
+      "method": "trustedLoopbackWithMatchingIpSanReadsExactBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NameSimilarityTest",
+      "method": "boundedTopAndCandidateLimitNeverSilentlyTruncatePopulation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NameSimilarityTest",
+      "method": "thresholdAndOrderAreDeterministicAndDoNotAssertContentEquality",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NameSimilarityTest",
+      "method": "unknownUnsupportedAndLongNamesExcludedAndPartialCoverageExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "badFingerprintAndReceiptDoNotOpenTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "cancellationBeforeEffectLeavesStageVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "cancelledAfterWriteIsUnresolved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "changedFingerprintAfterWriteNeverConfirms",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "corruptOutputIsUnresolvedAndCannotReplay",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "exactExportBindsTargetBeforeWritingAndPreservesStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "exportCanCompleteAtOriginalStageAdmissionBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "exportRequestCodesRejectOldResultsAcrossCancellationLaunchFailureAndRecreation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "externalCommitCannotUsePrivatePublicationCleanup",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "insufficientJournalHeadroomStopsBeforeExternalEffect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "interruptedBoundExportKeepsFingerprintAndNoReplay",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "malformedVersionThreeRecordsFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "nonemptyTargetNeverOpened",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "outputOpenFailurePreservesBoundUncertainty",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "postCheckFailureNeverConfirms",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "reportedOutputCompletionErrorPreservesSourceAndNeverConfirms",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "reportedReadbackCompletionErrorNeverConfirmsAndCloses",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.NewDocumentExportTest",
+      "method": "zeroByteExportIsVerifiedAndBound",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.OfficePackagePreviewTest",
+      "method": "actualPackagesExposeOnlyConventionalNamesAndCleanStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.OfficePackagePreviewTest",
+      "method": "misleadingAmbiguousMissingAndCancelledPackagesAreRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "backwardsClockAndExplicitStopFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "clockFailureDuringActiveLeaseRevokesPermanently",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "closeDuringRedemptionClockSampleCannotMintLeaseWithClearedSecrets",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "denialDoesNotPreventLaterCorrectRedemptionBeforeBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "exactSessionSnapshotAndPeerAreRequired",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "expirationAtExactBoundaryAndNoLifetimeExtension",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "invalidScopeAndPeerAreRejectedAndInputsAreNotRetainedByReference",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "issuanceClockFailureAndReentrantSamplingFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "redeemedLeaseExpiresAtOriginalDeadlineWithoutRenewal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "separateGrantsRejectCrossReplayAndRedactDescriptions",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "simultaneousRedemptionsHaveExactlyOneWinner",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "tokenIsIssuedOnceAndRedeemedOnce",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReadGrantTest",
+      "method": "userStopRevokesAlreadyRedeemedLease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "alreadyCancelledReceiveDoesNotCreateJournalOrOpenSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "closeDuringClaimClockSampleNeverOpensSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "digestMismatchAndSourceFailureConsumeApproval",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "expiredRevokedAndRolledBackApprovalsNeverOpenSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "invalidManifestAndFingerprintRejectedAndDescriptionRedacted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "issuanceClockFailureAndReentrantSamplingNeverAuthorizeReceive",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "revocationAfterBodyPreventsVerifiedAndReplay",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "senderAndReceiverRoundTripThroughSyntheticMemoryChannel",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerReceiveConsentTest",
+      "method": "wrongPrivateTargetConsumesApprovalWithoutCreatingAnyStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "cancellationAfterBodyBeforeCommitIsTerminal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "duplicateOperationCannotOverwriteApprovedSnapshot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "exactDigestAndLengthBeforeVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "oversizedManifestRejectedBeforeSourceOrJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "sameLengthWrongDigestNeverVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "shortAndOverlongPayloadsNeverVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSnapshotReceiveTest",
+      "method": "transportFailureAfterValidBodyPreventsVerification",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "differentReceiptCannotUseLease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "emptySnapshotIsSupportedWithoutClosingCallerSink",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "failedSinkConsumesLeaseAndLeavesPrivateStageIntact",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "identicalStageInDifferentWorkspaceCannotUseApprovedLease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "revocationDuringSinkWriteStopsNextChunkAndClosesLease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "revokedLeaseCannotReadOrWrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "streamsExactSnapshotOnceWithoutCheckpointMutation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerStageStreamTest",
+      "method": "tamperedStageFailsBeforeSendingAnyBytes",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerSubnetTest",
+      "method": "onlyDistinctUsablePrivateHostsWithinSelectedPrefixAreAdmitted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "caAndNonSigningCertificatesCannotEnterTlsTrustContextEvenWithMatchingPin",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "cancellationClosesSocketWhileWaitingForPeerFrame",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "cancelledOneShotListenerClosesBoundPort",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "contextRejectsWrongPinSelfIdentityAndAmbiguousKeyInventory",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "damagedTrustRecordFailsClosedAndCannotBeSilentlyReplaced",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "directGrantRevocationClosesSocketWhileWaitingForReady",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "enrolledContextsMutuallyAuthenticateWithoutDefaultTrust",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "enrollmentRejectsTrailingCertificatesMalformedAndOversizedInput",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "enrollmentRequiresExactDerAndIndependentlyVerifiedFullFingerprint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "exactKeyHandleAndStoredTrustBuildMutualTlsContexts",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "manualTransferCardBindsBothPeersAndExactManifestWithoutNetwork",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "missingClientCertificateRejectsBeforeReceiverStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "mutuallyAuthenticatedPinnedTlsTransfersExactPrivateSnapshot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "numericEndpointPolicyRejectsPublicWildcardUnresolvedAndIpv6",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "originalConsentExpiryClosesSocketBeforeOfferArrives",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "p256IdentityUsesExactEnrolledContextForMutualTlsTransfer",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "preparedSessionRejectsWrongPeerExpiredApprovalAndConnectFailure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "preparedSessionsTransferWithExactPeerAndCannotBeReused",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "processCapacityRejectsThirdExchangeAndRecoversAfterCleanup",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "publicPairingCardRoundTripsWithoutGrantingTrust",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "revokedBindingDisablesPreviouslyCreatedKeyManager",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "scopedLocalIdentityRejectsMismatchedKeyAndUnrelatedAlias",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "trustBindingIsExclusiveSingleUseAndNeverRevivesAfterForget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "trustRecordPersistsExactPeerAndRequiresExplicitForgetBeforeReplacement",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTlsTransportTest",
+      "method": "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "actualDuplexStreamCompletesBothSidesWithBoundedPipe",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "cancellationBeforeOfferDoesNotExposeMetadataOrKeepToken",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "changedApprovedSnapshotDoesNotDiscloseOfferMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "consentExpiryBeforeReadyDoesNotAdvertiseReadiness",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "insufficientPrivateQuotaNeverSendsReadyOrCreatesCheckpoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "lostAcknowledgementDoesNotEraseVerifiedReceiverStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "receiverNeverAcknowledgesWrongDigestTruncatedOrExtraBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "receiverRejectsMismatchBeforeReadyOrPrivateStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "receiverRequiresExactEndFrameBeforeAcknowledgement",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "receiverRevocationAfterVerifiedCheckpointDoesNotReportSuccess",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "revocationWhileReadingEndFramePreventsAcknowledgement",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "senderDoesNotSendBodyWithoutMatchingReady",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "senderRejectsLostOrWrongVerificationReport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "senderRejectsReportWhenOriginalGrantExpiresDuringAckRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "unapprovedWorkspaceReceivesNeitherReadyNorBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferExchangeTest",
+      "method": "wrongSourceCannotDiscloseEvenOfferMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "allTruncationsAndTrailingBytesRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "exactCanonicalOfferFrameAndRoundTrip",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "malformedDigestCannotEncode",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "mutableInputCannotChangeDecodedIdentityAndDescriptionIsRedacted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "privateVerificationMustMatchExactSessionScopeAndDirection",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "sizeBoundsEnforcedOnEncodeAndDecode",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PeerTransferFrameTest",
+      "method": "wrongMagicVersionTypeAndReservedBitsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "binaryControlsRejectedAndBidiSanitized",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "byteLimitConsumesAtMostOneExtraByteAndCloses",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "cancellationBeforeOpenAndDuringReadCloses",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "characterLimitDoesNotSplitSurrogatePair",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "declaredLengthMismatchNeverAppearsAsCompleteOrValidPrefix",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "decodedPrefixKeepsSanitizationAndClearsBorrowedBytesOnEveryExit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "emptyAndBomHandled",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "exactCharacterLimitNotTruncated",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "htmlRemainsLiteralPlainText",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "literalMarkupSourcesNeverRequireRenderingAndUseExactObservedRows",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "malformedAndIncompleteUtf8RejectedAtEof",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "onlyObservedPlainTextEligible",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "truncatedUtf8AtByteBoundaryDoesNotProduceReplacementCharacter",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "utf8AndLineBreaksPreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlainTextPreviewTest",
+      "method": "zeroProgressRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "allBodyFramingsHaveStableEofAndSingleOpen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "anonymousPropfindNeverSendsAmbientCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "authenticatedGetStreamsLargeFileIntoVerifiedPrivateStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "authenticatedPropfindUsesPlatformTlsAndExactRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "cancellationAfterResponseBeforeBodyOpenRejectsAccess",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "cancellationBeforeSocketCreationDoesNotConnect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "cancelledBodyReadNeverReturnsAlreadyBufferedData",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "canonicalUnicodeAndRootRequestsReachCancellationBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "chunkedAndCloseDelimitedGetAreStreamedAndVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "duplicateOrConflictingFramingHeadersFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "elapsedDeadlineAfterBodyOpenPreventsReadingBufferedBytes",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "excessiveAndMalformedResponseHeadersFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "malformedDirectRequestUrisRejectedBeforeIo",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "mismatchedAndOversizedDeclaredLengthsAreRejectedBeforeBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "redirectIsRejectedAndNeverFollowedWithCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "truncatedBodyAndMalformedChunkNeverReachVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "trustedButWrongHostnameRejectsBeforeAuthorizationIsSent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "unknownLengthOverflowAndChunkTrailersFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "untrustedCertificateRejectsBeforeAuthorizationIsSent",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PlatformDavTransportTest",
+      "method": "zeroLengthFileIsValidAndDoesNotInventProgress",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PreviewFindTest",
+      "method": "boundedHighlightsKeepExactCountAndRejectInvalidQueries",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PreviewFindTest",
+      "method": "literalOffsetsMatchDisplayedUnicodeAndDoNotInferWholeFileCoverage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "cancellationRecordsTerminalStateWithoutCreatingStage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "duplicateOperationCannotReopenSourceOrOverwrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "existingStageWithoutJournalIsPreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "existingSymlinkIsNeverFollowed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "interruptedStagingPreservesPartialData",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "overBudgetPartialStageRetainedAndNotVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "oversizedDeclarationDoesNotStartOperation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "restartedVerifiedStageCannotAuthorizeFurtherEffects",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "sameLengthCorruptionOnReadbackIsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "sourceOpenFailureRecordedAndNeverRetried",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "stagesRealPrivateFileAndRecordsVerification",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivateCopyStagerTest",
+      "method": "uncertainPublicationNeverReplayed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "cancellationAfterLinkRecordsUnresolvedAndNeverReplays",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "cancellationBeforeEffectKeepsVerifiedState",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "committedPublicationCannotBeReplayedOrDiscarded",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "conflictAtActualLinkCannotReplaceExistingTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "danglingTargetSymlinkNeverFollowedOrReplaced",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "existingTargetNeverOverwrittenEvenWhenIdentical",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "mismatchedReceiptAndChangedStageFailBeforePublication",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "publicationCallbackCannotReenterMutatingOperations",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "publicationQuotaCheckedBeforeEffect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "publicationReadbackRejectsCorruptionAndMissingTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "publishesVerifiedBytesAndRecordsObservedCommit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PrivatePublicationTest",
+      "method": "restartInPublishingPhaseNeverInfersSuccessOrRepeats",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "cancellationAndReentryKeepPublishedFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "corruptTargetPreservesBothNames",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "identicalButUnrelatedStageIsNotDeleted",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "releaseRecoversLogicalQuotaWithoutRemovingPayload",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "releaseRetainsPublishedBytesAndCommittedCheckpoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "retryDoesNotClaimAbsenceWhenPublishedFileIsMissing",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "stageSymlinkIsNotUnlinked",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.PublishedStageReleaseTest",
+      "method": "wrongReceiptAndUnresolvedStateCannotRelease",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "expiredGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "foreignProfile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "foreignRoot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "missingIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "replacedObject",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "revokedGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "unknownCapability",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ReadAccessTest",
+      "method": "validRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecentPreviewsTest",
+      "method": "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecentPreviewsTest",
+      "method": "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "canRecoverQuotaAfterLoweringLimit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "cancelledInventoryOrDiscardHasNoEffect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "candidateWithUnexpectedPrivatePublicationIsProtected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "changedBytesAndSymlinkCannotBeDiscarded",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "committedExternalCanExplicitlyDiscardWithoutTouchingTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "interruptedDiscardCanBeReselectedFromCancellationRecord",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "inventoryDoesNotModifyAndCountsUnknownEntries",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "malformedCheckpointAndUnownedStageProtected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "staleCandidateCannotDiscardAfterExport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "uncertainAndPrivatePublicationProtected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RecoveryInventoryTest",
+      "method": "verifiedDiscardLeavesCancellationTombstone",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "closingFolderInvalidatesPendingResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "displayLabelNeutralizesControlAndBidiOverrides",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "displayLabelPreservesOrdinaryUnicode",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "displaySanitizationDoesNotAlterProviderIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "newRequestInvalidatesOldResult",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.RequestEpochTest",
+      "method": "replacementAfterInvalidationIsDistinct",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "checksumRetainsOriginalEligibilityButUsesNewlyObservedLength",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "expectedDigestMustMatchBeforeVerifiedCheckpoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "gitWholeReadRequiresExactObservedLength",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "orderedMergeUsesExistingJournalAndNeverVerifiesCorruptOrLateDeniedOutput",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "sqliteChecksOnlyHeaderMinimumWithoutReadingWholeFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedObservedLengthTest",
+      "method": "stagingBindsNewLengthBeforeVerifiedAndRetainsPostCheck",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "cancelledAfterScopeReadDoesNotVerify",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "declaredSizeMismatchCannotVerify",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "missingConsumerFailsClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "repeatedConsumerFailsEvenIfAdapterCatchesError",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "retainedCallbackCannotPerformLateEffect",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "revokedScopeAfterCopyNeverBecomesVerified",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "scopeFailureBeforeOpenCreatesNoStageFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ScopedStageTest",
+      "method": "scopeMustCompleteBeforeVerifiedRecord",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SftpReadOnlyTest",
+      "method": "boundedListingAndExactSelectionImportOnlyRegularFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SftpReadOnlyTest",
+      "method": "browserConsumesSelectionsAndLateCancellationSuppressesReceipt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SftpReadOnlyTest",
+      "method": "linksAliasesChangedFilesAndCloseFailureCannotVerifyPrivateCopy",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SmbReadOnlyTest",
+      "method": "browserRejectsStaleRowsAndLateCancellationDoesNotPublishReceipt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SmbReadOnlyTest",
+      "method": "exactListedFileRequiresUnchangedOwnedHandleAndSuccessfulClose",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SmbReadOnlyTest",
+      "method": "onlyAuthenticatedSignedBidirectionallyEncryptedSmb3CanList",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "capturesOnlySelectedPartAfterWholeManifestAgreementAndClearsFailures",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "exactRoundTripIncludesEmptyAndUnevenFinalPart",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "importedManifestRequiresExactBoundedCanonicalAsciiObservation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "importedPartComparisonChecksExplicitRowLengthDigestAndClosure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "manifestExportUsesCanonicalBytesAndPlanBoundPortableNames",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "orderedImportedSetRequiresUniqueExactRowsAndWholeDigestAfterAllScopeChecks",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "readOnlyPlanMatchesVerifiedSplitAndRejectsChangedScopeOrLength",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "rejectsCorruptionTruncationExcessReadbackAndCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SplitMergeTest",
+      "method": "rejectsManifestSyntaxOrderAndBudgetBeforeOpeningStages",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SqliteHeaderPreviewTest",
+      "method": "boundedReadAndStrictHeaderRejectUnsupportedOrTruncatedInputs",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SqliteHeaderPreviewTest",
+      "method": "headerFieldsAreUnsignedAndSizeIsOnlyAConditionalHeaderClaim",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SqliteHeaderPreviewTest",
+      "method": "selectionAndCancellationDoNotAllowPartialResults",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "cancellationBeforeDiscardPreservesStateAndData",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "changedCancelledStageCannotBeRemovedOnRetry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "changedStageRetainedBeforeCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "discardCallbackCannotReenterMutation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "discardReclaimsPayloadBudgetEvenAfterQuotaLowered",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "explicitDiscardRetainsTombstoneAndPreventsReuse",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "failedRecoveredVerifiedStageIsRetainedForReview",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "missingVerifiedStageDoesNotClaimRemoval",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "restartAfterCancellationBeforeUnlinkRechecksAndRemoves",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "symlinkIsNeitherFollowedNorRemoved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "unknownOrPartialFileIsNotEligible",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "unresolvedPublicationCannotDiscard",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageDiscardTest",
+      "method": "wrongReceiptCannotRemoveOrCancel",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "abandonedRecordRetainsHistoryButCannotRevalidate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "atomicEvidenceSurvivesReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "cancellationAndReentryCannotChangeJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "equalLengthCorruptionAndLengthChangesRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "historicalEvidenceCannotAuthorizeUncertainPublication",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "legacyCheckpointReadableButNotFreshEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "loweredWorkspaceBoundRejectsRevalidation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "missingOrSymlinkStageRejectedWithoutFollowingTarget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "rejectsMalformedOrInconsistentEvidenceRecords",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StageEvidenceTest",
+      "method": "restartRevalidationReadsActualBytesWithoutChangingJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "cancellationDuringReadbackCannotProduceEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "cancelledBeforeOpen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "emptyAtZeroBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "exactBudgetAcrossBuffers",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "extendedReadbackFails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "oversizedDeclaredSizeDoesNotOpenStreams",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "ownedCopyAndRevalidationBuffersAreClearedOnSuccessAndFailure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "sameLengthCorruptionFails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "sourceOverBudgetNeverWritesPastLimit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "sourceShorterThanExpectedFails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "truncatedReadbackFails",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "verifiesKnownDigest",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "writeFailureClosesSourceAndStageWithoutReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StagedCopyTest",
+      "method": "zeroProgressFailsInsteadOfSpinning",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "boundedTopMatchesFullSortWithMixedSizesTiesAndInputOrders",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "categoryActionsMatchExactlyTheReportedLoadedFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "descendingSizeAndNoDirectoryOrUnknownSizes",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "duplicateIdentityAndOversizedSnapshotRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "emptyAndPartialListing",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "fullBoundExactTotalsAndBucketReconciliation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "invalidMimeAndAmbiguousDirectoryMetadataExcluded",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "kindsAndKnownBytesAccountForEveryLoadedRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "largestBoundAndStableTieOrdering",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "mimeNotExtensionControlsClassification",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "overflowDoesNotWrapOrLoseDeclaredBytes",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.StorageAnalysisTest",
+      "method": "unknownAndZeroSizeAreNotConfused",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SubtitlePreviewTest",
+      "method": "boundedUtf8SubtitlePreviewKeepsLiteralTextAndExactRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SubtitlePreviewTest",
+      "method": "malformedOrIncompleteSubtitleDoesNotClaimWholeFileValidity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SubtreeAnalysisTest",
+      "method": "duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SubtreeAnalysisTest",
+      "method": "nestedTotalsAndBudgetsNeverClaimMoreThanObserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncCheckpointStoreTest",
+      "method": "cancelledPublicationPreservesOldRecordAndBlocksBlindRetry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncCheckpointStoreTest",
+      "method": "corruptOrOversizedStateIsNeverTreatedAsNewEmptyIndex",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncCheckpointStoreTest",
+      "method": "cursorAndRowsReopenTogetherAndReplayCannotChangeEither",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncCheckpointStoreTest",
+      "method": "resetRetainsUncertainIdentitiesAndRejectsPreviousEpoch",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncPreviewTest",
+      "method": "immutableBoundedSnapshotsRejectDuplicateMappingOrObjectAndUnionOverflow",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncPreviewTest",
+      "method": "scopeCompletenessAndObservationGenerationAreMandatory",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.SyncPreviewTest",
+      "method": "threeWayComparisonNeverChoosesAClockWinnerOrInfersDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "byteBoundAndCancelledReadNeverOpenSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "charLimitRejectsRatherThanTruncates",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "draftReadClearsBorrowedBufferOnSuccessFailureAndLateCancel",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "editsAreComparedWithoutChangingOriginal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "emptyAndBomOnlyAreComplete",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "exactBomAndMixedLineEndingsPreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "exactUtf8ByteCountMatchesReferenceAndRejectsSurrogates",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "invalidStreamProgressRejectedAndClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "literalReplacePreviewApplyUndoPreserveOriginalAndLineEndings",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "literalReplacementBoundsAndMalformedTermsNeverLeavePendingPlan",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "literalReplacementNonoverlapAndNoopAreExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "literalReplacementRejectsStaleAndInvalidatedReviewAndUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "rejectsControlsRatherThanSilentlyReplacingThem",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "rejectsMalformedUtf8AndUnpairedSurrogate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "supportedMimeRequiresExactObservedEntry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextDraftPolicyTest",
+      "method": "unknownSizeRequiresActualCompleteRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TextTemplateTest",
+      "method": "fixedTemplatesExposeOnlyExactInertPreviewBytesAndPortableNames",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "cancellationStillStopsObservedCopy",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "emptyFileDoesNotInventCompletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "exactCopyAndReadbackCounts",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "progressDoesNotCertifyCorruptReadback",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "samplerLimitsUpdatesAndShowsPassTransition",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferProgressTest",
+      "method": "unknownCopyTotalNotInvented",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferRateTest",
+      "method": "firstSampleHasNoRateAndNextUsesActualInterval",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferRateTest",
+      "method": "hexEncodingMatchesIndependentReference",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferRateTest",
+      "method": "hugeRateIsNotWrapped",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferRateTest",
+      "method": "passChangeResetsRate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.TransferRateTest",
+      "method": "shortOrNonMonotonicTimeAndCountsDoNotInventRate",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultBackupInspectionTest",
+      "method": "observedProgressRequiresAuthenticatedPrefixAndCanStopBeforeEof",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultBackupInspectionTest",
+      "method": "readOnlyInspectionAuthenticatesInventoryAndExactCiphertext",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultBackupInspectionTest",
+      "method": "rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultDeviceKeysTest",
+      "method": "lookupNeverProvisionsOrReplaces",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultDeviceKeysTest",
+      "method": "recordIdentityAndReadbackFailureAreFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultDeviceKeysTest",
+      "method": "separateRecoverySlotDoesNotDestroyOldKey",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultDeviceRecordStoreTest",
+      "method": "exclusivePublicationAndBoundedRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultDeviceRecordStoreTest",
+      "method": "interruptedAndUncertainPublicationPreservesEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultKeyWrapTest",
+      "method": "authenticatedRewrapAndRecovery",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultKeyWrapTest",
+      "method": "rejectWrongAuthorityMalformedAndTamperedEnvelope",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultManifestTest",
+      "method": "authenticatedCanonicalInventoryAndIndependentIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultManifestTest",
+      "method": "rejectsDuplicateCrossVaultAndOversizedInventory",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "authenticatedInventoryChecksExactFilesAndIgnoresOrphans",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "backupDeniesWrongRecoveryBudgetAndCorruptSourceBeforeTargetWrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "backupExportsExactAuthenticatedSnapshotAndSeparateRecoveryRecord",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "boundAdditionPublishesOnlyCompleteNewSnapshotAndPreservesPrevious",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "boundInventoryAuthenticatesMetadataWithoutScanningObjects",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "exclusiveManifestPublicationAndHistoricalRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "failedAndInterruptedStagesNeverPublishOrReplace",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "inventoryPreflightsAllEntriesBeforeAnyCipherRead",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "manifestFailurePreservesPendingAndNeverAuthorizesIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "recoveredSnapshotBindingRequiresFullVerificationAndFreshSlot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "restoreRejectsUnauthenticatedIncompleteAndTrailingBackup",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "smallBoundReadRequiresExactMembershipAndCompleteCiphertext",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStoreTest",
+      "method": "verifiedExclusivePublicationAndConservativeQuota",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStreamsTest",
+      "method": "completeReadbackAndBoundIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultObjectStreamsTest",
+      "method": "deniesLengthBudgetChangedReadbackAndCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryFilesTest",
+      "method": "exportReadbackAndIndependentImportRestore",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryFilesTest",
+      "method": "newVaultRequiresIndependentRecoveryConfirmationAndFreshStorage",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryFilesTest",
+      "method": "rejectsNonemptyTargetAndBoundedBadImport",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryFilesTest",
+      "method": "wrongRecoveryAndExistingStoreNeverCreateDeviceKey",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryHandoffTest",
+      "method": "codeIsLosslessAndStrict",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryHandoffTest",
+      "method": "confirmationRequiresExactRecordAndCorrectReentry",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryTest",
+      "method": "recoveryWithoutOriginalDeviceAndNoReplacement",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.VaultRecoveryTest",
+      "method": "rejectMalformedWrongSecretAndScopeBeforeProvisioning",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "alternateBaseAndAmbiguousResponseShapeRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "boundsAndCancellation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "duplicateAndCompatibilityNameCollisionRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "duplicatePropertyAcrossSuccessAndFailureRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "encodedTraversalAndInvalidUtf8Rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "excessiveDepthAndTextAndMalformedXmlRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "externalEntitiesAndDeclarationsRejectedWithoutResolution",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "failureRowsAreNotAdmittedAsSuccessful",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "invalidResourceTypeOrLengthRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "missingOptionalLengthDoesNotInvalidateCollectionOrFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "missingSelfOrInvalidSelfRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "namespaceAndDuplicatePropertiesStrict",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "outsideOriginAndFolderRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "rootAndEmptyFolder",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "selfAndDirectChildrenWithEncodedNames",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WebDavListingTest",
+      "method": "xmlEscapeAndNumericReferenceAreDataNotMarkup",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "entryLimitIncludesEmptyFilesAndJournalHeadroom",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "exactAdmissionBoundaryAndOverflowSafe",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "externalPublicationReservesOnlyOneJournalTemp",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "externalPublicationStillRejectsUnrecognizedEntries",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "failedOperationReleasesExecutionGuardButRetainsFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "knownSizeUsesActualBoundRatherThanMaximum",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "reentrantStageAndRecoveryCannotMutateActiveOperation",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "restartCountsExistingStagesAndJournals",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "retainedUnknownFileCountsAgainstBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "unexpectedSymlinkOrDirectoryBlocksAdmission",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.WorkspaceQuotaTest",
+      "method": "unknownSizeMustFitBeforeSourceOpens",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "cancellationAndNonregularStageRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "caseCompatibilityAndPrefixCollisionsRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "deepSharedPrefixesStayDistinctAndCaseAliasesFail",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "depthAndComponentBounds",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "emptyAndNormalArchive",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "encryptedUnsupportedMethodAndZip64Rejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "explicitDirectoryAfterImplicitIsAllowed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "invalidEndAndCentralSignature",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "localHeaderAndDescriptorMustAgreeWithCentralMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "maximumEntryAndCommentBounds",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "receiptBoundIndexDoesNotMutateCheckpointOrPayload",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "symlinkAndInvalidEncodingRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "tamperedOrUnownedReceiptCannotBeIndexed",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipMetadataIndexTest",
+      "method": "traversalAndNonportableNamesRejected",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "archiveFilteringUsesOnlyDisplayedLabelsAndRejectsInvalidQueries",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "cancelledCopyCleansOnlyItsOwnSlot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "malformedArchiveAndSizeMismatchAreCleaned",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "policyRequiresExactObservedZipAndBoundedSize",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "reentrantReadIsDeniedWithoutReplacingActiveSlot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "rejectedSizeOrAlreadyCancelledNeverOpensSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "repeatedSuccessDoesNotLeavePayloadOrJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "staleDisposableSlotCanBeReclaimedButUnknownFileCannot",
+      "status": "passed"
+    },
+    {
+      "class": "com.decopa.filerion.core.ZipPreviewWorkspaceTest",
+      "method": "symlinkAndDirectoryInSlotNeverRemoved",
+      "status": "passed"
+    }
+  ]
+}

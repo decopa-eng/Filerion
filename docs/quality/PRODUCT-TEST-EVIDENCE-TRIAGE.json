@@ -3196,6 +3196,21 @@
       "host_run": 52504661162,
       "host_evidence": "docs/quality/CHECKSUM-MANIFEST-EXPORT-BUILD-52504661162.json",
       "method_index": "docs/quality/JUNIT-METHODS-52504661162.json"
+    },
+    {
+      "key": "checksum_manifest_file_exact",
+      "name": "ChecksumManifestTest",
+      "blob_sha": "e9c98c8751adbe26d3717981e56a04385610525a",
+      "methods": [
+        "manifestFileComparisonReadsOnlyExplicitObservedManifestAndRejectsInvalidInput"
+      ],
+      "covered": "Explicit observed distinct manifest in complete same-folder snapshot, rejects stale/duplicate/aliased rows before opening; exact match/mismatch/not-listed, malformed basename/BOM/UTF-8/length and late cancellation.",
+      "gap": "No actual Android selection, provider grant/containment, fresh source read, whole-manifest verification, provenance or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ChecksumManifestTest.kt",
+      "app_source": "f49d8bf89d195ba1de569dfa6056b18ed94eaaf7",
+      "host_run": 52506296910,
+      "host_evidence": "docs/quality/CHECKSUM-MANIFEST-IMPORT-BUILD-52506296910.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52506296910.json"
     }
   ],
   "rows": [
@@ -13684,13 +13699,14 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "checksum_manifest_scope_exact",
-        "checksum_manifest_export_exact"
+        "checksum_manifest_export_exact",
+        "checksum_manifest_file_exact"
       ],
       "device_scenarios": [
         "D3"
       ],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Reuse exact scope-refined manifest assertions; actual Android editor and broader manifest functionality remain open.",
+      "next_action": "Reuse exact pasted, generated and selected manifest assertions; actual Android selection/provider and multi-file manifest verification remain open.",
       "host_method_refs": [
         {
           "group": "checksum_manifest_scope_exact",
@@ -13717,6 +13733,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Exact generated manifest and synthetic compare only; actual picker, provider writes and provenance not qualified."
+        },
+        {
+          "group": "checksum_manifest_file_exact",
+          "methods": [
+            "manifestFileComparisonReadsOnlyExplicitObservedManifestAndRejectsInvalidInput"
+          ],
+          "registry_steps": [
+            "Verify valid and malformed manifests; attempt outside-root target and conflicting entries; compare provenance labels."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Exact selected manifest synthetic stream only; actual provider and source freshness/provenance remain open."
         }
       ]
     },
@@ -19386,6 +19413,25 @@
       ],
       "note": "787/787 exact checksum manifest export; link TST-337 (actual manifest requirement). Earlier state cited TST-423 as adjacent integrity scope; Git-specific scenario remains unmatched. No classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52504661162.json",
+      "rows_with_method_subsets": 229,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f49d8bf89d195ba1de569dfa6056b18ed94eaaf7",
+      "previous_counts": {
+        "direct_partial_host": 224,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 138,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "checksum_manifest_file_exact"
+      ],
+      "note": "788/788 exact selected checksum manifest build; TST-337 narrow partial host only. Git-specific TST-423 remains unmatched pending its own candidate CI.",
+      "method_index": "docs/quality/JUNIT-METHODS-52506296910.json",
       "rows_with_method_subsets": 229,
       "remaining_provisional_links": 0
     }
