@@ -1,10 +1,12 @@
 # WP-11 — remaining qualification and release boundaries, 2026-12-29
 
-Latest evidence reconciliation commit: `aad9bbefd493e68969dfe7999892d812b25d2137`; current HEAD follows as documentation-only commits; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
+Latest evidence reconciliation commit: `ff4ebdb650e51ff1a30cc781710d0390bee8d1e1`; latest verified app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8` (803/803). Evidence mapping remains partial and does not promote product tests.
 
 Status: **in progress; no phase acceptance, release or product-test promotion**. Same-agent evidence review. Historical qualification baseline `b3334b23d829bdc82cf94932f12be0471ef89539`; historical verified application source `92b6b7ce0f8a1114b01bd462104fd666c2a83ad4` (782/782); historical graph probe `2756e57df8ab1e4cf18c983a0b16ca9f6e375df6`. The accepted work-package scopes are not the complete proposed product.
 
 ## Verified software evidence
+
+- **TST-057 partial media-preview host evidence (2026-12-29):** Existing app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, Foundation CI `52569175696`, 803/803. WAV PCM header, FLAC STREAMINFO and bounded SRT cue methods linked. Codec decoding, actual media playback, subtitle synchronization and device/provider acceptance remain not_run.
 
 - **TST-057 partial media-preview host evidence (2026-12-29):** Existing app source `23cc357bc4ec73172676dfb1bdd7f653c8186ba8`, Foundation CI `52569175696`, 803/803. Three linked groups cover bounded WAV PCM header, FLAC STREAMINFO prefix and SRT cue preview. This is not audio decoding, actual codec capability, playback or subtitle synchronization; TST-057 product status remains `not_run`. [Build](../quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json), [method index](../quality/JUNIT-METHODS-52569175696.json).
 

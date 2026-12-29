@@ -5710,7 +5710,7 @@
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test.",
+      "next_action": "Keep product status not_run. Reuse bounded WAV/FLAC header and SRT cue preview host evidence; actual audio decoding/codec capability, media playback, track selection/synchronization, Android provider/UI and device acceptance still require explicit qualification.",
       "host_method_refs": [
         {
           "group": "media_wav_header_preview",
