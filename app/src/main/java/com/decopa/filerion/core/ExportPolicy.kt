@@ -20,7 +20,7 @@ internal object ExportPolicy {
         return slash
     }
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        listing.entries.any { it === entry } && !entry.isDirectory &&
+        DirectoryListing.containsUniqueRow(entry,listing) && !entry.isDirectory &&
             entry.mimeType?.let(::validMime) == true &&
             DestinationNamePolicy.rejection(entry.displayName) == null &&
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)

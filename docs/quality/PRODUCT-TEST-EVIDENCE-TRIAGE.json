@@ -2909,6 +2909,21 @@
       "host_run": 52457794798,
       "host_evidence": "docs/quality/SCOPED-PREVIEW-ADMISSION-BUILD-52457794798.json",
       "method_index": "docs/quality/JUNIT-METHODS-52457794798.json"
+    },
+    {
+      "key": "saf_reported_readback_completion_exact",
+      "name": "NewDocumentExportTest",
+      "blob_sha": "04b331d54a60a850166c53c57fc399580dafa1ba",
+      "methods": [
+        "reportedReadbackCompletionErrorNeverConfirmsAndCloses"
+      ],
+      "covered": "Matching readback bytes with reported completion failure cannot confirm; closure, primary/suppressed error, retained stage, unresolved journal, no replay.",
+      "gap": "Actual Android reliable-descriptor failure timing, provider grants, durability and device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/NewDocumentExportTest.kt",
+      "app_source": "6eace2d4a7f8e71c6b09d2f89b00a34dd8d33fc2",
+      "host_run": 52459179495,
+      "host_evidence": "docs/quality/SAF-READ-COMPLETION-BUILD-52459179495.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52459179495.json"
     }
   ],
   "rows": [
@@ -8462,7 +8477,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "descriptor_close_journal_exact"
+        "descriptor_close_journal_exact",
+        "saf_reported_readback_completion_exact"
       ],
       "device_scenarios": [
         "D4",
@@ -8481,6 +8497,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual Android reliable descriptor error delivery, positive acknowledgement, late/unsupported provider errors or durability."
+        },
+        {
+          "group": "saf_reported_readback_completion_exact",
+          "methods": [
+            "reportedReadbackCompletionErrorNeverConfirmsAndCloses"
+          ],
+          "registry_steps": [
+            "Check reliable descriptor error when supported; treat unsupported evidence as unknown, require provider-specific completion and content validation; preserve source."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android reliable-descriptor failure timing, provider grants, durability and device acceptance not_run."
         }
       ]
     },
@@ -18342,6 +18369,25 @@
       ],
       "note": "780/780 exact scoped row admission and small-length read bound; reliable read completion follow-up integrated, 781 expected.",
       "method_index": "docs/quality/JUNIT-METHODS-52457794798.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "6eace2d4a7f8e71c6b09d2f89b00a34dd8d33fc2",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "saf_reported_readback_completion_exact"
+      ],
+      "note": "781/781 exact SAF reported readback completion evidence; scoped admission follow-up integrated, 781 expected.",
+      "method_index": "docs/quality/JUNIT-METHODS-52459179495.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }

@@ -42,6 +42,16 @@ class DraftExportTest {
     }
     @Test fun sourceMustBeExactObservedSupportedType() {
         reject { DraftExport.prepare(entry.copy(),listing,TextDraft("a",false),"a","other.json") }
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { entry.copy(documentId="other"+it) }
+        val partial = DirectoryResult.Entries(others+entry,false)
+        assertTrue(TextDraftPolicy.eligible(entry,partial))
+        assertEquals(entry.documentId,DraftExport.prepare(entry,partial,TextDraft("a",false),"a","other.json").sourceId)
+        for (rows in listOf(listOf(entry,entry),listOf(entry.copy(),entry),
+            listOf(entry,entry.copy(displayName="alias")),others+entry+entry.copy(documentId="extra"))) {
+            val ambiguous = DirectoryResult.Entries(rows,false)
+            assertFalse(TextDraftPolicy.eligible(entry,ambiguous))
+            reject { DraftExport.prepare(entry,ambiguous,TextDraft("a",false),"a","other.json") }
+        }
         val bad = entry.copy(mimeType="application/octet-stream")
         reject { DraftExport.prepare(bad,DirectoryResult.Entries(listOf(bad),true),TextDraft("a",false),"a","other") }
     }

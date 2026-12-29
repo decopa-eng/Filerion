@@ -42,6 +42,14 @@ class FileChecksumTest {
         val row = file()
         assertFalse(FileChecksum.eligible(row.copy(),listing(row)))
         assertFalse(FileChecksum.eligible(row,listing(row,row.copy())))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { row.copy(documentId="other"+it) }
+        assertTrue(FileChecksum.eligible(row,DirectoryResult.Entries(others+row,false)))
+        for (rows in listOf(listOf(row,row),listOf(row.copy(),row),listOf(row,row.copy(displayName="alias")),
+            others+row+row.copy(documentId="extra"))) {
+            val ambiguous = DirectoryResult.Entries(rows,false)
+            assertFalse(FileChecksum.eligible(row,ambiguous))
+            rejects { FileChecksum.read(row,ambiguous,{ error("Must not open") }) }
+        }
         for (bad in listOf(file(FileChecksum.MAX_BYTES+1),
             row.copy(mimeType=null),row.copy(mimeType="vnd.android.document/directory"),
             row.copy(mimeType="invalid mime"))) {
