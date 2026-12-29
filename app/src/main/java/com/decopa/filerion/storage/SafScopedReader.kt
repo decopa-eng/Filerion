@@ -25,6 +25,7 @@ internal class SafScopedReader(private val context: Context) {
         withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
             consume({
                 cancellation.throwIfCanceled()
+                if (!hasRead(tree) || !hasRead(target)) throw SecurityException("Preview grant revoked")
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 descriptor.observedInputStream()
@@ -37,7 +38,11 @@ internal class SafScopedReader(private val context: Context) {
         if (entry.mimeType == null) throw IOException("Missing MIME type")
         if (entry.isDirectory || !DirectoryListing.containsUniqueRow(entry,snapshot) || tree.scheme != "content" ||
             !DocumentsContract.isTreeUri(tree)) throw IOException("Unsupported preview request")
+        val authority = tree.authority?.takeIf { it.isNotBlank() }
+            ?: throw IOException("Missing preview authority")
         val root = DocumentsContract.getTreeDocumentId(tree)
+        if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
+            throw IOException("Noncanonical preview tree")
         val parent = parentId ?: root
         val id = entry.documentId
         if (root.isBlank() || root.length > 4096 || parent.isBlank() || parent.length > 4096 ||
@@ -46,10 +51,14 @@ internal class SafScopedReader(private val context: Context) {
         val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
         val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree, parent)
         val target = DocumentsContract.buildDocumentUriUsingTree(tree, id)
-        fun checkScope() {
+        fun checkReadGrants() {
             cancellation.throwIfCanceled()
-            if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target) ||
-                (parent != root && !DocumentsContract.isChildDocument(resolver, rootUri, parentUri)) ||
+            if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+                throw SecurityException("Preview grant revoked")
+        }
+        fun checkScope() {
+            checkReadGrants()
+            if ((parent != root && !DocumentsContract.isChildDocument(resolver, rootUri, parentUri)) ||
                 !DocumentsContract.isChildDocument(resolver, rootUri, target) ||
                 (parent != root && !DocumentsContract.isChildDocument(resolver, parentUri, target))) {
                 throw SecurityException("Preview outside granted scope")
@@ -91,6 +100,9 @@ internal class SafScopedReader(private val context: Context) {
         val before = checkMetadata()
         checkScope()
         val preview = action(target, before)
+        // Do not knowingly query provider metadata after a revoked grant.
+        // The full containment check below remains necessary after metadata.
+        checkReadGrants()
         if (checkMetadata() != before) throw IOException("Metadata changed during scoped read")
         checkScope()
         return preview

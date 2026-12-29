@@ -22,7 +22,7 @@ internal object TextDraftPolicy {
         "application/xml", "text/xml", "text/x-python", "text/x-kotlin", "text/x-java")
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        listing.entries.any { it === entry } && entry.mimeType in supported &&
+        DirectoryListing.containsUniqueRow(entry,listing) && entry.mimeType in supported &&
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 
     private fun reject(reason: String): Nothing = throw IOException(reason)

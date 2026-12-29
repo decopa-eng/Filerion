@@ -8,9 +8,7 @@ internal object FileChecksum {
     const val MAX_BYTES = DuplicateScan.MAX_FILE_BYTES
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        listing.entries.size <= DirectoryListing.MAX_ENTRIES &&
-            listing.entries.count { it.documentId == entry.documentId } == 1 &&
-            listing.entries.any { it === entry } && metadataEligible(entry)
+        DirectoryListing.containsUniqueRow(entry,listing) && metadataEligible(entry)
 
     /** Shared metadata predicate; callers still need exact unique row admission. */
     internal fun metadataEligible(entry: DirectoryEntry): Boolean =

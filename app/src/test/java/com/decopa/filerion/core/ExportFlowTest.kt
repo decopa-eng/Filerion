@@ -12,6 +12,12 @@ class ExportFlowTest {
         val e = entry()
         assertTrue(eligible(e))
         assertFalse(ExportPolicy.eligible(e.copy(), DirectoryResult.Entries(listOf(e), true)))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { e.copy(documentId="other"+it) }
+        assertTrue(ExportPolicy.eligible(e,DirectoryResult.Entries(others+e,false)))
+        for (rows in listOf(listOf(e,e),listOf(e.copy(),e),listOf(e,e.copy(displayName="alias")),
+            others+e+e.copy(documentId="extra"))) {
+            assertFalse(ExportPolicy.eligible(e,DirectoryResult.Entries(rows,false)))
+        }
         assertFalse(eligible(entry(name = "../file")))
     }
     @Test fun concreteMimeRequired() {
