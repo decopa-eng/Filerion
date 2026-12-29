@@ -12,6 +12,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ListingFailure
+import com.decopa.filerion.core.FolderListingScope
 import java.io.FileNotFoundException
 
 /**
@@ -41,25 +42,26 @@ class SafRootReader(private val context: Context) {
             }
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             if (!hasRead(tree)) return failure(ListingFailure.DENIED)
+            val authority = tree.authority?.takeIf { it.isNotBlank() }
+                ?: return failure(ListingFailure.INVALID_PROVIDER_DATA)
             val root = DocumentsContract.getTreeDocumentId(tree)
-            if (root.isBlank() || root.length > 4096) return failure(ListingFailure.INVALID_PROVIDER_DATA)
-            val target = documentId ?: root
-            if (target.isBlank() || target.length > 4096 ||
-                (documentId != null && target == root) ||
-                (parentId != null && (parentId.isBlank() || parentId.length > 4096 || parentId == target))) {
+            val scope = FolderListingScope.resolve(root,documentId,parentId)
+                ?: return failure(ListingFailure.INVALID_PROVIDER_DATA)
+            if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
                 return failure(ListingFailure.INVALID_PROVIDER_DATA)
-            }
+            val target = scope.target
             val resolver = context.contentResolver
-            val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
-            val targetUri = DocumentsContract.buildDocumentUriUsingTree(tree, target)
-            fun withinScope(): Boolean {
-                if (!hasRead(tree)) return false
-                if (target == root) return true
-                if (!hasRead(targetUri) || !DocumentsContract.isChildDocument(resolver, rootUri, targetUri)) return false
-                val parent = parentId ?: root
-                return parent == root || DocumentsContract.isChildDocument(resolver,
-                    DocumentsContract.buildDocumentUriUsingTree(tree, parent), targetUri)
+            val uris = listOf(scope.root,scope.target,scope.parent).distinct().associateWith {
+                DocumentsContract.buildDocumentUriUsingTree(tree,it)
             }
+            fun withinScope(): Boolean = scope.permits(
+                treeGranted = { cancellation.throwIfCanceled(); hasRead(tree) },
+                documentGranted = { id -> cancellation.throwIfCanceled(); hasRead(uris.getValue(id)) },
+                childOf = { parent,child ->
+                    cancellation.throwIfCanceled()
+                    DocumentsContract.isChildDocument(resolver,uris.getValue(parent),uris.getValue(child))
+                }
+            )
             if (!withinScope()) return failure(ListingFailure.DENIED)
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             val children = DocumentsContract.buildChildDocumentsUriUsingTree(tree, target)

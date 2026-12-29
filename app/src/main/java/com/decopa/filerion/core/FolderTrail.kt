@@ -10,7 +10,7 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
 
     fun enter(entry: DirectoryEntry, listing: DirectoryResult.Entries): FolderTrail? {
         if (!entry.isDirectory || depth >= MAX_DEPTH || entry.documentId in ancestorIds ||
-            listing.entries.none { it === entry }) return null
+            !DirectoryListing.containsUniqueRow(entry,listing)) return null
         return FolderTrail(frames + entry)
     }
 
@@ -34,5 +34,34 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
     companion object {
         const val MAX_DEPTH = 64
         fun root() = FolderTrail(emptyList())
+    }
+}
+
+/** Bounded opaque directory identities; provider containment remains a live
+ * observation, not a proof of direct parenthood or immutable topology. */
+internal class FolderListingScope private constructor(val root: String, val target: String, val parent: String) {
+    fun permits(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean,
+                childOf: (String,String) -> Boolean): Boolean {
+        fun grants(): Boolean = treeGranted() && documentGranted(target) &&
+            (parent == target || documentGranted(parent))
+        if (!grants()) return false
+        if (target == root) return true
+        if (parent != root && !childOf(root,parent)) return false
+        if (!grants() || !childOf(root,target)) return false
+        if (parent != root && (!grants() || !childOf(parent,target))) return false
+        return grants()
+    }
+
+    companion object {
+        fun resolve(root: String, documentId: String?, parentId: String?): FolderListingScope? {
+            fun valid(id: String) = id.isNotBlank() && id.length <= 4096
+            if (!valid(root) || (documentId == null && parentId != null)) return null
+            val target = documentId ?: root
+            val parent = parentId ?: root
+            if (!valid(target) || !valid(parent) ||
+                (documentId != null && target == root) ||
+                (target != root && parent == target)) return null
+            return FolderListingScope(root,target,parent)
+        }
     }
 }

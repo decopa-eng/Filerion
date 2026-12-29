@@ -2924,6 +2924,51 @@
       "host_run": 52459179495,
       "host_evidence": "docs/quality/SAF-READ-COMPLETION-BUILD-52459179495.json",
       "method_index": "docs/quality/JUNIT-METHODS-52459179495.json"
+    },
+    {
+      "key": "export_unique_observed_row_exact",
+      "name": "ExportFlowTest",
+      "blob_sha": "b029c35b6812661c30544d5d39f930b915b0b0b3",
+      "methods": [
+        "exactObservedSourceAndPortableNameRequired"
+      ],
+      "covered": "Exact unique observed row admission, duplicate ID and stale copy rejection, 512/513 boundary and valid partial listing.",
+      "gap": "Actual Android URI grants, provider metadata and UI/device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/ExportFlowTest.kt",
+      "app_source": "dcbc2a4c39e8d98d0d31d70f6676b86fa6ef9c8f",
+      "host_run": 52460164176,
+      "host_evidence": "docs/quality/SCOPED-SOURCE-ADMISSION-BUILD-52460164176.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52460164176.json"
+    },
+    {
+      "key": "draft_unique_observed_row_exact",
+      "name": "DraftExportTest",
+      "blob_sha": "5c195df93e4c8734aef6c436fe2e6e0aa117543d",
+      "methods": [
+        "sourceMustBeExactObservedSupportedType"
+      ],
+      "covered": "Exact unique observed row admission, duplicate ID and stale copy rejection, 512/513 boundary and valid partial listing.",
+      "gap": "Actual Android URI grants, provider metadata and UI/device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/DraftExportTest.kt",
+      "app_source": "dcbc2a4c39e8d98d0d31d70f6676b86fa6ef9c8f",
+      "host_run": 52460164176,
+      "host_evidence": "docs/quality/SCOPED-SOURCE-ADMISSION-BUILD-52460164176.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52460164176.json"
+    },
+    {
+      "key": "checksum_unique_observed_row_exact",
+      "name": "FileChecksumTest",
+      "blob_sha": "3a3f2b22a0a84e7558888099941b83f72810a727",
+      "methods": [
+        "staleUnknownMimeFolderAndOversizeNeverOpenSource"
+      ],
+      "covered": "Exact unique observed row admission, duplicate ID and stale copy rejection, 512/513 boundary and valid partial listing.",
+      "gap": "Actual Android URI grants, provider metadata and UI/device acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/FileChecksumTest.kt",
+      "app_source": "dcbc2a4c39e8d98d0d31d70f6676b86fa6ef9c8f",
+      "host_run": 52460164176,
+      "host_evidence": "docs/quality/SCOPED-SOURCE-ADMISSION-BUILD-52460164176.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52460164176.json"
     }
   ],
   "rows": [
@@ -2986,7 +3031,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "explorer_selection_exact",
-        "export_picker_exact"
+        "export_picker_exact",
+        "export_unique_observed_row_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP05-SOFTWARE-REVIEW.md",
@@ -3014,6 +3060,17 @@
             "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "export_unique_observed_row_exact",
+          "methods": [
+            "exactObservedSourceAndPortableNameRequired"
+          ],
+          "registry_steps": [
+            "Select stable objects; create/rename/share through scoped grants and SafeCore; cancel preserves originals."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android URI grants, provider metadata and UI/device acceptance not_run."
         }
       ]
     },
@@ -3112,7 +3169,8 @@
         "destination_admission_exact",
         "export_picker_exact",
         "private_publication_exact",
-        "scoped_observed_length_exact"
+        "scoped_observed_length_exact",
+        "export_unique_observed_row_exact"
       ],
       "device_scenarios": [
         "D4"
@@ -3189,6 +3247,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
+        },
+        {
+          "group": "export_unique_observed_row_exact",
+          "methods": [
+            "exactObservedSourceAndPortableNameRequired"
+          ],
+          "registry_steps": [
+            "Stage bounded copy, verify representation/length/content; protect existing destination."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android URI grants, provider metadata and UI/device acceptance not_run."
         }
       ]
     },
@@ -4226,7 +4295,8 @@
       "host_evidence_groups": [
         "checksum_refinement_exact",
         "duplicate_denial_exact",
-        "adaptive_checksum_scratch_exact"
+        "adaptive_checksum_scratch_exact",
+        "checksum_unique_observed_row_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -4269,6 +4339,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider stream, UI and process resource measurement unqualified; not stable identity or provenance."
+        },
+        {
+          "group": "checksum_unique_observed_row_exact",
+          "methods": [
+            "staleUnknownMimeFolderAndOversizeNeverOpenSource"
+          ],
+          "registry_steps": [
+            "Bound SHA-256/512; label legacy/provider digest scope; unknown not verified."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android URI grants, provider metadata and UI/device acceptance not_run."
         }
       ]
     },
@@ -8046,7 +8127,8 @@
         "duplicate_denial_exact",
         "dav_stage_exact",
         "cloud_read_exact",
-        "scoped_observed_length_exact"
+        "scoped_observed_length_exact",
+        "checksum_unique_observed_row_exact"
       ],
       "device_scenarios": [
         "D3"
@@ -8125,6 +8207,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic scoped consumer callbacks only; actual provider metadata/stream delivery, version stability, authority and durability remain unqualified."
+        },
+        {
+          "group": "checksum_unique_observed_row_exact",
+          "methods": [
+            "staleUnknownMimeFolderAndOversizeNeverOpenSource"
+          ],
+          "registry_steps": [
+            "Typed integrity evidence with algorithm, checksum scope, object version and provenance; no false verified status."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual Android URI grants, provider metadata and UI/device acceptance not_run."
         }
       ]
     },
@@ -18388,6 +18481,27 @@
       ],
       "note": "781/781 exact SAF reported readback completion evidence; scoped admission follow-up integrated, 781 expected.",
       "method_index": "docs/quality/JUNIT-METHODS-52459179495.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "dcbc2a4c39e8d98d0d31d70f6676b86fa6ef9c8f",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "export_unique_observed_row_exact",
+        "draft_unique_observed_row_exact",
+        "checksum_unique_observed_row_exact"
+      ],
+      "note": "781/781 exact source admission evidence; directory navigation follow-up integrated, 782 expected.",
+      "method_index": "docs/quality/JUNIT-METHODS-52460164176.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }
