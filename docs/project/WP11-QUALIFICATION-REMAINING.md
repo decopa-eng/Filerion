@@ -4,7 +4,9 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
-- **Current verified build (2026-12-29):** [Git small tree](../quality/GIT-TREE-PREVIEW-BUILD-52510399726.json), source `b497f6ec4fbbefc97b06a2ae2952007f618e3114`, 791/791 in 103 reports, signed 4854473-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52510399726.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Small blob preview candidate requires exact CI.
+- **Current verified build (2026-12-29):** [Git small blob](../quality/GIT-BLOB-PREVIEW-BUILD-52512553608.json), source `f1caf9be9e7c7b89710beb072eb2f2f71262e864`, 792/792 in 103 reports, signed 4857857-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52512553608.json). Exact partial host only; 225 direct, 137 unmatched, all 455 product statuses not_run. Packed-ref descendant requires exact CI.
+
+- **Historical verified build (2026-12-29):** [Git small tree](../quality/GIT-TREE-PREVIEW-BUILD-52510399726.json), source `b497f6ec4fbbefc97b06a2ae2952007f618e3114`, 791/791 in 103 reports, signed 4854473-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52510399726.json). Exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Small blob preview candidate requires exact CI.
 
 - **Historical verified build (2026-12-29):** [Git commit links](../quality/GIT-COMMIT-LINKS-BUILD-52509312143.json), source `eed7e2bf403c32a8cb6ab15bad291a12b18b507f`, 790/790 in 103 reports, signed 4848157-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52509312143.json). TST-423 exact partial host only; 225 direct, 137 unmatched, 455 product statuses not_run. Tree preview candidate Android 52510399726 in progress at review.
 

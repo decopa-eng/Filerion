@@ -20,11 +20,14 @@ class GitPackedRefsPreviewTest {
             val b = "b".repeat(width)
             val line = "$a refs/heads/main\n"
             val observed = read("# pack-refs with: peeled fully-peeled sorted \n"+line+
-                "$b refs/tags/v1\n^$a\n$a refs/remotes/origin/main\n")
+                "$a refs/remotes/origin/main\n$b refs/tags/v1\n^$a\n")
             assertEquals(width,observed.idWidth)
             assertEquals(listOf(GitPackedRefsPreview.Ref("refs/heads/main",a),
-                GitPackedRefsPreview.Ref("refs/tags/v1",b,a),
-                GitPackedRefsPreview.Ref("refs/remotes/origin/main",a)),observed.refs)
+                GitPackedRefsPreview.Ref("refs/remotes/origin/main",a),
+                GitPackedRefsPreview.Ref("refs/tags/v1",b,a)),observed.refs)
+            val unsorted = "$b refs/tags/v1\n"+line
+            assertEquals(2,read(unsorted).refs.size)
+            reject { read("# pack-refs with: sorted \n"+unsorted) }
             assertEquals(1,read(line.trimEnd()).refs.size)
             val max = (0 until GitPackedRefsPreview.MAX_REFS).joinToString("") { "$a refs/heads/b$it\n" }
             assertEquals(GitPackedRefsPreview.MAX_REFS,read(max).refs.size)

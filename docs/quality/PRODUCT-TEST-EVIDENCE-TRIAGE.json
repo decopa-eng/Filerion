@@ -3257,6 +3257,21 @@
       "host_run": 52510399726,
       "host_evidence": "docs/quality/GIT-TREE-PREVIEW-BUILD-52510399726.json",
       "method_index": "docs/quality/JUNIT-METHODS-52510399726.json"
+    },
+    {
+      "key": "git_small_blob_text_exact",
+      "name": "GitLooseObjectTest",
+      "blob_sha": "47f1fa36e897cab00b8f4b47f4474c157e831a85",
+      "methods": [
+        "smallVerifiedBlobsPreviewOnlyCompleteLiteralUtf8"
+      ],
+      "covered": "Exact small verified blob literal UTF-8, empty content, byte cap and binary/invalid/oversized preview refusal independently of digest match.",
+      "gap": "No actual Android UI/provider, object graph resolution, repository diff/history/status, author or signature trust.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitLooseObjectTest.kt",
+      "app_source": "f1caf9be9e7c7b89710beb072eb2f2f71262e864",
+      "host_run": 52512553608,
+      "host_evidence": "docs/quality/GIT-BLOB-PREVIEW-BUILD-52512553608.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52512553608.json"
     }
   ],
   "rows": [
@@ -16497,7 +16512,8 @@
       "host_evidence_groups": [
         "git_loose_object_exact",
         "git_commit_links_exact",
-        "git_tree_entries_exact"
+        "git_tree_entries_exact",
+        "git_small_blob_text_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -16536,6 +16552,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Tree preview eligibility separate from digest; no resolved graph or trust."
+        },
+        {
+          "group": "git_small_blob_text_exact",
+          "methods": [
+            "smallVerifiedBlobsPreviewOnlyCompleteLiteralUtf8"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Selected verified blob synthetic decoding only; no trust, UI or graph qualification."
         }
       ]
     },
@@ -19575,6 +19602,25 @@
       ],
       "note": "791/791 exact small tree preview; TST-423 partial host, TST-079 remains unmatched for actual status/history/diff.",
       "method_index": "docs/quality/JUNIT-METHODS-52510399726.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f1caf9be9e7c7b89710beb072eb2f2f71262e864",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "git_small_blob_text_exact"
+      ],
+      "note": "792/792 exact small blob preview; TST-423 partial host only, no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52512553608.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }

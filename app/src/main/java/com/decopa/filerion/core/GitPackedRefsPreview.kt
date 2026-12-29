@@ -57,6 +57,7 @@ internal object GitPackedRefsPreview {
             val rows = ArrayList<Ref>()
             val names = HashSet<String>()
             var width: Int? = null
+            var declaredSorted = false
             var at = 0
             var lineNumber = 0
             while (at < count) {
@@ -70,6 +71,7 @@ internal object GitPackedRefsPreview {
                     val traits = line.removePrefix("# pack-refs with:").trim().split(' ').filter { it.isNotEmpty() }
                     if (traits.any { it !in listOf("peeled","fully-peeled","sorted") } ||
                         traits.toSet().size != traits.size) invalid()
+                    declaredSorted = "sorted" in traits
                     continue
                 }
                 if (line.startsWith('^')) {
@@ -85,6 +87,8 @@ internal object GitPackedRefsPreview {
                 val name = line.substring(separator+1)
                 if (!validId(id) || !validName(name) || !names.add(name) ||
                     (width != null && width != id.length)) invalid()
+                // ASCII names make String ordering identical to Git's byte order.
+                if (declaredSorted && rows.lastOrNull()?.let { it.name >= name } == true) invalid()
                 width = id.length
                 rows.add(Ref(name,id))
             }
