@@ -4,9 +4,11 @@ Status: **in progress; no phase acceptance, release or product-test promotion**.
 
 ## Verified software evidence
 
+- **Current verified build (2026-12-29):** [FLAC declared frame bounds](../quality/FLAC-FRAME-BOUNDS-BUILD-52545336894.json), source `d0ae60cfc42ad8f68fcb6428677661bc3187c153`, 803/803 in 106 reports, signed 4960385-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52545336894.json). TST-057/376 remain unqualified for playback/codec support; no actual frame read or integrity claim.
+
 - **Scoped delivery candidate (2026-12-29):** recheck local root/parent/target grants for shared preview delivery, including reviewed comparison identities, without provider query on UI thread. Reject and clear denied result. Extend existing scope method; 803 expected; actual OS permission timing and topology remain unqualified. Exact CI required.
 
-- **Current verified build (2026-12-29):** [native FLAC STREAMINFO](../quality/FLAC-STREAMINFO-BUILD-52542838129.json), source `c986048da139346fa99ee8b8f6000d0af7b6f9da`, 803/803 in 106 reports, signed 4960213-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52542838129.json). TST-057/376 adjacent declaration evidence only. Known-size frame-bound refinement requires exact CI, 803 expected. No actual provider/device, frame integrity, decoding or playback qualification.
+- **Historical verified build (2026-12-29):** [native FLAC STREAMINFO](../quality/FLAC-STREAMINFO-BUILD-52542838129.json), source `c986048da139346fa99ee8b8f6000d0af7b6f9da`, 803/803 in 106 reports, signed 4960213-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52542838129.json). TST-057/376 adjacent declaration evidence only. Known-size frame-bound refinement requires exact CI, 803 expected. No actual provider/device, frame integrity, decoding or playback qualification.
 
 - **Historical verified build (2026-12-29):** [canonical/extended WAV](../quality/WAVE-EXTENSIBLE-BUILD-52538254283.json), source `65900d9925b549c3712b48584bedc871ac441612`, 802/802 in 105 reports, signed 4945249-byte debug APK, zero permissions, [method index](../quality/JUNIT-METHODS-52538254283.json). TST-057 adjacent prefix evidence only, no playback or codec qualification. Native FLAC STREAMINFO candidate requires exact CI (803 expected).
 
