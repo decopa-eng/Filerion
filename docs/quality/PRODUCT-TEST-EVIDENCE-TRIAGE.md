@@ -368,3 +368,5 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [791/791 Git small tree](GIT-TREE-PREVIEW-BUILD-52510399726.json) and [method index](JUNIT-METHODS-52510399726.json) verified. TST-423 exact partial host; TST-079 remains unmatched for status/history/diff; 225 direct, 137 unmatched, all 455 product statuses not_run. Small blob preview candidate requires exact CI.
 
 2026-12-29: [792/792 small Git blob](GIT-BLOB-PREVIEW-BUILD-52512553608.json) and [method index](JUNIT-METHODS-52512553608.json) verified. TST-423 exact partial host only; counts 225 direct, 137 unmatched, all 455 product statuses not_run. Packed-reference sorted trait refinement requires changed-source CI.
+
+2026-12-29: [794/794 packed Git refs](GIT-PACKED-REFS-BUILD-52513327150.json) and [method index](JUNIT-METHODS-52513327150.json) verified. TST-423 exact partial host; 225 direct, 137 unmatched, 455 product statuses not_run. This receipt excludes sorted-trait order validation (descendant CI pending); no ref resolution or trust claim.

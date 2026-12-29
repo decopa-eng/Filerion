@@ -3272,6 +3272,22 @@
       "host_run": 52512553608,
       "host_evidence": "docs/quality/GIT-BLOB-PREVIEW-BUILD-52512553608.json",
       "method_index": "docs/quality/JUNIT-METHODS-52512553608.json"
+    },
+    {
+      "key": "git_packed_refs_exact",
+      "name": "GitPackedRefsPreviewTest",
+      "blob_sha": "6e39076b381f254b46d9abbbe43253498567cdcc",
+      "methods": [
+        "completeRestrictedReferenceListAndPeeledIdsRemainDeclarations",
+        "exactObservedSelectionAndBoundedReadFailClosed"
+      ],
+      "covered": "Bounded declared packed ref ASCII parsing, SHA-1/SHA-256 widths, unique restricted names, peeled ID adjacency, exact observed row and cancellation.",
+      "gap": "Sorted trait order is not validated in this exact source; corrected descendant pending CI. No actual Android provider/UI, ref resolution, graph/history/status/diff or trust qualification.",
+      "path": "app/src/test/java/com/decopa/filerion/core/GitPackedRefsPreviewTest.kt",
+      "app_source": "f8ee7ce8dfcc2f9973f3f027bc7dddc5b867e554",
+      "host_run": 52513327150,
+      "host_evidence": "docs/quality/GIT-PACKED-REFS-BUILD-52513327150.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52513327150.json"
     }
   ],
   "rows": [
@@ -16513,7 +16529,8 @@
         "git_loose_object_exact",
         "git_commit_links_exact",
         "git_tree_entries_exact",
-        "git_small_blob_text_exact"
+        "git_small_blob_text_exact",
+        "git_packed_refs_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -16563,6 +16580,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Selected verified blob synthetic decoding only; no trust, UI or graph qualification."
+        },
+        {
+          "group": "git_packed_refs_exact",
+          "methods": [
+            "completeRestrictedReferenceListAndPeeledIdsRemainDeclarations",
+            "exactObservedSelectionAndBoundedReadFailClosed"
+          ],
+          "registry_steps": [
+            "Inspect integrity and trust labels; attempt remote operation without qualification or consent."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Restricted declarations only, not object resolution or trust. Sorted trait refinement not in this receipt."
         }
       ]
     },
@@ -19621,6 +19650,25 @@
       ],
       "note": "792/792 exact small blob preview; TST-423 partial host only, no classification or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-52512553608.json",
+      "rows_with_method_subsets": 230,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f8ee7ce8dfcc2f9973f3f027bc7dddc5b867e554",
+      "previous_counts": {
+        "direct_partial_host": 225,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 137,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "git_packed_refs_exact"
+      ],
+      "note": "794/794 packed-ref declaration preview; exact source excludes later sorted-trait correction. TST-423 partial host only, no classification or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-52513327150.json",
       "rows_with_method_subsets": 230,
       "remaining_provisional_links": 0
     }
