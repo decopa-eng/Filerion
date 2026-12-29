@@ -31,6 +31,12 @@ class BinaryPreviewTest {
         val snapshot = DirectoryResult.Entries(listOf(file),false)
         assertTrue(BinaryPreview.eligible(file,snapshot))
         assertFalse(BinaryPreview.eligible(file.copy(),snapshot))
+        assertFalse(BinaryPreview.eligible(file,snapshot.copy(entries=listOf(file,file))))
+        assertFalse(BinaryPreview.eligible(file,snapshot.copy(entries=listOf(file.copy(),file))))
+        assertFalse(BinaryPreview.eligible(file,snapshot.copy(entries=listOf(file,file.copy(displayName="alias")))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { file.copy(documentId="other"+it) }
+        assertTrue(BinaryPreview.eligible(file,snapshot.copy(entries=others+file)))
+        assertFalse(BinaryPreview.eligible(file,snapshot.copy(entries=others+file+file.copy(documentId="extra"))))
         for (mime in listOf(null,"vnd.android.document/directory")) {
             val other=file.copy(mimeType=mime)
             assertFalse(BinaryPreview.eligible(other,DirectoryResult.Entries(listOf(other),true)))
@@ -117,6 +123,23 @@ class BinaryPreviewTest {
         } },3L) }
         assertEquals(HexPreview("",0,false),observed(byteArrayOf(),0))
         for (wrong in listOf(0L,2L,4L,Long.MAX_VALUE)) denied { observed(small,wrong) }
+        var consumed = 0
+        var closed = false
+        denied {
+            BinaryPreview.readWithDigest({
+                object : InputStream() {
+                    override fun read() = error("Bulk read expected")
+                    override fun read(b: ByteArray,off: Int,len: Int): Int {
+                        b.fill(1,off,off+len)
+                        consumed += len
+                        return len
+                    }
+                    override fun close() { closed = true }
+                }
+            },2L)
+        }
+        assertEquals(3,consumed)
+        assertTrue(closed)
         assertFalse(observed(ByteArray(cap),cap.toLong()).truncated)
         assertTrue(observed(ByteArray(cap+1),Long.MAX_VALUE).truncated)
         assertTrue(observed(ByteArray(cap+1),(cap+1).toLong()).truncated)

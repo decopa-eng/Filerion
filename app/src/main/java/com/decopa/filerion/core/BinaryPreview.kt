@@ -14,7 +14,7 @@ internal object BinaryPreview {
     private const val HEX = "0123456789ABCDEF"
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        !entry.isDirectory && entry.mimeType != null && listing.entries.any { it === entry }
+        !entry.isDirectory && entry.mimeType != null && DirectoryListing.containsUniqueRow(entry,listing)
 
     fun read(open: () -> InputStream, cancelled: () -> Boolean = { false }): HexPreview =
         readObserved(open,null,cancelled)
@@ -36,7 +36,10 @@ internal object BinaryPreview {
                 throw InterruptedIOException("Binary preview cancelled")
         }
         check()
-        val buffer = ByteArray(MAX_BYTES+1)
+        // A small declared length needs only one extra byte to establish
+        // a mismatch; retain the existing cap for unknown or large files.
+        val capacity = (expectedBytes?.coerceAtMost(MAX_BYTES.toLong())?.toInt() ?: MAX_BYTES)+1
+        val buffer = ByteArray(capacity)
         try {
             var count = 0
             open().use { input ->

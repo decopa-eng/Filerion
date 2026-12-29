@@ -45,6 +45,21 @@ internal fun admitListingDelivery(observed: DirectoryResult, rootGranted: Boolea
 /** Bounded root-only enumeration. Extra rows establish partial coverage; duplicates fail closed. */
 object DirectoryListing {
     const val MAX_ENTRIES = 512
+
+    /** Exact observed object, not an equivalent copy or ambiguous document
+     * ID. Partial listings may admit an individually observed unique row;
+     * this does not assert uniqueness outside the observed listing. */
+    internal fun containsUniqueRow(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean {
+        if (listing.entries.size > MAX_ENTRIES) return false
+        var matched = false
+        for (row in listing.entries) {
+            if (row.documentId != entry.documentId) continue
+            if (matched || row !== entry) return false
+            matched = true
+        }
+        return matched
+    }
+
     fun collect(rows: Sequence<DirectoryEntry>, limit: Int = MAX_ENTRIES,
                 cancelled: () -> Boolean = { false }): DirectoryResult {
         require(limit in 1..MAX_ENTRIES)

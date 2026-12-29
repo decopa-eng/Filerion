@@ -2863,6 +2863,21 @@
       "host_run": 52423174262,
       "host_evidence": "docs/quality/ZIP-LOCAL-ENVELOPE-BUILD-52423174262.json",
       "method_index": "docs/quality/JUNIT-METHODS-52423174262.json"
+    },
+    {
+      "key": "hex_preview_original_digest_exact",
+      "name": "BinaryPreviewTest",
+      "blob_sha": "747f3df4acd0116d586a497789bd0085c0021d66",
+      "methods": [
+        "knownLengthMustMatchObservedBoundedPrefix"
+      ],
+      "covered": "Complete original-byte SHA-256, one-open known/unknown, empty/exact cap, no digest on truncation and mismatch/cancel/close refusal.",
+      "gap": "Actual provider/UI, independent before/after source digest comparison, arbitrary seek and device/release acceptance not_run.",
+      "path": "app/src/test/java/com/decopa/filerion/core/BinaryPreviewTest.kt",
+      "app_source": "6dfbc9b8024eb49f87d6bfa378be18603cb1bcfa",
+      "host_run": 52424479111,
+      "host_evidence": "docs/quality/HEX-PREVIEW-DIGEST-BUILD-52424479111.json",
+      "method_index": "docs/quality/JUNIT-METHODS-52424479111.json"
     }
   ],
   "rows": [
@@ -5148,7 +5163,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "binary_length_exact"
+        "binary_length_exact",
+        "hex_preview_original_digest_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP10-SOFTWARE-REVIEW.md",
@@ -5165,6 +5181,17 @@
             "Bounded hex range reads and offset arithmetic; seek limitations visible."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "hex_preview_original_digest_exact",
+          "methods": [
+            "knownLengthMustMatchObservedBoundedPrefix"
+          ],
+          "registry_steps": [
+            "Bounded hex range reads and offset arithmetic; seek limitations visible."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, arbitrary seek and device/release acceptance not_run."
         }
       ]
     },
@@ -14481,7 +14508,8 @@
         "plain_text_original_digest_exact",
         "preview_digest_comparison_exact",
         "office_package_metadata_exact",
-        "archive_preview_original_digest_exact"
+        "archive_preview_original_digest_exact",
+        "hex_preview_original_digest_exact"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -14591,6 +14619,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider/UI, grant revocation, independent before/after source digest comparison, rendered fidelity and member payload qualification not_run."
+        },
+        {
+          "group": "hex_preview_original_digest_exact",
+          "methods": [
+            "knownLengthMustMatchObservedBoundedPrefix"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Actual provider/UI, independent before/after source digest comparison, arbitrary seek and device/release acceptance not_run."
         }
       ]
     },
@@ -18195,6 +18234,25 @@
       ],
       "note": "780/780 exact ZIP local envelope evidence; complete hex digest follow-up integrated, changed-source CI required.",
       "method_index": "docs/quality/JUNIT-METHODS-52423174262.json",
+      "rows_with_method_subsets": 223,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "6dfbc9b8024eb49f87d6bfa378be18603cb1bcfa",
+      "previous_counts": {
+        "direct_partial_host": 218,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 144,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "hex_preview_original_digest_exact"
+      ],
+      "note": "780/780 exact complete hex digest evidence; common scoped row admission and small-length read bound integrated, changed-source CI required.",
+      "method_index": "docs/quality/JUNIT-METHODS-52424479111.json",
       "rows_with_method_subsets": 223,
       "remaining_provisional_links": 0
     }

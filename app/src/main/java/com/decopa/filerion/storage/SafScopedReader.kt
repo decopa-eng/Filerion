@@ -9,6 +9,7 @@ import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.provider.DocumentsContract
 import com.decopa.filerion.core.DirectoryEntry
+import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import java.io.InputStream
 import java.io.IOException
@@ -35,7 +36,7 @@ internal class SafScopedReader(private val context: Context) {
                                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                                action: (Uri, DirectoryEntry) -> T): T {
         if (entry.mimeType == null) throw IOException("Missing MIME type")
-        if (entry.isDirectory || snapshot.entries.none { it === entry } || tree.scheme != "content" ||
+        if (entry.isDirectory || !DirectoryListing.containsUniqueRow(entry,snapshot) || tree.scheme != "content" ||
             !DocumentsContract.isTreeUri(tree)) throw IOException("Unsupported preview request")
         val root = DocumentsContract.getTreeDocumentId(tree)
         val parent = parentId ?: root

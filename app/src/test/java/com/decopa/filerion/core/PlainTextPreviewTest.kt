@@ -18,6 +18,12 @@ class PlainTextPreviewTest {
         val listing = DirectoryResult.Entries(listOf(e), false)
         assertTrue(PlainTextPreview.eligible(e, listing))
         assertFalse(PlainTextPreview.eligible(e.copy(), listing))
+        assertFalse(PlainTextPreview.eligible(e,listing.copy(entries=listOf(e,e))))
+        assertFalse(PlainTextPreview.eligible(e,listing.copy(entries=listOf(e.copy(),e))))
+        assertFalse(PlainTextPreview.eligible(e,listing.copy(entries=listOf(e,e.copy(displayName="alias")))))
+        val others = List(DirectoryListing.MAX_ENTRIES-1) { e.copy(documentId="other"+it) }
+        assertTrue(PlainTextPreview.eligible(e,listing.copy(entries=others+e)))
+        assertFalse(PlainTextPreview.eligible(e,listing.copy(entries=others+e+e.copy(documentId="extra"))))
         for (mime in listOf(null, "text/html", "application/pdf", "vnd.android.document/directory")) {
             val other = e.copy(mimeType = mime)
             assertFalse(PlainTextPreview.eligible(other, DirectoryResult.Entries(listOf(other), true)))

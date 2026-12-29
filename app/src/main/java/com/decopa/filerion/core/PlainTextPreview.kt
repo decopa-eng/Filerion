@@ -17,7 +17,7 @@ object PlainTextPreview {
     const val MAX_CHARS = 8192
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType == "text/plain" && listing.entries.any { it === entry }
+        entry.mimeType == "text/plain" && DirectoryListing.containsUniqueRow(entry,listing)
 
     /** Explicit source-only mode, not a browser or an HTML parser. */
     internal fun htmlSourceEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
