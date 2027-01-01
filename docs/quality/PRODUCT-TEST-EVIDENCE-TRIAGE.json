@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
-  "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
-  "host_run": 52569175696,
-  "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
-  "host_suite_total": 803,
-  "host_suite_report_total": 106,
+  "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+  "host_run": 53195128549,
+  "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
+  "host_suite_total": 848,
+  "host_suite_report_total": 123,
   "individual_junit_reports_retained": false,
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 229,
+    "direct_partial_host": 234,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 133,
+    "unmatched_direct_evidence": 128,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3555,6 +3555,71 @@
       "host_run": 52569175696,
       "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json"
+    },
+    {
+      "key": "tar_archive_scope_20270101",
+      "name": "TarArchiveTest",
+      "methods": [
+        "plainAndCompressedSelectionBindsEntireArchive",
+        "rejectsUnsafeAmbiguousUnsupportedAndTruncatedArchives",
+        "literalTextRequiresWholeReviewedArchiveAndStrictUtf8"
+      ],
+      "covered": "Actual synthetic POSIX ustar and gzip fixtures bind selected index, exact selected stream length and observed EOF, reject expired borrowed streams, changed raw digest, unsafe paths, ambiguous names, unsupported types and malformed/truncated archives. Literal displayed-label filter and strict bounded UTF-8 text.",
+      "gap": "No actual SAF or destination mutation/readback, UI lifecycle, unsupported archive formats or full archive product acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/TarArchiveTest.kt",
+      "blob_sha": "6611fd801c780af62355053921b119c8a6e5c427",
+      "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+      "host_run": 53195128549,
+      "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53195128549.json"
+    },
+    {
+      "key": "pdf_private_stage_20270101",
+      "name": "PdfPreviewPolicyTest",
+      "methods": [
+        "exactObservedPdfAndPageBounds",
+        "privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure"
+      ],
+      "covered": "Exact observed row and size/page bounds; private seekable slot digest/length verification, cleanup on cancellation, changed bytes and renderer rejection. Synthetic bytes, no actual PDF decoder.",
+      "gap": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PdfPreviewPolicyTest.kt",
+      "blob_sha": "a0a52dfb1c8ca668282fbbbfaa592d7e92b6c5a1",
+      "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+      "host_run": 53195128549,
+      "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53195128549.json"
+    },
+    {
+      "key": "jpeg_scrub_envelope_20270101",
+      "name": "JpegScrubTest",
+      "methods": [
+        "stripsApplicationAndCommentSegmentsAndKeepsDecodablePixels",
+        "rejectsUnsupportedEnvelopeTrailingDataAndUnsafeName"
+      ],
+      "covered": "Synthetic JPEG application/comment envelope removal including injected EXIF/XMP/IPTC/private/comment markers, host ImageIO decode and exact pixel comparison of stripped encoded fixture, rejection of invalid marker length/trailing data/cancel/budget.",
+      "gap": "No Android pixel reencode/output publication, actual EXIF structured tag edit, all possible location representations, visual/steganographic data or actual provider original-preservation evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/JpegScrubTest.kt",
+      "blob_sha": "3034a7e8e620ee55ec66dce9b3fe7dfec7f2fa2d",
+      "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+      "host_run": 53195128549,
+      "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53195128549.json"
+    },
+    {
+      "key": "png_scrub_envelope_20270101",
+      "name": "PngScrubTest",
+      "methods": [
+        "preservesExactImageDataAndDropsAncillaryMetadata",
+        "rejectsCorruptAnimatedUnknownCriticalAndTrailingData"
+      ],
+      "covered": "Synthetic static PNG ancillary text/eXIf/private chunk removal, host decode/pixel equality, malformed CRC/zlib/trailing/animated/unknown critical chunk rejection and cancellation.",
+      "gap": "No Android decoder/provider publication, selective metadata editing, all possible encodings or actual source-preservation/physical acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PngScrubTest.kt",
+      "blob_sha": "104875cf891abac3dcf9760d41e44a1255a895ef",
+      "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+      "host_run": 53195128549,
+      "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53195128549.json"
     }
   ],
   "rows": [
@@ -4288,7 +4353,8 @@
       "host_evidence_groups": [
         "zip_metadata_exact",
         "zip_local_envelope_exact",
-        "zip_unique_row_exact"
+        "zip_unique_row_exact",
+        "tar_archive_scope_20270101"
       ],
       "device_scenarios": [
         "D3"
@@ -4331,6 +4397,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Synthetic eligibility only; no actual Android provider, UI/recipient, decoder or device qualification."
+        },
+        {
+          "group": "tar_archive_scope_20270101",
+          "methods": [
+            "plainAndCompressedSelectionBindsEntireArchive",
+            "rejectsUnsafeAmbiguousUnsupportedAndTruncatedArchives"
+          ],
+          "registry_steps": [
+            "Bounded isolated archive list/extract; reject unsafe names, links, collisions."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual SAF or destination mutation/readback, UI lifecycle, unsupported archive formats or full archive product acceptance."
         }
       ]
     },
@@ -8367,7 +8445,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "zip_metadata_exact"
+        "zip_metadata_exact",
+        "tar_archive_scope_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -8383,6 +8462,18 @@
             "Evaluate targeted streaming with bounded extraction, read-only fallback, scope badges; SRC-034/044/050."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "tar_archive_scope_20270101",
+          "methods": [
+            "plainAndCompressedSelectionBindsEntireArchive",
+            "literalTextRequiresWholeReviewedArchiveAndStrictUtf8"
+          ],
+          "registry_steps": [
+            "Evaluate targeted streaming with bounded extraction, read-only fallback, scope badges; SRC-034/044/050."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual SAF or destination mutation/readback, UI lifecycle, unsupported archive formats or full archive product acceptance."
         }
       ]
     },
@@ -9228,11 +9319,27 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "pdf_private_stage_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the exact assertion subset; qualify remaining applicable Android/provider and full product scenario separately, not_run.",
+      "host_method_refs": [
+        {
+          "group": "pdf_private_stage_20270101",
+          "methods": [
+            "exactObservedPdfAndPageBounds",
+            "privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure"
+          ],
+          "registry_steps": [
+            "Isolated least-privilege PDF worker, bounded seekable staging, page/pixel quotas, cancel and cleanup; no implicit opening of active content."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        }
+      ]
     },
     {
       "id": "TST-165",
@@ -9933,11 +10040,40 @@
         "FLR-34"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "jpeg_scrub_envelope_20270101",
+        "png_scrub_envelope_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the exact assertion subset; qualify remaining applicable Android/provider and full product scenario separately, not_run.",
+      "host_method_refs": [
+        {
+          "group": "jpeg_scrub_envelope_20270101",
+          "methods": [
+            "stripsApplicationAndCommentSegmentsAndKeepsDecodablePixels",
+            "rejectsUnsupportedEnvelopeTrailingDataAndUnsafeName"
+          ],
+          "registry_steps": [
+            "Stage copy; format-specific read/write/remove matrix, inspect all supported metadata representations and decode output; preserve original and unsupported fields unless explicit scrub policy; report residual unknowns."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android pixel reencode/output publication, actual EXIF structured tag edit, all possible location representations, visual/steganographic data or actual provider original-preservation evidence."
+        },
+        {
+          "group": "png_scrub_envelope_20270101",
+          "methods": [
+            "preservesExactImageDataAndDropsAncillaryMetadata",
+            "rejectsCorruptAnimatedUnknownCriticalAndTrailingData"
+          ],
+          "registry_steps": [
+            "Stage copy; format-specific read/write/remove matrix, inspect all supported metadata representations and decode output; preserve original and unsupported fields unless explicit scrub policy; report residual unknowns."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android decoder/provider publication, selective metadata editing, all possible encodings or actual source-preservation/physical acceptance."
+        }
+      ]
     },
     {
       "id": "TST-193",
@@ -13225,7 +13361,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "zip_metadata_exact"
+        "zip_metadata_exact",
+        "tar_archive_scope_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -13244,6 +13381,18 @@
             "Request list/extract across fixtures; compare capability decision and destination changes."
           ],
           "scope": "partial_host_only"
+        },
+        {
+          "group": "tar_archive_scope_20270101",
+          "methods": [
+            "plainAndCompressedSelectionBindsEntireArchive",
+            "rejectsUnsafeAmbiguousUnsupportedAndTruncatedArchives"
+          ],
+          "registry_steps": [
+            "Request list/extract across fixtures; compare capability decision and destination changes."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual SAF or destination mutation/readback, UI lifecycle, unsupported archive formats or full archive product acceptance."
         }
       ]
     },
@@ -15827,11 +15976,27 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "pdf_private_stage_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the exact assertion subset; qualify remaining applicable Android/provider and full product scenario separately, not_run.",
+      "host_method_refs": [
+        {
+          "group": "pdf_private_stage_20270101",
+          "methods": [
+            "exactObservedPdfAndPageBounds",
+            "privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure"
+          ],
+          "registry_steps": [
+            "Open fixtures in parser worker; cancel and monitor access/resource boundaries."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        }
+      ]
     },
     {
       "id": "TST-381",
@@ -16056,11 +16221,26 @@
         "FLR-30"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "pdf_private_stage_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the exact assertion subset; qualify remaining applicable Android/provider and full product scenario separately, not_run.",
+      "host_method_refs": [
+        {
+          "group": "pdf_private_stage_20270101",
+          "methods": [
+            "privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure"
+          ],
+          "registry_steps": [
+            "Navigate and zoom; interrupt worker; revoke access and restart viewer."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        }
+      ]
     },
     {
       "id": "TST-384",
@@ -16462,11 +16642,38 @@
         "FLR-34"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "jpeg_scrub_envelope_20270101",
+        "png_scrub_envelope_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse only the exact assertion subset; qualify remaining applicable Android/provider and full product scenario separately, not_run.",
+      "host_method_refs": [
+        {
+          "group": "jpeg_scrub_envelope_20270101",
+          "methods": [
+            "stripsApplicationAndCommentSegmentsAndKeepsDecodablePixels"
+          ],
+          "registry_steps": [
+            "Request location scrub; verify each supported representation and compare original."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android pixel reencode/output publication, actual EXIF structured tag edit, all possible location representations, visual/steganographic data or actual provider original-preservation evidence."
+        },
+        {
+          "group": "png_scrub_envelope_20270101",
+          "methods": [
+            "preservesExactImageDataAndDropsAncillaryMetadata"
+          ],
+          "registry_steps": [
+            "Request location scrub; verify each supported representation and compare original."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android decoder/provider publication, selective metadata editing, all possible encodings or actual source-preservation/physical acceptance."
+        }
+      ]
     },
     {
       "id": "TST-398",
@@ -17983,7 +18190,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not a completed 455-ID assertion audit. Historical group associations without row-level host_method_refs are provisional candidates, not individually verified requirements. Even exact method subsets provide partial host evidence only. Group source/run pins may differ. No full product acceptance. Top-level 696-test build fields are historical baseline; active groups have exact source/run pins. Latest verified full host suite is 752, not 455 product acceptance.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Group-specific source/run pins may differ and remain authoritative. The latest aggregate host suite is 848/848 at the recorded source. Exact method subsets are narrow partial host evidence; unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -20435,6 +20642,28 @@
       "note": "Mapped EntryProperties snapshot-read and BatchRename pure-preview methods from exact 803/803 CI to TST-295 as partial host evidence only. No provider mutation/readback or unchanged-content proof; product status remains not_run.",
       "method_index": "docs/quality/JUNIT-METHODS-52569175696.json",
       "rows_with_method_subsets": 234,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
+      "previous_counts": {
+        "direct_partial_host": 229,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 133,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "tar_archive_scope_20270101",
+        "pdf_private_stage_20270101",
+        "jpeg_scrub_envelope_20270101",
+        "png_scrub_envelope_20270101"
+      ],
+      "note": "Exact 848/848 CI reused; TAR scope/stream, PDF private stage/page bounds and JPEG/PNG scrub envelope assertions. Five newly classified partial host IDs, three existing IDs refined. No device, publication, isolated-render or complete product acceptance.",
+      "method_index": "docs/quality/JUNIT-METHODS-53195128549.json",
+      "rows_with_method_subsets": 239,
       "remaining_provisional_links": 0
     }
   ]

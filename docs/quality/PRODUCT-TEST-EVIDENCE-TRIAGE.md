@@ -382,3 +382,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 2026-12-29: [801/801 binary position comparison](COMPARISON-BYTE-POSITIONS-BUILD-52533042250.json) and [method index](JUNIT-METHODS-52533042250.json) verified. TST-038/338 exact partial host only; classifications and all product statuses unchanged. Final hash cancellation candidate requires exact CI.
 
 2026-12-29: [801/801 final SHA-256 cancellation](COMPARISON-FINAL-CANCEL-BUILD-52536940073.json) and [method index](JUNIT-METHODS-52536940073.json) verified; identical methods, expanded pair-access assertion. TST-038/338 partial host only, all product statuses unchanged.
+
+
+2027-01-01: [848/848 archive navigation build](ARCHIVE-NAVIGATION-BUILD-53195128549.json), [exact method index](JUNIT-METHODS-53195128549.json). Current machine registry: 234 direct partial host, 128 unmatched, 51 gated, 6 device-scenario partial, 7 physical, 2 owner decisions and 27 planning. TST-164/380/383/192/397 newly narrow partial host; TST-019/143/300 refined. All 455 product statuses remain not_run. PDF page-jump/late-render candidate is a later source; no claim of its verification. No new test run solely for mapping.
