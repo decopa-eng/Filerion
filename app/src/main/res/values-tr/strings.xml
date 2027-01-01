@@ -669,4 +669,8 @@
     <string name="clipboard_confirm">%1$s (%2$s) yeni bir belgeye kopyalansın mı? Kaynak içeriği hâlâ eşleşmelidir. Geçerli klasör yalnızca seçiciye önerilir; hedefi sistem seçicisinde onaylayın. Kaynak silinmez veya üzerine yazılmaz. FILERION dışına çıkıldığında pano temizlenir.</string>
     <string name="clipboard_failed">Kopya kullanılamıyor, değişmiş veya boyut sınırını aşıyor. Kaynağı yeniden seçin.</string>
     <string name="media_seek_position">Oynatma konumu</string>
+    <string name="office_text_title">Office metin önizleme</string>
+    <string name="office_text_part">%1$d / %2$d bölüm — %3$s</string>
+    <string name="office_text_notice">Standart çalışma sayfası veya slayt parçaları dosya numarası sırasıyla salt okunur gösterilir; gerçek kitap veya sunum sırası değildir. Ham hücre değerleri ve standart ortak dizeler gösterilir; [f] varsa önbelleğe alınmış formül değerini belirtir. Hesaplama, düzen, biçimlendirme, grafik, not, makro ve dış bağlantılar işlenmez.</string>
+    <string name="office_text_unavailable">Office metni kullanılamıyor: değişmiş, desteklenmiyor, geçersiz veya önizleme sınırını aşıyor.</string>
 </resources>

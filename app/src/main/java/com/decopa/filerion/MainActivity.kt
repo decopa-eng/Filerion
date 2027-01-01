@@ -138,6 +138,7 @@ import com.decopa.filerion.storage.AppZipCreation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DocxTextPreview
+import com.decopa.filerion.core.OfficePartTextPreview
 import com.decopa.filerion.core.EpubTextPreview
 import com.decopa.filerion.core.AudioPreviewPolicy
 import com.decopa.filerion.storage.AppAudioPreview
@@ -646,6 +647,7 @@ class MainActivity : Activity() {
             ImagePreviewPolicy.eligible(entry,snapshot) -> PreviewMode.IMAGE
             PdfPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.PDF
             DocxTextPreview.eligible(entry,snapshot) -> PreviewMode.DOCX_TEXT
+            OfficePartTextPreview.eligible(entry,snapshot) -> PreviewMode.OFFICE_TEXT
             EpubTextPreview.eligible(entry,snapshot) -> PreviewMode.EPUB_TEXT
             AudioPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.AUDIO
             AudioPreviewPolicy.videoEligible(entry,snapshot) -> PreviewMode.VIDEO
@@ -658,6 +660,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> builder.setNeutralButton(R.string.preview_image,null)
             PreviewMode.PDF -> builder.setNeutralButton(R.string.preview_pdf,null)
             PreviewMode.DOCX_TEXT -> builder.setNeutralButton(R.string.docx_text_title,null)
+            PreviewMode.OFFICE_TEXT -> builder.setNeutralButton(R.string.office_text_title,null)
             PreviewMode.EPUB_TEXT -> builder.setNeutralButton(R.string.epub_text_title,null)
             PreviewMode.AUDIO -> builder.setNeutralButton(R.string.audio_preview_title,null)
             PreviewMode.VIDEO -> builder.setNeutralButton(R.string.video_preview_title,null)
@@ -2406,7 +2409,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, TAR, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, OFFICE_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, TAR, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2442,6 +2445,7 @@ class MainActivity : Activity() {
         data class Pdf(val value: PdfObservation) : PreviewContent
         data class DocxText(val value: TextPreview) : PreviewContent
         data class EpubText(val value: ArchivePreviewObservation<EpubTextPreview.Chapter>) : PreviewContent
+        data class OfficeText(val value: ArchivePreviewObservation<OfficePartTextPreview.Part>) : PreviewContent
         data class Audio(val value: android.os.ParcelFileDescriptor,
                          val timeline: SubtitlePreview.Timeline? = null) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
@@ -2455,6 +2459,7 @@ class MainActivity : Activity() {
                         setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null,
                         pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null,
                         epubChapter: Int = 0, epubApproved: StagedCopyEvidence? = null,
+                        officePart: Int = 0, officeApproved: StagedCopyEvidence? = null,
                         videoSubtitle: DirectoryEntry? = null, subtitleEncoding: SubtitlePreview.Encoding = SubtitlePreview.Encoding.UTF8) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
@@ -2494,6 +2499,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.PDF -> PdfPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.DOCX_TEXT -> DocxTextPreview.eligible(entry,snapshot)
+            PreviewMode.OFFICE_TEXT -> OfficePartTextPreview.eligible(entry,snapshot)
             PreviewMode.EPUB_TEXT -> EpubTextPreview.eligible(entry,snapshot)
             PreviewMode.AUDIO -> AudioPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.VIDEO -> AudioPreviewPolicy.videoEligible(entry,snapshot)
@@ -2539,6 +2545,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.PDF -> R.string.pdf_preview_unavailable
             PreviewMode.DOCX_TEXT -> R.string.docx_text_unavailable
+            PreviewMode.OFFICE_TEXT -> R.string.office_text_unavailable
             PreviewMode.EPUB_TEXT -> R.string.epub_text_unavailable
             PreviewMode.AUDIO -> R.string.audio_preview_unavailable
             PreviewMode.VIDEO -> R.string.video_preview_unavailable
@@ -2645,6 +2652,8 @@ class MainActivity : Activity() {
                         }
                         PreviewMode.EPUB_TEXT -> PreviewContent.EpubText(AppZipPreview.readEpubText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation,epubChapter,epubApproved))
+                        PreviewMode.OFFICE_TEXT -> PreviewContent.OfficeText(AppZipPreview.readOfficeText(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation,officePart,officeApproved))
                         PreviewMode.DOCX_TEXT -> PreviewContent.DocxText(AppZipPreview.readDocxText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.PDF -> PreviewContent.Pdf(AppPdfPreview.read(applicationContext,
@@ -2752,6 +2761,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.DocxText -> showDocxText(preview.value)
                         is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
+                        is PreviewContent.OfficeText -> showOfficeText(preview.value,entry,snapshot,tab)
                         is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab,mode == PreviewMode.VIDEO,
                             videoSubtitle,preview.timeline)
                         is PreviewContent.External -> launchExternal(preview.intent)
@@ -2839,6 +2849,51 @@ class MainActivity : Activity() {
             if (index !in 0 until value.count) return
             consumeScopedDialog(dialog,tab,snapshot) {
                 preview(entry,snapshot,mode=PreviewMode.EPUB_TEXT,epubChapter=index,epubApproved=observed.evidence)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
+            isEnabled = value.index > 0
+            setOnClickListener { navigate(value.index-1) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
+            isEnabled = value.index+1 < value.count
+            setOnClickListener { navigate(value.index+1) }
+        }
+    }
+
+    private fun showOfficeText(observed: ArchivePreviewObservation<OfficePartTextPreview.Part>,
+                               entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        propertiesDialog?.dismiss()
+        val value = observed.value
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.office_text_part,value.index+1,value.count,value.name) + "\n" +
+                    getString(R.string.office_text_notice) + if (value.text.truncated)
+                    "\n" + getString(R.string.docx_text_truncated) else ""
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                text = value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.office_text_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null)
+            .setNegativeButton(R.string.pdf_previous,null)
+            .setNeutralButton(R.string.pdf_next,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        fun navigate(index: Int) {
+            if (index !in 0 until value.count) return
+            consumeScopedDialog(dialog,tab,snapshot) {
+                preview(entry,snapshot,mode=PreviewMode.OFFICE_TEXT,officePart=index,officeApproved=observed.evidence)
             }
         }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {

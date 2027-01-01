@@ -9,6 +9,7 @@ import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DocxTextPreview
+import com.decopa.filerion.core.OfficePartTextPreview
 import com.decopa.filerion.core.EpubTextPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.DirectoryResult
@@ -35,6 +36,16 @@ internal object AppZipPreview {
         if (!EpubTextPreview.eligible(entry,snapshot)) throw IOException("EPUB text not eligible")
         return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
             workspace(context).readEpubText(source,size,chapter,approved,stopped)
+        }
+    }
+
+    fun readOfficeText(context: Context,tree: Uri,parentId: String?,entry: DirectoryEntry,
+                       snapshot: DirectoryResult.Entries,cancellation: CancellationSignal,index: Int,
+                       approved: StagedCopyEvidence?): ArchivePreviewObservation<OfficePartTextPreview.Part> {
+        val kind = OfficePackagePreview.kind(entry,snapshot) ?: throw IOException("Office text not eligible")
+        if (!OfficePartTextPreview.eligible(entry,snapshot)) throw IOException("Office text not eligible")
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
+            workspace(context).readOfficeText(source,size,kind,index,approved,stopped)
         }
     }
 
