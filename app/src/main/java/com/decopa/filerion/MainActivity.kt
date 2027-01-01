@@ -91,6 +91,8 @@ import com.decopa.filerion.core.LocalSharePolicy
 import com.decopa.filerion.core.ScopedCopyIntent
 import com.decopa.filerion.core.GzipExtraction
 import com.decopa.filerion.core.JpegScrub
+import com.decopa.filerion.core.PngScrub
+import com.decopa.filerion.storage.AppPngScrub
 import com.decopa.filerion.storage.AppJpegScrub
 import com.decopa.filerion.core.DestinationNamePolicy
 import com.decopa.filerion.core.TarArchive
@@ -691,6 +693,10 @@ class MainActivity : Activity() {
             if (JpegScrub.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 setText(R.string.jpeg_scrub_title)
                 setOnClickListener { runAction { confirmJpegScrub(entry,snapshot,tab) } }
+            })
+            if (PngScrub.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                setText(R.string.png_scrub_title)
+                setOnClickListener { runAction { confirmJpegScrub(entry,snapshot,tab,png=true) } }
             })
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
@@ -4552,30 +4558,35 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun confirmJpegScrub(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
-        if (!allowScopedSnapshot(tab,snapshot) || !JpegScrub.eligible(entry,snapshot)) return
-        val name = JpegScrub.outputName(entry.displayName) ?: return
+    private fun confirmJpegScrub(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>,
+                                 png: Boolean = false) {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !(if (png) PngScrub.eligible(entry,snapshot) else JpegScrub.eligible(entry,snapshot))) return
+        val name = (if (png) PngScrub.outputName(entry.displayName) else JpegScrub.outputName(entry.displayName)) ?: return
         propertiesDialog?.dismiss()
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.jpeg_scrub_title)
-            .setMessage(getString(R.string.jpeg_scrub_confirm,DisplayLabel.safe(entry.displayName),name))
+        val dialog = AlertDialog.Builder(this).setTitle(if (png) R.string.png_scrub_title else R.string.jpeg_scrub_title)
+            .setMessage(getString(if (png) R.string.png_scrub_confirm else R.string.jpeg_scrub_confirm,
+                DisplayLabel.safe(entry.displayName),name))
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.export_prepare,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
-            consumeScopedDialog(dialog,tab,snapshot) { prepareJpegScrub(entry,snapshot,tab,name) }
+            consumeScopedDialog(dialog,tab,snapshot) { prepareJpegScrub(entry,snapshot,tab,name,png) }
         }
     }
 
     private fun prepareJpegScrub(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
-                                 tab: ExplorerTab<Uri>,name: String) {
-        if (!allowScopedSnapshot(tab,snapshot) || !JpegScrub.eligible(entry,snapshot) ||
-            name != JpegScrub.outputName(entry.displayName)) return
+                                 tab: ExplorerTab<Uri>,name: String,png: Boolean) {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !(if (png) PngScrub.eligible(entry,snapshot) else JpegScrub.eligible(entry,snapshot)) ||
+            name != (if (png) PngScrub.outputName(entry.displayName) else JpegScrub.outputName(entry.displayName))) return
         val selected = tab.root
         val authority = selected.authority ?: return
         val selectedTrail = tab.trail
-        val mime = "image/jpeg"
+        val mime = if (png) "image/png" else "image/jpeg"
+        val failure = if (png) R.string.png_scrub_failed else R.string.jpeg_scrub_failed
         selection.end()
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -4590,8 +4601,11 @@ class MainActivity : Activity() {
                 var denied = false
                 val prepared = try {
                     val stager = AppCopyWorkspace.get(applicationContext)
-                    val receipt = AppJpegScrub.stage(applicationContext,selected,selectedTrail.currentId,
-                        entry,snapshot,cancellation,stager,UUID.randomUUID())
+                    val id = UUID.randomUUID()
+                    val receipt = if (png) AppPngScrub.stage(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,stager,id)
+                    else AppJpegScrub.stage(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,stager,id)
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
                     PendingExport(receipt,authority,entry.documentId,mime) to request
@@ -4610,14 +4624,14 @@ class MainActivity : Activity() {
                         exportNotice = R.string.export_interrupted
                         render()
                     } else if (prepared == null) {
-                        exportNotice = R.string.jpeg_scrub_failed
+                        exportNotice = failure
                         render()
                     } else launchExportPicker(prepared.first,prepared.second)
                 }
             }
         } catch (_: RejectedExecutionException) {
             cancelQuery()
-            exportNotice = R.string.jpeg_scrub_failed
+            exportNotice = failure
             render()
         }
     }

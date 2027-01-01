@@ -676,4 +676,7 @@
     <string name="jpeg_scrub_title">Metadatası temizlenmiş JPEG kopyası oluştur</string>
     <string name="jpeg_scrub_confirm">%1$s dosyasından %2$s oluşturulsun mu? Pikseller çözümlenir, desteklenen yön bilgisi uygulanır ve sRGB JPEG olarak yeniden kodlanır (kalite 90, uzun kenar en fazla 1024 piksel). Yeni JPEG içindeki EXIF, XMP, IPTC, profiller ve gömülü küçük resimler dahil tüm uygulama ve yorum bölümleri kaldırılır. Özgün dosya değişmez. Kopya kayıplıdır ve küçülebilir; görünen kişisel bilgiler, steganografi, dosya adı ve hedef zaman damgaları anonimleştirilmez.</string>
     <string name="jpeg_scrub_failed">JPEG kopyası çözümlenemedi, temizlenemedi, doğrulanamadı veya hazırlanamadı.</string>
+    <string name="png_scrub_title">Metadatası temizlenmiş PNG kopyası oluştur</string>
+    <string name="png_scrub_confirm">%1$s dosyasından %2$s oluşturulsun mu? Özgün sıkıştırılmış görüntü verisi, gerekli palet ve saydamlık korunur; metin, EXIF, profiller ve zaman bilgileri dahil diğer yardımcı bölümler kaldırılır. Yalnızca en fazla 4 MiB ve kenar başına 2048 piksel, sabit, geçmesiz 8 bit PNG. Kaydetmeden önce çözümlenen sRGB piksellerinin eşitliği doğrulanır. Özgün dosya değişmez. Görünen bilgiler, kullanılmayan palet renkleri, steganografi, dosya adı ve hedef zaman damgaları anonimleştirilmez.</string>
+    <string name="png_scrub_failed">PNG kopyası çözümlenen pikseller değiştirilmeden temizlenemedi veya doğrulanamadı.</string>
 </resources>

@@ -676,4 +676,7 @@
     <string name="jpeg_scrub_title">Create metadata-cleaned JPEG copy</string>
     <string name="jpeg_scrub_confirm">Create %2$s from %1$s? Decode pixels, apply supported orientation and reencode as sRGB JPEG (quality 90, longest edge up to 1024 pixels). All application and comment segments in the new JPEG are removed, including EXIF, XMP, IPTC, profiles and embedded thumbnails. Original remains unchanged. This is a lossy, possibly resized copy; visible personal information, steganography, filename and destination timestamps are not anonymized.</string>
     <string name="jpeg_scrub_failed">JPEG copy could not be decoded, cleaned, verified or staged.</string>
+    <string name="png_scrub_title">Create metadata-cleaned PNG copy</string>
+    <string name="png_scrub_confirm">Create %2$s from %1$s? Keep original compressed image data, required palette and transparency; remove other ancillary chunks including text, EXIF, profiles and timestamps. Only static noninterlaced 8-bit PNG up to 4 MiB and 2048 pixels per edge. Verify identical decoded sRGB pixels before saving. Original remains unchanged. Visible information, unused palette colors, steganography, filename and destination timestamps are not anonymized.</string>
+    <string name="png_scrub_failed">PNG copy could not be cleaned or verified without changing decoded pixels.</string>
 </resources>
