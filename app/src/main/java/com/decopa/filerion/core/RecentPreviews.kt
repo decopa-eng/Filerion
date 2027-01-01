@@ -46,8 +46,13 @@ internal class RecentPreviews {
     }
 
     /** Return only present listing objects. Newly known optional metadata is
-     * bound to the observation so a later loss/change cannot revive it. */
-    fun visible(tabId: Long, trail: FolderTrail, listing: DirectoryResult.Entries): List<DirectoryEntry> {
+     * bound to the observation so a later loss/change cannot revive it.
+     * On explicit history display/action, callers supply the current local
+     * document grant check. An observed denial removes that history reference,
+     * so a later permission grant cannot silently revive it. Listing-only
+     * reconciliation does not introduce per-document permission calls. */
+    fun visible(tabId: Long, trail: FolderTrail, listing: DirectoryResult.Entries,
+                granted: (DirectoryEntry) -> Boolean = { true }): List<DirectoryEntry> {
         if (!enabled) return emptyList()
         if (observations.none { it.tabId == tabId && it.trail === trail }) return emptyList()
         if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES) {
@@ -67,7 +72,8 @@ internal class RecentPreviews {
             val item = iterator.next()
             if (item.tabId != tabId || item.trail !== trail) continue
             val row = rows[item.entry.documentId]
-            if (row == null || row.isDirectory || !item.entry.matchesKnownMetadata(row)) iterator.remove()
+            if (row == null || row.isDirectory || !item.entry.matchesKnownMetadata(row) ||
+                !granted(row)) iterator.remove()
             else {
                 iterator.set(item.copy(entry=row))
                 result.add(row)

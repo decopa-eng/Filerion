@@ -73,6 +73,22 @@ class RecentPreviewsTest {
         history.record(1,trail,a,snapshot)
         history.observeListing(1,trail,DirectoryResult.Failure(ListingFailure.UNAVAILABLE))
         assertTrue(history.visible(1,trail,snapshot).isEmpty())
+        // Grant checks apply only to current exact observed history rows.
+        // Revocation must be sticky even if a later permission check succeeds.
+        val b = file("b")
+        val pair = listing(a,b)
+        history.record(1,trail,a,pair)
+        history.record(1,trail,b,pair)
+        val checked = mutableListOf<DirectoryEntry>()
+        assertEquals(listOf(b),history.visible(1,trail,pair) {
+            checked.add(it)
+            it === b
+        })
+        assertEquals(listOf(b,a),checked)
+        assertEquals(listOf(b),history.visible(1,trail,pair) { true })
+        assertSame(a,history.visible(2,otherTrail,snapshot).single())
+        history.record(1,trail,a,pair)
+        assertEquals(listOf(a,b),history.visible(1,trail,pair) { true })
         history.clearTab(1)
         assertSame(a,history.visible(2,otherTrail,snapshot).single())
         history.clearTab(2)

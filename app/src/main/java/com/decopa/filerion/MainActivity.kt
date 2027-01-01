@@ -557,7 +557,11 @@ class MainActivity : Activity() {
 
     private fun showRecentPreviews(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries) {
         if (!allowScopedSnapshot(tab,snapshot)) return
-        val rows = recentPreviews.visible(tab.id,tab.trail,snapshot)
+        fun currentRows(): List<DirectoryEntry> = recentPreviews.visible(tab.id,tab.trail,snapshot) {
+            previewGrantsPresent(tab.root,tab.trail.currentId,it)
+        }
+        val rows = currentRows()
+        if (!allowScopedSnapshot(tab,snapshot)) return
         propertiesDialog?.dismiss()
         lateinit var listDialog: AlertDialog
         val builder = AlertDialog.Builder(this).setTitle(R.string.recent_previews)
@@ -581,8 +585,12 @@ class MainActivity : Activity() {
                         // The listener must belong to this exact view's dialog.
                         if (!current.isShowing || listDialog !== current) return@setOnItemClickListener
                         consumeScopedDialog(current,tab,snapshot) {
-                            if (recentPreviews.visible(tab.id,tab.trail,snapshot).any { it === row })
+                            if (currentRows().any { it === row } && allowScopedSnapshot(tab,snapshot))
                                 showProperties(row,snapshot)
+                            else if (allowScopedSnapshot(tab,snapshot)) {
+                                message = R.string.access_denied
+                                render()
+                            }
                         }
                     }
                 },LinearLayout.LayoutParams(-1,dp(240)))
@@ -2760,7 +2768,8 @@ class MainActivity : Activity() {
                         PreviewMode.TEXT, PreviewMode.LITERAL_SOURCE, PreviewMode.JSON,
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
                         PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE, PreviewMode.PDF,
-                        PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE, PreviewMode.DOCX_TEXT, PreviewMode.EPUB_TEXT,
+                        PreviewMode.ZIP, PreviewMode.TAR, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE,
+                        PreviewMode.DOCX_TEXT, PreviewMode.OFFICE_TEXT, PreviewMode.EPUB_TEXT,
                         PreviewMode.SQLITE, PreviewMode.GIT_HEAD, PreviewMode.WAVE_HEADER, PreviewMode.FLAC_HEADER -> true
                         else -> false
                     }
