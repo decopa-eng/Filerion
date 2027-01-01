@@ -2914,17 +2914,7 @@ class MainActivity : Activity() {
     private fun showIndexedTextPreview(title: Int,notice: String,body: String,index: Int,count: Int,
                                        entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
                                        tab: ExplorerTab<Uri>,openPart: (Int) -> Unit) {
-        if (count !in 1..128 || index !in 0 until count || !allowScopedSnapshot(tab,snapshot)) return
-        fun documentGranted(): Boolean {
-            if (previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return true
-            propertiesDialog?.dismiss()
-            propertiesDialog = null
-            clearDeniedListing()
-            message = R.string.access_denied
-            render()
-            return false
-        }
-        if (!documentGranted()) return
+        if (count !in 1..128 || index !in 0 until count || !allowScopedEntry(tab,snapshot,entry)) return
         propertiesDialog?.dismiss()
         val chooser = Spinner(this,Spinner.MODE_DROPDOWN).apply {
             isSaveEnabled = false
@@ -2972,7 +2962,7 @@ class MainActivity : Activity() {
         dialog.show()
         fun navigate(target: Int) {
             if (target !in 0 until count || propertiesDialog !== dialog || !dialog.isShowing ||
-                !allowScopedSnapshot(tab,snapshot) || !documentGranted()) return
+                !allowScopedEntry(tab,snapshot,entry)) return
             if (target == index) {
                 status.setText(R.string.document_part_current)
                 return
@@ -5037,7 +5027,7 @@ class MainActivity : Activity() {
 
     private fun showPdfPreview(observation: PdfObservation, entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
-        if (!allowScopedSnapshot(tab,snapshot)) { observation.bitmap.recycle(); return }
+        if (!allowScopedEntry(tab,snapshot,entry)) { observation.bitmap.recycle(); return }
         propertiesDialog?.dismiss()
         val pageLabel = getString(R.string.pdf_page,observation.page+1,observation.pageCount)
         val image = ImageView(this).apply {
@@ -5124,17 +5114,8 @@ class MainActivity : Activity() {
         }
         dialog.show()
         resizePage()
-        fun currentPage(): Boolean {
-            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot))
-                return false
-            if (previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return true
-            // A live tree alone is insufficient if the parent or PDF grant is gone.
-            dialog.dismiss()
-            clearDeniedListing()
-            message = R.string.access_denied
-            render()
-            return false
-        }
+        fun currentPage(): Boolean =
+            propertiesDialog === dialog && dialog.isShowing && allowScopedEntry(tab,snapshot,entry)
         zoom.setOnClickListener {
             if (!currentPage()) return@setOnClickListener
             enlarged = !enlarged
