@@ -2800,11 +2800,11 @@ class MainActivity : Activity() {
                         recentPreviews.record(tabId,selectedTrail,entry,snapshot)
                     render()
                     when (preview) {
-                        is PreviewContent.Text -> showPreview(preview.value,snapshot,tabId,mode == PreviewMode.LITERAL_SOURCE)
+                        is PreviewContent.Text -> showPreview(preview.value,entry,snapshot,tabId,mode == PreviewMode.LITERAL_SOURCE)
                         is PreviewContent.Subtitle -> showSubtitlePreview(preview.value)
-                        is PreviewContent.Csv -> showCsvPreview(preview.value,snapshot,tabId)
-                        is PreviewContent.Json -> showJsonPreview(preview.value,snapshot,tabId)
-                        is PreviewContent.Hex -> showHexPreview(preview.value,snapshot,tabId)
+                        is PreviewContent.Csv -> showCsvPreview(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.Json -> showJsonPreview(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.Hex -> showHexPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.ManifestFileResult -> showManifestFileResult(preview.outcome,entry,snapshot,tab,requireNotNull(manifestCheck))
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -2816,8 +2816,8 @@ class MainActivity : Activity() {
                         is PreviewContent.Sqlite -> showSqliteHeader(preview.value)
                         is PreviewContent.Wave -> showWaveHeader(preview.value)
                         is PreviewContent.Flac -> showFlacHeader(preview.value)
-                        is PreviewContent.Apk -> showApkLayout(preview.value,snapshot,tabId)
-                        is PreviewContent.Office -> showOfficePackage(preview.value,snapshot,tabId)
+                        is PreviewContent.Apk -> showApkLayout(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.Office -> showOfficePackage(preview.value,entry,snapshot,tabId)
                         is PreviewContent.GitHead -> showGitHead(preview.value)
                         is PreviewContent.GitLooseRef -> showGitLooseRef(preview.value)
                         is PreviewContent.GitObject -> showGitObject(preview.value)
@@ -3077,9 +3077,9 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showJsonPreview(value: JsonPreview.Observation, snapshot: DirectoryResult.Entries, tabId: Long) {
+    private fun showJsonPreview(value: JsonPreview.Observation, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3104,12 +3104,12 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,value.sourceSha256)
+        bindPreviewDigestComparison(dialog,tab,snapshot,entry,value.sourceSha256)
     }
 
-    private fun showCsvPreview(value: CsvPreview.Observation, snapshot: DirectoryResult.Entries, tabId: Long) {
+    private fun showCsvPreview(value: CsvPreview.Observation, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3136,7 +3136,7 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,value.sourceSha256)
+        bindPreviewDigestComparison(dialog,tab,snapshot,entry,value.sourceSha256)
     }
 
     private fun showSubtitlePreview(value: SubtitlePreview.Observation) {
@@ -3241,9 +3241,9 @@ class MainActivity : Activity() {
     }
 
     private fun showOfficePackage(observed: ArchivePreviewObservation<OfficePackagePreview.Layout>,
-                                snapshot: DirectoryResult.Entries, tabId: Long) {
+                                entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val layout = observed.value
         val lines = listOf(
             getString(R.string.office_package_notice,layout.kind.name),
@@ -3258,13 +3258,13 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
+        bindPreviewDigestComparison(dialog,tab,snapshot,entry,observed.evidence.sha256)
     }
 
     private fun showApkLayout(observed: ArchivePreviewObservation<ApkLayout>,
-                                snapshot: DirectoryResult.Entries, tabId: Long) {
+                                entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val layout = observed.value
         val lines = listOf(
             getString(R.string.apk_layout_notice),
@@ -3284,7 +3284,7 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
+        bindPreviewDigestComparison(dialog,tab,snapshot,entry,observed.evidence.sha256)
     }
 
     private fun showFlacHeader(header: FlacStreamInfoPreview.Header) {
@@ -3356,9 +3356,9 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showHexPreview(preview: HexPreview, snapshot: DirectoryResult.Entries, tabId: Long) {
+    private fun showHexPreview(preview: HexPreview, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val sourceDigest = preview.sourceSha256.takeUnless { preview.truncated }
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3394,13 +3394,13 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        if (sourceDigest != null) bindPreviewDigestComparison(dialog,tab,snapshot,sourceDigest)
+        if (sourceDigest != null) bindPreviewDigestComparison(dialog,tab,snapshot,entry,sourceDigest)
     }
 
-    private fun showPreview(preview: TextPreview, snapshot: DirectoryResult.Entries, tabId: Long,
+    private fun showPreview(preview: TextPreview, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long,
                             literalSource: Boolean) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         propertiesDialog?.dismiss()
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -3463,7 +3463,7 @@ class MainActivity : Activity() {
         })
         find.setOnClickListener {
             if (propertiesDialog !== dialog || !dialog.isShowing ||
-                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+                !allowScopedEntry(tab,snapshot,entry)) return@setOnClickListener
             val found = PreviewFind.find(preview,input.text.toString())
             if (found == null) {
                 status.setText(R.string.preview_find_invalid)
@@ -3495,23 +3495,24 @@ class MainActivity : Activity() {
         }
         dialog.show()
         if (!preview.truncated && sourceDigest != null)
-            bindPreviewDigestComparison(dialog,tab,snapshot,sourceDigest)
+            bindPreviewDigestComparison(dialog,tab,snapshot,entry,sourceDigest)
     }
 
     /** The comparison consumes this exact foreground dialog and retains only
      * its already observed digest. It never reopens the provider. */
     private fun bindPreviewDigestComparison(dialog: AlertDialog, tab: ExplorerTab<Uri>,
-                                            snapshot: DirectoryResult.Entries, digest: String) {
+                                            snapshot: DirectoryResult.Entries, entry: DirectoryEntry, digest: String) {
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-            consumeScopedDialog(dialog,tab,snapshot) {
-                showPreviewDigestComparison(tab,snapshot,digest)
-            }
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedEntry(tab,snapshot,entry)) return@setOnClickListener
+            dialog.dismiss()
+            showPreviewDigestComparison(tab,snapshot,entry,digest)
         }
     }
 
     private fun showPreviewDigestComparison(tab: ExplorerTab<Uri>,
-                                            snapshot: DirectoryResult.Entries, digest: String) {
-        if (!allowScopedSnapshot(tab,snapshot)) return
+                                            snapshot: DirectoryResult.Entries, entry: DirectoryEntry, digest: String) {
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
@@ -3555,7 +3556,7 @@ class MainActivity : Activity() {
         })
         check.setOnClickListener {
             if (propertiesDialog !== dialog || !dialog.isShowing ||
-                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+                !allowScopedEntry(tab,snapshot,entry)) return@setOnClickListener
             status.setText(when (FileChecksum.matchesDigest(digest,expected.text.toString())) {
                 true -> R.string.checksum_match
                 false -> R.string.checksum_mismatch
@@ -4474,7 +4475,7 @@ class MainActivity : Activity() {
 
     private fun showTarPreview(observed: ArchivePreviewObservation<List<TarMember>>,entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val members = observed.value
         val notice = getString(R.string.tar_notice,members.size) + "\n\n" +
             getString(R.string.structured_preview_digest,observed.evidence.sha256)
@@ -4484,7 +4485,7 @@ class MainActivity : Activity() {
             if (member.directory) getString(R.string.zip_folder_row,name)
             else getString(R.string.tar_file_row,name,android.text.format.Formatter.formatFileSize(this,member.bytes))
         }
-        showArchiveMemberList(R.string.tar_preview_title,notice,labels,rows,tab,snapshot,
+        showArchiveMemberList(R.string.tar_preview_title,notice,labels,rows,tab,snapshot,entry,
             observed.evidence.sha256,{ index -> !members[index].directory }) { index ->
             confirmTarMember(entry,snapshot,tab,observed.evidence,members[index])
         }
@@ -4659,7 +4660,7 @@ class MainActivity : Activity() {
     private fun showZipPreview(observed: ArchivePreviewObservation<List<ZipMember>>,
                                entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val members = observed.value
         val notice = getString(R.string.zip_preview_notice, members.size) + "\n\n" +
             getString(R.string.structured_preview_digest,observed.evidence.sha256)
@@ -4671,7 +4672,7 @@ class MainActivity : Activity() {
                 android.text.format.Formatter.formatFileSize(this, member.bytes),
                 android.text.format.Formatter.formatFileSize(this, member.compressedBytes))
         }
-        showArchiveMemberList(R.string.preview_zip,notice,labels,rows,tab,snapshot,
+        showArchiveMemberList(R.string.preview_zip,notice,labels,rows,tab,snapshot,entry,
             observed.evidence.sha256,{ index -> ZipExtractionPolicy.eligible(members[index]) }) { index ->
             confirmZipMemberExport(entry,snapshot,tab,observed.evidence,members[index])
         }
@@ -4680,9 +4681,9 @@ class MainActivity : Activity() {
     /** Search only displayed labels and map each visible row back to its immutable
      * observed archive member. Both archive formats share the same dialog guards. */
     private fun showArchiveMemberList(title: Int,notice: String,labels: List<String>,rows: List<String>,
-                                      tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,digest: String,
+                                      tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,entry: DirectoryEntry,digest: String,
                                       eligible: (Int) -> Boolean,selectMember: (Int) -> Unit) {
-        if (!allowScopedSnapshot(tab,snapshot) || labels.size != rows.size) return
+        if (!allowScopedEntry(tab,snapshot,entry) || labels.size != rows.size) return
         propertiesDialog?.dismiss()
         val builder = AlertDialog.Builder(this)
             .setTitle(title)
@@ -4727,7 +4728,7 @@ class MainActivity : Activity() {
                         val index = shownIndices.getOrNull(position)
                             ?: return@setOnItemClickListener
                         if (index !in rows.indices || propertiesDialog !== memberDialog || !memberDialog.isShowing ||
-                            !allowScopedSnapshot(tab,snapshot)) return@setOnItemClickListener
+                            !allowScopedEntry(tab,snapshot,entry)) return@setOnItemClickListener
                         if (!eligible(index)) {
                             status.setText(R.string.zip_extract_unsupported)
                             return@setOnItemClickListener
@@ -4750,7 +4751,7 @@ class MainActivity : Activity() {
         })
         applyFilter.setOnClickListener {
             if (propertiesDialog !== dialog || !dialog.isShowing ||
-                !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
+                !allowScopedEntry(tab,snapshot,entry)) return@setOnClickListener
             val selected = ZipMemberView.matchingIndices(labels,input.text.toString())
             rowAdapter.setNotifyOnChange(false)
             rowAdapter.clear()
@@ -4767,7 +4768,7 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,digest)
+        bindPreviewDigestComparison(dialog,tab,snapshot,entry,digest)
     }
 
     private fun confirmGzipExtraction(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
