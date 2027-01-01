@@ -668,4 +668,5 @@
     <string name="clipboard_ready">Copy ready. Browse to another open folder and choose Paste copy.</string>
     <string name="clipboard_confirm">Copy %1$s (%2$s) to a new document? The source bytes must still match. The current folder is only a picker hint; confirm the destination in the system picker. No source deletion or overwrite. The clipboard is cleared when leaving FILERION.</string>
     <string name="clipboard_failed">Copy unavailable, changed or exceeds the size limit. Select the source again.</string>
+    <string name="media_seek_position">Playback position</string>
 </resources>

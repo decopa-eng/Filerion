@@ -52,6 +52,30 @@ class AudioPreviewPolicyTest {
             Files.newInputStream(it)
         } }
     }
+    @Test fun preparationRequiresLiveVideoSurfaceAndCannotRestartAfterClose() {
+        val sourceFirst = MediaPreparationGate(true)
+        sourceFirst.sourceAttached()
+        assertFalse(sourceFirst.takeStart())
+        sourceFirst.surfaceAvailable(true)
+        assertTrue(sourceFirst.takeStart())
+        sourceFirst.surfaceAvailable(false)
+        sourceFirst.surfaceAvailable(true)
+        assertFalse(sourceFirst.takeStart())
+        val surfaceFirst = MediaPreparationGate(true)
+        surfaceFirst.surfaceAvailable(true)
+        assertFalse(surfaceFirst.takeStart())
+        surfaceFirst.surfaceAvailable(false)
+        surfaceFirst.sourceAttached()
+        assertFalse(surfaceFirst.takeStart())
+        surfaceFirst.close()
+        surfaceFirst.surfaceAvailable(true)
+        assertFalse(surfaceFirst.surfaceReady)
+        assertFalse(surfaceFirst.takeStart())
+        val audio = MediaPreparationGate(false)
+        audio.sourceAttached()
+        assertTrue(audio.takeStart())
+        assertFalse(audio.takeStart())
+    }
     @Test fun onlyVerifiedHandleEscapesAndFailuresCleanSlot() {
         val root = temp.newFolder().toPath()
         val workspace = AudioPreviewWorkspace(root)

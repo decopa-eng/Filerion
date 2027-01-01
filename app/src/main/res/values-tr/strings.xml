@@ -668,4 +668,5 @@
     <string name="clipboard_ready">Kopya hazır. Başka bir açık klasöre geçip Kopyayı yapıştır seçeneğini kullanın.</string>
     <string name="clipboard_confirm">%1$s (%2$s) yeni bir belgeye kopyalansın mı? Kaynak içeriği hâlâ eşleşmelidir. Geçerli klasör yalnızca seçiciye önerilir; hedefi sistem seçicisinde onaylayın. Kaynak silinmez veya üzerine yazılmaz. FILERION dışına çıkıldığında pano temizlenir.</string>
     <string name="clipboard_failed">Kopya kullanılamıyor, değişmiş veya boyut sınırını aşıyor. Kaynağı yeniden seçin.</string>
+    <string name="media_seek_position">Oynatma konumu</string>
 </resources>

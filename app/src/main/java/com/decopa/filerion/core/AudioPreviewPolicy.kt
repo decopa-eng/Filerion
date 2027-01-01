@@ -39,6 +39,33 @@ internal object AudioPreviewPolicy {
     }
 }
 
+/** One-shot foreground preparation. Video needs both a data source and a
+ * live surface; late callbacks cannot restart a closed session. Main thread only. */
+internal class MediaPreparationGate(private val video: Boolean) {
+    var surfaceReady = false
+        private set
+    private var sourceReady = false
+    private var started = false
+    private var closed = false
+
+    fun surfaceAvailable(ready: Boolean) {
+        if (!closed) surfaceReady = ready
+    }
+    fun sourceAttached() {
+        if (!closed) sourceReady = true
+    }
+    fun takeStart(): Boolean {
+        if (closed || started || !sourceReady || (video && !surfaceReady)) return false
+        started = true
+        return true
+    }
+    fun close() {
+        closed = true
+        surfaceReady = false
+        sourceReady = false
+    }
+}
+
 /** Disposable private slot; only an already-open read-only handle can escape.
  * The caller owns the handle on success, otherwise it is closed here. */
 internal class AudioPreviewWorkspace(private val directory: Path) {
