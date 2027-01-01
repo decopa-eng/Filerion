@@ -764,4 +764,8 @@
     <string name="preview_cleanup_removed">Geçici önizleme dosyaları kaldırıldı.</string>
     <string name="preview_cleanup_empty">Geçici önizleme dosyası bulunamadı.</string>
     <string name="preview_cleanup_incomplete">Geçici önizleme temizliği tamamlanamadı. Bazı dosyalar kalmış olabilir; tekrar deneyin.</string>
+
+    <string name="utf16_preview_title">UTF-16 kaynak önizleme (BOM gerekli)</string>
+    <string name="utf16_preview_notice">Başında bayt sırası işareti bulunan UTF-16 LE veya BE kaynak metni. Salt okunur; kodlama dönüştürme, çalıştırma veya otomatik geçiş yoktur. Normal önizleme ve düzenleyici UTF-8 olarak kalır.</string>
+    <string name="utf16_preview_failed">UTF-16 kaynak önizleme kullanılamıyor. Geçerli LE veya BE bayt sırası işareti ve desteklenen metin gerekir.</string>
 </resources>

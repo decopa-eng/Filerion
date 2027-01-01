@@ -12,6 +12,15 @@ import java.io.IOException
 class SafTextReader(context: Context) {
     private val scoped = SafScopedReader(context)
 
+    internal fun readUtf16(tree: Uri,parentId: String?,entry: DirectoryEntry,
+                           snapshot: DirectoryResult.Entries,cancellation: CancellationSignal): TextPreview {
+        if (!PlainTextPreview.eligible(entry,snapshot) && !PlainTextPreview.literalSourceEligible(entry,snapshot))
+            throw IOException("Unsupported UTF-16 preview")
+        return scoped.read(tree,parentId,entry,snapshot,cancellation) { open,stopped,size ->
+            PlainTextPreview.readUtf16WithDigest(open,size,stopped)
+        }
+    }
+
     internal fun readLiteralSource(tree: Uri, parentId: String?, entry: DirectoryEntry,
                                    snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {
         if (!PlainTextPreview.literalSourceEligible(entry,snapshot)) throw IOException("Unsupported literal source preview")

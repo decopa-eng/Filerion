@@ -764,4 +764,8 @@
     <string name="preview_cleanup_removed">Temporary preview files removed.</string>
     <string name="preview_cleanup_empty">No temporary preview files found.</string>
     <string name="preview_cleanup_incomplete">Temporary preview cleanup incomplete. Some files may remain; try again.</string>
+
+    <string name="utf16_preview_title">UTF-16 source preview (BOM required)</string>
+    <string name="utf16_preview_notice">Explicit UTF-16 LE or BE source text with a leading byte-order mark. Read-only; no encoding conversion, execution or automatic fallback. The normal preview and editor remain UTF-8.</string>
+    <string name="utf16_preview_failed">UTF-16 source preview unavailable. A valid LE or BE byte-order mark and supported text are required.</string>
 </resources>

@@ -49,6 +49,37 @@ class PlainTextPreviewTest {
         assertEquals("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             PlainTextPreview.readWithDigest({ ByteArrayInputStream(byteArrayOf()) },0).sourceSha256)
     }
+    @Test fun explicitUtf16BomPreviewPreservesBoundariesAndRawDigest() {
+        fun observe(bytes: ByteArray,size: Long? = bytes.size.toLong()) =
+            PlainTextPreview.readUtf16WithDigest({ ByteArrayInputStream(bytes) },size) { false }
+        val original = "Türkçe\r\n😀\t\u202E"
+        for ((bom,encoding) in listOf(byteArrayOf(0xff.toByte(),0xfe.toByte()) to Charsets.UTF_16LE,
+            byteArrayOf(0xfe.toByte(),0xff.toByte()) to Charsets.UTF_16BE)) {
+            val bytes = bom+original.toByteArray(encoding)
+            val preview = observe(bytes)
+            assertEquals("Türkçe\r\n😀\t\uFFFD",preview.text)
+            assertFalse(preview.truncated)
+            assertEquals(StagedCopy.hashExact({ ByteArrayInputStream(bytes) },bytes.size.toLong(),
+                ByteArray(64)) { false }.sha256,preview.sourceSha256)
+            assertEquals(preview,observe(bytes,null))
+            assertEquals("",observe(bom).text)
+            expectIo { read(bytes) }
+            expectIo { observe(bytes.copyOf(bytes.size-1)) }
+            expectIo { observe(bytes,bytes.size.toLong()+1) }
+            expectIo { observe(bom+"x\u0000".toByteArray(encoding)) }
+            val large = bom+("x".repeat(8191)+"😀"+"y".repeat(33000)).toByteArray(encoding)
+            val clipped = observe(large)
+            assertEquals("x".repeat(8191),clipped.text)
+            assertTrue(clipped.truncated)
+            assertNull(clipped.sourceSha256)
+        }
+        for (bad in listOf(byteArrayOf(),byteArrayOf(0xff.toByte()),"text".toByteArray(),
+            "text".toByteArray(Charsets.UTF_16LE),byteArrayOf(0xff.toByte(),0xfe.toByte(),0,0,97,0,0,0),
+            byteArrayOf(0,0,0xfe.toByte(),0xff.toByte(),0,0,0,97)))
+            expectIo { observe(bad) }
+        expectIo { PlainTextPreview.readUtf16WithDigest({ error("cancelled open") },null) { true } }
+    }
+
     @Test fun malformedAndIncompleteUtf8RejectedAtEof() {
         expectIo { read(byteArrayOf(0xc3.toByte(), 0x28)) }
         expectIo { read(byteArrayOf(0xe2.toByte(), 0x82.toByte())) }

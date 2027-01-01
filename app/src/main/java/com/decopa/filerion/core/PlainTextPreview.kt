@@ -63,6 +63,15 @@ object PlainTextPreview {
         return if (preview.truncated) preview else preview.copy(sourceSha256=digest.finish())
     }
 
+    /** Explicit UTF-16 source preview. Require a BOM; no heuristic fallback
+     * or change to the existing UTF-8, subtitle or draft paths. */
+    internal fun readUtf16WithDigest(open: () -> InputStream, expectedBytes: Long?,
+                                    cancelled: () -> Boolean): TextPreview {
+        val digest = StructuredPreviewDigest(open)
+        val preview = readDecoded(digest::open,expectedBytes,Charsets.UTF_8,cancelled,requireUtf16Bom=true)
+        return if (preview.truncated) preview else preview.copy(sourceSha256=digest.finish())
+    }
+
     /** A declared length is a consistency check, not a content/version proof.
      * Read one extra byte at the cap even if the provider declares less. */
     internal fun readObserved(open: () -> InputStream, expectedBytes: Long?,
@@ -84,7 +93,7 @@ object PlainTextPreview {
 
     private fun readDecoded(open: () -> InputStream, expectedBytes: Long?, charset: Charset,
                             cancelled: () -> Boolean, maxBytes: Int = MAX_BYTES,
-                            maxChars: Int = MAX_CHARS): TextPreview {
+                            maxChars: Int = MAX_CHARS, requireUtf16Bom: Boolean = false): TextPreview {
         if (expectedBytes != null && expectedBytes < 0) throw IOException("Invalid preview length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Preview cancelled")
@@ -114,10 +123,22 @@ object PlainTextPreview {
             if (charset != Charsets.UTF_8 && count >= 3 &&
                 (buffer[0].toInt() and 255) == 0xef && (buffer[1].toInt() and 255) == 0xbb &&
                 (buffer[2].toInt() and 255) == 0xbf) throw IOException("UTF-8 BOM in legacy text")
-            val input = ByteBuffer.wrap(buffer, 0, minOf(count, maxBytes))
-            val chars = CharBuffer.allocate(minOf(count, maxBytes))
+            val actualCharset = if (requireUtf16Bom) {
+                if (count < 2) throw IOException("Missing UTF-16 BOM")
+                if (count >= 4 && buffer[0] == 0xff.toByte() && buffer[1] == 0xfe.toByte() &&
+                    buffer[2] == 0.toByte() && buffer[3] == 0.toByte())
+                    throw IOException("Unsupported UTF-32 or NUL prefix")
+                when {
+                    buffer[0] == 0xff.toByte() && buffer[1] == 0xfe.toByte() -> Charsets.UTF_16LE
+                    buffer[0] == 0xfe.toByte() && buffer[1] == 0xff.toByte() -> Charsets.UTF_16BE
+                    else -> throw IOException("Missing UTF-16 BOM")
+                }
+            } else charset
+            val prefix = if (requireUtf16Bom) 2 else 0
+            val input = ByteBuffer.wrap(buffer, prefix, minOf(count, maxBytes)-prefix)
+            val chars = CharBuffer.allocate(minOf(count, maxBytes)-prefix)
             try {
-                val decoder = charset.newDecoder()
+                val decoder = actualCharset.newDecoder()
                     .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
                 val decoded = decoder.decode(input, chars, !truncated)
                 if (decoded.isError) decoded.throwException()
@@ -128,7 +149,7 @@ object PlainTextPreview {
                     if (flushed.isOverflow) throw IOException("Unexpected decode overflow")
                 }
                 chars.flip()
-                val start = if (chars.limit() > 0 && chars.get(0) == '\uFEFF') 1 else 0
+                val start = if (!requireUtf16Bom && chars.limit() > 0 && chars.get(0) == '\uFEFF') 1 else 0
                 // Check the entire decoded prefix, including characters outside the display cap.
                 for (i in start until chars.limit()) {
                     val ch = chars.get(i)
