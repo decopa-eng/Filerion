@@ -88,6 +88,7 @@ import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.LocalSharePolicy
+import com.decopa.filerion.core.ScopedCopyIntent
 import com.decopa.filerion.core.GzipExtraction
 import com.decopa.filerion.core.DestinationNamePolicy
 import com.decopa.filerion.core.TarArchive
@@ -224,6 +225,7 @@ class MainActivity : Activity() {
         }
     }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
+    private var copyClipboard: ScopedCopyIntent<Uri>? = null
     private var pickerRequestCodes = ExportRequestCodes()
     private var exportLoading = false
     private var transferText: TextView? = null
@@ -295,6 +297,7 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         active = false
+        copyClipboard = null
         folderShortcuts.clear()
         recentPreviews.endSession()
         if (recoveryLoading) exportNotice = R.string.recovery_failed
@@ -306,6 +309,7 @@ class MainActivity : Activity() {
     }
 
     private fun clearDeniedListing() {
+        copyClipboard = null
         tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
         selection.end()
         passiveResult = null
@@ -681,6 +685,10 @@ class MainActivity : Activity() {
             })
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
+            if (canExport) addView(Button(this@MainActivity).apply {
+                setText(R.string.clipboard_copy)
+                setOnClickListener { runAction { rememberCopy(tab,snapshot,entry) } }
+            })
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
             if (AudioPreviewPolicy.videoEligible(entry,snapshot) &&
                 snapshot.entries.any { SubtitlePreview.playbackEligible(it,snapshot) }) {
@@ -2070,6 +2078,140 @@ class MainActivity : Activity() {
     private fun peerTransferAvailable(): Boolean =
         packageName == "com.decopa.filerion.connecttest" &&
             checkSelfPermission(android.Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED
+
+    private fun clipboardAvailable(): ScopedCopyIntent<Uri>? {
+        val remembered = copyClipboard ?: return null
+        if (!active || !remembered.sourceOpen(tabs.tabs) ||
+            !previewGrantsPresent(remembered.root,remembered.parentId,remembered.entry)) {
+            copyClipboard = null
+            return null
+        }
+        return remembered
+    }
+
+    private fun rememberCopy(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,entry: DirectoryEntry) {
+        if (!allowScopedSnapshot(tab,snapshot) || !ExportPolicy.eligible(entry,snapshot)) return
+        copyClipboard = null
+        val root = tab.root
+        val parent = tab.trail.currentId
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        previewLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val copied = try {
+                    val evidence = SafChecksumReader(applicationContext).read(root,parent,entry,snapshot,cancellation)
+                    ScopedCopyIntent.create(tab,snapshot,entry,evidence)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    previewLoading = false
+                    if (denied || !previewGrantsPresent(root,parent,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                    } else if (copied == null) message = R.string.clipboard_failed
+                    else {
+                        copyClipboard = copied
+                        message = R.string.clipboard_ready
+                    }
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.clipboard_failed
+            render()
+        }
+    }
+
+    private fun confirmClipboardPaste(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                      copied: ScopedCopyIntent<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot) || clipboardAvailable() !== copied) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.clipboard_paste)
+            .setMessage(getString(R.string.clipboard_confirm,DisplayLabel.safe(copied.entry.displayName),
+                android.text.format.Formatter.formatFileSize(this,copied.evidence.bytes)))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.export_prepare,null).create()
+        propertiesDialog?.dismiss()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareClipboardPaste(tab,snapshot,copied) }
+        }
+    }
+
+    private fun prepareClipboardPaste(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                      copied: ScopedCopyIntent<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot) || clipboardAvailable() !== copied) return
+        val authority = copied.root.authority ?: return
+        val mime = copied.entry.mimeType ?: return
+        val targetRoot = tab.root
+        val targetTrail = tab.trail
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        selection.end()
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = stager.stageScopedExpectedEvidence(UUID.randomUUID(),ExportPolicy.MAX_BYTES,
+                        copied.evidence,{ cancellation.isCanceled }) { consume ->
+                        SafScopedReader(applicationContext).read(copied.root,copied.parentId,copied.entry,
+                            copied.snapshot,cancellation) { open,stopped,observed ->
+                            if (observed != null && observed != copied.evidence.bytes)
+                                throw java.io.IOException("Clipboard source length changed")
+                            consume(open,stopped)
+                        }
+                    }
+                    val exporter = SafNewDocumentExporter(applicationContext,stager)
+                    val initial = exporter.initialDirectory(targetRoot,targetTrail.currentId,cancellation)
+                    val request = exporter.createIntent(copied.entry.displayName,mime,initial)
+                    cancellation.throwIfCanceled()
+                    PendingExport(receipt,authority,copied.entry.documentId,mime) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || result !== snapshot ||
+                        tree != targetRoot || trail !== targetTrail) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    val stillAvailable = clipboardAvailable() === copied
+                    copyClipboard = null
+                    if (denied || !stillAvailable) {
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.clipboard_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.clipboard_failed
+            render()
+        }
+    }
 
     private fun confirmCopy(entry: DirectoryEntry, snapshot: DirectoryResult.Entries, peerTransfer: Boolean = false) {
         val tab = tabs.active ?: return
@@ -4852,7 +4994,10 @@ class MainActivity : Activity() {
     private fun closeTree() {
         if (pickerOpen || exportLoading || exportSession.busy) return
         cancelQuery()
-        tabs.active?.id?.let { folderShortcuts.clearTab(it); recentPreviews.clearTab(it); tabs.close(it) }
+        tabs.active?.id?.let { id ->
+            if (copyClipboard?.tabId == id) copyClipboard = null
+            folderShortcuts.clearTab(id); recentPreviews.clearTab(id); tabs.close(id)
+        }
         result = null
         message = null
         folderPickerNotice = null
@@ -4883,6 +5028,7 @@ class MainActivity : Activity() {
                 cancelQuery()
                 folderShortcuts.clear()
                 recentPreviews.endSession()
+                copyClipboard = null
                 tabs.clear()
                 panes.setEnabled(false,null,emptyList())
                 result = null
@@ -5148,6 +5294,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        copyClipboard = null
         pickerRequestCodes.clear()
         exportSession.clear()
         cancelQuery()
@@ -5302,6 +5449,21 @@ class MainActivity : Activity() {
         val listing = result
         val recentTab = tabs.active
         if (recentTab != null && listing is DirectoryResult.Entries) {
+            val copied = clipboardAvailable()
+            if (copied != null) {
+                column.addView(text(getString(R.string.clipboard_item,DisplayLabel.safe(copied.entry.displayName).take(240)),14f,muted))
+                val clipboardRow = LinearLayout(this)
+                val enabled = active && !loading && !pickerOpen && !exportSession.busy
+                clipboardRow.addView(button(R.string.clipboard_paste,enabled) {
+                    confirmClipboardPaste(recentTab,listing,copied)
+                },LinearLayout.LayoutParams(0,-2,1f))
+                clipboardRow.addView(button(R.string.clipboard_clear,enabled) {
+                    copyClipboard = null
+                    message = null
+                    render()
+                },LinearLayout.LayoutParams(0,-2,1f))
+                column.addView(clipboardRow)
+            }
             column.addView(button(R.string.tree_search_title,active && !loading && !pickerOpen &&
                 !exportSession.busy) { promptSubtreeSearch(recentTab,listing) })
             column.addView(button(R.string.recent_previews,active && !loading && !pickerOpen &&
