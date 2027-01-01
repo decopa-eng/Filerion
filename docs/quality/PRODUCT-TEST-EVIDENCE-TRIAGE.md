@@ -15,7 +15,7 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 Direct partial host = narrow relevant assertions only. Full-scope feature gated = documented unsupported full scenario without a reviewed direct match. Unmatched does not imply missing functionality or new tests. Phase context is navigation. Physical/owner gates unchanged. All 455 not_run; no new Android run or app change in this review.
 
-Latest exact aggregate: [848/848 PDF magnification CI](PDF-MAGNIFICATION-BUILD-53197305301.json), [848-method index](JUNIT-METHODS-53197305301.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
+Latest exact aggregate: [848/848 indexed document navigation CI](INDEXED-DOCUMENT-NAVIGATION-BUILD-53198417976.json), [848-method index](JUNIT-METHODS-53198417976.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
 
 ## Reviewed assertion groups
 
@@ -393,3 +393,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 
 
 2027-01-02: TST-342 newly narrow partial host from the existing exact [PDF magnification CI](PDF-MAGNIFICATION-BUILD-53197305301.json) and [method index](JUNIT-METHODS-53197305301.json); opt-in, clear, session end, bounded history references and invalidation only. Later grant-pruning source not covered. 235 direct partial host, 127 unmatched, all 455 statuses not_run. No new test run solely for mapping.
+
+
+2027-01-02: Exact indexed EPUB/Office navigation CI 53198417976, 848/848, TST-380/382 refined with reverse ordinal and exact digest assertions. 235 direct partial host, 127 unmatched, all 455 statuses not_run. Later history grant-pruning source remains unverified. No new tests for mapping.

@@ -3686,6 +3686,36 @@
       "host_run": 53197305301,
       "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
       "method_index": "docs/quality/JUNIT-METHODS-53197305301.json"
+    },
+    {
+      "key": "epub_reverse_navigation_20270102",
+      "name": "EpubTextPreviewTest",
+      "methods": [
+        "followsSpineAndBindsNavigationToExactArchive"
+      ],
+      "covered": "Synthetic EPUB fixture follows declared spine in both directions, retains full archive evidence equality across section reads, rejects changed archive, negative/out-of-range index, and foreign listing row.",
+      "gap": "No Android selector interactions, actual provider grant/lifecycle, network instrumentation or full format acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EpubTextPreviewTest.kt",
+      "blob_sha": "f41cae9ae7ddf4d1a1d5eb222fc9a9d451577605",
+      "app_source": "94f273ba2ac8b72ed9d85997228d703ca66dcc9c",
+      "host_run": 53198417976,
+      "host_evidence": "docs/quality/INDEXED-DOCUMENT-NAVIGATION-BUILD-53198417976.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53198417976.json"
+    },
+    {
+      "key": "office_reverse_navigation_20270102",
+      "name": "OfficePartTextPreviewTest",
+      "methods": [
+        "verifiedArchiveNavigatesDeclaredPartsAndRejectsChangedBytes"
+      ],
+      "covered": "Synthetic PPTX fixture follows declared presentation relationship order, verifies exact section index and digest equality for forward/reverse reads, rejects changed archive and out-of-range index.",
+      "gap": "No actual UI selector, Office layout rendering, complete source-preservation/publication proof, device/provider or full product acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/OfficePartTextPreviewTest.kt",
+      "blob_sha": "a722073d2624642308f930610e1dad3080bf85ba",
+      "app_source": "94f273ba2ac8b72ed9d85997228d703ca66dcc9c",
+      "host_run": 53198417976,
+      "host_evidence": "docs/quality/INDEXED-DOCUMENT-NAVIGATION-BUILD-53198417976.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53198417976.json"
     }
   ],
   "rows": [
@@ -16073,7 +16103,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "pdf_private_stage_20270101",
-        "epub_declared_text_scope_20270101"
+        "epub_declared_text_scope_20270101",
+        "epub_reverse_navigation_20270102"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16103,6 +16134,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No Android worker/lifecycle, actual network instrumentation, active-link/attachment behavior, real provider, full format coverage or later direct section selection UI."
+        },
+        {
+          "group": "epub_reverse_navigation_20270102",
+          "methods": [
+            "followsSpineAndBindsNavigationToExactArchive"
+          ],
+          "registry_steps": [
+            "Open fixtures in parser worker; cancel and monitor access/resource boundaries."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android selector interactions, actual provider grant/lifecycle, network instrumentation or full format acceptance."
         }
       ]
     },
@@ -16186,7 +16228,8 @@
         "hex_preview_original_digest_exact",
         "hex_unique_row_bound_exact",
         "plain_unique_row_bound_exact",
-        "office_declared_text_scope_20270101"
+        "office_declared_text_scope_20270101",
+        "office_reverse_navigation_20270102"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16344,6 +16387,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual UI fidelity labels, Office rendering or formula execution, Android provider/worker/network instrumentation, full document format acceptance or later section selector UI."
+        },
+        {
+          "group": "office_reverse_navigation_20270102",
+          "methods": [
+            "verifiedArchiveNavigatesDeclaredPartsAndRejectsChangedBytes"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual UI selector, Office layout rendering, complete source-preservation/publication proof, device/provider or full product acceptance."
         }
       ]
     },
@@ -18338,7 +18392,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 7e6ea895609f0f0a3b53a779bef7dd674f1898b4 (run 53197305301), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 94f273ba2ac8b72ed9d85997228d703ca66dcc9c (run 53198417976), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -20851,6 +20905,26 @@
       ],
       "note": "Existing exact host method evidence reused for TST-342 opt-in/clear/session history-reference slice only; no new Android tests or product promotion. Later grant pruning is unverified.",
       "method_index": "docs/quality/JUNIT-METHODS-53197305301.json",
+      "rows_with_method_subsets": 240,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "94f273ba2ac8b72ed9d85997228d703ca66dcc9c",
+      "previous_counts": {
+        "direct_partial_host": 235,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 127,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "epub_reverse_navigation_20270102",
+        "office_reverse_navigation_20270102"
+      ],
+      "note": "Exact indexed EPUB/Office navigation CI reused; two existing partial IDs refined with forward/reverse ordinal and digest assertions. No later history grant-pruning or device/product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-53198417976.json",
       "rows_with_method_subsets": 240,
       "remaining_provisional_links": 0
     }
