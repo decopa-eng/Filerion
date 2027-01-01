@@ -18,6 +18,7 @@ import android.text.InputFilter
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
+import android.view.WindowManager
 import android.widget.BaseAdapter
 import android.widget.Button
 import android.widget.EditText
@@ -224,7 +225,43 @@ class MainActivity : Activity() {
     private var signal: CancellationSignal? = null
     private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
+    // Capture consent is foreground-only, never persisted or restored.
+    private var screenCaptureAllowed = false
     private var propertiesDialog: AlertDialog? = null
+        set(value) {
+            if (!screenCaptureAllowed)
+                value?.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            field = value
+        }
+
+    private fun protectScreen() {
+        screenCaptureAllowed = false
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        propertiesDialog?.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    private fun changeScreenCapture() {
+        if (!active || loading || pickerOpen || exportSession.busy || propertiesDialog != null) return
+        if (screenCaptureAllowed) {
+            protectScreen()
+            render()
+            return
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.screen_capture_allow)
+            .setMessage(R.string.screen_capture_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.screen_capture_allow,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) {
+                screenCaptureAllowed = true
+                window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+                render()
+            }
+        }
+    }
     private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String?,
                                      val sourceId: String?, val mime: String,
                                      val mergeSources: MergeSourceExclusion? = null,
@@ -297,6 +334,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        protectScreen()
         pickerRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
             PICKER_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         render()
@@ -317,6 +355,8 @@ class MainActivity : Activity() {
     }
 
     override fun onPause() {
+        // Reprotect before clearing/dismissing any visible derivative.
+        protectScreen()
         active = false
         copyClipboard = null
         folderShortcuts.clear()
@@ -3020,7 +3060,7 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val player = try {
             ForegroundAudioDialog(this,DisplayLabel.safe(entry.displayName).take(240),video=video,
-                timeline=timeline, subtitleName=subtitle?.let { DisplayLabel.safe(it.displayName).take(240) },
+                protectSurface=!screenCaptureAllowed,timeline=timeline, subtitleName=subtitle?.let { DisplayLabel.safe(it.displayName).take(240) },
                 valid = { active && tabs.active === tab && result === snapshot &&
                     tree == tab.root && previewGrantsPresent(tab.root,tab.trail.currentId,entry) &&
                     (subtitle == null || previewGrantsPresent(tab.root,tab.trail.currentId,subtitle)) },
@@ -6567,6 +6607,8 @@ class MainActivity : Activity() {
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })
+        column.addView(button(if (screenCaptureAllowed) R.string.screen_capture_protect
+            else R.string.screen_capture_allow,navigationEnabled && !loading) { changeScreenCapture() })
         column.addView(button(R.string.connect_title,navigationEnabled && !loading &&
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,ConnectActivity::class.java))

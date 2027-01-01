@@ -31,6 +31,7 @@ import java.util.Locale
 /** One foreground-only local media session. No URI, network or background service. */
 internal class ForegroundAudioDialog(
     private val activity: Activity, name: String, private val video: Boolean, private val valid: () -> Boolean,
+    protectSurface: Boolean,
     private val timeline: SubtitlePreview.Timeline? = null, subtitleName: String? = null,
     private val closed: (AlertDialog) -> Unit
 ) {
@@ -56,7 +57,7 @@ internal class ForegroundAudioDialog(
     private val play = Button(activity).apply { setText(R.string.audio_play); isEnabled = false }
     private val back = Button(activity).apply { setText(R.string.audio_back); isEnabled = false }
     private val forward = Button(activity).apply { setText(R.string.audio_forward); isEnabled = false }
-    private val surface = if (video) SurfaceView(activity) else null
+    private val surface = if (video) SurfaceView(activity).apply { setSecure(protectSurface) } else null
     private val preparation = MediaPreparationGate(video)
     private var dragging = false
     private var hasAudio = false

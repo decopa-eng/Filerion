@@ -209,7 +209,10 @@ internal class ConnectActivity : Activity() {
         if (proceed != null) builder.setPositiveButton(R.string.connect_continue) { _,_ ->
             if (active && screen === identity) proceed()
         }
-        dialog = builder.create().also { it.show() }
+        dialog = builder.create().also {
+            it.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+            it.show()
+        }
     }
 
     private fun prepare(spec: DavConnectionSpec) {
