@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 234,
+    "direct_partial_host": 235,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 128,
+    "unmatched_direct_evidence": 127,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3666,6 +3666,22 @@
       "gap": "No actual UI fidelity labels, Office rendering or formula execution, Android provider/worker/network instrumentation, full document format acceptance or later section selector UI.",
       "path": "app/src/test/java/com/decopa/filerion/core/OfficePartTextPreviewTest.kt",
       "blob_sha": "c211cc7b94da8ef8818b17c8534a16afea48bbbf",
+      "app_source": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "host_run": 53197305301,
+      "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json"
+    },
+    {
+      "key": "recent_preview_opt_in_clear_20270101",
+      "name": "RecentPreviewsTest",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecentPreviewsTest.kt",
+      "blob_sha": "106a492c88448b8bd90b292f36555d683f75cb81",
+      "methods": [
+        "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+        "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+      ],
+      "covered": "Foreground-only metadata reference history is disabled by default, explicitly opted in, capped at sixteen, clearable, emptied when disabled or session ends; exact tab/trail context and complete unambiguous observation required, changed/missing rows invalidated without automatic revival.",
+      "gap": "History-reference policy only; no persisted preview cache cleanup, source byte inspection, clipboard/OS retention, real provider revocation, Android UI/lifecycle or later candidate grant-pruning assertion.",
       "app_source": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
       "host_run": 53197305301,
       "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
@@ -14834,11 +14850,27 @@
         "FLR-20"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "recent_preview_opt_in_clear_20270101"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Reuse verified narrow opt-in/clear and metadata-reference assertions; later grant-pruning candidate, actual preview cache cleanup, OS lifecycle/clipboard/source preservation and product scenario remain not_run.",
+      "host_method_refs": [
+        {
+          "group": "recent_preview_opt_in_clear_20270101",
+          "methods": [
+            "disabledByDefaultOptInBoundedMostRecentAndClearedOnSessionEnd",
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Disable history and preview; clear cache during interruption; inspect source bytes and residual state."
+          ],
+          "scope": "partial_host_only",
+          "residual": "History-reference policy only; no persisted preview cache cleanup, source byte inspection, clipboard/OS retention, real provider revocation, Android UI/lifecycle or later candidate grant-pruning assertion."
+        }
+      ]
     },
     {
       "id": "TST-343",
@@ -20801,6 +20833,25 @@
       "note": "Exact 848/848 CI reused; five existing partial IDs refined with PDF policy geometry/deadline, synthetic EPUB spine and Office declared text assertions. No later selector UI, real renderer or product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-53197305301.json",
       "rows_with_method_subsets": 239,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "previous_counts": {
+        "direct_partial_host": 234,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 128,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "recent_preview_opt_in_clear_20270101"
+      ],
+      "note": "Existing exact host method evidence reused for TST-342 opt-in/clear/session history-reference slice only; no new Android tests or product promotion. Later grant pruning is unverified.",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json",
+      "rows_with_method_subsets": 240,
       "remaining_provisional_links": 0
     }
   ]

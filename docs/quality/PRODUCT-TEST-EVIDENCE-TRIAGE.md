@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 234 |
+| direct_partial_host | 235 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 128 |
+| unmatched_direct_evidence | 127 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -390,3 +390,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 
 
 2027-01-01: Exact PDF magnification CI 53197305301, 848/848, TST-164/380/381/382/383 refined using three reviewed source-pinned groups. 234 direct partial host, 128 unmatched, all 455 product statuses not_run. No new tests solely for this mapping; indexed EPUB/Office selector candidate is later and unverified.
+
+
+2027-01-02: TST-342 newly narrow partial host from the existing exact [PDF magnification CI](PDF-MAGNIFICATION-BUILD-53197305301.json) and [method index](JUNIT-METHODS-53197305301.json); opt-in, clear, session end, bounded history references and invalidation only. Later grant-pruning source not covered. 235 direct partial host, 127 unmatched, all 455 statuses not_run. No new test run solely for mapping.
