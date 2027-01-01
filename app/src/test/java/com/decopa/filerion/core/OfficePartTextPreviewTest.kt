@@ -93,6 +93,10 @@ class OfficePartTextPreviewTest {
         val long = OfficePartTextPreview.slide(slide("x".repeat(40000)).toByteArray())
         assertTrue(long.truncated)
         assertEquals(32768,long.text.length)
+        val found = requireNotNull(PreviewFind.findSection(long,"xx"))
+        assertEquals(16384,found.count)
+        assertEquals(128,found.highlights.size)
+        assertTrue(found.partial)
     }
     @Test fun verifiedArchiveNavigatesDeclaredPartsAndRejectsChangedBytes() {
         fun archive(second: String): ByteArray = ByteArrayOutputStream().apply {

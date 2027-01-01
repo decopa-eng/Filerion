@@ -27,6 +27,14 @@ class PreviewFindTest {
         for (bad in listOf("","x".repeat(EntryView.MAX_QUERY_CHARS+1),
             "\uD800","\uDC00","\uD800x","x\u0000")) assertNull(PreviewFind.find(preview,bad))
         assertNull(PreviewFind.find(TextPreview(preview.text+"x",true),"x"))
+        val section = TextPreview("x".repeat(32768),true)
+        val sectionResult = requireNotNull(PreviewFind.findSection(section,"x"))
+        assertEquals(32768,sectionResult.count)
+        assertEquals(128,sectionResult.highlights.size)
+        assertTrue(sectionResult.partial)
+        assertNull(PreviewFind.find(section,"x"))
+        assertNull(PreviewFind.findSection(TextPreview(section.text+"x",true),"x"))
+        assertNull(PreviewFind.findSection(section,"\u0000"))
         assertEquals(1,PreviewFind.find(TextPreview(" ".repeat(256),false)," ".repeat(256))?.count)
     }
 }

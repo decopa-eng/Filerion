@@ -2888,7 +2888,7 @@ class MainActivity : Activity() {
             getString(R.string.epub_text_notice) + if (value.text.truncated)
             "\n" + getString(R.string.docx_text_truncated) else ""
         showIndexedTextPreview(R.string.epub_text_title,notice,
-            value.text.text.ifEmpty { getString(R.string.docx_text_empty) },
+            value.text.text.ifEmpty { getString(R.string.docx_text_empty) },value.text,
             value.index,value.count,entry,snapshot,tab) { index ->
             preview(entry,snapshot,mode=PreviewMode.EPUB_TEXT,epubChapter=index,epubApproved=observed.evidence)
         }
@@ -2903,15 +2903,16 @@ class MainActivity : Activity() {
             "\n" + getString(R.string.docx_text_truncated) else ""
         val body = if (!value.available) getString(R.string.office_text_part_unavailable)
             else value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
-        showIndexedTextPreview(R.string.office_text_title,notice,body,value.index,value.count,
-            entry,snapshot,tab) { index ->
+        showIndexedTextPreview(R.string.office_text_title,notice,body,value.text.takeIf { value.available },
+            value.index,value.count,entry,snapshot,tab) { index ->
             preview(entry,snapshot,mode=PreviewMode.OFFICE_TEXT,officePart=index,officeApproved=observed.evidence)
         }
     }
 
     /** Both readers use declared document order, not archive path order.
      * Selecting an ordinal is local; only an explicit Go action starts a read. */
-    private fun showIndexedTextPreview(title: Int,notice: String,body: String,index: Int,count: Int,
+    private fun showIndexedTextPreview(title: Int,notice: String,body: String,section: TextPreview?,
+                                       index: Int,count: Int,
                                        entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
                                        tab: ExplorerTab<Uri>,openPart: (Int) -> Unit) {
         if (count !in 1..128 || index !in 0 until count || !allowScopedEntry(tab,snapshot,entry)) return
@@ -2933,6 +2934,30 @@ class MainActivity : Activity() {
             isSaveEnabled = false
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
+        val input = EditText(this).apply {
+            hint = getString(R.string.preview_find_input)
+            contentDescription = hint
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val find = Button(this).apply { setText(R.string.preview_find); isSaveEnabled = false }
+        val findStatus = TextView(this).apply {
+            isSaveEnabled = false
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        val shown = TextView(this).apply {
+            autoLinkMask = 0
+            linksClickable = false
+            text = body
+            isSaveEnabled = false
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
@@ -2945,12 +2970,13 @@ class MainActivity : Activity() {
                 addView(go)
                 addView(status)
             }
-            addView(TextView(this@MainActivity).apply {
-                autoLinkMask = 0
-                linksClickable = false
-                text = body
-                isSaveEnabled = false
-            })
+            if (section != null && section.text.isNotEmpty()) {
+                addView(TextView(this@MainActivity).apply { setText(R.string.preview_find_notice) })
+                addView(input)
+                addView(find)
+                addView(findStatus)
+            }
+            addView(shown)
         }
         val dialog = AlertDialog.Builder(this).setTitle(title)
             .setView(ScrollView(this).apply { addView(content) })
@@ -2958,7 +2984,45 @@ class MainActivity : Activity() {
             .setNegativeButton(R.string.pdf_previous,null)
             .setNeutralButton(R.string.pdf_next,null).create()
         propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        input.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?,start: Int,count: Int,after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?,start: Int,before: Int,count: Int) {
+                findStatus.text = ""
+                shown.text = body
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        find.setOnClickListener {
+            if (section == null || propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedEntry(tab,snapshot,entry)) return@setOnClickListener
+            val found = PreviewFind.findSection(section,input.text.toString())
+            if (found == null) {
+                findStatus.setText(R.string.preview_find_invalid)
+                shown.text = body
+                return@setOnClickListener
+            }
+            findStatus.text = getString(if (found.partial) R.string.preview_find_partial
+                else R.string.preview_find_count,found.count,found.highlights.size)
+            if (found.highlights.isEmpty()) shown.text = body
+            else {
+                val marked = android.text.SpannableString(section.text)
+                for (hit in found.highlights) {
+                    marked.setSpan(android.text.style.BackgroundColorSpan(accent),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    marked.setSpan(android.text.style.ForegroundColorSpan(backgroundColor),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    marked.setSpan(android.text.style.StyleSpan(Typeface.BOLD),hit.start,hit.end,
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                shown.text = marked
+            }
+        }
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            findStatus.text = ""
+            shown.text = ""
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
         dialog.show()
         fun navigate(target: Int) {
             if (target !in 0 until count || propertiesDialog !== dialog || !dialog.isShowing ||

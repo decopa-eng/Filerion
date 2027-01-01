@@ -6,8 +6,16 @@ internal object PreviewFind {
     data class Hit(val start: Int, val end: Int)
     data class Result(val count: Int, val highlights: List<Hit>, val partial: Boolean)
 
-    fun find(preview: TextPreview, query: String): Result? {
-        if (preview.text.length > PlainTextPreview.MAX_CHARS ||
+    fun find(preview: TextPreview, query: String): Result? =
+        findBounded(preview,query,PlainTextPreview.MAX_CHARS)
+
+    // EPUB and Office readers already cap each extracted section at 32,768
+    // UTF-16 units. Keep the smaller plain-text limit unchanged.
+    fun findSection(preview: TextPreview,query: String): Result? =
+        findBounded(preview,query,32768)
+
+    private fun findBounded(preview: TextPreview,query: String,maxChars: Int): Result? {
+        if (preview.text.length > maxChars ||
             query.isEmpty() || query.length > EntryView.MAX_QUERY_CHARS) return null
         var i = 0
         while (i < query.length) {

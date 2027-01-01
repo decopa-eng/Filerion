@@ -79,6 +79,8 @@ class EpubTextPreviewTest {
         val result = workspace.readEpubText({ ByteArrayInputStream(bytes) },null,0,null,{ false }).value.text
         assertEquals(EpubTextPreview.MAX_CHARS,result.text.length)
         assertTrue(result.truncated)
+        assertEquals(EpubTextPreview.MAX_CHARS,PreviewFind.findSection(result,"x")?.count)
+        assertTrue(requireNotNull(PreviewFind.findSection(result,"x")).partial)
         reject { workspace.readEpubText({ ByteArrayInputStream(book(chapter="<p>$large")) },null,0,null,{ false }) }
         reject { workspace.readEpubText({ ByteArrayInputStream(bytes) },null,0,null,{ true }) }
     }
