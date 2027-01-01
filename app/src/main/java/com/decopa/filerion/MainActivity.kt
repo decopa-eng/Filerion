@@ -89,6 +89,7 @@ import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.LocalSharePolicy
 import com.decopa.filerion.core.GzipExtraction
+import com.decopa.filerion.core.DestinationNamePolicy
 import com.decopa.filerion.core.TarArchive
 import com.decopa.filerion.core.TarMember
 import com.decopa.filerion.storage.AppTarArchive
