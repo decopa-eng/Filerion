@@ -83,6 +83,42 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
             ArchivePreviewObservation(members,evidence)
         }
 
+    fun readEpubText(openSource: () -> InputStream, expectedBytes: Long?, chapter: Int,
+                     approved: StagedCopyEvidence?, cancelled: () -> Boolean):
+                     ArchivePreviewObservation<EpubTextPreview.Chapter> =
+        withArchive(openSource,expectedBytes,cancelled) { path,members,evidence ->
+            if (approved != null && approved != evidence) throw IOException("EPUB observation changed")
+            ZipFile(path.toFile(),Charsets.UTF_8).use { zip ->
+                val result = EpubTextPreview.read(members,chapter,cancelled) { name,limit ->
+                    val member = members.singleOrNull { it.name == name }
+                        ?: throw IOException("Missing EPUB member")
+                    if (!ZipExtractionPolicy.eligible(member) || member.bytes !in 1L..limit.toLong())
+                        throw IOException("EPUB member outside bound")
+                    val entry = zip.getEntry(name) ?: throw IOException("Missing EPUB entry")
+                    if (ZipMember(entry.name,entry.isDirectory,entry.size,entry.compressedSize,
+                            entry.crc,entry.method) != member) throw IOException("EPUB member changed")
+                    val bytes = ByteArray(member.bytes.toInt())
+                    try {
+                        val crc = CRC32()
+                        CheckedInputStream(zip.getInputStream(entry),crc).use { input ->
+                            var count = 0
+                            while (count < bytes.size) {
+                                check(cancelled)
+                                val n = input.read(bytes,count,bytes.size-count)
+                                if (n <= 0 || n > bytes.size-count) throw IOException("Invalid EPUB member length")
+                                count += n
+                            }
+                            check(cancelled)
+                            if (input.read() != -1 || crc.value != member.crc32)
+                                throw IOException("EPUB member integrity mismatch")
+                        }
+                        bytes
+                    } catch (t: Throwable) { bytes.fill(0); throw t }
+                }
+                ArchivePreviewObservation(result,evidence)
+            }
+        }
+
     /** Read only the conventional main document part, from one verified private archive. */
     fun readDocxText(openSource: () -> InputStream, expectedBytes: Long?,
                      cancelled: () -> Boolean): TextPreview =

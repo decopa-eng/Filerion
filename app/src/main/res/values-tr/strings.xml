@@ -624,4 +624,8 @@
     <string name="docx_text_notice">Yalnızca ana belge metni çıkarılır. Düzen, tablolar, görseller, üstbilgiler, alanlar, bağlantılar ve düzenleme desteklenmez. En fazla 1 MiB belge XML verisi ve 32.768 görüntülenen karakter. Özgün dosya değişmez.</string>
     <string name="docx_text_truncated">Metin görüntüleme sınırına ulaşıldı; kalan metin gösterilmiyor.</string>
     <string name="docx_text_empty">Desteklenen gövde metni yok.</string>
+    <string name="epub_text_title">EPUB metnini oku</string>
+    <string name="epub_text_unavailable">EPUB metni kullanılamıyor, değişmiş, desteklenmiyor veya çok büyük. Yenileyip tekrar deneyin.</string>
+    <string name="epub_chapter">Bölüm %1$d / %2$d</string>
+    <string name="epub_text_notice">Kitap okuma sırasına göre çıkarılan metin. Görseller, biçimlendirme, betikler, bağlantılar, şifreli kitaplar ve bazı EPUB yapıları desteklenmez. En fazla 128 bölüm, parça başına 1 MiB XML ve bölüm başına 32.768 görüntülenen karakter. Özgün dosya değişmez.</string>
 </resources>

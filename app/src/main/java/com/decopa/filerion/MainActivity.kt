@@ -129,6 +129,7 @@ import com.decopa.filerion.storage.AppZipCreation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DocxTextPreview
+import com.decopa.filerion.core.EpubTextPreview
 import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.GitLooseObject
 import com.decopa.filerion.core.GitPackedRefsPreview
@@ -610,6 +611,7 @@ class MainActivity : Activity() {
             ImagePreviewPolicy.eligible(entry,snapshot) -> PreviewMode.IMAGE
             PdfPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.PDF
             DocxTextPreview.eligible(entry,snapshot) -> PreviewMode.DOCX_TEXT
+            EpubTextPreview.eligible(entry,snapshot) -> PreviewMode.EPUB_TEXT
             ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
             else -> null
         }
@@ -618,6 +620,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> builder.setNeutralButton(R.string.preview_image,null)
             PreviewMode.PDF -> builder.setNeutralButton(R.string.preview_pdf,null)
             PreviewMode.DOCX_TEXT -> builder.setNeutralButton(R.string.docx_text_title,null)
+            PreviewMode.EPUB_TEXT -> builder.setNeutralButton(R.string.epub_text_title,null)
             PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
             else -> Unit
         }
@@ -2122,7 +2125,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2157,6 +2160,7 @@ class MainActivity : Activity() {
         data class Image(val value: ImageObservation) : PreviewContent
         data class Pdf(val value: PdfObservation) : PreviewContent
         data class DocxText(val value: TextPreview) : PreviewContent
+        data class EpubText(val value: ArchivePreviewObservation<EpubTextPreview.Chapter>) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
@@ -2165,7 +2169,8 @@ class MainActivity : Activity() {
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
                         mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null,
                         setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null,
-                        pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null) {
+                        pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null,
+                        epubChapter: Int = 0, epubApproved: StagedCopyEvidence? = null) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
@@ -2204,6 +2209,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
             PreviewMode.PDF -> PdfPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.DOCX_TEXT -> DocxTextPreview.eligible(entry,snapshot)
+            PreviewMode.EPUB_TEXT -> EpubTextPreview.eligible(entry,snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
@@ -2244,6 +2250,7 @@ class MainActivity : Activity() {
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
             PreviewMode.PDF -> R.string.pdf_preview_unavailable
             PreviewMode.DOCX_TEXT -> R.string.docx_text_unavailable
+            PreviewMode.EPUB_TEXT -> R.string.epub_text_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
             PreviewMode.DRAFT -> R.string.draft_unavailable
@@ -2330,6 +2337,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.EPUB_TEXT -> PreviewContent.EpubText(AppZipPreview.readEpubText(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation,epubChapter,epubApproved))
                         PreviewMode.DOCX_TEXT -> PreviewContent.DocxText(AppZipPreview.readDocxText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.PDF -> PreviewContent.Pdf(AppPdfPreview.read(applicationContext,
@@ -2398,7 +2407,7 @@ class MainActivity : Activity() {
                         PreviewMode.TEXT, PreviewMode.LITERAL_SOURCE, PreviewMode.JSON,
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
                         PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE, PreviewMode.PDF,
-                        PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE, PreviewMode.DOCX_TEXT,
+                        PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE, PreviewMode.DOCX_TEXT, PreviewMode.EPUB_TEXT,
                         PreviewMode.SQLITE, PreviewMode.GIT_HEAD, PreviewMode.WAVE_HEADER, PreviewMode.FLAC_HEADER -> true
                         else -> false
                     }
@@ -2431,6 +2440,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.DocxText -> showDocxText(preview.value)
+                        is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -2457,6 +2467,51 @@ class MainActivity : Activity() {
             message = R.string.access_denied
             clearDeniedListing()
             render()
+        }
+    }
+
+    private fun showEpubText(observed: ArchivePreviewObservation<EpubTextPreview.Chapter>,
+                             entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        propertiesDialog?.dismiss()
+        val value = observed.value
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.epub_chapter,value.index+1,value.count) + "\n" +
+                    getString(R.string.epub_text_notice) + if (value.text.truncated)
+                    "\n" + getString(R.string.docx_text_truncated) else ""
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                text = value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
+                isSaveEnabled = false
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.epub_text_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null)
+            .setNegativeButton(R.string.pdf_previous,null)
+            .setNeutralButton(R.string.pdf_next,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        fun navigate(index: Int) {
+            if (index !in 0 until value.count) return
+            consumeScopedDialog(dialog,tab,snapshot) {
+                preview(entry,snapshot,mode=PreviewMode.EPUB_TEXT,epubChapter=index,epubApproved=observed.evidence)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
+            isEnabled = value.index > 0
+            setOnClickListener { navigate(value.index-1) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
+            isEnabled = value.index+1 < value.count
+            setOnClickListener { navigate(value.index+1) }
         }
     }
 

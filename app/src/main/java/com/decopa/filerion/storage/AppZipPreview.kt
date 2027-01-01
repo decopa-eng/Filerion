@@ -9,6 +9,7 @@ import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DocxTextPreview
+import com.decopa.filerion.core.EpubTextPreview
 import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ZipMember
@@ -27,6 +28,15 @@ internal object AppZipPreview {
     @Synchronized private fun workspace(context: Context): ZipPreviewWorkspace =
         instance ?: ZipPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("zip-preview-v1"))
             .also { instance = it }
+
+    fun readEpubText(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
+                     snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
+                     chapter: Int, approved: StagedCopyEvidence?): ArchivePreviewObservation<EpubTextPreview.Chapter> {
+        if (!EpubTextPreview.eligible(entry,snapshot)) throw IOException("EPUB text not eligible")
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
+            workspace(context).readEpubText(source,size,chapter,approved,stopped)
+        }
+    }
 
     fun readDocxText(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {

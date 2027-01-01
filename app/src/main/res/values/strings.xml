@@ -624,4 +624,8 @@
     <string name="docx_text_notice">Extracted main document text only. Layout, tables, images, headers, fields, links and editing are not supported. Up to 1 MiB of document XML and 32,768 displayed characters. The original is unchanged.</string>
     <string name="docx_text_truncated">Text display limit reached; remaining text is not shown.</string>
     <string name="docx_text_empty">No supported body text.</string>
+    <string name="epub_text_title">Read EPUB text</string>
+    <string name="epub_text_unavailable">EPUB text unavailable, changed, unsupported or too large. Refresh and try again.</string>
+    <string name="epub_chapter">Section %1$d of %2$d</string>
+    <string name="epub_text_notice">Extracted text in book reading order. Images, formatting, scripts, links, encrypted books and some EPUB structures are unsupported. Up to 128 sections, 1 MiB XML per part and 32,768 displayed characters per section. The original is unchanged.</string>
 </resources>
