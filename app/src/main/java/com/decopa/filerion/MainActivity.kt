@@ -2851,73 +2851,86 @@ class MainActivity : Activity() {
 
     private fun showEpubText(observed: ArchivePreviewObservation<EpubTextPreview.Chapter>,
                              entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
-        if (!allowScopedSnapshot(tab,snapshot)) return
-        propertiesDialog?.dismiss()
         val value = observed.value
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16),dp(12),dp(16),dp(12))
-            addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.epub_chapter,value.index+1,value.count) + "\n" +
-                    getString(R.string.epub_text_notice) + if (value.text.truncated)
-                    "\n" + getString(R.string.docx_text_truncated) else ""
-                isSaveEnabled = false
-            })
-            addView(TextView(this@MainActivity).apply {
-                autoLinkMask = 0
-                linksClickable = false
-                text = value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
-                isSaveEnabled = false
-            })
-        }
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.epub_text_title)
-            .setView(ScrollView(this).apply { addView(content) })
-            .setPositiveButton(android.R.string.ok,null)
-            .setNegativeButton(R.string.pdf_previous,null)
-            .setNeutralButton(R.string.pdf_next,null).create()
-        propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
-        dialog.show()
-        fun navigate(index: Int) {
-            if (index !in 0 until value.count) return
-            consumeScopedDialog(dialog,tab,snapshot) {
-                preview(entry,snapshot,mode=PreviewMode.EPUB_TEXT,epubChapter=index,epubApproved=observed.evidence)
-            }
-        }
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-            isEnabled = value.index > 0
-            setOnClickListener { navigate(value.index-1) }
-        }
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
-            isEnabled = value.index+1 < value.count
-            setOnClickListener { navigate(value.index+1) }
+        val notice = getString(R.string.epub_chapter,value.index+1,value.count) + "\n" +
+            getString(R.string.epub_text_notice) + if (value.text.truncated)
+            "\n" + getString(R.string.docx_text_truncated) else ""
+        showIndexedTextPreview(R.string.epub_text_title,notice,
+            value.text.text.ifEmpty { getString(R.string.docx_text_empty) },
+            value.index,value.count,entry,snapshot,tab) { index ->
+            preview(entry,snapshot,mode=PreviewMode.EPUB_TEXT,epubChapter=index,epubApproved=observed.evidence)
         }
     }
 
     private fun showOfficeText(observed: ArchivePreviewObservation<OfficePartTextPreview.Part>,
                                entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
-        if (!allowScopedSnapshot(tab,snapshot)) return
-        propertiesDialog?.dismiss()
         val value = observed.value
+        val notice = getString(R.string.office_text_part,value.index+1,value.count,value.label) +
+            (if (value.hidden) "\n"+getString(R.string.office_text_hidden) else "") + "\n" +
+            getString(R.string.office_text_notice) + if (value.text.truncated)
+            "\n" + getString(R.string.docx_text_truncated) else ""
+        val body = if (!value.available) getString(R.string.office_text_part_unavailable)
+            else value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
+        showIndexedTextPreview(R.string.office_text_title,notice,body,value.index,value.count,
+            entry,snapshot,tab) { index ->
+            preview(entry,snapshot,mode=PreviewMode.OFFICE_TEXT,officePart=index,officeApproved=observed.evidence)
+        }
+    }
+
+    /** Both readers use declared document order, not archive path order.
+     * Selecting an ordinal is local; only an explicit Go action starts a read. */
+    private fun showIndexedTextPreview(title: Int,notice: String,body: String,index: Int,count: Int,
+                                       entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                       tab: ExplorerTab<Uri>,openPart: (Int) -> Unit) {
+        if (count !in 1..128 || index !in 0 until count || !allowScopedSnapshot(tab,snapshot)) return
+        fun documentGranted(): Boolean {
+            if (previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return true
+            propertiesDialog?.dismiss()
+            propertiesDialog = null
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return false
+        }
+        if (!documentGranted()) return
+        propertiesDialog?.dismiss()
+        val chooser = Spinner(this,Spinner.MODE_DROPDOWN).apply {
+            isSaveEnabled = false
+            contentDescription = getString(R.string.document_part_select)
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,
+                (1..count).map { getString(R.string.document_part_number,it) }).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            setSelection(index)
+        }
+        val go = Button(this).apply {
+            setText(R.string.document_part_go)
+            isSaveEnabled = false
+        }
+        val status = TextView(this).apply {
+            isSaveEnabled = false
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.office_text_part,value.index+1,value.count,value.label) +
-                    (if (value.hidden) "\n"+getString(R.string.office_text_hidden) else "") + "\n" +
-                    getString(R.string.office_text_notice) + if (value.text.truncated)
-                    "\n" + getString(R.string.docx_text_truncated) else ""
+                text = notice
                 isSaveEnabled = false
             })
+            if (count > 1) {
+                addView(chooser)
+                addView(go)
+                addView(status)
+            }
             addView(TextView(this@MainActivity).apply {
                 autoLinkMask = 0
                 linksClickable = false
-                text = if (!value.available) getString(R.string.office_text_part_unavailable)
-                    else value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
+                text = body
                 isSaveEnabled = false
             })
         }
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.office_text_title)
+        val dialog = AlertDialog.Builder(this).setTitle(title)
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok,null)
             .setNegativeButton(R.string.pdf_previous,null)
@@ -2925,19 +2938,32 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
-        fun navigate(index: Int) {
-            if (index !in 0 until value.count) return
-            consumeScopedDialog(dialog,tab,snapshot) {
-                preview(entry,snapshot,mode=PreviewMode.OFFICE_TEXT,officePart=index,officeApproved=observed.evidence)
+        fun navigate(target: Int) {
+            if (target !in 0 until count || propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedSnapshot(tab,snapshot) || !documentGranted()) return
+            if (target == index) {
+                status.setText(R.string.document_part_current)
+                return
+            }
+            dialog.dismiss()
+            openPart(target)
+        }
+        chooser.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?,view: View?,position: Int,id: Long) {
+                status.text = ""
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                status.text = ""
             }
         }
+        go.setOnClickListener { navigate(chooser.selectedItemPosition) }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-            isEnabled = value.index > 0
-            setOnClickListener { navigate(value.index-1) }
+            isEnabled = index > 0
+            setOnClickListener { navigate(index-1) }
         }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
-            isEnabled = value.index+1 < value.count
-            setOnClickListener { navigate(value.index+1) }
+            isEnabled = index+1 < count
+            setOnClickListener { navigate(index+1) }
         }
     }
 

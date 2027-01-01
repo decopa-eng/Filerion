@@ -116,6 +116,13 @@ class OfficePartTextPreviewTest {
         val second = workspace.readOfficeText({ ByteArrayInputStream(bytes) },bytes.size.toLong(),
             OfficePackagePreview.Kind.PPTX,1,first.evidence,{ false })
         assertEquals("first",second.value.text.text)
+        assertEquals(1,second.value.index)
+        assertEquals(first.evidence,second.evidence)
+        val previous = workspace.readOfficeText({ ByteArrayInputStream(bytes) },bytes.size.toLong(),
+            OfficePackagePreview.Kind.PPTX,0,second.evidence,{ false })
+        assertEquals(first,previous)
+        reject { workspace.readOfficeText({ ByteArrayInputStream(bytes) },bytes.size.toLong(),
+            OfficePackagePreview.Kind.PPTX,2,first.evidence,{ false }) }
         val changed = archive("changed")
         reject { workspace.readOfficeText({ ByteArrayInputStream(changed) },changed.size.toLong(),
             OfficePackagePreview.Kind.PPTX,1,first.evidence,{ false }) }

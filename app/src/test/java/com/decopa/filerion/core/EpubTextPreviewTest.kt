@@ -52,7 +52,11 @@ class EpubTextPreviewTest {
             workspace.readEpubText({ ByteArrayInputStream(source) },source.size.toLong(),index,approved,{ false })
         val first = read(0)
         assertEquals(EpubTextPreview.Chapter(0,2,TextPreview("İkinci",false)),first.value)
-        assertEquals("Birinci",read(1,first.evidence).value.text.text)
+        val second = read(1,first.evidence)
+        assertEquals(EpubTextPreview.Chapter(1,2,TextPreview("Birinci",false)),second.value)
+        assertEquals(first.evidence,second.evidence)
+        assertEquals(first,read(0,second.evidence))
+        reject { read(-1,first.evidence) }
         reject { read(1,first.evidence,book(chapter="<p>Changed</p>")) }
         reject { read(2) }
         assertFalse(Files.exists(root.resolve("preview.zip")))
