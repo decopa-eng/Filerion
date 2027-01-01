@@ -123,6 +123,7 @@ import com.decopa.filerion.core.FlacStreamInfoPreview
 import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ZipMemberView
+import com.decopa.filerion.core.ZipExtractionPolicy
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
@@ -2318,7 +2319,7 @@ class MainActivity : Activity() {
                         is PreviewContent.GitPackedRefs -> showGitPackedRefs(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.External -> launchExternal(preview.intent)
-                        is PreviewContent.Zip -> showZipPreview(preview.value,snapshot,tabId)
+                        is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
                         null -> Unit
                     }
@@ -3735,7 +3736,7 @@ class MainActivity : Activity() {
     }
 
     private fun showZipPreview(observed: ArchivePreviewObservation<List<ZipMember>>,
-                               snapshot: DirectoryResult.Entries, tabId: Long) {
+                               entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
         val tab = tabs.active?.takeIf { it.id == tabId } ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val members = observed.value
@@ -3773,9 +3774,11 @@ class MainActivity : Activity() {
         }
         val applyFilter = Button(this).apply { setText(R.string.zip_filter_apply) }
         val rowAdapter = ArrayAdapter(this,android.R.layout.simple_list_item_1,rows.toMutableList())
+        var shownIndices = rows.indices.toList()
+        lateinit var memberDialog: AlertDialog
         if (rows.isEmpty()) builder.setMessage(notice + "\n\n" + getString(R.string.zip_empty))
         else {
-            // Bounded virtual list; no selectable member actions or extraction.
+            // Selection is tied to the exact filtered member index.
             val content = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(8), dp(12), dp(8))
@@ -3786,14 +3789,26 @@ class MainActivity : Activity() {
                 addView(status)
                 addView(ListView(this@MainActivity).apply {
                     adapter = rowAdapter
-                    isClickable = false
-                    isLongClickable = false
                     isSaveEnabled = false
+                    setOnItemClickListener { _,_,position,_ ->
+                        val member = shownIndices.getOrNull(position)?.let { members.getOrNull(it) }
+                            ?: return@setOnItemClickListener
+                        if (propertiesDialog !== memberDialog || !memberDialog.isShowing ||
+                            !allowScopedSnapshot(tab,snapshot)) return@setOnItemClickListener
+                        if (!ZipExtractionPolicy.eligible(member)) {
+                            status.setText(R.string.zip_extract_unsupported)
+                            return@setOnItemClickListener
+                        }
+                        consumeScopedDialog(memberDialog,tab,snapshot) {
+                            confirmZipMemberExport(entry,snapshot,tab,observed.evidence,member)
+                        }
+                    }
                 }, LinearLayout.LayoutParams(-1, dp(220)))
             }
             builder.setView(ScrollView(this).apply { addView(content) })
         }
         val dialog = builder.create()
+        memberDialog = dialog
         propertiesDialog = dialog
         input.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
@@ -3808,6 +3823,7 @@ class MainActivity : Activity() {
             val selected = ZipMemberView.matchingIndices(labels,input.text.toString())
             rowAdapter.setNotifyOnChange(false)
             rowAdapter.clear()
+            shownIndices = selected.orEmpty()
             if (selected == null) status.setText(R.string.zip_filter_invalid)
             else {
                 rowAdapter.addAll(selected.map { rows[it] })
@@ -3821,6 +3837,79 @@ class MainActivity : Activity() {
         }
         dialog.show()
         bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
+    }
+
+    private fun confirmZipMemberExport(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                                       tab: ExplorerTab<Uri>, evidence: StagedCopyEvidence, member: ZipMember) {
+        if (!allowScopedSnapshot(tab,snapshot) || !ZipPreviewPolicy.eligible(entry,snapshot) ||
+            !ZipExtractionPolicy.eligible(member)) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_extract_title)
+            .setMessage(getString(R.string.zip_extract_confirm,member.name,
+                android.text.format.Formatter.formatFileSize(this,member.bytes)))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.zip_extract_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                prepareZipMemberExport(entry,snapshot,tab,evidence,member)
+            }
+        }
+    }
+
+    private fun prepareZipMemberExport(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
+                                       tab: ExplorerTab<Uri>, evidence: StagedCopyEvidence, member: ZipMember) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val selected = tab.root
+        val authority = selected.authority ?: return
+        val selectedTrail = tab.trail
+        val mime = "application/octet-stream"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = AppZipPreview.stageMember(applicationContext,selected,
+                        selectedTrail.currentId,entry,snapshot,cancellation,evidence,member,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext,stager)
+                        .createIntent(ZipExtractionPolicy.name(member),mime)
+                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun showImagePreview(observation: ImageObservation, jpeg: Boolean) {

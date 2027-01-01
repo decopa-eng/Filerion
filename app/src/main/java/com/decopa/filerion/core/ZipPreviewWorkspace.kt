@@ -6,6 +6,9 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardOpenOption
+import java.util.zip.CheckedInputStream
+import java.util.zip.CRC32
+import java.util.zip.ZipFile
 
 /** Complete original archive bytes, already verified against the private
  * stage. Does not attest member payloads, authenticity or a stable provider. */
@@ -50,7 +53,8 @@ internal object ZipPreviewPolicy {
 /** Dedicated disposable single-owner workspace, not a copy/recovery workspace.
  * Only the reserved slot is owned by this service. Its contents never represent
  * a committed user operation. An orphan from process death is disposable.
- * No arbitrary caller path, external file effect, extraction or journal.
+ * No arbitrary caller path, external file effect or journal. Selected member
+ * extraction streams only to the trusted scoped staging transaction.
  */
 internal class ZipPreviewWorkspace(private val directory: Path) {
     private val slot = directory.resolve("preview.zip")
@@ -73,9 +77,43 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
              cancelled: () -> Boolean = { false }): List<ZipMember> =
         readObservation(openSource,expectedBytes,cancelled).value
 
-    @Synchronized
     fun readObservation(openSource: () -> InputStream, expectedBytes: Long?,
-                        cancelled: () -> Boolean = { false }): ArchivePreviewObservation<List<ZipMember>> {
+                        cancelled: () -> Boolean = { false }): ArchivePreviewObservation<List<ZipMember>> =
+        withArchive(openSource,expectedBytes,cancelled) { _,members,evidence ->
+            ArchivePreviewObservation(members,evidence)
+        }
+
+    /** Copy only one explicitly selected member from the exact reviewed archive.
+     * The caller's scoped staging transaction must not commit until this returns. */
+    fun extract(openSource: () -> InputStream, expectedBytes: Long?,
+                approved: StagedCopyEvidence, member: ZipMember, cancelled: () -> Boolean,
+                consume: (() -> InputStream, () -> Boolean) -> Unit) {
+        if (!ZipExtractionPolicy.eligible(member)) throw IOException("Unsupported ZIP member")
+        withArchive(openSource,expectedBytes,cancelled) { path,members,evidence ->
+            if (evidence != approved || members.singleOrNull { it.name == member.name } != member)
+                throw IOException("ZIP observation changed")
+            ZipFile(path.toFile(),Charsets.UTF_8).use { zip ->
+                val entry = zip.getEntry(member.name) ?: throw IOException("Missing ZIP member")
+                if (ZipMember(entry.name,entry.isDirectory,entry.size,entry.compressedSize,
+                        entry.crc,entry.method) != member) throw IOException("ZIP member changed")
+                val crc = CRC32()
+                var opened = false
+                consume({
+                    check(cancelled)
+                    if (opened) throw IOException("Member stream already opened")
+                    opened = true
+                    CheckedInputStream(zip.getInputStream(entry),crc)
+                },cancelled)
+                if (!opened || crc.value != member.crc32) throw IOException("ZIP member CRC mismatch")
+                check(cancelled)
+            }
+        }
+    }
+
+    @Synchronized
+    private fun <T> withArchive(openSource: () -> InputStream, expectedBytes: Long?,
+                         cancelled: () -> Boolean,
+                         action: (Path,List<ZipMember>,StagedCopyEvidence) -> T): T {
         if (busy) throw IOException("ZIP preview already active")
         if (expectedBytes != null && expectedBytes !in 22L..ZipMetadataIndex.MAX_ARCHIVE)
             throw IOException("ZIP preview size bound")
@@ -99,9 +137,10 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
                 }, { Files.newInputStream(slot, LinkOption.NOFOLLOW_LINKS) },
                     ZipMetadataIndex.MAX_ARCHIVE, expectedBytes, cancelled)
                 val members = ZipMetadataIndex.readPrivate(slot, cancelled)
+                val result = action(slot,members,evidence)
                 StagedCopy.revalidate({ Files.newInputStream(slot, LinkOption.NOFOLLOW_LINKS) }, evidence, cancelled)
                 check(cancelled)
-                return ArchivePreviewObservation(members,evidence)
+                return result
             } catch (t: Throwable) {
                 failure = t
                 throw t

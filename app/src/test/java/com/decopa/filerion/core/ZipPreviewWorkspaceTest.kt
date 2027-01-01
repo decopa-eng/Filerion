@@ -144,6 +144,53 @@ class ZipPreviewWorkspaceTest {
         assertTrue(empty(root))
     }
 
+    @Test fun selectedMemberStagesVerifiedBytesAndRejectsChangedArchiveOrSelection() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val bytes = archive()
+        val observed = workspace.readObservation({ ByteArrayInputStream(bytes) },null)
+        val member = observed.value.single()
+        fun stage(approved: StagedCopyEvidence, selected: ZipMember): PrivateStageReceipt =
+            stager.stageScoped(java.util.UUID.randomUUID(),ZipExtractionPolicy.MAX_MEMBER_BYTES,
+                selected.bytes,{ false }) { consume ->
+                workspace.extract({ ByteArrayInputStream(bytes) },null,approved,selected,{ false },consume)
+            }
+        val receipt = stage(observed.evidence,member)
+        assertEquals(3L,receipt.evidence.bytes)
+        assertEquals("039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81",
+            receipt.evidence.sha256)
+        assertTrue(empty(root))
+        reject { stage(observed.evidence.copy(sha256="0".repeat(64)),member) }
+        reject { stage(observed.evidence,member.copy(name="different.txt")) }
+        reject { stage(observed.evidence,member.copy(bytes=ZipExtractionPolicy.MAX_MEMBER_BYTES+1)) }
+        assertTrue(empty(root))
+    }
+
+    @Test fun memberCrcMismatchAndCancellationNeverCompleteExtraction() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        val bytes = archive()
+        val observed = workspace.readObservation({ ByteArrayInputStream(bytes) },null)
+        val member = observed.value.single()
+        reject {
+            workspace.extract({ ByteArrayInputStream(bytes) },null,observed.evidence,member,{ false }) { open,_ ->
+                open().use { it.read() }
+            }
+        }
+        assertTrue(empty(root))
+        var stopped = false
+        reject {
+            workspace.extract({ ByteArrayInputStream(bytes) },null,observed.evidence,member,{ stopped }) { open,_ ->
+                open().use { it.readBytes() }
+                stopped = true
+            }
+        }
+        assertTrue(empty(root))
+        assertEquals("file.txt",ZipExtractionPolicy.name(member.copy(name="folder/file.txt")))
+        assertFalse(ZipExtractionPolicy.eligible(member.copy(name="folder/",directory=true)))
+    }
+
     @Test fun policyRequiresExactObservedZipAndBoundedSize() {
         val entry = DirectoryEntry("id","file.zip","application/zip",22,null)
         val listing = DirectoryResult.Entries(listOf(entry),true)

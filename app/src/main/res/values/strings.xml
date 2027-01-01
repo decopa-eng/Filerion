@@ -201,7 +201,7 @@
     <string name="export_peer_hint">The picker may start in the other pane. Confirm the destination yourself; this is not automatic permission to write there.</string>
     <string name="preview_zip">ZIP contents</string>
     <string name="zip_preview_unavailable">ZIP preview unavailable. The archive may exceed limits, be unsupported or malformed, or private storage may be unavailable.</string>
-    <string name="zip_preview_notice">%1$d entries · declared metadata only. No content integrity check or extraction. Long names are shortened for display.</string>
+    <string name="zip_preview_notice">%1$d entries · declared metadata only. Tap a supported file to verify and extract it to a new document. Long names are shortened for display.</string>
     <string name="zip_empty">Empty archive</string>
     <string name="zip_folder_row">Folder · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s declared / %3$s compressed</string>
@@ -607,4 +607,7 @@
     <string name="tree_search_summary">%1$d matches · %2$d folders queried · %3$d rows examined</string>
     <string name="tree_search_observed">Traversal finished within the observed scope. Tap a result to open its containing folder and refresh the listing.</string>
     <string name="tree_search_partial">Partial search: a limit or incomplete provider listing was reached. More matches may exist. Tap a result to open its containing folder.</string>
+    <string name="zip_extract_title">Extract selected file</string>
+    <string name="zip_extract_unsupported">Only supported files up to 32 MiB can be extracted. Folders and larger files are not supported.</string>
+    <string name="zip_extract_confirm">Extract this exact archive member to a new file?\n\n%1$s\n%2$s\n\nThe archive digest, expanded size and CRC will be checked before the destination picker. Only the final filename is used, not the archive path. The original archive stays unchanged. A private recovery copy may remain.</string>
 </resources>

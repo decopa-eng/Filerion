@@ -13,6 +13,11 @@ import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.core.ZipPreviewPolicy
 import com.decopa.filerion.core.ZipPreviewWorkspace
 import java.io.IOException
+import java.util.UUID
+import com.decopa.filerion.core.PrivateCopyStager
+import com.decopa.filerion.core.PrivateStageReceipt
+import com.decopa.filerion.core.StagedCopyEvidence
+import com.decopa.filerion.core.ZipExtractionPolicy
 
 /** A process-wide owner serializes disposable preview access across Activity instances. */
 internal object AppZipPreview {
@@ -38,6 +43,20 @@ internal object AppZipPreview {
         return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, observedSize ->
             val observed = workspace(context).readObservation(source,observedSize,cancelled)
             ArchivePreviewObservation(ApkLayoutPreview.inspect(observed.value,cancelled),observed.evidence)
+        }
+    }
+
+    fun stageMember(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
+                    snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
+                    approved: StagedCopyEvidence, member: ZipMember,
+                    stager: PrivateCopyStager, id: UUID): PrivateStageReceipt {
+        if (!ZipPreviewPolicy.eligible(entry,snapshot) || !ZipExtractionPolicy.eligible(member))
+            throw IOException("ZIP member not eligible")
+        return stager.stageScoped(id,ZipExtractionPolicy.MAX_MEMBER_BYTES,member.bytes,
+            { cancellation.isCanceled }) { consume ->
+            SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
+                workspace(context).extract(source,size,approved,member,stopped,consume)
+            }
         }
     }
 

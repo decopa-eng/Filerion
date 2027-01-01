@@ -201,7 +201,7 @@
     <string name="export_peer_hint">Dosya seçici diğer panelde açılabilir. Hedefi kendin onayla; bu, oraya otomatik yazma izni değildir.</string>
     <string name="preview_zip">ZIP içeriği</string>
     <string name="zip_preview_unavailable">ZIP önizlemesi açılamadı. Arşiv sınırları aşıyor, desteklenmiyor veya bozuk olabilir ya da özel depolama kullanılamıyor olabilir.</string>
-    <string name="zip_preview_notice">%1$d öğe · yalnızca beyan edilen bilgiler. İçerik bütünlüğü denetlenmez, dosya çıkarılmaz. Uzun adlar görüntüleme için kısaltılır.</string>
+    <string name="zip_preview_notice">%1$d öğe · yalnızca beyan edilen bilgiler. Desteklenen bir dosyaya dokunarak doğrulayın ve yeni belgeye çıkarın. Uzun adlar görüntüleme için kısaltılır.</string>
     <string name="zip_empty">Boş arşiv</string>
     <string name="zip_folder_row">Klasör · %1$s</string>
     <string name="zip_file_row">%1$s · %2$s beyan edilen / %3$s sıkıştırılmış</string>
@@ -607,4 +607,7 @@
     <string name="tree_search_summary">%1$d eşleşme · %2$d sorgulanan klasör · %3$d incelenen satır</string>
     <string name="tree_search_observed">Gözlemlenen kapsamda tarama tamamlandı. Bir sonuca dokunarak bulunduğu klasörü açın ve listeyi yenileyin.</string>
     <string name="tree_search_partial">Kısmi arama: sınıra veya eksik sağlayıcı listesine ulaşıldı. Başka eşleşmeler olabilir. Bir sonuca dokunarak bulunduğu klasörü açın.</string>
+    <string name="zip_extract_title">Seçili dosyayı çıkar</string>
+    <string name="zip_extract_unsupported">Yalnızca 32 MiB boyutuna kadar desteklenen dosyalar çıkarılabilir. Klasörler ve daha büyük dosyalar desteklenmez.</string>
+    <string name="zip_extract_confirm">Bu arşiv üyesi yeni bir dosyaya çıkarılsın mı?\n\n%1$s\n%2$s\n\nHedef seçilmeden önce arşiv özeti, açılan boyut ve CRC denetlenecek. Arşiv yolu değil yalnızca son dosya adı kullanılacak. Özgün arşiv değişmez. Özel kurtarma kopyası kalabilir.</string>
 </resources>
