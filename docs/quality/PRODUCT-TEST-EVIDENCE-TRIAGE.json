@@ -11,9 +11,9 @@
   "product_tests_total": 455,
   "product_tests_passed": 0,
   "classification_counts": {
-    "direct_partial_host": 235,
+    "direct_partial_host": 236,
     "full_scope_feature_gated": 51,
-    "unmatched_direct_evidence": 127,
+    "unmatched_direct_evidence": 126,
     "device_scenario_partial": 6,
     "physical_measurement": 7,
     "owner_decision": 2,
@@ -3716,6 +3716,21 @@
       "host_run": 53198417976,
       "host_evidence": "docs/quality/INDEXED-DOCUMENT-NAVIGATION-BUILD-53198417976.json",
       "method_index": "docs/quality/JUNIT-METHODS-53198417976.json"
+    },
+    {
+      "key": "recent_preview_sticky_grant_denial_20270102",
+      "name": "RecentPreviewsTest",
+      "path": "app/src/test/java/com/decopa/filerion/core/RecentPreviewsTest.kt",
+      "blob_sha": "92312b98e003ce0afbbc0afb128794cb3e79397e",
+      "methods": [
+        "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+      ],
+      "covered": "Synthetic denied history observation permanently pruned until a new successful preview record; checks exact present objects, separate tab/trail isolation, no automatic resurrection on permission recovery, and existing metadata/listing reconciliation.",
+      "gap": "Pure callback-based policy only; no real OS grant revocation, actual UI, source byte inspection, persisted cache cleanup, external clipboard retention, profile/Vault isolation, or later pin-cleanup candidate.",
+      "app_source": "82e35d34958aa05c725d3aa8163ff8b4d692aece",
+      "host_run": 53199598357,
+      "host_evidence": "docs/quality/RECENT-PREVIEW-GRANTS-BUILD-53199598357.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53199598357.json"
     }
   ],
   "rows": [
@@ -14882,7 +14897,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "recent_preview_opt_in_clear_20270101"
+        "recent_preview_opt_in_clear_20270101",
+        "recent_preview_sticky_grant_denial_20270102"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
@@ -14899,6 +14915,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "History-reference policy only; no persisted preview cache cleanup, source byte inspection, clipboard/OS retention, real provider revocation, Android UI/lifecycle or later candidate grant-pruning assertion."
+        },
+        {
+          "group": "recent_preview_sticky_grant_denial_20270102",
+          "methods": [
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Disable history and preview; clear cache during interruption; inspect source bytes and residual state."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure callback-based policy only; no real OS grant revocation, actual UI, source byte inspection, persisted cache cleanup, external clipboard retention, profile/Vault isolation, or later pin-cleanup candidate."
         }
       ]
     },
@@ -15725,11 +15752,26 @@
         "FLR-27"
       ],
       "product_status": "not_run",
-      "classification": "unmatched_direct_evidence",
-      "host_evidence_groups": [],
+      "classification": "direct_partial_host",
+      "host_evidence_groups": [
+        "recent_preview_sticky_grant_denial_20270102"
+      ],
       "device_scenarios": [],
       "phase_context": "docs/project/POST-FOUNDATION-REPLAN.md",
-      "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
+      "next_action": "Only history-reference invalidation on changed known metadata and simulated grant denial is evidenced; profile-bound cache, Vault plaintext, actual provider revocation and product scenario remain not_run.",
+      "host_method_refs": [
+        {
+          "group": "recent_preview_sticky_grant_denial_20270102",
+          "methods": [
+            "exactTabTrailAndFreshMetadataOnlyNoPartialOrAmbiguousResolution"
+          ],
+          "registry_steps": [
+            "Populate cache; replace and revoke objects; switch profile and request old entry."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure callback-based policy only; no real OS grant revocation, actual UI, source byte inspection, persisted cache cleanup, external clipboard retention, profile/Vault isolation, or later pin-cleanup candidate."
+        }
+      ]
     },
     {
       "id": "TST-369",
@@ -18392,7 +18434,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 94f273ba2ac8b72ed9d85997228d703ca66dcc9c (run 53198417976), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 82e35d34958aa05c725d3aa8163ff8b4d692aece (run 53199598357), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -20926,6 +20968,25 @@
       "note": "Exact indexed EPUB/Office navigation CI reused; two existing partial IDs refined with forward/reverse ordinal and digest assertions. No later history grant-pruning or device/product promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-53198417976.json",
       "rows_with_method_subsets": 240,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "82e35d34958aa05c725d3aa8163ff8b4d692aece",
+      "previous_counts": {
+        "direct_partial_host": 235,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 127,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "recent_preview_sticky_grant_denial_20270102"
+      ],
+      "note": "Exact sticky history grant-denial synthetic assertion: TST-342 refined and TST-368 newly narrow partial host only for reference invalidation, not profile/Vault isolation. No device or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-53199598357.json",
+      "rows_with_method_subsets": 241,
       "remaining_provisional_links": 0
     }
   ]

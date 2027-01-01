@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 235 |
+| direct_partial_host | 236 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 127 |
+| unmatched_direct_evidence | 126 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -15,7 +15,7 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 Direct partial host = narrow relevant assertions only. Full-scope feature gated = documented unsupported full scenario without a reviewed direct match. Unmatched does not imply missing functionality or new tests. Phase context is navigation. Physical/owner gates unchanged. All 455 not_run; no new Android run or app change in this review.
 
-Latest exact aggregate: [848/848 indexed document navigation CI](INDEXED-DOCUMENT-NAVIGATION-BUILD-53198417976.json), [848-method index](JUNIT-METHODS-53198417976.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
+Latest exact aggregate: [848/848 recent preview grant CI](RECENT-PREVIEW-GRANTS-BUILD-53199598357.json), [848-method index](JUNIT-METHODS-53199598357.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
 
 ## Reviewed assertion groups
 
@@ -396,3 +396,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 
 
 2027-01-02: Exact indexed EPUB/Office navigation CI 53198417976, 848/848, TST-380/382 refined with reverse ordinal and exact digest assertions. 235 direct partial host, 127 unmatched, all 455 statuses not_run. Later history grant-pruning source remains unverified. No new tests for mapping.
+
+
+2027-01-02: Exact recent-preview grant CI 53199598357, 848/848, TST-342 refined and TST-368 newly narrow partial host for sticky history-reference denial and metadata invalidation only. No profile/Vault or real provider evidence. 236 direct partial host, 126 unmatched, all 455 statuses not_run. Later private pin cleanup remains unverified. No new tests for mapping.
