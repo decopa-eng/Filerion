@@ -655,4 +655,10 @@
     <string name="gzip_extract_title">Extract GZIP</string>
     <string name="gzip_extract_confirm">Extract the single GZIP member from %1$s to a new document named %2$s? Maximum 16 MiB compressed and 32 MiB expanded. Embedded names are ignored; concatenated streams and trailing bytes are rejected. The original is unchanged; TAR contents are not extracted.</string>
     <string name="gzip_extract_failed">GZIP extraction failed, changed, unsupported or exceeds the size limit.</string>
+    <string name="tar_preview_title">Browse TAR archive</string>
+    <string name="tar_notice">%1$d entries. Select a regular file to save a new copy. POSIX ustar only, up to 32 MiB expanded, 512 entries. Links, special files, PAX/GNU extensions and unsafe paths are rejected.</string>
+    <string name="tar_file_row">%1$s — %2$s</string>
+    <string name="tar_extract_title">Extract TAR member</string>
+    <string name="tar_extract_confirm">Extract %1$s as a new document named %2$s? The archive and existing files remain unchanged. The full archive must still match the reviewed digest.</string>
+    <string name="tar_unavailable">TAR archive unavailable, changed, invalid or unsupported.</string>
 </resources>

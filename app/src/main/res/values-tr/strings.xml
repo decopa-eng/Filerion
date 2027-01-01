@@ -655,4 +655,10 @@
     <string name="gzip_extract_title">GZIP dosyasını aç</string>
     <string name="gzip_extract_confirm">%1$s dosyasının tek GZIP üyesi %2$s adlı yeni belgeye çıkarılsın mı? Sıkıştırılmış boyut en fazla 16 MiB, açılmış boyut en fazla 32 MiB. Gömülü adlar yok sayılır; birleştirilmiş akışlar ve sondaki ek veriler reddedilir. Özgün dosya değişmez; TAR içeriği ayrıca çıkarılmaz.</string>
     <string name="gzip_extract_failed">GZIP çıkarma başarısız, dosya değişmiş, desteklenmiyor veya boyut sınırını aşıyor.</string>
+    <string name="tar_preview_title">TAR arşivini incele</string>
+    <string name="tar_notice">%1$d girdi. Yeni kopya kaydetmek için normal dosyayı seçin. Yalnızca POSIX ustar, en fazla 32 MiB açılmış veri ve 512 girdi. Bağlantılar, özel dosyalar, PAX/GNU uzantıları ve güvenli olmayan yollar reddedilir.</string>
+    <string name="tar_file_row">%1$s — %2$s</string>
+    <string name="tar_extract_title">TAR üyesini çıkar</string>
+    <string name="tar_extract_confirm">%1$s dosyası %2$s adlı yeni belgeye çıkarılsın mı? Arşiv ve mevcut dosyalar değişmez. Arşivin tamamı incelenen özetle eşleşmelidir.</string>
+    <string name="tar_unavailable">TAR arşivi kullanılamıyor, değişmiş, geçersiz veya desteklenmiyor.</string>
 </resources>

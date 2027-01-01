@@ -89,6 +89,9 @@ import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.LocalSharePolicy
 import com.decopa.filerion.core.GzipExtraction
+import com.decopa.filerion.core.TarArchive
+import com.decopa.filerion.core.TarMember
+import com.decopa.filerion.storage.AppTarArchive
 import com.decopa.filerion.storage.AppGzipExtraction
 import com.decopa.filerion.storage.SafLocalShare
 import com.decopa.filerion.core.ExportPolicy
@@ -642,6 +645,7 @@ class MainActivity : Activity() {
             AudioPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.AUDIO
             AudioPreviewPolicy.videoEligible(entry,snapshot) -> PreviewMode.VIDEO
             ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
+            TarArchive.eligible(entry,snapshot) -> PreviewMode.TAR
             else -> null
         }
         when (neutralMode) {
@@ -653,6 +657,7 @@ class MainActivity : Activity() {
             PreviewMode.AUDIO -> builder.setNeutralButton(R.string.audio_preview_title,null)
             PreviewMode.VIDEO -> builder.setNeutralButton(R.string.video_preview_title,null)
             PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
+            PreviewMode.TAR -> builder.setNeutralButton(R.string.tar_preview_title,null)
             else -> Unit
         }
         val canOpenExternal = ExternalViewPolicy.eligible(entry,snapshot)
@@ -2258,7 +2263,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, TAR, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2298,6 +2303,7 @@ class MainActivity : Activity() {
                          val timeline: SubtitlePreview.Timeline? = null) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
+        data class Tar(val value: ArchivePreviewObservation<List<TarMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
     }
 
@@ -2350,6 +2356,7 @@ class MainActivity : Activity() {
             PreviewMode.VIDEO -> AudioPreviewPolicy.videoEligible(entry,snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
+            PreviewMode.TAR -> TarArchive.eligible(entry,snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
         }
         if (!eligible || (videoSubtitle != null && (mode != PreviewMode.VIDEO ||
@@ -2394,6 +2401,7 @@ class MainActivity : Activity() {
             PreviewMode.VIDEO -> R.string.video_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
+            PreviewMode.TAR -> R.string.tar_unavailable
             PreviewMode.DRAFT -> R.string.draft_unavailable
         }
         try {
@@ -2500,6 +2508,8 @@ class MainActivity : Activity() {
                             selected,selectedTrail.currentId,entry,snapshot,cancellation,pdfPage,pdfApproved))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
                             .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.TAR -> PreviewContent.Tar(AppTarArchive.read(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.ZIP -> PreviewContent.Zip(AppZipPreview.read(applicationContext,
                             selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.DRAFT -> PreviewContent.Draft(SafDraftReader(applicationContext)
@@ -2603,6 +2613,7 @@ class MainActivity : Activity() {
                             videoSubtitle,preview.timeline)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.Tar -> showTarPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
                         null -> Unit
                     }
@@ -4106,6 +4117,114 @@ class MainActivity : Activity() {
             } catch (_: java.io.IOException) {
                 status.text = getString(R.string.draft_invalid)
             }
+        }
+    }
+
+    private fun showTarPreview(observed: ArchivePreviewObservation<List<TarMember>>,entry: DirectoryEntry,
+                               snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        propertiesDialog?.dismiss()
+        val members = observed.value
+        val labels = members.map { member ->
+            val name = DisplayLabel.safe(member.name).take(255)
+            if (member.directory) getString(R.string.zip_folder_row,name)
+            else getString(R.string.tar_file_row,name,android.text.format.Formatter.formatFileSize(this,member.bytes))
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.tar_notice,members.size) + "\n" +
+                    getString(R.string.structured_preview_digest,observed.evidence.sha256)
+                isSaveEnabled = false
+            })
+        }
+        lateinit var dialog: AlertDialog
+        if (members.isNotEmpty()) content.addView(ListView(this).apply {
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,labels)
+            isSaveEnabled = false
+            setOnItemClickListener { _,_,index,_ ->
+                val member = members.getOrNull(index) ?: return@setOnItemClickListener
+                if (member.directory) return@setOnItemClickListener
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    confirmTarMember(entry,snapshot,tab,observed.evidence,member)
+                }
+            }
+        },LinearLayout.LayoutParams(-1,dp(240)))
+        dialog = AlertDialog.Builder(this).setTitle(R.string.tar_preview_title).setView(content)
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmTarMember(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>,
+                                 evidence: StagedCopyEvidence,member: TarMember) {
+        if (!allowScopedSnapshot(tab,snapshot) || !TarArchive.eligible(entry,snapshot) || member.directory) return
+        val name = member.name.substringAfterLast('/')
+        if (DestinationNamePolicy.rejection(name) != null) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.tar_extract_title)
+            .setMessage(getString(R.string.tar_extract_confirm,member.name,name))
+            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.export_prepare,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareTarMember(entry,snapshot,tab,evidence,member) }
+        }
+    }
+
+    private fun prepareTarMember(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>,
+                                 evidence: StagedCopyEvidence,member: TarMember) {
+        if (!allowScopedSnapshot(tab,snapshot) || !TarArchive.eligible(entry,snapshot) || member.directory) return
+        val selected = tab.root
+        val authority = selected.authority ?: return
+        val selectedTrail = tab.trail
+        val mime = "application/octet-stream"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = AppTarArchive.stage(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,evidence,member,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext,stager)
+                        .createIntent(member.name.substringAfterLast('/'),mime)
+                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.tar_unavailable
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.tar_unavailable
+            render()
         }
     }
 
