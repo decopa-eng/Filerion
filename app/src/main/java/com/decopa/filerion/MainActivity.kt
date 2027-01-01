@@ -90,6 +90,8 @@ import com.decopa.filerion.core.ExternalViewPolicy
 import com.decopa.filerion.core.LocalSharePolicy
 import com.decopa.filerion.core.ScopedCopyIntent
 import com.decopa.filerion.core.GzipExtraction
+import com.decopa.filerion.core.JpegScrub
+import com.decopa.filerion.storage.AppJpegScrub
 import com.decopa.filerion.core.DestinationNamePolicy
 import com.decopa.filerion.core.TarArchive
 import com.decopa.filerion.core.TarMember
@@ -685,6 +687,10 @@ class MainActivity : Activity() {
             if (GzipExtraction.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 setText(R.string.gzip_extract_title)
                 setOnClickListener { runAction { confirmGzipExtraction(entry,snapshot,tab) } }
+            })
+            if (JpegScrub.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
+                setText(R.string.jpeg_scrub_title)
+                setOnClickListener { runAction { confirmJpegScrub(entry,snapshot,tab) } }
             })
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
@@ -4543,6 +4549,76 @@ class MainActivity : Activity() {
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
             consumeScopedDialog(dialog,tab,snapshot) { prepareGzipExtraction(entry,snapshot,tab,name) }
+        }
+    }
+
+    private fun confirmJpegScrub(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot) || !JpegScrub.eligible(entry,snapshot)) return
+        val name = JpegScrub.outputName(entry.displayName) ?: return
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.jpeg_scrub_title)
+            .setMessage(getString(R.string.jpeg_scrub_confirm,DisplayLabel.safe(entry.displayName),name))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.export_prepare,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareJpegScrub(entry,snapshot,tab,name) }
+        }
+    }
+
+    private fun prepareJpegScrub(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                 tab: ExplorerTab<Uri>,name: String) {
+        if (!allowScopedSnapshot(tab,snapshot) || !JpegScrub.eligible(entry,snapshot) ||
+            name != JpegScrub.outputName(entry.displayName)) return
+        val selected = tab.root
+        val authority = selected.authority ?: return
+        val selectedTrail = tab.trail
+        val mime = "image/jpeg"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = AppJpegScrub.stage(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
+                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.jpeg_scrub_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.jpeg_scrub_failed
+            render()
         }
     }
 
