@@ -4989,6 +4989,31 @@ class MainActivity : Activity() {
             adjustViewBounds = true
             isSaveEnabled = false
         }
+        val viewport = HorizontalScrollView(this).apply {
+            isSaveEnabled = false
+            addView(image,android.widget.FrameLayout.LayoutParams(-2,-2))
+        }
+        var enlarged = false
+        val zoom = Button(this).apply {
+            setText(R.string.pdf_zoom_in)
+            isSaveEnabled = false
+        }
+        fun resizePage() {
+            val available = viewport.width-viewport.paddingLeft-viewport.paddingRight
+            if (available <= 0 || observation.bitmap.isRecycled) return
+            val size = PdfPreviewPolicy.displayDimensions(observation.bitmap.width,
+                observation.bitmap.height,available,enlarged)
+            val params = image.layoutParams
+            if (params.width != size.width || params.height != size.height) {
+                params.width = size.width
+                params.height = size.height
+                image.layoutParams = params
+            }
+        }
+        val sizeListener = View.OnLayoutChangeListener { _,left,_,right,_,oldLeft,_,oldRight,_ ->
+            if (right-left != oldRight-oldLeft) resizePage()
+        }
+        viewport.addOnLayoutChangeListener(sizeListener)
         val pageInput = EditText(this).apply {
             hint = getString(R.string.pdf_jump_hint,observation.pageCount)
             contentDescription = hint
@@ -5020,7 +5045,12 @@ class MainActivity : Activity() {
                 addView(jump)
                 addView(pageStatus)
             }
-            addView(image,LinearLayout.LayoutParams(-1,-2))
+            addView(zoom)
+            addView(TextView(this@MainActivity).apply {
+                setText(R.string.pdf_zoom_notice)
+                isSaveEnabled = false
+            })
+            addView(viewport,LinearLayout.LayoutParams(-1,-2))
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.preview_pdf)
             .setView(ScrollView(this).apply { addView(content) })
@@ -5029,11 +5059,21 @@ class MainActivity : Activity() {
             .setNeutralButton(R.string.pdf_next,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener {
+            viewport.removeOnLayoutChangeListener(sizeListener)
             image.setImageDrawable(null)
             pageInput.text?.clear()
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        resizePage()
+        zoom.setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot))
+                return@setOnClickListener
+            enlarged = !enlarged
+            resizePage()
+            zoom.setText(if (enlarged) R.string.pdf_zoom_out else R.string.pdf_zoom_in)
+            if (!enlarged) viewport.scrollTo(0,0)
+        }
         fun navigate(index: Int) {
             if (index !in 0 until observation.pageCount) return
             consumeScopedDialog(dialog,tab,snapshot) {

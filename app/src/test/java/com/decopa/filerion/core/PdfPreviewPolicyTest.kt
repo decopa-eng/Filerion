@@ -39,6 +39,22 @@ class PdfPreviewPolicyTest {
         reject { PdfPreviewPolicy.checkRenderDeadline(100,20100) }
         reject { PdfPreviewPolicy.checkRenderDeadline(100,20101) }
         reject { PdfPreviewPolicy.checkRenderDeadline(100,99) }
+        assertEquals(PreviewDimensions(400,600),PdfPreviewPolicy.displayDimensions(600,900,400,false))
+        assertEquals(PreviewDimensions(800,1200),PdfPreviewPolicy.displayDimensions(600,900,400,true))
+        assertEquals(PreviewDimensions(800,400),PdfPreviewPolicy.displayDimensions(900,450,400,true))
+        assertEquals(PreviewDimensions(4096,2048),PdfPreviewPolicy.displayDimensions(1024,512,Int.MAX_VALUE,true))
+        assertEquals(PreviewDimensions(4,4096),PdfPreviewPolicy.displayDimensions(1,1024,1000,true))
+        assertEquals(PreviewDimensions(4096,4),PdfPreviewPolicy.displayDimensions(1024,1,10000,true))
+        assertEquals(PreviewDimensions(1,1),PdfPreviewPolicy.displayDimensions(1024,1,1,false))
+        for (width in listOf(1,2,127,512,1024)) for (height in listOf(1,2,127,512,1024))
+            for (viewport in listOf(1,320,1080,Int.MAX_VALUE)) {
+                val normal = PdfPreviewPolicy.displayDimensions(width,height,viewport,false)
+                val zoomed = PdfPreviewPolicy.displayDimensions(width,height,viewport,true)
+                assertTrue(normal.width in 1..minOf(viewport,2048))
+                assertTrue(normal.height in 1..2048)
+                assertEquals(normal.width*2,zoomed.width)
+                assertEquals(normal.height*2,zoomed.height)
+            }
     }
 
     @Test fun privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure() {

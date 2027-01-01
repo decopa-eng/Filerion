@@ -28,6 +28,18 @@ internal object PdfPreviewPolicy {
             throw IOException("PDF render timed out")
     }
 
+    /** View geometry only. A magnified page reuses the same decoded bitmap.
+     * Keep layout edges bounded even for exceptionally tall/narrow pages. */
+    fun displayDimensions(width: Int,height: Int,viewportWidth: Int,enlarged: Boolean): PreviewDimensions {
+        require(width in 1..ImagePreviewPolicy.MAX_OUTPUT_EDGE &&
+            height in 1..ImagePreviewPolicy.MAX_OUTPUT_EDGE && viewportWidth > 0)
+        val baseWidth = minOf(viewportWidth,
+            (2048L*width/maxOf(width,height)).toInt().coerceAtLeast(1))
+        val baseHeight = (baseWidth.toLong()*height/width).toInt().coerceAtLeast(1)
+        val factor = if (enlarged) 2 else 1
+        return PreviewDimensions(baseWidth*factor,baseHeight*factor)
+    }
+
     fun checkPage(index: Int, count: Int) {
         if (count !in 1..MAX_PAGES || index !in 0 until count)
             throw IOException("PDF page outside preview bound")
