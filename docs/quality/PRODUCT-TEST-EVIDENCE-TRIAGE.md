@@ -4,9 +4,9 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 | Classification | IDs |
 |---|---:|
-| direct_partial_host | 215 |
+| direct_partial_host | 234 |
 | full_scope_feature_gated | 51 |
-| unmatched_direct_evidence | 147 |
+| unmatched_direct_evidence | 128 |
 | device_scenario_partial | 6 |
 | physical_measurement | 7 |
 | owner_decision | 2 |
@@ -14,6 +14,8 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 | Total | 455 |
 
 Direct partial host = narrow relevant assertions only. Full-scope feature gated = documented unsupported full scenario without a reviewed direct match. Unmatched does not imply missing functionality or new tests. Phase context is navigation. Physical/owner gates unchanged. All 455 not_run; no new Android run or app change in this review.
+
+Latest exact aggregate: [848/848 archive navigation CI](ARCHIVE-NAVIGATION-BUILD-53195128549.json), [848-method index](JUNIT-METHODS-53195128549.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
 
 ## Reviewed assertion groups
 

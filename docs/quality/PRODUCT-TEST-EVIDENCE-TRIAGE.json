@@ -2,11 +2,11 @@
   "date": "2027-01-01",
   "source_register": "docs/quality/tests.json",
   "register_blob_sha": "7fb387bb62db1cb891db38c885c33612f922f110",
-  "app_source": "5df11a7509459b6ddc33e239a0925878abbc8ea0",
-  "host_run": 53195128549,
-  "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
-  "host_suite_total": 848,
-  "host_suite_report_total": 123,
+  "app_source": "23cc357bc4ec73172676dfb1bdd7f653c8186ba8",
+  "host_run": 52569175696,
+  "host_evidence": "docs/quality/EXIF-TRANSPOSED-BOUNDS-BUILD-52569175696.json",
+  "host_suite_total": 803,
+  "host_suite_report_total": 106,
   "individual_junit_reports_retained": false,
   "product_tests_total": 455,
   "product_tests_passed": 0,
@@ -18190,7 +18190,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not full assertion or product acceptance. Group-specific source/run pins may differ and remain authoritative. The latest aggregate host suite is 848/848 at the recorded source. Exact method subsets are narrow partial host evidence; unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not a full assertion or product acceptance. Preserve historical top-level baseline pointers for legacy groups with no explicit source/run pins; these are not upgraded to current evidence by inference. Group-specific exact source/run pins remain authoritative. Latest verified aggregate is 848/848 at 5df11a7509459b6ddc33e239a0925878abbc8ea0 (run 53195128549), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence; unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
