@@ -177,12 +177,12 @@
     <string name="clear_selection">Clear</string>
     <string name="selection_row_checked">✓ %1$s · selected</string>
     <string name="selection_row_unchecked">○ %1$s</string>
-    <string name="address_title">Open child by name</string>
-    <string name="address_notice">Enter the exact name of one child folder in the complete loaded listing. No paths, URIs or new grants. Access is checked again when opening.</string>
-    <string name="address_input">Exact child folder name</string>
+    <string name="address_title">Open relative folder address</string>
+    <string name="address_notice">Enter 1 to 8 exact child folder names separated by /. Each parent is freshly checked; no absolute paths, URI, dot segments or new grants. A failed address leaves the current location unchanged.</string>
+    <string name="address_input">Relative folder address</string>
     <string name="address_open">Open folder</string>
-    <string name="address_invalid">Invalid or unsupported folder name.</string>
-    <string name="address_incomplete">The loaded listing is incomplete; refresh or browse visible folders.</string>
+    <string name="address_invalid">Invalid or unsupported relative folder address.</string>
+    <string name="address_incomplete">A required parent listing is incomplete; refresh or browse visible folders.</string>
     <string name="address_ambiguous">The name or provider identity is ambiguous.</string>
     <string name="address_not_found">No folder with that exact name is listed.</string>
     <string name="folder_path">Folder path · jump to ancestor</string>

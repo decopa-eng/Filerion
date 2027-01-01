@@ -26,6 +26,68 @@ class FolderAddressTest {
         assertNull(root.currentId)
     }
 
+    @Test fun nestedPathUsesFreshOpaqueRowsAndDoesNotReturnPartialSuccess() {
+        val a = folder("opaque/a","Belgeler")
+        val b = folder("opaque:b","%20Arşiv")
+        val leaf = listing(DirectoryEntry("file","a.txt","text/plain",1,null))
+        val seen = mutableListOf<String?>()
+        fun read(trail: FolderTrail): DirectoryResult {
+            seen.add(trail.currentId)
+            return when (trail.currentId) {
+                null -> listing(a.copy())
+                a.documentId -> listing(b)
+                b.documentId -> leaf
+                else -> error("Unexpected identity")
+            }
+        }
+        val result = FolderAddress.resolvePath(root,listing(a),"Belgeler/%20Arşiv",{ false },{ false },::read)
+            as FolderAddress.PathResult.Found
+        assertEquals(listOf(null,a.documentId,b.documentId),seen)
+        assertEquals(b.documentId,result.trail.currentId)
+        assertSame(leaf,result.listing)
+        val checked = mutableListOf<String?>()
+        assertTrue(result.grantsPresent(root) { checked.add(it.currentId); true })
+        assertEquals(listOf(null,a.documentId,b.documentId),checked)
+        assertFalse(result.grantsPresent(root) { it.currentId != a.documentId })
+        val unrelated = (FolderAddress.resolve(root,listing(folder("other","Other")),"Other")
+            as FolderAddress.Result.Found).trail
+        assertFalse(result.grantsPresent(unrelated) { true })
+        assertNull(root.currentId)
+        val stale = FolderAddress.resolvePath(root,listing(a),"Belgeler/%20Arşiv",{ false },{ false }) {
+            listing(folder("new","Belgeler"))
+        }
+        assertEquals(FolderAddress.PathResult.Rejected(FolderAddress.Result.Rejected.BLOCKED),stale)
+        val incomplete = FolderAddress.resolvePath(root,listing(a),"Belgeler/%20Arşiv",{ false },{ false }) {
+            if (it.depth == 0) listing(a) else listing(b,complete=false)
+        }
+        assertEquals(FolderAddress.PathResult.Rejected(FolderAddress.Result.Rejected.INCOMPLETE),incomplete)
+        try {
+            FolderAddress.resolvePath(root,listing(a),"Belgeler/%20Arşiv",{ false },{ false }) {
+                if (it.depth == 0) listing(a) else if (it.depth == 1) listing(b)
+                else DirectoryResult.Failure(ListingFailure.DENIED)
+            }
+            fail("Denied destination accepted")
+        } catch (_: SecurityException) { }
+    }
+
+    @Test fun rejectsInvalidRelativeSyntaxAndStopsOnCancellationOrDeadline() {
+        for (bad in listOf("/a","a/","a//b","a/../b","a/./b","content://a","a\\b",
+            List(9) { "a" }.joinToString("/"),"a".repeat(FolderAddress.MAX_PATH_CHARS+1))) {
+            assertNull(FolderAddress.segments(bad))
+        }
+        assertEquals(listOf("a","%2F"),FolderAddress.segments("a/%2F"))
+        assertNotNull(FolderAddress.pathOverflowReplacement(0,Int.MAX_VALUE))
+        val a = folder("a","a")
+        for (cancel in listOf(true,false)) {
+            try {
+                FolderAddress.resolvePath(root,listing(a),"a",{ cancel },{ !cancel }) {
+                    error("Must not read")
+                }
+                fail("Stopped address accepted")
+            } catch (_: java.io.IOException) { }
+        }
+    }
+
     @Test fun rejectsPathsAliasesIncompleteDuplicateIdentityAndNonFolders() {
         val a=folder("a","Folder")
         for (bad in listOf("",".","..","/Folder","x/Folder","content://a","x\\Folder","x／Folder","a".repeat(256)))

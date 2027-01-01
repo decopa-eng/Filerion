@@ -5093,7 +5093,7 @@ class MainActivity : Activity() {
             importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
             imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
-                FolderAddress.overflowReplacement(dest.length-(dend-dstart),end-start)
+                FolderAddress.pathOverflowReplacement(dest.length-(dend-dstart),end-start)
             })
         }
         val status = TextView(this).apply {
@@ -5119,21 +5119,101 @@ class MainActivity : Activity() {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             if (propertiesDialog !== dialog || !dialog.isShowing ||
                 !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
-            when (val resolved = FolderAddress.resolve(expected,snapshot,input.text.toString())) {
+            val address = input.text.toString()
+            val segments = FolderAddress.segments(address)
+            if (segments == null) {
+                status.setText(R.string.address_invalid)
+                return@setOnClickListener
+            }
+            when (val first = FolderAddress.resolve(expected,snapshot,segments.first())) {
                 is FolderAddress.Result.Found -> {
                     dialog.dismiss()
-                    cancelQuery()
-                    tabs.navigate(resolved.trail)
-                    load()
+                    openChildAddress(tab,snapshot,address)
                 }
-                is FolderAddress.Result.Rejected -> status.setText(when (resolved) {
-                    FolderAddress.Result.Rejected.INVALID_NAME -> R.string.address_invalid
-                    FolderAddress.Result.Rejected.INCOMPLETE -> R.string.address_incomplete
-                    FolderAddress.Result.Rejected.AMBIGUOUS -> R.string.address_ambiguous
-                    FolderAddress.Result.Rejected.NOT_FOUND -> R.string.address_not_found
-                    FolderAddress.Result.Rejected.BLOCKED -> R.string.navigation_blocked
-                })
+                is FolderAddress.Result.Rejected -> status.setText(addressFailure(first))
             }
+        }
+    }
+
+    private fun addressFailure(reason: FolderAddress.Result.Rejected): Int = when (reason) {
+        FolderAddress.Result.Rejected.INVALID_NAME -> R.string.address_invalid
+        FolderAddress.Result.Rejected.INCOMPLETE -> R.string.address_incomplete
+        FolderAddress.Result.Rejected.AMBIGUOUS -> R.string.address_ambiguous
+        FolderAddress.Result.Rejected.NOT_FOUND -> R.string.address_not_found
+        FolderAddress.Result.Rejected.BLOCKED -> R.string.navigation_blocked
+    }
+
+    private fun openChildAddress(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,address: String) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val root = tab.root
+        selection.end()
+        passiveResult = null
+        result = null
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var failure = R.string.provider_unavailable
+                val resolved = try {
+                    val reader = SafRootReader(applicationContext)
+                    val start = SystemClock.elapsedRealtime()
+                    when (val found = FolderAddress.resolvePath(tab.trail,snapshot,address,
+                        { cancellation.isCanceled },{ SystemClock.elapsedRealtime()-start >= FolderAddress.MAX_MILLIS }) {
+                        parent -> reader.list(root,cancellation,parent.currentId,parent.parentId)
+                    }) {
+                        is FolderAddress.PathResult.Found -> found
+                        is FolderAddress.PathResult.Rejected -> {
+                            failure = addressFailure(found.reason)
+                            null
+                        }
+                    }
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || result != null)
+                        return@runOnUiThread
+                    loading = false
+                    signal = null
+                    task = null
+                    val grantsPresent = if (resolved == null) folderViewGranted(tab)
+                        else resolved.grantsPresent(tab.trail) { checked ->
+                            folderViewGranted(tab.copy(trail=checked))
+                        }
+                    if (failure == R.string.access_denied || !grantsPresent) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (resolved != null) {
+                        tabs.navigate(resolved.trail)
+                        if (panePair() != null) load()
+                        else {
+                            result = resolved.listing
+                            recentPreviews.observeListing(tab.id,resolved.trail,resolved.listing)
+                            render()
+                        }
+                    } else {
+                        // Never reactivate the old snapshot or move to a partial path.
+                        message = failure
+                        render()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.provider_unavailable
+            render()
         }
     }
 

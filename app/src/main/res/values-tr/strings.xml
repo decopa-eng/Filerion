@@ -177,12 +177,12 @@
     <string name="clear_selection">Temizle</string>
     <string name="selection_row_checked">✓ %1$s · seçili</string>
     <string name="selection_row_unchecked">○ %1$s</string>
-    <string name="address_title">Adıyla alt klasör aç</string>
-    <string name="address_notice">Tam yüklenmiş listedeki tek bir alt klasörün birebir adını girin. Yol, URI veya yeni yetki yok. Açılırken erişim tekrar denetlenir.</string>
-    <string name="address_input">Alt klasörün tam adı</string>
+    <string name="address_title">Göreli klasör adresini aç</string>
+    <string name="address_notice">/ ile ayrılmış 1–8 tam alt klasör adı girin. Her üst klasör yeniden denetlenir; mutlak yol, URI, nokta bileşeni veya yeni izin yoktur. Başarısız adres mevcut konumu değiştirmez.</string>
+    <string name="address_input">Göreli klasör adresi</string>
     <string name="address_open">Klasörü aç</string>
-    <string name="address_invalid">Geçersiz veya desteklenmeyen klasör adı.</string>
-    <string name="address_incomplete">Yüklenen liste eksik; yenileyin veya görünen klasörleri kullanın.</string>
+    <string name="address_invalid">Geçersiz veya desteklenmeyen göreli klasör adresi.</string>
+    <string name="address_incomplete">Gerekli üst klasör listesi eksik; yenileyin veya görünen klasörlere göz atın.</string>
     <string name="address_ambiguous">Ad veya sağlayıcı kimliği belirsiz.</string>
     <string name="address_not_found">Listede bu tam ada sahip klasör yok.</string>
     <string name="folder_path">Klasör yolu · üst konuma geç</string>
