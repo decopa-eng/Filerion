@@ -599,4 +599,12 @@
     <string name="flac_header_duration">Declared duration (ms, rounded down): %1$s</string>
     <string name="flac_header_block">Declared block bounds (samples): %1$d–%2$d</string>
     <string name="flac_header_frame">Declared frame bounds (bytes): %1$s–%2$s</string>
+    <string name="tree_search_title">Search folder and subfolders</string>
+    <string name="tree_search_hint">File or folder name</string>
+    <string name="tree_search_notice">Read-only name search in this location and its subfolders. Up to %1$d folders, %2$d rows, %3$d additional levels and %4$d matches. No file contents or persistent index. A slow provider may exceed the cooperative time budget.</string>
+    <string name="tree_search_invalid">Enter a name of 1–256 characters.</string>
+    <string name="tree_search_failed">Search unavailable or the provider returned ambiguous data. Refresh and retry.</string>
+    <string name="tree_search_summary">%1$d matches · %2$d folders queried · %3$d rows examined</string>
+    <string name="tree_search_observed">Traversal finished within the observed scope. Tap a result to open its containing folder and refresh the listing.</string>
+    <string name="tree_search_partial">Partial search: a limit or incomplete provider listing was reached. More matches may exist. Tap a result to open its containing folder.</string>
 </resources>

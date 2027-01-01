@@ -27,3 +27,6 @@ Prioritize coding, review and achievable automated verification; schedule real-d
 
 ## FIL-DIR-007 — 2026-12-27 — owner direction: necessary verification only
 Prioritize useful product functionality and proportionate verification. Add or run tests that materially establish changed behavior, prevent plausible regressions or enforce relevant safety/acceptance boundaries; do not duplicate coverage, inflate test counts or spend time on speculative checks. Retain required regression/build/lint and genuinely necessary security gates. Keep real-device qualification at the final stage. Record evidence, not test-count percentages as overall product completion.
+
+## FIL-DIR-008 — 2027-01-01 — owner direction: final product software
+Prioritize substantive user-facing implementation and closing real software gaps. Stop unnecessary verification, small documentation-only revisions and repetitive evidence reconciliation; keep only required build/regression/security checks for changed behavior. Preserve previously approved safety, free-runner and final device qualification boundaries.

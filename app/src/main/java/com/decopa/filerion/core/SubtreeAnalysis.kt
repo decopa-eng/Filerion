@@ -14,16 +14,33 @@ internal object SubtreeAnalysis {
 
     fun scan(start: FolderTrail, cancelled: () -> Boolean, timedOut: () -> Boolean,
              list: (FolderTrail) -> DirectoryResult): Report {
+        val rows = ArrayList<DirectoryEntry>(DirectoryListing.MAX_ENTRIES)
+        val walked = walk(start,cancelled,timedOut,list) { _,entry -> rows.add(entry); true }
+        val storage = StorageAnalysis.analyze(DirectoryResult.Entries(rows,walked.complete))
+            ?: throw IOException("Invalid scan metadata")
+        if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Scan cancelled")
+        return Report(storage,walked.queriedFolders)
+    }
+
+    internal data class Walk(val queriedFolders: Int, val observedRows: Int, val complete: Boolean)
+
+    /** One shared bounded traversal for storage analysis and filename search.
+     * A visitor returning false stops with an explicitly partial observation. */
+    internal fun walk(start: FolderTrail, cancelled: () -> Boolean, timedOut: () -> Boolean,
+                      list: (FolderTrail) -> DirectoryResult,
+                      visit: (FolderTrail,DirectoryEntry) -> Boolean): Walk {
         val pending = ArrayDeque<FolderTrail>()
         pending.add(start)
         val seen = HashSet(start.ancestorIds)
-        val rows = ArrayList<DirectoryEntry>(DirectoryListing.MAX_ENTRIES)
+        var observedRows = 0
         var queried = 0
         var complete = true
-        fun check() { if (cancelled()) throw InterruptedIOException("Scan cancelled") }
-        while (pending.isNotEmpty()) {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Scan cancelled")
+        }
+        traversal@ while (pending.isNotEmpty()) {
             check()
-            if (queried >= MAX_FOLDERS || timedOut() || rows.size >= DirectoryListing.MAX_ENTRIES) {
+            if (queried >= MAX_FOLDERS || timedOut() || observedRows >= DirectoryListing.MAX_ENTRIES) {
                 complete = false
                 break
             }
@@ -46,11 +63,15 @@ internal object SubtreeAnalysis {
                 check()
                 if (!seen.add(entry.documentId)) throw IOException("Ambiguous or cyclic identity")
             }
-            val remaining = DirectoryListing.MAX_ENTRIES - rows.size
+            val remaining = DirectoryListing.MAX_ENTRIES - observedRows
             val clipped = listing.entries.size > remaining
             for (entry in listing.entries.take(remaining)) {
                 check()
-                rows.add(entry)
+                observedRows++
+                if (!visit(folder,entry)) {
+                    complete = false
+                    break@traversal
+                }
                 if (entry.isDirectory) {
                     if (folder.depth-start.depth >= MAX_DEPTH || folder.depth >= FolderTrail.MAX_DEPTH) {
                         complete = false
@@ -66,9 +87,6 @@ internal object SubtreeAnalysis {
             }
         }
         check()
-        val storage = StorageAnalysis.analyze(DirectoryResult.Entries(rows,complete))
-            ?: throw IOException("Invalid scan metadata")
-        check()
-        return Report(storage,queried)
+        return Walk(queried,observedRows,complete)
     }
 }

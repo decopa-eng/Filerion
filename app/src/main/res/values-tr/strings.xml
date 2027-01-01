@@ -599,4 +599,12 @@
     <string name="flac_header_duration">Bildirilen süre (ms, aşağı yuvarlanmış): %1$s</string>
     <string name="flac_header_block">Bildirilen blok sınırları (örnek): %1$d–%2$d</string>
     <string name="flac_header_frame">Bildirilen çerçeve sınırları (bayt): %1$s–%2$s</string>
+    <string name="tree_search_title">Klasörde ve alt klasörlerde ara</string>
+    <string name="tree_search_hint">Dosya veya klasör adı</string>
+    <string name="tree_search_notice">Bu konumda ve alt klasörlerinde salt okunur ad araması. En çok %1$d klasör, %2$d satır, %3$d ek seviye ve %4$d eşleşme. Dosya içeriği okunmaz, kalıcı indeks oluşturulmaz. Yavaş sağlayıcı işbirlikli zaman sınırını aşabilir.</string>
+    <string name="tree_search_invalid">1–256 karakterlik bir ad girin.</string>
+    <string name="tree_search_failed">Arama kullanılamıyor veya sağlayıcı belirsiz veri döndürdü. Yenileyip tekrar deneyin.</string>
+    <string name="tree_search_summary">%1$d eşleşme · %2$d sorgulanan klasör · %3$d incelenen satır</string>
+    <string name="tree_search_observed">Gözlemlenen kapsamda tarama tamamlandı. Bir sonuca dokunarak bulunduğu klasörü açın ve listeyi yenileyin.</string>
+    <string name="tree_search_partial">Kısmi arama: sınıra veya eksik sağlayıcı listesine ulaşıldı. Başka eşleşmeler olabilir. Bir sonuca dokunarak bulunduğu klasörü açın.</string>
 </resources>

@@ -2,6 +2,8 @@
 
 ## CURRENT — supersedes historical entries below
 
+**Product delivery: recursive name search — 2027-01-01 (REQ-011 / TST-011).** Implemented a user-visible EN/TR search from the active folder into subfolders. Shared the existing SubtreeAnalysis traversal (32 folder queries, 512 retained rows, 8 additional levels, cooperative 5-second budget); 64 displayed hits, literal locale-aware name matching, no file content, persistence or mutation. Results retain opaque containing-folder trails, check current local grants on worker and UI delivery, reject ambiguous identities/denial/cancellation, and only navigate to a fresh scoped listing on tap. Explicit partial coverage on caps or incomplete provider page. Three focused host tests added; 806 expected, exact ordinary CI required. This is a bounded product feature, not a persistent content index, OS-level isolation or actual device/provider qualification. Owner directs product implementation over repetitive documentation and small revisions; TST-011 remains not_run pending qualification.
+
 **TST-286 profile-isolation design gate — 2026-12-29.** Source review found Explorer navigation tabs, vault IDs and provider roots are not application profile identities. A product decision is required between app-local workspace profile, Android OS user/work profile, or account/sync profile. Added a threat-bounded design, profile-owned data contract, grant/revocation and atomic index publication model, focused acceptance sequence and decision gates. No app code/test evidence or product PASS added; TST-286 remains not_run and unmatched. See `docs/project/TST-286-PROFILE-ISOLATION-DESIGN.md`.
 
 
