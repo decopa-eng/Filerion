@@ -8,6 +8,8 @@ import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
+import com.decopa.filerion.core.DocxTextPreview
+import com.decopa.filerion.core.TextPreview
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.core.ZipPreviewPolicy
@@ -25,6 +27,14 @@ internal object AppZipPreview {
     @Synchronized private fun workspace(context: Context): ZipPreviewWorkspace =
         instance ?: ZipPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("zip-preview-v1"))
             .also { instance = it }
+
+    fun readDocxText(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
+                     snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): TextPreview {
+        if (!DocxTextPreview.eligible(entry,snapshot)) throw IOException("DOCX text not eligible")
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
+            workspace(context).readDocxText(source,size,stopped)
+        }
+    }
 
     fun readOffice(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
                    snapshot: DirectoryResult.Entries, cancellation: CancellationSignal): ArchivePreviewObservation<OfficePackagePreview.Layout> {

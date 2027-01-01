@@ -619,4 +619,9 @@
     <string name="pdf_previous">Önceki</string>
     <string name="pdf_next">Sonraki</string>
     <string name="pdf_preview_notice">Salt okunur sayfa görünümü (en fazla 16 MiB PDF). Her sayfada aynı doğrulanmış dosya özeti kullanılır. Korumalı PDF, form, bağlantı ve düzenleme desteklenmez.</string>
+    <string name="docx_text_title">DOCX metnini oku</string>
+    <string name="docx_text_unavailable">DOCX metni kullanılamıyor, değişmiş, desteklenmiyor veya çok büyük. Yenileyip tekrar deneyin.</string>
+    <string name="docx_text_notice">Yalnızca ana belge metni çıkarılır. Düzen, tablolar, görseller, üstbilgiler, alanlar, bağlantılar ve düzenleme desteklenmez. En fazla 1 MiB belge XML verisi ve 32.768 görüntülenen karakter. Özgün dosya değişmez.</string>
+    <string name="docx_text_truncated">Metin görüntüleme sınırına ulaşıldı; kalan metin gösterilmiyor.</string>
+    <string name="docx_text_empty">Desteklenen gövde metni yok.</string>
 </resources>

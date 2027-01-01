@@ -83,6 +83,38 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
             ArchivePreviewObservation(members,evidence)
         }
 
+    /** Read only the conventional main document part, from one verified private archive. */
+    fun readDocxText(openSource: () -> InputStream, expectedBytes: Long?,
+                     cancelled: () -> Boolean): TextPreview =
+        withArchive(openSource,expectedBytes,cancelled) { path,members,_ ->
+            OfficePackagePreview.inspect(OfficePackagePreview.Kind.DOCX,members,cancelled)
+            val member = members.single { it.name == OfficePackagePreview.Kind.DOCX.mainPart }
+            if (!ZipExtractionPolicy.eligible(member) || member.bytes !in 1L..DocxTextPreview.MAX_XML_BYTES.toLong())
+                throw IOException("DOCX main part outside preview bound")
+            ZipFile(path.toFile(),Charsets.UTF_8).use { zip ->
+                val entry = zip.getEntry(member.name) ?: throw IOException("Missing document part")
+                if (ZipMember(entry.name,entry.isDirectory,entry.size,entry.compressedSize,
+                        entry.crc,entry.method) != member) throw IOException("Document part changed")
+                val bytes = ByteArray(member.bytes.toInt())
+                try {
+                    val crc = CRC32()
+                    CheckedInputStream(zip.getInputStream(entry),crc).use { input ->
+                        var count = 0
+                        while (count < bytes.size) {
+                            check(cancelled)
+                            val n = input.read(bytes,count,bytes.size-count)
+                            if (n <= 0 || n > bytes.size-count) throw IOException("Invalid document part length")
+                            count += n
+                        }
+                        check(cancelled)
+                        if (input.read() != -1 || crc.value != member.crc32)
+                            throw IOException("Document part integrity mismatch")
+                    }
+                    DocxTextPreview.parse(bytes,cancelled)
+                } finally { bytes.fill(0) }
+            }
+        }
+
     /** Copy only one explicitly selected member from the exact reviewed archive.
      * The caller's scoped staging transaction must not commit until this returns. */
     fun extract(openSource: () -> InputStream, expectedBytes: Long?,

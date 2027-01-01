@@ -619,4 +619,9 @@
     <string name="pdf_previous">Previous</string>
     <string name="pdf_next">Next</string>
     <string name="pdf_preview_notice">Read-only page view (up to 16 MiB PDF). Each page uses the same verified file digest. Protected PDFs, forms, links and editing are not supported.</string>
+    <string name="docx_text_title">Read DOCX text</string>
+    <string name="docx_text_unavailable">DOCX text unavailable, changed, unsupported or too large. Refresh and try again.</string>
+    <string name="docx_text_notice">Extracted main document text only. Layout, tables, images, headers, fields, links and editing are not supported. Up to 1 MiB of document XML and 32,768 displayed characters. The original is unchanged.</string>
+    <string name="docx_text_truncated">Text display limit reached; remaining text is not shown.</string>
+    <string name="docx_text_empty">No supported body text.</string>
 </resources>
