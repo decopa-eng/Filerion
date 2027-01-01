@@ -26,6 +26,28 @@ internal object ExportPolicy {
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 }
 
+/** Retain the exact observed grant scope across the one-shot destination
+ * picker. Never infer authority from stage ownership or the destination grant.
+ * This checks current permissions, not stable source versions or provider leases. */
+internal class ExportSourceScope<T : Any> private constructor(
+    val root: T, val parentId: String?, private val rows: List<DirectoryEntry>
+) {
+    val size: Int get() = rows.size
+    val singleId: String? get() = rows.singleOrNull()?.documentId
+    fun containsOnly(id: String): Boolean = singleId == id
+    fun allGranted(granted: (T,String?,DirectoryEntry) -> Boolean): Boolean =
+        rows.all { granted(root,parentId,it) }
+
+    companion object {
+        fun <T : Any> capture(root: T,parentId: String?,rows: List<DirectoryEntry>,
+                              snapshot: DirectoryResult.Entries): ExportSourceScope<T> {
+            require(rows.size in 1..65 && rows.map { it.documentId }.toSet().size == rows.size &&
+                rows.all { !it.isDirectory && DirectoryListing.containsUniqueRow(it,snapshot) })
+            return ExportSourceScope(root,parentId,rows.toList())
+        }
+    }
+}
+
 /** Exact canonical document identity exclusion, not physical alias detection.
  * Retain a sorted-set commitment in the journal, never raw provider IDs. */
 internal class MergeSourceExclusion(fingerprints: List<String>) {

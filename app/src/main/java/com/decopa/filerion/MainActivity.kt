@@ -101,6 +101,7 @@ import com.decopa.filerion.storage.AppTarArchive
 import com.decopa.filerion.storage.AppGzipExtraction
 import com.decopa.filerion.storage.SafLocalShare
 import com.decopa.filerion.core.ExportPolicy
+import com.decopa.filerion.core.ExportSourceScope
 import com.decopa.filerion.core.ExportPickerSession
 import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.MergeSourceExclusion
@@ -222,11 +223,21 @@ class MainActivity : Activity() {
     private data class PendingExport(val receipt: PrivateStageReceipt, val authority: String?,
                                      val sourceId: String?, val mime: String,
                                      val mergeSources: MergeSourceExclusion? = null,
-                                     val mergeRoot: Uri? = null) {
+                                     val mergeRoot: Uri? = null,
+                                     val sourceScope: ExportSourceScope<Uri>? = null) {
         init {
             require((authority == null) == (sourceId == null))
             require((mergeSources == null) == (mergeRoot == null))
             require(mergeSources == null || authority == null)
+            require((authority != null || mergeSources != null) == (sourceScope != null))
+            if (authority != null) {
+                require(sourceScope?.root?.authority == authority)
+                require(sourceScope?.containsOnly(requireNotNull(sourceId)) == true)
+            }
+            if (mergeSources != null) {
+                require(sourceScope?.root == mergeRoot)
+                require(sourceScope?.size == mergeSources.count)
+            }
         }
     }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
@@ -1002,7 +1013,7 @@ class MainActivity : Activity() {
             TextDraftPolicy.MAX_BYTES.toLong(),open=template::open)
 
     private fun preparePrivateTextExport(name: String, mime: String, bytes: Long,
-                                         maxBytes: Long, source: Pair<String,String>? = null,
+                                         maxBytes: Long, source: ExportSourceScope<Uri>? = null,
                                          open: () -> java.io.InputStream) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         selection.end()
@@ -1020,7 +1031,8 @@ class MainActivity : Activity() {
                     val receipt = stager.stage(UUID.randomUUID(),open,maxBytes,bytes) { cancellation.isCanceled }
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,source?.first,source?.second,mime) to request
+                    PendingExport(receipt,source?.root?.authority,source?.singleId,mime,
+                        sourceScope=source) to request
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -1816,8 +1828,10 @@ class MainActivity : Activity() {
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent("archive.zip",mime)
                     val sources = archive.sources
                     val pending = if (sources == null)
-                        PendingExport(archive.receipt,authority,chosen.single().documentId,mime)
-                    else PendingExport(archive.receipt,null,null,mime,sources,selected)
+                        PendingExport(archive.receipt,authority,chosen.single().documentId,mime,
+                            sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,chosen,snapshot))
+                    else PendingExport(archive.receipt,null,null,mime,sources,selected,
+                        ExportSourceScope.capture(selected,selectedTrail.currentId,chosen,snapshot))
                     pending to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
@@ -2199,7 +2213,9 @@ class MainActivity : Activity() {
                     val initial = exporter.initialDirectory(targetRoot,targetTrail.currentId,cancellation)
                     val request = exporter.createIntent(copied.entry.displayName,mime,initial)
                     cancellation.throwIfCanceled()
-                    PendingExport(receipt,authority,copied.entry.documentId,mime) to request
+                    PendingExport(receipt,authority,copied.entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(copied.root,copied.parentId,
+                            listOf(copied.entry),copied.snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -2286,7 +2302,8 @@ class MainActivity : Activity() {
                         exporter.createIntent(entry.displayName, mime, initial)
                     }
                     cancellation.throwIfCanceled()
-                    PendingExport(receipt, authority, entry.documentId, mime) to request
+                    PendingExport(receipt, authority, entry.documentId, mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) {
                     denied = true
                     null
@@ -2374,15 +2391,16 @@ class MainActivity : Activity() {
             task = worker.submit {
                 val completed = try {
                     val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
+                    val scope = pending.sourceScope
+                    fun sourceGranted(): Boolean = scope?.allGranted(::previewGrantsPresent) ?: true
+                    if (!sourceGranted()) throw SecurityException("Export source grant revoked")
                     if (pending.mergeSources != null) {
-                        val root = requireNotNull(pending.mergeRoot)
-                        if (!isGrantedTree(root)) throw SecurityException("Merge source grant revoked")
                         exporter.exportMergedCreated(pending.receipt,target,pending.mergeSources,
-                            pending.mime,cancellation,{ isGrantedTree(root) },observer)
+                            pending.mime,cancellation,::sourceGranted,observer)
                     } else if (pending.authority == null && pending.sourceId == null)
                         exporter.exportPrivateCreated(pending.receipt,target,pending.mime,cancellation,observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
-                        requireNotNull(pending.sourceId),pending.mime,cancellation,observer)
+                        requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer)
                     true
                 } catch (_: Exception) {
                     false
@@ -3465,7 +3483,10 @@ class MainActivity : Activity() {
                     if (!isGrantedTree(selected)) throw SecurityException("Draft scope denied")
                     val request = SafNewDocumentExporter(applicationContext, stager)
                         .createIntent(payload.name, payload.mime)
-                    PendingExport(receipt, authority, payload.sourceId, payload.mime) to request
+                    val sourceEntry = snapshot.entries.singleOrNull { it.documentId == payload.sourceId }
+                        ?: throw java.io.IOException("Draft source no longer uniquely observed")
+                    PendingExport(receipt, authority, payload.sourceId, payload.mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(sourceEntry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -3709,7 +3730,8 @@ class MainActivity : Activity() {
                     if (stager.checkpoint(receipt.operationId)?.mergeSourcesSha256 != sources.commitment)
                         throw java.io.IOException("Merge source binding mismatch")
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,null,null,mime,sources,selected) to request
+                    PendingExport(receipt,null,null,mime,sources,selected,
+                        ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(manifestEntry)+ordered,snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -3864,7 +3886,8 @@ class MainActivity : Activity() {
                     else reader.stagePart(selected,selectedTrail.currentId,entry,snapshot,cancellation,manifest,index,stager,id)
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -4086,7 +4109,7 @@ class MainActivity : Activity() {
                                                snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
         if (!allowScopedSnapshot(tab,snapshot)) return
         val generated = ChecksumManifest.generate(evidence,entry,snapshot) ?: return
-        val authority = tab.root.authority ?: return
+        if (tab.root.authority == null) return
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.manifest_export)
             .setMessage(getString(R.string.manifest_export_notice,generated.trimEnd('\n')))
@@ -4100,7 +4123,9 @@ class MainActivity : Activity() {
                 val bytes = generated.toByteArray(Charsets.UTF_8)
                 preparePrivateTextExport("checksum.sha256.txt","text/plain",bytes.size.toLong(),
                     ChecksumManifest.MAX_EXPORT_BYTES.toLong(),
-                    source=authority to entry.documentId) { java.io.ByteArrayInputStream(bytes) }
+                    source=ExportSourceScope.capture(tab.root,tab.trail.currentId,listOf(entry),snapshot)) {
+                        java.io.ByteArrayInputStream(bytes)
+                    }
             }
         }
     }
@@ -4410,7 +4435,8 @@ class MainActivity : Activity() {
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager)
                         .createIntent(member.name.substringAfterLast('/'),mime)
-                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -4608,7 +4634,8 @@ class MainActivity : Activity() {
                         entry,snapshot,cancellation,stager,id)
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -4662,7 +4689,8 @@ class MainActivity : Activity() {
                         entry,snapshot,cancellation,stager,UUID.randomUUID())
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager).createIntent(name,mime)
-                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {
@@ -4735,7 +4763,8 @@ class MainActivity : Activity() {
                     cancellation.throwIfCanceled()
                     val request = SafNewDocumentExporter(applicationContext,stager)
                         .createIntent(ZipExtractionPolicy.name(member),mime)
-                    PendingExport(receipt,authority,entry.documentId,mime) to request
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)) to request
                 } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 runOnUiThread {

@@ -71,9 +71,11 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
 
     fun exportCreated(receipt: PrivateStageReceipt, result: Intent, sourceAuthority: String,
                       sourceId: String, mime: String, cancellation: CancellationSignal,
+                      sourceGranted: () -> Boolean,
                       progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt {
         require(sourceAuthority.isNotBlank() && sourceId.isNotBlank())
-        return exportCreatedInternal(receipt,result,sourceAuthority,sourceId,mime,cancellation,progress)
+        return exportCreatedInternal(receipt,result,sourceAuthority,sourceId,mime,cancellation,progress,
+            cancelled={ !sourceGranted() })
     }
 
     /** A verified app-private source has no external provider identity. Still
