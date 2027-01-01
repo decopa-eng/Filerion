@@ -777,4 +777,7 @@
     <string name="recovery_review_failed">Unable to verify the interrupted export. Choose the exact original target; inaccessible, changed or oversized data may prevent verification. Recovery remains protected.</string>
     <string name="recovery_review_match">Observed export target matches the recorded length and SHA-256. Recovery remains protected; this is not a durability guarantee.</string>
     <string name="recovery_review_different">Observed export target differs from the recorded length or SHA-256. Recovery remains protected; no file was changed.</string>
+
+    <string name="recovery_independent_save">Save independent recovery copy</string>
+    <string name="recovery_independent_confirm">Create a new verified private copy of the retained data, then select a new empty destination in the system picker. The old recovery record and data remain protected. The original recorded destination is rejected for writing; physical aliases cannot be detected reliably, so choose an unrelated new document. The picker itself may create a document before verification. No automatic replay or overwrite. Extra temporary storage is required.</string>
 </resources>

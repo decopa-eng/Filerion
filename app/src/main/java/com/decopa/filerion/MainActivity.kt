@@ -266,8 +266,11 @@ class MainActivity : Activity() {
                                      val sourceId: String?, val mime: String,
                                      val mergeSources: MergeSourceExclusion? = null,
                                      val mergeRoot: Uri? = null,
-                                     val sourceScope: ExportSourceScope<Uri>? = null) {
+                                     val sourceScope: ExportSourceScope<Uri>? = null,
+                                     val recoveryExclusion: MergeSourceExclusion? = null) {
         init {
+            require(recoveryExclusion == null || (recoveryExclusion.count == 1 &&
+                authority == null && mergeSources == null && sourceScope == null))
             require((authority == null) == (sourceId == null))
             require((mergeSources == null) == (mergeRoot == null))
             require(mergeSources == null || authority == null)
@@ -1085,12 +1088,34 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_review_title)
             .setMessage(R.string.recovery_review_confirm)
             .setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.recovery_review_choose,null).create()
+            .setPositiveButton(R.string.recovery_review_choose,null)
+            .apply {
+                if (candidate.checkpoint.mergeSourcesSha256 == null)
+                    setNeutralButton(R.string.recovery_independent_save,null)
+            }.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
             consumePrivateDialog(dialog) { launchRecoveryReview(candidate) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { confirmIndependentRecoveryCopy(candidate) }
+        }
+    }
+
+    private fun confirmIndependentRecoveryCopy(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy || recoveryCheckSession.busy ||
+            candidate.checkpoint.mergeSourcesSha256 != null) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_independent_save)
+            .setMessage(R.string.recovery_independent_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.recovery_independent_save,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { prepareRecoveryExport(candidate,independent=true) }
         }
     }
 
@@ -1290,9 +1315,11 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun prepareRecoveryExport(candidate: RecoveryCandidate) {
-        if (!active || loading || pickerOpen || exportSession.busy ||
-            (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED || candidate.checkpoint.mergeSourcesSha256 != null)) return
+    private fun prepareRecoveryExport(candidate: RecoveryCandidate,independent: Boolean = false) {
+        if (!active || loading || pickerOpen || exportSession.busy || recoveryCheckSession.busy ||
+            candidate.checkpoint.mergeSourcesSha256 != null ||
+            (if (independent) candidate.checkpoint.progress.phase !in setOf(CopyPhase.PUBLISHING,CopyPhase.UNRESOLVED)
+                else candidate.checkpoint.progress.phase != CopyPhase.VERIFIED)) return
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -1307,7 +1334,10 @@ class MainActivity : Activity() {
                     val checkpoint = candidate.checkpoint
                     if (stager.checkpoint(checkpoint.id) != checkpoint)
                         throw java.io.IOException("Recovery selection changed")
-                    val receipt = stager.revalidate(checkpoint.id) { cancellation.isCanceled }
+                    val cloned = if (independent) stager.cloneInterruptedExport(candidate,UUID.randomUUID()) {
+                        cancellation.isCanceled
+                    } else null
+                    val receipt = cloned?.first ?: stager.revalidate(checkpoint.id) { cancellation.isCanceled }
                     if (receipt.evidence != checkpoint.evidence ||
                         receipt.evidence.bytes > ExportPolicy.MAX_BYTES)
                         throw java.io.IOException("Recovery receipt rejected")
@@ -1317,7 +1347,7 @@ class MainActivity : Activity() {
                     val mime = "application/octet-stream"
                     val request = SafNewDocumentExporter(applicationContext,stager)
                         .createIntent("recovered-"+receipt.operationId+".bin",mime)
-                    PendingExport(receipt,null,null,mime) to request
+                    PendingExport(receipt,null,null,mime,recoveryExclusion=cloned?.second) to request
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -2820,7 +2850,10 @@ class MainActivity : Activity() {
                     val scope = pending.sourceScope
                     fun sourceGranted(): Boolean = scope?.allGranted(::previewGrantsPresent) ?: true
                     if (!sourceGranted()) throw SecurityException("Export source grant revoked")
-                    if (pending.mergeSources != null) {
+                    if (pending.recoveryExclusion != null) {
+                        exporter.exportMergedCreated(pending.receipt,target,pending.recoveryExclusion,
+                            pending.mime,cancellation,::sourceGranted,observer)
+                    } else if (pending.mergeSources != null) {
                         exporter.exportMergedCreated(pending.receipt,target,pending.mergeSources,
                             pending.mime,cancellation,::sourceGranted,observer)
                     } else if (pending.authority == null && pending.sourceId == null)

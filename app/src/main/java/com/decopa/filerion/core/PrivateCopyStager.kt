@@ -641,6 +641,38 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Fresh independent private copy of an explicitly reviewed uncertain
+     * export. Never rearm the old operation or drop a prior source-set
+     * commitment whose identities cannot be reconstructed. The new stage's
+     * journal binds the old target exclusion before any external publication.
+     * This is an exact canonical URI exclusion, not physical alias detection. */
+    @Synchronized
+    internal fun cloneInterruptedExport(candidate: RecoveryCandidate,newId: UUID,
+                                        cancelled: () -> Boolean): Pair<PrivateStageReceipt,MergeSourceExclusion> {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        try {
+            val current = checkpoints.read(candidate.checkpoint.id)
+                ?: throw IOException("Missing recovery checkpoint")
+            if (current != candidate.checkpoint || newId == current.id ||
+                !eligibleExternalReview(current) || current.mergeSourcesSha256 != null ||
+                !Files.notExists(publishedPath(current.id),LinkOption.NOFOLLOW_LINKS))
+                throw IOException("Recovery copy unavailable")
+            val evidence = requireNotNull(current.evidence)
+            val exclusion = MergeSourceExclusion.forRecoveryTarget(requireNotNull(current.externalTargetSha256))
+            val source = stagePath(current.id)
+            val attrs = Files.readAttributes(source,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
+            if (!attrs.isRegularFile || attrs.size() != evidence.bytes)
+                throw IOException("Invalid recovery stage")
+            val receipt = stageOwned(newId,ExportPolicy.MAX_BYTES,evidence.bytes,cancelled,{},
+                { consume ->
+                    consume({ Files.newInputStream(source,LinkOption.NOFOLLOW_LINKS) },cancelled,evidence.bytes)
+                    if (checkpoints.read(current.id) != current) throw IOException("Recovery checkpoint changed")
+                },evidence,mergeSourcesSha256=exclusion.commitment)
+            return receipt to exclusion
+        } finally { staging = false }
+    }
+
     private fun eligibleRecovery(value: CopyCheckpoint): Boolean =
         value.evidence != null && when (value.progress.phase) {
             CopyPhase.VERIFIED -> value.revision == 2L && value.externalTargetSha256 == null

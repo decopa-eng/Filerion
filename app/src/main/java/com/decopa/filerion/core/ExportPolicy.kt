@@ -50,16 +50,22 @@ internal class ExportSourceScope<T : Any> private constructor(
 
 /** Exact canonical document identity exclusion, not physical alias detection.
  * Retain a sorted-set commitment in the journal, never raw provider IDs. */
-internal class MergeSourceExclusion(fingerprints: List<String>) {
+internal class MergeSourceExclusion private constructor(fingerprints: List<String>, minimum: Int) {
+    constructor(fingerprints: List<String>) : this(fingerprints,2)
     private val sorted = fingerprints.sorted()
     init {
-        require(sorted.size in 2..65 && sorted.toSet().size == sorted.size &&
+        require(sorted.size in minimum..65 && sorted.toSet().size == sorted.size &&
             sorted.all(::validFingerprint))
     }
     val count: Int get() = sorted.size
     val commitment = fingerprint("FILERION-MERGE-SOURCES-1\n"+sorted.joinToString("\n"))
     fun excludes(target: String): Boolean = target in sorted
     companion object {
+        /** Reuse the journal's exclusion-set commitment for a single prior
+         * export target. Ordinary merge callers still require 2..65 sources. */
+        fun forRecoveryTarget(target: String): MergeSourceExclusion =
+            MergeSourceExclusion(listOf(target),1)
+
         fun validFingerprint(value: String): Boolean =
             value.length == 64 && value.all { it in '0'..'9' || it in 'a'..'f' }
         fun fingerprint(canonical: String): String =

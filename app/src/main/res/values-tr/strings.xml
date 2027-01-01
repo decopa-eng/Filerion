@@ -777,4 +777,7 @@
     <string name="recovery_review_failed">Kesintili dışa aktarma doğrulanamadı. Özgün hedefin aynısını seçin; erişilemeyen, değişmiş veya sınırı aşan veriler doğrulamayı engelleyebilir. Kurtarma kaydı korunur.</string>
     <string name="recovery_review_match">Gözlemlenen dışa aktarma hedefi kayıtlı uzunluk ve SHA-256 ile eşleşiyor. Kurtarma kaydı korunur; kalıcılık garantisi değildir.</string>
     <string name="recovery_review_different">Gözlemlenen dışa aktarma hedefinin uzunluğu veya SHA-256 değeri kayıtla farklı. Kurtarma kaydı korunur; hiçbir dosya değiştirilmedi.</string>
+
+    <string name="recovery_independent_save">Bağımsız kurtarma kopyası kaydet</string>
+    <string name="recovery_independent_confirm">Saklanan verinin yeni doğrulanmış özel kopyası oluşturulur, ardından sistem seçicisinde yeni ve boş bir hedef seçilir. Eski kurtarma kaydı ve veriler korunur. Kayıtlı özgün hedefe yazma reddedilir; fiziksel takma kimlikler güvenilir biçimde saptanamadığından ilgisiz yeni bir belge seçin. Seçici doğrulamadan önce belge oluşturabilir. Otomatik yeniden deneme veya üzerine yazma yapılmaz. Ek geçici depolama gerekir.</string>
 </resources>

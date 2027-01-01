@@ -17,8 +17,7 @@ class RecoveryInventoryTest {
         try { block() } catch (_: IOException) { return }
         throw AssertionError("Expected IOException")
     }
-    private class Target : NewDocumentTarget {
-        override val fingerprint = "a".repeat(64)
+    private class Target(override val fingerprint: String = "a".repeat(64)) : NewDocumentTarget {
         private val data = ByteArrayOutputStream()
         override fun checkEmpty() { check(data.size() == 0) }
         override fun openOutput() = data
@@ -122,6 +121,51 @@ class RecoveryInventoryTest {
         Files.write(root.resolve("${receipt.operationId}.stage"),"bad".toByteArray())
         expectIo { stager.reviewExternalRecovery(candidate,fingerprint,
             { error("Corrupt stage must not open target") },{ false }) {} }
+    }
+
+    @Test fun independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(UUID.randomUUID(),::source,3)
+        val oldFingerprint = "b".repeat(64)
+        CopyCheckpointStore(root).beginExternalPublication(receipt.operationId,2,oldFingerprint)
+        stager.recoverInterrupted(receipt.operationId)
+        val original = stager.recoveryInventory().externalReviews.single()
+        val oldJournal = Files.readAllBytes(root.resolve("${receipt.operationId}.checkpoint"))
+        expectIo { stager.cloneInterruptedExport(original,receipt.operationId) { false } }
+        expectIo { stager.cloneInterruptedExport(original,UUID.randomUUID()) { true } }
+        val newId = UUID.randomUUID()
+        val (copy,exclusion) = stager.cloneInterruptedExport(original,newId) { false }
+        assertEquals(newId,copy.operationId)
+        assertEquals(receipt.evidence,copy.evidence)
+        assertEquals(1,exclusion.count)
+        assertEquals(exclusion.commitment,stager.checkpoint(newId)?.mergeSourcesSha256)
+        val previousTarget = Target(oldFingerprint)
+        expectIo { stager.exportMergedDocument(copy,previousTarget,exclusion) }
+        expectIo { stager.exportNewDocument(copy,Target()) }
+        assertEquals(0,previousTarget.openRead().readBytes().size)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(newId)?.progress?.phase)
+        val newTarget = Target()
+        stager.exportMergedDocument(copy,newTarget,exclusion)
+        assertArrayEquals("abc".toByteArray(),newTarget.openRead().readBytes())
+        assertEquals(CopyPhase.COMMITTED,stager.checkpoint(newId)?.progress?.phase)
+        assertArrayEquals(oldJournal,Files.readAllBytes(root.resolve("${receipt.operationId}.checkpoint")))
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("${receipt.operationId}.stage")))
+        assertEquals(original,stager.recoveryInventory().externalReviews.single())
+        Files.write(root.resolve("${receipt.operationId}.stage"),"bad".toByteArray())
+        expectIo { stager.cloneInterruptedExport(original,UUID.randomUUID()) { false } }
+        assertArrayEquals(oldJournal,Files.readAllBytes(root.resolve("${receipt.operationId}.checkpoint")))
+        // A derived export's missing prior source-set identities cannot be dropped.
+        val secondRoot = temporary.newFolder().toPath()
+        val bound = PrivateCopyStager(secondRoot)
+        val exclusions = MergeSourceExclusion(listOf("c".repeat(64),"d".repeat(64)))
+        val generated = ByteArray(22)
+        val staged = bound.stageGeneratedArchive(UUID.randomUUID(),{ ByteArrayInputStream(generated) },
+            generated.size.toLong(),exclusions) { false }
+        CopyCheckpointStore(secondRoot).beginExternalPublication(staged.operationId,2,oldFingerprint,exclusions.commitment)
+        val protected = bound.recoveryInventory().externalReviews.single()
+        expectIo { bound.cloneInterruptedExport(protected,UUID.randomUUID()) { false } }
+        assertEquals(protected.checkpoint,bound.checkpoint(staged.operationId))
     }
 
     @Test fun changedBytesAndSymlinkCannotBeDiscarded() {
