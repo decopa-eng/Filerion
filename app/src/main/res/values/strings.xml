@@ -687,4 +687,15 @@
     <string name="folder_views_clear_all">Clear all folder views</string>
     <string name="folder_views_clear_confirm">Remove all saved folder-specific view preferences? No files or grants are changed.</string>
     <string name="folder_views_limit">Folder view limit reached (64). Forget an existing view or clear all first.</string>
+    <string name="pinned_folders_title">Saved folder shortcuts</string>
+    <string name="pinned_folders_notice">%1$d saved for this reopened root. Save up to 16 shortcuts across roots, 16 levels each. The folder label and identity fingerprints remain locally after closing the app. No access grant is stored. Renamed, moved, missing or denied folders are unavailable; provider ID reuse cannot be ruled out.</string>
+    <string name="pinned_folder_row">%1$d. %2$s (level %3$d)</string>
+    <string name="pinned_folder_remove">Forget %1$s</string>
+    <string name="pinned_folder_save">Save current folder permanently</string>
+    <string name="pinned_folders_clear">Forget all saved folder shortcuts</string>
+    <string name="pinned_folders_clear_confirm">Remove shortcuts for all roots? No files or access grants are changed.</string>
+    <string name="pinned_folder_saved">Folder shortcut saved locally.</string>
+    <string name="pinned_folders_removed">Saved folder shortcuts removed.</string>
+    <string name="pinned_folders_limit">Saved shortcut limit reached (16). Forget an existing shortcut first.</string>
+    <string name="pinned_folders_failed">Unable to read or change saved folder shortcuts.</string>
 </resources>

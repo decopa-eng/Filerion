@@ -35,6 +35,7 @@ import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
 import com.decopa.filerion.core.TreeReadScope
 import com.decopa.filerion.core.FolderShortcuts
+import com.decopa.filerion.core.PinnedFolders
 import com.decopa.filerion.core.RecentPreviews
 import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
@@ -5004,6 +5005,176 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun showPinnedFolders(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,saved: PinnedFolders) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val items = saved.forRoot(tab.root.toString())
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.pinned_folders_notice,items.size)
+                isSaveEnabled = false
+            })
+        }
+        lateinit var dialog: AlertDialog
+        fun action(index: Int,record: PinnedFolders.Pin? = null) =
+            consumeScopedDialog(dialog,tab,snapshot) { pinnedFolderAction(tab,snapshot,index,record) }
+        for ((index,pin) in items.withIndex()) {
+            val label = getString(R.string.pinned_folder_row,index+1,pin.label,pin.steps.size)
+            content.addView(Button(this).apply {
+                text = label
+                setOnClickListener { action(3,pin) }
+            })
+            content.addView(Button(this).apply {
+                text = getString(R.string.pinned_folder_remove,label)
+                setOnClickListener { action(2,pin) }
+            })
+        }
+        if (tab.trail.depth in 1..PinnedFolders.MAX_DEPTH) content.addView(Button(this).apply {
+            setText(R.string.pinned_folder_save)
+            setOnClickListener { action(1) }
+        })
+        content.addView(Button(this).apply {
+            setText(R.string.pinned_folders_clear)
+            setOnClickListener {
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    val confirm = AlertDialog.Builder(this@MainActivity)
+                        .setTitle(R.string.pinned_folders_clear)
+                        .setMessage(R.string.pinned_folders_clear_confirm)
+                        .setNegativeButton(android.R.string.cancel,null)
+                        .setPositiveButton(R.string.pinned_folders_clear,null).create()
+                    propertiesDialog = confirm
+                    confirm.setOnDismissListener { if (propertiesDialog === confirm) propertiesDialog = null }
+                    confirm.show()
+                    confirm.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+                        consumeScopedDialog(confirm,tab,snapshot) { pinnedFolderAction(tab,snapshot,4) }
+                    }
+                }
+            }
+        })
+        dialog = AlertDialog.Builder(this).setTitle(R.string.pinned_folders_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    /** Explicit private storage actions; opening never creates or persists grants.
+     * Re-read the stored record at execution, not just the old dialog's row. */
+    private fun pinnedFolderAction(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                   action: Int,pin: PinnedFolders.Pin? = null) {
+        if (action !in 0..4 || !allowScopedSnapshot(tab,snapshot)) return
+        if (!folderViewGranted(tab)) {
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return
+        }
+        val root = tab.root
+        val rootIdentity = root.toString()
+        selection.end()
+        if (action == 3) {
+            result = null
+            passiveResult = null
+        }
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var restored: PinnedFolders? = null
+                var found: PinnedFolders.Observation? = null
+                var status = R.string.pinned_folders_failed
+                try {
+                    synchronized(PinnedFolders) {
+                        cancellation.throwIfCanceled()
+                        if (!folderViewGranted(tab)) throw SecurityException("Folder scope denied")
+                        val prefs = getSharedPreferences("pinned_folders_v1",MODE_PRIVATE)
+                        val key = "pins"
+                        if (action == 4) {
+                            if (prefs.edit().remove(key).commit()) status = R.string.pinned_folders_removed
+                        } else {
+                            val raw = prefs.getString(key,null)
+                            val current = if (raw == null) PinnedFolders.empty()
+                                else PinnedFolders.decode(raw) ?: throw java.io.IOException("Invalid saved folders")
+                            when (action) {
+                                0 -> { restored = current; status = R.string.pinned_folders_title }
+                                1 -> {
+                                    val record = PinnedFolders.capture(rootIdentity,tab.trail)
+                                        ?: throw java.io.IOException("Unsupported folder")
+                                    val updated = current.with(record)
+                                    if (updated == null) status = R.string.pinned_folders_limit
+                                    else if (prefs.edit().putString(key,updated.encode()).commit())
+                                        status = R.string.pinned_folder_saved
+                                }
+                                2 -> {
+                                    if (pin != null && pin in current.forRoot(rootIdentity) &&
+                                        prefs.edit().putString(key,current.without(pin).encode()).commit())
+                                        status = R.string.pinned_folders_removed
+                                }
+                                3 -> {
+                                    if (pin == null || pin !in current.forRoot(rootIdentity))
+                                        throw java.io.IOException("Saved folder unavailable")
+                                }
+                            }
+                        }
+                    }
+                    if (action == 3) {
+                        status = R.string.folder_shortcut_unavailable
+                        val reader = SafRootReader(applicationContext)
+                        val start = SystemClock.elapsedRealtime()
+                        found = PinnedFolders.reobserve(rootIdentity,requireNotNull(pin),
+                            { cancellation.isCanceled },{ SystemClock.elapsedRealtime()-start >= PinnedFolders.MAX_MILLIS }) {
+                            parent -> reader.list(root,cancellation,parent.currentId,parent.parentId)
+                        }
+                    }
+                } catch (_: SecurityException) { status = R.string.access_denied }
+                catch (_: java.io.InterruptedIOException) { status = R.string.query_cancelled }
+                catch (_: android.os.OperationCanceledException) { status = R.string.query_cancelled }
+                catch (_: Exception) { }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        (if (action == 3) result != null else result !== snapshot)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    val observation = found
+                    if (status == R.string.access_denied || !folderViewGranted(tab) ||
+                        (observation != null && !observation.grantsPresent { checked ->
+                            folderViewGranted(tab.copy(trail=checked))
+                        })) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (observation != null) {
+                        tabs.navigate(observation.trail)
+                        if (panePair() != null) load()
+                        else {
+                            result = observation.listing
+                            recentPreviews.observeListing(tab.id,observation.trail,observation.listing)
+                            render()
+                        }
+                    } else if (restored != null && action == 0) {
+                        render()
+                        showPinnedFolders(tab,snapshot,requireNotNull(restored))
+                    } else {
+                        message = status
+                        render()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.pinned_folders_failed
+            render()
+        }
+    }
+
     private fun openFolderShortcut(shortcut: FolderShortcuts.Shortcut, expected: FolderTrail,
                                    snapshot: DirectoryResult.Entries) {
         val tab = tabs.active?.takeIf { it.id == shortcut.tabId && it.trail === expected } ?: return
@@ -5850,6 +6021,8 @@ class MainActivity : Activity() {
         if (recentTab != null && listing is DirectoryResult.Entries) {
             column.addView(button(R.string.folder_views_title,active && !loading && !pickerOpen &&
                 !exportSession.busy) { showFolderViewSettings(recentTab,listing) })
+            column.addView(button(R.string.pinned_folders_title,active && !loading && !pickerOpen &&
+                !exportSession.busy) { pinnedFolderAction(recentTab,listing,0) })
             val copied = clipboardAvailable()
             if (copied != null) {
                 column.addView(text(getString(R.string.clipboard_item,DisplayLabel.safe(copied.entry.displayName).take(240)),14f,muted))

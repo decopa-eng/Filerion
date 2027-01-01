@@ -687,4 +687,15 @@
     <string name="folder_views_clear_all">Tüm klasör görünümlerini temizle</string>
     <string name="folder_views_clear_confirm">Kaydedilmiş tüm klasöre özel görünüm ayarları kaldırılsın mı? Dosyalar ve izinler değişmez.</string>
     <string name="folder_views_limit">Klasör görünümü sınırına ulaşıldı (64). Önce bir görünümü unutun veya tümünü temizleyin.</string>
+    <string name="pinned_folders_title">Kalıcı klasör kısayolları</string>
+    <string name="pinned_folders_notice">Yeniden açılan bu kök için %1$d kısayol kayıtlı. Tüm köklerde toplam 16 kısayol, her biri en fazla 16 seviye. Klasör etiketi ve kimlik özetleri uygulama kapatılınca da yerelde kalır. Erişim izni saklanmaz. Adı değişen, taşınan, eksik veya izinsiz klasörler açılamaz; sağlayıcı kimliğinin yeniden kullanılması tamamen dışlanamaz.</string>
+    <string name="pinned_folder_row">%1$d. %2$s (%3$d. seviye)</string>
+    <string name="pinned_folder_remove">%1$s kısayolunu unut</string>
+    <string name="pinned_folder_save">Geçerli klasörü kalıcı kaydet</string>
+    <string name="pinned_folders_clear">Tüm kalıcı klasör kısayollarını unut</string>
+    <string name="pinned_folders_clear_confirm">Tüm köklerdeki kısayollar kaldırılsın mı? Dosyalar ve erişim izinleri değişmez.</string>
+    <string name="pinned_folder_saved">Klasör kısayolu yerel olarak kaydedildi.</string>
+    <string name="pinned_folders_removed">Kayıtlı klasör kısayolları kaldırıldı.</string>
+    <string name="pinned_folders_limit">Kalıcı kısayol sınırına ulaşıldı (16). Önce bir kısayolu unutun.</string>
+    <string name="pinned_folders_failed">Kalıcı klasör kısayolları okunamadı veya değiştirilemedi.</string>
 </resources>
