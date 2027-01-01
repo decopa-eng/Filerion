@@ -124,6 +124,8 @@ import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ZipMemberView
 import com.decopa.filerion.core.ZipExtractionPolicy
+import com.decopa.filerion.core.ZipCreation
+import com.decopa.filerion.storage.AppZipCreation
 import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.GitHeadPreview
@@ -1581,6 +1583,93 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun confirmZipCreation(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
+        val tab = tabs.active ?: return
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val chosen = selection.selectedVisible(visible,snapshot)?.toList() ?: return
+        if (!ZipCreation.admitted(chosen,snapshot)) {
+            message = R.string.zip_create_unsupported
+            render()
+            return
+        }
+        val names = chosen.joinToString("\n") { DisplayLabel.safe(it.displayName) }
+        val bytes = chosen.sumOf { requireNotNull(it.sizeBytes) }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_create_title)
+            .setMessage(getString(R.string.zip_create_confirm,chosen.size,formatKnownBytes(bytes),names))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.zip_create_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            if (selection.selectedVisible(visible,snapshot) != chosen) {
+                dialog.dismiss()
+                return@setOnClickListener
+            }
+            consumeScopedDialog(dialog,tab,snapshot) { prepareZipCreation(tab,snapshot,chosen) }
+        }
+    }
+
+    private fun prepareZipCreation(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries,
+                                   chosen: List<DirectoryEntry>) {
+        if (!allowScopedSnapshot(tab,snapshot) || !ZipCreation.admitted(chosen,snapshot)) return
+        val selected = tab.root
+        val authority = selected.authority ?: return
+        val selectedTrail = tab.trail
+        val mime = "application/zip"
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val archive = AppZipCreation.stage(applicationContext,selected,selectedTrail.currentId,
+                        chosen,snapshot,cancellation,stager,UUID.randomUUID())
+                    cancellation.throwIfCanceled()
+                    if (chosen.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) })
+                        throw SecurityException("ZIP source grant revoked")
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent("archive.zip",mime)
+                    val sources = archive.sources
+                    val pending = if (sources == null)
+                        PendingExport(archive.receipt,authority,chosen.single().documentId,mime)
+                    else PendingExport(archive.receipt,null,null,mime,sources,selected)
+                    pending to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || chosen.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) }) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.export_failed
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun showCleanupReview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
@@ -4744,6 +4833,7 @@ class MainActivity : Activity() {
             var mimeButton: Button? = null
             var renameButton: Button? = null
             var cleanupButton: Button? = null
+            var zipCreateButton: Button? = null
             var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
@@ -4769,6 +4859,10 @@ class MainActivity : Activity() {
                 batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
                 renameButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
                 cleanupButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
+                zipCreateButton?.isEnabled = validSelection() &&
+                    selection.selectedVisible(entryAdapter.visible(),listing)?.let {
+                        ZipCreation.admitted(it,listing)
+                    } == true
                 extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
                     SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
                 mimeButton?.isEnabled = validSelection() && selection.canSelectMatching(
@@ -4960,6 +5054,9 @@ class MainActivity : Activity() {
                 }.also { selectionActions.addView(it) }
                 renameButton = button(R.string.rename_preview,false) {
                     if (validSelection()) showRenamePreview(listing,entryAdapter.visible())
+                }.also { selectionActions.addView(it) }
+                zipCreateButton = button(R.string.zip_create_title,false) {
+                    if (validSelection()) confirmZipCreation(listing,entryAdapter.visible())
                 }.also { selectionActions.addView(it) }
                 cleanupButton = button(R.string.cleanup_title,false) {
                     if (validSelection()) showCleanupReview(listing,entryAdapter.visible())

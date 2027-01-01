@@ -610,4 +610,7 @@
     <string name="zip_extract_title">Extract selected file</string>
     <string name="zip_extract_unsupported">Only supported files up to 32 MiB can be extracted. Folders and larger files are not supported.</string>
     <string name="zip_extract_confirm">Extract this exact archive member to a new file?\n\n%1$s\n%2$s\n\nThe archive digest, expanded size and CRC will be checked before the destination picker. Only the final filename is used, not the archive path. The original archive stays unchanged. A private recovery copy may remain.</string>
+    <string name="zip_create_title">Create ZIP archive</string>
+    <string name="zip_create_unsupported">Select 1–32 supported files with known sizes, distinct portable names and a combined size up to 8 MiB.</string>
+    <string name="zip_create_confirm">Create a new ZIP from %1$d files (%2$s)?\n\n%3$s\n\nFiles are observed individually, not as an atomic snapshot. Only filenames and file contents are included. Source files are unchanged. A private recovery copy may remain.</string>
 </resources>

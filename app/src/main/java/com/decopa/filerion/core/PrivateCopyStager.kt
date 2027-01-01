@@ -126,6 +126,23 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Generated archive bytes are already fully constructed from scoped
+     * observations. Bind multi-source exclusions to the existing journal so
+     * recovery cannot silently drop the source-set commitment. */
+    @Synchronized
+    internal fun stageGeneratedArchive(id: UUID, open: () -> InputStream, bytes: Long,
+                                       sources: MergeSourceExclusion?,
+                                       cancelled: () -> Boolean): PrivateStageReceipt {
+        if (staging || bytes !in 22L..ZipCreation.MAX_ARCHIVE_BYTES)
+            throw IOException("Generated ZIP outside bound")
+        staging = true
+        try {
+            return stageOwned(id,ZipCreation.MAX_ARCHIVE_BYTES,bytes,cancelled,{},
+                { consume -> consume(open,cancelled,bytes) },null,
+                mergeSourcesSha256=sources?.commitment)
+        } finally { staging = false }
+    }
+
     /** Journal-owned ordered merge. All selected streams, closure and scope
      * post-checks must finish, and the private file must be reread before VERIFIED.
      * No external target identity or publication authority is provided. */

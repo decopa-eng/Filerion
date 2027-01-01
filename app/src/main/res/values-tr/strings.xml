@@ -610,4 +610,7 @@
     <string name="zip_extract_title">Seçili dosyayı çıkar</string>
     <string name="zip_extract_unsupported">Yalnızca 32 MiB boyutuna kadar desteklenen dosyalar çıkarılabilir. Klasörler ve daha büyük dosyalar desteklenmez.</string>
     <string name="zip_extract_confirm">Bu arşiv üyesi yeni bir dosyaya çıkarılsın mı?\n\n%1$s\n%2$s\n\nHedef seçilmeden önce arşiv özeti, açılan boyut ve CRC denetlenecek. Arşiv yolu değil yalnızca son dosya adı kullanılacak. Özgün arşiv değişmez. Özel kurtarma kopyası kalabilir.</string>
+    <string name="zip_create_title">ZIP arşivi oluştur</string>
+    <string name="zip_create_unsupported">Boyutları bilinen, farklı ve geçerli adlara sahip toplam en fazla 8 MiB boyutunda 1–32 desteklenen dosya seçin.</string>
+    <string name="zip_create_confirm">%1$d dosyadan (%2$s) yeni ZIP oluşturulsun mu?\n\n%3$s\n\nDosyalar tek tek okunur; atomik bir anlık görüntü değildir. Yalnızca dosya adları ve içerikleri eklenir. Kaynaklar değişmez. Özel kurtarma kopyası kalabilir.</string>
 </resources>
