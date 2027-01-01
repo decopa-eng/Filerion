@@ -548,6 +548,22 @@ class MainActivity : Activity() {
         return false
     }
 
+    /** A displayed row is not read authority. Check the exact current
+     * observation and local parent/target grants before exposing properties
+     * or admitting a new action. The worker still verifies live containment. */
+    private fun allowScopedEntry(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                 entry: DirectoryEntry): Boolean {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !DirectoryListing.containsUniqueRow(entry,snapshot)) return false
+        if (previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return true
+        propertiesDialog?.dismiss()
+        propertiesDialog = null
+        clearDeniedListing()
+        message = R.string.access_denied
+        render()
+        return false
+    }
+
     private fun consumeScopedDialog(dialog: AlertDialog, tab: ExplorerTab<Uri>,
                                     snapshot: DirectoryResult.Entries, action: () -> Unit) {
         if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot)) return
@@ -639,7 +655,7 @@ class MainActivity : Activity() {
 
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
-        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!allowScopedEntry(tab,snapshot,entry)) return
         val properties = EntryProperties.from(entry, snapshot) ?: return
         val unknown = getString(R.string.metadata_unknown)
         val kind = getString(when (properties.kind) {
@@ -664,7 +680,12 @@ class MainActivity : Activity() {
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
         lateinit var dialog: AlertDialog
-        fun runAction(action: () -> Unit) = consumeScopedDialog(dialog,tab,snapshot,action)
+        fun runAction(action: () -> Unit) {
+            if (propertiesDialog !== dialog || !dialog.isShowing ||
+                !allowScopedEntry(tab,snapshot,entry)) return
+            dialog.dismiss()
+            action()
+        }
         val builder = AlertDialog.Builder(this)
             .setTitle(R.string.properties)
             .setPositiveButton(android.R.string.ok, null)
@@ -2551,6 +2572,8 @@ class MainActivity : Activity() {
         }
         if (!eligible || (videoSubtitle != null && (mode != PreviewMode.VIDEO ||
             !SubtitlePreview.playbackEligible(videoSubtitle,snapshot)))) return
+        if (!allowScopedEntry(tab,snapshot,entry) ||
+            (videoSubtitle != null && !allowScopedEntry(tab,snapshot,videoSubtitle))) return
         val tabId = tab.id
         val selectedTrail = tab.trail
         val token = epoch.begin()
