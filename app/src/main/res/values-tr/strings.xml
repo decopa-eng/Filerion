@@ -679,4 +679,12 @@
     <string name="png_scrub_title">Metadatası temizlenmiş PNG kopyası oluştur</string>
     <string name="png_scrub_confirm">%1$s dosyasından %2$s oluşturulsun mu? Özgün sıkıştırılmış görüntü verisi, gerekli palet ve saydamlık korunur; metin, EXIF, profiller ve zaman bilgileri dahil diğer yardımcı bölümler kaldırılır. Yalnızca en fazla 4 MiB ve kenar başına 2048 piksel, sabit, geçmesiz 8 bit PNG. Kaydetmeden önce çözümlenen sRGB piksellerinin eşitliği doğrulanır. Özgün dosya değişmez. Görünen bilgiler, kullanılmayan palet renkleri, steganografi, dosya adı ve hedef zaman damgaları anonimleştirilmez.</string>
     <string name="png_scrub_failed">PNG kopyası çözümlenen pikseller değiştirilmeden temizlenemedi veya doğrulanamadı.</string>
+    <string name="folder_views_title">Klasör görünüm ayarları</string>
+    <string name="folder_views_notice">Geçerli sıralama: %1$s. Kategori: %2$s. En fazla 64 klasör kimliği özeti yerel olarak saklanır. Yetkili klasörü yeniden açıp ayarlarını açıkça uygulayın. Adlar, konumlar, aramalar ve erişim izinleri saklanmaz. Sağlayıcı kimliği yeniden kullanılırsa eski ayar eşleşebilir.</string>
+    <string name="folder_views_save">Bu klasör görünümünü kaydet</string>
+    <string name="folder_views_apply">Bu klasör görünümünü uygula</string>
+    <string name="folder_views_forget">Bu klasör görünümünü unut</string>
+    <string name="folder_views_clear_all">Tüm klasör görünümlerini temizle</string>
+    <string name="folder_views_clear_confirm">Kaydedilmiş tüm klasöre özel görünüm ayarları kaldırılsın mı? Dosyalar ve izinler değişmez.</string>
+    <string name="folder_views_limit">Klasör görünümü sınırına ulaşıldı (64). Önce bir görünümü unutun veya tümünü temizleyin.</string>
 </resources>

@@ -73,6 +73,15 @@ internal class ExplorerTabs<T : Any> {
         return cleared
     }
 
+    /** Apply one folder's preferences to the exact current tab; preserve
+     * the root, trail and search text, never alter other tabs. */
+    fun applyFolderView(expected: ExplorerTab<T>,view: WorkspaceViewPreset.View): Boolean {
+        val index = items.indexOfFirst { it === expected && it.id == activeId }
+        if (index < 0) return false
+        items[index] = expected.copy(order=view.order,type=view.type)
+        return true
+    }
+
     /** Apply preferences only to the exact current ordered tab instances.
      * Never create, navigate, relink or grant access to a root. */
     fun applyViewPreset(expected: List<ExplorerTab<T>>, preset: WorkspaceViewPreset): Boolean {

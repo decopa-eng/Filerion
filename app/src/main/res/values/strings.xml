@@ -679,4 +679,12 @@
     <string name="png_scrub_title">Create metadata-cleaned PNG copy</string>
     <string name="png_scrub_confirm">Create %2$s from %1$s? Keep original compressed image data, required palette and transparency; remove other ancillary chunks including text, EXIF, profiles and timestamps. Only static noninterlaced 8-bit PNG up to 4 MiB and 2048 pixels per edge. Verify identical decoded sRGB pixels before saving. Original remains unchanged. Visible information, unused palette colors, steganography, filename and destination timestamps are not anonymized.</string>
     <string name="png_scrub_failed">PNG copy could not be cleaned or verified without changing decoded pixels.</string>
+    <string name="folder_views_title">Folder view settings</string>
+    <string name="folder_views_notice">Current sort: %1$s. Category: %2$s. Save up to 64 exact folder identity fingerprints locally. Reopen the authorized folder and explicitly apply its settings. No names, locations, searches or access grants are saved. A reused provider ID may match old preferences.</string>
+    <string name="folder_views_save">Save this folder view</string>
+    <string name="folder_views_apply">Apply this folder view</string>
+    <string name="folder_views_forget">Forget this folder view</string>
+    <string name="folder_views_clear_all">Clear all folder views</string>
+    <string name="folder_views_clear_confirm">Remove all saved folder-specific view preferences? No files or grants are changed.</string>
+    <string name="folder_views_limit">Folder view limit reached (64). Forget an existing view or clear all first.</string>
 </resources>

@@ -40,6 +40,7 @@ import com.decopa.filerion.core.FolderAddress
 import com.decopa.filerion.core.ExplorerTabs
 import com.decopa.filerion.core.WorkspaceViewPreset
 import com.decopa.filerion.core.RootViewPreset
+import com.decopa.filerion.core.FolderViewSettings
 import com.decopa.filerion.storage.SafScopedReader
 import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
@@ -5233,6 +5234,148 @@ class MainActivity : Activity() {
     }
 
     /** Explicit persistence of nonsecret view settings, not saved locations. */
+    /** Folder preferences are not locators or grants. Recheck the exact
+     * current root, parent and folder permission before reading/applying. */
+    private fun folderViewGranted(tab: ExplorerTab<Uri>): Boolean = try {
+        val root = tab.root
+        val scope = TreeReadScope.resolve(DocumentsContract.getTreeDocumentId(root),
+            tab.trail.currentId,tab.trail.parentId)
+        scope != null && scope.grantsPresent({ isGrantedTree(root) }) { id ->
+            val uri = DocumentsContract.buildDocumentUriUsingTree(root,id)
+            checkUriPermission(uri,Process.myPid(),Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+        }
+    } catch (_: RuntimeException) { false }
+
+    private fun showFolderViewSettings(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        if (!folderViewGranted(tab)) {
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return
+        }
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+        }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.folder_views_notice,orderLabel(tab.order),filterLabel(tab.type))
+            isSaveEnabled = false
+        })
+        lateinit var dialog: AlertDialog
+        val choices = listOf(R.string.folder_views_save,R.string.folder_views_apply,
+            R.string.folder_views_forget,R.string.folder_views_clear_all)
+        choices.forEachIndexed { action,label ->
+            content.addView(Button(this).apply {
+                setText(label)
+                setOnClickListener {
+                    consumeScopedDialog(dialog,tab,snapshot) {
+                        if (action == 3) {
+                            val confirm = AlertDialog.Builder(this@MainActivity)
+                                .setTitle(R.string.folder_views_clear_all)
+                                .setMessage(R.string.folder_views_clear_confirm)
+                                .setNegativeButton(android.R.string.cancel,null)
+                                .setPositiveButton(R.string.folder_views_clear_all,null).create()
+                            propertiesDialog = confirm
+                            confirm.setOnDismissListener { if (propertiesDialog === confirm) propertiesDialog = null }
+                            confirm.show()
+                            confirm.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+                                consumeScopedDialog(confirm,tab,snapshot) { folderViewAction(tab,snapshot,action) }
+                            }
+                        } else folderViewAction(tab,snapshot,action)
+                    }
+                }
+            })
+        }
+        dialog = AlertDialog.Builder(this).setTitle(R.string.folder_views_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun folderViewAction(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,action: Int) {
+        if (action !in 0..3 || !allowScopedSnapshot(tab,snapshot)) return
+        if (!folderViewGranted(tab)) {
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return
+        }
+        selection.end()
+        val token = epoch.begin()
+        loading = true
+        folderPickerNotice = null
+        render()
+        try {
+            task = worker.submit {
+                var restored: WorkspaceViewPreset.View? = null
+                val status = try {
+                    synchronized(FolderViewSettings) {
+                        if (Thread.currentThread().isInterrupted || !folderViewGranted(tab))
+                            throw SecurityException("Folder settings scope revoked")
+                        val prefs = getSharedPreferences("workspace_views_v1",MODE_PRIVATE)
+                        val key = "folder_views"
+                        if (action == 3) {
+                            if (prefs.edit().remove(key).commit()) R.string.workspace_views_forgotten
+                            else R.string.workspace_views_failed
+                        } else {
+                            val identity = FolderViewSettings.identity(tab.root.toString(),tab.trail)
+                            val raw = prefs.getString(key,null)
+                            val saved = if (raw == null) FolderViewSettings.empty()
+                                else FolderViewSettings.decode(raw) ?: throw java.io.IOException("Invalid folder preferences")
+                            when (action) {
+                                0 -> {
+                                    val next = saved.with(identity,WorkspaceViewPreset.View(tab.order,tab.type))
+                                    if (next == null) R.string.folder_views_limit
+                                    else if (prefs.edit().putString(key,next.encode()).commit()) R.string.workspace_views_saved
+                                    else R.string.workspace_views_failed
+                                }
+                                1 -> {
+                                    restored = saved.get(identity)
+                                    if (restored == null) R.string.workspace_views_missing else R.string.workspace_views_applied
+                                }
+                                2 -> {
+                                    val next = saved.without(identity)
+                                    if (prefs.edit().putString(key,next.encode()).commit()) R.string.workspace_views_forgotten
+                                    else R.string.workspace_views_failed
+                                }
+                                else -> R.string.workspace_views_failed
+                            }
+                        }
+                    }
+                } catch (_: SecurityException) { R.string.access_denied }
+                catch (_: Exception) { R.string.workspace_views_failed }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || result !== snapshot) return@runOnUiThread
+                    task = null
+                    loading = false
+                    if (status == R.string.access_denied || !folderViewGranted(tab)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                        return@runOnUiThread
+                    }
+                    val view = restored
+                    if (status == R.string.workspace_views_applied && view != null &&
+                        tabs.applyFolderView(tab,view)) {
+                        finishWorkspaceViewApply()
+                        return@runOnUiThread
+                    }
+                    folderPickerNotice = status
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            folderPickerNotice = R.string.workspace_views_failed
+            render()
+        }
+    }
+
     private fun showWorkspaceViews() {
         if (!active || loading || pickerOpen || exportSession.busy) return
         propertiesDialog?.dismiss()
@@ -5364,8 +5507,10 @@ class MainActivity : Activity() {
                             if (restored == null) R.string.workspace_views_missing
                             else R.string.workspace_views_applied
                         }
-                        2 -> if (preferences.edit().remove("preset").remove("root_preset").commit())
-                            R.string.workspace_views_forgotten else R.string.workspace_views_failed
+                        2 -> synchronized(FolderViewSettings) {
+                            if (preferences.edit().remove("preset").remove("root_preset").remove("folder_views").commit())
+                                R.string.workspace_views_forgotten else R.string.workspace_views_failed
+                        }
                         4 -> if (preferences.edit().putString("root_preset",requireNotNull(rootCaptured).encode()).commit())
                             R.string.workspace_roots_saved else R.string.workspace_views_failed
                         5 -> {
@@ -5623,6 +5768,8 @@ class MainActivity : Activity() {
         val listing = result
         val recentTab = tabs.active
         if (recentTab != null && listing is DirectoryResult.Entries) {
+            column.addView(button(R.string.folder_views_title,active && !loading && !pickerOpen &&
+                !exportSession.busy) { showFolderViewSettings(recentTab,listing) })
             val copied = clipboardAvailable()
             if (copied != null) {
                 column.addView(text(getString(R.string.clipboard_item,DisplayLabel.safe(copied.entry.displayName).take(240)),14f,muted))
