@@ -31,12 +31,10 @@ internal object AppAudioPreview {
                     ParcelFileDescriptor.open(path.toFile(),ParcelFileDescriptor.MODE_READ_ONLY)
                 }.also { owned = it }
             }
-            if (video) {
-                inspectVideo(result,cancellation)
-                // Decoder preflight uses a descriptor that belongs only to the verified stage.
-                // Recheck the provider scope/metadata after the native call as well.
-                SafScopedReader(context).withVerifiedTarget(tree,parentId,entry,listing,cancellation) { _,_ -> Unit }
-            }
+            inspectMedia(result,cancellation,video)
+            // Preflight uses only the verified private stage. Recheck the
+            // provider scope and metadata after the native call in both modes.
+            SafScopedReader(context).withVerifiedTarget(tree,parentId,entry,listing,cancellation) { _,_ -> Unit }
             cancellation.throwIfCanceled()
             owned = null
             return result
@@ -45,7 +43,7 @@ internal object AppAudioPreview {
 
     /** Metadata preflight before a player/surface is created. Platform extractor
      * resource use and native parsing still require device qualification. */
-    private fun inspectVideo(fd: ParcelFileDescriptor,cancellation: CancellationSignal) {
+    private fun inspectMedia(fd: ParcelFileDescriptor,cancellation: CancellationSignal,videoMode: Boolean) {
         val extractor = MediaExtractor()
         try {
             cancellation.throwIfCanceled()
@@ -54,13 +52,19 @@ internal object AppAudioPreview {
             if (count !in 1..16) throw IOException("Unsupported media track count")
             var audio = 0
             var video = 0
+            var audioDurationUs: Long? = null
             for (index in 0 until count) {
                 cancellation.throwIfCanceled()
                 val format = extractor.getTrackFormat(index)
                 val mime = format.getString(MediaFormat.KEY_MIME) ?: throw IOException("Missing track MIME")
-                if (mime.startsWith("audio/")) audio++
+                if (mime.startsWith("audio/")) {
+                    audio++
+                    if (!videoMode && format.containsKey(MediaFormat.KEY_DURATION))
+                        audioDurationUs = format.getLong(MediaFormat.KEY_DURATION)
+                }
                 if (mime.startsWith("video/")) {
                     video++
+                    if (!videoMode) throw IOException("Video track in audio preview")
                     if (!format.containsKey(MediaFormat.KEY_WIDTH) || !format.containsKey(MediaFormat.KEY_HEIGHT) ||
                         !AudioPreviewPolicy.validVideoSize(format.getInteger(MediaFormat.KEY_WIDTH),
                             format.getInteger(MediaFormat.KEY_HEIGHT))) throw IOException("Video dimensions exceed bound")
@@ -69,7 +73,10 @@ internal object AppAudioPreview {
                         throw IOException("Video duration outside bound")
                 }
             }
-            if (video != 1 || audio > 1) throw IOException("Unsupported media tracks")
+            if (videoMode) {
+                if (video != 1 || audio > 1) throw IOException("Unsupported media tracks")
+            } else if (!AudioPreviewPolicy.validAudioPreflight(count,audio,video,audioDurationUs))
+                throw IOException("Unsupported audio tracks or duration")
             cancellation.throwIfCanceled()
         } finally { extractor.release() }
     }

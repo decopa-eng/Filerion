@@ -30,6 +30,15 @@ internal object AudioPreviewPolicy {
     fun validVideoTracks(duration: Int,total: Int,audio: Int,video: Int,width: Int,height: Int): Boolean =
         duration in 1..MAX_DURATION_MS && total in 1..16 && audio in 0..1 && video == 1 && audio+video <= total &&
             validVideoSize(width,height)
+    /** Extractor metadata may omit duration (or report 0/-1 for unknown).
+     * Do not treat an unknown duration as a valid playback duration: the
+     * prepared player's existing positive-duration check is still mandatory.
+     * Known out-of-budget values and wrong track topology fail before a player
+     * is created. This is not device decoder capability qualification. */
+    fun validAudioPreflight(total: Int,audio: Int,video: Int,durationUs: Long?): Boolean =
+        total in 1..16 && audio == 1 && video == 0 &&
+            (durationUs == null || durationUs in -1L..MAX_DURATION_MS.toLong()*1000L)
+
     fun validTracks(duration: Int, total: Int, audio: Int, video: Int): Boolean =
         duration in 1..MAX_DURATION_MS && total in 1..16 && audio == 1 && video == 0
     fun seek(position: Int, duration: Int, forward: Boolean): Int {

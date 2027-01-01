@@ -26,6 +26,18 @@ class AudioPreviewPolicyTest {
         assertFalse(AudioPreviewPolicy.eligible(largest,DirectoryResult.Entries(listOf(largest,largest),true)))
         val video = row.copy(mimeType="video/mp4")
         assertFalse(AudioPreviewPolicy.eligible(video,DirectoryResult.Entries(listOf(video),true)))
+        // Unknown extractor duration still requires a valid prepared duration.
+        val limit = AudioPreviewPolicy.MAX_DURATION_MS.toLong()*1000L
+        for (duration in listOf(null,-1L,0L,1L,limit))
+            assertTrue(AudioPreviewPolicy.validAudioPreflight(1,1,0,duration))
+        for (duration in listOf(-2L,limit+1,Long.MAX_VALUE))
+            assertFalse(AudioPreviewPolicy.validAudioPreflight(1,1,0,duration))
+        assertFalse(AudioPreviewPolicy.validAudioPreflight(0,1,0,null))
+        assertFalse(AudioPreviewPolicy.validAudioPreflight(17,1,0,null))
+        assertFalse(AudioPreviewPolicy.validAudioPreflight(1,0,0,null))
+        assertFalse(AudioPreviewPolicy.validAudioPreflight(2,2,0,1000L))
+        assertFalse(AudioPreviewPolicy.validAudioPreflight(2,1,1,1000L))
+        assertFalse(AudioPreviewPolicy.validTracks(0,1,1,0))
         assertTrue(AudioPreviewPolicy.validTracks(1000,1,1,0))
         assertFalse(AudioPreviewPolicy.validTracks(1000,2,1,1))
         assertFalse(AudioPreviewPolicy.validTracks(1000,2,2,0))
