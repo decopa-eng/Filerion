@@ -641,7 +641,11 @@
     <string name="audio_focus_unavailable">Audio focus unavailable. Try again.</string>
     <string name="audio_position">%1$s / %2$s</string>
     <string name="video_preview_title">Play video</string>
-    <string name="video_preview_notice">Local video up to 128 MiB, two hours and 1920 × 1080 pixels or equivalent portrait dimensions. One video track, up to one audio track. Device format support varies. Subtitles are not supported.</string>
+    <string name="video_preview_notice">Local video up to 128 MiB, two hours and 1920 × 1080 pixels or equivalent portrait dimensions. One video track, up to one audio track. Device format support varies. Optional same-folder SRT text must be selected before playback.</string>
     <string name="video_preview_unavailable">Video could not be opened or played, changed, unsupported or too large.</string>
     <string name="video_preparing">Preparing video…</string>
+    <string name="video_with_srt_utf8">Play video with SRT (UTF-8)</string>
+    <string name="video_with_srt_windows1254">Play video with SRT (Windows-1254)</string>
+    <string name="video_choose_srt">Choose a local SRT subtitle</string>
+    <string name="video_srt_selected">Subtitle: %1$s (%2$s)</string>
 </resources>

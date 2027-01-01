@@ -18,17 +18,17 @@ internal object AudioPreviewPolicy {
     private val types = setOf("audio/mpeg","audio/mp4","audio/aac","audio/flac","audio/x-flac",
         "audio/wav","audio/x-wav","audio/wave","audio/ogg","audio/opus")
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType in types && FileChecksum.eligible(entry,listing) &&
+        entry.mimeType in types && DirectoryListing.containsUniqueRow(entry,listing) && !entry.isDirectory &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES)
     private val videoTypes = setOf("video/mp4","video/webm","video/3gpp","video/x-matroska")
     fun videoEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType in videoTypes && FileChecksum.eligible(entry,listing) &&
+        entry.mimeType in videoTypes && DirectoryListing.containsUniqueRow(entry,listing) && !entry.isDirectory &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_VIDEO_BYTES)
     fun validVideoSize(width: Int,height: Int): Boolean =
         width in 1..MAX_VIDEO_EDGE && height in 1..MAX_VIDEO_EDGE &&
             width.toLong()*height <= MAX_VIDEO_PIXELS
     fun validVideoTracks(duration: Int,total: Int,audio: Int,video: Int,width: Int,height: Int): Boolean =
-        duration in 1..MAX_DURATION_MS && total in 1..16 && audio in 0..1 && video == 1 &&
+        duration in 1..MAX_DURATION_MS && total in 1..16 && audio in 0..1 && video == 1 && audio+video <= total &&
             validVideoSize(width,height)
     fun validTracks(duration: Int, total: Int, audio: Int, video: Int): Boolean =
         duration in 1..MAX_DURATION_MS && total in 1..16 && audio == 1 && video == 0

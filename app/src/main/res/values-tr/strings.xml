@@ -641,7 +641,11 @@
     <string name="audio_focus_unavailable">Ses odağı kullanılamıyor. Tekrar deneyin.</string>
     <string name="audio_position">%1$s / %2$s</string>
     <string name="video_preview_title">Video oynat</string>
-    <string name="video_preview_notice">En fazla 128 MiB, iki saat ve 1920 × 1080 piksel veya eşdeğer dikey boyutta yerel video. Bir video ve en fazla bir ses izi. Biçim desteği cihaza bağlıdır. Altyazı desteklenmez.</string>
+    <string name="video_preview_notice">En fazla 128 MiB, iki saat ve 1920 × 1080 piksel veya eşdeğer dikey boyutta yerel video. Bir video ve en fazla bir ses izi. Biçim desteği cihaza bağlıdır. İsteğe bağlı aynı klasördeki SRT metni oynatmadan önce seçilmelidir.</string>
     <string name="video_preview_unavailable">Video açılamadı, oynatılamadı, değişmiş, desteklenmiyor veya çok büyük.</string>
     <string name="video_preparing">Video hazırlanıyor…</string>
+    <string name="video_with_srt_utf8">SRT ile video oynat (UTF-8)</string>
+    <string name="video_with_srt_windows1254">SRT ile video oynat (Windows-1254)</string>
+    <string name="video_choose_srt">Yerel SRT altyazısını seç</string>
+    <string name="video_srt_selected">Altyazı: %1$s (%2$s)</string>
 </resources>

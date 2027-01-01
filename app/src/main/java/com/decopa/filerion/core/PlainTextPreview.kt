@@ -65,8 +65,17 @@ object PlainTextPreview {
                                          cancelled: () -> Boolean): TextPreview =
         readDecoded(open,expectedBytes,Charset.forName("windows-1254"),cancelled)
 
+    /** Complete subtitle text only; caller rejects a clipped result. Separate
+     * budget from the ordinary small text preview, with the same strict decoder. */
+    internal fun readSubtitleComplete(open: () -> InputStream, expectedBytes: Long?,
+                                      encoding: SubtitlePreview.Encoding, cancelled: () -> Boolean): TextPreview =
+        readDecoded(open,expectedBytes,
+            if (encoding == SubtitlePreview.Encoding.UTF8) Charsets.UTF_8 else Charset.forName("windows-1254"),
+            cancelled,SubtitlePreview.MAX_PLAYBACK_BYTES,SubtitlePreview.MAX_PLAYBACK_BYTES)
+
     private fun readDecoded(open: () -> InputStream, expectedBytes: Long?, charset: Charset,
-                            cancelled: () -> Boolean): TextPreview {
+                            cancelled: () -> Boolean, maxBytes: Int = MAX_BYTES,
+                            maxChars: Int = MAX_CHARS): TextPreview {
         if (expectedBytes != null && expectedBytes < 0) throw IOException("Invalid preview length")
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw InterruptedIOException("Preview cancelled")
@@ -74,7 +83,7 @@ object PlainTextPreview {
         check()
         // Clamp before conversion/addition; even Long.MAX_VALUE is safe.
         // Preserve one sentinel beyond the declared size or byte limit.
-        val capacity = (expectedBytes?.coerceAtMost(MAX_BYTES.toLong())?.toInt() ?: MAX_BYTES) + 1
+        val capacity = (expectedBytes?.coerceAtMost(maxBytes.toLong())?.toInt() ?: maxBytes) + 1
         val buffer = ByteArray(capacity)
         try {
             var count = 0
@@ -92,12 +101,12 @@ object PlainTextPreview {
             check()
             if (expectedBytes != null && count.toLong() != minOf(expectedBytes, buffer.size.toLong()))
                 throw IOException("Preview length changed")
-            val truncated = count > MAX_BYTES
+            val truncated = count > maxBytes
             if (charset != Charsets.UTF_8 && count >= 3 &&
                 (buffer[0].toInt() and 255) == 0xef && (buffer[1].toInt() and 255) == 0xbb &&
                 (buffer[2].toInt() and 255) == 0xbf) throw IOException("UTF-8 BOM in legacy text")
-            val input = ByteBuffer.wrap(buffer, 0, minOf(count, MAX_BYTES))
-            val chars = CharBuffer.allocate(minOf(count, MAX_BYTES))
+            val input = ByteBuffer.wrap(buffer, 0, minOf(count, maxBytes))
+            val chars = CharBuffer.allocate(minOf(count, maxBytes))
             try {
                 val decoder = charset.newDecoder()
                     .onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
@@ -117,7 +126,7 @@ object PlainTextPreview {
                     if (ch.isISOControl() && ch != '\n' && ch != '\r' && ch != '\t')
                         throw IOException("Non-text control character")
                 }
-                var end = minOf(chars.limit(), start + MAX_CHARS)
+                var end = minOf(chars.limit(), start + maxChars)
                 if (end < chars.limit() && end > start && chars.get(end - 1).isHighSurrogate()) end--
                 val safe = buildString(end - start) {
                     for (i in start until end) {

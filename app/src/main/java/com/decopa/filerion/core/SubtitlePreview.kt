@@ -3,10 +3,44 @@ package com.decopa.filerion.core
 import java.io.IOException
 import java.io.InputStream
 
-/** Explicit local SubRip subset. Preview only: no playback, active markup, track
- * discovery, external fetch, encoding guessing or content persistence. */
+/** Explicit local SubRip subset. Preview and bounded complete playback timeline;
+ * no active markup, track discovery, external fetch, encoding guessing or persistence. */
 internal object SubtitlePreview {
     const val MAX_CUES = 256
+    const val MAX_PLAYBACK_BYTES = 512 * 1024
+    const val MAX_PLAYBACK_CUES = 4096
+    private const val MAX_CUE_CHARS = 512
+    private const val MAX_OVERLAP = 4
+    data class Cue(val start: Long,val end: Long,val text: String)
+
+    class Timeline internal constructor(private val cues: List<Cue>,val encoding: Encoding) {
+        val size: Int get() = cues.size
+        private val maxEnds = LongArray(cues.size).apply {
+            var latest = 0L
+            for (i in cues.indices) {
+                latest = maxOf(latest,cues[i].end)
+                this[i] = latest
+            }
+        }
+        /** Inclusive start, exclusive end; no stale cue after a seek. */
+        fun textAt(position: Long): String {
+            if (position < 0 || cues.isEmpty()) return ""
+            var lo = 0
+            var hi = cues.size
+            while (lo < hi) {
+                val mid = (lo+hi)/2
+                if (cues[mid].start <= position) lo = mid+1 else hi = mid
+            }
+            val matches = ArrayList<String>(MAX_OVERLAP)
+            var i = lo-1
+            while (i >= 0 && maxEnds[i] > position) {
+                val cue = cues[i]
+                if (position < cue.end) matches.add(cue.text)
+                i--
+            }
+            return matches.asReversed().joinToString("\n")
+        }
+    }
     private val mimes = setOf("application/x-subrip","text/srt","text/plain","application/octet-stream")
     enum class Encoding { UTF8, WINDOWS1254 }
     data class Observation(val cues: Int, val text: String, val prefixOnly: Boolean,
@@ -15,6 +49,30 @@ internal object SubtitlePreview {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.displayName.endsWith(".srt",ignoreCase=true) && entry.mimeType in mimes &&
             FileChecksum.eligible(entry,listing) && entry.sizeBytes != 0L
+
+    fun playbackEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+        eligible(entry,listing) && (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_PLAYBACK_BYTES.toLong())
+
+    fun readTimeline(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
+                     encoding: Encoding, open: () -> InputStream, cancelled: () -> Boolean): Timeline {
+        if (!playbackEligible(entry,listing) || (entry.sizeBytes != null && entry.sizeBytes != observedSize) ||
+            (observedSize != null && observedSize !in 1L..MAX_PLAYBACK_BYTES.toLong()))
+            throw IOException("Unsupported subtitle timeline")
+        val preview = PlainTextPreview.readSubtitleComplete(open,observedSize,encoding,cancelled)
+        if (preview.truncated) throw IOException("Incomplete subtitle source")
+        val cues = ArrayList<Cue>()
+        val activeEnds = java.util.PriorityQueue<Long>()
+        val parsed = parse(preview,encoding,cancelled,MAX_PLAYBACK_CUES) { cue ->
+            if (cue.text.length > MAX_CUE_CHARS || cue.end > AudioPreviewPolicy.MAX_DURATION_MS)
+                throw IOException("Subtitle cue outside playback bound")
+            while (activeEnds.isNotEmpty() && activeEnds.peek() <= cue.start) activeEnds.remove()
+            if (activeEnds.size >= MAX_OVERLAP) throw IOException("Too many overlapping cues")
+            activeEnds.add(cue.end)
+            cues.add(cue)
+        }
+        if (parsed.prefixOnly) throw IOException("Incomplete subtitle timeline")
+        return Timeline(cues.toList(),encoding)
+    }
 
     fun readObserved(entry: DirectoryEntry, listing: DirectoryResult.Entries, observedSize: Long?,
                      open: () -> InputStream, cancelled: () -> Boolean = { false }): Observation =
@@ -52,7 +110,8 @@ internal object SubtitlePreview {
         return ((hours*60L+minutes)*60+seconds)*1000+number(9,3)
     }
 
-    private fun parse(preview: TextPreview, encoding: Encoding, cancelled: () -> Boolean): Observation {
+    private fun parse(preview: TextPreview, encoding: Encoding, cancelled: () -> Boolean,
+                      maxCues: Int = MAX_CUES, onCue: ((Cue) -> Unit)? = null): Observation {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
@@ -86,7 +145,7 @@ internal object SubtitlePreview {
         blanks()
         while (cursor < lines.size) {
             check()
-            if (count == MAX_CUES) return Observation(count,output.toString(),true,encoding)
+            if (count == maxCues) return Observation(count,output.toString(),true,encoding)
             val index = lines[cursor++]
             if (index != (count+1).toString() || cursor >= lines.size)
                 throw IOException("Unsupported subtitle sequence")
@@ -108,6 +167,7 @@ internal object SubtitlePreview {
                 cursor++
             }
             if (cursor == bodyStart) throw IOException("Missing subtitle text")
+            onCue?.invoke(Cue(start,end,lines.subList(bodyStart,cursor).joinToString("\n")))
             if (count > 0) output.append("\n\n")
             output.append(index).append('\n').append(timing)
             for (i in bodyStart until cursor) output.append('\n').append(lines[i])

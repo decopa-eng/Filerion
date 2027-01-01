@@ -577,6 +577,27 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun showVideoSubtitlePicker(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                        tab: ExplorerTab<Uri>,encoding: SubtitlePreview.Encoding) {
+        if (!allowScopedSnapshot(tab,snapshot) || !AudioPreviewPolicy.videoEligible(entry,snapshot)) return
+        val candidates = snapshot.entries.filter { SubtitlePreview.playbackEligible(it,snapshot) }
+        if (candidates.isEmpty()) return
+        propertiesDialog?.dismiss()
+        lateinit var dialog: AlertDialog
+        dialog = AlertDialog.Builder(this).setTitle(R.string.video_choose_srt)
+            .setItems(candidates.mapIndexed { index,row ->
+                "${index+1}. " + DisplayLabel.safe(row.displayName).take(240)
+            }.toTypedArray()) { _,index ->
+                val subtitle = candidates.getOrNull(index) ?: return@setItems
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    preview(entry,snapshot,mode=PreviewMode.VIDEO,videoSubtitle=subtitle,subtitleEncoding=encoding)
+                }
+            }.setNegativeButton(android.R.string.cancel,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
@@ -643,6 +664,21 @@ class MainActivity : Activity() {
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
             val canSubtitle = SubtitlePreview.eligible(entry,snapshot)
+            if (AudioPreviewPolicy.videoEligible(entry,snapshot) &&
+                snapshot.entries.any { SubtitlePreview.playbackEligible(it,snapshot) }) {
+                addView(Button(this@MainActivity).apply {
+                    setText(R.string.video_with_srt_utf8)
+                    setOnClickListener { runAction {
+                        showVideoSubtitlePicker(entry,snapshot,tab,SubtitlePreview.Encoding.UTF8)
+                    } }
+                })
+                addView(Button(this@MainActivity).apply {
+                    setText(R.string.video_with_srt_windows1254)
+                    setOnClickListener { runAction {
+                        showVideoSubtitlePicker(entry,snapshot,tab,SubtitlePreview.Encoding.WINDOWS1254)
+                    } }
+                })
+            }
             if (PlainTextPreview.literalSourceEligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 text = getString(R.string.literal_source_preview_title)
                 setOnClickListener { runAction { preview(entry,snapshot,mode=PreviewMode.LITERAL_SOURCE) } }
@@ -2167,7 +2203,8 @@ class MainActivity : Activity() {
         data class Pdf(val value: PdfObservation) : PreviewContent
         data class DocxText(val value: TextPreview) : PreviewContent
         data class EpubText(val value: ArchivePreviewObservation<EpubTextPreview.Chapter>) : PreviewContent
-        data class Audio(val value: android.os.ParcelFileDescriptor) : PreviewContent
+        data class Audio(val value: android.os.ParcelFileDescriptor,
+                         val timeline: SubtitlePreview.Timeline? = null) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
@@ -2177,7 +2214,8 @@ class MainActivity : Activity() {
                         mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null,
                         setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null,
                         pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null,
-                        epubChapter: Int = 0, epubApproved: StagedCopyEvidence? = null) {
+                        epubChapter: Int = 0, epubApproved: StagedCopyEvidence? = null,
+                        videoSubtitle: DirectoryEntry? = null, subtitleEncoding: SubtitlePreview.Encoding = SubtitlePreview.Encoding.UTF8) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
@@ -2223,7 +2261,8 @@ class MainActivity : Activity() {
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
         }
-        if (!eligible) return
+        if (!eligible || (videoSubtitle != null && (mode != PreviewMode.VIDEO ||
+            !SubtitlePreview.playbackEligible(videoSubtitle,snapshot)))) return
         val tabId = tab.id
         val selectedTrail = tab.trail
         val token = epoch.begin()
@@ -2348,8 +2387,20 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                        PreviewMode.AUDIO, PreviewMode.VIDEO -> PreviewContent.Audio(AppAudioPreview.read(applicationContext,
-                            selected,selectedTrail.currentId,entry,snapshot,cancellation,video=mode == PreviewMode.VIDEO))
+                        PreviewMode.AUDIO, PreviewMode.VIDEO -> {
+                            val timeline = videoSubtitle?.let { row ->
+                                SafSubtitleReader(applicationContext).readTimeline(selected,selectedTrail.currentId,
+                                    row,snapshot,cancellation,subtitleEncoding)
+                            }
+                            val fd = AppAudioPreview.read(applicationContext,
+                                selected,selectedTrail.currentId,entry,snapshot,cancellation,video=mode == PreviewMode.VIDEO)
+                            try {
+                                if (videoSubtitle != null) SafScopedReader(applicationContext).withVerifiedTarget(
+                                    selected,selectedTrail.currentId,videoSubtitle,snapshot,cancellation) { _,_ -> Unit }
+                                cancellation.throwIfCanceled()
+                                PreviewContent.Audio(fd,timeline)
+                            } catch (t: Throwable) { runCatching { fd.close() }; throw t }
+                        }
                         PreviewMode.EPUB_TEXT -> PreviewContent.EpubText(AppZipPreview.readEpubText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation,epubChapter,epubApproved))
                         PreviewMode.DOCX_TEXT -> PreviewContent.DocxText(AppZipPreview.readDocxText(applicationContext,
@@ -2401,6 +2452,7 @@ class MainActivity : Activity() {
                         PreviewMode.SPLIT_SET_CHECK -> listOf(entry) + requireNotNull(setCheck).entries
                         PreviewMode.SPLIT_PART_CHECK -> listOf(entry,requireNotNull(partCheck).manifestEntry)
                         PreviewMode.CHECKSUM_MANIFEST_FILE -> listOf(entry,requireNotNull(manifestCheck).source)
+                        PreviewMode.VIDEO -> listOfNotNull(entry,videoSubtitle)
                         else -> listOf(entry)
                     }
                     if ((preview == null && failure == R.string.access_denied) ||
@@ -2456,7 +2508,8 @@ class MainActivity : Activity() {
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.DocxText -> showDocxText(preview.value)
                         is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
-                        is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab,mode == PreviewMode.VIDEO)
+                        is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab,mode == PreviewMode.VIDEO,
+                            videoSubtitle,preview.timeline)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -2487,13 +2540,16 @@ class MainActivity : Activity() {
     }
 
     private fun showAudioPreview(source: android.os.ParcelFileDescriptor, entry: DirectoryEntry,
-                                 snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>, video: Boolean) {
+                                 snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>, video: Boolean,
+                                 subtitle: DirectoryEntry?, timeline: SubtitlePreview.Timeline?) {
         if (!allowScopedSnapshot(tab,snapshot)) { runCatching { source.close() }; return }
         propertiesDialog?.dismiss()
         val player = try {
             ForegroundAudioDialog(this,DisplayLabel.safe(entry.displayName).take(240),video=video,
+                timeline=timeline, subtitleName=subtitle?.let { DisplayLabel.safe(it.displayName).take(240) },
                 valid = { active && tabs.active === tab && result === snapshot &&
-                    tree == tab.root && previewGrantsPresent(tab.root,tab.trail.currentId,entry) },
+                    tree == tab.root && previewGrantsPresent(tab.root,tab.trail.currentId,entry) &&
+                    (subtitle == null || previewGrantsPresent(tab.root,tab.trail.currentId,subtitle)) },
                 closed = { dialog -> if (propertiesDialog === dialog) propertiesDialog = null })
         } catch (_: RuntimeException) {
             runCatching { source.close() }

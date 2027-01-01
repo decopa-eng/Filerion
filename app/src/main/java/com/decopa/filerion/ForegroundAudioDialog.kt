@@ -22,11 +22,13 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.decopa.filerion.core.AudioPreviewPolicy
+import com.decopa.filerion.core.SubtitlePreview
 import java.util.Locale
 
 /** One foreground-only local media session. No URI, network or background service. */
 internal class ForegroundAudioDialog(
     private val activity: Activity, name: String, private val video: Boolean, private val valid: () -> Boolean,
+    private val timeline: SubtitlePreview.Timeline? = null, subtitleName: String? = null,
     private val closed: (AlertDialog) -> Unit
 ) {
     private val handler = Handler(Looper.getMainLooper())
@@ -35,6 +37,19 @@ internal class ForegroundAudioDialog(
         .setContentType(if (video) AudioAttributes.CONTENT_TYPE_MOVIE else AudioAttributes.CONTENT_TYPE_MUSIC).build()
     private val status = TextView(activity).apply { isSaveEnabled = false }
     private val position = TextView(activity).apply { isSaveEnabled = false }
+    private val subtitle = TextView(activity).apply {
+        isSaveEnabled = false
+        autoLinkMask = 0
+        linksClickable = false
+        gravity = android.view.Gravity.CENTER
+        maxLines = 6
+        ellipsize = android.text.TextUtils.TruncateAt.END
+    }
+    private var lastSubtitle = ""
+    private var completed = false
+    private fun showCue(value: String) {
+        if (lastSubtitle != value) { lastSubtitle = value; subtitle.text = value }
+    }
     private val play = Button(activity).apply { setText(R.string.audio_play); isEnabled = false }
     private val back = Button(activity).apply { setText(R.string.audio_back); isEnabled = false }
     private val forward = Button(activity).apply { setText(R.string.audio_forward); isEnabled = false }
@@ -66,10 +81,13 @@ internal class ForegroundAudioDialog(
             if ((!prepared || seeking || (video && !surfaceReady)) && SystemClock.elapsedRealtime() >= deadline) { fail(); return }
             if (prepared) {
                 try {
-                    position.text = activity.getString(R.string.audio_position,clock(p.currentPosition),clock(duration))
+                    val current = p.currentPosition
+                    val label = activity.getString(R.string.audio_position,clock(current),clock(duration))
+                    if (position.text.toString() != label) position.text = label
+                    if (timeline != null) showCue(if (seeking || completed) "" else timeline.textAt(current.toLong()))
                 } catch (_: RuntimeException) { fail(); return }
             }
-            handler.postDelayed(this,500)
+            handler.postDelayed(this,if (timeline != null && playing) 200L else 500L)
         }
     }
     init {
@@ -87,6 +105,14 @@ internal class ForegroundAudioDialog(
                 addView(FrameLayout(activity).apply {
                     addView(view,FrameLayout.LayoutParams(-1,-1,android.view.Gravity.CENTER))
                 },LinearLayout.LayoutParams(-1,height))
+            }
+            if (timeline != null) {
+                addView(TextView(activity).apply {
+                    text = activity.getString(R.string.video_srt_selected,subtitleName.orEmpty(),
+                        if (timeline.encoding == SubtitlePreview.Encoding.UTF8) "UTF-8" else "Windows-1254")
+                    isSaveEnabled = false
+                })
+                addView(subtitle)
             }
             addView(status)
             addView(position)
@@ -151,10 +177,10 @@ internal class ForegroundAudioDialog(
                 }
                 p.setOnErrorListener { failed,_,_ -> if (player === failed) fail(); true }
                 p.setOnCompletionListener { done ->
-                    if (player === done) { playing = false; abandon(); controls(); status.setText(R.string.audio_ready) }
+                    if (player === done) { playing = false; completed = true; showCue(""); abandon(); controls(); status.setText(R.string.audio_ready) }
                 }
                 p.setOnSeekCompleteListener { done ->
-                    if (player === done) { seeking = false; controls() }
+                    if (player === done) { seeking = false; completed = false; controls() }
                 }
                 val filter = IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
                 if (Build.VERSION.SDK_INT >= 33)
@@ -193,6 +219,7 @@ internal class ForegroundAudioDialog(
             focused = audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
             if (!focused) { status.setText(R.string.audio_focus_unavailable); return }
             p.start()
+            completed = false
             playing = true
             status.setText(R.string.audio_playing)
             controls()
@@ -213,6 +240,7 @@ internal class ForegroundAudioDialog(
         if (!prepared || seeking) return
         try {
             seeking = true
+            showCue("")
             deadline = SystemClock.elapsedRealtime()+8000L
             controls()
             p.seekTo(AudioPreviewPolicy.seek(p.currentPosition,duration,next).toLong(),MediaPlayer.SEEK_CLOSEST)
@@ -234,6 +262,8 @@ internal class ForegroundAudioDialog(
         prepared = false
         playing = false
         seeking = false
+        completed = false
+        showCue("")
         val p = player
         player = null
         if (p != null) runCatching { p.release() }
