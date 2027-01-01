@@ -62,6 +62,7 @@ import com.decopa.filerion.storage.SafSplitManifestReader
 import com.decopa.filerion.core.StorageAnalysis
 import com.decopa.filerion.core.SubtreeAnalysis
 import com.decopa.filerion.core.SubtreeSearch
+import com.decopa.filerion.core.FolderTextSearch
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.CleanupReview
 import com.decopa.filerion.core.NameSimilarity
@@ -1495,6 +1496,148 @@ class MainActivity : Activity() {
                 }
             }
         },LinearLayout.LayoutParams(-1,dp(280)))
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun promptFolderTextSearch(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val input = EditText(this).apply {
+            hint = getString(R.string.preview_find_input)
+            contentDescription = hint
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(8),dp(16),dp(8))
+            addView(TextView(this@MainActivity).apply { setText(R.string.folder_text_search_notice) })
+            addView(input)
+        }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.folder_text_search)
+            .setView(content).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(android.R.string.search_go,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            val query = input.text.toString()
+            if (!FolderTextSearch.validQuery(query)) {
+                input.error = getString(R.string.preview_find_invalid)
+                return@setOnClickListener
+            }
+            consumeScopedDialog(dialog,tab,snapshot) { runFolderTextSearch(tab,snapshot,query) }
+        }
+    }
+
+    private fun runFolderTextSearch(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,query: String) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        selection.end()
+        passiveResult = null
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var failure = R.string.folder_text_search_failed
+                val report = try {
+                    val reader = SafScopedReader(applicationContext)
+                    val started = SystemClock.elapsedRealtime()
+                    val observed = FolderTextSearch.scan(snapshot,query,
+                        { cancellation.isCanceled },
+                        { SystemClock.elapsedRealtime()-started >= FolderTextSearch.MAX_MILLIS }) { entry ->
+                        reader.read(tab.root,tab.trail.currentId,entry,snapshot,cancellation) { open,stopped,size ->
+                            PlainTextPreview.readObserved(open,size,stopped)
+                        }
+                    }
+                    cancellation.throwIfCanceled()
+                    observed
+                } catch (_: java.io.InterruptedIOException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: android.os.OperationCanceledException) {
+                    failure = R.string.query_cancelled
+                    null
+                } catch (_: SecurityException) {
+                    failure = R.string.access_denied
+                    null
+                } catch (_: java.io.IOException) { null }
+                catch (_: RuntimeException) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || result !== snapshot)
+                        return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    if (!isGrantedTree(tab.root) || failure == R.string.access_denied ||
+                        report?.checked?.any { !previewGrantsPresent(tab.root,tab.trail.currentId,it) } == true) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                        return@runOnUiThread
+                    }
+                    message = if (report == null) failure else null
+                    render()
+                    if (report != null) showFolderTextSearch(tab,snapshot,report)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.folder_text_search_failed
+            render()
+        }
+    }
+
+    private fun showFolderTextSearch(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                     report: FolderTextSearch.Report) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.folder_text_search_summary,report.hits.size,
+                    report.checked.size,report.eligible,report.failed,report.prefixes) + "\n" +
+                    getString(if (report.complete) R.string.folder_text_search_complete else R.string.folder_text_search_partial)
+                isSaveEnabled = false
+            })
+        }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.folder_text_search)
+            .setView(content).setPositiveButton(android.R.string.ok,null).create()
+        if (report.hits.isNotEmpty()) {
+            val rows = report.hits.map { hit ->
+                val safe = DisplayLabel.safe(hit.entry.displayName)
+                val label = if (safe.length <= 240) safe else safe.take(
+                    if (safe[239].isHighSurrogate()) 239 else 240)+"…"
+                label+"\n"+getString(if (hit.prefixOnly) R.string.folder_text_search_hit_prefix
+                    else R.string.folder_text_search_hit,hit.count)
+            }
+            content.addView(ListView(this).apply {
+                isSaveEnabled = false
+                adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,rows)
+                setOnItemClickListener { _,_,index,_ ->
+                    val hit = report.hits.getOrNull(index) ?: return@setOnItemClickListener
+                    if (propertiesDialog !== dialog || !dialog.isShowing ||
+                        !allowScopedEntry(tab,snapshot,hit.entry)) return@setOnItemClickListener
+                    dialog.dismiss()
+                    showProperties(hit.entry,snapshot)
+                }
+            },LinearLayout.LayoutParams(-1,dp(280)))
+        }
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -6421,6 +6564,10 @@ class MainActivity : Activity() {
             }
             column.addView(button(R.string.tree_search_title,active && !loading && !pickerOpen &&
                 !exportSession.busy) { promptSubtreeSearch(recentTab,listing) })
+            column.addView(button(R.string.folder_text_search,active && !loading && !pickerOpen &&
+                !exportSession.busy && listing.entries.any { it.mimeType == "text/plain" }) {
+                promptFolderTextSearch(recentTab,listing)
+            })
             column.addView(button(R.string.recent_previews,active && !loading && !pickerOpen &&
                 !exportSession.busy) { showRecentPreviews(recentTab,listing) })
         }

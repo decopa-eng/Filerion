@@ -716,4 +716,13 @@
     <string name="tar_member_text_notice">İncelenen TAR arşivinden salt okunur UTF-8 düz metin. En fazla 64 KiB üye verisi; görüntülenen metin kısaltılabilir. Tüm arşivin SHA-256 özeti ve üye uzunluğu doğrulanır. Düz TAR biçiminde üye içeriği sağlama toplamı yoktur. Kullanıcı depolamasına çıkarma, işaretleme yorumlama, komut çalıştırma veya dış bağlantı yoktur.</string>
     <string name="zip_member_text_notice">İncelenen ZIP üyesinden salt okunur UTF-8 düz metin. En fazla 64 KiB üye verisi; görüntülenen metin kısaltılabilir. Tam uzunluk ve CRC doğrulanır. Kullanıcı depolamasına çıkarma, işaretleme yorumlama, komut çalıştırma veya dış bağlantı yoktur.</string>
     <string name="zip_member_text_failed">Üye metni kullanılamıyor: arşiv değişmiş, UTF-8 geçersiz, içerik desteklenmiyor veya bütünlük hatası var.</string>
+
+    <string name="folder_text_search">Geçerli klasörde metin bul</string>
+    <string name="folder_text_search_notice">Gözlemlenen en fazla 32 düz metin dosyasının önizlemesinde arama (dosya başına 64 KiB ve 8.192 UTF-16 birimi). Büyük/küçük harfe duyarlı birebir arama; görünüm filtrelerinden bağımsız olarak yalnızca geçerli klasör. 5 saniyelik işbirlikli süre sınırından sonra yeni dosya okunmaz. Dizin, arama kaydı veya dosya değişikliği yoktur.</string>
+    <string name="folder_text_search_failed">Klasör metin araması tamamlanamadı. Yenileyip tekrar deneyin.</string>
+    <string name="folder_text_search_summary">%1$d eşleşen dosya · gözlemlenen %3$d düz metin dosyasından %2$d denendi · %4$d okunamadı · %5$d önizleme kısaltıldı.</string>
+    <string name="folder_text_search_complete">Gözlemlenen tüm düz metin dosyaları eksiksiz arandı; diğer dosya türleri ve alt klasörler aranmadı.</string>
+    <string name="folder_text_search_partial">Kısmi kapsam. Gözlemlenmeyen, okunamayan, kısaltılan veya işlenmeyen içerik aranmadı.</string>
+    <string name="folder_text_search_hit">%1$d birebir eşleşme</string>
+    <string name="folder_text_search_hit_prefix">Yalnızca gösterilen başlangıç bölümünde %1$d birebir eşleşme</string>
 </resources>
