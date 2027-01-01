@@ -77,6 +77,53 @@ class RecoveryInventoryTest {
             assertTrue(Files.exists(root.resolve("$id.stage")))
         }
     }
+    @Test fun interruptedExternalPublicationCanBeReviewedWithoutChangingItsProtectedState() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(UUID.randomUUID(),::source,3)
+        val fingerprint = "b".repeat(64)
+        val journal = CopyCheckpointStore(root)
+        journal.beginExternalPublication(receipt.operationId,2,fingerprint)
+        val pending = stager.recoveryInventory().externalReviews.single()
+        assertEquals(CopyPhase.PUBLISHING,pending.checkpoint.progress.phase)
+        assertTrue(stager.recoveryInventory().candidates.isEmpty())
+        assertTrue(stager.reviewExternalRecovery(pending,fingerprint,::source,{ false }) {})
+        stager.recoverInterrupted(receipt.operationId)
+        expectIo { stager.reviewExternalRecovery(pending,fingerprint,{ error("Stale target opened") },{ false }) {} }
+        val candidate = stager.recoveryInventory().externalReviews.single()
+        assertEquals(CopyPhase.UNRESOLVED,candidate.checkpoint.progress.phase)
+        val before = Files.readAllBytes(root.resolve("${receipt.operationId}.checkpoint"))
+        assertTrue(stager.reviewExternalRecovery(candidate,fingerprint,::source,{ false }) {})
+        assertFalse(stager.reviewExternalRecovery(candidate,fingerprint,
+            { ByteArrayInputStream("abd".toByteArray()) },{ false }) {})
+        assertFalse(stager.reviewExternalRecovery(candidate,fingerprint,
+            { ByteArrayInputStream(byteArrayOf()) },{ false }) {})
+        expectIo { stager.reviewExternalRecovery(candidate,"c".repeat(64),
+            { error("Wrong target opened") },{ false }) {} }
+        expectIo { stager.reviewExternalRecovery(candidate,fingerprint,
+            { error("Cancelled target opened") },{ true }) {} }
+        var checks = 0
+        try {
+            stager.reviewExternalRecovery(candidate,fingerprint,::source,{ false }) {
+                if (++checks == 3) throw SecurityException("Synthetic final denial")
+            }
+            fail("Denied result")
+        } catch (_: SecurityException) { }
+        expectIo {
+            stager.reviewExternalRecovery(candidate,fingerprint,{
+                object : ByteArrayInputStream("abc".toByteArray()) {
+                    override fun close() { throw IOException("Synthetic close failure") }
+                }
+            },{ false }) {}
+        }
+        expectIo { stager.discardRecovery(candidate) }
+        assertArrayEquals(before,Files.readAllBytes(root.resolve("${receipt.operationId}.checkpoint")))
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("${receipt.operationId}.stage")))
+        Files.write(root.resolve("${receipt.operationId}.stage"),"bad".toByteArray())
+        expectIo { stager.reviewExternalRecovery(candidate,fingerprint,
+            { error("Corrupt stage must not open target") },{ false }) {} }
+    }
+
     @Test fun changedBytesAndSymlinkCannotBeDiscarded() {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)

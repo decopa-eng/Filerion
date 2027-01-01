@@ -768,4 +768,13 @@
     <string name="utf16_preview_title">UTF-16 kaynak önizleme (BOM gerekli)</string>
     <string name="utf16_preview_notice">Başında bayt sırası işareti bulunan UTF-16 LE veya BE kaynak metni. Salt okunur; kodlama dönüştürme, çalıştırma veya otomatik geçiş yoktur. Normal önizleme ve düzenleyici UTF-8 olarak kalır.</string>
     <string name="utf16_preview_failed">UTF-16 kaynak önizleme kullanılamıyor. Geçerli LE veya BE bayt sırası işareti ve desteklenen metin gerekir.</string>
+
+    <string name="recovery_review_title">Kesintili dışa aktarmayı denetle</string>
+    <string name="recovery_review_uncertain">Belirsiz dışa aktarma — korumalı</string>
+    <string name="recovery_review_choose">Özgün dışa aktarma hedefini seç</string>
+    <string name="recovery_review_confirm">Kesintili dışa aktarmada seçilen belgenin aynısını seçin. Saklanan özel kopya ve seçilen belge kayıtlı uzunluk ve SHA-256 ile karşılaştırılır. Yazma, silme, otomatik yeniden deneme veya kurtarma kaydında değişiklik yapılmaz.</string>
+    <string name="recovery_review_cancelled">Dışa aktarma hedefi seçimi iptal edildi.</string>
+    <string name="recovery_review_failed">Kesintili dışa aktarma doğrulanamadı. Özgün hedefin aynısını seçin; erişilemeyen, değişmiş veya sınırı aşan veriler doğrulamayı engelleyebilir. Kurtarma kaydı korunur.</string>
+    <string name="recovery_review_match">Gözlemlenen dışa aktarma hedefi kayıtlı uzunluk ve SHA-256 ile eşleşiyor. Kurtarma kaydı korunur; kalıcılık garantisi değildir.</string>
+    <string name="recovery_review_different">Gözlemlenen dışa aktarma hedefinin uzunluğu veya SHA-256 değeri kayıtla farklı. Kurtarma kaydı korunur; hiçbir dosya değiştirilmedi.</string>
 </resources>

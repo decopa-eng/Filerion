@@ -283,6 +283,7 @@ class MainActivity : Activity() {
         }
     }
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
+    private val recoveryCheckSession = ExportPickerSession<RecoveryCandidate, Intent>()
     private var copyClipboard: ScopedCopyIntent<Uri>? = null
     private var pickerRequestCodes = ExportRequestCodes()
     private var exportLoading = false
@@ -350,7 +351,9 @@ class MainActivity : Activity() {
         super.onResume()
         active = true
         val ready = exportSession.take()
+        val review = recoveryCheckSession.take()
         if (ready != null) performExport(ready.first, ready.second)
+        else if (review != null) performRecoveryReview(review.first,review.second)
         else if (tree != null && !pickerOpen) load() else render()
     }
 
@@ -472,6 +475,17 @@ class MainActivity : Activity() {
         // outstanding launch can consume its code; a stale result cannot
         // reach either the folder or the export branch.
         if (!pickerOpen || !pickerRequestCodes.consume(requestCode)) return
+        if (recoveryCheckSession.busy) {
+            if (!recoveryCheckSession.receive(if (resultCode == RESULT_OK) data else null)) return
+            pickerOpen = false
+            if (resultCode != RESULT_OK || data == null) exportNotice = R.string.recovery_review_cancelled
+            if (active) {
+                val review = recoveryCheckSession.take()
+                if (review != null) performRecoveryReview(review.first,review.second)
+                else if (tree != null && result == null) load() else render()
+            } else render()
+            return
+        }
         if (exportSession.busy) {
             val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
             if (!accepted) return
@@ -1035,21 +1049,27 @@ class MainActivity : Activity() {
             inventory.regularEntries, inventory.protectedEntries)
         val builder = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
             .setPositiveButton(android.R.string.ok, null)
-        val candidates = inventory.candidates
+        val candidates = inventory.candidates + inventory.externalReviews
         lateinit var listDialog: AlertDialog
         if (candidates.isEmpty()) {
             builder.setMessage(summary + "\n\n" + getString(R.string.recovery_none))
         } else {
             val labels = candidates.map {
-                val state = if (it.checkpoint.progress.phase == CopyPhase.COMMITTED)
-                    R.string.recovery_committed else R.string.recovery_unpublished
+                val state = when (it.checkpoint.progress.phase) {
+                    CopyPhase.PUBLISHING, CopyPhase.UNRESOLVED -> R.string.recovery_review_uncertain
+                    CopyPhase.COMMITTED -> R.string.recovery_committed
+                    else -> R.string.recovery_unpublished
+                }
                 getString(R.string.recovery_row, it.checkpoint.id.toString(),
                     android.text.format.Formatter.formatFileSize(this, it.bytes), getString(state))
             }.toTypedArray()
             builder.setTitle(getString(R.string.recovery_title) + "\n" + summary)
             builder.setItems(labels) { _, index ->
                 val candidate = candidates.getOrNull(index) ?: return@setItems
-                consumePrivateDialog(listDialog) { showRecoveryActions(candidate) }
+                consumePrivateDialog(listDialog) {
+                    if (candidate in inventory.externalReviews) confirmRecoveryReview(candidate)
+                    else showRecoveryActions(candidate)
+                }
             }
         }
         propertiesDialog?.dismiss()
@@ -1058,6 +1078,88 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun confirmRecoveryReview(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy || recoveryCheckSession.busy) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_review_title)
+            .setMessage(R.string.recovery_review_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.recovery_review_choose,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { launchRecoveryReview(candidate) }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchRecoveryReview(candidate: RecoveryCandidate) {
+        if (!active || loading || pickerOpen || exportSession.busy || !recoveryCheckSession.begin(candidate)) return
+        val code = pickerRequestCodes.allocate()
+        if (code == null) {
+            recoveryCheckSession.clear()
+            exportNotice = R.string.recovery_review_failed
+            render()
+            return
+        }
+        pickerOpen = true
+        try {
+            startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                type = "*/*"
+                addCategory(Intent.CATEGORY_OPENABLE)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            },code)
+        } catch (_: RuntimeException) {
+            pickerRequestCodes.clear()
+            recoveryCheckSession.clear()
+            pickerOpen = false
+            exportNotice = R.string.recovery_review_failed
+        }
+        render()
+    }
+
+    private fun performRecoveryReview(candidate: RecoveryCandidate,selection: Intent) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val reader = com.decopa.filerion.storage.SafRecoveryTargetReader(applicationContext)
+                var uri: Uri? = null
+                var denied = false
+                val matched = try {
+                    val target = reader.resolve(selection)
+                    uri = target
+                    reader.review(AppCopyWorkspace.get(applicationContext),candidate,target,cancellation)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = when {
+                        denied || uri?.let { !reader.granted(it) } == true -> R.string.access_denied
+                        cancellation.isCanceled || matched == null -> R.string.recovery_review_failed
+                        matched -> R.string.recovery_review_match
+                        else -> R.string.recovery_review_different
+                    }
+                    if (tree != null && result == null) load() else render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.recovery_review_failed
+            render()
+        }
     }
 
     private fun showRecoveryActions(candidate: RecoveryCandidate) {
@@ -6629,6 +6731,7 @@ class MainActivity : Activity() {
         copyClipboard = null
         pickerRequestCodes.clear()
         exportSession.clear()
+        recoveryCheckSession.clear()
         cancelQuery()
         folderShortcuts.clear()
         recentPreviews.endSession()

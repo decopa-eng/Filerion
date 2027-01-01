@@ -768,4 +768,13 @@
     <string name="utf16_preview_title">UTF-16 source preview (BOM required)</string>
     <string name="utf16_preview_notice">Explicit UTF-16 LE or BE source text with a leading byte-order mark. Read-only; no encoding conversion, execution or automatic fallback. The normal preview and editor remain UTF-8.</string>
     <string name="utf16_preview_failed">UTF-16 source preview unavailable. A valid LE or BE byte-order mark and supported text are required.</string>
+
+    <string name="recovery_review_title">Check interrupted export</string>
+    <string name="recovery_review_uncertain">Uncertain export — protected</string>
+    <string name="recovery_review_choose">Choose original export target</string>
+    <string name="recovery_review_confirm">Choose the exact document originally selected for this interrupted export. The retained private copy and selected document will be checked against the recorded length and SHA-256. No writing, deletion, automatic retry or change to the recovery record.</string>
+    <string name="recovery_review_cancelled">Export target selection cancelled.</string>
+    <string name="recovery_review_failed">Unable to verify the interrupted export. Choose the exact original target; inaccessible, changed or oversized data may prevent verification. Recovery remains protected.</string>
+    <string name="recovery_review_match">Observed export target matches the recorded length and SHA-256. Recovery remains protected; this is not a durability guarantee.</string>
+    <string name="recovery_review_different">Observed export target differs from the recorded length or SHA-256. Recovery remains protected; no file was changed.</string>
 </resources>

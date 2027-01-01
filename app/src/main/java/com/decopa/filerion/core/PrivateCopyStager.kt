@@ -567,6 +567,7 @@ class PrivateCopyStager(private val directory: Path,
             var regular = 0
             var bytes = 0L
             val candidates = ArrayList<RecoveryCandidate>()
+            val externalReviews = ArrayList<RecoveryCandidate>()
             Files.newDirectoryStream(directory).use { paths ->
                 for (path in paths) {
                     if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
@@ -582,17 +583,60 @@ class PrivateCopyStager(private val directory: Path,
                         catch (_: IllegalArgumentException) { continue }
                     if (name != "$id.stage") continue
                     val checkpoint = try { checkpoints.read(id) } catch (_: IOException) { continue }
-                    if (checkpoint != null && eligibleRecovery(checkpoint) &&
-                        checkpoint.evidence?.bytes == attrs.size() &&
+                    if (checkpoint != null && checkpoint.evidence?.bytes == attrs.size() &&
                         Files.notExists(publishedPath(id), LinkOption.NOFOLLOW_LINKS)) {
-                        candidates.add(RecoveryCandidate(checkpoint))
+                        if (eligibleRecovery(checkpoint)) candidates.add(RecoveryCandidate(checkpoint))
+                        else if (eligibleExternalReview(checkpoint)) externalReviews.add(RecoveryCandidate(checkpoint))
                     }
                 }
             }
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             return RecoveryInventory(bytes, regular, count - candidates.size,
-                candidates.sortedBy { it.checkpoint.id.toString() })
+                candidates.sortedBy { it.checkpoint.id.toString() },
+                externalReviews.sortedBy { it.checkpoint.id.toString() })
         } finally {
+            staging = false
+        }
+    }
+
+    private fun eligibleExternalReview(value: CopyCheckpoint): Boolean =
+        value.externalTargetSha256 != null && value.evidence?.bytes?.let { it <= ExportPolicy.MAX_BYTES } == true &&
+            ((value.progress.phase == CopyPhase.PUBLISHING && value.revision == 3L) ||
+                (value.progress.phase == CopyPhase.UNRESOLVED && value.revision == 4L))
+
+    /** Compare an explicitly reselected original external target to the exact
+     * historical checkpoint. Verify retained stage first; no output factory,
+     * checkpoint transition, retry, deletion, or durability inference. */
+    @Synchronized
+    internal fun reviewExternalRecovery(candidate: RecoveryCandidate, fingerprint: String,
+                                         open: () -> InputStream, cancelled: () -> Boolean,
+                                         checkAccess: () -> Unit): Boolean {
+        if (staging) throw IOException("A staging operation is active")
+        staging = true
+        val buffer = ByteArray(64*1024)
+        try {
+            val current = checkpoints.read(candidate.checkpoint.id)
+                ?: throw IOException("Missing recovery checkpoint")
+            if (current != candidate.checkpoint || !eligibleExternalReview(current) ||
+                fingerprint != current.externalTargetSha256 ||
+                !Files.notExists(publishedPath(current.id),LinkOption.NOFOLLOW_LINKS))
+                throw IOException("Recovery target or checkpoint changed")
+            val evidence = requireNotNull(current.evidence)
+            fun check() {
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                checkAccess()
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            }
+            check()
+            verifyRetained(current.id,evidence,cancelled)
+            check()
+            val actual = StagedCopy.hashBounded(open,ExportPolicy.MAX_BYTES,buffer,cancelled)
+            check()
+            if (checkpoints.read(current.id) != current) throw IOException("Recovery checkpoint changed")
+            check()
+            return actual == evidence
+        } finally {
+            buffer.fill(0)
             staging = false
         }
     }
