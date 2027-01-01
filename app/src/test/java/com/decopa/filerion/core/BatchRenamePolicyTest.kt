@@ -56,6 +56,44 @@ class BatchRenamePolicyTest {
         }
     }
 
+    @Test fun numberingAndExtensionModesPreserveDeterministicScopeAndCollisions() {
+        val a = file("a","résumé.tar.gz")
+        val b = file("b",".profile")
+        val c = file("c","photo.JPG")
+        val d = file("d","folder","vnd.android.document/directory")
+        val e = file("e","plain")
+        val occupied = file("other","résumé.tar.zip")
+        val l = listing(e,d,c,b,a,occupied)
+        val selected = listOf(e,c,d,b,a)
+        val numbered = BatchRenamePolicy.plan(l,selected,"P-","",BatchRenamePolicy.Mode.NUMBER)!!
+        assertEquals(listOf("P-001_résumé.tar.gz","P-002_.profile","P-003_photo.JPG",null,
+            "P-005_plain"),numbered.map { it.proposed })
+        assertEquals(numbered,BatchRenamePolicy.plan(l,selected.reversed(),"P-","",BatchRenamePolicy.Mode.NUMBER))
+        val changed = BatchRenamePolicy.plan(l,selected,"","zip",BatchRenamePolicy.Mode.EXTENSION)!!
+        assertEquals(listOf("résumé.tar.zip",".profile.zip","photo.zip",null,"plain.zip"),
+            changed.map { it.proposed })
+        assertEquals(BatchRenameStatus.EXISTING_CONFLICT,changed.first().status)
+        assertEquals(BatchRenameStatus.UNSUPPORTED_SOURCE,changed[3].status)
+        val removed = BatchRenamePolicy.plan(l,selected,"","",BatchRenamePolicy.Mode.EXTENSION)!!
+        assertEquals(listOf("résumé.tar",".profile","photo",null,"plain"),removed.map { it.proposed })
+        assertEquals(BatchRenameStatus.UNCHANGED,removed[1].status)
+        assertEquals(BatchRenameStatus.SAME_KEY,
+            BatchRenamePolicy.plan(l,listOf(c),"","jpg",BatchRenamePolicy.Mode.EXTENSION)!!.single().status)
+        for (bad in listOf(".zip","a/b","zip ", "é"))
+            assertNull(BatchRenamePolicy.plan(l,selected,"",bad,BatchRenamePolicy.Mode.EXTENSION))
+        assertNull(BatchRenamePolicy.plan(l,selected,"x","zip",BatchRenamePolicy.Mode.EXTENSION))
+        assertNull(BatchRenamePolicy.plan(l,selected,"","x",BatchRenamePolicy.Mode.NUMBER))
+        val p = file("p","same.txt")
+        val q = file("q","same.log")
+        assertTrue(BatchRenamePolicy.plan(listing(p,q),listOf(p,q),"","zip",
+            BatchRenamePolicy.Mode.EXTENSION)!!.all { it.status == BatchRenameStatus.BATCH_CONFLICT })
+        assertEquals(BatchRenameStatus.INCOMPLETE,
+            BatchRenamePolicy.plan(listing(a,complete=false),listOf(a),"","",BatchRenamePolicy.Mode.NUMBER)!!.single().status)
+        val long = file("long","x".repeat(255))
+        assertEquals(BatchRenameStatus.INVALID_NAME,
+            BatchRenamePolicy.plan(listing(long),listOf(long),"","",BatchRenamePolicy.Mode.NUMBER)!!.single().status)
+    }
+
     @Test fun invalidScopeAndExpansionBoundsRejectWithoutMutation() {
         val a=file("a","x".repeat(4096))
         val l=listing(a)

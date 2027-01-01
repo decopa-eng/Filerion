@@ -2205,6 +2205,17 @@ class MainActivity : Activity() {
         fun rejectedInput() = findGuard.rejected || replaceGuard.rejected
         val find = field(R.string.rename_find)
         val replacement = field(R.string.rename_replacement)
+        val modes = BatchRenamePolicy.Mode.entries
+        val mode = Spinner(this).apply {
+            contentDescription = getString(R.string.rename_mode)
+            isSaveEnabled = false
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_item,
+                listOf(getString(R.string.rename_mode_literal),getString(R.string.rename_mode_number),
+                    getString(R.string.rename_mode_extension))).apply {
+                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+        }
+        val modeNotice = TextView(this).apply { isSaveEnabled = false }
         val status = TextView(this).apply {
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             isSaveEnabled = false
@@ -2232,6 +2243,8 @@ class MainActivity : Activity() {
         }
         bind(find,findGuard)
         bind(replacement,replaceGuard)
+        content.addView(mode)
+        content.addView(modeNotice)
         content.addView(rejectedNotice)
         content.addView(acknowledge)
         content.addView(find)
@@ -2258,6 +2271,36 @@ class MainActivity : Activity() {
         }
         find.addTextChangedListener(watcher)
         replacement.addTextChangedListener(watcher)
+        fun applyMode() {
+            val selectedMode = modes.getOrNull(mode.selectedItemPosition) ?: return
+            rows.clear()
+            status.setText(R.string.rename_preview_pending)
+            find.visibility = if (selectedMode == BatchRenamePolicy.Mode.EXTENSION) View.GONE else View.VISIBLE
+            replacement.visibility = if (selectedMode == BatchRenamePolicy.Mode.NUMBER) View.GONE else View.VISIBLE
+            val findLabel = if (selectedMode == BatchRenamePolicy.Mode.NUMBER)
+                R.string.rename_number_prefix else R.string.rename_find
+            val replacementLabel = if (selectedMode == BatchRenamePolicy.Mode.EXTENSION)
+                R.string.rename_extension_value else R.string.rename_replacement
+            find.hint = getString(findLabel)
+            find.contentDescription = find.hint
+            replacement.hint = getString(replacementLabel)
+            replacement.contentDescription = replacement.hint
+            modeNotice.setText(when (selectedMode) {
+                BatchRenamePolicy.Mode.LITERAL -> R.string.rename_literal_notice
+                BatchRenamePolicy.Mode.NUMBER -> R.string.rename_number_notice
+                BatchRenamePolicy.Mode.EXTENSION -> R.string.rename_extension_notice
+            })
+        }
+        mode.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?,view: View?,position: Int,id: Long) {
+                applyMode()
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                rows.clear()
+                status.setText(R.string.rename_preview_pending)
+            }
+        }
+        applyMode()
         dialog.setOnDismissListener {
             rows.clear()
             find.text?.clear()
@@ -2283,7 +2326,11 @@ class MainActivity : Activity() {
                 status.text = getString(R.string.rename_preview_invalid)
                 return@setOnClickListener
             }
-            val plan = BatchRenamePolicy.plan(snapshot,chosen,find.text.toString(),replacement.text.toString())
+            val selectedMode = modes.getOrNull(mode.selectedItemPosition) ?: return@setOnClickListener
+            val plan = BatchRenamePolicy.plan(snapshot,chosen,
+                if (selectedMode == BatchRenamePolicy.Mode.EXTENSION) "" else find.text.toString(),
+                if (selectedMode == BatchRenamePolicy.Mode.NUMBER) "" else replacement.text.toString(),
+                selectedMode)
             if (plan == null) {
                 status.text = getString(R.string.rename_preview_invalid)
                 return@setOnClickListener

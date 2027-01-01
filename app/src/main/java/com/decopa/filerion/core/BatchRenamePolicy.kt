@@ -9,6 +9,7 @@ internal data class BatchRenameRow(val source: DirectoryEntry, val proposed: Str
                                    val status: BatchRenameStatus)
 internal object BatchRenamePolicy {
     const val MAX_TERM = 128
+    enum class Mode { LITERAL, NUMBER, EXTENSION }
 
     /** Bounded literal replacement, no regex. Null means output exceeds the portable limit. */
     private fun propose(name: String, find: String, replacement: String): String? {
@@ -27,27 +28,50 @@ internal object BatchRenamePolicy {
     }
 
     fun plan(listing: DirectoryResult.Entries, selected: List<DirectoryEntry>,
-             find: String, replacement: String): List<BatchRenameRow>? {
-        if (find.isEmpty() || find.length > MAX_TERM || replacement.length > MAX_TERM ||
+             find: String, replacement: String, mode: Mode = Mode.LITERAL): List<BatchRenameRow>? {
+        if (find.length > MAX_TERM || replacement.length > MAX_TERM ||
             listing.entries.size > DirectoryListing.MAX_ENTRIES || selected.isEmpty() ||
             selected.size > listing.entries.size) return null
+        when (mode) {
+            Mode.LITERAL -> if (find.isEmpty()) return null
+            Mode.NUMBER -> if (replacement.isNotEmpty()) return null
+            Mode.EXTENSION -> if (find.isNotEmpty() || replacement.any {
+                it !in 'a'..'z' && it !in 'A'..'Z' && it !in '0'..'9' && it != '_' && it != '-'
+            }) return null
+        }
         val byId = listing.entries.associateBy { it.documentId }
         if (byId.size != listing.entries.size ||
             selected.map { it.documentId }.toSet().size != selected.size ||
             selected.any { byId[it.documentId] !== it }) return null
         val occupied = listing.entries.groupingBy { DestinationNamePolicy.key(it.displayName) }.eachCount()
         // Stable mapping regardless of screen sort or device locale; IDs are not displayed.
-        val rows = selected.sortedBy { it.documentId }.map { entry ->
+        val rows = selected.sortedBy { it.documentId }.mapIndexed { index,entry ->
             val mime = entry.mimeType
             if (entry.isDirectory || mime == null || !ExportPolicy.validMime(mime))
                 BatchRenameRow(entry,null,BatchRenameStatus.UNSUPPORTED_SOURCE)
-            else if (!entry.displayName.contains(find))
-                BatchRenameRow(entry,entry.displayName,BatchRenameStatus.UNCHANGED)
             else {
-                val name = propose(entry.displayName,find,replacement)
+                val original = entry.displayName
+                val name = when (mode) {
+                    Mode.LITERAL -> if (original.contains(find)) propose(original,find,replacement) else original
+                    Mode.NUMBER -> {
+                        // Ordinal refers to the entire captured selection, including
+                        // unsupported rows. Never renumber after a conflict.
+                        val prefix = find+(index+1).toString().padStart(3,'0')+"_"
+                        if (prefix.length+original.length > DestinationNamePolicy.MAX_UTF8_BYTES) null
+                        else prefix+original
+                    }
+                    Mode.EXTENSION -> {
+                        // A sole leading dot is part of the base name. Replace only
+                        // the last suffix; empty extension explicitly removes it.
+                        val at = original.lastIndexOf('.').takeIf { it > 0 } ?: original.length
+                        val suffix = if (replacement.isEmpty()) "" else "."+replacement
+                        if (at+suffix.length > DestinationNamePolicy.MAX_UTF8_BYTES) null
+                        else original.substring(0,at)+suffix
+                    }
+                }
                 val status = when {
-                    name == null || DestinationNamePolicy.rejection(name) != null -> BatchRenameStatus.INVALID_NAME
                     name == entry.displayName -> BatchRenameStatus.UNCHANGED
+                    name == null || DestinationNamePolicy.rejection(name) != null -> BatchRenameStatus.INVALID_NAME
                     DestinationNamePolicy.key(name) == DestinationNamePolicy.key(entry.displayName) ->
                         BatchRenameStatus.SAME_KEY
                     DestinationNamePolicy.key(name) in occupied -> BatchRenameStatus.EXISTING_CONFLICT

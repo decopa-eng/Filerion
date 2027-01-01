@@ -737,4 +737,14 @@
     <string name="screen_capture_allow">Temporarily allow screen capture</string>
     <string name="screen_capture_protect">Protect screen again</string>
     <string name="screen_capture_confirm">By default Android secure-window protection is requested for this file browser, its previews and video surface. Allowing capture may expose filenames and contents to screenshots, recordings or screen sharing. This exception ends when the browser leaves the foreground or is recreated. It does not change Vault, comparison, Connect or external apps. Protection depends on the device and cannot prevent all capture or third-party retention.</string>
+
+    <string name="rename_mode">Rename preview mode</string>
+    <string name="rename_mode_literal">Replace literal text</string>
+    <string name="rename_mode_number">Add sequence number</string>
+    <string name="rename_mode_extension">Change extension</string>
+    <string name="rename_number_prefix">Optional prefix before number</string>
+    <string name="rename_extension_value">New extension, without dot (empty removes)</string>
+    <string name="rename_literal_notice">Replace exact case-sensitive text in the original name.</string>
+    <string name="rename_number_notice">Prefix + 001_ + original name. Fixed observed identity order, independent of screen sorting; unsupported rows keep their position.</string>
+    <string name="rename_extension_notice">Replace only the last suffix. A sole leading dot is part of the base name. Use ASCII letters, digits, underscore or hyphen; empty removes the suffix. No file conversion.</string>
 </resources>
