@@ -18,6 +18,11 @@ internal object AppAudioPreview {
         instance ?: AudioPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("audio-preview-v1"))
             .also { instance = it }
 
+    @Synchronized fun clearDisposable(context: Context): Boolean =
+        instance?.clearDisposable() ?: com.decopa.filerion.core.PreviewSlotCleanup.clear(
+            context.noBackupFilesDir.toPath().resolve(com.decopa.filerion.core.PreviewSlotCleanup.Slot.AUDIO.directory),
+            com.decopa.filerion.core.PreviewSlotCleanup.Slot.AUDIO)
+
     fun read(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
              listing: DirectoryResult.Entries, cancellation: CancellationSignal,
              video: Boolean = false): ParcelFileDescriptor {

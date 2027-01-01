@@ -62,6 +62,10 @@ internal class PdfPreviewWorkspace(private val directory: Path) {
     }
 
     @Synchronized
+    fun clearDisposable(): Boolean =
+        PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.PDF)
+
+    @Synchronized
     fun <T> read(open: () -> InputStream, expected: Long?, approved: StagedCopyEvidence?,
                  cancelled: () -> Boolean, action: (Path,StagedCopyEvidence) -> T): T {
         fun check() {

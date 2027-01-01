@@ -758,4 +758,10 @@
     <string name="compare_range_different">Observed byte ranges differ</string>
     <string name="compare_range_coverage">Offset %1$d · %2$d bytes compared in each document.</string>
     <string name="compare_range_basis">Only the requested positions were compared. Other bytes, full lengths and whole-file equality are unknown.</string>
+
+    <string name="preview_cleanup_title">Clear temporary preview files</string>
+    <string name="preview_cleanup_confirm">Remove only this app’s disposable audio, PDF and ZIP preview files, including remnants of interrupted previews. Original documents, saved preferences, recovery copies and Vault files are not touched. This is ordinary file deletion, not guaranteed secure erasure.</string>
+    <string name="preview_cleanup_removed">Temporary preview files removed.</string>
+    <string name="preview_cleanup_empty">No temporary preview files found.</string>
+    <string name="preview_cleanup_incomplete">Temporary preview cleanup incomplete. Some files may remain; try again.</string>
 </resources>

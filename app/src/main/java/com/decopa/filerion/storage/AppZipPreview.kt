@@ -31,6 +31,11 @@ internal object AppZipPreview {
         instance ?: ZipPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("zip-preview-v1"))
             .also { instance = it }
 
+    @Synchronized fun clearDisposable(context: Context): Boolean =
+        instance?.clearDisposable() ?: com.decopa.filerion.core.PreviewSlotCleanup.clear(
+            context.noBackupFilesDir.toPath().resolve(com.decopa.filerion.core.PreviewSlotCleanup.Slot.ZIP.directory),
+            com.decopa.filerion.core.PreviewSlotCleanup.Slot.ZIP)
+
     fun readEpubText(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
                      snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                      chapter: Int, approved: StagedCopyEvidence?): ArchivePreviewObservation<EpubTextPreview.Chapter> {

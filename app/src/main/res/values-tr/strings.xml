@@ -758,4 +758,10 @@
     <string name="compare_range_different">Gözlemlenen bayt aralıkları farklı</string>
     <string name="compare_range_coverage">Konum %1$d · her belgede %2$d bayt karşılaştırıldı.</string>
     <string name="compare_range_basis">Yalnızca istenen konumlar karşılaştırıldı. Diğer baytlar, tam uzunluklar ve dosyaların bütünüyle eşitliği bilinmiyor.</string>
+
+    <string name="preview_cleanup_title">Geçici önizleme dosyalarını temizle</string>
+    <string name="preview_cleanup_confirm">Yalnızca bu uygulamanın geçici ses, PDF ve ZIP önizleme dosyaları ile kesintiye uğrayan önizlemelerin kalıntıları kaldırılır. Kaynak belgeler, kayıtlı tercihler, kurtarma kopyaları ve Kasa dosyalarına dokunulmaz. Bu normal dosya silme işlemidir; güvenli silme garantisi değildir.</string>
+    <string name="preview_cleanup_removed">Geçici önizleme dosyaları kaldırıldı.</string>
+    <string name="preview_cleanup_empty">Geçici önizleme dosyası bulunamadı.</string>
+    <string name="preview_cleanup_incomplete">Geçici önizleme temizliği tamamlanamadı. Bazı dosyalar kalmış olabilir; tekrar deneyin.</string>
 </resources>

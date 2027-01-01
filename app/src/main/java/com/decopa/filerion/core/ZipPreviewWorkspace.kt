@@ -291,6 +291,12 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
     }
 
     @Synchronized
+    fun clearDisposable(): Boolean {
+        if (busy) throw IOException("ZIP preview active")
+        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.ZIP)
+    }
+
+    @Synchronized
     private fun <T> withArchive(openSource: () -> InputStream, expectedBytes: Long?,
                          cancelled: () -> Boolean,
                          action: (Path,List<ZipMember>,StagedCopyEvidence) -> T): T {

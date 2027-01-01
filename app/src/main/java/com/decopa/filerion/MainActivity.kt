@@ -913,6 +913,62 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun confirmClearPreviewFiles() {
+        if (!active || loading || pickerOpen || exportSession.busy || propertiesDialog != null) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.preview_cleanup_title)
+            .setMessage(R.string.preview_cleanup_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.preview_cleanup_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { clearPreviewFiles() }
+        }
+    }
+
+    private fun clearPreviewFiles() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val context = applicationContext
+                var removed = 0
+                var failed = false
+                val actions = listOf<() -> Boolean>(
+                    { AppAudioPreview.clearDisposable(context) },
+                    { AppPdfPreview.clearDisposable(context) },
+                    { AppZipPreview.clearDisposable(context) })
+                for (action in actions) {
+                    if (cancellation.isCanceled || Thread.currentThread().isInterrupted) break
+                    try { if (action()) removed++ }
+                    catch (_: Exception) { failed = true }
+                }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportNotice = when {
+                        cancellation.isCanceled || failed -> R.string.preview_cleanup_incomplete
+                        removed > 0 -> R.string.preview_cleanup_removed
+                        else -> R.string.preview_cleanup_empty
+                    }
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.preview_cleanup_incomplete
+            render()
+        }
+    }
+
     private fun manageRecovery(candidate: RecoveryCandidate? = null) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val token = epoch.begin()
@@ -6670,6 +6726,9 @@ class MainActivity : Activity() {
         })
         column.addView(button(R.string.template_title, active && !loading && !pickerOpen && !exportSession.busy) { showNewTextTemplate() })
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
+        column.addView(button(R.string.preview_cleanup_title, active && !loading && !pickerOpen && !exportSession.busy) {
+            confirmClearPreviewFiles()
+        })
         if (tree == null && loading && active) {
             column.addView(button(R.string.cancel_read) { cancelCurrentRead() })
         }
