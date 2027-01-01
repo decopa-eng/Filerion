@@ -122,7 +122,7 @@ internal object TarArchive {
                 val decoded = if (gzip) GzipExtraction.open(raw,expected,cancelled) else raw
                 decoded.use { input ->
                     var total = 0L
-                    fun read(b: ByteArray,off: Int,len: Int): Int {
+                    fun readArchive(b: ByteArray,off: Int,len: Int): Int {
                         check()
                         val n = input.read(b,off,len)
                         check()
@@ -136,7 +136,7 @@ internal object TarArchive {
                     fun block(): Boolean {
                         var pos = 0
                         while (pos < BLOCK) {
-                            val n = read(header,pos,BLOCK-pos)
+                            val n = readArchive(header,pos,BLOCK-pos)
                             if (n == -1) {
                                 if (pos == 0) return false
                                 throw IOException("Truncated TAR block")
@@ -148,7 +148,7 @@ internal object TarArchive {
                     fun skipExact(bytes: Long,zero: Boolean) {
                         var remaining = bytes
                         while (remaining > 0) {
-                            val n = read(buffer,0,minOf(remaining,buffer.size.toLong()).toInt())
+                            val n = readArchive(buffer,0,minOf(remaining,buffer.size.toLong()).toInt())
                             if (n < 0) throw IOException("Truncated TAR payload")
                             if (zero && (0 until n).any { buffer[it] != 0.toByte() })
                                 throw IOException("Nonzero TAR padding")
@@ -219,7 +219,8 @@ internal object TarArchive {
                             var eof = false
                             val slice = object : InputStream() {
                                 private val single = ByteArray(1)
-                                override fun read(): Int = if (read(single,0,1) == -1) -1 else single[0].toInt() and 255
+                                // Explicit receiver: never dispatch to an enclosing archive reader.
+                                override fun read(): Int = if (this.read(single,0,1) == -1) -1 else single[0].toInt() and 255
                                 override fun read(b: ByteArray,off: Int,len: Int): Int {
                                     if (off < 0 || len < 0 || off > b.size-len)
                                         throw IndexOutOfBoundsException()

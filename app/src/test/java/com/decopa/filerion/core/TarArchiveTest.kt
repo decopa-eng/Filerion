@@ -27,9 +27,9 @@ class TarArchiveTest {
     }.toByteArray()
     private fun read(data: ByteArray,z: Boolean = false) =
         TarArchive.read({ ByteArrayInputStream(data) },data.size.toLong(),z,{ false })
-    private fun reject(action: () -> Unit) {
+    private fun reject(label: String = "invalid TAR archive",action: () -> Unit) {
         try { action() } catch (_: IOException) { return }
-        fail("Expected IOException")
+        fail("Expected IOException: $label")
     }
     @Test fun plainAndCompressedSelectionBindsEntireArchive() {
         val content = "Türkçe".toByteArray()
@@ -42,26 +42,45 @@ class TarArchiveTest {
             val chosen = observation.value[1]
             TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ -> assertArrayEquals(content,open().use { it.readBytes() }) }
-            // Consuming the declared byte count is insufficient without EOF.
-            reject { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
+            // Scalar and bulk reads must share the same member budget and EOF.
+            TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ ->
-                open().use { assertEquals(content.size,it.read(ByteArray(content.size))) }
+                open().use { input ->
+                    assertEquals(content[0].toInt() and 255,input.read())
+                    assertArrayEquals(content.copyOfRange(1,content.size),input.readBytes())
+                    assertEquals(-1,input.read())
+                }
+            }
+            // Consuming the declared byte count is insufficient without EOF.
+            reject("missing member EOF, gzip=$z") { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
+                observation.evidence,chosen) { open,_ ->
+                open().use { input ->
+                    val buffer = ByteArray(content.size)
+                    var count = 0
+                    while (count < buffer.size) {
+                        val n = input.read(buffer,count,buffer.size-count)
+                        assertTrue(n > 0)
+                        count += n
+                    }
+                    assertArrayEquals(content,buffer)
+                }
             } }
             var retained: java.io.InputStream? = null
             var lateOpen: (() -> java.io.InputStream)? = null
-            reject { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
+            reject("consumer abort, gzip=$z") { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ ->
                 lateOpen = open
                 retained = open()
                 assertTrue(retained!!.read() >= 0)
                 throw IOException("Consumer abort")
             } }
-            reject { retained!!.read() }
-            reject { lateOpen!!() }
+            reject("late scalar read, gzip=$z") { retained!!.read() }
+            reject("late bulk read, gzip=$z") { retained!!.read(ByteArray(1),0,1) }
+            reject("late open, gzip=$z") { lateOpen!!() }
             val changed = tar(member("./",byteArrayOf(),53),member("folder/",byteArrayOf(),53),
                 member("folder/a.txt",content),member("empty",byteArrayOf(1)))
             val next = if (z) gzip(changed) else changed
-            reject { TarArchive.extract({ ByteArrayInputStream(next) },next.size.toLong(),z,{ false },
+            reject("changed archive, gzip=$z") { TarArchive.extract({ ByteArrayInputStream(next) },next.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ -> open().use { it.readBytes() } } }
         }
     }
