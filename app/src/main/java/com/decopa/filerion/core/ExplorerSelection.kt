@@ -8,6 +8,10 @@ internal data class SelectionSummary(val count: Int, val folders: Int, val files
                                      val unknownKind: Int, val unknownFileSizes: Int,
                                      val knownFileBytes: BigInteger)
 
+/** One admitted selection for a synchronous UI refresh; never an operation plan. */
+internal data class SelectionInspection(val chosen: List<DirectoryEntry>,val summary: SelectionSummary,
+                                        val extensionMatch: Boolean,val mimeMatch: Boolean)
+
 internal enum class SelectionMatch { EXTENSION, MIME }
 
 /** Main-thread selection of observed objects, not permission or a file-operation plan. */
@@ -119,8 +123,20 @@ internal class ExplorerSelection {
     /** Summarize only the exact currently visible selected objects.
      * Unknown types and folder contents are excluded from the byte total.
      * BigInteger preserves exact sums even for hostile maximum-size metadata. */
-    fun summarizeVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): SelectionSummary? {
+    fun summarizeVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): SelectionSummary? =
+        selectedVisible(visible,listing)?.let(::summarize)
+
+    /** Admit once for the summary and button states. Actions still validate
+     * their current listing/selection independently before execution. */
+    fun inspectVisible(visible: List<DirectoryEntry>,listing: DirectoryResult.Entries): SelectionInspection? {
         val chosen = selectedVisible(visible,listing) ?: return null
+        val single = chosen.singleOrNull()
+        return SelectionInspection(chosen,summarize(chosen),
+            single?.let { matchKey(it,SelectionMatch.EXTENSION) != null } == true,
+            single?.let { matchKey(it,SelectionMatch.MIME) != null } == true)
+    }
+
+    private fun summarize(chosen: List<DirectoryEntry>): SelectionSummary {
         var folders = 0
         var files = 0
         var unknownKind = 0

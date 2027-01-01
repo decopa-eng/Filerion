@@ -6489,7 +6489,9 @@ class MainActivity : Activity() {
                 !pickerOpen && !exportSession.busy && result === listing
             fun validSelection() = validListing() && selection.active(listing)
             fun refreshSelection(redraw: Boolean = true) {
-                val summary = selection.summarizeVisible(entryAdapter.visible(),listing)
+                val inspection = selection.inspectVisible(entryAdapter.visible(),listing)
+                val summary = inspection?.summary
+                val enabled = validSelection()
                 selectionStatus.text = if (summary == null) {
                     getString(R.string.selection_summary_unavailable)
                 } else if (summary.count == 0) {
@@ -6502,25 +6504,17 @@ class MainActivity : Activity() {
                 }
                 rangeStatus.text = getString(if (selection.hasRangeAnchor)
                     R.string.selection_range_end else R.string.selection_range_start)
-                copyButton?.isEnabled = validSelection() && summary?.count == 1 &&
-                    selection.singleVisible(entryAdapter.visible(), listing)?.let {
-                        ExportPolicy.eligible(it, listing)
-                    } == true
-                batchButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0 && copyHint() != null
-                renameButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
-                cleanupButton?.isEnabled = validSelection() && (summary?.count ?: 0) > 0
-                zipCreateButton?.isEnabled = validSelection() &&
-                    selection.selectedVisible(entryAdapter.visible(),listing)?.let {
-                        ZipCreation.admitted(it,listing)
-                    } == true
-                shareButton?.isEnabled = validSelection() &&
-                    selection.selectedVisible(entryAdapter.visible(),listing)?.let {
-                        LocalSharePolicy.mime(it,listing) != null
-                    } == true
-                extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
-                    SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
-                mimeButton?.isEnabled = validSelection() && selection.canSelectMatching(
-                    SelectionMatch.MIME,entryAdapter.visible(),listing)
+                copyButton?.isEnabled = enabled &&
+                    inspection?.chosen?.singleOrNull()?.let { ExportPolicy.eligible(it,listing) } == true
+                batchButton?.isEnabled = enabled && (summary?.count ?: 0) > 0 && copyHint() != null
+                renameButton?.isEnabled = enabled && (summary?.count ?: 0) > 0
+                cleanupButton?.isEnabled = enabled && (summary?.count ?: 0) > 0
+                zipCreateButton?.isEnabled = enabled &&
+                    inspection?.chosen?.let { ZipCreation.admitted(it,listing) } == true
+                shareButton?.isEnabled = enabled &&
+                    inspection?.chosen?.let { LocalSharePolicy.mime(it,listing) != null } == true
+                extensionButton?.isEnabled = enabled && inspection?.extensionMatch == true
+                mimeButton?.isEnabled = enabled && inspection?.mimeMatch == true
                 if (redraw) entryAdapter.notifyDataSetChanged()
             }
             val list = ListView(this).apply {
