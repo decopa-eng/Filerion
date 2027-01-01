@@ -6301,7 +6301,8 @@ class MainActivity : Activity() {
                 selectionActions.addView(button(R.string.select_visible, canSelect) {
                     if (validSelection() && selection.selectVisible(entryAdapter.visible(), listing)) refreshSelection()
                 })
-                selectionActions.addView(button(R.string.invert_visible, canSelect) {
+                if (!listing.complete) column.addView(text(getString(R.string.invert_requires_complete),13f,muted))
+                selectionActions.addView(button(R.string.invert_visible, canSelect && listing.complete) {
                     if (validSelection() && selection.invertVisible(entryAdapter.visible(), listing)) refreshSelection()
                 })
                 selectionActions.addView(button(R.string.clear_selection, canSelect) {

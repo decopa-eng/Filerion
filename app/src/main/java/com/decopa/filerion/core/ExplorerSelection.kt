@@ -189,8 +189,11 @@ internal class ExplorerSelection {
         return true
     }
 
-    /** Invert only the visible subset; no hidden selection survives. */
+    /** Invert only a visible subset of a complete observed directory.
+     * An incomplete provider listing cannot define the inverse scope.
+     * Reject atomically, retaining the selection and range anchor. */
     fun invertVisible(visible: List<DirectoryEntry>, listing: DirectoryResult.Entries): Boolean {
+        if (!listing.complete) return false
         val ids = visibleIds(visible, listing) ?: return false
         val inverse = ids - selected
         selected.clear()

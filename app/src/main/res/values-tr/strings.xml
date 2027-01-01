@@ -174,6 +174,7 @@
     <string name="selection_count">%1$d seçili · yalnızca yüklenen öğeler</string>
     <string name="select_visible">Görünenleri seç</string>
     <string name="invert_visible">Görünenleri ters seç</string>
+    <string name="invert_requires_complete">Ters seçim için eksiksiz klasör listesi gerekir. Görünen öğeler tek tek veya topluca seçilebilir.</string>
     <string name="clear_selection">Temizle</string>
     <string name="selection_row_checked">✓ %1$s · seçili</string>
     <string name="selection_row_unchecked">○ %1$s</string>

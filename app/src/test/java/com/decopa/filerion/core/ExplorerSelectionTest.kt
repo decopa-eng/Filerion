@@ -74,6 +74,12 @@ class ExplorerSelectionTest {
         assertTrue(s.contains(a,l))
         assertFalse(s.contains(b,l))
         assertEquals(1,s.count)
+        assertTrue(s.selectRange(b,listOf(a,b),l))
+        assertTrue(s.hasRangeAnchor)
+        assertFalse(s.invertVisible(l.entries,l))
+        assertTrue(s.hasRangeAnchor)
+        assertTrue(s.contains(a,l))
+        assertTrue(s.contains(b,l))
     }
 
     @Test fun inverseRemovesHiddenSelection() {
@@ -120,7 +126,7 @@ class ExplorerSelectionTest {
 
     @Test fun fullBoundSelectionAndInverse() {
         val s = ExplorerSelection()
-        val l = DirectoryResult.Entries(List(512) { file("id$it") },false)
+        val l = DirectoryResult.Entries(List(512) { file("id$it") },true)
         assertTrue(s.begin(l))
         assertTrue(s.selectVisible(l.entries,l))
         assertEquals(512,s.count)
