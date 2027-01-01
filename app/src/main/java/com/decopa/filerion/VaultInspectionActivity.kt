@@ -26,6 +26,9 @@ import com.decopa.filerion.core.VaultRecoveryCode
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.StagedCopy
 import com.decopa.filerion.core.TransferSampler
+import com.decopa.filerion.core.SinglePickerResult
+import com.decopa.filerion.core.ExportRequestCodes
+import com.decopa.filerion.storage.observedInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.RejectedExecutionException
@@ -39,7 +42,7 @@ import java.util.concurrent.atomic.AtomicReference
  * or content export. At most one provider read across Activity instances. */
 internal class VaultInspectionActivity : Activity() {
     companion object {
-        private const val PICK = 731
+        private const val NEXT_PICKER_CODE = "vault_next_picker_code"
         private val worker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
             SynchronousQueue<Runnable>())
         private val cancellationWorker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
@@ -71,6 +74,7 @@ internal class VaultInspectionActivity : Activity() {
 
     private var active = false
     private var picker = false
+    private var pickerCodes = ExportRequestCodes()
     private var returned: Uri? = null
     private var selected: Uri? = null
     private var preview: VaultBackupInspection.Preview? = null
@@ -84,8 +88,15 @@ internal class VaultInspectionActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pickerCodes = ExportRequestCodes(savedInstanceState?.getInt(
+            NEXT_PICKER_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         render()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putInt(NEXT_PICKER_CODE,pickerCodes.nextUnused)
+        super.onSaveInstanceState(outState)
     }
 
     override fun onResume() {
@@ -111,6 +122,8 @@ internal class VaultInspectionActivity : Activity() {
 
     override fun onDestroy() {
         returned = null
+        pickerCodes.clear()
+        picker = false
         job?.stop()
         code?.text?.clear()
         super.onDestroy()
@@ -119,14 +132,21 @@ internal class VaultInspectionActivity : Activity() {
     @Suppress("DEPRECATION")
     private fun pick() {
         if (!active || picker || job != null) return
+        val request = pickerCodes.allocate()
+        if (request == null) {
+            notice = R.string.vault_inspect_failed
+            render()
+            return
+        }
         picker = true
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 type = "*/*"
                 addCategory(Intent.CATEGORY_OPENABLE)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }, PICK)
+            }, request)
         } catch (_: Exception) {
+            pickerCodes.clear()
             picker = false
             notice = R.string.vault_inspect_failed
             render()
@@ -136,32 +156,43 @@ internal class VaultInspectionActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != PICK || !picker) return
+        if (!picker || !pickerCodes.consume(requestCode)) return
         picker = false
-        val uri = data?.data
-        if (resultCode == RESULT_OK && uri != null &&
-            data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0) {
+        val clip = data?.clipData
+        val uri = SinglePickerResult.resolve(data?.data,clip?.itemCount) { clip?.getItemAt(0)?.uri }
+        if (resultCode == RESULT_OK && data != null && uri != null &&
+            data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0 &&
+            uri.scheme == "content" && !uri.authority.isNullOrBlank()) {
             if (active) inspect(uri) else returned = uri
         } else if (active) render()
     }
 
+    private fun hasRead(uri: Uri): Boolean = try {
+        uri.scheme == "content" && !uri.authority.isNullOrBlank() &&
+            checkUriPermission(uri,Process.myPid(),Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+    } catch (_: RuntimeException) { false }
+
+    private fun requireRead(uri: Uri) {
+        if (!hasRead(uri)) throw SecurityException("Vault backup access denied")
+    }
+
+    private fun clearDenied() {
+        selected = null
+        preview = null
+        result = null
+        code?.text?.clear()
+        notice = R.string.access_denied
+    }
+
     private fun open(uri: Uri, work: Job): InputStream {
         if (work.stopped()) throw StagedCopy.Cancelled()
-        if (uri.scheme != "content" || uri.authority.isNullOrBlank() ||
-            !DocumentsContract.isDocumentUri(this, uri) ||
-            checkUriPermission(uri, Process.myPid(), Process.myUid(),
-                Intent.FLAG_GRANT_READ_URI_PERMISSION) != PackageManager.PERMISSION_GRANTED)
-            throw IOException("Read unavailable")
+        requireRead(uri)
+        if (!DocumentsContract.isDocumentUri(this,uri)) throw IOException("Read unavailable")
         if (work.stopped()) throw StagedCopy.Cancelled()
         val descriptor = contentResolver.openAssetFileDescriptor(uri,"r",work.signal)
             ?: throw IOException("Read unavailable")
-        try {
-            if (work.stopped()) throw StagedCopy.Cancelled()
-            return descriptor.createInputStream()
-        } catch (failure: Exception) {
-            try { descriptor.close() } catch (_: Exception) { }
-            throw failure
-        }
+        return descriptor.observedInputStream(VaultBackupInspection.MAX_BYTES,work::stopped)
     }
 
     private fun inspect(uri: Uri) {
@@ -169,7 +200,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
-        dispatch(null, { work, _ -> VaultBackupInspection.inspect({ open(uri,work) }, work::stopped) }) {
+        dispatch(uri,null, { work, _ -> VaultBackupInspection.inspect({ open(uri,work) }, work::stopped) }) {
             selected = uri
             preview = it
         }
@@ -180,8 +211,14 @@ internal class VaultInspectionActivity : Activity() {
             entered.fill('\u0000')
             return
         }
+        if (!hasRead(uri)) {
+            entered.fill('\u0000')
+            clearDenied()
+            render()
+            return
+        }
         result = null
-        dispatch(entered, { work, progress ->
+        dispatch(uri,entered, { work, progress ->
             VaultBackupInspection.verifyObserved(expected, entered, VaultBackupInspection.MAX_BYTES,
                 { open(uri,work) }, work::stopped, progress)
         }) { result = it }
@@ -198,9 +235,15 @@ internal class VaultInspectionActivity : Activity() {
         }
     }
 
-    private fun <T> dispatch(entered: CharArray?,
+    private fun <T> dispatch(uri: Uri,entered: CharArray?,
                              action: (Job, (TransferProgress) -> Unit) -> T,
                              accept: (T) -> Unit) {
+        if (!hasRead(uri)) {
+            entered?.fill('\u0000')
+            clearDenied()
+            render()
+            return
+        }
         val token = Job()
         job = token
         notice = R.string.vault_inspect_working
@@ -214,15 +257,33 @@ internal class VaultInspectionActivity : Activity() {
                     if (queued.compareAndSet(false,true)) runOnUiThread {
                         queued.set(false)
                         val current = latest.getAndSet(null) ?: return@runOnUiThread
-                        if (active && job === token && !token.stopped()) showProgress(current)
+                        if (active && job === token && !token.stopped()) {
+                            if (hasRead(uri)) showProgress(current)
+                            else {
+                                token.stop()
+                                clearDenied()
+                                render()
+                            }
+                        }
                     }
                 }
-                val observed = try { action(token,sampler::accept) }
+                var denied = false
+                val observed = try {
+                    requireRead(uri)
+                    val value = action(token,sampler::accept)
+                    requireRead(uri)
+                    value
+                } catch (_: SecurityException) { denied = true; null }
                 catch (_: Exception) { null }
                 finally { entered?.fill('\u0000') }
                 runOnUiThread {
                     if (!active || job !== token) return@runOnUiThread
                     job = null
+                    if (denied || notice == R.string.access_denied || !hasRead(uri)) {
+                        clearDenied()
+                        render()
+                        return@runOnUiThread
+                    }
                     notice = when {
                         token.stopped() -> R.string.vault_inspect_stopped
                         observed == null -> R.string.vault_inspect_failed
@@ -241,6 +302,10 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     private fun render() {
+        if (selected?.let { !hasRead(it) } == true) {
+            job?.stop()
+            clearDenied()
+        }
         code?.text?.clear()
         code = null
         progressText = null

@@ -18,8 +18,7 @@ import com.decopa.filerion.core.DocumentComparison
 import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.StagedCopy
 import com.decopa.filerion.core.SinglePickerResult
-import com.decopa.filerion.core.closeWithReportedErrorCheck
-import java.io.FilterInputStream
+import com.decopa.filerion.storage.observedInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.RejectedExecutionException
@@ -178,29 +177,7 @@ internal class DocumentComparisonActivity : Activity() {
         if (owner.cancelled()) throw StagedCopy.Cancelled()
         val descriptor = contentResolver.openAssetFileDescriptor(uri,"r",owner.signal)
             ?: throw IOException("Read unavailable")
-        try {
-            if (owner.cancelled()) throw StagedCopy.Cancelled()
-            val declared = descriptor.declaredLength
-            if (declared < -1L || declared > maxBytes)
-                throw IOException("Unsupported document segment length")
-            val pfd = descriptor.parcelFileDescriptor
-            // Preserve AssetFileDescriptor offset/length semantics; check only
-            // already available peer errors before the owned stream closes.
-            val owned = object : FilterInputStream(descriptor.createInputStream()) {
-                private var closed = false
-                override fun close() {
-                    if (closed) return
-                    closed = true
-                    closeWithReportedErrorCheck(
-                        { if (pfd.canDetectErrors()) pfd.checkError() },
-                        { super.close() })
-                }
-            }
-            return DocumentComparison.declaredLengthStream(owned,declared.takeIf { it >= 0L })
-        } catch (failure: Exception) {
-            try { descriptor.close() } catch (_: Exception) { }
-            throw failure
-        }
+        return descriptor.observedInputStream(maxBytes,owner::cancelled)
     }
     private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false, normalize: Boolean = false,
                         bytePositions: Boolean = false) {

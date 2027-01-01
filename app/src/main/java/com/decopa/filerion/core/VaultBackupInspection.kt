@@ -24,6 +24,7 @@ internal object VaultBackupInspection {
     catch (failure: StagedCopy.Cancelled) { throw failure }
     catch (_: IOException) { throw rejected() }
     catch (_: GeneralSecurityException) { throw rejected() }
+    catch (_: SecurityException) { throw SecurityException("Vault backup access denied") }
     catch (_: RuntimeException) { throw rejected() }
 
     private fun check(cancelled: () -> Boolean) {

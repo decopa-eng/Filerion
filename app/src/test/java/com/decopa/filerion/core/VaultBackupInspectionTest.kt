@@ -77,6 +77,28 @@ class VaultBackupInspectionTest {
         reject(bytes+byteArrayOf(0))
         reject(bytes,limit=bytes.size.toLong()-1)
         reject(bytes,closeFails=true)
+        fun accessDenied(action: () -> Unit) {
+            try { action(); fail("Expected access denial") }
+            catch (e: SecurityException) {
+                assertEquals("Vault backup access denied",e.message)
+                assertNull(e.cause)
+            }
+        }
+        accessDenied { VaultBackupInspection.inspect({ throw SecurityException("private provider detail") }) }
+        val deniedCode = VaultRecoveryCode.encode(secret)
+        var closed = false
+        accessDenied {
+            VaultBackupInspection.verify(p,deniedCode,bytes.size.toLong(),{
+                object : ByteArrayInputStream(bytes) {
+                    override fun close() {
+                        closed = true
+                        throw SecurityException("private peer detail")
+                    }
+                }
+            })
+        }
+        assertTrue(closed)
+        assertTrue(deniedCode.all { it == '\u0000' })
         val code=VaultRecoveryCode.encode(secret)
         try {
             VaultBackupInspection.verify(p,code,bytes.size.toLong(),{ error("Must not open") },{ true })
