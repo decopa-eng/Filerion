@@ -4363,39 +4363,19 @@ class MainActivity : Activity() {
     private fun showTarPreview(observed: ArchivePreviewObservation<List<TarMember>>,entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
         if (!allowScopedSnapshot(tab,snapshot)) return
-        propertiesDialog?.dismiss()
         val members = observed.value
-        val labels = members.map { member ->
-            val name = DisplayLabel.safe(member.name).take(255)
+        val notice = getString(R.string.tar_notice,members.size) + "\n\n" +
+            getString(R.string.structured_preview_digest,observed.evidence.sha256)
+        val labels = members.map(ZipMemberView::tarLabel)
+        val rows = members.mapIndexed { index, member ->
+            val name = labels[index]
             if (member.directory) getString(R.string.zip_folder_row,name)
             else getString(R.string.tar_file_row,name,android.text.format.Formatter.formatFileSize(this,member.bytes))
         }
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(12),dp(8),dp(12),dp(8))
-            addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.tar_notice,members.size) + "\n" +
-                    getString(R.string.structured_preview_digest,observed.evidence.sha256)
-                isSaveEnabled = false
-            })
+        showArchiveMemberList(R.string.tar_preview_title,notice,labels,rows,tab,snapshot,
+            observed.evidence.sha256,{ index -> !members[index].directory }) { index ->
+            confirmTarMember(entry,snapshot,tab,observed.evidence,members[index])
         }
-        lateinit var dialog: AlertDialog
-        if (members.isNotEmpty()) content.addView(ListView(this).apply {
-            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,labels)
-            isSaveEnabled = false
-            setOnItemClickListener { _,_,index,_ ->
-                val member = members.getOrNull(index) ?: return@setOnItemClickListener
-                if (member.directory) return@setOnItemClickListener
-                consumeScopedDialog(dialog,tab,snapshot) {
-                    confirmTarMember(entry,snapshot,tab,observed.evidence,member)
-                }
-            }
-        },LinearLayout.LayoutParams(-1,dp(240)))
-        dialog = AlertDialog.Builder(this).setTitle(R.string.tar_preview_title).setView(content)
-            .setPositiveButton(android.R.string.ok,null).create()
-        propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
-        dialog.show()
     }
 
     private fun confirmTarMember(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>,
@@ -4480,7 +4460,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = DisplayLabel.safe(member.name).take(255) + "\n" + getString(R.string.tar_member_text_notice) +
+                text = ZipMemberView.tarLabel(member) + "\n" + getString(R.string.tar_member_text_notice) +
                     if (value.truncated) "\n"+getString(R.string.docx_text_truncated) else ""
                 isSaveEnabled = false
             })
@@ -4579,9 +4559,21 @@ class MainActivity : Activity() {
                 android.text.format.Formatter.formatFileSize(this, member.bytes),
                 android.text.format.Formatter.formatFileSize(this, member.compressedBytes))
         }
+        showArchiveMemberList(R.string.preview_zip,notice,labels,rows,tab,snapshot,
+            observed.evidence.sha256,{ index -> ZipExtractionPolicy.eligible(members[index]) }) { index ->
+            confirmZipMemberExport(entry,snapshot,tab,observed.evidence,members[index])
+        }
+    }
+
+    /** Search only displayed labels and map each visible row back to its immutable
+     * observed archive member. Both archive formats share the same dialog guards. */
+    private fun showArchiveMemberList(title: Int,notice: String,labels: List<String>,rows: List<String>,
+                                      tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,digest: String,
+                                      eligible: (Int) -> Boolean,selectMember: (Int) -> Unit) {
+        if (!allowScopedSnapshot(tab,snapshot) || labels.size != rows.size) return
         propertiesDialog?.dismiss()
         val builder = AlertDialog.Builder(this)
-            .setTitle(R.string.preview_zip)
+            .setTitle(title)
             .setNeutralButton(R.string.checksum_compare,null)
             .setPositiveButton(android.R.string.ok, null)
         val input = EditText(this).apply {
@@ -4611,7 +4603,7 @@ class MainActivity : Activity() {
             val content = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), dp(8), dp(12), dp(8))
-                addView(TextView(this@MainActivity).apply { text = notice })
+                addView(TextView(this@MainActivity).apply { text = notice; isSaveEnabled = false })
                 addView(TextView(this@MainActivity).apply { setText(R.string.zip_filter_notice) })
                 addView(input)
                 addView(applyFilter)
@@ -4620,17 +4612,15 @@ class MainActivity : Activity() {
                     adapter = rowAdapter
                     isSaveEnabled = false
                     setOnItemClickListener { _,_,position,_ ->
-                        val member = shownIndices.getOrNull(position)?.let { members.getOrNull(it) }
+                        val index = shownIndices.getOrNull(position)
                             ?: return@setOnItemClickListener
-                        if (propertiesDialog !== memberDialog || !memberDialog.isShowing ||
+                        if (index !in rows.indices || propertiesDialog !== memberDialog || !memberDialog.isShowing ||
                             !allowScopedSnapshot(tab,snapshot)) return@setOnItemClickListener
-                        if (!ZipExtractionPolicy.eligible(member)) {
+                        if (!eligible(index)) {
                             status.setText(R.string.zip_extract_unsupported)
                             return@setOnItemClickListener
                         }
-                        consumeScopedDialog(memberDialog,tab,snapshot) {
-                            confirmZipMemberExport(entry,snapshot,tab,observed.evidence,member)
-                        }
+                        consumeScopedDialog(memberDialog,tab,snapshot) { selectMember(index) }
                     }
                 }, LinearLayout.LayoutParams(-1, dp(220)))
             }
@@ -4665,7 +4655,7 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
-        bindPreviewDigestComparison(dialog,tab,snapshot,observed.evidence.sha256)
+        bindPreviewDigestComparison(dialog,tab,snapshot,digest)
     }
 
     private fun confirmGzipExtraction(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {

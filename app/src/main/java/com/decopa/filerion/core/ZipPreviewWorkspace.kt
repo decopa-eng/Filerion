@@ -18,17 +18,22 @@ internal data class ArchivePreviewObservation<T>(val value: T, val evidence: Sta
  * Never search unshown tails, sizes, raw bytes or provider identities. */
 internal object ZipMemberView {
     private const val MAX_LABEL = 240
+    // POSIX ustar name (100 bytes), prefix (155 bytes) and separator.
+    private const val MAX_TAR_LABEL = 256
 
-    fun label(member: ZipMember): String {
-        val raw = DisplayLabel.safe(member.name)
-        if (raw.length <= MAX_LABEL) return raw
-        val cut = if (raw[MAX_LABEL-1].isHighSurrogate()) MAX_LABEL-1 else MAX_LABEL
+    fun label(member: ZipMember): String = boundedLabel(member.name,MAX_LABEL)
+    fun tarLabel(member: TarMember): String = boundedLabel(member.name,MAX_TAR_LABEL)
+
+    private fun boundedLabel(name: String,maxChars: Int): String {
+        val raw = DisplayLabel.safe(name)
+        if (raw.length <= maxChars) return raw
+        val cut = if (raw[maxChars-1].isHighSurrogate()) maxChars-1 else maxChars
         return raw.take(cut) + "…"
     }
 
     fun matchingIndices(labels: List<String>, query: String): List<Int>? {
-        if (labels.size > ZipMetadataIndex.MAX_ENTRIES ||
-            labels.any { it.length > MAX_LABEL+1 } ||
+        if (labels.size > minOf(ZipMetadataIndex.MAX_ENTRIES,TarArchive.MAX_ENTRIES) ||
+            labels.any { it.length > MAX_TAR_LABEL+1 } ||
             query.length > EntryView.MAX_QUERY_CHARS) return null
         var i = 0
         while (i < query.length) {

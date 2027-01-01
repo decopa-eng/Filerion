@@ -39,6 +39,16 @@ class TarArchiveTest {
             val bytes = if (z) gzip(plain) else plain
             val observation = read(bytes,z)
             assertEquals(listOf("folder","folder/a.txt","empty"),observation.value.map { it.name })
+            val labels = observation.value.map(ZipMemberView::tarLabel)
+            assertEquals(listOf(0,1),ZipMemberView.matchingIndices(labels,"FOLDER"))
+            val matches = ZipMemberView.matchingIndices(labels,"A.TXT")!!
+            assertEquals(listOf(1),matches)
+            assertEquals(2,observation.value[matches.single()].index)
+            assertEquals(emptyList<Int>(),ZipMemberView.matchingIndices(labels,".*"))
+            assertNull(ZipMemberView.matchingIndices(labels,"\n"))
+            val fullName = "a".repeat(155)+"/"+"b".repeat(96)+".txt"
+            assertEquals(fullName,ZipMemberView.tarLabel(TarMember(0,fullName,false,1)))
+            assertEquals(listOf(0),ZipMemberView.matchingIndices(listOf(fullName),".txt"))
             val chosen = observation.value[1]
             TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ -> assertArrayEquals(content,open().use { it.readBytes() }) }
