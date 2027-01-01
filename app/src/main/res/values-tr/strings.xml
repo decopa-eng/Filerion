@@ -613,4 +613,10 @@
     <string name="zip_create_title">ZIP arşivi oluştur</string>
     <string name="zip_create_unsupported">Boyutları bilinen, farklı ve geçerli adlara sahip toplam en fazla 8 MiB boyutunda 1–32 desteklenen dosya seçin.</string>
     <string name="zip_create_confirm">%1$d dosyadan (%2$s) yeni ZIP oluşturulsun mu?\n\n%3$s\n\nDosyalar tek tek okunur; atomik bir anlık görüntü değildir. Yalnızca dosya adları ve içerikleri eklenir. Kaynaklar değişmez. Özel kurtarma kopyası kalabilir.</string>
+    <string name="preview_pdf">PDF görüntüle</string>
+    <string name="pdf_preview_unavailable">PDF kullanılamıyor, değişmiş, korumalı, çok büyük veya görüntülenemedi. Yenileyip tekrar deneyin.</string>
+    <string name="pdf_page">Sayfa %1$d / %2$d</string>
+    <string name="pdf_previous">Önceki</string>
+    <string name="pdf_next">Sonraki</string>
+    <string name="pdf_preview_notice">Salt okunur sayfa görünümü (en fazla 16 MiB PDF). Her sayfada aynı doğrulanmış dosya özeti kullanılır. Korumalı PDF, form, bağlantı ve düzenleme desteklenmez.</string>
 </resources>

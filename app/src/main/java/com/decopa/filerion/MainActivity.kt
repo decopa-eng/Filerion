@@ -144,6 +144,9 @@ import com.decopa.filerion.core.ZipMember
 import com.decopa.filerion.storage.AppZipPreview
 import com.decopa.filerion.storage.SafExternalViewer
 import com.decopa.filerion.storage.SafImageReader
+import com.decopa.filerion.storage.AppPdfPreview
+import com.decopa.filerion.storage.PdfObservation
+import com.decopa.filerion.core.PdfPreviewPolicy
 import com.decopa.filerion.storage.ImageObservation
 import com.decopa.filerion.storage.SafTextReader
 import com.decopa.filerion.storage.SafSubtitleReader
@@ -604,12 +607,14 @@ class MainActivity : Activity() {
         val neutralMode = when {
             PlainTextPreview.eligible(entry,snapshot) -> PreviewMode.TEXT
             ImagePreviewPolicy.eligible(entry,snapshot) -> PreviewMode.IMAGE
+            PdfPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.PDF
             ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
             else -> null
         }
         when (neutralMode) {
             PreviewMode.TEXT -> builder.setNeutralButton(R.string.preview_text,null)
             PreviewMode.IMAGE -> builder.setNeutralButton(R.string.preview_image,null)
+            PreviewMode.PDF -> builder.setNeutralButton(R.string.preview_pdf,null)
             PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
             else -> Unit
         }
@@ -2114,7 +2119,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2147,6 +2152,7 @@ class MainActivity : Activity() {
         data class GitObject(val value: GitLooseObject.Observation) : PreviewContent
         data class GitPackedRefs(val value: GitPackedRefsPreview.Observation) : PreviewContent
         data class Image(val value: ImageObservation) : PreviewContent
+        data class Pdf(val value: PdfObservation) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
@@ -2154,7 +2160,8 @@ class MainActivity : Activity() {
 
     private fun preview(entry: DirectoryEntry, snapshot: DirectoryResult.Entries,
                         mode: PreviewMode = PreviewMode.TEXT, partCheck: ImportedPartCheck? = null,
-                        setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null) {
+                        setCheck: ImportedSetCheck? = null, manifestCheck: ManifestFileCheck? = null,
+                        pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
@@ -2191,6 +2198,7 @@ class MainActivity : Activity() {
             PreviewMode.GIT_PACKED_REFS -> GitPackedRefsPreview.eligible(entry,snapshot,tab.trail)
             PreviewMode.GIT_OBJECT -> GitLooseObject.expectedId(entry,snapshot,tab.trail) != null
             PreviewMode.IMAGE -> ImagePreviewPolicy.eligible(entry, snapshot)
+            PreviewMode.PDF -> PdfPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
@@ -2229,6 +2237,7 @@ class MainActivity : Activity() {
             PreviewMode.GIT_PACKED_REFS -> R.string.git_packed_refs_unavailable
             PreviewMode.GIT_OBJECT -> R.string.git_object_unavailable
             PreviewMode.IMAGE -> R.string.image_preview_unavailable
+            PreviewMode.PDF -> R.string.pdf_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
             PreviewMode.DRAFT -> R.string.draft_unavailable
@@ -2315,6 +2324,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.PDF -> PreviewContent.Pdf(AppPdfPreview.read(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation,pdfPage,pdfApproved))
                         PreviewMode.EXTERNAL -> PreviewContent.External(SafExternalViewer(applicationContext)
                             .prepare(selected, selectedTrail.currentId, entry, snapshot, cancellation))
                         PreviewMode.ZIP -> PreviewContent.Zip(AppZipPreview.read(applicationContext,
@@ -2343,6 +2354,7 @@ class MainActivity : Activity() {
                     if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
                         trail !== selectedTrail || result !== snapshot) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
+                        if (preview is PreviewContent.Pdf) preview.value.bitmap.recycle()
                         return@runOnUiThread
                     }
                     loading = false
@@ -2363,6 +2375,7 @@ class MainActivity : Activity() {
                     if ((preview == null && failure == R.string.access_denied) ||
                         deliveryEntries.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) }) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
+                        if (preview is PreviewContent.Pdf) preview.value.bitmap.recycle()
                         propertiesDialog?.dismiss()
                         propertiesDialog = null
                         clearDeniedListing()
@@ -2376,7 +2389,7 @@ class MainActivity : Activity() {
                     val recordRecent = when (mode) {
                         PreviewMode.TEXT, PreviewMode.LITERAL_SOURCE, PreviewMode.JSON,
                         PreviewMode.CSV, PreviewMode.CSV_SEMICOLON, PreviewMode.SUBTITLE,
-                        PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE,
+                        PreviewMode.SUBTITLE_WINDOWS1254, PreviewMode.HEX, PreviewMode.IMAGE, PreviewMode.PDF,
                         PreviewMode.ZIP, PreviewMode.APK, PreviewMode.OFFICE_PACKAGE,
                         PreviewMode.SQLITE, PreviewMode.GIT_HEAD, PreviewMode.WAVE_HEADER, PreviewMode.FLAC_HEADER -> true
                         else -> false
@@ -2408,6 +2421,7 @@ class MainActivity : Activity() {
                         is PreviewContent.GitObject -> showGitObject(preview.value)
                         is PreviewContent.GitPackedRefs -> showGitPackedRefs(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
+                        is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -3999,6 +4013,53 @@ class MainActivity : Activity() {
             cancelQuery()
             exportNotice = R.string.export_failed
             render()
+        }
+    }
+
+    private fun showPdfPreview(observation: PdfObservation, entry: DirectoryEntry,
+                               snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) { observation.bitmap.recycle(); return }
+        propertiesDialog?.dismiss()
+        val pageLabel = getString(R.string.pdf_page,observation.page+1,observation.pageCount)
+        val image = ImageView(this).apply {
+            contentDescription = pageLabel
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setImageBitmap(observation.bitmap)
+            adjustViewBounds = true
+            isSaveEnabled = false
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = pageLabel + "\n" + getString(R.string.pdf_preview_notice)
+            })
+            addView(image,LinearLayout.LayoutParams(-1,-2))
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.preview_pdf)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null)
+            .setNegativeButton(R.string.pdf_previous,null)
+            .setNeutralButton(R.string.pdf_next,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            image.setImageDrawable(null)
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        fun navigate(index: Int) {
+            if (index !in 0 until observation.pageCount) return
+            consumeScopedDialog(dialog,tab,snapshot) {
+                preview(entry,snapshot,mode=PreviewMode.PDF,pdfPage=index,pdfApproved=observation.evidence)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
+            isEnabled = observation.page > 0
+            setOnClickListener { navigate(observation.page-1) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
+            isEnabled = observation.page+1 < observation.pageCount
+            setOnClickListener { navigate(observation.page+1) }
         }
     }
 

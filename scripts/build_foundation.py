@@ -17,7 +17,7 @@ from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
-EXPECTED_UNIT_TESTS = 810
+EXPECTED_UNIT_TESTS = 812
 
 # Reject removal of either explicit transfer exclusion, including future
 # credential/device-protected domains. Build/lint and packaged manifest checks
@@ -329,6 +329,7 @@ def packaged_identity(badging, package, expected_permissions):
 
 def packaged_tree(xmltree):
     observed = {}
+    isolated_pdf = False
     # AAPT xmltree emits element attributes before child elements.
     # Check application flags on that element, not a nested component.
     elements = re.split(r"(?m)^[ \t]*E: ",xmltree)
@@ -345,7 +346,16 @@ def packaged_tree(xmltree):
         raise ValueError("Packaged cleartext traffic is not disabled")
     for element in elements[1:]:
         tag = element.splitlines()[0].split(" ",1)[0]
-        if tag in ("activity-alias","service","receiver","provider","instrumentation"):
+        if tag == "service":
+            names = re.findall(r'(?m)^[ \t]*A: android:name(?:\([^)]*\))?="([^"]+)"',element)
+            flags = re.findall(r'(?m)^[ \t]*A: android:exported(?:\([^)]*\))?=\(type 0x12\)(0x[0-9a-fA-F]+)\b',element)
+            isolation = re.findall(r'(?m)^[ \t]*A: android:isolatedProcess(?:\([^)]*\))?=\(type 0x12\)(0x[0-9a-fA-F]+)\b',element)
+            if (isolated_pdf or names != [ACTIVITY_PREFIX+"storage.PdfRenderService"] or
+                    flags != ["0x0"] or len(isolation) != 1 or int(isolation[0],16) not in (1,0xffffffff)):
+                raise ValueError("Unexpected PDF isolated service")
+            isolated_pdf = True
+            continue
+        if tag in ("activity-alias","receiver","provider","instrumentation"):
             raise ValueError("Unexpected packaged component: "+tag)
         if tag != "activity":
             continue
@@ -357,6 +367,8 @@ def packaged_tree(xmltree):
         if value not in (0,1,0xffffffff):
             raise ValueError("Unexpected activity export boolean")
         observed[names[0]] = value != 0
+    if not isolated_pdf:
+        raise ValueError("Missing PDF isolated service")
     if observed != ACTIVITIES:
         raise ValueError("Unexpected packaged activity surface")
     if not re.search(r'(?m)^[ \t]*A: android:allowBackup(?:\([^)]*\))?=\(type 0x12\)0x0\b',application):
@@ -397,6 +409,9 @@ def self_check_packaged_policy():
         flag = "0xffffffff" if name == "MainActivity" else "0x0"
         tree += (f'    E: activity (line=3)\n      A: android:name="com.decopa.filerion.{name}"\n'
                  f"      A: android:exported=(type 0x12){flag}\n")
+    tree += ('    E: service (line=4)\n      A: android:name="com.decopa.filerion.storage.PdfRenderService"\n'
+             '      A: android:exported=(type 0x12)0x0\n'
+             '      A: android:isolatedProcess=(type 0x12)0xffffffff\n')
     packaged_identity(badging,package,[])
     if packaged_tree(tree) != ACTIVITIES:
         raise ValueError("Packaged policy fixture invalid")
@@ -412,6 +427,8 @@ def self_check_packaged_policy():
                  "      A: android:exported=(type 0x12)0x0",
                  '      A: android:name="com.decopa.filerion.ConnectActivity"\n'
                  "      A: android:exported=(type 0x12)0xffffffff")),"activity surface"),
+        (lambda: packaged_tree(tree.replace("android:isolatedProcess=(type 0x12)0xffffffff",
+                 "android:isolatedProcess=(type 0x12)0x0")),"PDF isolated service"),
         (lambda: packaged_tree(tree+"    E: provider (line=4)\n"),"component"),
     )
     for action, expected in cases:

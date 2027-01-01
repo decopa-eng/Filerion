@@ -1,0 +1,76 @@
+package com.decopa.filerion.core
+
+import java.io.IOException
+import java.io.InputStream
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.nio.file.Path
+import java.nio.file.StandardOpenOption
+
+internal object PdfPreviewPolicy {
+    const val MAX_BYTES = 16L * 1024 * 1024
+    const val MAX_PAGES = 10000
+    const val MAX_WAIT_MILLIS = 20000L
+    fun eligible(entry: DirectoryEntry, snapshot: DirectoryResult.Entries): Boolean =
+        entry.mimeType == "application/pdf" && DirectoryListing.containsUniqueRow(entry,snapshot) &&
+            (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES)
+
+    fun checkPage(index: Int, count: Int) {
+        if (count !in 1..MAX_PAGES || index !in 0 until count)
+            throw IOException("PDF page outside preview bound")
+    }
+}
+
+/** A single disposable, app-private no-backup slot; never a user operation.
+ * The renderer receives a read-only descriptor, not a path or provider grant. */
+internal class PdfPreviewWorkspace(private val directory: Path) {
+    private val slot = directory.resolve("preview.pdf")
+    init {
+        Files.createDirectories(directory)
+        require(Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS))
+    }
+    private fun clear() {
+        if (!Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid PDF workspace")
+        if (Files.notExists(slot,LinkOption.NOFOLLOW_LINKS)) return
+        if (!Files.isRegularFile(slot,LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid PDF slot")
+        Files.delete(slot)
+    }
+
+    @Synchronized
+    fun <T> read(open: () -> InputStream, expected: Long?, approved: StagedCopyEvidence?,
+                 cancelled: () -> Boolean, action: (Path,StagedCopyEvidence) -> T): T {
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        }
+        if (expected != null && expected !in 1L..PdfPreviewPolicy.MAX_BYTES)
+            throw IOException("PDF size outside bound")
+        check()
+        Files.newDirectoryStream(directory).use { paths ->
+            for (path in paths) if (path != slot) throw IOException("Unexpected PDF workspace entry")
+        }
+        clear()
+        var created = false
+        var failure: Throwable? = null
+        try {
+            val evidence = StagedCopy.verify(open,{
+                Files.newOutputStream(slot,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,
+                    LinkOption.NOFOLLOW_LINKS).also { created = true }
+            },{ Files.newInputStream(slot,LinkOption.NOFOLLOW_LINKS) },
+                PdfPreviewPolicy.MAX_BYTES,expected,cancelled)
+            if (evidence.bytes == 0L || (approved != null && approved != evidence))
+                throw IOException("PDF observation changed")
+            check()
+            val result = action(slot,evidence)
+            check()
+            return result
+        } catch (t: Throwable) {
+            failure = t
+            throw t
+        } finally {
+            if (created) try { clear() } catch (e: Exception) {
+                val original = failure
+                if (original != null) original.addSuppressed(e) else throw e
+            }
+        }
+    }
+}
