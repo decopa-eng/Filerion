@@ -5066,19 +5066,28 @@ class MainActivity : Activity() {
         }
         dialog.show()
         resizePage()
-        zoom.setOnClickListener {
+        fun currentPage(): Boolean {
             if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot))
-                return@setOnClickListener
+                return false
+            if (previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return true
+            // A live tree alone is insufficient if the parent or PDF grant is gone.
+            dialog.dismiss()
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return false
+        }
+        zoom.setOnClickListener {
+            if (!currentPage()) return@setOnClickListener
             enlarged = !enlarged
             resizePage()
             zoom.setText(if (enlarged) R.string.pdf_zoom_out else R.string.pdf_zoom_in)
             if (!enlarged) viewport.scrollTo(0,0)
         }
         fun navigate(index: Int) {
-            if (index !in 0 until observation.pageCount) return
-            consumeScopedDialog(dialog,tab,snapshot) {
-                preview(entry,snapshot,mode=PreviewMode.PDF,pdfPage=index,pdfApproved=observation.evidence)
-            }
+            if (index !in 0 until observation.pageCount || !currentPage()) return
+            dialog.dismiss()
+            preview(entry,snapshot,mode=PreviewMode.PDF,pdfPage=index,pdfApproved=observation.evidence)
         }
         pageInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?,start: Int,count: Int,after: Int) = Unit
@@ -5088,12 +5097,11 @@ class MainActivity : Activity() {
             override fun afterTextChanged(s: Editable?) = Unit
         })
         jump.setOnClickListener {
-            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot))
-                return@setOnClickListener
             val index = PdfPreviewPolicy.pageIndex(pageInput.text.toString(),observation.pageCount)
-            if (index == null) pageStatus.setText(R.string.pdf_jump_invalid)
-            else if (index == observation.page) pageStatus.setText(R.string.pdf_jump_current)
-            else navigate(index)
+            if (index != null && index != observation.page) navigate(index)
+            else if (currentPage()) {
+                pageStatus.setText(if (index == null) R.string.pdf_jump_invalid else R.string.pdf_jump_current)
+            }
         }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
             isEnabled = observation.page > 0
