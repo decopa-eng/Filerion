@@ -1,0 +1,73 @@
+{
+  "date": "2027-01-02",
+  "commit": "3552b294a9fc896fea2e3d1b03e817cf9297a090",
+  "run_id": 53208261536,
+  "job_id": 164770902965,
+  "conclusion": "success",
+  "planning_run": 53208261407,
+  "records": [
+    {
+      "commit": "3552b294a9fc896fea2e3d1b03e817cf9297a090",
+      "coordinate": "org.jetbrains:annotations:13.0",
+      "historical_graph_run": 52287893680,
+      "inventory": {
+        "candidate_classes": 0,
+        "category_class_counts": {},
+        "class_bytes": 15401,
+        "classes": 32,
+        "examples": [],
+        "examples_truncated": false
+      },
+      "jar_bytes": 17536,
+      "jar_sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+      "product_status": "not_run",
+      "run_id": "53208261536",
+      "scope": "all class entries in exact pinned JAR; constant-pool member reference candidates only"
+    },
+    {
+      "commit": "3552b294a9fc896fea2e3d1b03e817cf9297a090",
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "historical_graph_run": 52287893680,
+      "inventory": {
+        "candidate_classes": 2,
+        "category_class_counts": {
+          "print_output_reference": 1,
+          "stack_trace_output_reference": 1,
+          "system_console_field": 1
+        },
+        "class_bytes": 4593680,
+        "classes": 995,
+        "examples": [
+          {
+            "categories": [
+              "stack_trace_output_reference"
+            ],
+            "entry": "kotlin/ExceptionsKt__ExceptionsKt.class"
+          },
+          {
+            "categories": [
+              "print_output_reference",
+              "system_console_field"
+            ],
+            "entry": "kotlin/io/ConsoleKt.class"
+          }
+        ],
+        "examples_truncated": false
+      },
+      "jar_bytes": 1853314,
+      "jar_sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+      "product_status": "not_run",
+      "run_id": "53208261536",
+      "scope": "all class entries in exact pinned JAR; constant-pool member reference candidates only"
+    }
+  ],
+  "scope": {
+    "coordinates": 2,
+    "build": "not_run",
+    "artifact_execution": "not_run",
+    "artifacts_retained": false,
+    "complete_current_runtime_graph_verified": false,
+    "runtime_redaction_verified": false,
+    "product_status": "not_run"
+  }
+}

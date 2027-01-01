@@ -725,4 +725,12 @@
     <string name="folder_text_search_partial">Partial coverage. Unobserved, unreadable, clipped or unprocessed content was not searched.</string>
     <string name="folder_text_search_hit">%1$d literal matches</string>
     <string name="folder_text_search_hit_prefix">%1$d literal matches in displayed prefix only</string>
+
+    <string name="binary_search_title">Find byte pattern</string>
+    <string name="binary_search_hint">Hex bytes, e.g. 41 FF 00</string>
+    <string name="binary_search_notice">Search up to the first 1 MiB of a fresh scoped read for 1–32 hexadecimal bytes. Spaces between bytes are optional. Overlapping matches counted; first 128 zero-based hexadecimal offsets shown. No modification or saved search.</string>
+    <string name="binary_search_invalid">Enter 1–32 complete hexadecimal bytes.</string>
+    <string name="binary_search_failed">Byte search unavailable, changed or interrupted. Refresh and try again.</string>
+    <string name="binary_search_complete">%1$d bytes searched · %2$d matches · %3$d offsets shown. Entire observed stream searched; not a file identity check.</string>
+    <string name="binary_search_partial">%1$d prefix bytes searched · %2$d matches · %3$d offsets shown. Remaining bytes and matches spanning the boundary were not searched.</string>
 </resources>

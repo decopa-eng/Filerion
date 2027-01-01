@@ -725,4 +725,12 @@
     <string name="folder_text_search_partial">Kısmi kapsam. Gözlemlenmeyen, okunamayan, kısaltılan veya işlenmeyen içerik aranmadı.</string>
     <string name="folder_text_search_hit">%1$d birebir eşleşme</string>
     <string name="folder_text_search_hit_prefix">Yalnızca gösterilen başlangıç bölümünde %1$d birebir eşleşme</string>
+
+    <string name="binary_search_title">Bayt dizisi bul</string>
+    <string name="binary_search_hint">Onaltılık baytlar, ör. 41 FF 00</string>
+    <string name="binary_search_notice">Yeni kapsamlı okumada ilk 1 MiB içinde 1–32 onaltılık bayt ara. Baytlar arasındaki boşluklar isteğe bağlıdır. Örtüşen eşleşmeler sayılır; ilk 128 sıfır tabanlı onaltılık konum gösterilir. Değişiklik veya arama kaydı yoktur.</string>
+    <string name="binary_search_invalid">1–32 tam onaltılık bayt girin.</string>
+    <string name="binary_search_failed">Bayt araması kullanılamıyor, değişmiş veya kesilmiş. Yenileyip tekrar deneyin.</string>
+    <string name="binary_search_complete">%1$d bayt arandı · %2$d eşleşme · %3$d konum gösterildi. Gözlemlenen akışın tamamı arandı; dosya kimliği doğrulaması değildir.</string>
+    <string name="binary_search_partial">%1$d başlangıç baytı arandı · %2$d eşleşme · %3$d konum gösterildi. Kalan baytlar ve sınırı aşan eşleşmeler aranmadı.</string>
 </resources>

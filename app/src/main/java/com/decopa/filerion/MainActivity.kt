@@ -132,6 +132,7 @@ import com.decopa.filerion.core.CsvPreview
 import com.decopa.filerion.core.JsonPreview
 import com.decopa.filerion.core.PreviewFind
 import com.decopa.filerion.core.BinaryPreview
+import com.decopa.filerion.core.BinarySearch
 import com.decopa.filerion.core.HexPreview
 import com.decopa.filerion.core.SqliteHeader
 import com.decopa.filerion.core.SqliteHeaderPreview
@@ -2614,7 +2615,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, OFFICE_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, TAR, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, OFFICE_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, TAR, DRAFT, HEX, BINARY_SEARCH, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2630,6 +2631,7 @@ class MainActivity : Activity() {
         data class Csv(val value: CsvPreview.Observation) : PreviewContent
         data class Json(val value: JsonPreview.Observation) : PreviewContent
         data class Hex(val value: HexPreview) : PreviewContent
+        data class ByteSearch(val value: BinarySearch.Result) : PreviewContent
         data class Checksum(val value: StagedCopyEvidence) : PreviewContent
         data class ManifestFileResult(val outcome: ChecksumManifest.Outcome) : PreviewContent
         data class SplitManifest(val value: SplitMerge.Manifest) : PreviewContent
@@ -2665,7 +2667,8 @@ class MainActivity : Activity() {
                         pdfPage: Int = 0, pdfApproved: StagedCopyEvidence? = null,
                         epubChapter: Int = 0, epubApproved: StagedCopyEvidence? = null,
                         officePart: Int = 0, officeApproved: StagedCopyEvidence? = null,
-                        videoSubtitle: DirectoryEntry? = null, subtitleEncoding: SubtitlePreview.Encoding = SubtitlePreview.Encoding.UTF8) {
+                        videoSubtitle: DirectoryEntry? = null, subtitleEncoding: SubtitlePreview.Encoding = SubtitlePreview.Encoding.UTF8,
+                        bytePattern: String? = null) {
         val tab = tabs.active ?: return
         if (!allowScopedSnapshot(tab,snapshot)) return
         val selected = tab.root
@@ -2676,6 +2679,8 @@ class MainActivity : Activity() {
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> CsvPreview.eligible(entry,snapshot)
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> SubtitlePreview.eligible(entry,snapshot)
             PreviewMode.HEX -> BinaryPreview.eligible(entry,snapshot)
+            PreviewMode.BINARY_SEARCH -> BinaryPreview.eligible(entry,snapshot) &&
+                bytePattern?.let(BinarySearch::validPattern) == true
             PreviewMode.CHECKSUM -> FileChecksum.eligible(entry,snapshot)
             PreviewMode.CHECKSUM_MANIFEST_FILE -> manifestCheck?.let {
                 ChecksumManifest.importEligible(entry,it.source,snapshot) &&
@@ -2733,6 +2738,7 @@ class MainActivity : Activity() {
             PreviewMode.CSV, PreviewMode.CSV_SEMICOLON -> R.string.csv_preview_unavailable
             PreviewMode.SUBTITLE, PreviewMode.SUBTITLE_WINDOWS1254 -> R.string.subtitle_preview_unavailable
             PreviewMode.HEX -> R.string.hex_preview_unavailable
+            PreviewMode.BINARY_SEARCH -> R.string.binary_search_failed
             PreviewMode.CHECKSUM -> R.string.checksum_unavailable
             PreviewMode.CHECKSUM_MANIFEST_FILE -> R.string.manifest_file_unavailable
             PreviewMode.SPLIT_MANIFEST -> R.string.split_manifest_unavailable
@@ -2813,6 +2819,10 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.HEX -> PreviewContent.Hex(SafBinaryReader(applicationContext)
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.BINARY_SEARCH -> PreviewContent.ByteSearch(
+                            SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) {
+                                open,stopped,size -> BinarySearch.scan(requireNotNull(bytePattern),size,open,stopped)
+                            })
                         PreviewMode.FLAC_HEADER -> PreviewContent.Flac(
                             SafScopedReader(applicationContext).read(selected,selectedTrail.currentId,entry,snapshot,cancellation) {
                                 open,stopped,size -> FlacStreamInfoPreview.read(open,size,stopped)
@@ -2948,6 +2958,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Csv -> showCsvPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Json -> showJsonPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Hex -> showHexPreview(preview.value,entry,snapshot,tabId)
+                        is PreviewContent.ByteSearch -> showBinarySearch(preview.value,entry,snapshot,tab)
                         is PreviewContent.Checksum -> showChecksum(preview.value,entry,snapshot,tabId)
                         is PreviewContent.ManifestFileResult -> showManifestFileResult(preview.outcome,entry,snapshot,tab,requireNotNull(manifestCheck))
                         is PreviewContent.SplitManifest -> showSplitManifest(preview.value,entry,snapshot)
@@ -3522,12 +3533,79 @@ class MainActivity : Activity() {
             .setTitle(R.string.hex_preview_title)
             .setView(ScrollView(this).apply { addView(body) })
             .apply { if (sourceDigest != null) setNeutralButton(R.string.checksum_compare,null) }
+            .setNegativeButton(R.string.binary_search_title,null)
             .setPositiveButton(android.R.string.ok,null)
             .create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedEntry(tab,snapshot,entry))
+                return@setOnClickListener
+            dialog.dismiss()
+            promptBinarySearch(entry,snapshot,tab)
+        }
         if (sourceDigest != null) bindPreviewDigestComparison(dialog,tab,snapshot,entry,sourceDigest)
+    }
+
+    private fun promptBinarySearch(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                   tab: ExplorerTab<Uri>) {
+        if (!allowScopedEntry(tab,snapshot,entry)) return
+        val input = EditText(this).apply {
+            hint = getString(R.string.binary_search_hint)
+            contentDescription = hint
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or
+                android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(8),dp(16),dp(8))
+            addView(TextView(this@MainActivity).apply { setText(R.string.binary_search_notice) })
+            addView(input)
+        }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.binary_search_title)
+            .setView(content).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(android.R.string.search_go,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            input.text?.clear()
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            val pattern = input.text.toString()
+            if (!BinarySearch.validPattern(pattern)) {
+                input.error = getString(R.string.binary_search_invalid)
+                return@setOnClickListener
+            }
+            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedEntry(tab,snapshot,entry))
+                return@setOnClickListener
+            dialog.dismiss()
+            preview(entry,snapshot,mode=PreviewMode.BINARY_SEARCH,bytePattern=pattern)
+        }
+    }
+
+    private fun showBinarySearch(value: BinarySearch.Result,entry: DirectoryEntry,
+                                 snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
+        if (!allowScopedEntry(tab,snapshot,entry)) return
+        val description = getString(if (value.partial) R.string.binary_search_partial
+            else R.string.binary_search_complete,value.bytes,value.count,value.offsets.size)
+        val offsets = value.offsets.joinToString("\n") { "0x"+it.toString(16).uppercase(java.util.Locale.ROOT) }
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.binary_search_title)
+            .setMessage(description + if (offsets.isNotEmpty()) "\n\n"+offsets else "")
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
     }
 
     private fun showPreview(preview: TextPreview, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long,
