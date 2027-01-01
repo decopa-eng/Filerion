@@ -22,6 +22,7 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.core.ZipExtractionPolicy
+import com.decopa.filerion.core.ZipMemberTextPolicy
 
 /** A process-wide owner serializes disposable preview access across Activity instances. */
 internal object AppZipPreview {
@@ -74,6 +75,16 @@ internal object AppZipPreview {
         return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source, cancelled, observedSize ->
             val observed = workspace(context).readObservation(source,observedSize,cancelled)
             ArchivePreviewObservation(ApkLayoutPreview.inspect(observed.value,cancelled),observed.evidence)
+        }
+    }
+
+    fun readMemberText(context: Context,tree: Uri,parentId: String?,entry: DirectoryEntry,
+                       snapshot: DirectoryResult.Entries,cancellation: CancellationSignal,
+                       approved: StagedCopyEvidence,member: ZipMember): TextPreview {
+        if (!ZipPreviewPolicy.eligible(entry,snapshot) || !ZipMemberTextPolicy.eligible(member))
+            throw IOException("ZIP text not eligible")
+        return SafScopedReader(context).read(tree,parentId,entry,snapshot,cancellation) { source,stopped,size ->
+            workspace(context).readMemberText(source,size,approved,member,stopped)
         }
     }
 

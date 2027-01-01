@@ -701,4 +701,7 @@
     <string name="pinned_folders_removed">Saved folder shortcuts removed.</string>
     <string name="pinned_folders_limit">Saved shortcut limit reached (16). Forget an existing shortcut first.</string>
     <string name="pinned_folders_failed">Unable to read or change saved folder shortcuts.</string>
+    <string name="zip_member_text">Preview member text</string>
+    <string name="zip_member_text_notice">Read-only literal UTF-8 text from the exact reviewed ZIP member. At most 64 KiB of member data; display may be clipped. Full member length and CRC checked. No extraction to user storage, markup rendering, script execution or external links.</string>
+    <string name="zip_member_text_failed">Member text unavailable: changed archive, invalid UTF-8, unsupported content or integrity failure.</string>
 </resources>

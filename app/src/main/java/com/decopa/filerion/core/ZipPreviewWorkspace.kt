@@ -50,6 +50,18 @@ internal object ZipPreviewPolicy {
             (entry.sizeBytes == null || entry.sizeBytes in 22L..ZipMetadataIndex.MAX_ARCHIVE)
 }
 
+/** Filename hint only. Preview strictly decoded literal text, never execute
+ * or interpret HTML, markup, configuration or scripts. Read the entire member
+ * within the byte cap even when the displayed character count is clipped. */
+internal object ZipMemberTextPolicy {
+    private val suffixes = setOf("txt","log","md","markdown","csv","tsv","json","xml",
+        "html","htm","ini","cfg","conf","yaml","yml","properties")
+    fun eligible(member: ZipMember): Boolean =
+        ZipExtractionPolicy.eligible(member) &&
+            member.bytes in 0L..PlainTextPreview.MAX_BYTES.toLong() &&
+            ZipExtractionPolicy.name(member).substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in suffixes
+}
+
 /** Dedicated disposable single-owner workspace, not a copy/recovery workspace.
  * Only the reserved slot is owned by this service. Its contents never represent
  * a committed user operation. An orphan from process death is disposable.
@@ -188,6 +200,20 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
             }
         }
 
+    /** Reuse the existing exact archive/selected member and CRC checks.
+     * PlainTextPreview.readObserved consumes exact declared length plus EOF
+     * within the byte bound; no result is delivered before extract returns. */
+    fun readMemberText(openSource: () -> InputStream,expectedBytes: Long?,
+                       approved: StagedCopyEvidence,member: ZipMember,cancelled: () -> Boolean): TextPreview {
+        if (!ZipMemberTextPolicy.eligible(member)) throw IOException("Unsupported ZIP text member")
+        var preview: TextPreview? = null
+        extract(openSource,expectedBytes,approved,member,cancelled) { open,stopped ->
+            preview = PlainTextPreview.readObserved(open,member.bytes,stopped)
+        }
+        check(cancelled)
+        return preview ?: throw IOException("ZIP text unavailable")
+    }
+
     /** Copy only one explicitly selected member from the exact reviewed archive.
      * The caller's scoped staging transaction must not commit until this returns. */
     fun extract(openSource: () -> InputStream, expectedBytes: Long?,
@@ -203,13 +229,59 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
                         entry.crc,entry.method) != member) throw IOException("ZIP member changed")
                 val crc = CRC32()
                 var opened = false
-                consume({
+                var count = 0L
+                var eof = false
+                // Own the actual ZIP stream even if the consumer aborts or
+                // neglects to close its borrowed view. CRC alone cannot prove EOF.
+                CheckedInputStream(zip.getInputStream(entry),crc).use { input ->
+                    var closed = false
+                    fun account(n: Int) {
+                        check(cancelled)
+                        if (n == -1) {
+                            if (count != member.bytes) throw IOException("ZIP member ended early")
+                            eof = true
+                        } else {
+                            if (n <= 0 || n.toLong() > member.bytes-count)
+                                throw IOException("ZIP member length or progress mismatch")
+                            count += n
+                        }
+                    }
+                    val stream = object : InputStream() {
+                        private fun ready() {
+                            check(cancelled)
+                            if (closed) throw IOException("ZIP member stream closed")
+                        }
+                        override fun read(): Int {
+                            ready()
+                            val value = input.read()
+                            if (value !in -1..255) throw IOException("Invalid ZIP member byte")
+                            account(if (value == -1) -1 else 1)
+                            return value
+                        }
+                        override fun read(buffer: ByteArray,offset: Int,length: Int): Int {
+                            if (offset < 0 || length < 0 || offset > buffer.size-length)
+                                throw IndexOutOfBoundsException()
+                            ready()
+                            if (length == 0) return 0
+                            val request = minOf(length.toLong(),member.bytes-count+1).toInt()
+                            val n = input.read(buffer,offset,request)
+                            if (n > request) throw IOException("Invalid ZIP member read count")
+                            account(n)
+                            return n
+                        }
+                        override fun close() { closed = true }
+                    }
+                    consume({
+                        check(cancelled)
+                        if (opened) throw IOException("Member stream already opened")
+                        opened = true
+                        stream
+                    },cancelled)
+                    closed = true
+                    if (!opened || !eof || count != member.bytes || crc.value != member.crc32)
+                        throw IOException("ZIP member incomplete or CRC mismatch")
                     check(cancelled)
-                    if (opened) throw IOException("Member stream already opened")
-                    opened = true
-                    CheckedInputStream(zip.getInputStream(entry),crc)
-                },cancelled)
-                if (!opened || crc.value != member.crc32) throw IOException("ZIP member CRC mismatch")
+                }
                 check(cancelled)
             }
         }

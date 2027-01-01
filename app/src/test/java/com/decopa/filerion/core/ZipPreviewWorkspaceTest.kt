@@ -144,6 +144,38 @@ class ZipPreviewWorkspaceTest {
         assertTrue(empty(root))
     }
 
+    @Test fun literalMemberPreviewChecksFullLengthCrcScopeAndClearsPrivateSlot() {
+        val root = temp.newFolder().toPath()
+        val workspace = ZipPreviewWorkspace(root)
+        fun textZip(payload: ByteArray): ByteArray = ByteArrayOutputStream().apply {
+            ZipOutputStream(this).use { zip ->
+                zip.putNextEntry(ZipEntry("folder/report.txt"))
+                zip.write(payload)
+                zip.closeEntry()
+            }
+        }.toByteArray()
+        val bytes = textZip("Türkçe\n<script>literal</script>".toByteArray())
+        val observed = workspace.readObservation({ ByteArrayInputStream(bytes) },null)
+        val member = observed.value.single()
+        fun read(payload: ByteArray,approved: StagedCopyEvidence=observed.evidence,
+                 selected: ZipMember=member,stopped: Boolean=false) =
+            workspace.readMemberText({ ByteArrayInputStream(payload) },null,approved,selected,{stopped})
+        assertEquals("Türkçe\n<script>literal</script>",read(bytes).text)
+        assertTrue(empty(root))
+        reject { read(textZip("changed".toByteArray())) }
+        reject { read(bytes,selected=member.copy(name="different.txt")) }
+        reject { read(bytes,stopped=true) }
+        assertFalse(ZipMemberTextPolicy.eligible(member.copy(name="binary.exe")))
+        assertFalse(ZipMemberTextPolicy.eligible(member.copy(bytes=PlainTextPreview.MAX_BYTES+1L)))
+        val invalid = textZip(byteArrayOf(0,65))
+        val invalidObserved = workspace.readObservation({ ByteArrayInputStream(invalid) },null)
+        reject { read(invalid,invalidObserved.evidence,invalidObserved.value.single()) }
+        val long = textZip("x".repeat(PlainTextPreview.MAX_CHARS+1).toByteArray())
+        val longObserved = workspace.readObservation({ ByteArrayInputStream(long) },null)
+        assertTrue(read(long,longObserved.evidence,longObserved.value.single()).truncated)
+        assertTrue(empty(root))
+    }
+
     @Test fun selectedMemberStagesVerifiedBytesAndRejectsChangedArchiveOrSelection() {
         val root = temp.newFolder().toPath()
         val workspace = ZipPreviewWorkspace(root)
@@ -176,6 +208,20 @@ class ZipPreviewWorkspaceTest {
         reject {
             workspace.extract({ ByteArrayInputStream(bytes) },null,observed.evidence,member,{ false }) { open,_ ->
                 open().use { it.read() }
+            }
+        }
+        assertTrue(empty(root))
+        // All bytes and a matching CRC are insufficient without an EOF observation.
+        reject {
+            workspace.extract({ ByteArrayInputStream(bytes) },null,observed.evidence,member,{ false }) { open,_ ->
+                open().use { assertArrayEquals(byteArrayOf(1,2,3),it.readNBytes(3)) }
+            }
+        }
+        assertTrue(empty(root))
+        workspace.extract({ ByteArrayInputStream(bytes) },null,observed.evidence,member,{ false }) { open,_ ->
+            open().use {
+                assertEquals(1,it.read())
+                assertArrayEquals(byteArrayOf(2,3),it.readBytes())
             }
         }
         assertTrue(empty(root))

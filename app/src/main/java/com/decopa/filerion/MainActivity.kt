@@ -140,6 +140,7 @@ import com.decopa.filerion.core.ApkLayout
 import com.decopa.filerion.core.ArchivePreviewObservation
 import com.decopa.filerion.core.ZipMemberView
 import com.decopa.filerion.core.ZipExtractionPolicy
+import com.decopa.filerion.core.ZipMemberTextPolicy
 import com.decopa.filerion.core.ZipCreation
 import com.decopa.filerion.storage.AppZipCreation
 import com.decopa.filerion.core.ApkLayoutPreview
@@ -4726,11 +4727,13 @@ class MainActivity : Activity() {
                                        tab: ExplorerTab<Uri>, evidence: StagedCopyEvidence, member: ZipMember) {
         if (!allowScopedSnapshot(tab,snapshot) || !ZipPreviewPolicy.eligible(entry,snapshot) ||
             !ZipExtractionPolicy.eligible(member)) return
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_extract_title)
+        val builder = AlertDialog.Builder(this).setTitle(R.string.zip_extract_title)
             .setMessage(getString(R.string.zip_extract_confirm,member.name,
                 android.text.format.Formatter.formatFileSize(this,member.bytes)))
             .setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.zip_extract_title,null).create()
+            .setPositiveButton(R.string.zip_extract_title,null)
+        if (ZipMemberTextPolicy.eligible(member)) builder.setNeutralButton(R.string.zip_member_text,null)
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
@@ -4738,6 +4741,99 @@ class MainActivity : Activity() {
             consumeScopedDialog(dialog,tab,snapshot) {
                 prepareZipMemberExport(entry,snapshot,tab,evidence,member)
             }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                previewZipMemberText(entry,snapshot,tab,evidence,member)
+            }
+        }
+    }
+
+    private fun previewZipMemberText(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                     tab: ExplorerTab<Uri>,evidence: StagedCopyEvidence,member: ZipMember) {
+        if (!allowScopedSnapshot(tab,snapshot) || !ZipPreviewPolicy.eligible(entry,snapshot) ||
+            !ZipMemberTextPolicy.eligible(member)) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        selection.end()
+        passiveResult = null
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        previewLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val text = try {
+                    AppZipPreview.readMemberText(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,evidence,member).also { cancellation.throwIfCanceled() }
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    previewLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (text == null) {
+                        message = R.string.zip_member_text_failed
+                        render()
+                    } else {
+                        render()
+                        showZipMemberText(text,entry,snapshot,tab,evidence,member)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.zip_member_text_failed
+            render()
+        }
+    }
+
+    private fun showZipMemberText(value: TextPreview,entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                  tab: ExplorerTab<Uri>,evidence: StagedCopyEvidence,member: ZipMember) {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = ZipMemberView.label(member) + "\n" + getString(R.string.zip_member_text_notice) +
+                    if (value.truncated) "\n"+getString(R.string.docx_text_truncated) else ""
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                isSaveEnabled = false
+                text = value.text.ifEmpty { getString(R.string.docx_text_empty) }
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_member_text)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null)
+            .setNegativeButton(R.string.zip_extract_title,null)
+            .setNeutralButton(R.string.preview_zip,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                confirmZipMemberExport(entry,snapshot,tab,evidence,member)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { preview(entry,snapshot,mode=PreviewMode.ZIP) }
         }
     }
 
