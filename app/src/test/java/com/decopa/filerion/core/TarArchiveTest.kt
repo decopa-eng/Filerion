@@ -42,6 +42,22 @@ class TarArchiveTest {
             val chosen = observation.value[1]
             TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
                 observation.evidence,chosen) { open,_ -> assertArrayEquals(content,open().use { it.readBytes() }) }
+            // Consuming the declared byte count is insufficient without EOF.
+            reject { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
+                observation.evidence,chosen) { open,_ ->
+                open().use { assertEquals(content.size,it.read(ByteArray(content.size))) }
+            } }
+            var retained: java.io.InputStream? = null
+            var lateOpen: (() -> java.io.InputStream)? = null
+            reject { TarArchive.extract({ ByteArrayInputStream(bytes) },bytes.size.toLong(),z,{ false },
+                observation.evidence,chosen) { open,_ ->
+                lateOpen = open
+                retained = open()
+                assertTrue(retained!!.read() >= 0)
+                throw IOException("Consumer abort")
+            } }
+            reject { retained!!.read() }
+            reject { lateOpen!!() }
             val changed = tar(member("./",byteArrayOf(),53),member("folder/",byteArrayOf(),53),
                 member("folder/a.txt",content),member("empty",byteArrayOf(1)))
             val next = if (z) gzip(changed) else changed
@@ -49,6 +65,28 @@ class TarArchiveTest {
                 observation.evidence,chosen) { open,_ -> open().use { it.readBytes() } } }
         }
     }
+    @Test fun literalTextRequiresWholeReviewedArchiveAndStrictUtf8() {
+        val longText = "x".repeat(PlainTextPreview.MAX_CHARS+1).toByteArray()
+        val plain = tar(member("a.TXT","Türkçe".toByteArray()),member("empty.md",byteArrayOf()),
+            member("long.log",longText),member("bad.txt",byteArrayOf(0xc3.toByte())),
+            member("large.txt",ByteArray(PlainTextPreview.MAX_BYTES+1)),member("binary.bin",byteArrayOf(1)))
+        for (z in listOf(false,true)) {
+            val bytes = if (z) gzip(plain) else plain
+            val observation = read(bytes,z)
+            fun preview(index: Int) = TarArchive.readMemberText({ ByteArrayInputStream(bytes) },
+                bytes.size.toLong(),z,{ false },observation.evidence,observation.value[index])
+            assertEquals("Türkçe",preview(0).text)
+            assertEquals("",preview(1).text)
+            assertEquals(PlainTextPreview.MAX_CHARS,preview(2).text.length)
+            assertTrue(preview(2).truncated)
+            for (index in 3..5) reject { preview(index) }
+            val changedPlain = plain.copyOf().also { it[512] = 'X'.code.toByte() }
+            val changed = if (z) gzip(changedPlain) else changedPlain
+            reject { TarArchive.readMemberText({ ByteArrayInputStream(changed) },changed.size.toLong(),
+                z,{ false },observation.evidence,observation.value[0]) }
+        }
+    }
+
     @Test fun rejectsUnsafeAmbiguousUnsupportedAndTruncatedArchives() {
         val data = byteArrayOf(1)
         for (name in listOf("../escape","/absolute","folder/../file","A\\B","CON"))

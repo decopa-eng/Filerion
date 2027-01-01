@@ -16,6 +16,13 @@ object PlainTextPreview {
     const val MAX_BYTES = 64 * 1024
     const val MAX_CHARS = 8192
 
+    private val archiveTextSuffixes = setOf("txt","log","md","markdown","csv","tsv","json","xml",
+        "html","htm","ini","cfg","conf","yaml","yml","properties")
+
+    /** A filename hint, never proof of content type. */
+    internal fun archiveTextName(name: String): Boolean =
+        name.substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in archiveTextSuffixes
+
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.mimeType == "text/plain" && DirectoryListing.containsUniqueRow(entry,listing)
 

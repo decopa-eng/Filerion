@@ -702,6 +702,7 @@
     <string name="pinned_folders_limit">Kalıcı kısayol sınırına ulaşıldı (16). Önce bir kısayolu unutun.</string>
     <string name="pinned_folders_failed">Kalıcı klasör kısayolları okunamadı veya değiştirilemedi.</string>
     <string name="zip_member_text">Arşivdeki metni önizle</string>
+    <string name="tar_member_text_notice">İncelenen TAR arşivinden salt okunur UTF-8 düz metin. En fazla 64 KiB üye verisi; görüntülenen metin kısaltılabilir. Tüm arşivin SHA-256 özeti ve üye uzunluğu doğrulanır. Düz TAR biçiminde üye içeriği sağlama toplamı yoktur. Kullanıcı depolamasına çıkarma, işaretleme yorumlama, komut çalıştırma veya dış bağlantı yoktur.</string>
     <string name="zip_member_text_notice">İncelenen ZIP üyesinden salt okunur UTF-8 düz metin. En fazla 64 KiB üye verisi; görüntülenen metin kısaltılabilir. Tam uzunluk ve CRC doğrulanır. Kullanıcı depolamasına çıkarma, işaretleme yorumlama, komut çalıştırma veya dış bağlantı yoktur.</string>
     <string name="zip_member_text_failed">Üye metni kullanılamıyor: arşiv değişmiş, UTF-8 geçersiz, içerik desteklenmiyor veya bütünlük hatası var.</string>
 </resources>

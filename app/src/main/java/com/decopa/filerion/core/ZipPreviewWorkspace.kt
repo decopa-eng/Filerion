@@ -54,12 +54,10 @@ internal object ZipPreviewPolicy {
  * or interpret HTML, markup, configuration or scripts. Read the entire member
  * within the byte cap even when the displayed character count is clipped. */
 internal object ZipMemberTextPolicy {
-    private val suffixes = setOf("txt","log","md","markdown","csv","tsv","json","xml",
-        "html","htm","ini","cfg","conf","yaml","yml","properties")
     fun eligible(member: ZipMember): Boolean =
         ZipExtractionPolicy.eligible(member) &&
             member.bytes in 0L..PlainTextPreview.MAX_BYTES.toLong() &&
-            ZipExtractionPolicy.name(member).substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in suffixes
+            PlainTextPreview.archiveTextName(ZipExtractionPolicy.name(member))
 }
 
 /** Dedicated disposable single-owner workspace, not a copy/recovery workspace.

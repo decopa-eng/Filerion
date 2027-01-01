@@ -4403,14 +4403,109 @@ class MainActivity : Activity() {
         if (!allowScopedSnapshot(tab,snapshot) || !TarArchive.eligible(entry,snapshot) || member.directory) return
         val name = member.name.substringAfterLast('/')
         if (DestinationNamePolicy.rejection(name) != null) return
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.tar_extract_title)
+        val builder = AlertDialog.Builder(this).setTitle(R.string.tar_extract_title)
             .setMessage(getString(R.string.tar_extract_confirm,member.name,name))
-            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.export_prepare,null).create()
+            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.export_prepare,null)
+        if (TarArchive.textEligible(member)) builder.setNeutralButton(R.string.zip_member_text,null)
+        val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
             consumeScopedDialog(dialog,tab,snapshot) { prepareTarMember(entry,snapshot,tab,evidence,member) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                previewTarMemberText(entry,snapshot,tab,evidence,member)
+            }
+        }
+    }
+
+    private fun previewTarMemberText(entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                     tab: ExplorerTab<Uri>,evidence: StagedCopyEvidence,member: TarMember) {
+        if (!allowScopedSnapshot(tab,snapshot) || !TarArchive.eligible(entry,snapshot) ||
+            !TarArchive.textEligible(member)) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        selection.end()
+        passiveResult = null
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        previewLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val text = try {
+                    AppTarArchive.readMemberText(applicationContext,selected,selectedTrail.currentId,
+                        entry,snapshot,cancellation,evidence,member).also { cancellation.throwIfCanceled() }
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    previewLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (text == null) {
+                        message = R.string.zip_member_text_failed
+                        render()
+                    } else {
+                        render()
+                        showTarMemberText(text,entry,snapshot,tab,evidence,member)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.zip_member_text_failed
+            render()
+        }
+    }
+
+    private fun showTarMemberText(value: TextPreview,entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
+                                  tab: ExplorerTab<Uri>,evidence: StagedCopyEvidence,member: TarMember) {
+        if (!allowScopedSnapshot(tab,snapshot) ||
+            !previewGrantsPresent(tab.root,tab.trail.currentId,entry)) return
+        propertiesDialog?.dismiss()
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+            addView(TextView(this@MainActivity).apply {
+                text = DisplayLabel.safe(member.name).take(255) + "\n" + getString(R.string.tar_member_text_notice) +
+                    if (value.truncated) "\n"+getString(R.string.docx_text_truncated) else ""
+                isSaveEnabled = false
+            })
+            addView(TextView(this@MainActivity).apply {
+                autoLinkMask = 0
+                linksClickable = false
+                isSaveEnabled = false
+                text = value.text.ifEmpty { getString(R.string.docx_text_empty) }
+            })
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_member_text)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null)
+            .setNegativeButton(R.string.tar_extract_title,null)
+            .setNeutralButton(R.string.tar_preview_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                confirmTarMember(entry,snapshot,tab,evidence,member)
+            }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { preview(entry,snapshot,mode=PreviewMode.TAR) }
         }
     }
 

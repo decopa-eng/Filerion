@@ -37,6 +37,23 @@ internal object TarArchive {
         scan(source,expected,gzip,cancelled,approved,selected,consume)
     }
 
+    fun textEligible(member: TarMember): Boolean =
+        !member.directory && member.bytes in 0L..PlainTextPreview.MAX_BYTES.toLong() &&
+            PlainTextPreview.archiveTextName(member.name.substringAfterLast('/'))
+
+    /** Deliver only after the complete raw archive and selected member have
+     * passed the same extraction scope and digest checks. */
+    fun readMemberText(source: () -> InputStream,expected: Long?,gzip: Boolean,cancelled: () -> Boolean,
+                       approved: StagedCopyEvidence,member: TarMember): TextPreview {
+        if (!textEligible(member)) throw IOException("Unsupported TAR text member")
+        var preview: TextPreview? = null
+        extract(source,expected,gzip,cancelled,approved,member) { open,stopped ->
+            preview = PlainTextPreview.readObserved(open,member.bytes,stopped)
+        }
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        return preview ?: throw IOException("TAR text unavailable")
+    }
+
     private class Node(val spelling: String,val directory: Boolean,var explicit: Boolean) {
         val children = HashMap<String,Node>()
     }
@@ -197,17 +214,24 @@ internal object TarArchive {
                             if (selected != member || found || consume == null) throw IOException("TAR member changed")
                             var left = size
                             var opened = false
+                            var active = true
+                            var closed = false
+                            var eof = false
                             val slice = object : InputStream() {
                                 private val single = ByteArray(1)
                                 override fun read(): Int = if (read(single,0,1) == -1) -1 else single[0].toInt() and 255
                                 override fun read(b: ByteArray,off: Int,len: Int): Int {
+                                    if (off < 0 || len < 0 || off > b.size-len)
+                                        throw IndexOutOfBoundsException()
                                     check()
+                                    if (!active || closed) throw IOException("TAR member stream closed")
                                     if (len == 0) return 0
-                                    if (left == 0L) return -1
+                                    if (left == 0L) { eof = true; return -1 }
                                     val n = readPayload(b,off,minOf(len.toLong(),left).toInt())
                                     left -= n
                                     return n
                                 }
+                                override fun close() { closed = true }
                                 private fun readPayload(b: ByteArray,off: Int,len: Int): Int {
                                     val n = input.read(b,off,len)
                                     check()
@@ -217,8 +241,18 @@ internal object TarArchive {
                                     return n
                                 }
                             }
-                            consume({ if (opened) throw IOException("Repeated TAR member stream"); opened = true; slice },cancelled)
-                            if (!opened || left != 0L) throw IOException("Incomplete TAR member")
+                            try {
+                                consume({
+                                    check()
+                                    if (!active || opened) throw IOException("TAR member stream unavailable")
+                                    opened = true
+                                    slice
+                                },cancelled)
+                            } finally {
+                                active = false
+                                closed = true
+                            }
+                            if (!opened || !eof || left != 0L) throw IOException("Incomplete TAR member")
                             found = true
                         } else skipExact(size,false)
                         skipExact((BLOCK-size%BLOCK)%BLOCK,true)
