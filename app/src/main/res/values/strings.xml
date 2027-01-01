@@ -718,10 +718,10 @@
     <string name="zip_member_text_failed">Member text unavailable: changed archive, invalid UTF-8, unsupported content or integrity failure.</string>
 
     <string name="folder_text_search">Find text in current folder</string>
-    <string name="folder_text_search_notice">Search the displayed preview of up to 32 observed plain-text files (64 KiB and 8,192 UTF-16 units per file). Case-sensitive literal text; current folder only, regardless of view filters. Stops starting new files after a 5-second cooperative budget. No index, saved query or file changes.</string>
+    <string name="folder_text_search_notice">Search up to 32 observed plain-text or supported source-text files (JSON, CSV, XML, HTML, Markdown, SVG; 64 KiB and 8,192 UTF-16 units per file). Case-sensitive literal source text, not rendered content; current folder only, regardless of view filters. Stops starting new files after a 5-second cooperative budget. No index, saved query or file changes.</string>
     <string name="folder_text_search_failed">Folder text search could not finish. Refresh and try again.</string>
-    <string name="folder_text_search_summary">%1$d matching files · %2$d attempted of %3$d observed plain-text files · %4$d unreadable · %5$d clipped previews.</string>
-    <string name="folder_text_search_complete">All observed plain-text files searched completely; other file types and subfolders were not searched.</string>
+    <string name="folder_text_search_summary">%1$d matching files · %2$d attempted of %3$d eligible observed text files · %4$d unreadable · %5$d clipped previews.</string>
+    <string name="folder_text_search_complete">All eligible observed text files searched completely; unsupported file types and subfolders were not searched.</string>
     <string name="folder_text_search_partial">Partial coverage. Unobserved, unreadable, clipped or unprocessed content was not searched.</string>
     <string name="folder_text_search_hit">%1$d literal matches</string>
     <string name="folder_text_search_hit_prefix">%1$d literal matches in displayed prefix only</string>

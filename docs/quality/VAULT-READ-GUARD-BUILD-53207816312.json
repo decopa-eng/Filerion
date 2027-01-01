@@ -1,0 +1,91 @@
+{
+  "date": "2027-01-02",
+  "commit": "8ca49d7c79b28ff64ec382f14d5484bed290509e",
+  "run_id": 53207816312,
+  "job_id": 164770536491,
+  "conclusion": "success",
+  "planning_run": 53207816230,
+  "planning_conclusion": "success",
+  "unit_tests": {
+    "expected": 850,
+    "reports": 124,
+    "tests": 850,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "commit": "8ca49d7c79b28ff64ec382f14d5484bed290509e",
+    "apk_sha256": "4b6bd41fc1551b7e6cd6809eda23d1b2625a09734612d0bda8a5a2e84ad0db5e",
+    "apk_bytes": 5539269,
+    "unit_tests": {
+      "tests": 850,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "signer_certificate_sha256": "37391889f480a996a80b6a1bc1071b6b84fba2e4865f2ddecbf751993050d460",
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "connect": {
+    "commit": "8ca49d7c79b28ff64ec382f14d5484bed290509e",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "e5c0f955d13414ab79119135d8e477b735dbffee91061e14e8895b535eb65e2b",
+    "apk_bytes": 5539381,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "signer_certificate_sha256": "37391889f480a996a80b6a1bc1071b6b84fba2e4865f2ddecbf751993050d460",
+    "same_signer_as_standard": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "runtime_inputs": {
+    "commit": "8ca49d7c79b28ff64ec382f14d5484bed290509e",
+    "run_id": "53207816312",
+    "historical_run": 52287893680,
+    "artifacts": [
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "name": "kotlin-stdlib-2.4.20.jar",
+        "bytes": 1853314,
+        "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f",
+        "metadata_matches": true,
+        "embedded_notice_inventory": {
+          "entries": [],
+          "status": "no_matching_entry",
+          "scope": "embedded conventional license/notice filenames only"
+        }
+      },
+      {
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "name": "annotations-13.0.jar",
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478",
+        "metadata_matches": true,
+        "embedded_notice_inventory": {
+          "entries": [],
+          "status": "no_matching_entry",
+          "scope": "embedded conventional license/notice filenames only"
+        }
+      }
+    ],
+    "scope": "selected cached JARs and generated metadata after both builds",
+    "complete_runtime_graph_verified": false,
+    "publisher_trust_verified": false,
+    "license_clearance": false,
+    "release": "not_run"
+  },
+  "method_index": "docs/quality/JUNIT-METHODS-53207816312.json",
+  "method_count": 850,
+  "artifacts_retained": false,
+  "scope": "Exact source build, host tests, lint and packaging; no device or product acceptance."
+}

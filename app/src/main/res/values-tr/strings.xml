@@ -718,10 +718,10 @@
     <string name="zip_member_text_failed">Üye metni kullanılamıyor: arşiv değişmiş, UTF-8 geçersiz, içerik desteklenmiyor veya bütünlük hatası var.</string>
 
     <string name="folder_text_search">Geçerli klasörde metin bul</string>
-    <string name="folder_text_search_notice">Gözlemlenen en fazla 32 düz metin dosyasının önizlemesinde arama (dosya başına 64 KiB ve 8.192 UTF-16 birimi). Büyük/küçük harfe duyarlı birebir arama; görünüm filtrelerinden bağımsız olarak yalnızca geçerli klasör. 5 saniyelik işbirlikli süre sınırından sonra yeni dosya okunmaz. Dizin, arama kaydı veya dosya değişikliği yoktur.</string>
+    <string name="folder_text_search_notice">Gözlemlenen en fazla 32 düz metin veya desteklenen kaynak metin dosyasında arama (JSON, CSV, XML, HTML, Markdown, SVG; dosya başına 64 KiB ve 8.192 UTF-16 birimi). Görselleştirilmiş içerikte değil, kaynak metinde büyük/küçük harfe duyarlı birebir arama; görünüm filtrelerinden bağımsız olarak yalnızca geçerli klasör. 5 saniyelik işbirlikli süre sınırından sonra yeni dosya okunmaz. Dizin, arama kaydı veya dosya değişikliği yoktur.</string>
     <string name="folder_text_search_failed">Klasör metin araması tamamlanamadı. Yenileyip tekrar deneyin.</string>
-    <string name="folder_text_search_summary">%1$d eşleşen dosya · gözlemlenen %3$d düz metin dosyasından %2$d denendi · %4$d okunamadı · %5$d önizleme kısaltıldı.</string>
-    <string name="folder_text_search_complete">Gözlemlenen tüm düz metin dosyaları eksiksiz arandı; diğer dosya türleri ve alt klasörler aranmadı.</string>
+    <string name="folder_text_search_summary">%1$d eşleşen dosya · gözlemlenen %3$d uygun metin dosyasından %2$d denendi · %4$d okunamadı · %5$d önizleme kısaltıldı.</string>
+    <string name="folder_text_search_complete">Gözlemlenen tüm uygun metin dosyaları eksiksiz arandı; desteklenmeyen dosya türleri ve alt klasörler aranmadı.</string>
     <string name="folder_text_search_partial">Kısmi kapsam. Gözlemlenmeyen, okunamayan, kısaltılan veya işlenmeyen içerik aranmadı.</string>
     <string name="folder_text_search_hit">%1$d birebir eşleşme</string>
     <string name="folder_text_search_hit_prefix">Yalnızca gösterilen başlangıç bölümünde %1$d birebir eşleşme</string>

@@ -33,7 +33,7 @@ object PlainTextPreview {
                 entry.displayName.endsWith(".htm",ignoreCase=true)) &&
             FileChecksum.eligible(entry,listing)
 
-    /** Literal source preview, never an XML/SVG/Markdown renderer. Require an
+    /** Literal source preview, never a markup renderer or structured-data evaluator. Require an
      * observed compatible name and declared MIME, then reuse the same strict
      * bounded UTF-8 reader and digest path as HTML. */
     internal fun literalSourceEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean {
@@ -44,6 +44,8 @@ object PlainTextPreview {
                 name.endsWith(".markdown",ignoreCase=true)
             "application/xml", "text/xml" -> name.endsWith(".xml",ignoreCase=true)
             "image/svg+xml" -> name.endsWith(".svg",ignoreCase=true)
+            "application/json" -> name.endsWith(".json",ignoreCase=true)
+            "text/csv", "application/csv" -> name.endsWith(".csv",ignoreCase=true)
             else -> false
         }
         return matches && FileChecksum.eligible(entry,listing)

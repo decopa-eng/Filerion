@@ -6643,7 +6643,7 @@ class MainActivity : Activity() {
             column.addView(button(R.string.tree_search_title,active && !loading && !pickerOpen &&
                 !exportSession.busy) { promptSubtreeSearch(recentTab,listing) })
             column.addView(button(R.string.folder_text_search,active && !loading && !pickerOpen &&
-                !exportSession.busy && listing.entries.any { it.mimeType == "text/plain" }) {
+                !exportSession.busy && listing.entries.any { FolderTextSearch.eligible(it,listing) }) {
                 promptFolderTextSearch(recentTab,listing)
             })
             column.addView(button(R.string.recent_previews,active && !loading && !pickerOpen &&

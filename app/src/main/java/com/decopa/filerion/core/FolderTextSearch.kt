@@ -12,6 +12,11 @@ internal object FolderTextSearch {
     data class Report(val hits: List<Hit>,val checked: List<DirectoryEntry>,
                       val eligible: Int,val failed: Int,val prefixes: Int,val complete: Boolean)
 
+    /** Same exact observed-row admission as the individual text viewers.
+     * No filename-only inference for generic binary MIME types. */
+    fun eligible(entry: DirectoryEntry,snapshot: DirectoryResult.Entries): Boolean =
+        PlainTextPreview.eligible(entry,snapshot) || PlainTextPreview.literalSourceEligible(entry,snapshot)
+
     fun validQuery(query: String): Boolean =
         PreviewFind.find(TextPreview("",false),query) != null
 
@@ -25,7 +30,7 @@ internal object FolderTextSearch {
         if (!validQuery(query) || snapshot.entries.size > DirectoryListing.MAX_ENTRIES ||
             snapshot.entries.map { it.documentId }.toSet().size != snapshot.entries.size)
             throw IOException("Invalid folder text search")
-        val candidates = snapshot.entries.filter { it.mimeType == "text/plain" }
+        val candidates = snapshot.entries.filter { eligible(it,snapshot) }
         val hits = ArrayList<Hit>()
         val checked = ArrayList<DirectoryEntry>()
         var failed = 0

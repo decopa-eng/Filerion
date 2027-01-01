@@ -81,6 +81,9 @@ class PlainTextPreviewTest {
             Triple("page.html","text/html","<script>alert(1)</script>"),
             Triple("readme.MD","text/markdown","![image](https://example.invalid/a)"),
             Triple("document.xml","application/xml","<!DOCTYPE x SYSTEM \"https://example.invalid/dtd\"><x/>"),
+            Triple("config.JSON","application/json","{\"literal\":\"<script>alert(1)</script>\"}"),
+            Triple("table.CSV","text/csv","name,value\nitem,=1+2"),
+            Triple("table.csv","application/csv","name;value\nitem;=1+2"),
             Triple("diagram.SVG","image/svg+xml","<svg><script>alert(1)</script><image href=\"https://example.invalid/a\"/></svg>")
         )
         for ((name,mime,source) in fixtures) {
