@@ -747,4 +747,15 @@
     <string name="rename_literal_notice">Özgün adda büyük/küçük harfe duyarlı birebir metni değiştirir.</string>
     <string name="rename_number_notice">Önek + 001_ + özgün ad. Ekran sıralamasından bağımsız sabit gözlemlenen kimlik sırası; desteklenmeyen satırlar sıralarını korur.</string>
     <string name="rename_extension_notice">Yalnızca son uzantıyı değiştirir. Tek baştaki nokta temel adın parçasıdır. ASCII harf, rakam, alt çizgi veya kısa çizgi kullanın; boş bırakmak uzantıyı kaldırır. Dosya biçimi dönüştürülmez.</string>
+
+    <string name="compare_range_notice">İki dosyada aynı konumdaki bayt aralığını karşılaştır. Ondalık konum, 1–1.048.576 bayt; aralık sonu en fazla 67.108.864. Önceki baytlar saklanmadan okunur; dosyanın kalanı aranmaz.</string>
+    <string name="compare_range_offset">Sıfır tabanlı ondalık konum</string>
+    <string name="compare_range_length">Bayt sayısı</string>
+    <string name="compare_range_start">Tam bayt aralığını karşılaştır</string>
+    <string name="compare_range_invalid">Geçersiz aralık. Belirtilen sınırlar içinde ondalık konum ve uzunluk girin.</string>
+    <string name="compare_range_failed">Aralık karşılaştırması kullanılamıyor, eksik veya kesilmiş.</string>
+    <string name="compare_range_match">Gözlemlenen bayt aralıkları eşleşiyor</string>
+    <string name="compare_range_different">Gözlemlenen bayt aralıkları farklı</string>
+    <string name="compare_range_coverage">Konum %1$d · her belgede %2$d bayt karşılaştırıldı.</string>
+    <string name="compare_range_basis">Yalnızca istenen konumlar karşılaştırıldı. Diğer baytlar, tam uzunluklar ve dosyaların bütünüyle eşitliği bilinmiyor.</string>
 </resources>

@@ -273,6 +273,70 @@ class DocumentComparisonTest {
         } catch (_: IOException) { }
     }
 
+    @Test fun exactRangeComparisonBoundsCoverageAndNeverAcceptsShortEqualPrefixes() {
+        val range = DocumentComparison.parseRange("16383","4")!!
+        val a = ByteArray(20000) { it.toByte() }
+        val b = a.copyOf().also { it[0] = 5; it[19000] = 7 }
+        var consumed = 0
+        var closed = 0
+        fun stream(bytes: ByteArray) = object : ByteArrayInputStream(bytes) {
+            override fun skip(n: Long): Long = error("Do not trust skip")
+            override fun read(b: ByteArray,off: Int,len: Int): Int =
+                super.read(b,off,minOf(len,7)).also { if (it>0) consumed += it }
+            override fun close() { closed++ }
+        }
+        fun compare(left: ByteArray,right: ByteArray) = DocumentComparison.compareRangeScoped(
+            range,{ stream(left) },{ stream(right) },{ false }) {}
+        val same = compare(a,b)
+        assertTrue(same.matched)
+        assertEquals(DocumentComparison.RangeDifference(range,DocumentComparison.ByteDifference(null,0)),same.rangeDifference)
+        assertEquals(4L,same.firstBytes)
+        assertEquals(2*(range.offset+range.length),consumed)
+        assertEquals(2,closed)
+        b[16384] = 9
+        b[16386] = 10
+        val different = compare(a,b)
+        assertFalse(different.matched)
+        assertEquals(DocumentComparison.ByteDifference(16384,2),different.rangeDifference!!.difference)
+        for (bad in listOf("" to "1","-1" to "1","0" to "0","1" to "1048577",
+            "67108863" to "2","999999999" to "1","０" to "1"," 1" to "1"))
+            assertNull(DocumentComparison.parseRange(bad.first,bad.second))
+        assertNotNull(DocumentComparison.parseRange("67108863","1"))
+        for (short in listOf(0,range.offset,range.offset+range.length-1)) {
+            try { compare(a,a.copyOf(short)); fail("Short range admitted") }
+            catch (_: IOException) { }
+        }
+        for (denyAt in 1..3) {
+            var checks = 0
+            var opens = 0
+            fun open(): InputStream { opens++; return ByteArrayInputStream(a) }
+            try {
+                DocumentComparison.compareRangeScoped(range,::open,::open,{ false }) {
+                    if (++checks == denyAt) throw SecurityException("Synthetic denial")
+                }
+                fail("Denied range returned")
+            } catch (_: SecurityException) { }
+            assertEquals(denyAt-1,opens)
+        }
+        var stopped = false
+        try {
+            DocumentComparison.compareRangeScoped(range,{
+                object : ByteArrayInputStream(a) {
+                    override fun close() { stopped = true }
+                }
+            },{ error("Cancelled second range opened") },{ stopped }) {}
+            fail("Cancelled range returned")
+        } catch (_: IOException) { }
+        try {
+            DocumentComparison.compareRangeScoped(range,{ ByteArrayInputStream(a) },{
+                object : ByteArrayInputStream(b) {
+                    override fun close() { throw IOException("Synthetic close failure") }
+                }
+            },{ false }) {}
+            fail("Close failure returned")
+        } catch (_: IOException) { }
+    }
+
     @Test fun declaredSegmentLengthNeverAllowsEqualTruncatedPrefixes() {
         for (text in listOf(false,true)) {
             for ((actual,declared) in listOf(2 to 3L,4 to 3L,0 to 1L,1 to 0L,3 to 3L,0 to 0L,3 to null)) {

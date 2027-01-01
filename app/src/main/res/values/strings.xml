@@ -747,4 +747,15 @@
     <string name="rename_literal_notice">Replace exact case-sensitive text in the original name.</string>
     <string name="rename_number_notice">Prefix + 001_ + original name. Fixed observed identity order, independent of screen sorting; unsupported rows keep their position.</string>
     <string name="rename_extension_notice">Replace only the last suffix. A sole leading dot is part of the base name. Use ASCII letters, digits, underscore or hyphen; empty removes the suffix. No file conversion.</string>
+
+    <string name="compare_range_notice">Compare a byte range at the same offset in both files. Decimal offset, 1–1,048,576 bytes; range end at most 67,108,864. Reads preceding bytes without retaining them; does not search the remaining file.</string>
+    <string name="compare_range_offset">Zero-based decimal offset</string>
+    <string name="compare_range_length">Number of bytes</string>
+    <string name="compare_range_start">Compare exact byte range</string>
+    <string name="compare_range_invalid">Invalid range. Enter a decimal offset and length within the stated limits.</string>
+    <string name="compare_range_failed">Range comparison unavailable, incomplete or interrupted.</string>
+    <string name="compare_range_match">Observed byte ranges match</string>
+    <string name="compare_range_different">Observed byte ranges differ</string>
+    <string name="compare_range_coverage">Offset %1$d · %2$d bytes compared in each document.</string>
+    <string name="compare_range_basis">Only the requested positions were compared. Other bytes, full lengths and whole-file equality are unknown.</string>
 </resources>

@@ -9,6 +9,7 @@ internal object DocumentComparison {
     const val MAX_BYTES = ExportPolicy.MAX_BYTES
     const val MAX_DIFF_LINES = 128
     const val MAX_BYTE_DIFF_BYTES = 1024 * 1024
+    const val MAX_RANGE_END = 64 * 1024 * 1024
     enum class Ending { NONE, LF, CRLF, CR }
     data class ChangedLine(val removed: Boolean, val number: Int, val text: String, val ending: Ending)
     data class AlignedLine(val firstNumber: Int?, val secondNumber: Int?, val text: String, val ending: Ending)
@@ -23,9 +24,89 @@ internal object DocumentComparison {
         }
     }
     data class ByteDifference(val firstOffset: Long?, val differingPositions: Long)
+    data class ByteRange(val offset: Int,val length: Int) {
+        fun valid(): Boolean = offset in 0 until MAX_RANGE_END &&
+            length in 1..MAX_BYTE_DIFF_BYTES && length <= MAX_RANGE_END-offset
+    }
+    data class RangeDifference(val range: ByteRange,val difference: ByteDifference)
+
+    fun parseRange(offset: String,length: String): ByteRange? {
+        fun number(value: String): Int? =
+            if (value.length in 1..8 && value.all { it in '0'..'9' }) value.toIntOrNull() else null
+        return ByteRange(number(offset) ?: return null,number(length) ?: return null)
+            .takeIf { it.valid() }
+    }
+
     data class Result(val firstBytes: Long, val secondBytes: Long, val matched: Boolean,
                       val difference: TextDifference? = null, val normalizedMatched: Boolean? = null,
-                      val byteDifference: ByteDifference? = null)
+                      val byteDifference: ByteDifference? = null,
+                      val rangeDifference: RangeDifference? = null)
+
+    /** Compare exactly the requested positions, never a shorter equal prefix.
+     * Discard the preceding bytes by checked reads rather than trusting skip().
+     * Each stream is opened once; no tail read, raw result bytes or full-file
+     * length/equality inference. firstBytes/secondBytes are compared lengths
+     * only in this mode. The absolute first difference is zero-based. */
+    fun compareRangeScoped(range: ByteRange,first: () -> InputStream,second: () -> InputStream,
+                           cancelled: () -> Boolean,checkAccess: () -> Unit): Result {
+        if (!range.valid()) throw java.io.IOException("Invalid comparison range")
+        fun check() {
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        }
+        val left = ByteArray(range.length)
+        val chunk = ByteArray(minOf(16*1024,maxOf(range.offset,range.length)))
+        try {
+            fun readExact(input: InputStream,bytes: ByteArray,offset: Int,length: Int): Int {
+                check()
+                val n = input.read(bytes,offset,length)
+                check()
+                if (n <= 0 || n > length) throw java.io.IOException("Incomplete comparison range")
+                return n
+            }
+            fun discard(input: InputStream) {
+                var remaining = range.offset
+                while (remaining > 0)
+                    remaining -= readExact(input,chunk,0,minOf(chunk.size,remaining))
+                chunk.fill(0)
+            }
+            check()
+            checkAccess()
+            check()
+            first().use { input ->
+                discard(input)
+                var at = 0
+                while (at < left.size)
+                    at += readExact(input,left,at,minOf(16*1024,left.size-at))
+            }
+            check()
+            checkAccess()
+            check()
+            var firstDifference: Long? = null
+            var differing = 0L
+            second().use { input ->
+                discard(input)
+                var at = 0
+                while (at < left.size) {
+                    val n = readExact(input,chunk,0,minOf(chunk.size,left.size-at))
+                    for (i in 0 until n) {
+                        if (left[at+i] != chunk[i]) {
+                            if (firstDifference == null) firstDifference = range.offset.toLong()+at+i
+                            differing++
+                        }
+                    }
+                    at += n
+                }
+            }
+            check()
+            checkAccess()
+            check()
+            return Result(range.length.toLong(),range.length.toLong(),differing == 0L,
+                rangeDifference=RangeDifference(range,ByteDifference(firstDifference,differing)))
+        } finally {
+            left.fill(0)
+            chunk.fill(0)
+        }
+    }
 
     /** Explicit small binary mode. Retain one bounded first observation,
      * stream the second once, compare absolute positions (not edit distance).

@@ -11,6 +11,11 @@ import android.provider.DocumentsContract
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.EditText
+import android.text.InputFilter
+import android.text.InputType
+import android.view.View
+import com.decopa.filerion.core.EntryView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -161,7 +166,7 @@ internal class DocumentComparisonActivity : Activity() {
 
     private fun hasPairRead(pair: Pair<Uri,Uri>): Boolean =
         try { hasRead(pair.first) && hasRead(pair.second) }
-        catch (_: SecurityException) { false }
+        catch (_: RuntimeException) { false }
 
     private fun clearDeniedPair() {
         first = null
@@ -180,7 +185,7 @@ internal class DocumentComparisonActivity : Activity() {
         return descriptor.observedInputStream(maxBytes,owner::cancelled)
     }
     private fun compare(pair: Pair<Uri,Uri>, textMode: Boolean = false, normalize: Boolean = false,
-                        bytePositions: Boolean = false) {
+                        bytePositions: Boolean = false, range: DocumentComparison.ByteRange? = null) {
         if (!active || picking != null || job != null ||
             first != pair.first || second != pair.second || pair.first == pair.second) return
         if (!hasPairRead(pair)) {
@@ -199,6 +204,9 @@ internal class DocumentComparisonActivity : Activity() {
                 var denied = false
                 val observed = try {
                     val limit = when {
+                        // Range work is bounded in the core; a large declared
+                        // document may contain a small admissible range.
+                        range != null -> Long.MAX_VALUE
                         textMode -> com.decopa.filerion.core.TextDraftPolicy.MAX_BYTES.toLong()
                         bytePositions -> DocumentComparison.MAX_BYTE_DIFF_BYTES.toLong()
                         else -> DocumentComparison.MAX_BYTES
@@ -209,6 +217,7 @@ internal class DocumentComparisonActivity : Activity() {
                         if (!hasPairRead(pair)) throw SecurityException("Comparison scope denied")
                     }
                     when {
+                        range != null -> DocumentComparison.compareRangeScoped(range,firstRead,secondRead,owner::cancelled,checkAccess)
                         textMode -> DocumentComparison.compareTextScoped(firstRead,secondRead,owner::cancelled,normalize,checkAccess)
                         bytePositions -> DocumentComparison.compareBytePositionsScoped(firstRead,secondRead,owner::cancelled,checkAccess)
                         else -> DocumentComparison.compareScoped(firstRead,secondRead,owner::cancelled,checkAccess)
@@ -229,6 +238,7 @@ internal class DocumentComparisonActivity : Activity() {
                     notice = when {
                         owner.cancelled() -> R.string.compare_stopped
                         observed == null -> when {
+                            range != null -> R.string.compare_range_failed
                             textMode -> R.string.compare_text_failed
                             bytePositions -> R.string.compare_byte_failed
                             else -> R.string.compare_failed
@@ -245,6 +255,12 @@ internal class DocumentComparisonActivity : Activity() {
         }
     }
     private fun render() {
+        // Never republish retained results on a render after observed denial.
+        if (active && picking == null && job == null && result != null) {
+            val a = first
+            val b = second
+            if (a == null || b == null || !hasPairRead(a to b)) clearDeniedPair()
+        }
         screen = Any()
         val current = screen
         val column = LinearLayout(this).apply {
@@ -289,6 +305,31 @@ internal class DocumentComparisonActivity : Activity() {
             if (a != null && b != null) compare(a to b,bytePositions=true)
         }
         line(getString(R.string.compare_byte_limit))
+        line(getString(R.string.compare_range_notice))
+        fun rangeField(label: Int, initial: String) = EditText(this).apply {
+            hint = getString(label)
+            contentDescription = hint
+            inputType = InputType.TYPE_CLASS_NUMBER
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            // An oversized paste is invalid, not silently a different number.
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+            setText(initial)
+            isEnabled = active && selectable && a != null && b != null
+        }
+        val offset = rangeField(R.string.compare_range_offset,"0")
+        val length = rangeField(R.string.compare_range_length,"4096")
+        column.addView(offset)
+        column.addView(length)
+        button(R.string.compare_range_start,selectable && a != null && b != null && a != b) {
+            val range = DocumentComparison.parseRange(offset.text.toString(),length.text.toString())
+            if (range == null) length.error = getString(R.string.compare_range_invalid)
+            else if (a != null && b != null) compare(a to b,range=range)
+        }
         button(R.string.compare_text_start,selectable && a != null && b != null && a != b) {
             if (a != null && b != null) compare(a to b,textMode=true)
         }
@@ -307,6 +348,8 @@ internal class DocumentComparisonActivity : Activity() {
         result?.let {
             val diff = it.difference
             line(getString(when {
+                it.rangeDifference != null && it.matched -> R.string.compare_range_match
+                it.rangeDifference != null -> R.string.compare_range_different
                 diff != null && it.matched -> R.string.compare_text_match
                 diff != null -> R.string.compare_text_exact_different
                 it.byteDifference != null && it.matched -> R.string.compare_byte_match
@@ -319,7 +362,16 @@ internal class DocumentComparisonActivity : Activity() {
                     else R.string.compare_text_normalized_different))
                 line(getString(R.string.compare_text_normalized_basis))
             }
-            line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
+            val rangeResult = it.rangeDifference
+            if (rangeResult == null) line(getString(R.string.compare_sizes,it.firstBytes,it.secondBytes))
+            else {
+                line(getString(R.string.compare_range_coverage,rangeResult.range.offset,rangeResult.range.length))
+                rangeResult.difference.firstOffset?.let { offset ->
+                    line(getString(R.string.compare_byte_offset,offset))
+                }
+                line(getString(R.string.compare_byte_count,rangeResult.difference.differingPositions))
+                line(getString(R.string.compare_range_basis))
+            }
             it.byteDifference?.let { detail ->
                 detail.firstOffset?.let { offset ->
                     line(getString(R.string.compare_byte_offset,offset))
