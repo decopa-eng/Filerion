@@ -18434,7 +18434,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 6d3888b03d6366dab371adc7ac2f1366f21c2d0e (run 53200843123), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at f54c47f263bf716afa2613f10b89d44aaa215b48 (run 53202209151), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -21003,6 +21003,23 @@
       "added_direct_groups": [],
       "note": "Exact private pin cleanup build and existing regression suite passed. No new host method or device UI/storage assertion; existing group-specific evidence unchanged. No product status promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-53200843123.json",
+      "rows_with_method_subsets": 241,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "f54c47f263bf716afa2613f10b89d44aaa215b48",
+      "previous_counts": {
+        "direct_partial_host": 236,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 126,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [],
+      "note": "Exact common entry-admission build and existing host regressions passed. No new host method or Android UI/grant-revocation assertion; existing group-specific evidence unchanged. No product status promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-53202209151.json",
       "rows_with_method_subsets": 241,
       "remaining_provisional_links": 0
     }

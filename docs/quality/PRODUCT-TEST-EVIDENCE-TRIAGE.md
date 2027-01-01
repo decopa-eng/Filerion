@@ -15,7 +15,7 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 Direct partial host = narrow relevant assertions only. Full-scope feature gated = documented unsupported full scenario without a reviewed direct match. Unmatched does not imply missing functionality or new tests. Phase context is navigation. Physical/owner gates unchanged. All 455 not_run; no new Android run or app change in this review.
 
-Latest exact aggregate: [848/848 private pin cleanup CI](PRIVATE-PIN-CLEANUP-BUILD-53200843123.json), [848-method index](JUNIT-METHODS-53200843123.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
+Latest exact aggregate: [848/848 exact entry admission CI](EXACT-ENTRY-ADMISSION-BUILD-53202209151.json), [848-method index](JUNIT-METHODS-53202209151.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
 
 ## Reviewed assertion groups
 
@@ -402,3 +402,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 
 
 2027-01-02: Private pin cleanup exact CI 53200843123 passed 848/848; no new host method or UI/storage acceptance assertion. 236 direct partial host, 126 unmatched, all 455 product statuses not_run. Common exact-entry candidate not covered.
+
+
+2027-01-02: Exact common entry admission CI 53202209151 passed 848/848; no new host method or real UI/grant assertion. 236 direct partial host, 126 unmatched, all 455 product statuses not_run. Section search and retained-action admission expansion not covered.
