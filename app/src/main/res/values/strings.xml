@@ -672,7 +672,9 @@
     <string name="media_seek_position">Playback position</string>
     <string name="office_text_title">Office text preview</string>
     <string name="office_text_part">Part %1$d of %2$d — %3$s</string>
-    <string name="office_text_notice">Read-only conventional worksheet or slide parts in numeric filename order, not actual workbook or presentation order. Raw cell values and conventional shared strings; [f] marks a formula with its cached value, if present. No calculation, layout, formatting, charts, notes, macros or external links are processed.</string>
+    <string name="office_text_notice">Read-only text in declared workbook or presentation order, using supported internal worksheet and slide relationships. Raw cell values and referenced shared strings; [f] marks a formula with its cached value, if present. Hidden content may be included. No calculation, layout, formatting, charts, notes, macros or external links are processed.</string>
+    <string name="office_text_hidden">Hidden worksheet</string>
+    <string name="office_text_part_unavailable">This part has no supported text preview or exceeds the preview limit. Use Previous or Next to view another part.</string>
     <string name="office_text_unavailable">Office text unavailable: changed, unsupported, malformed or outside preview limits.</string>
     <string name="jpeg_scrub_title">Create metadata-cleaned JPEG copy</string>
     <string name="jpeg_scrub_confirm">Create %2$s from %1$s? Decode pixels, apply supported orientation and reencode as sRGB JPEG (quality 90, longest edge up to 1024 pixels). All application and comment segments in the new JPEG are removed, including EXIF, XMP, IPTC, profiles and embedded thumbnails. Original remains unchanged. This is a lossy, possibly resized copy; visible personal information, steganography, filename and destination timestamps are not anonymized.</string>

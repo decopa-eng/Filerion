@@ -10,8 +10,8 @@ import org.xml.sax.InputSource
 import org.xml.sax.SAXException
 import org.xml.sax.helpers.DefaultHandler
 
-/** Passive conventional OOXML parts, not a workbook/presentation renderer.
- * No relationship resolution, formula execution, macros, styles or external I/O. */
+/** Passive conventional OOXML parts in declared document order.
+ * Resolve only supported internal relationships; no formula execution, macros, styles or external I/O. */
 internal object OfficePartTextPreview {
     const val MAX_XML_BYTES = 1024 * 1024
     private const val MAX_PARTS = 128
@@ -26,8 +26,18 @@ internal object OfficePartTextPreview {
         "http://purl.oclc.org/ooxml/drawingml/main")
     private val sheetPattern = Regex("xl/worksheets/sheet([1-9][0-9]{0,3})\\.xml")
     private val slidePattern = Regex("ppt/slides/slide([1-9][0-9]{0,3})\\.xml")
+    private val chartPattern = Regex("xl/chartsheets/sheet([1-9][0-9]{0,3})\\.xml")
     private val cellPattern = Regex("([A-Z]{1,3})([1-9][0-9]{0,6})")
-    data class Part(val index: Int,val count: Int,val name: String,val text: TextPreview)
+    private val officeRelNs = setOf("http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+        "http://purl.oclc.org/ooxml/officeDocument/relationships")
+    private val packageRelNs = setOf("http://schemas.openxmlformats.org/package/2006/relationships",
+        "http://purl.oclc.org/ooxml/package/relationships")
+    private val idPattern = Regex("[A-Za-z_][A-Za-z0-9_.-]{0,127}")
+    private data class Reference(val id: String,val label: String?,val hidden: Boolean)
+    private data class Relationship(val type: String,val target: String,val internal: Boolean)
+    data class Part(val index: Int,val count: Int,val name: String,val text: TextPreview,
+                    val label: String = name,val hidden: Boolean = false,val available: Boolean = true)
+    private data class Target(val name: String,val readable: Boolean)
 
     fun eligible(entry: DirectoryEntry,listing: DirectoryResult.Entries): Boolean =
         OfficePackagePreview.kind(entry,listing) in setOf(OfficePackagePreview.Kind.XLSX,OfficePackagePreview.Kind.PPTX)
@@ -40,24 +50,122 @@ internal object OfficePartTextPreview {
             OfficePackagePreview.Kind.PPTX -> slidePattern
             else -> throw IOException("Unsupported Office text kind")
         }
-        val parts = members.filterNot { it.directory }.mapNotNull { member ->
-            pattern.matchEntire(member.name)?.let { it.groupValues[1].toInt() to member.name }
-        }.sortedBy { it.first }
-        if (parts.size !in 1..MAX_PARTS || index !in parts.indices)
-            throw IOException("Office part selection outside bound")
-        val name = parts[index].second
         fun <T> parsePart(path: String,parse: (ByteArray) -> T): T {
             check(cancelled)
+            val member = members.singleOrNull { !it.directory && it.name == path }
+                ?: throw IOException("Missing Office relationship part")
+            if (member.bytes !in 1L..MAX_XML_BYTES.toLong()) throw IOException("Office part size bound")
             val bytes = load(path)
             try { return parse(bytes) } finally { bytes.fill(0) }
         }
-        val text = if (kind == OfficePackagePreview.Kind.XLSX) {
-            val shared = if (members.any { !it.directory && it.name == "xl/sharedStrings.xml" })
-                parsePart("xl/sharedStrings.xml") { sharedStrings(it,cancelled) } else emptyList()
+        val xlsx = kind == OfficePackagePreview.Kind.XLSX
+        val refs = parsePart(kind.mainPart) { references(it,xlsx,cancelled) }
+        val relPath = kind.root+"_rels/"+kind.mainPart.substringAfterLast('/')+".rels"
+        val rels = parsePart(relPath) { relationships(it,cancelled) }
+        fun target(rel: Relationship,expected: String): Target {
+            if (!rel.internal || officeRelNs.none { rel.type == "$it/$expected" })
+                throw IOException("Unsupported Office relationship")
+            // Only exact conventional internal ZIP paths, no URL decoding, traversal,
+            // fragments, queries, base override or external dereferencing.
+            val path = if (rel.target.startsWith('/')) rel.target.substring(1) else kind.root+rel.target
+            if (expected == "sharedStrings") {
+                if (path != "xl/sharedStrings.xml") throw IOException("Unsupported shared strings part")
+            } else if (!(if (expected == "chartsheet") chartPattern else pattern).matches(path))
+                throw IOException("Unsupported Office part path")
+            val member = members.singleOrNull { !it.directory && it.name == path }
+                ?: throw IOException("Missing referenced Office part")
+            return Target(path,expected != "chartsheet" && member.bytes in 1L..MAX_XML_BYTES.toLong() &&
+                ZipExtractionPolicy.eligible(member))
+        }
+        if (index !in refs.indices) throw IOException("Office part selection outside bound")
+        val parts = refs.map { ref ->
+            check(cancelled)
+            val rel = rels[ref.id] ?: throw IOException("Missing Office relationship")
+            val expected = if (xlsx && officeRelNs.any { rel.type == "$it/chartsheet" }) "chartsheet"
+                else if (xlsx) "worksheet" else "slide"
+            target(rel,expected)
+        }
+        if (parts.map { it.name }.toSet().size != parts.size) throw IOException("Duplicate Office target")
+        val selected = parts[index]
+        val name = selected.name
+        val label = refs[index].label ?: name
+        val hidden = refs[index].hidden
+        if (!selected.readable) {
+            check(cancelled)
+            return Part(index,parts.size,name,TextPreview("",false),label,hidden,available=false)
+        }
+        val text = if (xlsx) {
+            val sharedRefs = rels.values.filter { rel -> officeRelNs.any { rel.type == "$it/sharedStrings" } }
+            if (sharedRefs.size > 1) throw IOException("Ambiguous shared strings")
+            val shared = sharedRefs.singleOrNull()?.let { rel ->
+                val sharedTarget = target(rel,"sharedStrings")
+                if (!sharedTarget.readable) {
+                    check(cancelled)
+                    return Part(index,parts.size,name,TextPreview("",false),label,hidden,available=false)
+                }
+                parsePart(sharedTarget.name) { sharedStrings(it,cancelled) }
+            } ?: emptyList()
             parsePart(name) { sheet(it,shared,cancelled) }
         } else parsePart(name) { slide(it,cancelled) }
         check(cancelled)
-        return Part(index,parts.size,name,text)
+        return Part(index,parts.size,name,text,label,hidden)
+    }
+
+    private fun references(bytes: ByteArray,xlsx: Boolean,cancelled: () -> Boolean): List<Reference> {
+        val result = ArrayList<Reference>()
+        val ids = HashSet<String>()
+        val labels = HashSet<String>()
+        val section = if (xlsx) "sheets" else "sldIdLst"
+        val item = if (xlsx) "sheet" else "sldId"
+        var seen = false
+        val handler = object : Handler(if (xlsx) "workbook" else "presentation",
+            if (xlsx) sheetNs else slideNs,cancelled) {
+            override fun start(uri: String,name: String,a: Attributes) {
+                if (uri != namespace) return
+                if (depth == 2 && name == section) {
+                    if (seen) throw SAXException("Duplicate Office part list")
+                    seen = true
+                }
+                if (depth != 3 || name != item || !at(1,namespace,section)) return
+                val id = officeRelNs.mapNotNull { a.getValue(it,"id") }.singleOrNull()
+                    ?: throw SAXException("Missing or ambiguous Office relationship ID")
+                if (result.size >= MAX_PARTS || !idPattern.matches(id) || !ids.add(id))
+                    throw SAXException("Office reference bound or duplicate")
+                val label = if (xlsx) {
+                    val value = a.getValue("name") ?: throw SAXException("Missing sheet name")
+                    if (value.length !in 1..128 || !labels.add(value.uppercase(java.util.Locale.ROOT)))
+                        throw SAXException("Invalid or duplicate sheet name")
+                    DisplayLabel.safe(value)
+                } else null
+                val state = if (xlsx) a.getValue("state") ?: "visible" else "visible"
+                if (state !in setOf("visible","hidden","veryHidden")) throw SAXException("Invalid sheet state")
+                result.add(Reference(id,label,state != "visible"))
+            }
+        }
+        parse(bytes,handler,cancelled)
+        if (!seen || result.isEmpty()) throw IOException("Missing Office part list")
+        return result
+    }
+
+    private fun relationships(bytes: ByteArray,cancelled: () -> Boolean): Map<String,Relationship> {
+        val result = LinkedHashMap<String,Relationship>()
+        val handler = object : Handler("Relationships",packageRelNs,cancelled) {
+            override fun start(uri: String,name: String,a: Attributes) {
+                if (depth == 1) return
+                if (depth != 2 || uri != namespace || name != "Relationship")
+                    throw SAXException("Invalid Office relationship structure")
+                val id = a.getValue("Id") ?: throw SAXException("Missing relationship ID")
+                val type = a.getValue("Type") ?: throw SAXException("Missing relationship type")
+                val target = a.getValue("Target") ?: throw SAXException("Missing relationship target")
+                val mode = a.getValue("TargetMode") ?: "Internal"
+                if (!idPattern.matches(id) || type.length !in 1..512 || target.length !in 1..1024 ||
+                    mode !in setOf("Internal","External") || result.size >= 512 ||
+                    result.put(id,Relationship(type,target,mode == "Internal")) != null)
+                    throw SAXException("Invalid or duplicate Office relationship")
+            }
+        }
+        parse(bytes,handler,cancelled)
+        return result
     }
 
     private fun check(cancelled: () -> Boolean) {
@@ -92,7 +200,8 @@ internal object OfficePartTextPreview {
         private var rootSeen = false
         final override fun startElement(uri: String,localName: String,qName: String,attributes: Attributes) {
             check(cancelled)
-            if (depth >= 128) throw SAXException("Office XML depth")
+            if (depth >= 128 || attributes.getValue("http://www.w3.org/XML/1998/namespace","base") != null)
+                throw SAXException("Office XML depth or base override")
             if (depth == 0) {
                 if (rootSeen || localName != root || uri !in namespaces) throw SAXException("Wrong Office XML root")
                 namespace = uri

@@ -672,7 +672,9 @@
     <string name="media_seek_position">Oynatma konumu</string>
     <string name="office_text_title">Office metin önizleme</string>
     <string name="office_text_part">%1$d / %2$d bölüm — %3$s</string>
-    <string name="office_text_notice">Standart çalışma sayfası veya slayt parçaları dosya numarası sırasıyla salt okunur gösterilir; gerçek kitap veya sunum sırası değildir. Ham hücre değerleri ve standart ortak dizeler gösterilir; [f] varsa önbelleğe alınmış formül değerini belirtir. Hesaplama, düzen, biçimlendirme, grafik, not, makro ve dış bağlantılar işlenmez.</string>
+    <string name="office_text_notice">Desteklenen iç çalışma sayfası ve slayt ilişkileri kullanılarak kitap veya sunumda belirtilen sırayla salt okunur metin gösterilir. Ham hücre değerleri ve başvurulan ortak dizeler gösterilir; [f] varsa önbelleğe alınmış formül değerini belirtir. Gizli içerik de gösterilebilir. Hesaplama, düzen, biçimlendirme, grafik, not, makro ve dış bağlantılar işlenmez.</string>
+    <string name="office_text_hidden">Gizli çalışma sayfası</string>
+    <string name="office_text_part_unavailable">Bu bölüm desteklenen bir metin önizlemesine sahip değil veya önizleme sınırını aşıyor. Başka bir bölüm için Önceki veya Sonraki seçeneğini kullanın.</string>
     <string name="office_text_unavailable">Office metni kullanılamıyor: değişmiş, desteklenmiyor, geçersiz veya önizleme sınırını aşıyor.</string>
     <string name="jpeg_scrub_title">Metadatası temizlenmiş JPEG kopyası oluştur</string>
     <string name="jpeg_scrub_confirm">%1$s dosyasından %2$s oluşturulsun mu? Pikseller çözümlenir, desteklenen yön bilgisi uygulanır ve sRGB JPEG olarak yeniden kodlanır (kalite 90, uzun kenar en fazla 1024 piksel). Yeni JPEG içindeki EXIF, XMP, IPTC, profiller ve gömülü küçük resimler dahil tüm uygulama ve yorum bölümleri kaldırılır. Özgün dosya değişmez. Kopya kayıplıdır ve küçülebilir; görünen kişisel bilgiler, steganografi, dosya adı ve hedef zaman damgaları anonimleştirilmez.</string>

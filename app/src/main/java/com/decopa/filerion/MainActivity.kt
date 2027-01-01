@@ -2902,7 +2902,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16),dp(12),dp(16),dp(12))
             addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.office_text_part,value.index+1,value.count,value.name) + "\n" +
+                text = getString(R.string.office_text_part,value.index+1,value.count,value.label) +
+                    (if (value.hidden) "\n"+getString(R.string.office_text_hidden) else "") + "\n" +
                     getString(R.string.office_text_notice) + if (value.text.truncated)
                     "\n" + getString(R.string.docx_text_truncated) else ""
                 isSaveEnabled = false
@@ -2910,7 +2911,8 @@ class MainActivity : Activity() {
             addView(TextView(this@MainActivity).apply {
                 autoLinkMask = 0
                 linksClickable = false
-                text = value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
+                text = if (!value.available) getString(R.string.office_text_part_unavailable)
+                    else value.text.text.ifEmpty { getString(R.string.docx_text_empty) }
                 isSaveEnabled = false
             })
         }
