@@ -15,6 +15,19 @@ internal object PdfPreviewPolicy {
         entry.mimeType == "application/pdf" && DirectoryListing.containsUniqueRow(entry,snapshot) &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES)
 
+    /** Exact one-based decimal input, never a clipped or coerced page number. */
+    fun pageIndex(input: String,count: Int): Int? {
+        if (count !in 1..MAX_PAGES || input.length !in 1..5 ||
+            input.any { it !in '0'..'9' }) return null
+        val page = input.toIntOrNull() ?: return null
+        return if (page in 1..count) page-1 else null
+    }
+
+    fun checkRenderDeadline(started: Long,now: Long) {
+        if (started < 0 || now < started || now-started >= MAX_WAIT_MILLIS)
+            throw IOException("PDF render timed out")
+    }
+
     fun checkPage(index: Int, count: Int) {
         if (count !in 1..MAX_PAGES || index !in 0 until count)
             throw IOException("PDF page outside preview bound")

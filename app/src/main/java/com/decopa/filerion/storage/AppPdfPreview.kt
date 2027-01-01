@@ -63,6 +63,8 @@ internal object AppPdfPreview {
     @Suppress("DEPRECATION")
     private fun render(context: Context,fd: ParcelFileDescriptor,page: Int,
                        cancellation: CancellationSignal): Pair<Bitmap,Int> {
+        cancellation.throwIfCanceled()
+        val started = SystemClock.elapsedRealtime()
         val lock = Any()
         val done = CountDownLatch(1)
         var closed = false
@@ -99,6 +101,8 @@ internal object AppPdfPreview {
                 synchronized(lock) {
                     if (closed || done.count == 0L) return
                     try {
+                        cancellation.throwIfCanceled()
+                        PdfPreviewPolicy.checkRenderDeadline(started,SystemClock.elapsedRealtime())
                         Messenger(binder).send(Message.obtain(null,PdfRenderService.RENDER).apply {
                             arg1 = page
                             replyTo = callback
@@ -111,34 +115,45 @@ internal object AppPdfPreview {
             override fun onBindingDied(name: ComponentName) { complete(null) }
             override fun onNullBinding(name: ComponentName) { complete(null) }
         }
-        cancellation.throwIfCanceled()
-        val started = SystemClock.elapsedRealtime()
         var bound = false
+        var transferred: Pair<Bitmap,Int>? = null
+        var failure: Throwable? = null
         try {
             bound = context.bindService(Intent(context,PdfRenderService::class.java),
                 connection,Context.BIND_AUTO_CREATE)
             if (!bound) throw IOException("PDF render service unavailable")
             while (!done.await(100,TimeUnit.MILLISECONDS)) {
                 cancellation.throwIfCanceled()
-                if (SystemClock.elapsedRealtime()-started >= PdfPreviewPolicy.MAX_WAIT_MILLIS)
-                    throw IOException("PDF render timed out")
+                PdfPreviewPolicy.checkRenderDeadline(started,SystemClock.elapsedRealtime())
             }
             cancellation.throwIfCanceled()
             return synchronized(lock) {
+                PdfPreviewPolicy.checkRenderDeadline(started,SystemClock.elapsedRealtime())
                 val result = received ?: throw IOException("PDF rendering unavailable")
+                transferred = result
                 received = null
                 result
             }
-        } catch (_: InterruptedException) {
-            Thread.currentThread().interrupt()
-            throw StagedCopy.Cancelled()
+        } catch (t: Throwable) {
+            val error = if (t is InterruptedException) {
+                Thread.currentThread().interrupt()
+                StagedCopy.Cancelled().also { it.initCause(t) }
+            } else t
+            failure = error
+            throw error
         } finally {
             synchronized(lock) {
                 closed = true
                 received?.first?.recycle()
                 received = null
             }
-            if (bound) context.unbindService(connection)
+            if (bound) try { context.unbindService(connection) }
+            catch (t: Throwable) {
+                // Ownership has not reached the caller if unbinding fails.
+                transferred?.first?.recycle()
+                val original = failure
+                if (original != null) original.addSuppressed(t) else throw t
+            }
         }
     }
 }

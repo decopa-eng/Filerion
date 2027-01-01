@@ -26,6 +26,19 @@ class PdfPreviewPolicyTest {
         reject { PdfPreviewPolicy.checkPage(-1,1) }
         reject { PdfPreviewPolicy.checkPage(1,1) }
         reject { PdfPreviewPolicy.checkPage(0,10001) }
+        assertEquals(0,PdfPreviewPolicy.pageIndex("1",10000))
+        assertEquals(9999,PdfPreviewPolicy.pageIndex("10000",10000))
+        assertEquals(3,PdfPreviewPolicy.pageIndex("4",4))
+        for (bad in listOf("","0","-1","+1"," 1","1 ","1.0","١","10001","999999","1\n"))
+            assertNull(bad,PdfPreviewPolicy.pageIndex(bad,10000))
+        assertNull(PdfPreviewPolicy.pageIndex("5",4))
+        assertNull(PdfPreviewPolicy.pageIndex("1",0))
+        assertNull(PdfPreviewPolicy.pageIndex("1",10001))
+        PdfPreviewPolicy.checkRenderDeadline(100,100)
+        PdfPreviewPolicy.checkRenderDeadline(100,20099)
+        reject { PdfPreviewPolicy.checkRenderDeadline(100,20100) }
+        reject { PdfPreviewPolicy.checkRenderDeadline(100,20101) }
+        reject { PdfPreviewPolicy.checkRenderDeadline(100,99) }
     }
 
     @Test fun privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure() {

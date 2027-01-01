@@ -619,6 +619,10 @@
     <string name="pdf_page">Sayfa %1$d / %2$d</string>
     <string name="pdf_previous">Önceki</string>
     <string name="pdf_next">Sonraki</string>
+    <string name="pdf_jump">Sayfaya git</string>
+    <string name="pdf_jump_hint">Sayfa numarası (1–%1$d)</string>
+    <string name="pdf_jump_invalid">Gösterilen aralıkta geçerli bir sayfa numarası girin.</string>
+    <string name="pdf_jump_current">Bu sayfa zaten görüntüleniyor.</string>
     <string name="pdf_preview_notice">Salt okunur sayfa görünümü (en fazla 16 MiB PDF). Her sayfada aynı doğrulanmış dosya özeti kullanılır. Korumalı PDF, form, bağlantı ve düzenleme desteklenmez.</string>
     <string name="docx_text_title">DOCX metnini oku</string>
     <string name="docx_text_unavailable">DOCX metni kullanılamıyor, değişmiş, desteklenmiyor veya çok büyük. Yenileyip tekrar deneyin.</string>

@@ -4989,12 +4989,37 @@ class MainActivity : Activity() {
             adjustViewBounds = true
             isSaveEnabled = false
         }
+        val pageInput = EditText(this).apply {
+            hint = getString(R.string.pdf_jump_hint,observation.pageCount)
+            contentDescription = hint
+            isSingleLine = true
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+            imeOptions = android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            // Use the existing non-truncating overflow marker and validate
+            // the entire supplied value, rather than silently clipping a paste.
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                EntryView.overflowReplacement(dest.length-(dend-dstart),end-start)
+            })
+        }
+        val pageStatus = TextView(this).apply {
+            isSaveEnabled = false
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        }
+        val jump = Button(this).apply { setText(R.string.pdf_jump) }
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12),dp(8),dp(12),dp(8))
             addView(TextView(this@MainActivity).apply {
                 text = pageLabel + "\n" + getString(R.string.pdf_preview_notice)
+                isSaveEnabled = false
             })
+            if (observation.pageCount > 1) {
+                addView(pageInput)
+                addView(jump)
+                addView(pageStatus)
+            }
             addView(image,LinearLayout.LayoutParams(-1,-2))
         }
         val dialog = AlertDialog.Builder(this).setTitle(R.string.preview_pdf)
@@ -5005,6 +5030,7 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener {
             image.setImageDrawable(null)
+            pageInput.text?.clear()
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
@@ -5013,6 +5039,21 @@ class MainActivity : Activity() {
             consumeScopedDialog(dialog,tab,snapshot) {
                 preview(entry,snapshot,mode=PreviewMode.PDF,pdfPage=index,pdfApproved=observation.evidence)
             }
+        }
+        pageInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?,start: Int,count: Int,after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?,start: Int,before: Int,count: Int) {
+                pageStatus.text = ""
+            }
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        jump.setOnClickListener {
+            if (propertiesDialog !== dialog || !dialog.isShowing || !allowScopedSnapshot(tab,snapshot))
+                return@setOnClickListener
+            val index = PdfPreviewPolicy.pageIndex(pageInput.text.toString(),observation.pageCount)
+            if (index == null) pageStatus.setText(R.string.pdf_jump_invalid)
+            else if (index == observation.page) pageStatus.setText(R.string.pdf_jump_current)
+            else navigate(index)
         }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
             isEnabled = observation.page > 0

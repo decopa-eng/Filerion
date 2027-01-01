@@ -619,6 +619,10 @@
     <string name="pdf_page">Page %1$d of %2$d</string>
     <string name="pdf_previous">Previous</string>
     <string name="pdf_next">Next</string>
+    <string name="pdf_jump">Go to page</string>
+    <string name="pdf_jump_hint">Page number (1–%1$d)</string>
+    <string name="pdf_jump_invalid">Enter a valid page number in the shown range.</string>
+    <string name="pdf_jump_current">This page is already displayed.</string>
     <string name="pdf_preview_notice">Read-only page view (up to 16 MiB PDF). Each page uses the same verified file digest. Protected PDFs, forms, links and editing are not supported.</string>
     <string name="docx_text_title">Read DOCX text</string>
     <string name="docx_text_unavailable">DOCX text unavailable, changed, unsupported or too large. Refresh and try again.</string>
