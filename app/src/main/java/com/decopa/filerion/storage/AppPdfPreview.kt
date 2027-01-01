@@ -116,7 +116,7 @@ internal object AppPdfPreview {
         var bound = false
         try {
             bound = context.bindService(Intent(context,PdfRenderService::class.java),
-                Context.BIND_AUTO_CREATE,connection)
+                connection,Context.BIND_AUTO_CREATE)
             if (!bound) throw IOException("PDF render service unavailable")
             while (!done.await(100,TimeUnit.MILLISECONDS)) {
                 cancellation.throwIfCanceled()
