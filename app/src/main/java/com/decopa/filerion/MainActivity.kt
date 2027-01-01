@@ -87,6 +87,8 @@ import com.decopa.filerion.core.EntryProperties
 import com.decopa.filerion.core.EntryKind
 import com.decopa.filerion.core.FolderSummary
 import com.decopa.filerion.core.ExternalViewPolicy
+import com.decopa.filerion.core.LocalSharePolicy
+import com.decopa.filerion.storage.SafLocalShare
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.ExportPickerSession
 import com.decopa.filerion.core.ExportRequestCodes
@@ -660,6 +662,10 @@ class MainActivity : Activity() {
             addView(TextView(this@MainActivity).apply {
                 text = description
                 isSaveEnabled = false
+            })
+            if (LocalSharePolicy.mime(listOf(entry),snapshot) != null) addView(Button(this@MainActivity).apply {
+                setText(R.string.share_local)
+                setOnClickListener { runAction { confirmLocalShare(tab,snapshot,listOf(entry)) } }
             })
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
@@ -1636,6 +1642,85 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun confirmLocalShare(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                  chosen: List<DirectoryEntry>,visible: List<DirectoryEntry>? = null) {
+        if (!allowScopedSnapshot(tab,snapshot) || LocalSharePolicy.mime(chosen,snapshot) == null) return
+        val names = chosen.mapIndexed { index,row ->
+            "${index+1}. " + DisplayLabel.safe(row.displayName).take(240)
+        }.joinToString("\n")
+        propertiesDialog?.dismiss()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.share_local)
+            .setMessage(getString(R.string.share_local_confirm,chosen.size,names))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.share_local_continue,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            if (visible != null && selection.selectedVisible(visible,snapshot) != chosen) {
+                dialog.dismiss()
+                return@setOnClickListener
+            }
+            consumeScopedDialog(dialog,tab,snapshot) { prepareLocalShare(tab,snapshot,chosen) }
+        }
+    }
+
+    private fun prepareLocalShare(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                  chosen: List<DirectoryEntry>) {
+        if (!allowScopedSnapshot(tab,snapshot) || LocalSharePolicy.mime(chosen,snapshot) == null) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        externalLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    SafLocalShare(applicationContext).prepare(selected,selectedTrail.currentId,chosen,snapshot,cancellation)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != selected ||
+                        trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    loading = false
+                    externalLoading = false
+                    signal = null
+                    task = null
+                    if (denied || chosen.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) }) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (prepared == null) {
+                        message = R.string.share_local_failed
+                        render()
+                    } else {
+                        render()
+                        try {
+                            startActivity(Intent.createChooser(prepared,getString(R.string.share_local)))
+                        } catch (_: ActivityNotFoundException) {
+                            message = R.string.share_local_failed
+                            render()
+                        } catch (_: SecurityException) {
+                            clearDeniedListing()
+                            message = R.string.access_denied
+                            render()
+                        }
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.share_local_failed
+            render()
+        }
     }
 
     private fun confirmZipCreation(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
@@ -5075,6 +5160,7 @@ class MainActivity : Activity() {
             var renameButton: Button? = null
             var cleanupButton: Button? = null
             var zipCreateButton: Button? = null
+            var shareButton: Button? = null
             var clearFiltersButton: Button? = null
             fun validListing() = renderIdentity === identity && active && !loading &&
                 !pickerOpen && !exportSession.busy && result === listing
@@ -5103,6 +5189,10 @@ class MainActivity : Activity() {
                 zipCreateButton?.isEnabled = validSelection() &&
                     selection.selectedVisible(entryAdapter.visible(),listing)?.let {
                         ZipCreation.admitted(it,listing)
+                    } == true
+                shareButton?.isEnabled = validSelection() &&
+                    selection.selectedVisible(entryAdapter.visible(),listing)?.let {
+                        LocalSharePolicy.mime(it,listing) != null
                     } == true
                 extensionButton?.isEnabled = validSelection() && selection.canSelectMatching(
                     SelectionMatch.EXTENSION,entryAdapter.visible(),listing)
@@ -5295,6 +5385,14 @@ class MainActivity : Activity() {
                 }.also { selectionActions.addView(it) }
                 renameButton = button(R.string.rename_preview,false) {
                     if (validSelection()) showRenamePreview(listing,entryAdapter.visible())
+                }.also { selectionActions.addView(it) }
+                shareButton = button(R.string.share_local,false) {
+                    if (validSelection()) {
+                        val tab = tabs.active
+                        val visible = entryAdapter.visible()
+                        val chosen = selection.selectedVisible(visible,listing)?.toList()
+                        if (tab != null && chosen != null) confirmLocalShare(tab,listing,chosen,visible)
+                    }
                 }.also { selectionActions.addView(it) }
                 zipCreateButton = button(R.string.zip_create_title,false) {
                     if (validSelection()) confirmZipCreation(listing,entryAdapter.visible())
