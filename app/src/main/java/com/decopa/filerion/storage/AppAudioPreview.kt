@@ -2,6 +2,8 @@ package com.decopa.filerion.storage
 
 import android.content.Context
 import android.net.Uri
+import android.media.MediaExtractor
+import android.media.MediaFormat
 import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import com.decopa.filerion.core.AudioPreviewPolicy
@@ -17,17 +19,58 @@ internal object AppAudioPreview {
             .also { instance = it }
 
     fun read(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
-             listing: DirectoryResult.Entries, cancellation: CancellationSignal): ParcelFileDescriptor {
-        if (!AudioPreviewPolicy.eligible(entry,listing)) throw IOException("Audio not eligible")
+             listing: DirectoryResult.Entries, cancellation: CancellationSignal,
+             video: Boolean = false): ParcelFileDescriptor {
+        if (!(if (video) AudioPreviewPolicy.videoEligible(entry,listing) else AudioPreviewPolicy.eligible(entry,listing)))
+            throw IOException("Media not eligible")
         var owned: ParcelFileDescriptor? = null
         try {
             val result = SafScopedReader(context).read(tree,parentId,entry,listing,cancellation) { open,stopped,size ->
-                workspace(context).open(open,size,stopped) { path ->
+                workspace(context).open(open,size,stopped,
+                    if (video) AudioPreviewPolicy.MAX_VIDEO_BYTES else AudioPreviewPolicy.MAX_BYTES) { path ->
                     ParcelFileDescriptor.open(path.toFile(),ParcelFileDescriptor.MODE_READ_ONLY)
                 }.also { owned = it }
             }
+            if (video) {
+                inspectVideo(result,cancellation)
+                // Decoder preflight uses a descriptor that belongs only to the verified stage.
+                // Recheck the provider scope/metadata after the native call as well.
+                SafScopedReader(context).withVerifiedTarget(tree,parentId,entry,listing,cancellation) { _,_ -> Unit }
+            }
+            cancellation.throwIfCanceled()
             owned = null
             return result
         } finally { owned?.let { runCatching { it.close() } } }
+    }
+
+    /** Metadata preflight before a player/surface is created. Platform extractor
+     * resource use and native parsing still require device qualification. */
+    private fun inspectVideo(fd: ParcelFileDescriptor,cancellation: CancellationSignal) {
+        val extractor = MediaExtractor()
+        try {
+            cancellation.throwIfCanceled()
+            extractor.setDataSource(fd.fileDescriptor)
+            val count = extractor.trackCount
+            if (count !in 1..16) throw IOException("Unsupported media track count")
+            var audio = 0
+            var video = 0
+            for (index in 0 until count) {
+                cancellation.throwIfCanceled()
+                val format = extractor.getTrackFormat(index)
+                val mime = format.getString(MediaFormat.KEY_MIME) ?: throw IOException("Missing track MIME")
+                if (mime.startsWith("audio/")) audio++
+                if (mime.startsWith("video/")) {
+                    video++
+                    if (!format.containsKey(MediaFormat.KEY_WIDTH) || !format.containsKey(MediaFormat.KEY_HEIGHT) ||
+                        !AudioPreviewPolicy.validVideoSize(format.getInteger(MediaFormat.KEY_WIDTH),
+                            format.getInteger(MediaFormat.KEY_HEIGHT))) throw IOException("Video dimensions exceed bound")
+                    if (!format.containsKey(MediaFormat.KEY_DURATION) ||
+                        format.getLong(MediaFormat.KEY_DURATION) !in 1L..AudioPreviewPolicy.MAX_DURATION_MS.toLong()*1000L)
+                        throw IOException("Video duration outside bound")
+                }
+            }
+            if (video != 1 || audio > 1) throw IOException("Unsupported media tracks")
+            cancellation.throwIfCanceled()
+        } finally { extractor.release() }
     }
 }

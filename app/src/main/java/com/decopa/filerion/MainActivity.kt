@@ -615,6 +615,7 @@ class MainActivity : Activity() {
             DocxTextPreview.eligible(entry,snapshot) -> PreviewMode.DOCX_TEXT
             EpubTextPreview.eligible(entry,snapshot) -> PreviewMode.EPUB_TEXT
             AudioPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.AUDIO
+            AudioPreviewPolicy.videoEligible(entry,snapshot) -> PreviewMode.VIDEO
             ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
             else -> null
         }
@@ -625,6 +626,7 @@ class MainActivity : Activity() {
             PreviewMode.DOCX_TEXT -> builder.setNeutralButton(R.string.docx_text_title,null)
             PreviewMode.EPUB_TEXT -> builder.setNeutralButton(R.string.epub_text_title,null)
             PreviewMode.AUDIO -> builder.setNeutralButton(R.string.audio_preview_title,null)
+            PreviewMode.VIDEO -> builder.setNeutralButton(R.string.video_preview_title,null)
             PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
             else -> Unit
         }
@@ -2129,7 +2131,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, VIDEO, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2216,6 +2218,7 @@ class MainActivity : Activity() {
             PreviewMode.DOCX_TEXT -> DocxTextPreview.eligible(entry,snapshot)
             PreviewMode.EPUB_TEXT -> EpubTextPreview.eligible(entry,snapshot)
             PreviewMode.AUDIO -> AudioPreviewPolicy.eligible(entry,snapshot)
+            PreviewMode.VIDEO -> AudioPreviewPolicy.videoEligible(entry,snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
@@ -2258,6 +2261,7 @@ class MainActivity : Activity() {
             PreviewMode.DOCX_TEXT -> R.string.docx_text_unavailable
             PreviewMode.EPUB_TEXT -> R.string.epub_text_unavailable
             PreviewMode.AUDIO -> R.string.audio_preview_unavailable
+            PreviewMode.VIDEO -> R.string.video_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
             PreviewMode.DRAFT -> R.string.draft_unavailable
@@ -2344,8 +2348,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
-                        PreviewMode.AUDIO -> PreviewContent.Audio(AppAudioPreview.read(applicationContext,
-                            selected,selectedTrail.currentId,entry,snapshot,cancellation))
+                        PreviewMode.AUDIO, PreviewMode.VIDEO -> PreviewContent.Audio(AppAudioPreview.read(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation,video=mode == PreviewMode.VIDEO))
                         PreviewMode.EPUB_TEXT -> PreviewContent.EpubText(AppZipPreview.readEpubText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation,epubChapter,epubApproved))
                         PreviewMode.DOCX_TEXT -> PreviewContent.DocxText(AppZipPreview.readDocxText(applicationContext,
@@ -2452,7 +2456,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.DocxText -> showDocxText(preview.value)
                         is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
-                        is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab)
+                        is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab,mode == PreviewMode.VIDEO)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -2483,17 +2487,17 @@ class MainActivity : Activity() {
     }
 
     private fun showAudioPreview(source: android.os.ParcelFileDescriptor, entry: DirectoryEntry,
-                                 snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
+                                 snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>, video: Boolean) {
         if (!allowScopedSnapshot(tab,snapshot)) { runCatching { source.close() }; return }
         propertiesDialog?.dismiss()
         val player = try {
-            ForegroundAudioDialog(this,DisplayLabel.safe(entry.displayName).take(240),
+            ForegroundAudioDialog(this,DisplayLabel.safe(entry.displayName).take(240),video=video,
                 valid = { active && tabs.active === tab && result === snapshot &&
                     tree == tab.root && previewGrantsPresent(tab.root,tab.trail.currentId,entry) },
                 closed = { dialog -> if (propertiesDialog === dialog) propertiesDialog = null })
         } catch (_: RuntimeException) {
             runCatching { source.close() }
-            message = R.string.audio_preview_unavailable
+            message = if (video) R.string.video_preview_unavailable else R.string.audio_preview_unavailable
             render()
             return
         }

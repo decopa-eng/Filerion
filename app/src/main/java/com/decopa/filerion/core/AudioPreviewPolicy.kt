@@ -10,6 +10,9 @@ import java.nio.file.StandardOpenOption
 
 internal object AudioPreviewPolicy {
     const val MAX_BYTES = 64L * 1024 * 1024
+    const val MAX_VIDEO_BYTES = 128L * 1024 * 1024
+    const val MAX_VIDEO_EDGE = 1920
+    const val MAX_VIDEO_PIXELS = 1920L * 1080
     const val MAX_DURATION_MS = 2 * 60 * 60 * 1000
     const val SEEK_STEP_MS = 10000
     private val types = setOf("audio/mpeg","audio/mp4","audio/aac","audio/flac","audio/x-flac",
@@ -17,6 +20,16 @@ internal object AudioPreviewPolicy {
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
         entry.mimeType in types && FileChecksum.eligible(entry,listing) &&
             (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_BYTES)
+    private val videoTypes = setOf("video/mp4","video/webm","video/3gpp","video/x-matroska")
+    fun videoEligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
+        entry.mimeType in videoTypes && FileChecksum.eligible(entry,listing) &&
+            (entry.sizeBytes == null || entry.sizeBytes in 1L..MAX_VIDEO_BYTES)
+    fun validVideoSize(width: Int,height: Int): Boolean =
+        width in 1..MAX_VIDEO_EDGE && height in 1..MAX_VIDEO_EDGE &&
+            width.toLong()*height <= MAX_VIDEO_PIXELS
+    fun validVideoTracks(duration: Int,total: Int,audio: Int,video: Int,width: Int,height: Int): Boolean =
+        duration in 1..MAX_DURATION_MS && total in 1..16 && audio in 0..1 && video == 1 &&
+            validVideoSize(width,height)
     fun validTracks(duration: Int, total: Int, audio: Int, video: Int): Boolean =
         duration in 1..MAX_DURATION_MS && total in 1..16 && audio == 1 && video == 0
     fun seek(position: Int, duration: Int, forward: Boolean): Int {
@@ -43,11 +56,12 @@ internal class AudioPreviewWorkspace(private val directory: Path) {
     }
     @Synchronized
     fun <T : Closeable> open(source: () -> InputStream, expected: Long?, cancelled: () -> Boolean,
-                              handle: (Path) -> T): T {
+                              maxBytes: Long = AudioPreviewPolicy.MAX_BYTES, handle: (Path) -> T): T {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
-        if (busy || (expected != null && expected !in 1L..AudioPreviewPolicy.MAX_BYTES))
+        if (busy || maxBytes !in 1L..AudioPreviewPolicy.MAX_VIDEO_BYTES ||
+            (expected != null && expected !in 1L..maxBytes))
             throw IOException("Audio workspace unavailable")
         busy = true
         var owned: T? = null
@@ -64,7 +78,7 @@ internal class AudioPreviewWorkspace(private val directory: Path) {
                     Files.newOutputStream(slot,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,
                         LinkOption.NOFOLLOW_LINKS).also { created = true }
                 },{ Files.newInputStream(slot,LinkOption.NOFOLLOW_LINKS) },
-                    AudioPreviewPolicy.MAX_BYTES,expected,cancelled)
+                    maxBytes,expected,cancelled)
                 if (evidence.bytes == 0L) throw IOException("Empty audio source")
                 check()
                 owned = handle(slot)

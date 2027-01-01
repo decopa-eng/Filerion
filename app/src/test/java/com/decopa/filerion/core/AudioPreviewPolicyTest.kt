@@ -28,6 +28,24 @@ class AudioPreviewPolicyTest {
         assertEquals(0,AudioPreviewPolicy.seek(5,12000,false))
         assertEquals(12000,AudioPreviewPolicy.seek(10000,12000,true))
     }
+    @Test fun videoRequiresExactRowAndBoundedSingleVideoTrack() {
+        val row = DirectoryEntry("id","clip.mp4","video/mp4",AudioPreviewPolicy.MAX_VIDEO_BYTES,null)
+        val listing = DirectoryResult.Entries(listOf(row),true)
+        assertTrue(AudioPreviewPolicy.videoEligible(row,listing))
+        assertFalse(AudioPreviewPolicy.videoEligible(row.copy(),listing))
+        val big = row.copy(sizeBytes=AudioPreviewPolicy.MAX_VIDEO_BYTES+1)
+        assertFalse(AudioPreviewPolicy.videoEligible(big,DirectoryResult.Entries(listOf(big),true)))
+        assertTrue(AudioPreviewPolicy.validVideoTracks(1000,2,1,1,1920,1080))
+        assertTrue(AudioPreviewPolicy.validVideoTracks(1000,1,0,1,1080,1920))
+        assertFalse(AudioPreviewPolicy.validVideoTracks(1000,2,0,2,1920,1080))
+        assertFalse(AudioPreviewPolicy.validVideoTracks(1000,1,0,1,1920,1920))
+        assertFalse(AudioPreviewPolicy.validVideoSize(0,1080))
+        assertFalse(AudioPreviewPolicy.validVideoSize(3840,2160))
+        val workspace = AudioPreviewWorkspace(temp.newFolder().toPath())
+        reject { workspace.open({ error("Must not open") },AudioPreviewPolicy.MAX_BYTES+1,{ false }) {
+            Files.newInputStream(it)
+        } }
+    }
     @Test fun onlyVerifiedHandleEscapesAndFailuresCleanSlot() {
         val root = temp.newFolder().toPath()
         val workspace = AudioPreviewWorkspace(root)

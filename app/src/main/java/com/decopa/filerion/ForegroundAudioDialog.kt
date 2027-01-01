@@ -15,26 +15,31 @@ import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+import android.widget.FrameLayout
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.decopa.filerion.core.AudioPreviewPolicy
 import java.util.Locale
 
-/** One foreground-only local audio session. No URI, network or background service. */
+/** One foreground-only local media session. No URI, network or background service. */
 internal class ForegroundAudioDialog(
-    private val activity: Activity, name: String, private val valid: () -> Boolean,
+    private val activity: Activity, name: String, private val video: Boolean, private val valid: () -> Boolean,
     private val closed: (AlertDialog) -> Unit
 ) {
     private val handler = Handler(Looper.getMainLooper())
     private val audio = requireNotNull(activity.getSystemService(AudioManager::class.java))
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
+        .setContentType(if (video) AudioAttributes.CONTENT_TYPE_MOVIE else AudioAttributes.CONTENT_TYPE_MUSIC).build()
     private val status = TextView(activity).apply { isSaveEnabled = false }
     private val position = TextView(activity).apply { isSaveEnabled = false }
     private val play = Button(activity).apply { setText(R.string.audio_play); isEnabled = false }
     private val back = Button(activity).apply { setText(R.string.audio_back); isEnabled = false }
     private val forward = Button(activity).apply { setText(R.string.audio_forward); isEnabled = false }
+    private val surface = if (video) SurfaceView(activity) else null
+    private var surfaceReady = false
     val dialog: AlertDialog
     private var player: MediaPlayer? = null
     private var prepared = false
@@ -58,7 +63,7 @@ internal class ForegroundAudioDialog(
         override fun run() {
             val p = player ?: return
             if (!valid() || !dialog.isShowing) { dialog.dismiss(); release(); return }
-            if ((!prepared || seeking) && SystemClock.elapsedRealtime() >= deadline) { fail(); return }
+            if ((!prepared || seeking || (video && !surfaceReady)) && SystemClock.elapsedRealtime() >= deadline) { fail(); return }
             if (prepared) {
                 try {
                     position.text = activity.getString(R.string.audio_position,clock(p.currentPosition),clock(duration))
@@ -76,16 +81,33 @@ internal class ForegroundAudioDialog(
                 text = name
                 isSaveEnabled = false
             })
-            addView(TextView(activity).apply { setText(R.string.audio_preview_notice) })
+            addView(TextView(activity).apply { setText(if (video) R.string.video_preview_notice else R.string.audio_preview_notice) })
+            surface?.let { view ->
+                val height = (200*resources.displayMetrics.density).toInt()
+                addView(FrameLayout(activity).apply {
+                    addView(view,FrameLayout.LayoutParams(-1,-1,android.view.Gravity.CENTER))
+                },LinearLayout.LayoutParams(-1,height))
+            }
             addView(status)
             addView(position)
             addView(play)
             addView(back)
             addView(forward)
         }
-        dialog = AlertDialog.Builder(activity).setTitle(R.string.audio_preview_title)
+        dialog = AlertDialog.Builder(activity).setTitle(if (video) R.string.video_preview_title else R.string.audio_preview_title)
             .setView(content).setPositiveButton(android.R.string.ok,null).create()
         dialog.setOnDismissListener { release(); closed(dialog) }
+        surface?.holder?.addCallback(object : SurfaceHolder.Callback {
+            override fun surfaceCreated(holder: SurfaceHolder) {
+                surfaceReady = true
+                try { player?.setDisplay(holder); controls() } catch (_: RuntimeException) { fail() }
+            }
+            override fun surfaceChanged(holder: SurfaceHolder,format: Int,width: Int,height: Int) = Unit
+            override fun surfaceDestroyed(holder: SurfaceHolder) {
+                surfaceReady = false
+                if (player != null) { release(); dialog.dismiss() }
+            }
+        })
         play.setOnClickListener { if (playing) pause() else start() }
         back.setOnClickListener { seek(false) }
         forward.setOnClickListener { seek(true) }
@@ -97,20 +119,31 @@ internal class ForegroundAudioDialog(
             source.use { fd ->
                 dialog.show()
                 if (!valid()) { dialog.dismiss(); return }
-                status.setText(R.string.audio_preparing)
+                status.setText(if (video) R.string.video_preparing else R.string.audio_preparing)
                 val p = MediaPlayer().also { player = it }
                 p.setAudioAttributes(attributes)
+                if (surfaceReady) p.setDisplay(surface?.holder)
+                if (video) p.setOnVideoSizeChangedListener { current,width,height ->
+                    if (player === current) {
+                        if (!AudioPreviewPolicy.validVideoSize(width,height)) fail()
+                        else fitVideo(width,height)
+                    }
+                }
                 p.setOnPreparedListener { ready ->
                     if (player !== ready) return@setOnPreparedListener
                     if (!valid()) { dialog.dismiss(); return@setOnPreparedListener }
                     try {
                         val tracks = ready.trackInfo
                         duration = ready.duration
-                        if (!AudioPreviewPolicy.validTracks(duration,tracks.size,
-                            tracks.count { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_AUDIO },
-                            tracks.count { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_VIDEO })) {
+                        val audioTracks = tracks.count { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_AUDIO }
+                        val videoTracks = tracks.count { it.trackType == MediaPlayer.TrackInfo.MEDIA_TRACK_TYPE_VIDEO }
+                        val supported = if (video) AudioPreviewPolicy.validVideoTracks(duration,tracks.size,
+                            audioTracks,videoTracks,ready.videoWidth,ready.videoHeight)
+                            else AudioPreviewPolicy.validTracks(duration,tracks.size,audioTracks,videoTracks)
+                        if (!supported) {
                             fail(); return@setOnPreparedListener
                         }
+                        if (video) fitVideo(ready.videoWidth,ready.videoHeight)
                         prepared = true
                         status.setText(R.string.audio_ready)
                         controls()
@@ -135,8 +168,19 @@ internal class ForegroundAudioDialog(
             }
         } catch (_: Exception) { fail() }
     }
+    private fun fitVideo(width: Int,height: Int) {
+        val view = surface ?: return
+        val frame = view.parent as? FrameLayout ?: return
+        frame.post {
+            if (player == null || !AudioPreviewPolicy.validVideoSize(width,height) || frame.width <= 0 || frame.height <= 0)
+                return@post
+            val scale = minOf(frame.width.toDouble()/width,frame.height.toDouble()/height)
+            view.layoutParams = FrameLayout.LayoutParams(maxOf(1,(width*scale).toInt()),
+                maxOf(1,(height*scale).toInt()),android.view.Gravity.CENTER)
+        }
+    }
     private fun controls() {
-        play.isEnabled = prepared && !seeking
+        play.isEnabled = prepared && !seeking && (!video || surfaceReady)
         play.setText(if (playing) R.string.audio_pause else R.string.audio_play)
         back.isEnabled = prepared && !seeking
         forward.isEnabled = prepared && !seeking
@@ -144,7 +188,7 @@ internal class ForegroundAudioDialog(
     private fun start() {
         val p = player ?: return
         if (!valid()) { dialog.dismiss(); return }
-        if (!prepared || seeking || playing) return
+        if (!prepared || seeking || playing || (video && !surfaceReady)) return
         try {
             focused = audio.requestAudioFocus(focus) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
             if (!focused) { status.setText(R.string.audio_focus_unavailable); return }
@@ -182,7 +226,7 @@ internal class ForegroundAudioDialog(
     }
     private fun fail() {
         release()
-        status.setText(R.string.audio_preview_unavailable)
+        status.setText(if (video) R.string.video_preview_unavailable else R.string.audio_preview_unavailable)
         if (!dialog.isShowing) closed(dialog)
     }
     private fun release() {
