@@ -130,6 +130,8 @@ import com.decopa.filerion.core.ApkLayoutPreview
 import com.decopa.filerion.core.OfficePackagePreview
 import com.decopa.filerion.core.DocxTextPreview
 import com.decopa.filerion.core.EpubTextPreview
+import com.decopa.filerion.core.AudioPreviewPolicy
+import com.decopa.filerion.storage.AppAudioPreview
 import com.decopa.filerion.core.GitHeadPreview
 import com.decopa.filerion.core.GitLooseObject
 import com.decopa.filerion.core.GitPackedRefsPreview
@@ -612,6 +614,7 @@ class MainActivity : Activity() {
             PdfPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.PDF
             DocxTextPreview.eligible(entry,snapshot) -> PreviewMode.DOCX_TEXT
             EpubTextPreview.eligible(entry,snapshot) -> PreviewMode.EPUB_TEXT
+            AudioPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.AUDIO
             ZipPreviewPolicy.eligible(entry,snapshot) -> PreviewMode.ZIP
             else -> null
         }
@@ -621,6 +624,7 @@ class MainActivity : Activity() {
             PreviewMode.PDF -> builder.setNeutralButton(R.string.preview_pdf,null)
             PreviewMode.DOCX_TEXT -> builder.setNeutralButton(R.string.docx_text_title,null)
             PreviewMode.EPUB_TEXT -> builder.setNeutralButton(R.string.epub_text_title,null)
+            PreviewMode.AUDIO -> builder.setNeutralButton(R.string.audio_preview_title,null)
             PreviewMode.ZIP -> builder.setNeutralButton(R.string.preview_zip,null)
             else -> Unit
         }
@@ -2125,7 +2129,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
+    private enum class PreviewMode { TEXT, LITERAL_SOURCE, JSON, CSV, CSV_SEMICOLON, SUBTITLE, SUBTITLE_WINDOWS1254, IMAGE, PDF, DOCX_TEXT, EPUB_TEXT, AUDIO, EXTERNAL, ZIP, DRAFT, HEX, SQLITE, APK, OFFICE_PACKAGE, GIT_HEAD, CHECKSUM, SPLIT_MANIFEST, SPLIT_IMPORT, SPLIT_PART_CHECK, SPLIT_SET_CHECK, WORKSPACE_PRESET, CHECKSUM_MANIFEST_FILE, GIT_OBJECT, GIT_PACKED_REFS, GIT_LOOSE_REF, WAVE_HEADER, FLAC_HEADER }
 
     private data class ManifestFileCheck(val source: DirectoryEntry, val evidence: StagedCopyEvidence)
 
@@ -2161,6 +2165,7 @@ class MainActivity : Activity() {
         data class Pdf(val value: PdfObservation) : PreviewContent
         data class DocxText(val value: TextPreview) : PreviewContent
         data class EpubText(val value: ArchivePreviewObservation<EpubTextPreview.Chapter>) : PreviewContent
+        data class Audio(val value: android.os.ParcelFileDescriptor) : PreviewContent
         data class External(val intent: Intent) : PreviewContent
         data class Zip(val value: ArchivePreviewObservation<List<ZipMember>>) : PreviewContent
         data class Draft(val value: TextDraft) : PreviewContent
@@ -2210,6 +2215,7 @@ class MainActivity : Activity() {
             PreviewMode.PDF -> PdfPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.DOCX_TEXT -> DocxTextPreview.eligible(entry,snapshot)
             PreviewMode.EPUB_TEXT -> EpubTextPreview.eligible(entry,snapshot)
+            PreviewMode.AUDIO -> AudioPreviewPolicy.eligible(entry,snapshot)
             PreviewMode.EXTERNAL -> ExternalViewPolicy.eligible(entry, snapshot)
             PreviewMode.ZIP -> ZipPreviewPolicy.eligible(entry, snapshot)
             PreviewMode.DRAFT -> TextDraftPolicy.eligible(entry, snapshot)
@@ -2251,6 +2257,7 @@ class MainActivity : Activity() {
             PreviewMode.PDF -> R.string.pdf_preview_unavailable
             PreviewMode.DOCX_TEXT -> R.string.docx_text_unavailable
             PreviewMode.EPUB_TEXT -> R.string.epub_text_unavailable
+            PreviewMode.AUDIO -> R.string.audio_preview_unavailable
             PreviewMode.EXTERNAL -> R.string.external_unavailable
             PreviewMode.ZIP -> R.string.zip_preview_unavailable
             PreviewMode.DRAFT -> R.string.draft_unavailable
@@ -2337,6 +2344,8 @@ class MainActivity : Activity() {
                             .read(selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.IMAGE -> PreviewContent.Image(SafImageReader(applicationContext)
                             .readObservation(selected, selectedTrail.currentId, entry, snapshot, cancellation))
+                        PreviewMode.AUDIO -> PreviewContent.Audio(AppAudioPreview.read(applicationContext,
+                            selected,selectedTrail.currentId,entry,snapshot,cancellation))
                         PreviewMode.EPUB_TEXT -> PreviewContent.EpubText(AppZipPreview.readEpubText(applicationContext,
                             selected,selectedTrail.currentId,entry,snapshot,cancellation,epubChapter,epubApproved))
                         PreviewMode.DOCX_TEXT -> PreviewContent.DocxText(AppZipPreview.readDocxText(applicationContext,
@@ -2372,6 +2381,7 @@ class MainActivity : Activity() {
                         trail !== selectedTrail || result !== snapshot) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
                         if (preview is PreviewContent.Pdf) preview.value.bitmap.recycle()
+                        if (preview is PreviewContent.Audio) runCatching { preview.value.close() }
                         return@runOnUiThread
                     }
                     loading = false
@@ -2393,6 +2403,7 @@ class MainActivity : Activity() {
                         deliveryEntries.any { !previewGrantsPresent(selected,selectedTrail.currentId,it) }) {
                         if (preview is PreviewContent.Image) preview.value.bitmap.recycle()
                         if (preview is PreviewContent.Pdf) preview.value.bitmap.recycle()
+                        if (preview is PreviewContent.Audio) runCatching { preview.value.close() }
                         propertiesDialog?.dismiss()
                         propertiesDialog = null
                         clearDeniedListing()
@@ -2441,6 +2452,7 @@ class MainActivity : Activity() {
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.DocxText -> showDocxText(preview.value)
                         is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
+                        is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab)
                         is PreviewContent.External -> launchExternal(preview.intent)
                         is PreviewContent.Zip -> showZipPreview(preview.value,entry,snapshot,tabId)
                         is PreviewContent.Draft -> showDraft(preview.value, entry, snapshot, tabId)
@@ -2468,6 +2480,25 @@ class MainActivity : Activity() {
             clearDeniedListing()
             render()
         }
+    }
+
+    private fun showAudioPreview(source: android.os.ParcelFileDescriptor, entry: DirectoryEntry,
+                                 snapshot: DirectoryResult.Entries, tab: ExplorerTab<Uri>) {
+        if (!allowScopedSnapshot(tab,snapshot)) { runCatching { source.close() }; return }
+        propertiesDialog?.dismiss()
+        val player = try {
+            ForegroundAudioDialog(this,DisplayLabel.safe(entry.displayName).take(240),
+                valid = { active && tabs.active === tab && result === snapshot &&
+                    tree == tab.root && previewGrantsPresent(tab.root,tab.trail.currentId,entry) },
+                closed = { dialog -> if (propertiesDialog === dialog) propertiesDialog = null })
+        } catch (_: RuntimeException) {
+            runCatching { source.close() }
+            message = R.string.audio_preview_unavailable
+            render()
+            return
+        }
+        propertiesDialog = player.dialog
+        player.show(source)
     }
 
     private fun showEpubText(observed: ArchivePreviewObservation<EpubTextPreview.Chapter>,

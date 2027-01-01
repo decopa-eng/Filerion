@@ -628,4 +628,16 @@
     <string name="epub_text_unavailable">EPUB text unavailable, changed, unsupported or too large. Refresh and try again.</string>
     <string name="epub_chapter">Section %1$d of %2$d</string>
     <string name="epub_text_notice">Extracted text in book reading order. Images, formatting, scripts, links, encrypted books and some EPUB structures are unsupported. Up to 128 sections, 1 MiB XML per part and 32,768 displayed characters per section. The original is unchanged.</string>
+    <string name="audio_preview_title">Play audio</string>
+    <string name="audio_preview_notice">Local read-only audio, up to 64 MiB and two hours. Playback stops when this view closes or access is lost. Actual format support depends on the device.</string>
+    <string name="audio_preview_unavailable">Audio could not be opened or played, changed, unsupported or too large.</string>
+    <string name="audio_preparing">Preparing audio…</string>
+    <string name="audio_ready">Ready or paused</string>
+    <string name="audio_playing">Playing</string>
+    <string name="audio_play">Play</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_back">Back 10 seconds</string>
+    <string name="audio_forward">Forward 10 seconds</string>
+    <string name="audio_focus_unavailable">Audio focus unavailable. Try again.</string>
+    <string name="audio_position">%1$s / %2$s</string>
 </resources>
