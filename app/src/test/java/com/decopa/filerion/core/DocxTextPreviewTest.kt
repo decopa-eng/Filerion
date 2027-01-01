@@ -36,6 +36,11 @@ class DocxTextPreviewTest {
         val result = ZipPreviewWorkspace(root).readDocxText({ ByteArrayInputStream(payload) },payload.size.toLong(),{ false })
         assertEquals("Merhaba & dünya\tTürkçe\nİkinci",result.text)
         assertFalse(result.truncated)
+        val found = requireNotNull(PreviewFind.findSection(result,"dünya"))
+        assertEquals(1,found.count)
+        assertEquals("dünya",result.text.substring(found.highlights.single().start,found.highlights.single().end))
+        assertFalse(found.partial)
+        assertEquals(0,requireNotNull(PreviewFind.findSection(result,"DÜNYA")).count)
         assertNull(result.sourceSha256)
         assertFalse(Files.exists(root.resolve("preview.zip")))
         val entry = DirectoryEntry("id","example.docx",OfficePackagePreview.Kind.DOCX.mime,payload.size.toLong(),null)
@@ -58,6 +63,11 @@ class DocxTextPreviewTest {
         val result = DocxTextPreview.parse(xml("<w:p><w:r><w:t>$large</w:t></w:r></w:p>").toByteArray())
         assertEquals(DocxTextPreview.MAX_CHARS,result.text.length)
         assertTrue(result.truncated)
+        val found = requireNotNull(PreviewFind.findSection(result,"x"))
+        assertEquals(DocxTextPreview.MAX_CHARS,found.count)
+        assertEquals(PreviewFind.MAX_HIGHLIGHTS,found.highlights.size)
+        assertTrue(found.partial)
+        assertNull(PreviewFind.findSection(result,""))
         reject { DocxTextPreview.parse(xml("<w:t>$large</w:t><w:p>").toByteArray()) }
     }
 }

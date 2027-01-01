@@ -34,3 +34,7 @@ GitHub code-search queries for `Log.v`, `printStackTrace`, `System.out.println`,
 ## Next action
 
 Complete the repository-wide source and dependency inventory, including build plugins and transitive runtime dependencies; then determine whether TST-039 is applicable. No implementation or product status was changed in this audit.
+
+## 2027-01-02 — exact tracked application source inventory
+
+[Planning CI 53205358769](https://github.com/decopa-eng/Filerion/actions/runs/53205358769), job 164761688678, succeeded on `d478f36fbcd0f336e7b37c5670b94c9102be56d8`. The read-only lexical inventory verified 187 tracked app source/config blobs (1,553,758 bytes) against Git, inventory SHA-256 `88d0148470fb641bf9cafae7ac41be41a05ebece71ee70e88d5c5056b197bb54`, zero candidates under its declared rules. Detector sentinels passed; no runtime redaction test. Excludes tests, build outputs, third-party bytecode, OS and provider logging. The earlier sampled source scope is superseded for this exact lexical inventory only. Selected historical runtime JARs are Kotlin stdlib and JetBrains annotations; complete current runtime scope and dependency logging disposition still open. TST-039 remains unmatched/not_run. No duplicate source scan requested.

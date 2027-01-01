@@ -2824,7 +2824,7 @@ class MainActivity : Activity() {
                         is PreviewContent.GitPackedRefs -> showGitPackedRefs(preview.value)
                         is PreviewContent.Image -> showImagePreview(preview.value,entry.mimeType == "image/jpeg")
                         is PreviewContent.Pdf -> showPdfPreview(preview.value,entry,snapshot,tab)
-                        is PreviewContent.DocxText -> showDocxText(preview.value)
+                        is PreviewContent.DocxText -> showDocxText(preview.value,entry,snapshot,tab)
                         is PreviewContent.EpubText -> showEpubText(preview.value,entry,snapshot,tab)
                         is PreviewContent.OfficeText -> showOfficeText(preview.value,entry,snapshot,tab)
                         is PreviewContent.Audio -> showAudioPreview(preview.value,entry,snapshot,tab,mode == PreviewMode.VIDEO,
@@ -2981,8 +2981,12 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this).setTitle(title)
             .setView(ScrollView(this).apply { addView(content) })
             .setPositiveButton(android.R.string.ok,null)
-            .setNegativeButton(R.string.pdf_previous,null)
-            .setNeutralButton(R.string.pdf_next,null).create()
+            .apply {
+                if (count > 1) {
+                    setNegativeButton(R.string.pdf_previous,null)
+                    setNeutralButton(R.string.pdf_next,null)
+                }
+            }.create()
         propertiesDialog = dialog
         input.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?,start: Int,count: Int,after: Int) = Unit
@@ -3024,6 +3028,7 @@ class MainActivity : Activity() {
             if (propertiesDialog === dialog) propertiesDialog = null
         }
         dialog.show()
+        if (count == 1) return
         fun navigate(target: Int) {
             if (target !in 0 until count || propertiesDialog !== dialog || !dialog.isShowing ||
                 !allowScopedEntry(tab,snapshot,entry)) return
@@ -3053,28 +3058,13 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showDocxText(value: TextPreview) {
-        propertiesDialog?.dismiss()
-        val content = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16),dp(12),dp(16),dp(12))
-            addView(TextView(this@MainActivity).apply {
-                text = getString(R.string.docx_text_notice) + if (value.truncated) "\n\n" + getString(R.string.docx_text_truncated) else ""
-                isSaveEnabled = false
-            })
-            addView(TextView(this@MainActivity).apply {
-                autoLinkMask = 0
-                linksClickable = false
-                text = value.text.ifEmpty { getString(R.string.docx_text_empty) }
-                isSaveEnabled = false
-            })
-        }
-        val dialog = AlertDialog.Builder(this).setTitle(R.string.docx_text_title)
-            .setView(ScrollView(this).apply { addView(content) })
-            .setPositiveButton(android.R.string.ok,null).create()
-        propertiesDialog = dialog
-        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
-        dialog.show()
+    private fun showDocxText(value: TextPreview,entry: DirectoryEntry,
+                             snapshot: DirectoryResult.Entries,tab: ExplorerTab<Uri>) {
+        val notice = getString(R.string.docx_text_notice) + if (value.truncated)
+            "\n\n" + getString(R.string.docx_text_truncated) else ""
+        showIndexedTextPreview(R.string.docx_text_title,notice,
+            value.text.ifEmpty { getString(R.string.docx_text_empty) },value,
+            0,1,entry,snapshot,tab) { /* Single displayed body; no navigation. */ }
     }
 
     private fun showJsonPreview(value: JsonPreview.Observation, entry: DirectoryEntry, snapshot: DirectoryResult.Entries, tabId: Long) {
