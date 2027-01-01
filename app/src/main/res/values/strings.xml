@@ -652,4 +652,7 @@
     <string name="share_local_confirm">Share %1$d selected file(s) through the Android chooser? The chosen app receives read access to these files and may copy or upload them. No folder or write access is given.\n\n%2$s</string>
     <string name="share_local_continue">Choose app</string>
     <string name="share_local_failed">Sharing unavailable or selected files changed. Refresh and try again.</string>
+    <string name="gzip_extract_title">Extract GZIP</string>
+    <string name="gzip_extract_confirm">Extract the single GZIP member from %1$s to a new document named %2$s? Maximum 16 MiB compressed and 32 MiB expanded. Embedded names are ignored; concatenated streams and trailing bytes are rejected. The original is unchanged; TAR contents are not extracted.</string>
+    <string name="gzip_extract_failed">GZIP extraction failed, changed, unsupported or exceeds the size limit.</string>
 </resources>

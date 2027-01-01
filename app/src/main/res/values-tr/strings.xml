@@ -652,4 +652,7 @@
     <string name="share_local_confirm">Seçilen %1$d dosya Android paylaşım ekranıyla paylaşılsın mı? Seçtiğiniz uygulama bu dosyaları okuyabilir, kopyalayabilir veya yükleyebilir. Klasör veya yazma izni verilmez.\n\n%2$s</string>
     <string name="share_local_continue">Uygulama seç</string>
     <string name="share_local_failed">Paylaşım kullanılamıyor veya seçilen dosyalar değişmiş. Yenileyip tekrar deneyin.</string>
+    <string name="gzip_extract_title">GZIP dosyasını aç</string>
+    <string name="gzip_extract_confirm">%1$s dosyasının tek GZIP üyesi %2$s adlı yeni belgeye çıkarılsın mı? Sıkıştırılmış boyut en fazla 16 MiB, açılmış boyut en fazla 32 MiB. Gömülü adlar yok sayılır; birleştirilmiş akışlar ve sondaki ek veriler reddedilir. Özgün dosya değişmez; TAR içeriği ayrıca çıkarılmaz.</string>
+    <string name="gzip_extract_failed">GZIP çıkarma başarısız, dosya değişmiş, desteklenmiyor veya boyut sınırını aşıyor.</string>
 </resources>
