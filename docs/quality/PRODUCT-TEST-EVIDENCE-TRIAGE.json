@@ -3731,6 +3731,51 @@
       "host_run": 53199598357,
       "host_evidence": "docs/quality/RECENT-PREVIEW-GRANTS-BUILD-53199598357.json",
       "method_index": "docs/quality/JUNIT-METHODS-53199598357.json"
+    },
+    {
+      "key": "section_search_bounds_20270102",
+      "name": "PreviewFindTest",
+      "methods": [
+        "boundedHighlightsKeepExactCountAndRejectInvalidQueries"
+      ],
+      "covered": "32,768-unit displayed section literal count and 128-highlight bound, rejects oversize and control queries, plain 8192 bound unchanged.",
+      "gap": "No index, whole-document search, OCR, persistence, actual UI/provider or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PreviewFindTest.kt",
+      "blob_sha": "cc629d136365bc216ba78e1edec8c41da13a6fa1",
+      "app_source": "ade78851ad3a7243ca14b0ad44a863a75695f9ee",
+      "host_run": 53204202986,
+      "host_evidence": "docs/quality/DOCUMENT-SECTION-SEARCH-BUILD-53204202986.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53204202986.json"
+    },
+    {
+      "key": "epub_section_search_20270102",
+      "name": "EpubTextPreviewTest",
+      "methods": [
+        "boundsTextAndRejectsMalformedTailAndCancellation"
+      ],
+      "covered": "Synthetic extracted EPUB text reaches bounded length, literal count and partial indicator; malformed tail and cancellation rejected.",
+      "gap": "No full-document search, Android UI, actual provider, parser process resource or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EpubTextPreviewTest.kt",
+      "blob_sha": "cabcfe1bab71970d8bfaa8c04f960a1854799afb",
+      "app_source": "ade78851ad3a7243ca14b0ad44a863a75695f9ee",
+      "host_run": 53204202986,
+      "host_evidence": "docs/quality/DOCUMENT-SECTION-SEARCH-BUILD-53204202986.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53204202986.json"
+    },
+    {
+      "key": "office_section_search_20270102",
+      "name": "OfficePartTextPreviewTest",
+      "methods": [
+        "slideLiteralTextAndXmlSafetyBounds"
+      ],
+      "covered": "Synthetic slide extraction at 32768 units and 16384 nonoverlapping matches, first 128 highlights and partial indicator.",
+      "gap": "No actual Office layout fidelity, UI selection, whole-document search, provider or device acceptance.",
+      "path": "app/src/test/java/com/decopa/filerion/core/OfficePartTextPreviewTest.kt",
+      "blob_sha": "e9ce2cb6b514755882b9231b23ca15b1fa908e6b",
+      "app_source": "ade78851ad3a7243ca14b0ad44a863a75695f9ee",
+      "host_run": 53204202986,
+      "host_evidence": "docs/quality/DOCUMENT-SECTION-SEARCH-BUILD-53204202986.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53204202986.json"
     }
   ],
   "rows": [
@@ -4222,7 +4267,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "preview_find_exact"
+        "preview_find_exact",
+        "section_search_bounds_20270102"
       ],
       "device_scenarios": [
         "D3"
@@ -4241,6 +4287,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Literal displayed text only; no indexed/regex/OCR search or actual revocation lifecycle."
+        },
+        {
+          "group": "section_search_bounds_20270102",
+          "methods": [
+            "boundedHighlightsKeepExactCountAndRejectInvalidQueries"
+          ],
+          "registry_steps": [
+            "Bound content/FTS/regex; revoke or version reset invalidates derivatives; OCR optional."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No index, whole-document search, OCR, persistence, actual UI/provider or device acceptance."
         }
       ]
     },
@@ -12963,7 +13020,8 @@
       "host_evidence_groups": [
         "preview_find_exact",
         "text_length_exact",
-        "adaptive_text_scratch_exact"
+        "adaptive_text_scratch_exact",
+        "section_search_bounds_20270102"
       ],
       "device_scenarios": [
         "D3"
@@ -13003,6 +13061,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider, displayed prefix/search behavior, OCR, other formats and process resource measurements not qualified."
+        },
+        {
+          "group": "section_search_bounds_20270102",
+          "methods": [
+            "boundedHighlightsKeepExactCountAndRejectInvalidQueries"
+          ],
+          "registry_steps": [
+            "Search mixed fixture; inspect completion; enable synthetic supported OCR adapter; cancel and inspect persistence."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No index, whole-document search, OCR, persistence, actual UI/provider or device acceptance."
         }
       ]
     },
@@ -16146,7 +16215,8 @@
       "host_evidence_groups": [
         "pdf_private_stage_20270101",
         "epub_declared_text_scope_20270101",
-        "epub_reverse_navigation_20270102"
+        "epub_reverse_navigation_20270102",
+        "epub_section_search_20270102"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16187,6 +16257,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No Android selector interactions, actual provider grant/lifecycle, network instrumentation or full format acceptance."
+        },
+        {
+          "group": "epub_section_search_20270102",
+          "methods": [
+            "boundsTextAndRejectsMalformedTailAndCancellation"
+          ],
+          "registry_steps": [
+            "Open fixtures in parser worker; cancel and monitor access/resource boundaries."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No full-document search, Android UI, actual provider, parser process resource or device acceptance."
         }
       ]
     },
@@ -16271,7 +16352,8 @@
         "hex_unique_row_bound_exact",
         "plain_unique_row_bound_exact",
         "office_declared_text_scope_20270101",
-        "office_reverse_navigation_20270102"
+        "office_reverse_navigation_20270102",
+        "office_section_search_20270102"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16440,6 +16522,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual UI selector, Office layout rendering, complete source-preservation/publication proof, device/provider or full product acceptance."
+        },
+        {
+          "group": "office_section_search_20270102",
+          "methods": [
+            "slideLiteralTextAndXmlSafetyBounds"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual Office layout fidelity, UI selection, whole-document search, provider or device acceptance."
         }
       ]
     },
@@ -18434,7 +18527,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at f54c47f263bf716afa2613f10b89d44aaa215b48 (run 53202209151), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at ade78851ad3a7243ca14b0ad44a863a75695f9ee (run 53204202986), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -21020,6 +21113,27 @@
       "added_direct_groups": [],
       "note": "Exact common entry-admission build and existing host regressions passed. No new host method or Android UI/grant-revocation assertion; existing group-specific evidence unchanged. No product status promotion.",
       "method_index": "docs/quality/JUNIT-METHODS-53202209151.json",
+      "rows_with_method_subsets": 241,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "ade78851ad3a7243ca14b0ad44a863a75695f9ee",
+      "previous_counts": {
+        "direct_partial_host": 236,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 126,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "section_search_bounds_20270102",
+        "epub_section_search_20270102",
+        "office_section_search_20270102"
+      ],
+      "note": "Exact section search synthetic bounds and extracted text assertions refine four existing partial IDs; no actual UI/grant or product status promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-53204202986.json",
       "rows_with_method_subsets": 241,
       "remaining_provisional_links": 0
     }
