@@ -15,7 +15,7 @@ All 455 stable IDs indexed in [machine cross-reference](PRODUCT-TEST-EVIDENCE-TR
 
 Direct partial host = narrow relevant assertions only. Full-scope feature gated = documented unsupported full scenario without a reviewed direct match. Unmatched does not imply missing functionality or new tests. Phase context is navigation. Physical/owner gates unchanged. All 455 not_run; no new Android run or app change in this review.
 
-Latest exact aggregate: [848/848 archive navigation CI](ARCHIVE-NAVIGATION-BUILD-53195128549.json), [848-method index](JUNIT-METHODS-53195128549.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
+Latest exact aggregate: [848/848 PDF magnification CI](PDF-MAGNIFICATION-BUILD-53197305301.json), [848-method index](JUNIT-METHODS-53197305301.json). Historical baseline pointers and earlier group pins are preserved; no legacy assertions are implicitly requalified. Table above reflects the current machine registry; dated entries below remain historical.
 
 ## Reviewed assertion groups
 
@@ -387,3 +387,6 @@ The following eight groups reference the exact 708-test method index; per-row `h
 
 
 2027-01-01: [848/848 archive navigation build](ARCHIVE-NAVIGATION-BUILD-53195128549.json), [exact method index](JUNIT-METHODS-53195128549.json). Current machine registry: 234 direct partial host, 128 unmatched, 51 gated, 6 device-scenario partial, 7 physical, 2 owner decisions and 27 planning. TST-164/380/383/192/397 newly narrow partial host; TST-019/143/300 refined. All 455 product statuses remain not_run. PDF page-jump/late-render candidate is a later source; no claim of its verification. No new test run solely for mapping.
+
+
+2027-01-01: Exact PDF magnification CI 53197305301, 848/848, TST-164/380/381/382/383 refined using three reviewed source-pinned groups. 234 direct partial host, 128 unmatched, all 455 product statuses not_run. No new tests solely for this mapping; indexed EPUB/Office selector candidate is later and unverified.

@@ -3620,6 +3620,56 @@
       "host_run": 53195128549,
       "host_evidence": "docs/quality/ARCHIVE-NAVIGATION-BUILD-53195128549.json",
       "method_index": "docs/quality/JUNIT-METHODS-53195128549.json"
+    },
+    {
+      "key": "pdf_page_deadline_geometry_20270101",
+      "name": "PdfPreviewPolicyTest",
+      "methods": [
+        "exactObservedPdfAndPageBounds"
+      ],
+      "covered": "Exact observed row and file/page bounds, strict one-based ASCII decimal selection, exact elapsed-time deadline rejection including backwards time, and bounded normal/2x layout geometry for portrait/landscape/extreme dimensions and viewport limits.",
+      "gap": "Pure policy only; no actual Android page rendering, Binder timeout or process crash, magnification UI/scrolling, live revocation or low-storage device evidence.",
+      "path": "app/src/test/java/com/decopa/filerion/core/PdfPreviewPolicyTest.kt",
+      "blob_sha": "292d73149a16bfc8dcb9282da68c15ce037f4ce4",
+      "app_source": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "host_run": 53197305301,
+      "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json"
+    },
+    {
+      "key": "epub_declared_text_scope_20270101",
+      "name": "EpubTextPreviewTest",
+      "methods": [
+        "followsSpineAndBindsNavigationToExactArchive",
+        "rejectsExternalTraversalEncryptionAndDeclarations",
+        "boundsTextAndRejectsMalformedTailAndCancellation"
+      ],
+      "covered": "Synthetic EPUB ZIP fixtures follow declared spine instead of file order; suppress script/style and head text, reject changed digest, unsupported external/traversal/encoded references, encryption metadata, malformed XML/declarations and cancellation; bound visible text and reject foreign listing rows.",
+      "gap": "No Android worker/lifecycle, actual network instrumentation, active-link/attachment behavior, real provider, full format coverage or later direct section selection UI.",
+      "path": "app/src/test/java/com/decopa/filerion/core/EpubTextPreviewTest.kt",
+      "blob_sha": "424f449634eba752244bdd87a68d893c1bcabe68",
+      "app_source": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "host_run": 53197305301,
+      "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json"
+    },
+    {
+      "key": "office_declared_text_scope_20270101",
+      "name": "OfficePartTextPreviewTest",
+      "methods": [
+        "workbookNamesOrderHiddenAndInternalRelationshipsAreEnforced",
+        "sheetResolvesLiteralStringsAndCachedFormulaOnly",
+        "slideLiteralTextAndXmlSafetyBounds",
+        "verifiedArchiveNavigatesDeclaredPartsAndRejectsChangedBytes"
+      ],
+      "covered": "Synthetic workbook and presentation declared order, hidden worksheet labels, unsupported/oversized part availability, internal relationship restrictions, literal cell/shared string and cached formula values, XML declaration/cancel and text limits, verified archive digest binding and changed bytes rejection.",
+      "gap": "No actual UI fidelity labels, Office rendering or formula execution, Android provider/worker/network instrumentation, full document format acceptance or later section selector UI.",
+      "path": "app/src/test/java/com/decopa/filerion/core/OfficePartTextPreviewTest.kt",
+      "blob_sha": "c211cc7b94da8ef8818b17c8534a16afea48bbbf",
+      "app_source": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "host_run": 53197305301,
+      "host_evidence": "docs/quality/PDF-MAGNIFICATION-BUILD-53197305301.json",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json"
     }
   ],
   "rows": [
@@ -9321,7 +9371,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "pdf_private_stage_20270101"
+        "pdf_private_stage_20270101",
+        "pdf_page_deadline_geometry_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -9338,6 +9389,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        },
+        {
+          "group": "pdf_page_deadline_geometry_20270101",
+          "methods": [
+            "exactObservedPdfAndPageBounds"
+          ],
+          "registry_steps": [
+            "Isolated least-privilege PDF worker, bounded seekable staging, page/pixel quotas, cancel and cleanup; no implicit opening of active content."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure policy only; no actual Android page rendering, Binder timeout or process crash, magnification UI/scrolling, live revocation or low-storage device evidence."
         }
       ]
     },
@@ -15978,7 +16040,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "pdf_private_stage_20270101"
+        "pdf_private_stage_20270101",
+        "epub_declared_text_scope_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -15995,6 +16058,19 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        },
+        {
+          "group": "epub_declared_text_scope_20270101",
+          "methods": [
+            "followsSpineAndBindsNavigationToExactArchive",
+            "rejectsExternalTraversalEncryptionAndDeclarations",
+            "boundsTextAndRejectsMalformedTailAndCancellation"
+          ],
+          "registry_steps": [
+            "Open fixtures in parser worker; cancel and monitor access/resource boundaries."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android worker/lifecycle, actual network instrumentation, active-link/attachment behavior, real provider, full format coverage or later direct section selection UI."
         }
       ]
     },
@@ -16011,7 +16087,8 @@
       "classification": "direct_partial_host",
       "host_evidence_groups": [
         "html_source_literal_exact",
-        "literal_markup_source_exact"
+        "literal_markup_source_exact",
+        "epub_declared_text_scope_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16038,6 +16115,18 @@
           ],
           "scope": "partial_host_only",
           "residual": "Literal source-only host test; no rendering, actual network instrumentation or external action/device qualification."
+        },
+        {
+          "group": "epub_declared_text_scope_20270101",
+          "methods": [
+            "followsSpineAndBindsNavigationToExactArchive",
+            "rejectsExternalTraversalEncryptionAndDeclarations"
+          ],
+          "registry_steps": [
+            "Preview offline and with network instrumentation; attempt embedded action and explicit link."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No Android worker/lifecycle, actual network instrumentation, active-link/attachment behavior, real provider, full format coverage or later direct section selection UI."
         }
       ]
     },
@@ -16064,7 +16153,8 @@
         "archive_preview_original_digest_exact",
         "hex_preview_original_digest_exact",
         "hex_unique_row_bound_exact",
-        "plain_unique_row_bound_exact"
+        "plain_unique_row_bound_exact",
+        "office_declared_text_scope_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16208,6 +16298,20 @@
           ],
           "scope": "partial_host_only",
           "residual": "Actual provider metadata/grant and UI behavior, independent source stability and device acceptance not_run."
+        },
+        {
+          "group": "office_declared_text_scope_20270101",
+          "methods": [
+            "workbookNamesOrderHiddenAndInternalRelationshipsAreEnforced",
+            "sheetResolvesLiteralStringsAndCachedFormulaOnly",
+            "slideLiteralTextAndXmlSafetyBounds",
+            "verifiedArchiveNavigatesDeclaredPartsAndRejectsChangedBytes"
+          ],
+          "registry_steps": [
+            "Preview supported representations; compare fidelity label and source digest."
+          ],
+          "scope": "partial_host_only",
+          "residual": "No actual UI fidelity labels, Office rendering or formula execution, Android provider/worker/network instrumentation, full document format acceptance or later section selector UI."
         }
       ]
     },
@@ -16223,7 +16327,8 @@
       "product_status": "not_run",
       "classification": "direct_partial_host",
       "host_evidence_groups": [
-        "pdf_private_stage_20270101"
+        "pdf_private_stage_20270101",
+        "pdf_page_deadline_geometry_20270101"
       ],
       "device_scenarios": [],
       "phase_context": "docs/project/WP06-SOFTWARE-REVIEW.md",
@@ -16239,6 +16344,17 @@
           ],
           "scope": "partial_host_only",
           "residual": "No actual Binder/isolated renderer, pixel render, encrypted or malformed PDF, UI navigation/zoom, provider revoke, worker crash, device or new PDF page-jump/deadline candidate."
+        },
+        {
+          "group": "pdf_page_deadline_geometry_20270101",
+          "methods": [
+            "exactObservedPdfAndPageBounds"
+          ],
+          "registry_steps": [
+            "Navigate and zoom; interrupt worker; revoke access and restart viewer."
+          ],
+          "scope": "partial_host_only",
+          "residual": "Pure policy only; no actual Android page rendering, Binder timeout or process crash, magnification UI/scrolling, live revocation or low-storage device evidence."
         }
       ]
     },
@@ -18190,7 +18306,7 @@
       "next_action": "Inspect specific requirement and current implementation/test assertions; do not interpret unmatched as absent, failed, or reason to add a duplicate test."
     }
   ],
-  "limitations": "Iterative triage, not a full assertion or product acceptance. Preserve historical top-level baseline pointers for legacy groups with no explicit source/run pins; these are not upgraded to current evidence by inference. Group-specific exact source/run pins remain authoritative. Latest verified aggregate is 848/848 at 5df11a7509459b6ddc33e239a0925878abbc8ea0 (run 53195128549), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence; unmatched is not proof of absent implementation. No product-test status promotion.",
+  "limitations": "Iterative triage, not full assertion or product acceptance. Historical top-level baseline pointers for legacy groups with no explicit source/run pins are preserved; no implicit requalification. Group-specific exact pins remain authoritative. Latest verified aggregate is 848/848 at 7e6ea895609f0f0a3b53a779bef7dd674f1898b4 (run 53197305301), see newest review_history entry and its method index. Exact method subsets are narrow partial host evidence. Unmatched is not proof of absent implementation. No product-test status promotion.",
   "review_history": [
     {
       "commit": "076d1929b839e7cdd045928cc42cc065cd4a7808",
@@ -20663,6 +20779,27 @@
       ],
       "note": "Exact 848/848 CI reused; TAR scope/stream, PDF private stage/page bounds and JPEG/PNG scrub envelope assertions. Five newly classified partial host IDs, three existing IDs refined. No device, publication, isolated-render or complete product acceptance.",
       "method_index": "docs/quality/JUNIT-METHODS-53195128549.json",
+      "rows_with_method_subsets": 239,
+      "remaining_provisional_links": 0
+    },
+    {
+      "commit": "7e6ea895609f0f0a3b53a779bef7dd674f1898b4",
+      "previous_counts": {
+        "direct_partial_host": 234,
+        "full_scope_feature_gated": 51,
+        "unmatched_direct_evidence": 128,
+        "device_scenario_partial": 6,
+        "physical_measurement": 7,
+        "owner_decision": 2,
+        "planning_evidence_review": 27
+      },
+      "added_direct_groups": [
+        "pdf_page_deadline_geometry_20270101",
+        "epub_declared_text_scope_20270101",
+        "office_declared_text_scope_20270101"
+      ],
+      "note": "Exact 848/848 CI reused; five existing partial IDs refined with PDF policy geometry/deadline, synthetic EPUB spine and Office declared text assertions. No later selector UI, real renderer or product promotion.",
+      "method_index": "docs/quality/JUNIT-METHODS-53197305301.json",
       "rows_with_method_subsets": 239,
       "remaining_provisional_links": 0
     }
