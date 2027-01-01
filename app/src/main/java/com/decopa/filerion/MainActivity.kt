@@ -1598,7 +1598,8 @@ class MainActivity : Activity() {
         val bytes = chosen.sumOf { requireNotNull(it.sizeBytes) }
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.zip_create_title)
-            .setMessage(getString(R.string.zip_create_confirm,chosen.size,formatKnownBytes(bytes),names))
+            .setMessage(getString(R.string.zip_create_confirm,chosen.size,
+                android.text.format.Formatter.formatFileSize(this,bytes),names))
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.zip_create_title,null).create()
         propertiesDialog = dialog
