@@ -5345,19 +5345,7 @@ class MainActivity : Activity() {
         content.addView(Button(this).apply {
             setText(R.string.pinned_folders_clear)
             setOnClickListener {
-                consumeScopedDialog(dialog,tab,snapshot) {
-                    val confirm = AlertDialog.Builder(this@MainActivity)
-                        .setTitle(R.string.pinned_folders_clear)
-                        .setMessage(R.string.pinned_folders_clear_confirm)
-                        .setNegativeButton(android.R.string.cancel,null)
-                        .setPositiveButton(R.string.pinned_folders_clear,null).create()
-                    propertiesDialog = confirm
-                    confirm.setOnDismissListener { if (propertiesDialog === confirm) propertiesDialog = null }
-                    confirm.show()
-                    confirm.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
-                        consumeScopedDialog(confirm,tab,snapshot) { pinnedFolderAction(tab,snapshot,4) }
-                    }
-                }
+                consumePrivateDialog(dialog) { confirmForgetPinnedFolders() }
             }
         })
         dialog = AlertDialog.Builder(this).setTitle(R.string.pinned_folders_title)
@@ -5372,7 +5360,7 @@ class MainActivity : Activity() {
      * Re-read the stored record at execution, not just the old dialog's row. */
     private fun pinnedFolderAction(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
                                    action: Int,pin: PinnedFolders.Pin? = null) {
-        if (action !in 0..4 || !allowScopedSnapshot(tab,snapshot)) return
+        if (action !in 0..3 || !allowScopedSnapshot(tab,snapshot)) return
         if (!folderViewGranted(tab)) {
             clearDeniedListing()
             message = R.string.access_denied
@@ -5403,31 +5391,27 @@ class MainActivity : Activity() {
                         if (!folderViewGranted(tab)) throw SecurityException("Folder scope denied")
                         val prefs = getSharedPreferences("pinned_folders_v1",MODE_PRIVATE)
                         val key = "pins"
-                        if (action == 4) {
-                            if (prefs.edit().remove(key).commit()) status = R.string.pinned_folders_removed
-                        } else {
-                            val raw = prefs.getString(key,null)
-                            val current = if (raw == null) PinnedFolders.empty()
-                                else PinnedFolders.decode(raw) ?: throw java.io.IOException("Invalid saved folders")
-                            when (action) {
-                                0 -> { restored = current; status = R.string.pinned_folders_title }
-                                1 -> {
-                                    val record = PinnedFolders.capture(rootIdentity,tab.trail)
-                                        ?: throw java.io.IOException("Unsupported folder")
-                                    val updated = current.with(record)
-                                    if (updated == null) status = R.string.pinned_folders_limit
-                                    else if (prefs.edit().putString(key,updated.encode()).commit())
-                                        status = R.string.pinned_folder_saved
-                                }
-                                2 -> {
-                                    if (pin != null && pin in current.forRoot(rootIdentity) &&
-                                        prefs.edit().putString(key,current.without(pin).encode()).commit())
-                                        status = R.string.pinned_folders_removed
-                                }
-                                3 -> {
-                                    if (pin == null || pin !in current.forRoot(rootIdentity))
-                                        throw java.io.IOException("Saved folder unavailable")
-                                }
+                        val raw = prefs.getString(key,null)
+                        val current = if (raw == null) PinnedFolders.empty()
+                            else PinnedFolders.decode(raw) ?: throw java.io.IOException("Invalid saved folders")
+                        when (action) {
+                            0 -> { restored = current; status = R.string.pinned_folders_title }
+                            1 -> {
+                                val record = PinnedFolders.capture(rootIdentity,tab.trail)
+                                    ?: throw java.io.IOException("Unsupported folder")
+                                val updated = current.with(record)
+                                if (updated == null) status = R.string.pinned_folders_limit
+                                else if (prefs.edit().putString(key,updated.encode()).commit())
+                                    status = R.string.pinned_folder_saved
+                            }
+                            2 -> {
+                                if (pin != null && pin in current.forRoot(rootIdentity) &&
+                                    prefs.edit().putString(key,current.without(pin).encode()).commit())
+                                    status = R.string.pinned_folders_removed
+                            }
+                            3 -> {
+                                if (pin == null || pin !in current.forRoot(rootIdentity))
+                                    throw java.io.IOException("Saved folder unavailable")
                             }
                         }
                     }
@@ -5942,7 +5926,7 @@ class MainActivity : Activity() {
         val options = arrayOf(getString(R.string.workspace_views_save),
             getString(R.string.workspace_views_apply),getString(R.string.workspace_views_forget),
             getString(R.string.workspace_views_export),getString(R.string.workspace_roots_save),
-            getString(R.string.workspace_roots_apply))
+            getString(R.string.workspace_roots_apply),getString(R.string.pinned_folders_clear))
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(this)
             .setTitle(R.string.workspace_views_title)
@@ -5951,8 +5935,12 @@ class MainActivity : Activity() {
                     val current = tabs.tabs
                     if (tabs.active !== expectedActive || current.size != expected.size ||
                         current.indices.any { current[it] !== expected[it] }) return@consumePrivateDialog
-                    if (index !in 0..5) return@consumePrivateDialog
-                    if (index == 3) exportWorkspaceViews(expected) else workspaceViews(index,expected)
+                    if (index !in 0..6) return@consumePrivateDialog
+                    when (index) {
+                        3 -> exportWorkspaceViews(expected)
+                        6 -> confirmForgetPinnedFolders()
+                        else -> workspaceViews(index,expected)
+                    }
                 }
             }
             .setNegativeButton(android.R.string.cancel,null)
@@ -6034,9 +6022,27 @@ class MainActivity : Activity() {
         if (panePair() != null) load() else render()
     }
 
+    /** App-private metadata removal must remain available without any SAF grant. */
+    private fun confirmForgetPinnedFolders() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        propertiesDialog?.dismiss()
+        val confirm = AlertDialog.Builder(this)
+            .setTitle(R.string.pinned_folders_clear)
+            .setMessage(R.string.pinned_folders_clear_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.pinned_folders_clear,null).create()
+        propertiesDialog = confirm
+        confirm.setOnDismissListener { if (propertiesDialog === confirm) propertiesDialog = null }
+        confirm.show()
+        confirm.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(confirm) { workspaceViews(6,tabs.tabs) }
+        }
+    }
+
     private fun workspaceViews(action: Int, expected: List<ExplorerTab<Uri>>) {
         if (!active || loading || pickerOpen || exportSession.busy) return
-        if (action != 2 && (expected.isEmpty() || !workspaceViewsGranted())) {
+        if (action !in 0..6 || action == 3) return
+        if (action != 2 && action != 6 && (expected.isEmpty() || !workspaceViewsGranted())) {
             folderPickerNotice = R.string.workspace_views_open
             render()
             return
@@ -6058,6 +6064,13 @@ class MainActivity : Activity() {
                 val status = try {
                     val preferences = getSharedPreferences("workspace_views_v1",MODE_PRIVATE)
                     when (action) {
+                        6 -> synchronized(PinnedFolders) {
+                            if (Thread.currentThread().isInterrupted)
+                                throw java.io.InterruptedIOException("Saved folder cleanup cancelled")
+                            val pins = getSharedPreferences("pinned_folders_v1",MODE_PRIVATE)
+                            if (pins.edit().remove("pins").commit()) R.string.pinned_folders_removed
+                            else R.string.pinned_folders_failed
+                        }
                         0 -> if (preferences.edit().putString("preset",requireNotNull(captured).encode()).commit())
                             R.string.workspace_views_saved else R.string.workspace_views_failed
                         1 -> {
@@ -6080,7 +6093,9 @@ class MainActivity : Activity() {
                         }
                         else -> R.string.workspace_views_failed
                     }
-                } catch (_: Exception) { R.string.workspace_views_failed }
+                } catch (_: Exception) {
+                    if (action == 6) R.string.pinned_folders_failed else R.string.workspace_views_failed
+                }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
                     task = null
@@ -6105,7 +6120,7 @@ class MainActivity : Activity() {
             }
         } catch (_: RejectedExecutionException) {
             cancelQuery()
-            folderPickerNotice = R.string.workspace_views_failed
+            folderPickerNotice = if (action == 6) R.string.pinned_folders_failed else R.string.workspace_views_failed
             render()
         }
     }
