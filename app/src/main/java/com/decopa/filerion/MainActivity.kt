@@ -2,6 +2,8 @@ package com.decopa.filerion
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.KeyguardManager
+import android.os.SystemClock
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -191,6 +193,7 @@ import com.decopa.filerion.storage.SafSqliteHeaderReader
 import com.decopa.filerion.storage.SafGitHeadReader
 import com.decopa.filerion.core.ListingFailure
 import com.decopa.filerion.core.RequestEpoch
+import com.decopa.filerion.core.ExplorerCredentialGate
 import com.decopa.filerion.storage.SafRootReader
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.Future
@@ -237,6 +240,8 @@ class MainActivity : Activity() {
     private var folderPickerNotice: Int? = null
     private var message: Int? = null
     private var active = false
+    private var explorerGate = ExplorerCredentialGate(true,SystemClock::elapsedRealtime)
+    private var lockNotice: Int? = null
     private var signal: CancellationSignal? = null
     private var task: Future<*>? = null
     private var removeBackCallback: (() -> Unit)? = null
@@ -365,6 +370,10 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         protectScreen()
+        val locked = explorerLockPersistenceUncertain || try {
+            getSharedPreferences("explorer_lock_v1",MODE_PRIVATE).getBoolean("locked",false)
+        } catch (_: RuntimeException) { true }
+        explorerGate = ExplorerCredentialGate(locked,SystemClock::elapsedRealtime)
         pickerRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
             PICKER_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         render()
@@ -379,6 +388,14 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
+        resumeExplorer()
+    }
+
+    private fun resumeExplorer() {
+        if (!active || explorerGate.locked) {
+            render()
+            return
+        }
         volumeGeneration = Any()
         // Keep observing through our own picker/background transitions.
         // No background polling or worker is created. On destruction the
@@ -416,6 +433,103 @@ class MainActivity : Activity() {
         result = null
         render()
         super.onPause()
+    }
+
+    private fun persistExplorerLock(locked: Boolean): Boolean {
+        // SharedPreferences may change its in-process view even when disk
+        // persistence fails. Keep recreation fail-closed in this process.
+        val saved = try {
+            getSharedPreferences("explorer_lock_v1",MODE_PRIVATE).edit().putBoolean("locked",locked).commit()
+        } catch (_: RuntimeException) { false }
+        explorerLockPersistenceUncertain = !saved
+        return saved
+    }
+
+    private fun secureDevice(): Boolean = try {
+        getSystemService(KeyguardManager::class.java)?.isDeviceSecure == true
+    } catch (_: RuntimeException) { false }
+
+    private fun lockExplorer() {
+        if (!active || explorerGate.locked || loading || pickerOpen ||
+            exportSession.busy || recoveryCheckSession.busy || propertiesDialog != null) return
+        if (!secureDevice()) {
+            folderPickerNotice = R.string.explorer_lock_needs_credential
+            render()
+            return
+        }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.explorer_lock_title)
+            .setMessage(R.string.explorer_lock_confirm)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.explorer_lock_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) {
+                if (!secureDevice()) {
+                    folderPickerNotice = R.string.explorer_lock_needs_credential
+                    render()
+                    return@consumePrivateDialog
+                }
+                // Persist before exposing a locked UI. A failed write still
+                // locks this instance but is explicitly not restart protection.
+                val saved = explorerGate.lock(::persistExplorerLock)
+                protectScreen()
+                storageSession.invalidate()
+                cancelQuery()
+                stopVolumeObservation()
+                pickerRequestCodes.clear()
+                exportSession.clear()
+                recoveryCheckSession.clear()
+                pickerOpen = false
+                openNewTab = false
+                rememberPickedRoot = false
+                copyClipboard = null
+                folderShortcuts.clear()
+                recentPreviews.endSession()
+                tabs.clear()
+                panes.setEnabled(false,null,emptyList())
+                result = null
+                message = null
+                folderPickerNotice = null
+                exportNotice = null
+                lockNotice = if (saved) null else R.string.explorer_lock_save_failed
+                render()
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun unlockExplorer() {
+        if (!active || !explorerGate.locked || explorerGate.awaiting) return
+        val intent = try {
+            val keyguard = getSystemService(KeyguardManager::class.java)
+            if (keyguard?.isDeviceSecure == true)
+                keyguard.createConfirmDeviceCredentialIntent(getString(R.string.explorer_unlock_title),
+                    getString(R.string.explorer_unlock_description))
+            else null
+        } catch (_: RuntimeException) { null }
+        if (intent == null) {
+            lockNotice = R.string.explorer_lock_needs_credential
+            render()
+            return
+        }
+        val request = pickerRequestCodes.allocate()
+        if (request == null || !explorerGate.begin(request)) {
+            pickerRequestCodes.clear()
+            lockNotice = R.string.explorer_unlock_failed
+            render()
+            return
+        }
+        lockNotice = null
+        render()
+        try { startActivityForResult(intent,request) }
+        catch (_: RuntimeException) {
+            explorerGate.abandon()
+            pickerRequestCodes.clear()
+            lockNotice = R.string.explorer_unlock_failed
+            render()
+        }
     }
 
     private fun clearDeniedListing() {
@@ -819,6 +933,17 @@ class MainActivity : Activity() {
     @Deprecated("Platform activity result bridge; no external runtime dependency")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (explorerGate.owns(requestCode)) {
+            val exact = pickerRequestCodes.consume(requestCode)
+            val success = explorerGate.complete(requestCode,
+                exact && resultCode == RESULT_OK && secureDevice(),::persistExplorerLock)
+            lockNotice = if (success) null else R.string.explorer_unlock_failed
+            // The credential result can be delivered before or after
+            // onResume. Resume normal observation only when foreground.
+            if (active && success) resumeExplorer() else render()
+            return
+        }
+        if (explorerGate.locked) return
         // A single allocator serves both picker types. Only the live
         // outstanding launch can consume its code; a stale result cannot
         // reach either the folder or the export branch.
@@ -8309,6 +8434,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        explorerGate.abandon()
         stopVolumeObservation()
         copyClipboard = null
         pickerRequestCodes.clear()
@@ -8335,7 +8461,48 @@ class MainActivity : Activity() {
 
     private var renderIdentity: Any? = null
 
+    private fun renderLockedExplorer() {
+        val identity = Any()
+        renderIdentity = identity
+        val column = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(backgroundColor)
+            setPadding(dp(24),dp(24),dp(24),dp(24))
+        }
+        column.addView(text(getString(R.string.app_name),28f,foregroundColor,true))
+        column.addView(text(getString(R.string.explorer_locked),20f,foregroundColor,true))
+        column.addView(text(getString(R.string.explorer_unlock_description),14f,muted))
+        lockNotice?.let { column.addView(text(getString(it),14f,muted)) }
+        column.addView(Button(this).apply {
+            setText(R.string.explorer_unlock_title)
+            isEnabled = active && !explorerGate.awaiting
+            setOnClickListener {
+                if (renderIdentity === identity && active && explorerGate.locked) unlockExplorer()
+            }
+        })
+        val scroll = ScrollView(this).apply { addView(column) }
+        scroll.setOnApplyWindowInsetsListener { view,insets ->
+            if (Build.VERSION.SDK_INT >= 30) {
+                val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                view.setPadding(bars.left,bars.top,bars.right,bars.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                view.setPadding(insets.systemWindowInsetLeft,insets.systemWindowInsetTop,
+                    insets.systemWindowInsetRight,insets.systemWindowInsetBottom)
+            }
+            insets
+        }
+        setContentView(scroll)
+        scroll.requestApplyInsets()
+        updateBackCallback()
+    }
+
     private fun render() {
+        if (explorerGate.locked) {
+            protectScreen()
+            renderLockedExplorer()
+            return
+        }
         // Discard stale folder snapshots, including the passive pane, on
         // every render. Do not query provider topology on the UI thread.
         val currentTab = tabs.active
@@ -8436,6 +8603,8 @@ class MainActivity : Activity() {
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })
+        column.addView(button(R.string.explorer_lock_title,navigationEnabled && !loading &&
+            !recoveryCheckSession.busy) { lockExplorer() })
         column.addView(button(if (screenCaptureAllowed) R.string.screen_capture_protect
             else R.string.screen_capture_allow,navigationEnabled && !loading) { changeScreenCapture() })
         column.addView(button(R.string.connect_title,navigationEnabled && !loading &&
@@ -8981,5 +9150,6 @@ class MainActivity : Activity() {
     companion object {
         // Preserve the old saved-state key and fail-closed counter migration.
         private const val PICKER_NEXT_CODE = "filerion.export.next_code"
+        @Volatile private var explorerLockPersistenceUncertain = false
     }
 }

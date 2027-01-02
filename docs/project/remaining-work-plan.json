@@ -3167,13 +3167,23 @@
         {
           "base": "aab024ea3bf2467863b0b26ea5880214ed5a2968",
           "scope": "Correct actual API29 lint incompatibility by gating the content capture view flag to API30+. Add candidate WorkspaceAccessBroker for owner-selected app-local profiles: immutable bounded catalog ID input, mutually exclusive active profile, distinct one-shot authentication challenge and session identity, 60-second challenge/5-minute monotonic session limits, exact operation/namespace/object/representation/version association, explicit grant admission plus live observations before/after session checks. Profile switch, lock, expiry, revoke, observed denial and stale challenge cannot revive previous authority; reentrant revocation/association and bounded capacity checked. Three focused host tests cover stale/cross-profile/read-vs-share access, expiration and denial including reentrant revoke, exact version/representation and capacity. No actual platform authentication adapter, persistent profile catalog or data partition integration yet, no production caller or UI switching; trusted adapter must supply verified IDs, actual authentication result and live grant/version evidence. Not an OS user boundary, key lease, unconditional effect or encryption. Session durations conservative candidate design decisions; expected 898 tests. No dependency or permission addition."
+        },
+        {
+          "base": "2009b9ab2307f39b79a89138c43aed4d61c5cf68",
+          "scope": "Explicit persistent Explorer UI lock candidate, opt-in manual action, separate from profile identity and Vault encryption. Uses Android KeyguardManager secure-device confirmation and exact existing nonreused live request code, one-shot 60-second monotonic challenge, no password/token storage or saved authentication state. On manual lock invalidate storage/worker/picker epochs, stop volume observation, clear tabs/panes/clipboard/recents/shortcuts/derivatives and display only secure locked UI; preserve persisted grants, files, stages and journals. Confirmation and cancellation/failure do not destroy data. Successful matching credential result and confirmed lock-state write required to reopen; failed preference persistence remains locked in live instance and process recreation, across process death persistence is unconfirmed and warned. Fresh foreground resume restores normal observation only after unlock. Two focused ExplorerCredentialGateTest methods cover stale/expired/denied result, persistence failure, recreation, abandon and relock. EN/TR consent and limitation notice. Scope is manual Explorer UI lock only, no automatic relock, app-wide multi-activity or multi-instance lock claim, no profile data partition, no cryptographic protection; actual platform credential UI/lifecycle/secure screen behavior device-unqualified. Expected 900 tests; exact candidate CI pending.",
+          "prior_foundation": {
+            "run": 53263999787,
+            "status": "completed",
+            "conclusion": "success"
+          },
+          "prior_planning": 53263999785
         }
       ],
       "residual_blockers": [
-        "Corrected API29 sensitive display and new candidate profile access broker require exact changed-source build/lint/regression (898 expected).",
-        "Production platform authentication, app-wide lock, persistent profile catalog, actual per-profile grant/storage/derivative partition and UI integration remain open. No OS identity, cryptographic key lifecycle or capture guarantee. Physical focus/timer/input/device behavior unqualified."
+        "Preceding API29 correction and access broker, and new Explorer credential lock candidate require exact changed-source Foundation (900 expected) and Planning.",
+        "Actual platform credential/lifecycle behavior and persistence under process death or storage failure require device qualification. App-wide automatic lock, multiple Activity instances, persistent profile catalog and per-profile grant/storage/derivative ownership remain open; manual Explorer lock not encryption."
       ],
-      "next_action": "Verify exact cumulative Foundation (898 expected), Planning and applicable Vault workflow; address actual failures only. Connect trusted platform authentication and real profile catalog/data partition before enabling profile switches or app-wide lock claims. No cached permission or synthetic authentication in production."
+      "next_action": "Read preceding Foundation 53263999787 result, correct actual failures, then promote rp010-explorer-credential-lock-candidate on unchanged main and verify exact cumulative Foundation (900 expected) and Planning. Implement actual profile catalog and partition admission before enabling switches; do not treat manual Explorer lock as app-wide or key isolation."
     },
     {
       "id": "RP-011",
