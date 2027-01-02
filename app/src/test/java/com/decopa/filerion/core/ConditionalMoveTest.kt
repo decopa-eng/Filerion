@@ -183,4 +183,75 @@ class ConditionalMoveTest {
         assertEquals(source,changed.actualSource)
         assertEquals(target,changed.actualTarget)
     }
+    @Test fun persistentMoveJournalReopensAndNeverReplaysConfirmedOrPendingEffect() {
+        val dir = java.nio.file.Files.createTempDirectory("move-journal")
+        try {
+            val plan = intent()
+            val provider = Provider()
+            val journal = ConditionalMoveJournal(dir,plan)
+            assertEquals(ConditionalMove.Result.COMMITTED,ConditionalMove.execute(plan,provider,journal))
+            val reopened = ConditionalMoveJournal(dir,plan)
+            assertEquals(ConditionalMove.Phase.COMMITTED,reopened.read(plan.id)?.phase)
+            assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(plan,provider,reopened))
+            assertEquals(1,provider.calls)
+            val pendingPlan = intent()
+            val interrupted = ConditionalMoveJournal(dir,pendingPlan)
+            val first = ConditionalMove.Record(pendingPlan,ConditionalMove.Phase.INTENT)
+            val pending = first.copy(phase=ConditionalMove.Phase.REMOVAL_PENDING)
+            assertTrue(interrupted.begin(first))
+            assertFalse(interrupted.begin(first))
+            assertFalse(interrupted.transition(first,first.copy(phase=ConditionalMove.Phase.COMMITTED)))
+            assertTrue(interrupted.transition(first,pending))
+            val restored = ConditionalMoveJournal(dir,pendingPlan)
+            assertEquals(pending,restored.read(pendingPlan.id))
+            val untouched = Provider()
+            assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(pendingPlan,untouched,restored))
+            assertEquals(0,untouched.calls)
+            assertEquals(source,untouched.actualSource)
+            assertFalse(restored.transition(first,pending))
+        } finally { dir.toFile().deleteRecursively() }
+    }
+
+    @Test fun persistentMoveJournalRejectsDifferentIntentCorruptionAndMissingPriorRecord() {
+        val dir = java.nio.file.Files.createTempDirectory("move-journal")
+        try {
+            val plan = intent()
+            val journal = ConditionalMoveJournal(dir,plan)
+            val first = ConditionalMove.Record(plan,ConditionalMove.Phase.INTENT)
+            assertTrue(journal.begin(first))
+            val altered = plan.copy(source=source.copy(version="different"))
+            val other = ConditionalMoveJournal(dir,altered)
+            val provider = Provider()
+            assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(altered,provider,other))
+            assertEquals(0,provider.calls)
+            val p = dir.resolve("${plan.id}.move.0")
+            val original = java.nio.file.Files.readAllBytes(p)
+            assertFalse(original.toString(Charsets.UTF_8).contains(source.objectId))
+            assertFalse(original.toString(Charsets.UTF_8).contains(source.version))
+            val corrupt = original.copyOf().apply { this[lastIndex] = if (this[lastIndex] == 48.toByte()) 49.toByte() else 48.toByte() }
+            java.nio.file.Files.write(p,corrupt)
+            assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(plan,provider,journal))
+            assertArrayEquals(corrupt,java.nio.file.Files.readAllBytes(p))
+            java.nio.file.Files.write(p,original)
+            assertTrue(journal.transition(first,first.copy(phase=ConditionalMove.Phase.REMOVAL_PENDING)))
+            java.nio.file.Files.delete(p) // fixture simulates lost prior record
+            assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(plan,provider,journal))
+            assertEquals(0,provider.calls)
+            assertEquals(source,provider.actualSource)
+            assertTrue(java.nio.file.Files.exists(dir.resolve("${plan.id}.move.1")))
+
+            // An orphaned or partially written operation still occupies its
+            // full logical reservation. Do not fill the remaining slots with
+            // new operations while earlier pending records need them.
+            repeat(ConditionalMoveJournal.MAX_ENTRIES/3-1) { n ->
+                java.nio.file.Files.write(dir.resolve("${UUID(0,n.toLong())}.move.0"),byteArrayOf(1))
+            }
+            val blocked = intent()
+            val full = ConditionalMoveJournal(dir,blocked)
+            assertEquals(ConditionalMove.Result.UNRESOLVED,ConditionalMove.execute(blocked,provider,full))
+            assertNull(full.read(blocked.id))
+            assertEquals(0,provider.calls)
+        } finally { dir.toFile().deleteRecursively() }
+    }
+
 }

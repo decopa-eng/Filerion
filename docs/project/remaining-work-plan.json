@@ -2025,13 +2025,23 @@
         {
           "base": "badc359b543f237430a1097533ca80c9f9e355c7",
           "scope": "Before promotion fix two concrete conditional move contract defects: null source observation conflated confirmed absence and unavailable observation, and pending journal was not reread after the last external pre-effect observation. Explicit PRESENT/CONFIRMED_ABSENT/UNKNOWN source presence, authoritative absence required for confirmation; reread exact pending record immediately before sole conditional effect, refuse on unreadable or mismatched journal. Two of the five new synthetic test methods expanded for lost absence evidence after acknowledgement and lost journal after pre-effect observation. No production effect path or additional test count. Candidate plus corrections promoted only after prior exact Foundation success; 880 methods expected."
+        },
+        {
+          "base": "6e04b4dbeb17183719837a4c52f411e43c1f5ab4",
+          "scope": "Candidate persistent conditional-move journal bound to one exact approved intent. Versioned, length-delimited SHA-256 intent commitment includes both scoped objects, names, versions, representation, evidence, qualification and UUID; only commitment/UUID/phase/checksum persisted, no raw provider metadata. Three exclusive append-only slots, legal phase transitions only, exact readback, file and directory force required, no overwrite/delete/repair/fallback. Dedicated existing single-owner private directory; reserve all three slots per observed operation (256 operations, 768 records, 256 bytes/record), orphan/partial records occupy full reservation. Unknown/malformed/changed-intent or missing preceding record blocks replay. Two new host tests exercise real private journal reopen, terminal/pending no replay, malformed and missing prior records, different intent, protected bytes and capacity. No production provider or journal caller, no general directory/power-loss/rollback/authentication guarantee; exact CI pending, expected 882 tests.",
+          "prior_foundation": {
+            "run": 53252550529,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53252550499
         }
       ],
       "residual_blockers": [
-        "New conditional move candidate including explicit absence and pending journal guard requires exact changed-source build/lint/regression (880 expected).",
-        "Conditional move candidate has no qualified production provider or persistent durable journal implementation; source removal remains disabled. Native rename/replace execution, physical atomicity, durability, alias and metadata update guarantees remain open."
+        "Exact preceding conditional-move and new persistent journal build/lint/regression still require CI receipts.",
+        "Persistent journal is a candidate for an isolated single-owner private workspace; production integration, provider conditional effects, actual device directory force/power-loss and alias qualification remain open. Native rename/replace execution is not admitted."
       ],
-      "next_action": "Verify exact cumulative Foundation (880 expected) and Planning. Inspect actual failures only; implement bounded persistent journal and candidate conditional mutation contracts where supported, without activating unqualified provider effects. Do not infer authority from absence, hash, flags or acknowledgement alone."
+      "next_action": "Read preceding Foundation 53252550529 result, inspect real failures only, then promote rp007-persistent-move-journal-candidate on unchanged main and verify exact cumulative Foundation (882 expected). No provider mutation until qualified effect and production journal integration; no automatic record deletion."
     },
     {
       "id": "RP-008",
