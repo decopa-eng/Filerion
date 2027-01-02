@@ -6,8 +6,8 @@ on:
     paths:
       - 'scripts/probe_connect_android.py'
       - 'docs/quality/probes/OkHttpDavProbe.kt'
-      - 'app/src/main/java/com/decopa/filerion/core/DavBasicCredential.kt'
-      - 'app/src/main/java/com/decopa/filerion/core/DavFolderClient.kt'
+      # Historical OkHttp-only research; current platform WebDAV changes
+      # are verified by Foundation including the isolated Connect APK.
       - '.github/workflows/connect-android-review.yml'
   workflow_dispatch:
 

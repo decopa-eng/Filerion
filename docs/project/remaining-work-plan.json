@@ -4278,10 +4278,16 @@
         {
           "base": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
           "scope": "RP-016 concrete WebDAV account/session isolation gap: per-request BASIC username could change while reusing another account's listing. Bind ephemeral session-local salted account tag before transport; account change retires exact session, no password in tag or persistence. Actual candidate permission and global sensitive epoch checked before credential factory, transport work and delivery; observed loss sticky, restored permission cannot revive old session. Connect screen joins global lock and exact preparation callback scope. Existing offline standard APK and no automatic connection preserved. Two focused host tests, 919 cumulative expected; CI pending."
+        },
+        {
+          "source": "d6e95be2151b3c559f7974e17b38cafd253d8ad2",
+          "run": 53291278197,
+          "job": 165036050058,
+          "scope": "Historical unadopted OkHttp packaging probe stopped before build at old two-activity/no-service manifest guard. Correct unrelated shared credential/client path trigger; preserve old fail-closed guard, manual and material probe-change triggers. Current PlatformDavTransport and both actual APKs remain covered by mandatory Foundation."
         }
       ],
       "residual_blockers": [
-        "Exact changed-source 919-test Foundation and Planning pending. Other protocol-specific admission, sanitized profile import/export, network identity and physical provider/runtime remain open. Candidate permission conservatively required before any WebDAV network request."
+        "Exact changed-source 919-test Foundation 53291278204 pending; Planning 53291278180 passed. Historical OkHttp probe not applicable to current PlatformDavTransport change; any future DEP-015 consideration requires explicit new baseline."
       ],
       "next_action": "Review exact 919-test CI, then close remaining common Connect account/root credential and sanitized profile configuration gaps, with protocol adapters and device evidence at affected tasks."
     },
