@@ -29,4 +29,41 @@ class PeerSubnetTest {
         assertTrue(PeerSubnet.admits(ip(10,128,0,1),9,ip(10,255,255,254)))
         assertFalse(PeerSubnet.admits(ip(10,128,0,1),9,ip(10,127,255,254)))
     }
+    @Test fun approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement() {
+        val local = ip(192,168,12,9)
+        val remote = ip(192,168,12,10)
+        val initial = PeerLocalLink.Snapshot("fixture0",1,24)
+        var observation = initial
+        var now = 0L
+        var failObservation = false
+        fun link() = PeerLocalLink(local,{
+            if (failObservation) throw java.io.IOException("Interface unavailable")
+            observation
+        },{ now })
+        val approved = link()
+        assertTrue(approved.admitsRemote(remote))
+        observation = initial.copy(index=2)
+        // Throttled I/O observation may not sample yet, but action admission must.
+        assertFalse(approved.stopped())
+        assertTrue(approved.stopped(force=true))
+        observation = initial
+        assertTrue(approved.stopped(force=true))
+        assertFalse(approved.admitsRemote(remote))
+        val periodic = link()
+        observation = initial.copy(prefix=25)
+        now += 500_000_000L
+        assertTrue(periodic.stopped())
+        observation = initial
+        val unavailable = link()
+        failObservation = true
+        assertTrue(unavailable.stopped(force=true))
+        failObservation = false
+        assertTrue(unavailable.stopped(force=true))
+        val retired = link()
+        retired.retire()
+        assertTrue(retired.stopped(force=true))
+        assertFalse(retired.admitsRemote(remote))
+        assertTrue(link().admitsRemote(remote))
+    }
+
 }

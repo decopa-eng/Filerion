@@ -4703,12 +4703,23 @@
         {
           "base": "96b9cb15763de0181357aa347d103eff3861aaa7",
           "scope": "Pairing worker's pre-action epoch check did not reach persistent mutation: add cooperative cancellation inside serialized PeerTrustStore enrollment before temporary file/write and immediately before atomic publication, and forget before binding revocation/deletion; cancelled temporary records removed, late denied forget retains trust but never revives a revoked binding. AndroidKeyStore checks exact live authority immediately before key generation; no destructive rollback of uncertain/completed OS effects. Pairing passes exact captured epoch callback. One host regression across observed pre-publication points and forget boundaries, cumulative 932 expected. No additional network/dependency/permissions."
+        },
+        {
+          "source": "96b9cb15763de0181357aa347d103eff3861aaa7",
+          "run": 53302006279,
+          "job": 165069722281,
+          "scope": "Exact 931/931 Foundation, 146 reports, zero failures/errors/skips; signed standard zero-permission 6379701-byte APK and signed lint-passing Connect two-permission 6379813-byte APK. Global pairing/transfer lock code compiled; Planning passed."
+        },
+        {
+          "base": "0c241582dfb0c2aead205bbabae5bbb31ba82b48",
+          "scope": "Local network continuity defect: previous discovery/transfer worker created a fresh interface snapshot after explicit confirmation. Now capture exact per-address PeerLocalLink during approved inventory refresh, retain it through discovery hint/confirmation/worker/connection admission, force immediate recheck before effect and hint delivery, use sticky throttled checks only during I/O. Observed permission/link loss retires prior inventory and hints; completed private receipt/local save survives. One focused deterministic regression, cumulative 933 expected. No new permission/dependency; interface sampling cannot prove actual Android Network identity, unchanged SSID/network replacement or scope Android DNS-SD to a single network."
         }
       ],
       "residual_blockers": [
-        "96b9cb1 Planning 53302006268 passed; Foundation 53302006279 pending at review. New 932-test changed-source Foundation/Planning required. Actual network identity beyond interface sampling, discovery/listener scope and full 19-criterion coverage remain open; device final. Cancellation is cooperative and cannot retract completed OS mutations."
+        "Exact 931-test global lock Foundation and Planning passed, receipt retained. Pairing mutation 932 Foundation 53302606287 in_progress; changed 933-test Foundation/Planning required.",
+        "Actual Android Network identity/socket and DNS-SD registration scope remain unqualified without separately reviewed permission/admission change. Sampled interface continuity is not route/network identity; full 19-criterion coverage and physical/device final."
       ],
-      "next_action": "Verify exact changed Foundation, then address actual network identity and discovery/offer revocation gaps. Reuse existing peer and recovery fixtures."
+      "next_action": "Review exact changed CI, then address remaining concrete listener/discovery scope and criterion evidence; do not repeat unchanged fixtures."
     },
     {
       "id": "RP-022",

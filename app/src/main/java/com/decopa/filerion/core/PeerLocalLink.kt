@@ -35,10 +35,17 @@ internal object PeerSubnet {
  * transfer. Samples locally without additional network traffic or threads.
  * Terminal on observed change or ambiguous inventory. An unchanged snapshot
  * does not establish actual route/VPN/network identity. */
-internal class PeerLocalLink(private val address: InetAddress) {
-    private data class Snapshot(val name: String, val index: Int, val prefix: Int)
+internal class PeerLocalLink internal constructor(
+    private val address: InetAddress,
+    private val observe: () -> Snapshot,
+    private val nowNanos: () -> Long = System::nanoTime
+) {
+    internal data class Snapshot(val name: String, val index: Int, val prefix: Int)
 
-    private fun sample(): Snapshot {
+    constructor(address: InetAddress) : this(address,{ sample(address) })
+
+    companion object {
+    private fun sample(address: InetAddress): Snapshot {
         val iface = NetworkInterface.getByInetAddress(address)
             ?: throw IOException("Selected local interface missing")
         if (!iface.isUp || iface.isLoopback) throw IOException("Selected local interface unavailable")
@@ -50,20 +57,28 @@ internal class PeerLocalLink(private val address: InetAddress) {
         if (!PeerSubnet.localHost(address,prefix)) throw IOException("Selected subnet rejected")
         return Snapshot(iface.name,iface.index,prefix)
     }
+    }
 
-    private val approved = sample()
-    private var lastSample = System.nanoTime()
+    private val approved = observe().also {
+        require(it.name.isNotEmpty() && it.index > 0 && PeerSubnet.localHost(address,it.prefix))
+    }
+    private var lastSample = nowNanos()
     private var lost = false
 
-    fun admitsRemote(remote: InetAddress): Boolean =
-        PeerSubnet.admits(address,approved.prefix,remote)
+    @Synchronized fun admitsRemote(remote: InetAddress): Boolean =
+        !lost && PeerSubnet.admits(address,approved.prefix,remote)
 
-    @Synchronized fun stopped(): Boolean {
+    /** Use immediate observations at admission/delivery boundaries. Only
+     * ongoing cooperative I/O sampling is throttled. Loss is terminal. */
+    @Synchronized fun stopped(force: Boolean = false): Boolean {
         if (lost) return true
-        val now = System.nanoTime()
-        if (now-lastSample < 500_000_000L) return false
+        val now = nowNanos()
+        if (!force && now-lastSample in 0 until 500_000_000L) return false
         lastSample = now
-        lost = try { sample() != approved } catch (_: Exception) { true }
+        lost = try { observe() != approved } catch (_: Exception) { true }
         return lost
     }
+
+    @Synchronized fun retire() { lost = true }
+    override fun toString() = "PeerLocalLink(redacted)"
 }
