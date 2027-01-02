@@ -28,7 +28,7 @@ internal class FtpsLanTransport private constructor(
     /** Always consumes and clears the caller's password array. */
     fun execute(work: FtpsBrowserSession.Work,password: CharArray): Boolean {
         try {
-            if(credential.get()!=null ||
+            if(credential.get()!=null || !permitted() || work.cancelled ||
                 !FtpsReadChannelCandidate.validCredential(approvedSpec.username,password))
                 throw IOException("FTPS credential rejected")
             credential.set(password)

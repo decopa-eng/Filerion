@@ -4536,10 +4536,16 @@
         {
           "base": "9285ef7ae0345b490136ca5b3c265e72337b3817",
           "scope": "SMB session reconnect continuity: exact upstream SMBJ v0.15.0 commit c7f50d327361fc1a8cf915f30e44ecab3b749e70 ConnectionContext.getServerGuid API inspected. First sealed/authenticated connection establishes nonzero GUID; changed/missing subsequent negotiate GUID rejects before authentication, changed during authentication rejects before share, sticky authority suppresses old selections and late delivery; clear on close. Existing numeric network binding and SMB3.1.1 frame gate retained. GUID is server-asserted, not independent peer authentication or immutable identity. One focused host regression, 931 expected; changed isolated package and Foundation required."
+        },
+        {
+          "source": "641ee53d1886950bff791fabcdab6b583fbdbf5d",
+          "run": 53300789939,
+          "job": 165065971568,
+          "scope": "Exact changed SMB candidate Kotlin/Java compile passed with server GUID continuity API; Planning passed. Full package and Foundation verdicts separately required."
         }
       ],
       "residual_blockers": [
-        "Changed-source 931-test Foundation, isolated SMB package/Planning pending. Previous exact SMB candidate signed/lint and Planning passed; receipt retained: 53300081728/job 165063740387.",
+        "Exact SMB compile and Planning passed; 931-test Foundation 53300789672 and isolated package 53300789791 not yet accepted. Retain separate exact receipts when complete.",
         "DEP-009 and exact graph publisher/distribution admission open. NTLMv2 plus observed GUID continuity is not independently pinned peer identity; actual Android LAN/provider, route and handle lifecycle final."
       ],
       "next_action": "Verify exact changed package and 931 Foundation; inspect remaining material source/publisher gaps, then record explicit dependency disposition and continue independent ready tasks."
@@ -4552,7 +4558,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [],
       "steps": [
         "Reuse Commons Net evidence",
@@ -4570,7 +4576,27 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "source": "44ac7f58f123b6c2ec6e495109a9bee90b8d4348",
+          "run": 52141632154,
+          "scope": "Reuse three controlled explicit FTPS JVM loopback fixtures with pinned Commons Net 3.13.0 and Commons IO 2.21.0; no effective graph or publisher admission."
+        },
+        {
+          "source": "c208789bb44d67f29be34c6077b31d39379ce43b",
+          "run": 52142310639,
+          "scope": "Reuse historical signed/lint FTPS Android package, exact two JARs, four notices and two permissions. Current component inventory differs."
+        },
+        {
+          "base": "641ee53d1886950bff791fabcdab6b583fbdbf5d",
+          "scope": "FTPS candidate had no global Explorer lock or live BrowserSession authority. Bind exact process epoch, retire on lock/foreground loss except permission-only pause, reject stale dialog/credential/worker delivery, preserve one-shot password wipe and explicit AUTH TLS/peer/data checks. Update obsolete manifest inventory with current shared strict checker plus one nonexported FTPS activity. No new dependency or permission. Existing host sticky revocation regression reused; targeted isolated APK and Planning only."
+        }
+      ],
+      "residual_blockers": [
+        "Changed isolated FTPS APK and Planning pending. Exact Commons Net/IO graph, publisher/source/distribution admission and actual Android TLS/remote provider/device remain open. No production admission."
+      ],
+      "next_action": "Review exact changed package; resolve remaining material admission or transport gaps; do not rerun unchanged localhost fixtures."
     },
     {
       "id": "RP-021",

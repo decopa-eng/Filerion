@@ -18,6 +18,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.*
 import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.AppSensitiveSessions
 import java.io.IOException
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.SynchronousQueue
@@ -29,7 +30,9 @@ internal class FtpsCandidateActivity : Activity() {
     companion object {
         private val worker=ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
-    private var active = false
+    @Volatile private var active = false
+    @Volatile private var grant: SensitiveSessionEpoch.Token? = null
+    private val globalRevoke: () -> Unit = { retire(); finish() }
     private var screen = Any()
     private var permissionPending = false
     private var permissionReturned = false
@@ -41,7 +44,8 @@ internal class FtpsCandidateActivity : Activity() {
     private var secret: EditText? = null
     private var notice: String? = null
 
-    private fun permitted() = packageName == "com.decopa.filerion.ftpstest" &&
+    private fun permitted() = grant?.let { AppSensitiveSessions.epoch.current(it) } == true &&
+        packageName == "com.decopa.filerion.ftpstest" &&
         checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED &&
         (android.os.Build.VERSION.SDK_INT < 37 ||
             checkSelfPermission(LocalNetworkAccess.PERMISSION) == PackageManager.PERMISSION_GRANTED)
@@ -49,11 +53,20 @@ internal class FtpsCandidateActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!AppSensitiveSessions.canEnter(applicationContext)) { finish(); return }
+        grant=AppSensitiveSessions.epoch.capture()
+        if (grant==null) { finish(); return }
+        AppSensitiveSessions.add(globalRevoke)
         active = true
         render()
     }
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AppSensitiveSessions.canEnter(applicationContext) ||
+            grant?.let { AppSensitiveSessions.epoch.current(it) } != true ||
+            browser?.admitted == false) {
+            retire(); finish(); return
+        }
         active = true
         if (permissionReturned) {
             permissionReturned=false
@@ -89,11 +102,19 @@ internal class FtpsCandidateActivity : Activity() {
 
     private fun confirm(message: String,action: ()->Unit) {
         val owner=screen
-        dialog=AlertDialog.Builder(this).setTitle(R.string.ftps_candidate_title)
+        val d=AlertDialog.Builder(this).setTitle(R.string.ftps_candidate_title)
             .setMessage(message).setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (active && screen===owner && permitted()) action()
-            }.create().also { it.show() }
+            .setPositiveButton(R.string.connect_continue,null).create()
+        dialog=d
+        d.setOnDismissListener { if(dialog===d) dialog=null }
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if(active && screen===owner && permitted() && dialog===d) {
+                d.dismiss()
+                action()
+            }
+        }
     }
 
     private fun abandon() {
@@ -106,11 +127,16 @@ internal class FtpsCandidateActivity : Activity() {
     private fun choosePassword(work: FtpsBrowserSession.Work?) {
         val owner=browser ?: return
         if(work==null) return
-        if(!active || !permitted() || pending!=null || running) {
-            owner.abandon(work); return
+        if(!active || !permitted() || !owner.admitted || work.cancelled || pending!=null || running) {
+            owner.abandon(work); render(); return
         }
         pending=work
         render()
+        if(!active || browser!==owner || pending!==work || !permitted() || !owner.admitted || work.cancelled) {
+            owner.abandon(work)
+            if(active && browser===owner && pending===work) { pending=null; render() }
+            return
+        }
         val input=EditText(this).apply {
             hint=getString(R.string.ftps_candidate_password)
             inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
@@ -129,8 +155,8 @@ internal class FtpsCandidateActivity : Activity() {
                 val password=CharArray(input.text.length)
                 for(i in password.indices) password[i]=input.text[i]
                 input.text.clear()
-                if(!active || !permitted() || pending!==work ||
-                    transport?.acceptsPassword(password)!=true) {
+                if(!active || !permitted() || browser!==owner || !owner.admitted ||
+                    pending!==work || work.cancelled || transport?.acceptsPassword(password)!=true) {
                     password.fill('\u0000')
                 } else {
                     dispatched=true
@@ -143,18 +169,26 @@ internal class FtpsCandidateActivity : Activity() {
                     if(!dispatched && active && pending===work) abandon()
                 }
                 d.show()
+                d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
     }
 
     private fun dispatch(work: FtpsBrowserSession.Work,password: CharArray) {
         val owner=browser
         val adapter=transport
-        if(!active || owner==null || adapter==null || pending!==work || running || !permitted()) {
+        if(!active || owner==null || adapter==null || pending!==work || running || !permitted() ||
+            !owner.admitted || work.cancelled) {
             password.fill('\u0000'); abandon(); return
         }
         running=true
         notice=getString(R.string.connect_working)
         render()
+        if(!active || browser!==owner || pending!==work || !permitted() || !owner.admitted || work.cancelled) {
+            password.fill('\u0000')
+            owner.abandon(work)
+            if(active && browser===owner && pending===work) { pending=null; running=false; render() }
+            return
+        }
         try {
             worker.execute {
                 var ran=false
@@ -163,6 +197,7 @@ internal class FtpsCandidateActivity : Activity() {
                 finally { password.fill('\u0000') }
                 runOnUiThread {
                     if(!active || browser!==owner || pending!==work) return@runOnUiThread
+                    if(!permitted() || !owner.admitted) { retire(); finish(); return@runOnUiThread }
                     pending=null; running=false
                     val userCancelled=work.cancelled
                     val completed=if(ran) owner.finish(work) else owner.abandon(work)
@@ -184,22 +219,26 @@ internal class FtpsCandidateActivity : Activity() {
 
     private fun prepare(adapter: FtpsLanTransport) {
         if (!active || running || browser!=null || !permitted()) return
+        val epoch=grant ?: return
         running=true
         notice=getString(R.string.connect_working)
         render()
+        if(!active || grant!==epoch || !permitted() || !running) return
         try {
             worker.execute {
                 val prepared=try {
                     FtpsBrowserSession(FtpsReadOnly(adapter.approvedSpec,adapter,
-                        AppCopyWorkspace.get(applicationContext)))
+                        AppCopyWorkspace.get(applicationContext))) {
+                        active && grant===epoch && permitted()
+                    }
                 } catch (_: Exception) { null }
                 runOnUiThread {
-                    if (!active || isFinishing) {
+                    if (!active || isFinishing || grant!==epoch || !running) {
                         prepared?.close()
                         return@runOnUiThread
                     }
                     running=false
-                    if (prepared==null || !permitted()) {
+                    if (prepared==null || !permitted() || !prepared.admitted) {
                         prepared?.close()
                         notice=getString(R.string.ftps_candidate_failed)
                         render()
@@ -221,6 +260,9 @@ internal class FtpsCandidateActivity : Activity() {
 
     private fun render() {
         if (!active) return
+        if (grant?.let { AppSensitiveSessions.epoch.current(it) } != true || browser?.admitted==false) {
+            retire(); finish(); return
+        }
         screen=Any()
         val owner=screen
         val root=LinearLayout(this).apply {
@@ -270,14 +312,9 @@ internal class FtpsCandidateActivity : Activity() {
             val account=field(R.string.ftps_candidate_account,128)
             val folder=field(R.string.connect_folder,8192,"/")
             button(R.string.connect_validate) {
-                val context=applicationContext
+                val epoch=grant ?: return@button
                 val adapter=FtpsLanTransport.create(origin.text.toString(),account.text.toString(),
-                    folder.text.toString()) {
-                    context.packageName=="com.decopa.filerion.ftpstest" &&
-                    context.checkSelfPermission(Manifest.permission.INTERNET)==PackageManager.PERMISSION_GRANTED &&
-                    (android.os.Build.VERSION.SDK_INT<37 ||
-                        context.checkSelfPermission(LocalNetworkAccess.PERMISSION)==PackageManager.PERMISSION_GRANTED)
-                }
+                    folder.text.toString()) { active && grant===epoch && permitted() }
                 if (adapter==null) { origin.error=getString(R.string.connect_invalid); return@button }
                 val spec=adapter.approvedSpec
                 val detail="ftps://"+spec.host+":"+spec.port+"\n"+spec.username+"\n"+
@@ -319,21 +356,31 @@ internal class FtpsCandidateActivity : Activity() {
         setContentView(ScrollView(this).apply { isFillViewport=true; addView(root) })
     }
 
-    override fun onPause() {
+    private fun retire(keepPermissionRequest: Boolean = false) {
         active=false
-        secret?.text?.clear()
-        dialog?.dismiss(); dialog=null; secret=null
-        if (!permissionPending) {
-            stopWork()
-            browser?.close(); browser=null; transport=null; pending=null
-            finish()
+        screen=Any()
+        if (!keepPermissionRequest) {
+            grant=null
+            permissionPending=false
+            permissionReturned=false
         }
+        stopWork()
+        browser?.close(); browser=null; transport=null; pending=null; running=false
+        secret?.text?.clear(); secret=null
+        val oldDialog=dialog; dialog=null
+        oldDialog?.dismiss()
+    }
+
+    override fun onPause() {
+        val expectedPermissionPause=permissionPending && browser==null && !running
+        retire(keepPermissionRequest=expectedPermissionPause)
+        if (!expectedPermissionPause) finish()
         super.onPause()
     }
 
     override fun onDestroy() {
-        stopWork()
-        browser?.close(); browser=null; pending=null; transport=null
+        AppSensitiveSessions.remove(globalRevoke)
+        retire()
         super.onDestroy()
     }
 }
