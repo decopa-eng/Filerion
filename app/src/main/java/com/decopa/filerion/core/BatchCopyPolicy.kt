@@ -53,45 +53,104 @@ internal class BatchStagePlan private constructor(
     rows: List<BatchCopyRow>
 ) {
     val rows: List<BatchCopyRow> = java.util.Collections.unmodifiableList(ArrayList(rows))
-    private val consumed = java.util.concurrent.atomic.AtomicBoolean(false)
+    val runId: java.util.UUID = java.util.UUID.randomUUID()
+    private val ids = rows.map { java.util.UUID.randomUUID() }
+    private val results = ArrayList<Outcome>()
+    private var started = false
+    private var finished = false
+    private var paused = false
+    private var executing = false
 
     enum class State { SKIPPED, PREPARED, FAILED, CANCELLED, NOT_ATTEMPTED }
     data class Outcome(val row: BatchCopyRow, val state: State,
                        val operationId: java.util.UUID? = null,
                        val receipt: PrivateStageReceipt? = null)
+    data class Slice(val outcomes: List<Outcome>,val paused: Boolean)
 
-    /** Trusted synchronous scoped staging adapter only. Stop on first
-     * failure/cancel; never roll back or retry any earlier item. */
+    /** No persisted authority or confirmed byte-offset resume. A subsequent
+     * slice starts only previously unstarted items from byte zero. */
+    fun matchesFresh(current: DirectoryResult.Entries): Boolean =
+        current.complete && current.treeIdentity == source.treeIdentity &&
+            current.entries.size == source.entries.size &&
+            current.entries.associateBy { it.documentId } == source.entries.associateBy { it.documentId }
+
+    private fun snapshot() = Slice(java.util.Collections.unmodifiableList(ArrayList(results)),paused)
+    private fun stopRemaining() {
+        while (results.size < rows.size) {
+            val row = rows[results.size]
+            results.add(Outcome(row,if (row.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT)
+                State.NOT_ATTEMPTED else State.SKIPPED))
+        }
+        paused = false
+        finished = true
+    }
+
+    @Synchronized fun endPaused(): Slice {
+        if (executing || !paused || finished) throw java.io.IOException("No paused batch")
+        stopRemaining()
+        return snapshot()
+    }
+
     fun execute(cancelled: () -> Boolean,
-                stage: (DirectoryEntry,java.util.UUID) -> PrivateStageReceipt): List<Outcome> {
-        if (!consumed.compareAndSet(false,true)) throw java.io.IOException("Batch plan already consumed")
-        var stopped = false
-        val outcomes = rows.map { row ->
-            when {
-                row.status != BatchCopyStatus.AVAILABLE_IN_SNAPSHOT -> Outcome(row,State.SKIPPED)
-                stopped -> Outcome(row,State.NOT_ATTEMPTED)
-                cancelled() || Thread.currentThread().isInterrupted -> {
-                    stopped = true
-                    Outcome(row,State.CANCELLED)
+                stage: (DirectoryEntry,java.util.UUID) -> PrivateStageReceipt): List<Outcome> =
+        runSlice(source,false,cancelled,{ false },stage).outcomes
+
+    /** Worker-confined serial execution. Pause is cooperative at a verified
+     * item boundary, not an interrupt of a stream. Stop on first failure,
+     * never retry an attempted ID. Recheck a complete fresh observation on
+     * continuation; caller must still establish current grants per item. */
+    @Synchronized
+    fun runSlice(current: DirectoryResult.Entries, resume: Boolean,
+                 cancelled: () -> Boolean, pauseRequested: () -> Boolean,
+                 stage: (DirectoryEntry,java.util.UUID) -> PrivateStageReceipt): Slice {
+        if (executing || finished || (if (resume) !paused else started))
+            throw java.io.IOException("Batch slice unavailable")
+        if (!matchesFresh(current) || (!resume && current !== source)) {
+            if (resume) { stopRemaining(); return snapshot() }
+            throw java.io.IOException("Invalid initial batch observation")
+        }
+        executing = true
+        started = true
+        paused = false
+        try {
+            while (results.size < rows.size) {
+                val index = results.size
+                val row = rows[index]
+                if (row.status != BatchCopyStatus.AVAILABLE_IN_SNAPSHOT) {
+                    results.add(Outcome(row,State.SKIPPED))
+                    continue
                 }
-                else -> {
-                    val id = java.util.UUID.randomUUID()
-                    try {
-                        val receipt = stage(row.source,id)
-                        if (receipt.operationId != id || receipt.evidence.bytes != row.source.sizeBytes)
-                            throw java.io.IOException("Batch receipt mismatch")
-                        Outcome(row,State.PREPARED,id,receipt)
-                    } catch (failure: Exception) {
-                        stopped = true
-                        if (failure is InterruptedException) Thread.currentThread().interrupt()
-                        Outcome(row,if (failure is StagedCopy.Cancelled ||
-                            failure is InterruptedException || Thread.currentThread().isInterrupted ||
-                            cancelled()) State.CANCELLED else State.FAILED,id)
-                    }
+                if (cancelled() || Thread.currentThread().isInterrupted) {
+                    results.add(Outcome(row,State.CANCELLED))
+                    stopRemaining()
+                    break
+                }
+                if (pauseRequested()) {
+                    paused = true
+                    break
+                }
+                val id = ids[index]
+                val entry = current.entries.single { it.documentId == row.source.documentId }
+                try {
+                    val receipt = stage(entry,id)
+                    if (receipt.operationId != id || receipt.evidence.bytes != row.source.sizeBytes)
+                        throw java.io.IOException("Batch receipt mismatch")
+                    results.add(Outcome(row,State.PREPARED,id,receipt))
+                } catch (failure: Exception) {
+                    if (failure is InterruptedException) Thread.currentThread().interrupt()
+                    results.add(Outcome(row,if (failure is StagedCopy.Cancelled ||
+                        failure is InterruptedException || Thread.currentThread().isInterrupted ||
+                        cancelled()) State.CANCELLED else State.FAILED,id))
+                    stopRemaining()
                 }
             }
+            if (results.size == rows.size) finished = true
+            return snapshot()
+        } finally {
+            executing = false
+            // Unexpected callback failure must not leave a resumable attempt.
+            if (!paused && !finished) stopRemaining()
         }
-        return java.util.Collections.unmodifiableList(outcomes)
     }
 
     companion object {

@@ -313,6 +313,13 @@
     <string name="folder_copy_notice">Complete bounded source observation, not a target reservation. Select a file to copy it individually to a new document. Create the desired destination folders yourself. Empty folders are listed but not created. No recursive deletion or automatic folder creation.</string>
     <string name="folder_copy_file_confirm">Copy %1$s to a new document? Its source will be rechecked; the destination is chosen separately.</string>
     <string name="folder_copy_blocked">Folder copy plan or file not admitted: incomplete, changed, unsupported, conflicting or outside the bounded scope. No destination write authorized.</string>
+    <string name="batch_pause_request">Pause after current file</string>
+    <string name="batch_pause_requested">Pause requested — finishing current file</string>
+    <string name="batch_pause_title">Batch preparation paused</string>
+    <string name="batch_pause_notice">Run %1$s\nVerified copies: %2$d · remaining items: %3$d. Continue starts only unattempted files from the beginning after a fresh source listing and grant checks. No byte-offset resume, background queue or restart resume. Ending keeps prepared copies.</string>
+    <string name="batch_pause_resume">Continue unstarted files</string>
+    <string name="batch_pause_stale">Source listing changed or cannot be verified. Remaining files were not started; prepared copies stay in recovery.</string>
+    <string name="batch_pause_end">End preparation</string>
     <string name="batch_preview">Batch copy preview</string>
     <string name="batch_notice">%1$d / %2$d appear available · %3$s. Snapshot only; no files copied and no write access verified. Names may be shortened for display.</string>
     <string name="batch_budget">Available items exceed the proposed 128 MiB batch budget.</string>

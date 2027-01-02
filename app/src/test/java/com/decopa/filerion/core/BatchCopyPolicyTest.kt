@@ -179,4 +179,57 @@ class BatchCopyPolicyTest {
         s.end()
         assertNull(s.selectedVisible(listOf(a,b),l))
     }
+    @Test fun batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns() {
+        val a = file("a",bytes=3)
+        val b = file("b",bytes=4)
+        val source = listing(a,b).copy(treeIdentity=TreeListingIdentity("p","r","r","r"))
+        val target = listing().copy(treeIdentity=TreeListingIdentity("p","t","t","t"))
+        fun queue() = requireNotNull(BatchStagePlan.create(source,listOf(a,b),target))
+        val first = queue()
+        val other = queue()
+        assertNotEquals(first.runId,other.runId)
+        val root = java.nio.file.Files.createTempDirectory("batch-pause")
+        try {
+            val stager = PrivateCopyStager(root)
+            val calls = mutableListOf<Pair<DirectoryEntry,java.util.UUID>>()
+            fun stage(entry: DirectoryEntry,id: java.util.UUID): PrivateStageReceipt {
+                calls.add(entry to id)
+                return stager.stage(id,{ java.io.ByteArrayInputStream(ByteArray(requireNotNull(entry.sizeBytes).toInt())) },
+                    requireNotNull(entry.sizeBytes),entry.sizeBytes)
+            }
+            val paused = first.runSlice(source,false,{ false },{ calls.isNotEmpty() },::stage)
+            assertTrue(paused.paused)
+            assertEquals(1,paused.outcomes.size)
+            assertEquals(BatchStagePlan.State.PREPARED,paused.outcomes.single().state)
+            val firstReceipt = requireNotNull(paused.outcomes.single().receipt)
+            assertEquals(firstReceipt,stager.revalidate(firstReceipt.operationId))
+            val independent = other.execute({ false },::stage)
+            assertTrue(independent.all { it.state == BatchStagePlan.State.PREPARED })
+            val fresh = source.copy(entries=source.entries.map { it.copy() })
+            val resumed = first.runSlice(fresh,true,{ false },{ false },::stage)
+            assertFalse(resumed.paused)
+            assertEquals(2,resumed.outcomes.size)
+            assertSame(fresh.entries[1],calls.last().first)
+            assertEquals(firstReceipt,resumed.outcomes.first().receipt)
+            assertEquals(4,calls.map { it.second }.toSet().size)
+            try { first.runSlice(fresh,true,{ false },{ false },::stage); fail("Replay") }
+            catch (_: java.io.IOException) {}
+            val stale = queue()
+            assertTrue(stale.runSlice(source,false,{ false },{ true },::stage).paused)
+            val changed = fresh.copy(entries=listOf(a,b.copy(sizeBytes=5)))
+            assertTrue(stale.runSlice(changed,true,{ false },{ false },::stage).outcomes.all {
+                it.state == BatchStagePlan.State.NOT_ATTEMPTED
+            })
+            val cancelled = queue()
+            assertTrue(cancelled.runSlice(source,false,{ false },{ true },::stage).paused)
+            val stopped = cancelled.runSlice(fresh,true,{ true },{ false },::stage)
+            assertEquals(listOf(BatchStagePlan.State.CANCELLED,BatchStagePlan.State.NOT_ATTEMPTED),
+                stopped.outcomes.map { it.state })
+            val ended = queue()
+            assertTrue(ended.runSlice(source,false,{ false },{ true },::stage).paused)
+            assertTrue(ended.endPaused().outcomes.all { it.state == BatchStagePlan.State.NOT_ATTEMPTED })
+            assertEquals(4,calls.size)
+        } finally { root.toFile().deleteRecursively() }
+    }
+
 }

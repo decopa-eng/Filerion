@@ -347,6 +347,7 @@ class MainActivity : Activity() {
         }
         return sampler::accept
     }
+    private var batchPauseRequest: AtomicBoolean? = null
     private var recoveryLoading = false
     private var exportNotice: Int? = null
 
@@ -425,6 +426,7 @@ class MainActivity : Activity() {
     }
 
     private fun cancelQuery(keepBatch: Boolean = false) {
+        batchPauseRequest = null
         if (!keepBatch) batchPublication = null
         selection.end()
         passiveResult = null
@@ -3311,7 +3313,7 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun prepareBatchCopies(tab: ExplorerTab<Uri>, plan: BatchStagePlan) {
+    private fun prepareBatchCopies(tab: ExplorerTab<Uri>, plan: BatchStagePlan,resume: Boolean = false) {
         if (!allowScopedSnapshot(tab,plan.source)) return
         val selectedTrail = tab.trail
         val root = tab.root
@@ -3320,6 +3322,8 @@ class MainActivity : Activity() {
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
+        val pause = AtomicBoolean(false)
+        batchPauseRequest = pause
         loading = true
         exportLoading = true
         exportNotice = null
@@ -3327,32 +3331,55 @@ class MainActivity : Activity() {
         val observer = transferObserver(token)
         try {
             task = worker.submit {
-                val outcomes = try {
-                    val importer = SafCopyImporter(applicationContext,AppCopyWorkspace.get(applicationContext))
-                    plan.execute({ cancellation.isCanceled || !storageSession.current(session) }) { entry,id ->
-                        if (!storageSession.current(session)) throw StagedCopy.Cancelled()
-                        importer.stage(root,selectedTrail.currentId,entry,plan.source,id,
-                            requireNotNull(entry.sizeBytes),cancellation,observer)
+                var stale = false
+                var denied = false
+                val slice = try {
+                    val current = if (resume) SafRootReader(applicationContext).list(root,cancellation,
+                        selectedTrail.currentId,selectedTrail.parentId) else plan.source
+                    val observed = current as? DirectoryResult.Entries
+                    if (observed == null || !plan.matchesFresh(observed)) {
+                        stale = resume
+                        denied = current == DirectoryResult.Failure(ListingFailure.DENIED)
+                        if (resume) plan.endPaused() else null
+                    } else {
+                        val importer = SafCopyImporter(applicationContext,AppCopyWorkspace.get(applicationContext))
+                        plan.runSlice(observed,resume,
+                            { cancellation.isCanceled || !storageSession.current(session) },
+                            { pause.get() }) { entry,id ->
+                            if (!storageSession.current(session)) throw StagedCopy.Cancelled()
+                            importer.stage(root,selectedTrail.currentId,entry,observed,id,
+                                requireNotNull(entry.sizeBytes),cancellation,observer)
+                        }
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
                         tree != root || trail !== selectedTrail || result !== plan.source) return@runOnUiThread
+                    batchPauseRequest = null
                     loading = false
                     exportLoading = false
                     signal = null
                     task = null
-                    if (!storageSession.current(session) || !listingGrantsPresent(root,selectedTrail) ||
+                    if (denied || !storageSession.current(session) || !listingGrantsPresent(root,selectedTrail) ||
                         plan.rows.any { it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT &&
                             !previewGrantsPresent(root,selectedTrail.currentId,it.source) }) {
                         clearDeniedListing()
                         message = R.string.access_denied
                         exportNotice = R.string.export_interrupted
                         render()
+                    } else if (stale) {
+                        // The paused scope is no longer current. Keep completed
+                        // private receipts for recovery; never expose stale rows.
+                        result = null
+                        exportNotice = R.string.batch_pause_stale
+                        load()
                     } else {
-                        exportNotice = if (outcomes == null) R.string.export_failed else null
+                        exportNotice = if (slice == null) R.string.export_failed else null
                         render()
-                        if (outcomes != null) showBatchPreparation(tab,plan.source,outcomes)
+                        if (slice != null) {
+                            if (slice.paused) showPausedBatch(tab,plan,slice)
+                            else showBatchPreparation(tab,plan.source,slice.outcomes)
+                        }
                     }
                 }
             }
@@ -3360,6 +3387,28 @@ class MainActivity : Activity() {
             cancelQuery()
             exportNotice = R.string.export_failed
             render()
+        }
+    }
+
+    private fun showPausedBatch(tab: ExplorerTab<Uri>,plan: BatchStagePlan,slice: BatchStagePlan.Slice) {
+        if (!slice.paused || !allowScopedSnapshot(tab,plan.source)) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.batch_pause_title)
+            .setMessage(getString(R.string.batch_pause_notice,plan.runId.toString(),
+                slice.outcomes.count { it.state == BatchStagePlan.State.PREPARED },
+                plan.rows.size-slice.outcomes.size))
+            .setNegativeButton(R.string.batch_pause_end,null)
+            .setPositiveButton(R.string.batch_pause_resume,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,plan.source) { prepareBatchCopies(tab,plan,resume=true) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,plan.source) {
+                val ended = plan.endPaused()
+                showBatchPreparation(tab,plan.source,ended.outcomes)
+            }
         }
     }
 
@@ -8322,6 +8371,20 @@ class MainActivity : Activity() {
                 isIndeterminate = true
                 contentDescription = getString(R.string.transfer_wait)
             }.also { column.addView(it, LinearLayout.LayoutParams(-1, -2)) }
+        }
+        val pause = batchPauseRequest
+        if (pause != null && active && exportLoading && loading) {
+            column.addView(Button(this).apply {
+                setText(if (pause.get()) R.string.batch_pause_requested else R.string.batch_pause_request)
+                isEnabled = !pause.get()
+                setOnClickListener {
+                    if (batchPauseRequest === pause && active && loading && exportLoading) {
+                        pause.set(true)
+                        setText(R.string.batch_pause_requested)
+                        isEnabled = false
+                    }
+                }
+            })
         }
         val primaryPanel = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         if (pair != null) primaryPanel.addView(text(getString(R.string.pane_active), 14f, accent, true))

@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-008",
-  "next_implementation": "RP-008",
+  "next_implementation": "RP-009",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -2577,7 +2577,7 @@
         "RP-005",
         "RP-006"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-007",
         "REQ-008",
@@ -2623,7 +2623,25 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "28fd80fbbec919075801e51c1c78a49a6e4abcfe",
+          "scope": "Foreground bounded batch staging queue: existing 32-item/128 MiB limits, stable per-run UUID and distinct per-item IDs, serial slices, pause request tied to exact active UI instance at verified file boundary, no mid-stream pause or offset claim. Explicit continuation starts only previously unattempted items at byte zero, fresh complete exact namespace and metadata set comparison and existing per-item scoped grant/containment checks; mismatched/unavailable source listing ends remaining work and reloads, retained completed copies stay in recovery. Exact slice admission and no replay of attempted items, cancellation isolated to current run, failure stops later items. EN/TR pause, continue and end dialog; new BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns exercises actual private stages, fresh rows, independent IDs, stale observation, cancellation and terminal no replay. Foreground only, no persisted queue, content-version/byte-offset resume, background scheduler or notification action admission. Expected 890 tests; exact CI pending.",
+          "prior_foundation": {
+            "run": 53257992832,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53257992859,
+          "prior_vault": 53257992810
+        }
+      ],
+      "residual_blockers": [
+        "New foreground queue slice and pause UI requires exact changed-source build/lint/regression.",
+        "Persistent bounded queue, restart reconciliation, confirmed offset/current content version, notification stop identity and OS scheduler qualification remain open; no destructive automatic resume or background execution enabled."
+      ],
+      "next_action": "Read preceding Foundation 53257992832 result, correct actual failures if any, then promote rp009-foreground-queue-candidate on unchanged main and verify exact cumulative Foundation (890 expected). If prior RP-008 CI succeeds, record bounded cleanup/restore software verification retaining explicit provider trash, undo and original-location restore residuals. Continue persistent queue reconciliation without restoring grants or replaying effects."
     },
     {
       "id": "RP-010",
