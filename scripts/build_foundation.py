@@ -17,7 +17,7 @@ from probe_sdk import properties, license_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 # Update atomically whenever adding or removing production unit tests.
-EXPECTED_UNIT_TESTS = 924
+EXPECTED_UNIT_TESTS = 925
 
 # Reject removal of either explicit transfer exclusion, including future
 # credential/device-protected domains. Build/lint and packaged manifest checks
@@ -327,7 +327,9 @@ def packaged_identity(badging, package, expected_permissions):
             "min_sdk":29,"target_sdk":37,"debuggable":True,
             "launcher":ACTIVITY_PREFIX+"MainActivity","permissions":sorted(permissions)}
 
-def packaged_tree(xmltree):
+def packaged_tree(xmltree, expected_activities=None):
+    if expected_activities is None:
+        expected_activities = ACTIVITIES
     observed = {}
     isolated_pdf = False
     # AAPT xmltree emits element attributes before child elements.
@@ -369,7 +371,7 @@ def packaged_tree(xmltree):
         observed[names[0]] = value != 0
     if not isolated_pdf:
         raise ValueError("Missing PDF isolated service")
-    if observed != ACTIVITIES:
+    if observed != expected_activities:
         raise ValueError("Unexpected packaged activity surface")
     if not re.search(r'(?m)^[ \t]*A: android:allowBackup(?:\([^)]*\))?=\(type 0x12\)0x0\b',application):
         raise ValueError("Packaged allowBackup is not false")

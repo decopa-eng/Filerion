@@ -121,7 +121,7 @@ class DavNavigationTest {
         }
     }
 
-    @Test fun partialListAllowsOnlyObservedKnownBoundedFile() {
+    @Test fun partialListIsDisplayOnlyUntilCompleteRefresh() {
         val n = nav()
         val good = row(listOf("share"),"a",false)
         val unknown = row(listOf("share"),"b",false,null)
@@ -131,14 +131,19 @@ class DavNavigationTest {
         assertTrue(n.accept(result(load,good,unknown,tooLarge,folder,failed=2)))
         val v = requireNotNull(n.current)
         assertFalse(v.listing.complete)
-        assertTrue(n.canRead(v,good))
+        assertFalse(n.canRead(v,good))
         assertFalse(n.canRead(v,good.copy()))
         assertFalse(n.canRead(v,unknown))
         assertFalse(n.canRead(v,tooLarge))
         assertFalse(n.canRead(v,folder))
         assertNull(n.enter(v,good))
-        assertNotNull(n.enter(v,folder))
+        assertNull(n.enter(v,folder))
+        val complete = refresh(n,good,unknown,tooLarge,folder)
+        assertTrue(complete.listing.complete)
         assertFalse(n.canRead(v,good))
+        assertTrue(n.canRead(complete,good))
+        assertFalse(n.canRead(complete,unknown))
+        assertNotNull(n.enter(complete,folder))
     }
 
     @Test fun invalidRootsAndDepthBoundaryRejected() {

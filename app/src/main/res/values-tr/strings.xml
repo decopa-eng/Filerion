@@ -414,7 +414,8 @@
     <string name="connect_password">Parola</string>
     <string name="connect_staged">Doğrulanmış özel kopya korundu. Yerel dosya yöneticisindeki Kurtarma bölümünden inceleyin. Harici dosya oluşturulmadı.</string>
     <string name="connect_cancelled">İptal istendi veya tamamlandı. Özel kurtarma kopyası kalabilir.</string>
-    <string name="connect_partial">Kısmi liste: %1$d başarısız öğe.</string>
+    <string name="connect_partial">Kısmi liste: %1$d başarısız öğe. Yalnızca görüntüleme; açmadan veya kopyalamadan önce yenileyin.</string>
+    <string name="connect_partial_blocked">Öğe açmadan veya kopyalamadan önce yenileyip eksiksiz liste alın.</string>
     <string name="connect_dir">Klasör · %1$s</string>
     <string name="connect_file">%1$s · %2$s bayt</string>
     <string name="connect_unknown">bilinmiyor</string>

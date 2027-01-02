@@ -55,7 +55,7 @@ internal class DavNavigation private constructor(
     fun refresh(): Load? = begin(path)
 
     fun enter(view: View, entry: DavEntry): Load? {
-        if (closed || pending != null || visible !== view || !entry.collection ||
+        if (closed || pending != null || visible !== view || !view.listing.complete || !entry.collection ||
             view.listing.entries.none { it === entry } || path.size >= 32) return null
         val target = path + entry.name
         if (endpoint.resource(target,true) != entry.resource) return null
@@ -107,7 +107,7 @@ internal class DavNavigation private constructor(
 
     /** UI preflight only. Worker must still use the importer and cancellation checks. */
     fun canRead(view: View, entry: DavEntry): Boolean =
-        !closed && pending == null && visible === view && !entry.collection &&
+        !closed && pending == null && visible === view && view.listing.complete && !entry.collection &&
             view.listing.entries.any { it === entry } &&
             entry.bytes?.let { it in 0..DavFileImporter.MAX_BYTES } == true
 

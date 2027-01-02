@@ -414,7 +414,8 @@
     <string name="connect_password">Password</string>
     <string name="connect_staged">Verified private copy retained. Use Recovery in the local file manager to inspect it. No external file was created.</string>
     <string name="connect_cancelled">Cancellation requested or completed. A private recovery copy may remain.</string>
-    <string name="connect_partial">Partial listing: %1$d failed entries.</string>
+    <string name="connect_partial">Partial listing: %1$d failed entries. Display only; refresh before opening or copying.</string>
+    <string name="connect_partial_blocked">Refresh and obtain a complete listing before opening or copying an item.</string>
     <string name="connect_dir">Folder · %1$s</string>
     <string name="connect_file">%1$s · %2$s bytes</string>
     <string name="connect_unknown">unknown</string>

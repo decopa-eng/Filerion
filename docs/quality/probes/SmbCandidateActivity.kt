@@ -245,7 +245,9 @@ internal class SmbCandidateActivity : Activity() {
             worker.execute {
                 val prepared=try {
                     SmbBrowserSession(SmbReadOnly(adapter.approvedSpec,adapter,
-                        AppCopyWorkspace.get(applicationContext)))
+                        AppCopyWorkspace.get(applicationContext))) {
+                        active && permitted() && approval.isCurrent()
+                    }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || isFinishing || networkApproval!==approval) {

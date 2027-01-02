@@ -18,6 +18,7 @@ from probe_toolchain import fetch as fetch_toolchain, verify_sha
 from probe_connect_candidate import CENTRAL, fetch, sha, LIMIT
 from probe_sdk import properties, license_fingerprint
 from smb_candidate_inputs import candidate_rows, NEW
+from build_foundation import ACTIVITIES, packaged_identity, packaged_tree
 
 ROOT=Path(__file__).resolve().parents[1]
 PKG="com.decopa.filerion.smbpackage"
@@ -203,15 +204,13 @@ def main():
                 sorted(permissions)!=sorted(candidate_permissions)):
                 raise ValueError("APK identity/permission drift")
             tree=run([str(bt/"aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],capture_output=True,text=True,timeout=30).stdout
-            if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',tree):
-                raise ValueError("Cleartext policy drift")
-            if re.search(r'(?m)^\s*E: (provider|service|receiver|activity-alias)\b',tree):
-                raise ValueError("Unexpected component")
-            names=re.findall(r'(?m)^\s*A: android:name(?:\([^)]*\))?="(com\.decopa\.filerion\.[^"]+Activity)"',tree)
-            activities=["MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity"]
-            if lan_ui: activities.append("SmbCandidateActivity")
-            if sorted(names)!=sorted("com.decopa.filerion."+n for n in activities):
-                raise ValueError("Activity inventory drift")
+            # Use the same strict manifest policy as the standard build,
+            # with only the explicitly approved nonexported candidate activity.
+            expected_activities = dict(ACTIVITIES)
+            if lan_ui:
+                expected_activities["com.decopa.filerion.SmbCandidateActivity"] = False
+            packaged_identity(badging,PKG,candidate_permissions)
+            packaged_tree(tree,expected_activities)
             run([str(bt/"apksigner"),"verify",str(apk)],timeout=30)
             found=set(); definitions=0; dex_bytes=0
             with zipfile.ZipFile(apk) as archive:

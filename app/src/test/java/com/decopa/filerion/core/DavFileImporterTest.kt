@@ -124,10 +124,15 @@ class DavFileImporterTest {
         }
     }
 
-    @Test fun unknownResponseLengthAndPartialListingCanImportKnownRow() {
+    @Test fun partialListingNeverOpensTransportAndUnknownResponseLengthStillWorksForCompleteListing() {
         val stager = PrivateCopyStager(temp.newFolder().toPath())
-        val receipt = DavFileImporter({_,_ -> Reply(target,contentLength=null)},stager)
-            .stage(endpoint,parent,DavListing(listOf(entry),1),entry,id)
+        var calls = 0
+        val importer = DavFileImporter({_,_ -> calls++; Reply(target,contentLength=null)},stager)
+        reject { importer.stage(endpoint,parent,DavListing(listOf(entry),1),entry,id) }
+        assertEquals(0,calls)
+        assertNull(phase(stager))
+        val receipt = importer.stage(endpoint,parent,snapshot,entry,id)
+        assertEquals(1,calls)
         assertEquals(3L,receipt.evidence.bytes)
         assertEquals(CopyPhase.VERIFIED,phase(stager))
     }

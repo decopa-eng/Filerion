@@ -329,4 +329,27 @@ class DavSessionTest {
         assertFalse(s.busy)
         assertNotNull(s.refresh())
     }
+    @Test fun partialMultistatusCannotAuthorizeReadUntilFreshCompleteListing() {
+        val partial = xml.toString(Charsets.UTF_8).replace("</d:multistatus>",
+            "<d:response><d:href>/share/denied</d:href><d:status>HTTP/1.1 403 Forbidden</d:status></d:response></d:multistatus>").toByteArray()
+        var complete = false
+        var reads = 0
+        val s = session(listing=DavPropfindTransport { req,_ ->
+            DavPropfindResponse(req.uri,207,"application/xml",if (complete) xml else partial)
+        },file=DavFileTransport { req,_ -> reads++; response(req) })
+        val first = loaded(s)
+        assertFalse(first.listing.complete)
+        assertEquals(1,first.listing.failed)
+        assertNull(s.stage(first,first.listing.entries.single()))
+        assertEquals(0,reads)
+        complete = true
+        val fresh = loaded(s)
+        assertTrue(fresh.listing.complete)
+        assertNull(s.stage(first,first.listing.entries.single()))
+        val work = requireNotNull(s.stage(fresh,fresh.listing.entries.single()))
+        assertTrue(work.run())
+        assertEquals(DavSession.Status.STAGED,s.finish(work)?.status)
+        assertEquals(1,reads)
+    }
+
 }

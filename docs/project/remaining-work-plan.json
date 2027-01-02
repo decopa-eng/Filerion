@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-016",
-  "next_implementation": "RP-016",
+  "next_task": "RP-017",
+  "next_implementation": "RP-017",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -4211,7 +4211,7 @@
         "RP-003",
         "RP-010"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-021",
         "REQ-022",
@@ -4304,13 +4304,29 @@
           "run": 53292250182,
           "job": 165039126163,
           "scope": "Exact 921/921 in 146 reports, zero failures/errors/skips; standard signed 6361221-byte zero-permission APK and signed lint-passing Connect 6361337-byte APK with exactly INTERNET and ACCESS_LOCAL_NETWORK. Portable WebDAV profile codec regression and changed UI compile verified; actual chooser and physical/runtime unqualified."
+        },
+        {
+          "source": "812ac6c9d674aaa06bdd1bb7448520db50581fec",
+          "run": 53293076747,
+          "job": 165041711283,
+          "scope": "924/924 Foundation, 146 reports, zero failures/errors/skips; both signed APKs, standard zero permissions and isolated Connect exact two permissions/lint. Three protocol sticky authority regressions passed. Planning passed."
+        },
+        {
+          "source": "812ac6c9d674aaa06bdd1bb7448520db50581fec",
+          "run": 53293076752,
+          "job": 165041711281,
+          "scope": "Exact isolated SMB Kotlin/Java compile passed; five pinned JAR hashes; no APK/runtime or adoption. SMB packaging 53293076745/job165041711325 failed at outdated component inventory after build. Current strict Foundation manifest validator reused for SMB package with exactly one nonexported candidate activity, preserves isolated nonexported PDF service, no extra components/permissions. Actual isolated SMB browser now receives live permission/network observation. Changed candidate evidence pending."
+        },
+        {
+          "source": "812ac6c9d674aaa06bdd1bb7448520db50581fec",
+          "scope": "17/17 bounded criterion evidence and residual mapping: docs/quality/RP-016-BOUNDED-DISPOSITION-20270102.json"
         }
       ],
       "residual_blockers": [
-        "Exact 921-test portability Foundation 53292250182 and Planning 53292250165 passed; receipt retained. Changed-source 924-test Foundation 53293076747 and Planning 53293076831 pending; actual adapter integration and physical gates remain.",
-        "Candidate SFTP/SMB/FTPS authority contract implemented but actual adapter injection, production admission and physical provider/runtime remain open. Full credential persistence and network identity depend on affected provider/profile gates. No imported trust or automatic connection."
+        "Bounded common software verification only. Actual provider-specific adapters, persistent profile-scoped credentials, trust/key import, network identity and runtime remain at RP-018/019/020/021/023/027 and final RP-046/047; no production network admission or canonical product PASS.",
+        "SMB candidate packaging manifest correction and live callback integration pending exact changed-source CI; not treated as passed."
       ],
-      "next_action": "Verify exact 924-test Foundation and Planning, reconcile all 17 RP-016 criteria against existing and new evidence, then move to ready RP-017 bounded integration without claiming production acceptance."
+      "next_action": "Reuse exact 924-test Foundation and SMB compile; resolve provider-specific remaining admission at dependent tasks; verify candidate packaging correction without repeating unrelated probes."
     },
     {
       "id": "RP-017",
@@ -4322,7 +4338,7 @@
         "RP-004",
         "RP-005"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [],
       "steps": [
         "Wire foreground listing/read and verified fresh export",
@@ -4342,7 +4358,17 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "71ce2f4581e9606a8b2e82a91724d08ac260658d",
+          "scope": "RP-017 acceptance requires rejection of partial multistatus as operation authority. Prior parser/GUI correctly exposed partial listing but navigation and direct importer allowed observed successful rows to authorize actions. Keep typed partial display and refresh; deny navigation and private copy from incomplete snapshot in both coordinator and importer before network/journal. Preserve known-size complete read and unknown HTTP Content-Length handling. Replace obsolete permissive regression assertions; one new session test with actual partial XML fixture, 925 total expected. No remote mutation or new dependency."
+        }
+      ],
+      "residual_blockers": [
+        "Exact 925-test Foundation and Planning pending. Strong remote version identity/freshness, selected read/export integration and conditional-write policy remain; actual provider/runtime final."
+      ],
+      "next_action": "Review changed-source 925-test CI; continue exact selected remote version/freshness verification without enabling writes."
     },
     {
       "id": "RP-018",
@@ -14479,8 +14505,8 @@
       "RP-010"
     ],
     "foundation_rule": "Reuse accepted/bounded software evidence. Resolve applicable residuals at their dependent task or final physical gate; reopen early only for a concrete defect or newly admitted scope.",
-    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-015 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
+    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-017 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
     "current_priority": "RP-011",
-    "current_ready_implementation": "RP-016"
+    "current_ready_implementation": "RP-017"
   }
 }

@@ -67,7 +67,7 @@ internal class DavFileImporter(private val transport: DavFileTransport,
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
         check()
-        if (parent.size >= 32 || listing.entries.size > 512 || listing.failed !in 0..512 ||
+        if (parent.size >= 32 || !listing.complete || listing.entries.size > 512 || listing.failed !in 0..512 ||
             listing.entries.size + listing.failed > 512 || entry.collection ||
             listing.entries.any { it.name.length > DestinationNamePolicy.MAX_UTF8_BYTES } ||
             listing.entries.none { it === entry } ||

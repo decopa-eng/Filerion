@@ -491,6 +491,11 @@ internal class ConnectActivity : Activity() {
                 setOnItemClickListener { _,_,position,_ ->
                     if (active && screen === identity && session === owner && !owner.busy) {
                         val row = rows.getOrNull(position) ?: return@setOnItemClickListener
+                        if (!view.listing.complete) {
+                            notice = R.string.connect_partial_blocked
+                            renderSession()
+                            return@setOnItemClickListener
+                        }
                         if (row.collection) owner.enter(view,row)?.let { request(it) }
                         else if (owner.canStage(view,row)) {
                             showDialog(getString(R.string.connect_copy),

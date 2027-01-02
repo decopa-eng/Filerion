@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-02",
+  "source": "812ac6c9d674aaa06bdd1bb7448520db50581fec",
+  "foundation": "docs/quality/FOUNDATION-53293076747.json",
+  "status": "software_verified",
+  "scope": "Bounded common candidate software evidence, not complete production capability or canonical PASS. Class references point to reused cumulative host evidence, not individual receipt extraction. Explicit residuals preserved.",
+  "criteria": [
+    {
+      "test": "TST-021",
+      "canonical_status": "not_run",
+      "evidence": "SftpReadOnlyTest; SmbReadOnlyTest; FtpsReadOnlyTest; PlatformDavTransportTest",
+      "residual": "Actual provider negotiation/Android and independent SMB peer identity."
+    },
+    {
+      "test": "TST-022",
+      "canonical_status": "not_run",
+      "evidence": "WebDavListingTest; DavFolderClientTest; DavFileImporterTest; SftpReadOnlyTest; SmbReadOnlyTest; FtpsReadOnlyTest",
+      "residual": "Complete-list gate changed in RP-017, CI pending; real provider versions and FTPS admission."
+    },
+    {
+      "test": "TST-041",
+      "canonical_status": "not_run",
+      "evidence": "DavBasicCredentialTest; DavSessionTest; DavPortableProfileTest",
+      "residual": "Persistent provider/profile credential implementation and external logs."
+    },
+    {
+      "test": "TST-042",
+      "canonical_status": "not_run",
+      "evidence": "DavSessionTest.liveAuthorityLossIsStickyBeforeDuringAndAfterWorker; basicAccountChangeRetiresOldListingBeforeCredentialTransmission",
+      "residual": "SSH/OAuth real lifecycle at provider tasks."
+    },
+    {
+      "test": "TST-134",
+      "canonical_status": "not_run",
+      "evidence": "LocalNetworkAccess; ConnectActivity; SmbNetworkApproval; DavSessionTest; three candidate browser revocation tests",
+      "residual": "Actual permission/provider/system discovery runtime."
+    },
+    {
+      "test": "TST-161",
+      "canonical_status": "not_run",
+      "evidence": "HttpsEndpointTest; PlatformDavTransportTest; SftpReadOnlyTest; SmbReadOnlyTest",
+      "residual": "Actual SSH/SMB/FTPS adapter trust and policy."
+    },
+    {
+      "test": "TST-186",
+      "canonical_status": "not_run",
+      "evidence": "SMB-ANDROID-COMPILE-53293076752.json; historical SFTP candidate records; SmbReadOnlyTest",
+      "residual": "Real Android/protocol capability, approved library and compatibility review."
+    },
+    {
+      "test": "TST-200",
+      "canonical_status": "not_run",
+      "evidence": "SmbNetworkApproval; prior peer network scope evidence",
+      "residual": "Actual Android network identity and discovery RP-021."
+    },
+    {
+      "test": "TST-214",
+      "canonical_status": "not_run",
+      "evidence": "SmbReadOnlyTest; FtpsReadOnlyTest; SftpReadOnlyTest",
+      "residual": "Actual protocol peer identity, control/data channel policy and admission."
+    },
+    {
+      "test": "TST-217",
+      "canonical_status": "not_run",
+      "evidence": "DavBasicCredentialTest; DavPortableProfileTest; DavFileImporterTest",
+      "residual": "Cloud upload token/version/confirmed range at RP-023/024."
+    },
+    {
+      "test": "TST-304",
+      "canonical_status": "not_run",
+      "evidence": "DavSessionTest.basicAccountChangeRetiresOldListingBeforeCredentialTransmission; DavBasicCredentialTest; SftpReadOnlyTest",
+      "residual": "Production account/profile/peer authentication."
+    },
+    {
+      "test": "TST-305",
+      "canonical_status": "not_run",
+      "evidence": "WebDavListingTest; DavNavigationTest; SftpReadOnlyTest; SmbReadOnlyTest; FtpsReadOnlyTest",
+      "residual": "Actual provider listing and changed RP-017 partial guard pending."
+    },
+    {
+      "test": "TST-306",
+      "canonical_status": "not_run",
+      "evidence": "DavFileImporterTest; existing private recovery checks; three remote browser tests",
+      "residual": "Actual remote publication and durable recovery, not enabled."
+    },
+    {
+      "test": "TST-307",
+      "canonical_status": "not_run",
+      "evidence": "DavSessionTest.liveAuthorityLossIsStickyBeforeDuringAndAfterWorker; SftpReadOnlyTest.revokedAuthorityIsStickyAndSuppressesLateVerifiedReceipt; SmbReadOnlyTest; FtpsReadOnlyTest",
+      "residual": "Actual adapter permission generation and physical/provider."
+    },
+    {
+      "test": "TST-344",
+      "canonical_status": "not_run",
+      "evidence": "DavSessionTest.basicAccountChangeRetiresOldListingBeforeCredentialTransmission; three remote browser tests",
+      "residual": "Encrypted profile-scoped records at provider/profile tasks."
+    },
+    {
+      "test": "TST-345",
+      "canonical_status": "not_run",
+      "evidence": "SftpConnectionSpec; historical exact host-key candidate fixtures; DavPortableProfileTest",
+      "residual": "Actual SSH key import and host change at RP-018."
+    },
+    {
+      "test": "TST-347",
+      "canonical_status": "not_run",
+      "evidence": "DavPortableProfileTest.canonicalRoundTripOnlyExplicitFields; malformedSecretTrustAndAuthorityFieldsRejectWholeProfile",
+      "residual": "WebDAV only; actual chooser and other protocols."
+    }
+  ]
+}
