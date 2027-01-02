@@ -3762,10 +3762,16 @@
           "run": 53285860669,
           "job": 165019050094,
           "scope": "Both AndroidX 1.10.0 exact signatures verified with current actual signer and parent, nine guards; old version not admitted. New exact graph, changed-dependency tests and R8 notice/JSR mapping observation configured, not yet run."
+        },
+        {
+          "base": "acc1ed93b5e078899ab6786d51e2629329df630b",
+          "run": 53286916486,
+          "job": 165022364050,
+          "scope": "Replacement graph probe failed before graph output; static review found missing closing Gradle dependencies brace and lost diagnostic output. Correct exact DSL and preserve bounded Gradle diagnostics, emit source inventory before notice gate. No dependency execution or adoption result."
         }
       ],
       "residual_blockers": [
-        "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
+        "Five replacement candidate binary/source publisher signatures verified, actual selected replacement graph and distribution notices/license clearance unresolved; no production import.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
       "next_action": "Review actual replacement graph, targeted interoperability and packaged notice/R8 evidence; resolve final corresponding-source and release obligations, no old graph fallback."
@@ -3977,13 +3983,19 @@
         {
           "base": "e527a2784a0bb343c8da044a2efb64f54a904e0f",
           "scope": "Global manual lock now closes process admission, blocks new profile operations and secondary screen recreation until exact successful Explorer credential unlock; extends existing two regressions, count 914. Exact newest Foundation pending. No device qualification."
+        },
+        {
+          "source": "e527a2784a0bb343c8da044a2efb64f54a904e0f",
+          "run": 53286036703,
+          "job": 165020213771,
+          "scope": "Final global lock Foundation PASS 914/914, zero failures/errors/skips, signed 6338417-byte zero-permission APK, no device runtime. Candidate profile ownership and application lock software regression accepted."
         }
       ],
       "residual_blockers": [
         "RP-011/DEP-012 production cipher/format admission remains blocked; no production activation.",
-        "Actual Android Keystore authorization/security level, StrongBox policy and resource evidence, per-profile key ownership and app-wide lock remain unqualified. Host cancellation is not a hardware or instantaneous lock guarantee."
+        "Candidate profile-bound record and application-wide lock software tests passed on e527a278; actual Android Keystore authorization, StrongBox, device resource and platform lifecycle qualification remain. Host cancellation is not hardware or instantaneous lock guarantee."
       ],
-      "next_action": "Review exact newest 914-test Foundation, correct concrete failures; qualify actual hardware and complete production cipher admission."
+      "next_action": "Qualify production creation/recovery integration against admitted cipher and profile owner; actual Android hardware and lifecycle final. Reuse exact 914-test Foundation result."
     },
     {
       "id": "RP-013",

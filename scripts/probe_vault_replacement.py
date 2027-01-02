@@ -216,8 +216,12 @@ def main():
         candidate_build = build.read_text()
         # Resolve actual Maven selection before executing the exact local JAR set.
         build.write_text(original+'\ndependencies { add("implementation", "'+TINK+'")\n'+
-            'constraints { add("implementation", "'+AX+'") { version { strictly("1.10.0") } } }\n'+TASK.read_text())
-        output=run(cmd+[":app:connectGraphProbe"],env=env,capture_output=True,text=True,timeout=300).stdout
+            'constraints { add("implementation", "'+AX+'") { version { strictly("1.10.0") } } } }\n'+TASK.read_text())
+        try:
+            output=run(cmd+[":app:connectGraphProbe"],env=env,capture_output=True,text=True,timeout=300).stdout
+        except subprocess.CalledProcessError as failure:
+            print((failure.stdout or "")[-16000:],(failure.stderr or "")[-16000:],flush=True)
+            raise
         lines=[l for l in output.splitlines() if l.startswith("CONNECT_GRAPH ")]
         if len(lines)!=1:
             raise ValueError("Graph result missing")
@@ -240,10 +244,10 @@ def main():
         source_scan=scan_source(source_path)
         binary_scan=scan_binary(local[AX])
         notices=read_notices(local[AX],False)+read_notices(source_path,True)
-        if not notices or source_scan["unclassified_leading_headers"] or binary_scan["nested_archives"] or binary_scan["native_members"]:
-            raise ValueError("Replacement notice/member residual")
         print("VAULT_REPLACEMENT_NOTICE "+json.dumps({"coordinate":AX,"source":source_scan,
             "binary":binary_scan,"notices":notices}),flush=True)
+        if not notices or source_scan["unclassified_leading_headers"] or binary_scan["nested_archives"] or binary_scan["native_members"]:
+            raise ValueError("Replacement notice/member residual")
         build.write_text(candidate_build)
         tests=app/"src/test/java/com/decopa/filerion/core"
         shutil.copy2(PROBES/"TinkVaultBackupCandidateTest.kt",tests/"TinkVaultBackupCandidateTest.kt")
