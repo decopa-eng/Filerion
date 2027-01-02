@@ -14,7 +14,9 @@ from pathlib import Path
 from probe_vault_publisher import (ROOT, EVIDENCE, PRIOR, SCOPES, FPR, gpg, verify, fetch, sha, LIMIT)
 
 JSR = "com.google.code.findbugs:jsr305:3.0.2"
-JSR_PIN = "A413F67D71BEEC23ADD0CE0ACB43338E060CF9FA"
+JSR_PINS = ("3DBC5D7DC2FB8DD68AA429BD353A436E043E3145", "7616EB882DAF57A11477AAF559A252FB1199D873")
+GSON = "com.google.code.gson:gson:2.13.2"
+FIRST = ROOT / "docs/quality/VAULT-CERTIFIED-KEYS-53282566747.json"
 PREVIOUS = ROOT / "docs/quality/VAULT-PUBLISHER-52231489453.json"
 ANCHOR = ROOT / "docs/quality/VAULT-PUBLISHER-TRUST-LEADS.json"
 KEY_LIMIT = 262144
@@ -24,7 +26,7 @@ VKS = "https://keys.openpgp.org/vks/v1/by-fingerprint/"
 
 def retrieve_certificate(fingerprint, path, deadline):
     if not FPR.fullmatch(fingerprint) or fingerprint not in {
-        *(v[0] for v in SCOPES.values()), JSR_PIN
+        SCOPES[GSON][0], *JSR_PINS
     }:
         raise ValueError("Unscoped fingerprint")
     for prefix in (KEYSERVER, VKS):
@@ -97,14 +99,30 @@ def main():
         raise ValueError("Historical evidence mismatch")
     prior = {r["coordinate"]: r for r in origin["records"]}
     rows = {r["coordinate"]: r for r in graph["records"]}
-    scoped = {**{k: v[0] for k, v in SCOPES.items()}, JSR: JSR_PIN}
-    if set(rows) != set(scoped) | {"androidx.annotation:annotation-jvm:1.8.2"}:
+    if set(rows) != set(SCOPES) | {JSR, "androidx.annotation:annotation-jvm:1.8.2"}:
         raise ValueError("Unexpected graph")
     deadline = time.monotonic() + 360
-    results = []
+    first = json.loads(FIRST.read_text())
+    if (first["run_id"] != 53282566747 or first["conclusion"] != "success" or
+        first["commit"] != "4e09f70dfebb98b357dfac70476b4aac319a4d63" or
+        first["verified_binary_and_source_pairs"] != 2):
+        raise ValueError("First certificate receipt mismatch")
+    results = [r for r in first["artifacts"] if r["both_signatures_verified"]]
+    if {r["coordinate"] for r in results} != set(SCOPES) - {GSON}:
+        raise ValueError("First receipt successful scope")
+    for item in results:
+        row = rows[item["coordinate"]]
+        observations = item["observations"]
+        if (item["pinned_primary"] != SCOPES[item["coordinate"]][0] or
+            len(observations) != 2 or
+            [(x["artifact"], x["artifact_sha256"]) for x in observations] !=
+            [(".jar", row["sha256"]), ("-sources.jar", row["source_archive"]["sha256"])] or
+            not all(x["signature_verified"] and x["strong_hash"] for x in observations)):
+            raise ValueError("First successful signature receipt drift")
+    scoped = [(GSON, SCOPES[GSON][0]), *((JSR, x) for x in JSR_PINS)]
     with tempfile.TemporaryDirectory(prefix="filerion-certified-keys-") as temp:
         work = Path(temp)
-        for i, (coordinate, fingerprint) in enumerate(scoped.items()):
+        for i, (coordinate, fingerprint) in enumerate(scoped):
             item = {"coordinate": coordinate, "pinned_primary": fingerprint,
                     "both_signatures_verified": False}
             try:
@@ -153,7 +171,7 @@ def main():
             print("VAULT_CERTIFIED_KEY_ARTIFACT " + json.dumps(item), flush=True)
     print("VAULT_CERTIFIED_KEY_RESULT " + json.dumps({
         "commit": os.environ["GITHUB_SHA"], "artifacts": results,
-        "verified_binary_and_source_pairs": sum(x["both_signatures_verified"] for x in results),
+        "verified_binary_and_source_pairs": len({x["coordinate"] for x in results if x["both_signatures_verified"]}),
         "androidx": "unchanged historical expired signature; not re-run",
         "full_closure": False, "license_clearance": False,
         "dependency_adoption": False, "candidate_executed": False

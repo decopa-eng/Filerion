@@ -1,0 +1,201 @@
+{
+  "commit": "4e09f70dfebb98b357dfac70476b4aac319a4d63",
+  "artifacts": [
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "pinned_primary": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+      "both_signatures_verified": true,
+      "certificate_sha256": "e722724f099e8ebfaf4f93102b23bc68fb0a1767688ac78efe15428d16bbfb6b",
+      "transport": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x",
+      "certified_import": true,
+      "observations": [
+        {
+          "artifact": ".jar",
+          "artifact_sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+          "signature_sha256": "f8a1d2c928cdd18b6380835abc1402a024c5c5dfe8cfb2859bf95c99661ae221",
+          "signature_verified": true,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEY_CONSIDERED",
+            "SIG_ID",
+            "GOODSIG",
+            "VALIDSIG",
+            "TRUST_UNDEFINED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+              "primary": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+              "date": "2026-10-16",
+              "timestamp": "1792152591",
+              "hash_algorithm": "10"
+            }
+          ],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        },
+        {
+          "artifact": "-sources.jar",
+          "artifact_sha256": "2391f70aaf3ae470bde35101240a7f55ddeeb93844ab43da2ebce6c6661559d4",
+          "signature_sha256": "20ead11e507fb73ac48a2c4b6efdfd80d8f0b89b2629cb64a62e88f5fd060884",
+          "signature_verified": true,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEY_CONSIDERED",
+            "SIG_ID",
+            "GOODSIG",
+            "VALIDSIG",
+            "TRUST_UNDEFINED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+              "primary": "73976C9C39C1479B84E2641A5A68A2249128E2C6",
+              "date": "2026-10-16",
+              "timestamp": "1792152590",
+              "hash_algorithm": "10"
+            }
+          ],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        }
+      ]
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "pinned_primary": "C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7",
+      "both_signatures_verified": false,
+      "certificate_sha256": "abdff93da4cc637ff344e2a7b7edbc84b53ff26c7c8148ef89a93c3d5cf47a6c",
+      "transport": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x",
+      "reason": "'utf-8' codec can't decode byte 0xc3 in position 182: invalid continuation byte"
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+      "pinned_primary": "EE0CA873074092F806F59B65D364ABAA39A47320",
+      "both_signatures_verified": true,
+      "certificate_sha256": "3d602f57b31f1c9309780ccd65fcbf2f4421c05507dac126534bda2eddb0b02e",
+      "transport": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x",
+      "certified_import": true,
+      "observations": [
+        {
+          "artifact": ".jar",
+          "artifact_sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc",
+          "signature_sha256": "55d25995dbf9301f96d6c4dc0ff8f32ae738a15eec2b19c323f6cf9c6d6b4328",
+          "signature_verified": true,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEY_CONSIDERED",
+            "SIG_ID",
+            "GOODSIG",
+            "VALIDSIG",
+            "TRUST_UNDEFINED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "EE0CA873074092F806F59B65D364ABAA39A47320",
+              "primary": "EE0CA873074092F806F59B65D364ABAA39A47320",
+              "date": "2025-07-24",
+              "timestamp": "1753371242",
+              "hash_algorithm": "10"
+            }
+          ],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        },
+        {
+          "artifact": "-sources.jar",
+          "artifact_sha256": "8885bccb4277d4de785da8e5cd9b8610cc12fb3740776741555639afb92ec849",
+          "signature_sha256": "5dc689383fd74fd6cd7c47f404599e83a15cf10153571e7fd6d3baa85130bc1f",
+          "signature_verified": true,
+          "scoped_validsig_observed": true,
+          "strong_hash": true,
+          "gpg_exit": 0,
+          "status_codes": [
+            "NEWSIG",
+            "KEY_CONSIDERED",
+            "SIG_ID",
+            "GOODSIG",
+            "VALIDSIG",
+            "TRUST_UNDEFINED"
+          ],
+          "valid_signatures": [
+            {
+              "signer": "EE0CA873074092F806F59B65D364ABAA39A47320",
+              "primary": "EE0CA873074092F806F59B65D364ABAA39A47320",
+              "date": "2025-07-24",
+              "timestamp": "1753371243",
+              "hash_algorithm": "10"
+            }
+          ],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        }
+      ]
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "pinned_primary": "A413F67D71BEEC23ADD0CE0ACB43338E060CF9FA",
+      "both_signatures_verified": false,
+      "certificate_sha256": "0e7e86eafe55e701af23898b73e2111c753a86e67d03a73f237896043744ade9",
+      "transport": "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x",
+      "certified_import": true,
+      "observations": [
+        {
+          "artifact": ".jar",
+          "artifact_sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+          "signature_sha256": "5c45ac26d1b1969482b34c0f3d3651d5cba4657bbe7aca96602dc50d29c6b49b",
+          "signature_verified": false,
+          "scoped_validsig_observed": false,
+          "strong_hash": false,
+          "gpg_exit": 2,
+          "status_codes": [
+            "NEWSIG",
+            "ERRSIG",
+            "NO_PUBKEY",
+            "FAILURE"
+          ],
+          "valid_signatures": [],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        },
+        {
+          "artifact": "-sources.jar",
+          "artifact_sha256": "1c9e85e272d0708c6a591dc74828c71603053b48cc75ae83cce56912a2aa063b",
+          "signature_sha256": "a2f25e73eb35591bf1884674aa2be23b08aaaa9d76b983342f9ff63632394d9e",
+          "signature_verified": false,
+          "scoped_validsig_observed": false,
+          "strong_hash": false,
+          "gpg_exit": 2,
+          "status_codes": [
+            "NEWSIG",
+            "ERRSIG",
+            "NO_PUBKEY",
+            "FAILURE"
+          ],
+          "valid_signatures": [],
+          "expired_or_revoked": false,
+          "historical_observation_only": false
+        }
+      ]
+    }
+  ],
+  "verified_binary_and_source_pairs": 2,
+  "androidx": "unchanged historical expired signature; not re-run",
+  "full_closure": false,
+  "license_clearance": false,
+  "dependency_adoption": false,
+  "candidate_executed": false,
+  "run_id": 53282566747,
+  "job_id": 165008415264,
+  "conclusion": "success",
+  "planning_run": 53282566897
+}

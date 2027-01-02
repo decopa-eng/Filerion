@@ -3732,13 +3732,19 @@
         {
           "base": "a9599cec21e2c3fee7fab137d640abf2a774e038",
           "scope": "New Gradle exported-keyring stripping root cause; independently scoped JSR305 full key candidate and AOSP R8 exact binary checksum corroboration. Passive certified-key retrieval and exact strict signature trial configured; no run or admission yet. AndroidX expired result unchanged. See docs/project/VAULT-DEPENDENCY-ALTERNATIVES.md."
+        },
+        {
+          "source": "4e09f70dfebb98b357dfac70476b4aac319a4d63",
+          "run": 53282566747,
+          "job": 165008415264,
+          "scope": "Exact certificate recovery verified Tink and Error Prone binary/source pairs, SHA-512. Gson non-UTF8 GPG diagnostic decoding defect corrected; JSR305 coordinate candidate failed NO_PUBKEY, two separately group-scoped full candidates now targeted. Reuse successful pairs. No admission."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Review the new bounded certificate-recovery run (independently pinned fingerprints, full certified import, exact JAR/source signature verification). Resolve only material residual license/source/AndroidX evidence; no unchanged retries or production adoption."
+      "next_action": "Review residual Gson/JSR305 strict verification using exact first receipt; resolve AndroidX expired key and distribution/license closure without repeating successful pairs."
     },
     {
       "id": "RP-012",

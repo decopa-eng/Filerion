@@ -31,7 +31,7 @@ AX_PRIMARY = "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
 def gpg(home,args):
     return subprocess.run(["gpg","--no-options","--homedir",str(home),"--batch","--no-tty",
         "--no-auto-key-retrieve","--disable-dirmngr","--status-fd","1",*args],
-        capture_output=True,text=True,timeout=25)
+        capture_output=True,text=True,encoding="utf-8",errors="backslashreplace",timeout=25)
 
 
 def read_google_key(path):
