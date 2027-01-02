@@ -15,6 +15,7 @@ from pathlib import Path
 from probe_toolchain import fetch as fetch_toolchain, verify_sha
 from probe_connect_candidate import fetch, sha, LIMIT
 from probe_sdk import properties, license_fingerprint
+from build_foundation import ACTIVITIES, packaged_identity, packaged_tree
 
 ROOT=Path(__file__).resolve().parents[1]
 PKG="com.decopa.filerion.sftptest"
@@ -130,14 +131,12 @@ def main():
             sorted(permissions)!=sorted(candidate_permissions)):
             raise ValueError("APK permission/identity drift")
         xmltree=subprocess.check_output([str(bt/"aapt"),"dump","xmltree",str(apk),"AndroidManifest.xml"],text=True,timeout=30)
-        if not re.search(r'android:usesCleartextTraffic(?:\([^)]*\))?=\(type 0x12\)0x0\b',xmltree):
-            raise ValueError("Cleartext policy drift")
-        if re.search(r'(?m)^\s*E: (provider|service|receiver|activity-alias)\b',xmltree):
-            raise ValueError("Unexpected component")
-        activity_names=re.findall(r'(?m)^\s*A: android:name(?:\([^)]*\))?="(com\.decopa\.filerion\.[^"]+Activity)"',xmltree)
-        if sorted(activity_names)!=sorted("com.decopa.filerion."+n for n in
-            ("MainActivity","ConnectActivity","PeerPairingActivity","PeerTransferActivity","SftpCandidateActivity")):
-            raise ValueError("Activity inventory drift")
+        # Same fail-closed manifest policy as Foundation, with one explicit
+        # nonexported candidate activity and the exact candidate permission set.
+        expected_activities=dict(ACTIVITIES)
+        expected_activities["com.decopa.filerion.SftpCandidateActivity"]=False
+        packaged_identity(badging,PKG,candidate_permissions)
+        packaged_tree(xmltree,expected_activities)
         run([str(bt/"apksigner"),"verify",str(apk)],timeout=30)
         # Verify actual class definitions via dexdump, not a mere source import.
         needed={"Lcom/jcraft/jsch/Session;","Lcom/decopa/filerion/core/JschReadChannelCandidate;",

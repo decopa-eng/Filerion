@@ -1,0 +1,46 @@
+{
+  "commit": "36d831d9786c600c61fa43b3844f93c430276003",
+  "apk_sha256": "0a7dfcd92d9ae903c2d9c48cb3f431fb92c688c79be4375f60380fe43be0b406",
+  "apk_bytes": 6369781,
+  "unit_tests": {
+    "tests": 928,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "signer_certificate_sha256": "d818d34dcc72d9748a319263944eaa635a9bc15d6e01261e826048fbd770027e",
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "run_id": 53296376237,
+  "job_id": 165052046744,
+  "conclusion": "success",
+  "planning_run": 53296376292,
+  "connect": {
+    "commit": "36d831d9786c600c61fa43b3844f93c430276003",
+    "package": "com.decopa.filerion.connecttest",
+    "permissions": [
+      "android.permission.INTERNET",
+      "android.permission.ACCESS_LOCAL_NETWORK"
+    ],
+    "apk_sha256": "8c1827ce81a8472665c5928a5e8edf53617150124aefceb4f20e9ac382d6abdf",
+    "apk_bytes": 6369893,
+    "lint": "passed",
+    "debug_signature_verified": true,
+    "signer_certificate_sha256": "d818d34dcc72d9748a319263944eaa635a9bc15d6e01261e826048fbd770027e",
+    "same_signer_as_standard": true,
+    "device_runtime": "not_run",
+    "release": "not_run",
+    "dependency_adoption": false
+  },
+  "unit_test_observation": {
+    "expected": 928,
+    "reports": 146,
+    "tests": 928,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

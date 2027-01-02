@@ -4382,12 +4382,18 @@
         {
           "base": "36d831d9786c600c61fa43b3844f93c430276003",
           "scope": "Verified existing MainActivity Recovery export pipeline: exact checkpoint selection, fresh revalidation, explicitly chosen new document, bound identity and readback, no automatic external effect; platform DAV allows only GET/PROPFIND, no remote write path. Correct ambiguous Connect recovery handoff by displaying exact delivered operation UUID only while admitted; clear it at new request/retirement, reject stale credential prompt after synchronous retirement. One end-to-end host regression connects conditional read receipt, same-length local corruption rejection before output, fresh explicit new-document export, readback and replay denial without new network IO. 929 expected; new CI pending."
+        },
+        {
+          "source": "36d831d9786c600c61fa43b3844f93c430276003",
+          "run": 53296376237,
+          "job": 165052046744,
+          "scope": "Exact 928/928 in 146 reports, zero errors/failures/skips; signed standard 6369781-byte zero-permission APK, signed Connect 6369893-byte two-permission lint PASS. Strong ETag, conditional GET and negative version fixtures verified. Planning passed."
         }
       ],
       "residual_blockers": [
-        "928-test Foundation 53296376237 still running at review; Planning 53296376292 passed. 929-test changed-source CI required. Actual Android chooser/provider/runtime and server compatibility final; remote mutation deliberately unadmitted, no production network admission."
+        "928-test Foundation and Planning passed; exact receipt retained. Final 929-test recovery-handoff Foundation 53297141034 pending. Actual Android chooser/provider/runtime and server compatibility final. Remote mutation deliberately unadmitted."
       ],
-      "next_action": "Review exact 929-test CI and bounded RP-017 evidence; if passed advance RP-018. Reuse any completed 928 receipt; no unchanged rerun."
+      "next_action": "Review exact 929-test receipt, then record bounded disposition; independent RP-018 candidate work can proceed under RP-016."
     },
     {
       "id": "RP-018",
@@ -4397,7 +4403,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [],
       "steps": [
         "Reuse pinned JSch evidence",
@@ -4415,7 +4421,27 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "source": "24de02557907f0ef76524fab6dff39ee2f9e5508",
+          "run": 52137428483,
+          "scope": "Reused exact JSch 2.28.9 localhost public-key authentication, wrong-key rejection, strict KEX/read-only fixture, three license texts and published zero runtime dependencies. Not publisher or Android runtime admission."
+        },
+        {
+          "source": "7ea525f719493da2a2f0b48991c192b885f01225",
+          "run": 52137755564,
+          "scope": "Historical isolated SFTP Android signed/lint PASS, exact JAR; outdated manifest inventory not current."
+        },
+        {
+          "base": "ff461914754c71ca58bd99f9c938e9d8a4c0470b",
+          "scope": "Candidate SFTP Activity now joins process-global lock and exact epoch, feeds live permission/epoch to sticky BrowserSession and foreground carrier, rejects stale key picker/passphrase/dispatch after revocation, permits expected picker pause only without worker, retires on unexpected background. Packaging reuses exact current strict Foundation manifest policy with only one nonexported SFTP Activity. No dependency/permission expansion, no runtime or production claim. Focused isolated SFTP APK build/lint and Planning required; existing common host revocation test retained."
+        }
+      ],
+      "residual_blockers": [
+        "Changed isolated SFTP candidate APK/Planning pending. Exact publisher certification/source provenance and distribution/license obligations unresolved (DEP-011); no production adoption. Actual LAN/provider/device, key-picker grant lifecycle and server identity remain final."
+      ],
+      "next_action": "Review exact candidate APK receipt; close concrete remaining adapter/trust/license evidence gaps only, do not repeat unchanged localhost qualification."
     },
     {
       "id": "RP-019",

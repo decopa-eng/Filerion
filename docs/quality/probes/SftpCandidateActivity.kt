@@ -23,6 +23,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.*
 import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.AppSensitiveSessions
 import java.io.IOException
 import java.nio.CharBuffer
 import java.util.concurrent.RejectedExecutionException
@@ -38,7 +39,26 @@ internal class SftpCandidateActivity : Activity() {
         private val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
         private val cancelWorker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
-    private var active = false
+    @Volatile private var active = false
+    @Volatile private var grant: SensitiveSessionEpoch.Token? = null
+    private val globalRevoke: () -> Unit = {
+        retire()
+        finish()
+    }
+
+    private fun retire() {
+        active=false
+        grant=null
+        screen=Any()
+        stopWork()
+        browser?.close()
+        browser=null; transport=null; pending=null; selectedKey=null
+        running=false; pickerOpen=false; pickerReturned=false
+        permissionPending=false; permissionReturned=false
+        secret?.text?.clear()
+        secret=null
+        dialog?.dismiss(); dialog=null
+    }
     private var screen = Any()
     private var permissionPending = false
     private var permissionReturned = false
@@ -54,7 +74,8 @@ internal class SftpCandidateActivity : Activity() {
     private var secret: EditText? = null
     private var notice: String? = null
 
-    private fun permitted() = packageName == "com.decopa.filerion.sftptest" &&
+    private fun permitted() = grant?.let { AppSensitiveSessions.epoch.current(it) } == true &&
+        packageName == "com.decopa.filerion.sftptest" &&
         checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED &&
         (android.os.Build.VERSION.SDK_INT < 37 ||
             checkSelfPermission(LocalNetworkAccess.PERMISSION) == PackageManager.PERMISSION_GRANTED)
@@ -62,11 +83,20 @@ internal class SftpCandidateActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!AppSensitiveSessions.canEnter(applicationContext)) { finish(); return }
+        grant=AppSensitiveSessions.epoch.capture()
+        if (grant==null) { finish(); return }
+        AppSensitiveSessions.add(globalRevoke)
         active = true
         render()
     }
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AppSensitiveSessions.canEnter(applicationContext) ||
+            grant?.let { AppSensitiveSessions.epoch.current(it) } != true ||
+            browser?.admitted == false) {
+            retire(); finish(); return
+        }
         active = true
         if (permissionReturned) {
             permissionReturned=false
@@ -117,13 +147,18 @@ internal class SftpCandidateActivity : Activity() {
     private fun chooseKey(work: SftpBrowserSession.Work?) {
         val owner=browser ?: return
         if (work==null) return
-        if (!active || !permitted() || pending!=null || running || pickerOpen) {
+        if (!active || !permitted() || !owner.admitted || pending!=null || running || pickerOpen) {
             owner.abandon(work); return
         }
         pending=work
         pickerOpen=true
         notice=getString(R.string.sftp_candidate_key)
         render()
+        if (!active || browser!==owner || pending!==work || !owner.admitted) {
+            owner.abandon(work)
+            pickerOpen=false
+            return
+        }
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
@@ -163,7 +198,7 @@ internal class SftpCandidateActivity : Activity() {
         val uri=selectedKey
         selectedKey=null
         val work=pending
-        if (!active || !permitted() || uri==null || work==null) { abandon(); return }
+        if (!active || !permitted() || browser?.admitted!=true || uri==null || work==null || work.cancelled) { abandon(); return }
         val input=EditText(this).apply {
             hint=getString(R.string.sftp_candidate_phrase)
             inputType=InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
@@ -188,7 +223,8 @@ internal class SftpCandidateActivity : Activity() {
                     finally { if (encoded.hasArray()) encoded.array().fill(0) }
                 } catch (_: Exception) { null }
                 finally { chars.fill('\u0000') }
-                if (bytes==null || bytes.size>1024 || !active || !permitted()) {
+                if (bytes==null || bytes.size>1024 || !active || !permitted() ||
+                    browser?.admitted!=true || pending!==work || work.cancelled) {
                     bytes?.fill(0)
                 } else {
                     dispatched=true
@@ -241,7 +277,8 @@ internal class SftpCandidateActivity : Activity() {
     private fun dispatch(work: SftpBrowserSession.Work,uri: Uri,phrase: ByteArray) {
         val owner=browser
         val adapter=transport
-        if (!active || owner==null || adapter==null || pending!==work || running || !permitted()) {
+        if (!active || owner==null || adapter==null || pending!==work || running || !permitted() ||
+            !owner.admitted || work.cancelled) {
             phrase.fill(0); abandon(); return
         }
         running=true
@@ -249,6 +286,9 @@ internal class SftpCandidateActivity : Activity() {
         signal=cancellation
         notice=getString(R.string.connect_working)
         render()
+        if (!active || browser!==owner || pending!==work || !owner.admitted) {
+            phrase.fill(0); owner.abandon(work); return
+        }
         try {
             worker.execute {
                 var ran=false
@@ -290,7 +330,9 @@ internal class SftpCandidateActivity : Activity() {
             worker.execute {
                 val prepared=try {
                     SftpBrowserSession(SftpReadOnly(adapter.approvedSpec,adapter,
-                        AppCopyWorkspace.get(applicationContext)))
+                        AppCopyWorkspace.get(applicationContext))) {
+                        permitted()
+                    }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || isFinishing) {
@@ -298,7 +340,7 @@ internal class SftpCandidateActivity : Activity() {
                         return@runOnUiThread
                     }
                     running=false
-                    if (prepared==null || !permitted()) {
+                    if (prepared==null || !permitted() || !prepared.admitted) {
                         prepared?.close()
                         notice=getString(R.string.sftp_candidate_failed)
                         render()
@@ -325,6 +367,9 @@ internal class SftpCandidateActivity : Activity() {
 
     private fun render() {
         if (!active) return
+        if (browser?.admitted == false) {
+            retire(); finish(); return
+        }
         screen=Any()
         val owner=screen
         val root=LinearLayout(this).apply {
@@ -375,14 +420,8 @@ internal class SftpCandidateActivity : Activity() {
             val folder=field(R.string.connect_folder,8192,"/")
             val pin=field(R.string.sftp_candidate_pin,50)
             button(R.string.connect_validate) {
-                val context=applicationContext
                 val adapter=JschLanTransport.create(origin.text.toString(),account.text.toString(),
-                    folder.text.toString(),pin.text.toString()) {
-                    context.packageName=="com.decopa.filerion.sftptest" &&
-                    context.checkSelfPermission(Manifest.permission.INTERNET)==PackageManager.PERMISSION_GRANTED &&
-                    (android.os.Build.VERSION.SDK_INT<37 ||
-                        context.checkSelfPermission(LocalNetworkAccess.PERMISSION)==PackageManager.PERMISSION_GRANTED)
-                }
+                    folder.text.toString(),pin.text.toString()) { active && permitted() }
                 if (adapter==null) { pin.error=getString(R.string.connect_invalid); return@button }
                 val spec=adapter.approvedSpec
                 val detail="sftp://"+spec.host+":"+spec.port+"\n"+spec.username+"\n"+
@@ -428,17 +467,18 @@ internal class SftpCandidateActivity : Activity() {
         active=false
         secret?.text?.clear()
         dialog?.dismiss(); dialog=null; secret=null
-        if (!pickerOpen && !permissionPending) {
-            stopWork()
-            browser?.close(); browser=null; transport=null; pending=null; selectedKey=null
+        // A deliberately launched key/permission picker may pause the
+        // screen, but it never permits a network worker while inactive.
+        if ((!pickerOpen && !permissionPending) || running) {
+            retire()
             finish()
         }
         super.onPause()
     }
 
     override fun onDestroy() {
-        stopWork()
-        browser?.close(); browser=null; pending=null; selectedKey=null; transport=null
+        AppSensitiveSessions.remove(globalRevoke)
+        retire()
         super.onDestroy()
     }
 }
