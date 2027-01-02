@@ -977,9 +977,32 @@
               "bounded_scope_and_residual": "No implicit downgrade, rearm or source-set loss; remote protocol fallbacks need independent admission"
             }
           ]
+        },
+        {
+          "source": "2222c232dba41d58661c5fa33203313153fd355a",
+          "foundation_run": 53240165437,
+          "scope": "Exact Foundation workflow completed successfully; recovery read access correction verified at workflow level; detailed method receipt not re-read in this pass."
+        },
+        {
+          "source": "0a91509d27a812e0900f1030283d6743bd050006",
+          "foundation_run": 53241018617,
+          "job": 164878869054,
+          "result": "failed",
+          "scope": "FolderTrailTest.nestedListingDeliveryAndProviderHintsNeverConferMutationAuthority at line 146; stale unbound synthetic fixture expects EXCLUSIVE_UNQUALIFIED after mandatory destination namespace binding; no signed APK result."
+        },
+        {
+          "source": "f0c7e231700e5552a57ebbded81f5e5ab0d07944",
+          "foundation_run": 53241975041,
+          "job": 164880434794,
+          "result": "failed",
+          "scope": "Same one reported failing test and line; Planning 53241974953 and Vault 53241974966 passed; no exact full Foundation acceptance."
+        },
+        {
+          "base": "f0c7e231700e5552a57ebbded81f5e5ab0d07944",
+          "scope": "Correct synthetic nested listing to carry exact provider/root/child/parent identity; retain EXCLUSIVE_UNQUALIFIED expectation for valid scoped listing and assert IDENTITY_CHANGED for missing/foreign scope. No production logic weakened; expected 875 methods unchanged; exact cumulative CI pending."
         }
       ],
-      "next_action": "Verify exact 0a91509d cumulative Foundation (875 expected); if successful, decide bounded software acceptance using 26-criterion review, preserve full-scope admission blockers and physical qualifications; proceed with independently admitted RP-004 work. Do not rebuild for this evidence-only record.",
+      "next_action": "Verify exact cumulative Foundation after correcting the stale nested-listing fixture; if successful, use existing 26-criterion review for bounded software disposition; no broad direct or physical admission inferred.",
       "residual_blockers": [
         "Exact cumulative Foundation for changed source (875 expected) and Planning required before software closure.",
         "Broad direct shared-path access remains authorization/admission-gated; no approved original-scope exclusion. Raw USB not admitted.",
@@ -1068,13 +1091,20 @@
         {
           "base": "594fd2164e9ed7ee563aae6389e27fa76d4b9792",
           "scope": "Independent admitted app-private SafeCore path: after durable BEGIN_PUBLISH recheck cancellation immediately before exclusive link and again after identity check before confirmation; preserve UNRESOLVED and no replay on post-intent cancellation. Existing focused PrivatePublicationTest.cancellationBeforeEffectKeepsVerifiedState expanded to assert zero target effect when cancellation is first visible in PUBLISHING, retained bytes and blocked retry/discard. No provider admission, new permission or general atomic cancellation claim; exact cumulative CI pending."
+        },
+        {
+          "source": "f0c7e231700e5552a57ebbded81f5e5ab0d07944",
+          "foundation_run": 53241975041,
+          "job": 164880434794,
+          "result": "failed",
+          "scope": "Only reported failed method is the inherited RP-003 unbound fixture; no claim of complete RP-004 acceptance. Fix at next cumulative source."
         }
       ],
       "residual_blockers": [
         "RP-003 exact cumulative CI and applicable accepted identity/capability evidence required for dependent provider operations; independent dedicated private workspace path only started.",
         "Cancellation is cooperative; no atomic cancellation/OS filesystem effect guarantee."
       ],
-      "next_action": "Read exact changed-source Foundation, then audit remaining independently admitted immutable intent/effect boundaries; keep provider operations gated by RP-003 evidence."
+      "next_action": "Verify exact cumulative Foundation after RP-003 test-fixture correction; then continue independent SafeCore work."
     },
     {
       "id": "RP-005",

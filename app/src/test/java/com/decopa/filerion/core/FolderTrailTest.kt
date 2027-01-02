@@ -124,7 +124,8 @@ class FolderTrailTest {
         val trail = requireNotNull(requireNotNull(FolderTrail.root().enter(a,listing(a)))
             .enter(b,listing(b)))
         val scope = requireNotNull(TreeReadScope.resolve("root",trail.currentId,trail.parentId))
-        val loaded = listing(folder("visible"))
+        val loaded = listing(folder("visible")).copy(
+            treeIdentity = TreeListingIdentity("provider","root","child","parent"))
         val denied = DirectoryResult.Failure(ListingFailure.DENIED)
         fun deliver(root: Boolean,missing: String?,earlier: DirectoryResult? = null) =
             admitListingDelivery(loaded,scope.grantsPresent({ root },{ it != missing }),earlier)
@@ -144,6 +145,14 @@ class FolderTrailTest {
         val preflight = DestinationPreflight.evaluate(identity,"new.txt",1,
             DestinationObservation(identity,true,true,CreationSupport.YES,loaded),null)
         assertEquals(DestinationAdmission.Blocked(DestinationBlock.EXCLUSIVE_UNQUALIFIED),preflight)
+        // A caller's claimed destination cannot substitute missing or foreign
+        // listing scope even when the provider advertises write/create.
+        for (unbound in listOf(loaded.copy(treeIdentity=null),
+            loaded.copy(treeIdentity=TreeListingIdentity("other","root","child","parent")))) {
+            assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED),
+                DestinationPreflight.evaluate(identity,"new.txt",1,
+                    DestinationObservation(identity,true,true,CreationSupport.YES,unbound),null))
+        }
     }
 
     @Test fun observedRowRequiresRootGrantAndRetainedAncestorContainment() {
