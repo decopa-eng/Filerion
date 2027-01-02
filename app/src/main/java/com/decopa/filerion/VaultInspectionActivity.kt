@@ -447,7 +447,9 @@ internal class VaultInspectionActivity : Activity() {
                     imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
                     filters = arrayOf(InputFilter.LengthFilter(VaultRecoveryCode.LENGTH))
                     importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
-                    importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
+                    if (android.os.Build.VERSION.SDK_INT >= 30) {
+                        importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
+                    }
                     setLongClickable(false)
                     setTextIsSelectable(false)
                     val noTextActions = object : android.view.ActionMode.Callback {

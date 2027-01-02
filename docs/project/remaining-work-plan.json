@@ -3150,13 +3150,30 @@
         {
           "base": "8274c8e0e6670b24152031b51f82d872e2639122",
           "scope": "Sensitive display and secret editor candidate promoted after prior exact Foundation and Planning passed and unchanged main. New display expiry/focus clearing and editor restrictions require exact changed-source verification (895 expected). The 60-second display window is a conservative UI decision, not an app-wide authentication or encryption guarantee."
+        },
+        {
+          "source": "aab024ea3bf2467863b0b26ea5880214ed5a2968",
+          "foundation_run": 53263151297,
+          "job": 164946527479,
+          "planning_run": 53263151281,
+          "tests": 895,
+          "reports": 136,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "foundation_conclusion": "failure",
+          "scope": "All 895 host tests passed; lintDebug failed with NewApi at VaultInspectionActivity.kt:450: View.setImportantForContentCapture requires API30 but minSdk29. No successful cumulative APK/lint receipt for this source. Planning passed. Fix actual API guard without suppressing lint; API29 retains existing FLAG_SECURE and editor context-action restrictions, no content capture exclusion guarantee."
+        },
+        {
+          "base": "aab024ea3bf2467863b0b26ea5880214ed5a2968",
+          "scope": "Correct actual API29 lint incompatibility by gating the content capture view flag to API30+. Add candidate WorkspaceAccessBroker for owner-selected app-local profiles: immutable bounded catalog ID input, mutually exclusive active profile, distinct one-shot authentication challenge and session identity, 60-second challenge/5-minute monotonic session limits, exact operation/namespace/object/representation/version association, explicit grant admission plus live observations before/after session checks. Profile switch, lock, expiry, revoke, observed denial and stale challenge cannot revive previous authority; reentrant revocation/association and bounded capacity checked. Three focused host tests cover stale/cross-profile/read-vs-share access, expiration and denial including reentrant revoke, exact version/representation and capacity. No actual platform authentication adapter, persistent profile catalog or data partition integration yet, no production caller or UI switching; trusted adapter must supply verified IDs, actual authentication result and live grant/version evidence. Not an OS user boundary, key lease, unconditional effect or encryption. Session durations conservative candidate design decisions; expected 898 tests. No dependency or permission addition."
         }
       ],
       "residual_blockers": [
-        "Sensitive display and secret editor candidate requires exact changed-source Foundation (895 expected), Planning and applicable Vault workflow; physical focus/timer/input behavior not verified.",
-        "Actual app-wide authentication lock, immutable app-local profile/grant partition and cross-profile derivative isolation remain open; Vault inspection display lease is not authentication or encryption. Actual device focus, timer, IME/accessibility/OEM behavior unqualified."
+        "Corrected API29 sensitive display and new candidate profile access broker require exact changed-source build/lint/regression (898 expected).",
+        "Production platform authentication, app-wide lock, persistent profile catalog, actual per-profile grant/storage/derivative partition and UI integration remain open. No OS identity, cryptographic key lifecycle or capture guarantee. Physical focus/timer/input/device behavior unqualified."
       ],
-      "next_action": "Verify exact cumulative Foundation (895 expected) and Planning; applicable Vault workflow if triggered. Correct actual failures only. Implement genuine app-local profile/grant ownership and authentication admission, separating display tokens from authentication and profile identity."
+      "next_action": "Verify exact cumulative Foundation (898 expected), Planning and applicable Vault workflow; address actual failures only. Connect trusted platform authentication and real profile catalog/data partition before enabling profile switches or app-wide lock claims. No cached permission or synthetic authentication in production."
     },
     {
       "id": "RP-011",
