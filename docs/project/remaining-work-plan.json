@@ -3756,13 +3756,19 @@
           "run": 53285605118,
           "job": 165018182199,
           "scope": "Stable 1.10.0 exact two scoped GOODSIG/VALIDSIG with generic certificate KEYEXPIRED status, not accepted. Correct precise actual signer/primary validity classification with nine negative/positive guard fixtures, no expired actual signer override; pin all bytes. No adoption."
+        },
+        {
+          "source": "7ea1634ecd886a737a27e9a863f19e4588c1252c",
+          "run": 53285860669,
+          "job": 165019050094,
+          "scope": "Both AndroidX 1.10.0 exact signatures verified with current actual signer and parent, nine guards; old version not admitted. New exact graph, changed-dependency tests and R8 notice/JSR mapping observation configured, not yet run."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Verify actual current signer scope using pinned alternative bytes; only then evaluate graph and license change."
+      "next_action": "Review actual replacement graph, targeted interoperability and packaged notice/R8 evidence; resolve final corresponding-source and release obligations, no old graph fallback."
     },
     {
       "id": "RP-012",
@@ -3967,13 +3973,17 @@
         {
           "base": "b215467ba3131065da27fb267089dca7d22dfc34",
           "scope": "Profile-bound key record candidate: new separate alias namespace, authenticated profile identity and record version, exact profile-owned no-backup record directory, session-scoped key callback with zeroization and cancellation, process epoch revoke from confirmed manual Explorer lock, close/revoke existing profile recovery and Vault inspection screens. Legacy unprofiled record codec preserved. Two host regressions expected (914 cumulative); exact CI pending. Production cipher and full physical/platform lock remain gated."
+        },
+        {
+          "base": "e527a2784a0bb343c8da044a2efb64f54a904e0f",
+          "scope": "Global manual lock now closes process admission, blocks new profile operations and secondary screen recreation until exact successful Explorer credential unlock; extends existing two regressions, count 914. Exact newest Foundation pending. No device qualification."
         }
       ],
       "residual_blockers": [
         "RP-011/DEP-012 production cipher/format admission remains blocked; no production activation.",
         "Actual Android Keystore authorization/security level, StrongBox policy and resource evidence, per-profile key ownership and app-wide lock remain unqualified. Host cancellation is not a hardware or instantaneous lock guarantee."
       ],
-      "next_action": "Review exact profile-key ownership and revocation Foundation/Planning and applicable Vault CI; correct actual defects. Continue production admission and actual device qualification only after dependency approval."
+      "next_action": "Review exact newest 914-test Foundation, correct concrete failures; qualify actual hardware and complete production cipher admission."
     },
     {
       "id": "RP-013",

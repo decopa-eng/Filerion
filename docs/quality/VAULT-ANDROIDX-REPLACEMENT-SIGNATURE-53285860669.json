@@ -1,0 +1,298 @@
+{
+  "commit": "7ea1634ecd886a737a27e9a863f19e4588c1252c",
+  "candidate": {
+    "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+    "both_signatures_verified": true,
+    "observations": [
+      {
+        "artifact": ".jar",
+        "artifact_sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697",
+        "bytes": 62171,
+        "signature_sha256": "99da93589e5016f7fbc06c6e2cf8685dd79aa1e8498dc18274f18b9bfcc4e603",
+        "certificate_sha256": "38fd8ac5ef85adcca38aff72500651064807ce0aa83add1bcbd70a1b83927292",
+        "inventory": {
+          "members": 88,
+          "classes": 77,
+          "source_files": 0,
+          "notice_members": [
+            "META-INF/androidx/annotation/annotation/LICENSE.txt"
+          ]
+        },
+        "signature_verified": true,
+        "scoped_validsig_observed": true,
+        "strong_hash": true,
+        "gpg_exit": 0,
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "TRUST_UNDEFINED"
+        ],
+        "signer_currently_valid": true,
+        "signature_time_valid": true,
+        "unrelated_expiry_warnings_only": true,
+        "expiry_warning_timestamps": [
+          "1555048520",
+          "1579833932",
+          "1658427182",
+          "1729865503",
+          "1771082712",
+          "1555048520",
+          "1579833932",
+          "1658427182",
+          "1729865503",
+          "1771082712"
+        ],
+        "signer": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42",
+        "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+        "certificate_keys": [
+          {
+            "kind": "pub",
+            "validity": "-",
+            "created": 1460440275,
+            "expires": 0,
+            "capabilities": "scSC",
+            "fingerprint": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1773172903,
+            "expires": 1867780903,
+            "capabilities": "s",
+            "fingerprint": "B8DBE9CCAF2116F84A084BD61D09C015006FEAB8"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1736268781,
+            "expires": 1830876781,
+            "capabilities": "s",
+            "fingerprint": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1706646134,
+            "expires": 1801254134,
+            "capabilities": "s",
+            "fingerprint": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1460440520,
+            "expires": 1555048520,
+            "capabilities": "s",
+            "fingerprint": "3B068FB4789ABE4AEFA3BB491397BC53640DB551"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1485225932,
+            "expires": 1579833932,
+            "capabilities": "s",
+            "fingerprint": "3E50F6D3EC278FDEB655C8CA6494C6D6997C215E"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1563819182,
+            "expires": 1658427182,
+            "capabilities": "s",
+            "fingerprint": "2F528D36D67B69EDF998D85778BD65473CB3BD13"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1635257503,
+            "expires": 1729865503,
+            "capabilities": "s",
+            "fingerprint": "8461EFA0E74ABAE010DE66994EB27DB2A3B88B8B"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1676474712,
+            "expires": 1771082712,
+            "capabilities": "s",
+            "fingerprint": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2"
+          }
+        ]
+      },
+      {
+        "artifact": "-sources.jar",
+        "artifact_sha256": "4f093265c2f99d314a5e161d748100588c49663b098a8a031aa173315c530ef7",
+        "bytes": 73321,
+        "signature_sha256": "ce4ed646068b3f9319c6274660486ae8e663d1057e2899efaa7c5a2d52c26d84",
+        "certificate_sha256": "38fd8ac5ef85adcca38aff72500651064807ce0aa83add1bcbd70a1b83927292",
+        "inventory": {
+          "members": 84,
+          "classes": 0,
+          "source_files": 72,
+          "notice_members": [
+            "META-INF/androidx/annotation/annotation/LICENSE.txt"
+          ]
+        },
+        "signature_verified": true,
+        "scoped_validsig_observed": true,
+        "strong_hash": true,
+        "gpg_exit": 0,
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "TRUST_UNDEFINED"
+        ],
+        "signer_currently_valid": true,
+        "signature_time_valid": true,
+        "unrelated_expiry_warnings_only": true,
+        "expiry_warning_timestamps": [
+          "1555048520",
+          "1579833932",
+          "1658427182",
+          "1729865503",
+          "1771082712",
+          "1555048520",
+          "1579833932",
+          "1658427182",
+          "1729865503",
+          "1771082712"
+        ],
+        "signer": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42",
+        "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+        "certificate_keys": [
+          {
+            "kind": "pub",
+            "validity": "-",
+            "created": 1460440275,
+            "expires": 0,
+            "capabilities": "scSC",
+            "fingerprint": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1773172903,
+            "expires": 1867780903,
+            "capabilities": "s",
+            "fingerprint": "B8DBE9CCAF2116F84A084BD61D09C015006FEAB8"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1736268781,
+            "expires": 1830876781,
+            "capabilities": "s",
+            "fingerprint": "0E225917414670F4442C250DFD533C07C264648F"
+          },
+          {
+            "kind": "sub",
+            "validity": "-",
+            "created": 1706646134,
+            "expires": 1801254134,
+            "capabilities": "s",
+            "fingerprint": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1460440520,
+            "expires": 1555048520,
+            "capabilities": "s",
+            "fingerprint": "3B068FB4789ABE4AEFA3BB491397BC53640DB551"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1485225932,
+            "expires": 1579833932,
+            "capabilities": "s",
+            "fingerprint": "3E50F6D3EC278FDEB655C8CA6494C6D6997C215E"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1563819182,
+            "expires": 1658427182,
+            "capabilities": "s",
+            "fingerprint": "2F528D36D67B69EDF998D85778BD65473CB3BD13"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1635257503,
+            "expires": 1729865503,
+            "capabilities": "s",
+            "fingerprint": "8461EFA0E74ABAE010DE66994EB27DB2A3B88B8B"
+          },
+          {
+            "kind": "sub",
+            "validity": "e",
+            "created": 1676474712,
+            "expires": 1771082712,
+            "capabilities": "s",
+            "fingerprint": "A5F483CD733A4EBAEA378B2AE88979FB9B30ACF2"
+          }
+        ]
+      }
+    ],
+    "pom": {
+      "packaging": "jar",
+      "literal_dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.1.20",
+          "scope": "compile",
+          "type": null,
+          "optional": null
+        }
+      ],
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "scm": "https://cs.android.com/androidx/platform/frameworks/support",
+      "effective_graph_resolved": false
+    },
+    "pom_sha256": "5eece0903b4810aa1da85414dc4c2746046d878a543aa12dd4f1fe74171f7506"
+  },
+  "scoped_key_guard_fixtures": 9,
+  "old_graph_unchanged": true,
+  "dependency_adoption": false,
+  "license_clearance": false,
+  "candidate_executed": false,
+  "run_id": 53285860669,
+  "job_id": 165019050094,
+  "conclusion": "success",
+  "planning_run": 53285860633
+}

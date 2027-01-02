@@ -1,10 +1,10 @@
-name: Vault isolated R8 package comparison
+name: Vault verified replacement graph and scoped R8 package
 
 on:
   push:
     branches: [main]
     paths:
-      - 'scripts/probe_vault_package.py'
+      - 'scripts/probe_vault_replacement.py'
       - 'docs/quality/probes/TinkVaultObjectCipherCandidate.kt'
       - 'docs/quality/VAULT-NOTICE-52226280316.json'
       - 'docs/research/notices/vault/**'
@@ -42,8 +42,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Compare isolated exact Tink APKs with and without R8
-        run: python3 -B scripts/probe_vault_package.py
+      - name: Verify exact replacement graph, targeted integration, R8 and notices
+        run: python3 -B scripts/probe_vault_replacement.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --
