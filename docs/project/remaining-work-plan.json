@@ -1764,13 +1764,23 @@
         {
           "base": "c1a56e2683e469f4983a3612c58f2e91fb9f4635",
           "scope": "RP-006 foreground batch save review: activity-instance-only per-item state and ticket, explicit independent picker for each ready stage, fresh bound complete source listing and exact row metadata before each next attempt, existing scoped source guard and SafeCore receipt at publication. Retain batch only across its own picker; discard on unrelated pause/navigation, denied listing, storage invalidation or recreation. Canonical selected source fingerprints and prior successful destination fingerprints excluded before target effect, including zero-byte aliases; exclusion is session-only (not physical alias proof or durable cross-batch authority). Stop on failed/cancelled/uncertain publication; keep prior committed outcomes and remaining private records, no automatic retry or deletion. EN/TR review button/labels. Existing fixture expanded for fresh observations, exact ticket, real private-stage export, replay/duplicate target and cancellation; exact changed-source CI pending, 875 expected."
+        },
+        {
+          "base": "d7bdbd5ac40c7416bb88b56a163f7a27b7f57d53",
+          "scope": "Bounded complete source-folder copy plan over exact observed selected folder, namespace, root/parent and existing traversal. Reject partial or unbound listing, cycles/repeated IDs, root aliases, ambiguous normalized sibling names, virtual/unknown types, unknown lengths and >32 files/128 MiB; retain empty folders and display-only relative paths. EN/TR folder properties action and plan review with explicit selection of one file for ordinary verified private staging and independent fresh document picker; requery exact parent listing and rebind exact source row before staging, local ancestor grants at review/selection/delivery, exclude all known plan source file fingerprints in target adapter. No auto directory creation, hierarchy materialization, automatic batch export, recursive removal or physical alias guarantee. Existing SubtreeAnalysisTest.nestedTotalsAndBudgetsNeverClaimMoreThanObserved extended with nested/empty folder, stale/foreign/partial/cyclic/collision/budget/cancel observations. Exact changed-source CI pending, 875 expected. No added permission/dependency/paid runner.",
+          "prior_foundation": {
+            "run": 53249676088,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53249676112
         }
       ],
       "residual_blockers": [
-        "Recursive folder copy remains unavailable; per-item explicit picker continuation implemented but exact changed-source CI and physical adapter qualification pending. Generic exclusive creation remains gated.",
-        "Device provider picker/permission/containment and real storage behavior require later qualification."
+        "Exact cumulative CI needed for batch save and folder plan/file selection; device provider picker/permission/containment remains unqualified.",
+        "Automatic recursive hierarchy publication including empty folders is not admitted by current SAF contract; existing fresh-document picker supports explicitly selected individual file only. No generic exclusive folder creation or physical alias proof."
       ],
-      "next_action": "Verify exact cumulative Android Foundation (875 expected). Continue bounded folder-copy planning and execution only through admitted fresh-target contracts; no recursive source removal or unqualified provider creation. Assess nine criteria against actual evidence."
+      "next_action": "Read prior d7bdbd5a Foundation result, correct any actual failure, then promote rp006-folder-plan-candidate on unchanged main and verify exact cumulative Foundation (875 expected). Assess nine canonical criteria for admitted scope; record hierarchy publication as explicit residual rather than silently excluding it."
     },
     {
       "id": "RP-007",

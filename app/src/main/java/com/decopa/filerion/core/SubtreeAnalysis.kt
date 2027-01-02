@@ -90,3 +90,82 @@ internal object SubtreeAnalysis {
         return Walk(queried,observedRows,complete)
     }
 }
+
+/** Exact, complete bounded source plan; no destination reservation or authority.
+ * A file may be separately reobserved and copied through the ordinary
+ * user-selected fresh-document path. Empty directories remain visible. */
+internal class FolderCopyPlan private constructor(
+    val root: TreeListingIdentity, val selected: DirectoryEntry,
+    val start: FolderTrail, val folders: List<FolderTrail>, val files: List<File>,
+    val bytes: Long
+) {
+    data class File(val parent: FolderTrail, val entry: DirectoryEntry,
+                    val listing: DirectoryResult.Entries) {
+        fun reobserve(current: DirectoryResult.Entries): DirectoryEntry? {
+            if (!current.complete || current.treeIdentity != listing.treeIdentity ||
+                current.entries.size > DirectoryListing.MAX_ENTRIES ||
+                current.entries.map { it.documentId }.toSet().size != current.entries.size ||
+                current.entries.map { DestinationNamePolicy.key(it.displayName) }.toSet().size != current.entries.size)
+                return null
+            return current.entries.singleOrNull { it.documentId == entry.documentId }
+                ?.takeIf { it == entry && ExportPolicy.eligible(it,current) }
+        }
+    }
+
+    companion object {
+        fun build(parent: FolderTrail, listing: DirectoryResult.Entries, selected: DirectoryEntry,
+                  cancelled: () -> Boolean, timedOut: () -> Boolean,
+                  list: (FolderTrail) -> DirectoryResult): FolderCopyPlan {
+            val root = listing.treeIdentity ?: throw IOException("Unbound source folder")
+            if (!listing.complete || root.folderId != (parent.currentId ?: root.rootId) ||
+                root.parentId != (parent.parentId ?: root.rootId) ||
+                listing.entries.size > DirectoryListing.MAX_ENTRIES ||
+                listing.entries.map { it.documentId }.toSet().size != listing.entries.size ||
+                selected.virtualDocument == true || DestinationNamePolicy.rejection(selected.displayName) != null ||
+                selected.documentId == root.rootId) throw IOException("Invalid selected folder")
+            val start = parent.enter(selected,listing) ?: throw IOException("Unobserved folder")
+            val folders = ArrayList<FolderTrail>()
+            val files = ArrayList<File>()
+            var bytes = 0L
+            var current: DirectoryResult.Entries? = null
+            val walked = SubtreeAnalysis.walk(start,cancelled,timedOut,{ folder ->
+                val observed = list(folder)
+                if (observed is DirectoryResult.Entries) {
+                    if (!observed.complete || observed.treeIdentity != TreeListingIdentity(
+                            root.authority,root.rootId,requireNotNull(folder.currentId),
+                            folder.parentId ?: root.rootId) ||
+                        observed.entries.size > DirectoryListing.MAX_ENTRIES)
+                        throw IOException("Incomplete or unbound subtree")
+                    val names = HashSet<String>()
+                    for (entry in observed.entries) {
+                        if (cancelled() || Thread.currentThread().isInterrupted)
+                            throw InterruptedIOException("Copy plan cancelled")
+                        if (entry.documentId == root.rootId || entry.virtualDocument == true ||
+                            DestinationNamePolicy.rejection(entry.displayName) != null ||
+                            !names.add(DestinationNamePolicy.key(entry.displayName)))
+                            throw IOException("Ambiguous or unsupported subtree entry")
+                    }
+                    folders.add(folder)
+                    current = observed
+                }
+                observed
+            }) { folder,entry ->
+                val snapshot = requireNotNull(current)
+                if (!entry.isDirectory) {
+                    val size = entry.sizeBytes
+                    if (size == null || !ExportPolicy.eligible(entry,snapshot) ||
+                        files.size >= BatchStagePlan.MAX_ITEMS ||
+                        size > BatchCopyPolicy.MAX_TOTAL_BYTES - bytes)
+                        throw IOException("Unsupported file or copy budget exceeded")
+                    bytes += size
+                    files.add(File(folder,entry,snapshot))
+                }
+                true
+            }
+            if (!walked.complete) throw IOException("Subtree plan incomplete")
+            return FolderCopyPlan(root,selected,start,
+                java.util.Collections.unmodifiableList(folders),
+                java.util.Collections.unmodifiableList(files),bytes)
+        }
+    }
+}

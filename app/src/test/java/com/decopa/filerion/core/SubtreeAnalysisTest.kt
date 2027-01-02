@@ -53,6 +53,51 @@ class SubtreeAnalysisTest {
         }
         assertEquals(1,expired.queriedFolders)
         assertFalse(expired.storage.complete)
+
+        val chosen = folder("chosen")
+        val empty = folder("empty")
+        val nested = folder("nested")
+        val leaf = file("leaf",5)
+        val direct = file("direct",3)
+        val rootListing = listing(chosen).copy(treeIdentity=TreeListingIdentity("p","root","root","root"))
+        fun bound(trail: FolderTrail,vararg rows: DirectoryEntry) =
+            listing(*rows).copy(treeIdentity=TreeListingIdentity("p","root",
+                requireNotNull(trail.currentId),trail.parentId ?: "root"))
+        fun build(list: (FolderTrail) -> DirectoryResult) =
+            FolderCopyPlan.build(FolderTrail.root(),rootListing,chosen,{false},{false},list)
+        val copy = build { trail ->
+            when (trail.currentId) {
+                "chosen" -> bound(trail,empty,nested,direct)
+                "nested" -> bound(trail,leaf)
+                "empty" -> bound(trail)
+                else -> error("Foreign folder")
+            }
+        }
+        assertEquals(3,copy.folders.size)
+        assertEquals(8L,copy.bytes)
+        assertEquals(listOf(direct,leaf),copy.files.map { it.entry })
+        assertEquals(listOf("chosen","nested"),copy.files.last().parent.labels())
+        assertTrue(copy.folders.any { it.currentId == "empty" })
+        val item = copy.files.last()
+        val fresh = bound(item.parent,leaf.copy())
+        assertSame(fresh.entries.single(),item.reobserve(fresh))
+        assertNull(item.reobserve(fresh.copy(complete=false)))
+        assertNull(item.reobserve(bound(item.parent,leaf.copy(sizeBytes=6))))
+        assertNull(item.reobserve(fresh.copy(treeIdentity=null)))
+        fun refused(action: () -> Unit) {
+            try { action(); fail("Unsafe folder plan") } catch (_: IOException) {}
+        }
+        refused { build { bound(it,leaf).copy(complete=false) } }
+        refused { build { listing(leaf) } }
+        refused { build { bound(it,file("root")) } }
+        refused { build { bound(it,leaf,leaf.copy(documentId="other",displayName="LEAF")) } }
+        refused { build { bound(it,file("unknown",null)) } }
+        refused { build { bound(it,*List(33) { n -> file("item$n",1) }.toTypedArray()) } }
+        refused { build { bound(it,*List(5) { n -> file("big$n",ExportPolicy.MAX_BYTES) }.toTypedArray()) } }
+        refused { build { bound(it,folder("chosen")) } }
+        refused { FolderCopyPlan.build(FolderTrail.root(),rootListing,chosen,{true},{false}) {
+            error("Cancelled plan queried")
+        } }
     }
 
     @Test fun duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport() {

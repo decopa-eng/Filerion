@@ -65,6 +65,7 @@ import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.storage.SafSplitManifestReader
 import com.decopa.filerion.core.StorageAnalysis
 import com.decopa.filerion.core.SubtreeAnalysis
+import com.decopa.filerion.core.FolderCopyPlan
 import com.decopa.filerion.core.SubtreeSearch
 import com.decopa.filerion.core.FolderTextSearch
 import com.decopa.filerion.core.DirectoryListing
@@ -277,11 +278,15 @@ class MainActivity : Activity() {
                                      val mergeRoot: Uri? = null,
                                      val sourceScope: ExportSourceScope<Uri>? = null,
                                      val recoveryExclusion: MergeSourceExclusion? = null,
-                                     val batchTicket: BatchSaveSession.Ticket? = null) {
+                                     val batchTicket: BatchSaveSession.Ticket? = null,
+                                     val folderExclusions: Set<String> = emptySet()) {
         init {
             require(recoveryExclusion == null || (recoveryExclusion.count == 1 &&
                 authority == null && mergeSources == null && sourceScope == null))
             require((authority == null) == (sourceId == null))
+            require(folderExclusions.isEmpty() || (authority != null && batchTicket == null &&
+                folderExclusions.size <= BatchStagePlan.MAX_ITEMS &&
+                folderExclusions.all { MergeSourceExclusion.validFingerprint(it) }))
             require(batchTicket == null || (authority != null && batchTicket.receipt == receipt &&
                 batchTicket.entry.documentId == sourceId && batchTicket.entry.mimeType == mime))
             require((mergeSources == null) == (mergeRoot == null))
@@ -1192,6 +1197,10 @@ class MainActivity : Activity() {
             if (PngScrub.eligible(entry,snapshot)) addView(Button(this@MainActivity).apply {
                 setText(R.string.png_scrub_title)
                 setOnClickListener { runAction { confirmJpegScrub(entry,snapshot,tab,png=true) } }
+            })
+            if (entry.isDirectory && snapshot.complete) addView(Button(this@MainActivity).apply {
+                setText(R.string.folder_copy_plan)
+                setOnClickListener { runAction { scanFolderCopyPlan(tab,snapshot,entry) } }
             })
             val canChecksum = FileChecksum.eligible(entry,snapshot)
             val canExport = ExportPolicy.eligible(entry,snapshot)
@@ -2353,6 +2362,202 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun scanFolderCopyPlan(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                   entry: DirectoryEntry) {
+        if (!allowScopedEntry(tab,snapshot,entry) || !entry.isDirectory || !snapshot.complete) return
+        val root = tab.root
+        val parent = tab.trail
+        val session = storageSession.capture()
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        scanLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val plan = try {
+                    val reader = SafRootReader(applicationContext)
+                    val started = SystemClock.elapsedRealtime()
+                    FolderCopyPlan.build(parent,snapshot,entry,
+                        { cancellation.isCanceled || !storageSession.current(session) },
+                        { SystemClock.elapsedRealtime()-started >= SubtreeAnalysis.MAX_MILLIS }) { folder ->
+                        reader.list(root,cancellation,folder.currentId,folder.parentId)
+                    }
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        trail !== parent || tree != root || result !== snapshot) return@runOnUiThread
+                    loading = false
+                    scanLoading = false
+                    signal = null
+                    task = null
+                    if (denied || !storageSession.current(session) ||
+                        !previewGrantsPresent(root,parent.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else {
+                        message = if (plan == null) R.string.folder_copy_blocked else null
+                        render()
+                        if (plan != null) showFolderCopyPlan(tab,snapshot,plan)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            message = R.string.folder_copy_blocked
+            render()
+        }
+    }
+
+    private fun folderCopyGrantsPresent(root: Uri,plan: FolderCopyPlan): Boolean {
+        // Deduplicate the retained opaque ancestor observations; no provider
+        // topology query or physical identity claim on the UI thread.
+        val checked = HashSet<Pair<String?,String>>()
+        fun granted(parent: String?,entry: DirectoryEntry): Boolean =
+            !checked.add(parent to entry.documentId) || previewGrantsPresent(root,parent,entry)
+        for (folder in plan.folders) for (index in 0 until folder.depth) {
+            val frame = folder.frameAt(index) ?: return false
+            if (!granted(folder.frameAt(index-1)?.documentId,frame)) return false
+        }
+        return plan.files.all { granted(it.parent.currentId,it.entry) }
+    }
+
+    private fun showFolderCopyPlan(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,plan: FolderCopyPlan) {
+        if (!allowScopedEntry(tab,snapshot,plan.selected)) return
+        if (!folderCopyGrantsPresent(tab.root,plan)) {
+            clearDeniedListing()
+            message = R.string.access_denied
+            render()
+            return
+        }
+        fun label(parent: FolderTrail,name: String): String =
+            (parent.labels().drop(plan.start.depth-1)+name).joinToString(" / ") {
+                DisplayLabel.safe(it).take(180)
+            }
+        val fileLabels = plan.files.map { label(it.parent,it.entry.displayName) +
+            " · " + android.text.format.Formatter.formatFileSize(this,requireNotNull(it.entry.sizeBytes)) }
+        val folderLabels = plan.folders.map {
+            it.labels().drop(plan.start.depth-1).joinToString(" / ") { name -> DisplayLabel.safe(name).take(180) } + " /"
+        }
+        val rows = fileLabels + folderLabels
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12),dp(8),dp(12),dp(8))
+            addView(TextView(this@MainActivity).apply {
+                text = getString(R.string.folder_copy_summary,plan.folders.size,plan.files.size,
+                    android.text.format.Formatter.formatFileSize(this@MainActivity,plan.bytes)) +
+                    "\n\n" + getString(R.string.folder_copy_notice)
+                isSaveEnabled = false
+            })
+        }
+        lateinit var dialog: AlertDialog
+        content.addView(ListView(this).apply {
+            isSaveEnabled = false
+            adapter = ArrayAdapter(this@MainActivity,android.R.layout.simple_list_item_1,rows)
+            setOnItemClickListener { _,_,index,_ ->
+                val item = plan.files.getOrNull(index) ?: return@setOnItemClickListener
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    confirmFolderCopyFile(tab,snapshot,plan,item)
+                }
+            }
+        },LinearLayout.LayoutParams(-1,dp(280)))
+        propertiesDialog?.dismiss()
+        dialog = AlertDialog.Builder(this).setTitle(R.string.folder_copy_plan).setView(content)
+            .setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmFolderCopyFile(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                      plan: FolderCopyPlan,item: FolderCopyPlan.File) {
+        if (!allowScopedEntry(tab,snapshot,plan.selected) || plan.files.none { it === item } ||
+            !searchHitGrantsPresent(tab.root,SubtreeSearch.Hit(item.parent,item.entry))) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.copy_selected)
+            .setMessage(getString(R.string.folder_copy_file_confirm,DisplayLabel.safe(item.entry.displayName).take(180)))
+            .setNegativeButton(android.R.string.cancel,null).setPositiveButton(R.string.copy_selected,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareFolderCopyFile(tab,snapshot,plan,item) }
+        }
+    }
+
+    private fun prepareFolderCopyFile(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                      plan: FolderCopyPlan,item: FolderCopyPlan.File) {
+        if (!allowScopedEntry(tab,snapshot,plan.selected) || plan.files.none { it === item } ||
+            !searchHitGrantsPresent(tab.root,SubtreeSearch.Hit(item.parent,item.entry))) return
+        val root = tab.root
+        val trailAtStart = tab.trail
+        val session = storageSession.capture()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        render()
+        val observer = transferObserver(token)
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val current = SafRootReader(applicationContext).list(root,cancellation,
+                        item.parent.currentId,item.parent.parentId)
+                    if (current == DirectoryResult.Failure(ListingFailure.DENIED))
+                        throw SecurityException("Folder source denied")
+                    val fresh = current as? DirectoryResult.Entries ?: throw java.io.IOException("Folder unavailable")
+                    val entry = item.reobserve(fresh) ?: throw java.io.IOException("Folder source changed")
+                    if (!storageSession.current(session)) throw StagedCopy.Cancelled()
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val receipt = SafCopyImporter(applicationContext,stager).stage(root,item.parent.currentId,
+                        entry,fresh,UUID.randomUUID(),requireNotNull(entry.sizeBytes),cancellation,observer)
+                    cancellation.throwIfCanceled()
+                    val authority = requireNotNull(root.authority)
+                    val mime = requireNotNull(entry.mimeType)
+                    val exclusions = java.util.Collections.unmodifiableSet(plan.files.map {
+                        MergeSourceExclusion.fingerprint(DocumentsContract.buildDocumentUri(
+                            authority,it.entry.documentId).toString())
+                    }.toSet())
+                    PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(root,item.parent.currentId,listOf(entry),fresh),
+                        folderExclusions=exclusions) to SafNewDocumentExporter(applicationContext,stager)
+                            .createIntent(entry.displayName,mime)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != root ||
+                        trail !== trailAtStart || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !storageSession.current(session) ||
+                        !searchHitGrantsPresent(root,SubtreeSearch.Hit(item.parent,item.entry))) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.folder_copy_blocked
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
     }
 
     private fun confirmSubtreeAnalysis(snapshot: DirectoryResult.Entries) {
@@ -3644,7 +3849,7 @@ class MainActivity : Activity() {
                             cancellation,{ !sourceGranted() },observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
                         requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer,
-                        pending.batchTicket?.excludedTargets ?: emptySet())
+                        pending.batchTicket?.excludedTargets ?: pending.folderExclusions)
                     R.string.export_completed to confirmed
                 } catch (_: Exception) {
                     // Only report confirmed success from the actual receipt.

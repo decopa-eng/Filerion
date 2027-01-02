@@ -282,6 +282,11 @@
     <string name="batch_stage_cancelled">İptal edildi; kurtarma verisi kalmış olabilir</string>
     <string name="batch_stage_not_attempted">İşlem yapılmadı</string>
     <string name="batch_stage_summary">Hazırlanan özel kopya: %1$d / %2$d</string>
+    <string name="folder_copy_plan">Klasör kopyalama planı</string>
+    <string name="folder_copy_summary">Gözlemlenen klasör: %1$d · dosya: %2$d · %3$s</string>
+    <string name="folder_copy_notice">Sınırlı ve tam kaynak gözlemi; hedef ayırma işlemi değildir. Bir dosyayı seçerek ayrı bir yeni belgeye kopyalayabilirsin. İstenen hedef klasörleri kendin oluştur. Boş klasörler listelenir ancak oluşturulmaz. Otomatik klasör oluşturma veya özyinelemeli silme yoktur.</string>
+    <string name="folder_copy_file_confirm">%1$s yeni bir belgeye kopyalansın mı? Kaynak yeniden denetlenir; hedef ayrıca seçilir.</string>
+    <string name="folder_copy_blocked">Klasör planı veya dosya kabul edilmedi: eksik, değişmiş, desteklenmeyen, çakışan veya kapsam sınırını aşan veri. Hedefe yazma yetkisi verilmedi.</string>
     <string name="batch_preview">Toplu kopyalama önizlemesi</string>
     <string name="batch_notice">%1$d / %2$d uygun görünüyor · %3$s. Yalnızca liste bilgisi; dosya kopyalanmadı, yazma izni doğrulanmadı. Adlar görüntüleme için kısaltılabilir.</string>
     <string name="batch_budget">Uygun öğeler önerilen 128 MiB toplu işlem sınırını aşıyor.</string>
