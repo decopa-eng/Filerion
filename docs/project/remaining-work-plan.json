@@ -435,9 +435,27 @@
         {
           "base": "06d3e7f6fe010c82bb52d7b0b5b5647f2514a8e5",
           "scope": "Bounded OS volume inventory, advisory picker hints and generation invalidation; exact changed-source CI pending"
+        },
+        {
+          "source": "06d3e7f6fe010c82bb52d7b0b5b5647f2514a8e5",
+          "foundation_run": 53225575955,
+          "planning_run": 53225576014,
+          "tests": 862,
+          "failures": 0,
+          "scope": "Exact folder permission freshness/provider flag candidate CI passed; device not_run"
+        },
+        {
+          "source": "a73644cff800865922954f6e108a1d27dff585c1",
+          "planning_run": 53226403689,
+          "foundation_run": 53226403713,
+          "scope": "OS volume inventory Planning passed; Foundation running at observation"
+        },
+        {
+          "base": "a73644cff800865922954f6e108a1d27dff585c1",
+          "scope": "Explicit persisted read-only tree selection, OS inventory, exact fresh reopen and explicit release, matching tabs closed; no auto restore or write acquisition; exact CI pending"
         }
       ],
-      "next_action": "Verify exact CI. MediaStore selected-document/collection scope and persisted-grant observation remain; mounted-volume SAF session binding/reconnect requires actual provider evidence and is not inferred from inventory."
+      "next_action": "Verify exact CI; scoped MediaStore/selected-document adapter remains; actual mounted provider detach/reconnect and persisted grant restart/revoke require final device evidence. Future app-local profile ownership must partition app-level persisted grant use before RP-027 acceptance."
     },
     {
       "id": "RP-004",

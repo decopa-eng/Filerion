@@ -217,6 +217,7 @@ class MainActivity : Activity() {
     private var volumeDialog: AlertDialog? = null
     private var stopVolumeWatch: (() -> Unit)? = null
     private var openNewTab = false
+    private var rememberPickedRoot = false
     private var result: DirectoryResult? = null
     private var loading = false
     private var previewLoading = false
@@ -435,7 +436,7 @@ class MainActivity : Activity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun pick(newTab: Boolean = false,initialHint: Uri? = null) {
+    private fun pick(newTab: Boolean = false,initialHint: Uri? = null,remember: Boolean = false) {
         if (!active || pickerOpen || exportLoading || exportSession.busy ||
             (newTab && !tabs.canOpen)) return
         val requestCode = pickerRequestCodes.allocate()
@@ -446,6 +447,7 @@ class MainActivity : Activity() {
         }
         cancelQuery()
         openNewTab = newTab
+        rememberPickedRoot = remember
         // Keep the existing root/trail/filter until a valid replacement is accepted.
         // The old listing is never reused after the picker.
         result = null
@@ -455,6 +457,7 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (remember) addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
                 if (initialHint != null) putExtra(DocumentsContract.EXTRA_INITIAL_URI,initialHint)
             }, requestCode)
         } catch (_: SecurityException) {
@@ -467,8 +470,161 @@ class MainActivity : Activity() {
         if (!pickerOpen) {
             pickerRequestCodes.clear()
             openNewTab = false
+            rememberPickedRoot = false
         }
         if (!pickerOpen && active && tree != null) load() else render()
+    }
+
+    private fun showPersistedTrees() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        propertiesDialog?.dismiss()
+        val token = epoch.begin()
+        loading = true
+        folderPickerNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val snapshot = try {
+                    com.decopa.filerion.storage.SafPersistedTrees(applicationContext).observe()
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    task = null
+                    loading = false
+                    if (snapshot == null) {
+                        folderPickerNotice = R.string.persisted_tree_unavailable
+                        render()
+                    } else {
+                        render()
+                        showPersistedTreeSnapshot(snapshot)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            folderPickerNotice = R.string.persisted_tree_unavailable
+            render()
+        }
+    }
+
+    private fun persistedTreeLabel(row: com.decopa.filerion.core.PersistedTreeGrants.Row<Uri>): String =
+        DisplayLabel.safe(row.root.authority.orEmpty()).take(100)+" / "+
+            DisplayLabel.safe(DocumentsContract.getTreeDocumentId(row.root)).take(180)
+
+    private fun showPersistedTreeSnapshot(snapshot: com.decopa.filerion.core.PersistedTreeGrants.Snapshot<Uri>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+        }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.persisted_tree_notice)+
+                (if (!snapshot.complete) "\n"+getString(R.string.persisted_tree_partial) else "")
+            isSaveEnabled = false
+        })
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.persisted_tree_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        content.addView(Button(this).apply {
+            setText(R.string.persisted_tree_choose)
+            setOnClickListener { consumePrivateDialog(dialog) { pick(remember=true) } }
+        })
+        if (snapshot.rows.isEmpty()) content.addView(TextView(this).apply {
+            text = getString(R.string.persisted_tree_empty)
+        })
+        for ((index,row) in snapshot.rows.withIndex()) {
+            val label = getString(R.string.persisted_tree_row,index+1,persistedTreeLabel(row),
+                getString(if (row.read) R.string.persisted_tree_read else R.string.persisted_tree_no_read),
+                getString(if (row.write) R.string.persisted_tree_write else R.string.persisted_tree_no_write))
+            content.addView(TextView(this).apply { text = label; isSaveEnabled = false })
+            if (row.read) {
+                content.addView(Button(this).apply {
+                    setText(R.string.persisted_tree_open)
+                    setOnClickListener { consumePrivateDialog(dialog) { persistedTreeAction(row,false) } }
+                })
+                content.addView(Button(this).apply {
+                    setText(R.string.persisted_tree_forget)
+                    setOnClickListener { consumePrivateDialog(dialog) { confirmForgetTree(row) } }
+                })
+            }
+        }
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun confirmForgetTree(row: com.decopa.filerion.core.PersistedTreeGrants.Row<Uri>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.persisted_tree_forget)
+            .setMessage(getString(R.string.persisted_tree_forget_confirm,persistedTreeLabel(row)))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.persisted_tree_forget,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { persistedTreeAction(row,true) }
+        }
+    }
+
+    private fun persistedTreeAction(row: com.decopa.filerion.core.PersistedTreeGrants.Row<Uri>,
+                                    forget: Boolean) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        // Explicit forget closes matching tabs before releasing the OS grant.
+        // A transient grant may survive; never reuse the old snapshots.
+        if (forget) {
+            cancelQuery()
+            copyClipboard = null
+            for (tab in tabs.tabs.filter { it.root == row.root }) {
+                folderShortcuts.clearTab(tab.id)
+                recentPreviews.clearTab(tab.id)
+                tabs.close(tab.id)
+            }
+            result = null
+            passiveResult = null
+        }
+        val expected = tabs.active
+        val token = epoch.begin()
+        loading = true
+        folderPickerNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val ok = try {
+                    val manager = com.decopa.filerion.storage.SafPersistedTrees(applicationContext)
+                    if (forget) manager.forgetRead(row) else manager.mayOpen(row)
+                } catch (_: Exception) { false }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== expected) return@runOnUiThread
+                    task = null
+                    loading = false
+                    if (forget) {
+                        folderPickerNotice = if (ok) R.string.persisted_tree_forgotten
+                            else R.string.persisted_tree_unavailable
+                        if (tree != null) load() else render()
+                    } else if (ok && isGrantedTree(row.root)) {
+                        cancelQuery()
+                        expected?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id) }
+                        copyClipboard = null
+                        if (tabs.replaceRoot(row.root)) {
+                            result = null
+                            message = null
+                            load()
+                        } else {
+                            folderPickerNotice = R.string.tab_limit
+                            render()
+                        }
+                    } else {
+                        folderPickerNotice = R.string.persisted_tree_unavailable
+                        render()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            folderPickerNotice = R.string.persisted_tree_unavailable
+            if (forget && tree != null) load() else render()
+        }
     }
 
     private fun stopVolumeObservation() {
@@ -633,7 +789,9 @@ class MainActivity : Activity() {
         }
         pickerOpen = false
         val createTab = openNewTab
+        val remember = rememberPickedRoot
         openNewTab = false
+        rememberPickedRoot = false
         result = null
         val readGranted = ((data?.flags ?: 0) and Intent.FLAG_GRANT_READ_URI_PERMISSION) != 0
         val candidate = if (resultCode == RESULT_OK) {
@@ -646,7 +804,13 @@ class MainActivity : Activity() {
                 if (!createTab) tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id) }
                 val changed = if (createTab) tabs.open(selection.root) else tabs.replaceRoot(selection.root)
                 message = null
-                folderPickerNotice = if (changed) null else R.string.tab_limit
+                folderPickerNotice = if (!changed) R.string.tab_limit else if (remember) {
+                    val saved = try {
+                        com.decopa.filerion.storage.SafPersistedTrees(applicationContext)
+                            .remember(selection.root,true,data?.flags ?: 0)
+                    } catch (_: Exception) { false }
+                    if (saved) R.string.persisted_tree_saved else R.string.persisted_tree_save_failed
+                } else null
             }
             FolderSelection.Cancelled -> folderPickerNotice = R.string.picker_cancelled
             FolderSelection.Denied -> folderPickerNotice = R.string.access_denied
@@ -7162,6 +7326,7 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams(0, -2, 1f))
         column.addView(pickerRow)
         column.addView(button(R.string.volume_title,navigationEnabled && !loading) { showStorageVolumes() })
+        column.addView(button(R.string.persisted_tree_title,navigationEnabled && !loading) { showPersistedTrees() })
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })

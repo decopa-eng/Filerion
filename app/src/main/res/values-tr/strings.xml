@@ -822,4 +822,21 @@
     <string name="volume_removable">Çıkarılabilir depolama</string>
     <string name="volume_other">Diğer paylaşılan depolama</string>
     <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
+    <string name="persisted_tree_title">Kayıtlı klasör erişimleri</string>
+    <string name="persisted_tree_notice">Yalnızca Android'in kalıcı klasör izinleri gösterilir; kalıcı dosya kimliği değildir. Normal klasör seçimi geçici kalır. Yeni klasör kaydetme yalnızca okuma izni ister. Açarken izin yeniden kontrol edilir ve yeni liste yüklenir. Otomatik geri yükleme yapılmaz.</string>
+    <string name="persisted_tree_partial">Kısmi liste: en fazla 32 kayıtlı izin gösterilir.</string>
+    <string name="persisted_tree_empty">Kayıtlı klasör izni gözlemlenmedi.</string>
+    <string name="persisted_tree_choose">Klasör seç ve okuma erişimini kaydet</string>
+    <string name="persisted_tree_saved">Okuma izni Android tarafından kaydedildi.</string>
+    <string name="persisted_tree_save_failed">Okuma izni kaydedilemedi; mevcut klasör erişimi geçici olabilir.</string>
+    <string name="persisted_tree_unavailable">Kayıtlı izin kullanılamıyor veya değişti. Gerekirse klasörü yeniden seçin.</string>
+    <string name="persisted_tree_open">Mevcut izinle aç</string>
+    <string name="persisted_tree_forget">Kayıtlı okuma iznini kaldır</string>
+    <string name="persisted_tree_forget_confirm">%1$s için kayıtlı okuma izni kaldırılsın mı? Eşleşen sekmeler kapanır. Dosyalar silinmez. Diğer geçici veya yazma izinleri kalabilir.</string>
+    <string name="persisted_tree_forgotten">Kayıtlı okuma izni kaldırıldı. Dosyalar değiştirilmedi.</string>
+    <string name="persisted_tree_row">%1$d. %2$s\n%3$s · %4$s</string>
+    <string name="persisted_tree_read">Kayıtlı okuma</string>
+    <string name="persisted_tree_no_read">Kayıtlı okuma yok</string>
+    <string name="persisted_tree_write">Kayıtlı yazma gözlemlendi; burada kullanılmaz</string>
+    <string name="persisted_tree_no_write">Kayıtlı yazma yok</string>
 </resources>

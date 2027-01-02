@@ -822,4 +822,21 @@
     <string name="volume_removable">Removable storage</string>
     <string name="volume_other">Other shared storage</string>
     <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
+    <string name="persisted_tree_title">Saved folder access</string>
+    <string name="persisted_tree_notice">Only Android's persisted tree permissions are shown, not a permanent file identity. Normal folder selection remains transient. Saving a new folder requests read access only. Opening rechecks the permission and loads a fresh listing. No automatic restoration.</string>
+    <string name="persisted_tree_partial">Partial list: at most 32 saved permissions shown.</string>
+    <string name="persisted_tree_empty">No saved tree permissions observed.</string>
+    <string name="persisted_tree_choose">Choose and save folder read access</string>
+    <string name="persisted_tree_saved">Read permission saved by Android.</string>
+    <string name="persisted_tree_save_failed">Could not save read permission; current folder access may be temporary.</string>
+    <string name="persisted_tree_unavailable">Saved permission unavailable or changed. Select the folder again if needed.</string>
+    <string name="persisted_tree_open">Open with current permission</string>
+    <string name="persisted_tree_forget">Remove saved read permission</string>
+    <string name="persisted_tree_forget_confirm">Remove saved read permission for %1$s? Matching tabs close. Files are not deleted. Other transient or write permissions may remain.</string>
+    <string name="persisted_tree_forgotten">Saved read permission removed. No files changed.</string>
+    <string name="persisted_tree_row">%1$d. %2$s\n%3$s · %4$s</string>
+    <string name="persisted_tree_read">Saved read</string>
+    <string name="persisted_tree_no_read">No saved read</string>
+    <string name="persisted_tree_write">Saved write observed; unused here</string>
+    <string name="persisted_tree_no_write">No saved write</string>
 </resources>
