@@ -3122,13 +3122,23 @@
         {
           "base": "b629b4f2f4a5a3c25af31e7932d39792703e293d",
           "scope": "Vault scoped read isolation candidate promoted after preceding exact CI success on unchanged main; changed-source build and tests pending."
+        },
+        {
+          "base": "666cb3fd06505758c220e72dd29d7be7d90fc80c",
+          "scope": "Bounded Vault sensitive display isolation: authenticated backup inventory gets a single foreground display token with 60-second monotonic expiry; replacement, expiry and revoke invalidate the prior token permanently. UI timer clears results and member page; render checks expiry independently; losing established window focus outside own picker cancels in-flight work, clears code/selection/preview and verified result, invalidates stale controls; pause/destroy and denied scope clear display token. Successful verified delivery requires current foreground window focus, no persisted token. Recovery code editor denies app-mediated export context actions (including copy/cut/process-text), disables selection/insertion action menus and excludes content capture; explicit editing/paste retained where supported. EN/TR limitation notice; not full app authentication, encrypted vault unlock, secure memory erase, or guarantee against IME/accessibility/OEM capture. One new deterministic ForegroundDisclosureTest.expiryRevocationAndReplacementNeverRestoreOldDisplayAuthority exercises expiry boundary, invalid old tokens, revoke and backward clock; actual Activity focus, timers, text actions, picker interaction and OS behavior remain device-unqualified. Expected 895 tests; exact changed-source CI pending.",
+          "prior_foundation": {
+            "run": 53262334097,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53262334100
         }
       ],
       "residual_blockers": [
-        "New Vault scoped read guard and recovery code cleanup require exact changed-source Foundation and applicable Vault CI (894 expected).",
-        "App lock/authentication expiry, cross-profile/locked-space derivative isolation and physical OEM/device behavior remain open; no provider grant lease or encryption lifecycle claim."
+        "Preceding Vault scoped read guard and new sensitive display/secret editor candidate require exact changed-source Foundation and applicable Vault CI (895 expected).",
+        "Actual app-wide authentication lock, immutable app-local profile/grant partition and cross-profile derivative isolation remain open; Vault inspection display lease is not authentication or encryption. Actual device focus, timer, IME/accessibility/OEM behavior unqualified."
       ],
-      "next_action": "Verify exact cumulative Foundation (894 expected), Planning and applicable Vault CI. Correct actual failures only; continue explicit authentication expiry and derivative isolation, deny stale and cross-scope access without persisting authority."
+      "next_action": "Read preceding Foundation 53262334097 result, correct actual failures, then promote rp010-sensitive-display-candidate on unchanged main and verify exact cumulative Foundation (895 expected), Planning and applicable Vault checks. Continue genuine app-local profile/grant ownership and authentication admission without equating tabs or display tokens with profile or OS identity."
     },
     {
       "id": "RP-011",

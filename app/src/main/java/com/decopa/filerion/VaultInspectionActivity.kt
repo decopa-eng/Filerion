@@ -5,6 +5,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.CancellationSignal
 import android.os.Process
 import android.os.SystemClock
@@ -22,6 +24,7 @@ import android.widget.ProgressBar
 import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.VaultBackupInspection
+import com.decopa.filerion.core.ForegroundDisclosure
 import com.decopa.filerion.core.VaultRecoveryCode
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.StagedCopy
@@ -74,6 +77,11 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     private var active = false
+    private var hadWindowFocus = false
+    private val disclosure = ForegroundDisclosure(SystemClock::elapsedRealtime)
+    private var disclosureToken: ForegroundDisclosure.Token? = null
+    private val disclosureHandler = Handler(Looper.getMainLooper())
+    private var disclosureExpiry: Runnable? = null
     private var picker = false
     private var pickerCodes = ExportRequestCodes()
     private var returned: Uri? = null
@@ -109,8 +117,65 @@ internal class VaultInspectionActivity : Activity() {
         if (uri != null) inspect(uri) else render()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        val lost = hadWindowFocus && !hasFocus
+        hadWindowFocus = hasFocus
+        if (active && lost && !picker) {
+            val interrupted = job != null
+            val sensitive = (code?.length() ?: 0) > 0 || result != null
+            job?.stop()
+            job = null
+            code?.text?.clear()
+            selected = null
+            preview = null
+            clearDisclosure()
+            if (interrupted || sensitive) notice = R.string.vault_inspect_display_locked
+            render()
+        } else if (active && hasFocus && result != null && !disclosure.permits(disclosureToken)) {
+            clearDisclosure()
+            notice = R.string.vault_inspect_display_expired
+            render()
+        }
+    }
+
+    private fun clearDisclosure() {
+        disclosureExpiry?.let { disclosureHandler.removeCallbacks(it) }
+        disclosureExpiry = null
+        disclosure.revoke()
+        disclosureToken = null
+        result = null
+        memberPage = null
+    }
+
+    private fun publishVerified(value: VaultBackupInspection.Result) {
+        clearDisclosure()
+        // No successful background delivery or a new lease while obscured.
+        if (!active || !hasWindowFocus()) {
+            notice = R.string.vault_inspect_display_locked
+            return
+        }
+        val token = disclosure.issue()
+        disclosureToken = token
+        result = value
+        val expiry = Runnable {
+            if (disclosureToken === token) {
+                clearDisclosure()
+                notice = R.string.vault_inspect_display_expired
+                if (active) render()
+            }
+        }
+        disclosureExpiry = expiry
+        if (!disclosureHandler.postDelayed(expiry,ForegroundDisclosure.WINDOW_MS)) {
+            clearDisclosure()
+            notice = R.string.vault_inspect_display_locked
+        }
+    }
+
     override fun onPause() {
         active = false
+        hadWindowFocus = false
+        clearDisclosure()
         job?.stop()
         job = null
         code?.text?.clear()
@@ -124,6 +189,7 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     override fun onDestroy() {
+        clearDisclosure()
         returned = null
         pickerCodes.clear()
         picker = false
@@ -181,6 +247,7 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     private fun clearDenied() {
+        clearDisclosure()
         selected = null
         preview = null
         result = null
@@ -201,6 +268,7 @@ internal class VaultInspectionActivity : Activity() {
 
     private fun inspect(uri: Uri) {
         if (!active || job != null) return
+        clearDisclosure()
         selected = null
         preview = null
         result = null
@@ -224,12 +292,11 @@ internal class VaultInspectionActivity : Activity() {
             render()
             return
         }
-        result = null
-        memberPage = null
+        clearDisclosure()
         dispatch(uri,entered, { work, progress ->
             VaultBackupInspection.verifyScoped(expected, entered, VaultBackupInspection.MAX_BYTES,
                 { requireRead(uri) },{ open(uri,work) },work::stopped,progress)
-        }) { result = it }
+        }) { publishVerified(it) }
     }
 
     private fun showProgress(sample: TransferProgress) {
@@ -310,6 +377,10 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     private fun render() {
+        if (result != null && !disclosure.permits(disclosureToken)) {
+            clearDisclosure()
+            notice = R.string.vault_inspect_display_expired
+        }
         if (selected?.let { !hasRead(it) } == true) {
             job?.stop()
             clearDenied()
@@ -344,11 +415,12 @@ internal class VaultInspectionActivity : Activity() {
             column.addView(Button(this).apply {
                 setText(label)
                 isEnabled = active && enabled
-                setOnClickListener { if (active && screen === identity) action() }
+                setOnClickListener { if (active && hasWindowFocus() && screen === identity) action() }
             })
         }
         line(getString(R.string.vault_inspect_title))
         line(getString(R.string.vault_inspect_notice))
+        line(getString(R.string.vault_inspect_display_notice))
         button(R.string.vault_inspect_choose, job == null && !picker) { pick() }
         val p = preview
         val uri = selected
@@ -358,7 +430,16 @@ internal class VaultInspectionActivity : Activity() {
                 p.manifest.generation.toString(), p.manifest.sequence.toString(),
                 p.manifest.id.toString(), p.recovery.id.toString()))
             if (job == null) {
-                val field = EditText(this).apply {
+                val field = object : EditText(this) {
+                    // Permit editing/paste, not app-mediated export via context
+                    // actions (including dynamic process-text actions).
+                    override fun onTextContextMenuItem(id: Int): Boolean =
+                        when (id) {
+                            android.R.id.paste,android.R.id.pasteAsPlainText,android.R.id.selectAll ->
+                                super.onTextContextMenuItem(id)
+                            else -> false
+                        }
+                }.apply {
                     hint = getString(R.string.vault_inspect_code)
                     isSaveEnabled = false
                     setSingleLine(true)
@@ -366,8 +447,17 @@ internal class VaultInspectionActivity : Activity() {
                     imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
                     filters = arrayOf(InputFilter.LengthFilter(VaultRecoveryCode.LENGTH))
                     importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+                    importantForContentCapture = View.IMPORTANT_FOR_CONTENT_CAPTURE_NO_EXCLUDE_DESCENDANTS
                     setLongClickable(false)
                     setTextIsSelectable(false)
+                    val noTextActions = object : android.view.ActionMode.Callback {
+                        override fun onCreateActionMode(mode: android.view.ActionMode,menu: android.view.Menu) = false
+                        override fun onPrepareActionMode(mode: android.view.ActionMode,menu: android.view.Menu) = false
+                        override fun onActionItemClicked(mode: android.view.ActionMode,item: android.view.MenuItem) = false
+                        override fun onDestroyActionMode(mode: android.view.ActionMode) {}
+                    }
+                    customSelectionActionModeCallback = noTextActions
+                    customInsertionActionModeCallback = noTextActions
                 }
                 code = field
                 column.addView(field)

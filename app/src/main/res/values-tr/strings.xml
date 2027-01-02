@@ -472,6 +472,9 @@
     <string name="peer_discovery_searching">Bu aktarım yerel ağda aranıyor…</string>
     <string name="peer_discovery_found">Alıcı adresi bulundu. Adresi kontrol edip Gönder işlemini ayrıca onaylayın. Keşif, kimlik doğrulaması değildir.</string>
     <string name="peer_discovery_not_found">Tek ve kesin bir bekleyen alıcı bulunamadı. Adresi elle girin.</string>
+    <string name="vault_inspect_display_notice">Doğrulanmış envanter ön planda en fazla 60 saniye gösterilir. Odak kaybı seçimi ve hassas sonuçları temizler. Kurtarma kodu uygulama içi metin işlemleriyle dışa aktarılmaz. Bu, tüm klavye, erişilebilirlik veya cihaz yakalama yollarını engellemez ve şifreli kasanın kilidini açmaz.</string>
+    <string name="vault_inspect_display_locked">Hassas görünüm temizlendi. Yedeği seçip tekrar doğrulayın.</string>
+    <string name="vault_inspect_display_expired">Doğrulanmış görünümün süresi doldu. Kurtarma kodunu tekrar girin.</string>
     <string name="vault_inspect_title">Kasa yedeğini incele</string>
     <string name="vault_inspect_notice">Yalnızca geliştirme biçimi. En fazla 2 GiB, salt okunur kontrol. Geri yükleme veya kilit açma yapılmaz. Kurtarma kodunu girmeden önce bildirilen kimlikleri kontrol edin. Envanter ve şifreli içerik özetleri doğrulanır; nesnelerin şifresi çözülmez ve güncellik kanıtlanmaz.</string>
     <string name="vault_inspect_choose">Şifreli yedeği seç</string>

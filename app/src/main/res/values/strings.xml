@@ -472,6 +472,9 @@
     <string name="peer_discovery_searching">Searching for this transfer on the local network…</string>
     <string name="peer_discovery_found">Receiver address found. Review the address and confirm Send separately. Discovery is not identity verification.</string>
     <string name="peer_discovery_not_found">No unambiguous waiting receiver found. Enter the address manually.</string>
+    <string name="vault_inspect_display_notice">Verified inventory is displayed for up to 60 seconds in the foreground. Losing focus clears the selection and sensitive results. The recovery code is not exported through app text actions. This does not prevent every keyboard, accessibility or device capture path, or unlock an encrypted vault.</string>
+    <string name="vault_inspect_display_locked">Sensitive display cleared. Choose the backup and verify again.</string>
+    <string name="vault_inspect_display_expired">Verified display expired. Enter the recovery code again.</string>
     <string name="vault_inspect_title">Vault backup inspection</string>
     <string name="vault_inspect_notice">Development format only. Read-only check, up to 2 GiB. No restore or unlock. Review the reported identities before entering the recovery code. The check authenticates the inventory and matches ciphertext hashes, not individual object decryption or freshness.</string>
     <string name="vault_inspect_choose">Choose encrypted backup</string>
