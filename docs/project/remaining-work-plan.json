@@ -1997,13 +1997,23 @@
         {
           "base": "2cfb85d3277b3dcb47d44d6b72ff366826ff4eab",
           "scope": "Independent read-only rename review candidate promoted after exact passing RP-006 cumulative CI. New source has not yet been compiled or tested."
+        },
+        {
+          "base": "0f0ac6d50561f2d1fba5fddc54106e16b5ab3928",
+          "scope": "Candidate conditional move core for destructive source removal only after a separately verified new target. Exact versioned source/target namespace, object, representation and content evidence, pair-scoped adapter qualification, separately approved immutable intent, physical separation and durable protected target required. Exclusive intent and exact pending journal readback before sole conditional effect; second live observation and adapter-enforced atomic condition at effect; matching acknowledgement and post-observation required before committed record. Unknown/failed acknowledgement, changed target, or failed confirmation stays unresolved; existing record never replayed, no fallback/unconditional unlink. Five targeted synthetic host methods added for unknown/stale/aliased/unauthorized source or target, retained target and pending journal, conditional race/cancellation, lost acknowledgement/confirmation and unreadable/rejected journal. Actual production provider qualification and persistent journal adapter are not implemented; in-memory tests are not durability or provider proof. Native rename/replace execution still unavailable. No production caller or new permission/dependency; expected 880 methods.",
+          "prior_foundation": {
+            "run": 53251532763,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53251532731
         }
       ],
       "residual_blockers": [
-        "No qualified provider conditional version/no-replace or transactional rename/move/replace adapter; physical atomicity, durability and alias guarantees unverified.",
-        "Read-only rename dependency and fresh snapshot review requires exact changed-source build/lint/regression. RP-006 recursive hierarchy residual does not authorize dependent generic mutation."
+        "Exact prior rename-review and new conditional move core build/lint/regression still require CI receipts.",
+        "Conditional move candidate has no qualified production provider or persistent durable journal implementation; source removal remains disabled. Native rename/replace execution, physical atomicity, durability, alias and metadata update guarantees remain open."
       ],
-      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning; inspect any actual failures. Define provider conditional exact-version, no-replace, durable target and recovery contracts, and enable only actually admitted candidate adapters. Do not infer source removal authority from hash, flags, descriptor or HTTP success."
+      "next_action": "Read prior 0f0ac6d5 Foundation result, correct any actual failure, then promote rp007-conditional-move-candidate on unchanged main and verify exact cumulative Foundation (880 expected). Implement/qualify actual provider and durable intent adapter only when exact conditional source version and retained durable target semantics are available; no generic SAF delete fallback."
     },
     {
       "id": "RP-008",
