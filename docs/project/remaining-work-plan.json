@@ -3132,13 +3132,31 @@
             "conclusion": null
           },
           "prior_planning": 53262334100
+        },
+        {
+          "source": "666cb3fd06505758c220e72dd29d7be7d90fc80c",
+          "foundation_run": 53262334097,
+          "job": 164943981686,
+          "planning_run": 53262334100,
+          "tests": 894,
+          "reports": 135,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6178133,
+          "apk_sha256": "8c35e341f0f0e1e5bcd1e0bd43b54f56844dfbb3e83c7b1268815f8869bfeb26",
+          "scope": "Exact standard/Connect Android build/lint/debug signatures passed. Four VaultBackupInspectionTest methods and ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape passed. New scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored passed; no actual OS grant lease, device runtime or release proof. No separate Vault workflow observed for this source."
+        },
+        {
+          "base": "8274c8e0e6670b24152031b51f82d872e2639122",
+          "scope": "Sensitive display and secret editor candidate promoted after prior exact Foundation and Planning passed and unchanged main. New display expiry/focus clearing and editor restrictions require exact changed-source verification (895 expected). The 60-second display window is a conservative UI decision, not an app-wide authentication or encryption guarantee."
         }
       ],
       "residual_blockers": [
-        "Preceding Vault scoped read guard and new sensitive display/secret editor candidate require exact changed-source Foundation and applicable Vault CI (895 expected).",
+        "Sensitive display and secret editor candidate requires exact changed-source Foundation (895 expected), Planning and applicable Vault workflow; physical focus/timer/input behavior not verified.",
         "Actual app-wide authentication lock, immutable app-local profile/grant partition and cross-profile derivative isolation remain open; Vault inspection display lease is not authentication or encryption. Actual device focus, timer, IME/accessibility/OEM behavior unqualified."
       ],
-      "next_action": "Read preceding Foundation 53262334097 result, correct actual failures, then promote rp010-sensitive-display-candidate on unchanged main and verify exact cumulative Foundation (895 expected), Planning and applicable Vault checks. Continue genuine app-local profile/grant ownership and authentication admission without equating tabs or display tokens with profile or OS identity."
+      "next_action": "Verify exact cumulative Foundation (895 expected) and Planning; applicable Vault workflow if triggered. Correct actual failures only. Implement genuine app-local profile/grant ownership and authentication admission, separating display tokens from authentication and profile identity."
     },
     {
       "id": "RP-011",
