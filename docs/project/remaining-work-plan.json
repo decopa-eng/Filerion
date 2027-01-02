@@ -3750,13 +3750,19 @@
           "run": 53284610720,
           "job": 165014975177,
           "scope": "Old AndroidX exact current strict pair remains rejected; exact signing subkey expired, historical VALIDSIG only. New stable 1.10.0 alternative passive verification configured with official full signing key scopes. No graph or adoption change."
+        },
+        {
+          "source": "22f68939ecc79c4a509c37ff8c5d60d2cec81380",
+          "run": 53285605118,
+          "job": 165018182199,
+          "scope": "Stable 1.10.0 exact two scoped GOODSIG/VALIDSIG with generic certificate KEYEXPIRED status, not accepted. Correct precise actual signer/primary validity classification with nine negative/positive guard fixtures, no expired actual signer override; pin all bytes. No adoption."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Review new stable AndroidX 1.10.0 alternative strict pair; if verified, exact graph/source/license and interoperability delta. No old-version retry or production adoption without clearance."
+      "next_action": "Verify actual current signer scope using pinned alternative bytes; only then evaluate graph and license change."
     },
     {
       "id": "RP-012",

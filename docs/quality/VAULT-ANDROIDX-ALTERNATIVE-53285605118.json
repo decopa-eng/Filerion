@@ -1,0 +1,137 @@
+{
+  "commit": "22f68939ecc79c4a509c37ff8c5d60d2cec81380",
+  "candidate": {
+    "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+    "both_signatures_verified": false,
+    "observations": [
+      {
+        "artifact": ".jar",
+        "artifact_sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697",
+        "bytes": 62171,
+        "signature_sha256": "99da93589e5016f7fbc06c6e2cf8685dd79aa1e8498dc18274f18b9bfcc4e603",
+        "certificate_sha256": "38fd8ac5ef85adcca38aff72500651064807ce0aa83add1bcbd70a1b83927292",
+        "inventory": {
+          "members": 88,
+          "classes": 77,
+          "source_files": 0,
+          "notice_members": [
+            "META-INF/androidx/annotation/annotation/LICENSE.txt"
+          ]
+        },
+        "signature_verified": false,
+        "scoped_validsig_observed": true,
+        "strong_hash": true,
+        "gpg_exit": 0,
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "TRUST_UNDEFINED"
+        ],
+        "valid_signatures": [
+          {
+            "signer": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42",
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "date": "2026-03-30",
+            "timestamp": "1774889656",
+            "hash_algorithm": "8"
+          }
+        ],
+        "expired_or_revoked": true,
+        "historical_observation_only": true
+      },
+      {
+        "artifact": "-sources.jar",
+        "artifact_sha256": "4f093265c2f99d314a5e161d748100588c49663b098a8a031aa173315c530ef7",
+        "bytes": 73321,
+        "signature_sha256": "ce4ed646068b3f9319c6274660486ae8e663d1057e2899efaa7c5a2d52c26d84",
+        "certificate_sha256": "38fd8ac5ef85adcca38aff72500651064807ce0aa83add1bcbd70a1b83927292",
+        "inventory": {
+          "members": 84,
+          "classes": 0,
+          "source_files": 72,
+          "notice_members": [
+            "META-INF/androidx/annotation/annotation/LICENSE.txt"
+          ]
+        },
+        "signature_verified": false,
+        "scoped_validsig_observed": true,
+        "strong_hash": true,
+        "gpg_exit": 0,
+        "status_codes": [
+          "NEWSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "SIG_ID",
+          "GOODSIG",
+          "VALIDSIG",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEYEXPIRED",
+          "KEY_CONSIDERED",
+          "TRUST_UNDEFINED"
+        ],
+        "valid_signatures": [
+          {
+            "signer": "0F06FF86BEEAF4E71866EE5232EE5355A6BC6E42",
+            "primary": "EB4C1BFD4F042F6DDDCCEC917721F63BD38B4796",
+            "date": "2026-03-30",
+            "timestamp": "1774889656",
+            "hash_algorithm": "8"
+          }
+        ],
+        "expired_or_revoked": true,
+        "historical_observation_only": true
+      }
+    ],
+    "pom": {
+      "packaging": "jar",
+      "literal_dependencies": [
+        {
+          "groupId": "org.jetbrains.kotlin",
+          "artifactId": "kotlin-stdlib",
+          "version": "2.1.20",
+          "scope": "compile",
+          "type": null,
+          "optional": null
+        }
+      ],
+      "license_declarations": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "scm": "https://cs.android.com/androidx/platform/frameworks/support",
+      "effective_graph_resolved": false
+    },
+    "pom_sha256": "5eece0903b4810aa1da85414dc4c2746046d878a543aa12dd4f1fe74171f7506"
+  },
+  "old_graph_unchanged": true,
+  "dependency_adoption": false,
+  "license_clearance": false,
+  "candidate_executed": false,
+  "run_id": 53285605118,
+  "job_id": 165018182199,
+  "conclusion": "success",
+  "planning_run": 53285605112
+}
