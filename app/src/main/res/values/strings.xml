@@ -152,6 +152,12 @@
     <string name="move_recovery_committed">Historical confirmed result; not current file availability</string>
     <string name="move_recovery_not_applied">Historical refusal; no automatic retry</string>
     <string name="move_recovery_unavailable">Move records cannot be inspected. No file operation authorized.</string>
+    <string name="recovery_bulk_review">Select private copies for removal (up to 32)</string>
+    <string name="recovery_bulk_confirm">Review irreversible removal</string>
+    <string name="recovery_bulk_warning">Permanently remove these %1$d selected private copies only? A historical export is not proof that another copy still exists. These may be the last available bytes. No undo, external file removal or guaranteed reclaimed storage. Stop after the first unconfirmed result or cancellation. Operation records remain.</string>
+    <string name="recovery_bulk_result">Private copies confirmed removed: %1$d / %2$d</string>
+    <string name="recovery_bulk_removed">Private copy removed; record retained</string>
+    <string name="recovery_bulk_absent">Already absent; not counted as removed</string>
     <string name="recovery_title">Private recovery copies</string>
     <string name="recovery_summary">Private files: %1$s · %2$d regular entries · %3$d entries not offered for removal (including journals).</string>
     <string name="recovery_none">No eligible recovery copy. Incomplete or uncertain data is preserved.</string>

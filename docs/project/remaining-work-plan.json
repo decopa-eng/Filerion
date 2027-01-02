@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-007",
-  "next_implementation": "RP-007",
+  "next_implementation": "RP-008",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -2332,7 +2332,7 @@
         "RP-005",
         "RP-007"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-009",
         "REQ-010",
@@ -2383,7 +2383,25 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "3203f5f07ce18f3df6646d043af6d1e0976e0f33",
+          "scope": "Independent RP-008 bounded private recovery cleanup: offer only observed historically committed external or cancelled private recovery candidates, max 32 per review; exclude unpublished, uncertain and protected entries. Explicit unchecked selection and second irreversible-removal confirmation with exact operation IDs; historical export is not current retention proof, last copy may be lost, no undo or reclaimed-space guarantee. One-shot plan requires exact offered row objects, distinct IDs, per-object existing SafeCore discardRecovery revalidates exact checkpoint, file identity and content before unlink; stop on cancellation or first unconfirmed outcome, distinguish removed, already absent, unconfirmed and not attempted. No provider deletion, trash, automatic cleanup or journal deletion. EN/TR per-item results; existing RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget expanded with real private copies, invalid selection, cancellation, corrupted second payload, preserved unattempted/unpublished/external bytes, no replay and absent not counted. Expected 888 methods unchanged, exact cumulative CI pending.",
+          "prior_foundation": {
+            "run": 53256239775,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53256239787
+        }
+      ],
+      "residual_blockers": [
+        "RP-007 exact cumulative software verification outstanding; independent existing private disposal boundary only, no dependent provider mutation.",
+        "New explicit private cleanup flow requires exact build/lint/regression; device UI and physical storage behavior unqualified.",
+        "Provider trash/undo, reversible quarantine and provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
+      ],
+      "next_action": "After prior Foundation concludes, correct actual failures if any, promote rp008-private-cleanup-candidate on unchanged main and verify exact cumulative Foundation (888 expected). Develop genuinely reversible, retained-copy restoration where supported, never infer provider trash or deletion authority from private-copy history."
     },
     {
       "id": "RP-009",

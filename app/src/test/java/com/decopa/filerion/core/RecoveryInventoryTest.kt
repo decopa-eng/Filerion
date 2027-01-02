@@ -92,6 +92,44 @@ class RecoveryInventoryTest {
         assertArrayEquals("abc".toByteArray(), target.openRead().readBytes())
         assertEquals(candidate.checkpoint, stager.checkpoint(id))
         assertTrue(stager.recoveryInventory().candidates.isEmpty())
+
+        val first = stager.stage(UUID.randomUUID(),::source,3)
+        val second = stager.stage(UUID.randomUUID(),::source,3)
+        val third = stager.stage(UUID.randomUUID(),::source,3)
+        val unpublished = stager.stage(UUID.randomUUID(),::source,3)
+        val external = listOf(Target("b".repeat(64)),Target("c".repeat(64)),Target("d".repeat(64)))
+        listOf(first,second,third).zip(external).forEach { (receipt,out) ->
+            stager.exportNewDocument(receipt,out)
+        }
+        val inventory = stager.recoveryInventory()
+        val offered = RecoveryCleanup.offered(inventory)
+        assertEquals(3,offered.size)
+        val selected = listOf(first,second,third).map { r ->
+            offered.single { it.checkpoint.id == r.operationId }
+        }
+        assertNull(RecoveryCleanup.create(inventory,listOf(selected[0].copy())))
+        assertNull(RecoveryCleanup.create(inventory,listOf(selected[0],selected[0])))
+        assertNull(RecoveryCleanup.create(inventory,listOf(inventory.candidates.single {
+            it.checkpoint.id == unpublished.operationId
+        })))
+        val cancelled = requireNotNull(RecoveryCleanup.create(inventory,selected))
+            .execute(stager) { true }
+        assertEquals(listOf(RecoveryCleanup.State.CANCELLED,RecoveryCleanup.State.NOT_ATTEMPTED,
+            RecoveryCleanup.State.NOT_ATTEMPTED),cancelled.map { it.state })
+        val plan = requireNotNull(RecoveryCleanup.create(inventory,selected))
+        Files.write(root.resolve("${second.operationId}.stage"),"bad".toByteArray())
+        val results = plan.execute(stager) { false }
+        assertEquals(listOf(RecoveryCleanup.State.REMOVED,RecoveryCleanup.State.UNCONFIRMED,
+            RecoveryCleanup.State.NOT_ATTEMPTED),results.map { it.state })
+        assertFalse(Files.exists(root.resolve("${first.operationId}.stage")))
+        assertArrayEquals("bad".toByteArray(),Files.readAllBytes(root.resolve("${second.operationId}.stage")))
+        for (r in listOf(third,unpublished)) assertArrayEquals("abc".toByteArray(),
+            Files.readAllBytes(root.resolve("${r.operationId}.stage")))
+        for (out in external) assertArrayEquals("abc".toByteArray(),out.openRead().readBytes())
+        expectIo { plan.execute(stager) { false } }
+        val absent = requireNotNull(RecoveryCleanup.create(inventory,listOf(selected[0])))
+            .execute(stager) { false }
+        assertEquals(RecoveryCleanup.State.ALREADY_ABSENT,absent.single().state)
     }
     @Test fun verifiedDiscardLeavesCancellationTombstone() {
         val root = temporary.newFolder().toPath()

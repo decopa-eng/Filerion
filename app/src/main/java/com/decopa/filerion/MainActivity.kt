@@ -71,6 +71,7 @@ import com.decopa.filerion.core.SubtreeSearch
 import com.decopa.filerion.core.FolderTextSearch
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.CleanupReview
+import com.decopa.filerion.core.RecoveryCleanup
 import com.decopa.filerion.core.NameSimilarity
 import com.decopa.filerion.core.AutomationPreview
 import com.decopa.filerion.core.StorageKind
@@ -1458,6 +1459,7 @@ class MainActivity : Activity() {
         val builder = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
             .setPositiveButton(android.R.string.ok, null)
         val candidates = inventory.candidates + inventory.externalReviews
+        val bulkOffered = RecoveryCleanup.offered(inventory)
         lateinit var listDialog: AlertDialog
         builder.setNegativeButton(R.string.mutation_recovery_review,null)
         if (inventory.protectedJournalCount > 0) {
@@ -1479,9 +1481,16 @@ class MainActivity : Activity() {
                 getString(R.string.recovery_row, it.checkpoint.id.toString(),
                     android.text.format.Formatter.formatFileSize(this, it.bytes), getString(state))
             }.toTypedArray()
+            val options = if (bulkOffered.isEmpty()) labels else
+                arrayOf(getString(R.string.recovery_bulk_review)) + labels
             builder.setTitle(getString(R.string.recovery_title) + "\n" + summary)
-            builder.setItems(labels) { _, index ->
-                val candidate = candidates.getOrNull(index) ?: return@setItems
+            builder.setItems(options) { _, index ->
+                if (bulkOffered.isNotEmpty() && index == 0) {
+                    consumePrivateDialog(listDialog) { chooseRecoveryCleanup(inventory) }
+                    return@setItems
+                }
+                val candidate = candidates.getOrNull(index - if (bulkOffered.isEmpty()) 0 else 1)
+                    ?: return@setItems
                 consumePrivateDialog(listDialog) {
                     if (candidate in inventory.externalReviews) confirmRecoveryReview(candidate)
                     else showRecoveryActions(candidate)
@@ -1496,6 +1505,102 @@ class MainActivity : Activity() {
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
             consumePrivateDialog(dialog) { chooseMutationRecovery() }
+        }
+    }
+
+    private fun chooseRecoveryCleanup(inventory: RecoveryInventory) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val offered = RecoveryCleanup.offered(inventory)
+        if (offered.isEmpty()) return
+        val selected = BooleanArray(offered.size)
+        val labels = offered.map {
+            getString(R.string.recovery_row,it.checkpoint.id.toString(),
+                android.text.format.Formatter.formatFileSize(this,it.bytes),
+                getString(if (it.checkpoint.progress.phase == CopyPhase.COMMITTED)
+                    R.string.move_recovery_committed else R.string.recovery_phase_cancelled))
+        }.toTypedArray()
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_bulk_review)
+            .setMultiChoiceItems(labels,selected) { _,index,checked -> selected[index] = checked }
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.recovery_bulk_confirm,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            val chosen = offered.filterIndexed { index,_ -> selected[index] }
+            val plan = RecoveryCleanup.create(inventory,chosen) ?: return@setOnClickListener
+            consumePrivateDialog(dialog) { confirmRecoveryCleanup(plan,chosen) }
+        }
+    }
+
+    private fun confirmRecoveryCleanup(plan: RecoveryCleanup,chosen: List<RecoveryCandidate>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val body = getString(R.string.recovery_bulk_warning,chosen.size) + "\n\n" +
+            chosen.joinToString("\n") { it.checkpoint.id.toString() }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_bulk_confirm)
+            .setMessage(body).setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.recovery_remove,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { executeRecoveryCleanup(plan) }
+        }
+    }
+
+    private fun executeRecoveryCleanup(plan: RecoveryCleanup) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val outcomes = try {
+                    plan.execute(AppCopyWorkspace.get(applicationContext)) { cancellation.isCanceled }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = if (outcomes == null) R.string.recovery_failed else null
+                    render()
+                    if (outcomes != null) showRecoveryCleanupResults(outcomes)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.recovery_failed
+            render()
+        }
+    }
+
+    private fun showRecoveryCleanupResults(outcomes: List<RecoveryCleanup.Outcome>) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val labels = outcomes.map { row ->
+            row.candidate.checkpoint.id.toString() + "\n" + getString(when (row.state) {
+                RecoveryCleanup.State.REMOVED -> R.string.recovery_bulk_removed
+                RecoveryCleanup.State.ALREADY_ABSENT -> R.string.recovery_bulk_absent
+                RecoveryCleanup.State.UNCONFIRMED -> R.string.recovery_failed
+                RecoveryCleanup.State.CANCELLED -> R.string.batch_stage_cancelled
+                RecoveryCleanup.State.NOT_ATTEMPTED -> R.string.batch_stage_not_attempted
+            })
+        }.toTypedArray()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.recovery_bulk_result,
+                outcomes.count { it.state == RecoveryCleanup.State.REMOVED },outcomes.size))
+            .setItems(labels,null).setPositiveButton(android.R.string.ok,null)
+            .setNeutralButton(R.string.recovery_title,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { manageRecovery() }
         }
     }
 

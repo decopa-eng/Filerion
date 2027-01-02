@@ -152,6 +152,12 @@
     <string name="move_recovery_committed">Geçmiş doğrulanmış sonuç; güncel dosya erişilebilirliği değil</string>
     <string name="move_recovery_not_applied">Geçmiş ret; otomatik tekrar yok</string>
     <string name="move_recovery_unavailable">Taşıma kayıtları incelenemedi. Dosya işlemi yetkilendirilmedi.</string>
+    <string name="recovery_bulk_review">Kaldırılacak özel kopyaları seç (en fazla 32)</string>
+    <string name="recovery_bulk_confirm">Geri alınamaz kaldırmayı incele</string>
+    <string name="recovery_bulk_warning">Yalnızca seçilen %1$d özel kopya kalıcı olarak kaldırılsın mı? Geçmiş aktarım başka bir kopyanın hâlâ var olduğunu kanıtlamaz. Bunlar eldeki son veriler olabilir. Geri alma, harici dosya silme veya garantili boş alan kazanımı yoktur. İlk doğrulanamayan sonuçta veya iptalde durulur. İşlem kayıtları korunur.</string>
+    <string name="recovery_bulk_result">Kaldırıldığı doğrulanan özel kopya: %1$d / %2$d</string>
+    <string name="recovery_bulk_removed">Özel kopya kaldırıldı; kayıt korundu</string>
+    <string name="recovery_bulk_absent">Zaten yok; kaldırılan sayısına dahil değil</string>
     <string name="recovery_title">Özel kurtarma kopyaları</string>
     <string name="recovery_summary">Özel dosyalar: %1$s · %2$d normal öğe · %3$d kaldırılması önerilmeyen öğe (işlem kayıtları dahil).</string>
     <string name="recovery_none">Kaldırılabilecek kurtarma kopyası yok. Eksik veya belirsiz veriler korunur.</string>
