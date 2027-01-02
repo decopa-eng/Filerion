@@ -30,7 +30,8 @@ internal object ExportPolicy {
  * picker. Never infer authority from stage ownership or the destination grant.
  * This checks current permissions, not stable source versions or provider leases. */
 internal class ExportSourceScope<T : Any> private constructor(
-    val root: T, val parentId: String?, private val rows: List<DirectoryEntry>
+    val root: T, val parentId: String?, private val rows: List<DirectoryEntry>,
+    val treeIdentity: TreeListingIdentity?
 ) {
     val size: Int get() = rows.size
     val singleId: String? get() = rows.singleOrNull()?.documentId
@@ -38,12 +39,23 @@ internal class ExportSourceScope<T : Any> private constructor(
     fun allGranted(granted: (T,String?,DirectoryEntry) -> Boolean): Boolean =
         rows.all { granted(root,parentId,it) }
 
+    /** Prepare exact scopes from the retained listing, not a newly guessed
+     * folder or display label. Unbound synthetic observations cannot be
+     * admitted by the Android publication adapter. */
+    internal fun observedScopes(authority: String?,rootId: String): List<TreeReadScope>? {
+        val listing = treeIdentity ?: return null
+        return rows.map { row ->
+            TreeReadScope.observedRow(authority,rootId,row.documentId,parentId,listing)
+                ?: return null
+        }
+    }
+
     companion object {
         fun <T : Any> capture(root: T,parentId: String?,rows: List<DirectoryEntry>,
                               snapshot: DirectoryResult.Entries): ExportSourceScope<T> {
             require(rows.size in 1..65 && rows.map { it.documentId }.toSet().size == rows.size &&
                 rows.all { !it.isDirectory && DirectoryListing.containsUniqueRow(it,snapshot) })
-            return ExportSourceScope(root,parentId,rows.toList())
+            return ExportSourceScope(root,parentId,rows.toList(),snapshot.treeIdentity)
         }
     }
 }

@@ -3343,8 +3343,13 @@ class MainActivity : Activity() {
                 val completed = try {
                     val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
                     val scope = pending.sourceScope
+                    val sourceGuard = scope?.let {
+                        com.decopa.filerion.storage.SafExportSourceGuard(applicationContext,it,cancellation)
+                    }
                     fun sourceGranted(): Boolean = storageSession.current(session) &&
-                        (scope?.allGranted(::previewGrantsPresent) ?: true)
+                        (sourceGuard?.grantsPresent() ?: true)
+                    if (!sourceGranted()) throw SecurityException("Export source grant revoked")
+                    sourceGuard?.requireCurrentContainment()
                     if (!sourceGranted()) throw SecurityException("Export source grant revoked")
                     if (pending.recoveryExclusion != null) {
                         exporter.exportMergedCreated(pending.receipt,target,pending.recoveryExclusion,
@@ -3353,7 +3358,8 @@ class MainActivity : Activity() {
                         exporter.exportMergedCreated(pending.receipt,target,pending.mergeSources,
                             pending.mime,cancellation,::sourceGranted,observer)
                     } else if (pending.authority == null && pending.sourceId == null)
-                        exporter.exportPrivateCreated(pending.receipt,target,pending.mime,cancellation,observer)
+                        exporter.exportPrivateCreatedWithCancellation(pending.receipt,target,pending.mime,
+                            cancellation,{ !sourceGranted() },observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
                         requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer)
                     true

@@ -4,6 +4,31 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ExportSourceScopeTest {
+    @Test fun publicationRetainsListingNamespaceAndAllOriginalSourceScopes() {
+        val a = DirectoryEntry("a","a.txt","text/plain",1,null)
+        val b = DirectoryEntry("b","b.txt","text/plain",2,null)
+        val identity = TreeListingIdentity("provider","root","folder","ancestor")
+        val listing = DirectoryResult.Entries(listOf(a,b),false,identity)
+        val scope = ExportSourceScope.capture("tree","folder",listOf(a,b),listing)
+        val observed = requireNotNull(scope.observedScopes("provider","root"))
+        assertEquals(2,observed.size)
+        assertEquals(identity,scope.treeIdentity)
+        assertEquals(setOf("root","folder","ancestor","a"),observed[0].documentIds.toSet())
+        assertEquals(setOf("root","folder","ancestor","b"),observed[1].documentIds.toSet())
+        assertNull(scope.observedScopes("other","root"))
+        assertNull(scope.observedScopes("provider","other-root"))
+        assertNull(ExportSourceScope.capture("tree","folder",listOf(a),
+            listing.copy(treeIdentity=null)).observedScopes("provider","root"))
+        assertNull(ExportSourceScope.capture("tree","elsewhere",listOf(a),
+            listing).observedScopes("provider","root"))
+        assertTrue(observed.all { it.permits({ true },{ true },{ _,_ -> true }) })
+        assertFalse(observed.all { it.grantsPresent({ true },{ id -> id != "ancestor" }) })
+        assertFalse(observed.all { it.grantsPresent({ true },{ id -> id != "b" }) })
+        assertFalse(observed.all { it.permits({ true },{ true }) { p,c ->
+            p != "ancestor" || c != "folder"
+        } })
+    }
+
     @Test fun rechecksEveryOriginalSourceAfterPickerAndRejectsUnobservedRows() {
         val a = DirectoryEntry("a","a.txt","text/plain",1,null)
         val b = DirectoryEntry("b","b.txt","text/plain",2,null)
