@@ -146,6 +146,35 @@ class FolderTrailTest {
         assertEquals(DestinationAdmission.Blocked(DestinationBlock.EXCLUSIVE_UNQUALIFIED),preflight)
     }
 
+    @Test fun observedRowRequiresRootGrantAndRetainedAncestorContainment() {
+        val identity = TreeListingIdentity("provider","root","folder","ancestor")
+        val scope = requireNotNull(TreeReadScope.observedRow("provider","root","file","folder",identity))
+        assertEquals(setOf("root","ancestor","folder","file"),scope.documentIds.toSet())
+        assertEquals(4,scope.documentIds.size)
+        for (denied in scope.documentIds) {
+            assertFalse(scope.grantsPresent({ true },{ it != denied }))
+            assertFalse(scope.permits({ true },{ it != denied }) { _,_ -> error("Denied scope queried") })
+        }
+        val calls = mutableListOf<Pair<String,String>>()
+        assertFalse(scope.permits({ true },{ true }) { a,b ->
+            calls.add(a to b)
+            a != "ancestor" || b != "folder"
+        })
+        assertEquals(listOf("root" to "ancestor","ancestor" to "folder"),calls)
+        calls.clear()
+        assertTrue(scope.permits({ true },{ true }) { a,b -> calls.add(a to b); true })
+        assertEquals(listOf("root" to "ancestor","ancestor" to "folder","root" to "folder",
+            "root" to "file","folder" to "file"),calls)
+        assertNull(TreeReadScope.observedRow("provider","root","ancestor","folder",identity))
+        assertNull(TreeReadScope.observedRow("other","root","file","folder",identity))
+        assertNull(TreeReadScope.observedRow("provider","root","file","folder",null))
+        val rootListing = TreeListingIdentity("provider","root","root","root")
+        val rootFile = requireNotNull(TreeReadScope.observedRow("provider","root","file",null,rootListing))
+        calls.clear()
+        assertTrue(rootFile.permits({ true },{ true }) { a,b -> calls.add(a to b); true })
+        assertEquals(listOf("root" to "file"),calls)
+    }
+
     @Test fun depthBoundEnforced() {
         var trail = FolderTrail.root()
         repeat(FolderTrail.MAX_DEPTH) { i ->

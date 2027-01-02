@@ -23,9 +23,9 @@ internal class SafVirtualRepresentation(private val context: Context) {
     fun offers(tree: Uri,parentId: String?,entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
                cancellation: CancellationSignal): List<String> =
         scoped.withVirtualTarget(tree,parentId,entry,snapshot,cancellation) { target,_ ->
-            scoped.requireReadGrants(tree,parentId,target,cancellation)
+            scoped.requireReadGrants(tree,parentId,target,snapshot,cancellation)
             VirtualRepresentation.offered(context.contentResolver.getStreamTypes(target,"*/*")).also {
-                scoped.requireReadGrants(tree,parentId,target,cancellation)
+                scoped.requireReadGrants(tree,parentId,target,snapshot,cancellation)
             }
         }
 
@@ -40,12 +40,12 @@ internal class SafVirtualRepresentation(private val context: Context) {
             { cancellation.isCanceled },progress) { consume ->
             scoped.withVirtualTarget(tree,parentId,entry,snapshot,cancellation) { target,_ ->
                 fun checkOffer() {
-                    scoped.requireReadGrants(tree,parentId,target,cancellation)
+                    scoped.requireReadGrants(tree,parentId,target,snapshot,cancellation)
                     VirtualRepresentation.requireOffered(mime,context.contentResolver.getStreamTypes(target,"*/*"))
-                    scoped.requireReadGrants(tree,parentId,target,cancellation)
+                    scoped.requireReadGrants(tree,parentId,target,snapshot,cancellation)
                 }
                 checkOffer()
-                ScopedInputObservation.consume(scoped.readGrantCheck(tree,parentId,target,cancellation),{
+                ScopedInputObservation.consume(scoped.readGrantCheck(tree,parentId,target,snapshot,cancellation),{
                     val fd = context.contentResolver.openTypedAssetFileDescriptor(target,mime,null,cancellation)
                         ?: throw IOException("Missing typed representation")
                     fd.observedInputStream(ExportPolicy.MAX_BYTES) { cancellation.isCanceled }

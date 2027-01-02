@@ -24,17 +24,20 @@ internal class SafScopedReader(private val context: Context) {
     /** Local recheck at an immediate stream/offer boundary. Containment is
      * still independently verified by withTarget before and after the action. */
     internal fun requireReadGrants(tree: Uri,parentId: String?,target: Uri,
-                                  cancellation: CancellationSignal) {
-        readGrantCheck(tree,parentId,target,cancellation)()
+                                  snapshot: DirectoryResult.Entries,cancellation: CancellationSignal) {
+        readGrantCheck(tree,parentId,target,snapshot,cancellation)()
     }
 
     internal fun readGrantCheck(tree: Uri,parentId: String?,target: Uri,
-                                cancellation: CancellationSignal): () -> Unit {
-        val parent = parentId ?: DocumentsContract.getTreeDocumentId(tree)
-        val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree,parent)
+                                snapshot: DirectoryResult.Entries,cancellation: CancellationSignal): () -> Unit {
+        val root = DocumentsContract.getTreeDocumentId(tree)
+        val scope = TreeReadScope.observedRow(tree.authority,root,
+            DocumentsContract.getDocumentId(target),parentId,snapshot.treeIdentity)
+            ?: throw IOException("Invalid observed scope")
+        val documents = scope.documentIds.associateWith { DocumentsContract.buildDocumentUriUsingTree(tree,it) }
         return {
             cancellation.throwIfCanceled()
-            if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+            if (!scope.grantsPresent({ hasRead(tree) },{ hasRead(documents.getValue(it)) }))
                 throw SecurityException("Scoped read grant revoked")
             cancellation.throwIfCanceled()
         }
@@ -44,7 +47,7 @@ internal class SafScopedReader(private val context: Context) {
                  snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                  consume: (() -> InputStream, () -> Boolean, Long?) -> T): T =
         withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
-            ScopedInputObservation.consume(readGrantCheck(tree,parentId,target,cancellation),{
+            ScopedInputObservation.consume(readGrantCheck(tree,parentId,target,snapshot,cancellation),{
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 descriptor.observedInputStream()
@@ -74,22 +77,16 @@ internal class SafScopedReader(private val context: Context) {
         val root = DocumentsContract.getTreeDocumentId(tree)
         if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
             throw IOException("Noncanonical preview tree")
-        val scope = TreeReadScope.resolve(root,entry.documentId,parentId)
-            ?: throw IOException("Invalid preview identity")
-        val parent = scope.parent
-        if (!snapshot.belongsTo(authority,root,parent))
-            throw IOException("Preview listing belongs to a different or unknown tree scope")
-        val id = scope.target
+        val scope = TreeReadScope.observedRow(authority,root,entry.documentId,parentId,snapshot.treeIdentity)
+            ?: throw IOException("Preview listing belongs to a different or unknown tree scope")
         val resolver = context.contentResolver
-        val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
-        val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree, parent)
-        val target = DocumentsContract.buildDocumentUriUsingTree(tree, id)
+        val uris = scope.documentIds.associateWith { DocumentsContract.buildDocumentUriUsingTree(tree,it) }
+        val target = uris.getValue(scope.target)
         fun checkReadGrants() {
             cancellation.throwIfCanceled()
-            if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+            if (!scope.grantsPresent({ hasRead(tree) },{ hasRead(uris.getValue(it)) }))
                 throw SecurityException("Preview grant revoked")
         }
-        val uris = mapOf(root to rootUri,parent to parentUri,id to target)
         fun checkScope() {
             if (!scope.permits(
                     treeGranted = { cancellation.throwIfCanceled(); hasRead(tree) },

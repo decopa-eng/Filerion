@@ -39,18 +39,28 @@ class FolderTrail private constructor(private val frames: List<DirectoryEntry>) 
 
 /** Bounded opaque tree read identities; provider containment remains a live
  * observation, not a proof of direct parenthood or immutable topology. */
-internal class TreeReadScope private constructor(val root: String, val target: String, val parent: String) {
+internal class TreeReadScope private constructor(val root: String, val target: String, val parent: String,
+                                                private val listingAncestor: String? = null) {
+    /** Unique opaque document identities whose grants are needed. */
+    val documentIds: List<String> = listOfNotNull(root,parent,target,listingAncestor).distinct()
     /** Local permission observation only; no provider containment query.
      * Reuse at UI delivery after a verified worker observation. */
     fun grantsPresent(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean): Boolean =
-        treeGranted() && documentGranted(target) &&
-            (parent == target || documentGranted(parent))
+        treeGranted() && documentIds.all(documentGranted)
 
     fun permits(treeGranted: () -> Boolean, documentGranted: (String) -> Boolean,
                 childOf: (String,String) -> Boolean): Boolean {
         fun grants(): Boolean = grantsPresent(treeGranted,documentGranted)
         if (!grants()) return false
         if (target == root) return true
+        // The listing was observed under a particular ancestor. If the
+        // folder is no longer within it, its retained row is stale even
+        // when the file and folder remain somewhere inside the tree.
+        if (listingAncestor != null && listingAncestor != root) {
+            if (!childOf(root,listingAncestor)) return false
+            if (!grants() || !childOf(listingAncestor,parent)) return false
+            if (!grants()) return false
+        }
         if (parent != root && !childOf(root,parent)) return false
         if (!grants() || !childOf(root,target)) return false
         if (parent != root && (!grants() || !childOf(parent,target))) return false
@@ -58,6 +68,15 @@ internal class TreeReadScope private constructor(val root: String, val target: S
     }
 
     companion object {
+        fun observedRow(authority: String?,root: String,documentId: String,parentId: String?,
+                        listing: TreeListingIdentity?): TreeReadScope? {
+            val scope = resolve(root,documentId,parentId) ?: return null
+            val identity = listing ?: return null
+            if (!identity.matchesFolder(authority,root,scope.parent) ||
+                identity.parentId == scope.target) return null
+            return TreeReadScope(root,scope.target,scope.parent,identity.parentId)
+        }
+
         fun resolve(root: String, documentId: String?, parentId: String?): TreeReadScope? {
             fun valid(id: String) = id.isNotBlank() && id.length <= 4096
             if (!valid(root) || (documentId == null && parentId != null)) return null

@@ -612,9 +612,31 @@
         {
           "base": "f2f19f857bace61ab8d001132c90021123023df6",
           "scope": "Shared scoped stream admission around actual read/skip/available/reset, sticky observed revocation and stream ownership; wired to raw SAF, typed virtual and selected media; one focused host regression; exact CI pending"
+        },
+        {
+          "source": "eba192faed398f363fe589771896990f12785d66",
+          "foundation_run": 53230556676,
+          "job": 164843798167,
+          "planning_run": 53230556723,
+          "tests": 869,
+          "reports": 130,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact shared provider query outcome build, lint and signed standard/Connect passed; device not_run"
+        },
+        {
+          "source": "327080a44403abb378ad4609c5376cbd84c94de5",
+          "planning_run": 53231704730,
+          "foundation_run": 53231704700,
+          "scope": "Scoped input observation Planning passed; Foundation pending at observation"
+        },
+        {
+          "base": "327080a44403abb378ad4609c5376cbd84c94de5",
+          "scope": "Require root-document grant as well as tree grant, retained listing ancestor grant/containment before and after actual row reads and typed/external handoffs; shared UI/worker root scope tightened; one focused host fixture; exact cumulative CI pending"
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (871 expected); review remaining local direct provider access and provider conformance gates rather than repeat narrow tests. Physical permission and latency behavior, stable object version and direct/shared access remain unqualified."
+      "next_action": "Verify exact cumulative Foundation (872 expected), resolve any compatibility issue first. Then explicitly disposition RP-003 residual direct shared-path, stable object-version/alias and provider conformance gaps; proceed only with independently admitted safe software slices, no full product acceptance without actual evidence."
     },
     {
       "id": "RP-004",
