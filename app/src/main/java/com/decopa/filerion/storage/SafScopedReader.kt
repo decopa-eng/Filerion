@@ -20,16 +20,24 @@ internal class SafScopedReader(private val context: Context) {
         context.checkUriPermission(uri, Process.myPid(), Process.myUid(),
             Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
 
+    /** Local recheck at an immediate stream/offer boundary. Containment is
+     * still independently verified by withTarget before and after the action. */
+    internal fun requireReadGrants(tree: Uri,parentId: String?,target: Uri,
+                                  cancellation: CancellationSignal) {
+        cancellation.throwIfCanceled()
+        val parent = parentId ?: DocumentsContract.getTreeDocumentId(tree)
+        val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree,parent)
+        if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+            throw SecurityException("Scoped read grant revoked")
+        cancellation.throwIfCanceled()
+    }
+
     fun <T> read(tree: Uri, parentId: String?, entry: DirectoryEntry,
                  snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                  consume: (() -> InputStream, () -> Boolean, Long?) -> T): T =
         withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
             consume({
-                cancellation.throwIfCanceled()
-                val parent = parentId ?: DocumentsContract.getTreeDocumentId(tree)
-                val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree,parent)
-                if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
-                    throw SecurityException("Preview grant revoked")
+                requireReadGrants(tree,parentId,target,cancellation)
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 descriptor.observedInputStream()

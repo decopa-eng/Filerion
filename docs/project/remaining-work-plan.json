@@ -407,9 +407,19 @@
         {
           "base": "d7dbac7e456a043c5e533f3ff1ca1e379dcc02ee",
           "scope": "Explicit provider typed representation discovery and bounded source-bound SafeCore staging/export; selected MIME exact, no original-size assumption or raw fallback; changed-source CI pending"
+        },
+        {
+          "source": "a8bf72d26823c5d1b6320495260e152fb68ba4f6",
+          "planning_run": 53224898281,
+          "foundation_run": 53224898240,
+          "scope": "Typed virtual representation source; Planning and Vault integration passed; Foundation in progress at observation"
+        },
+        {
+          "base": "a8bf72d26823c5d1b6320495260e152fb68ba4f6",
+          "scope": "Folder/parent/root grant checks at listing delivery, render and snapshot reuse; immediate typed-offer/open grant checks; advisory operation flags separated from authority, EN/TR; one host regression; exact CI pending"
         }
       ],
-      "next_action": "Verify exact new CI; then remaining provider capability evidence, persisted-grant/volume and MediaStore scope review; real virtual provider runtime deferred to final qualification."
+      "next_action": "Check exact changed-source CI. Review actual volume/MediaStore adapter and persisted-grant behavior (transient-only baseline remains); explicit scope blockers and final provider runtime qualification."
     },
     {
       "id": "RP-004",

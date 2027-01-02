@@ -118,6 +118,34 @@ class FolderTrailTest {
             assertNull(TreeReadScope.resolve("root",target,parent))
         }
     }
+    @Test fun nestedListingDeliveryAndProviderHintsNeverConferMutationAuthority() {
+        val a = folder("parent")
+        val b = folder("child")
+        val trail = requireNotNull(requireNotNull(FolderTrail.root().enter(a,listing(a)))
+            .enter(b,listing(b)))
+        val scope = requireNotNull(TreeReadScope.resolve("root",trail.currentId,trail.parentId))
+        val loaded = listing(folder("visible"))
+        val denied = DirectoryResult.Failure(ListingFailure.DENIED)
+        fun deliver(root: Boolean,missing: String?,earlier: DirectoryResult? = null) =
+            admitListingDelivery(loaded,scope.grantsPresent({ root },{ it != missing }),earlier)
+        assertSame(loaded,deliver(true,null))
+        assertEquals(denied,deliver(false,null))
+        assertEquals(denied,deliver(true,"parent"))
+        assertEquals(denied,deliver(true,"child"))
+        assertEquals(denied,deliver(true,null,denied))
+        val hint = ProviderFlagHints.Companion::observe
+        assertEquals(ProviderFlagHint.UNKNOWN,hint(null,2))
+        assertEquals(ProviderFlagHint.UNKNOWN,hint(-1,2))
+        assertEquals(ProviderFlagHint.NOT_ADVERTISED,hint(0,2))
+        assertEquals(ProviderFlagHint.ADVERTISED_UNQUALIFIED,hint(6,2))
+        assertEquals(ProviderFlagHint.NOT_ADVERTISED,hint(4,2))
+        // Even explicit provider create/write flags cannot grant an exclusive contract.
+        val identity = DestinationIdentity("provider","root","child")
+        val preflight = DestinationPreflight.evaluate(identity,"new.txt",1,
+            DestinationObservation(identity,true,true,CreationSupport.YES,loaded),null)
+        assertEquals(DestinationAdmission.Blocked(DestinationBlock.EXCLUSIVE_UNQUALIFIED),preflight)
+    }
+
     @Test fun depthBoundEnforced() {
         var trail = FolderTrail.root()
         repeat(FolderTrail.MAX_DEPTH) { i ->

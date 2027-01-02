@@ -22,9 +22,9 @@ internal class SafVirtualRepresentation(private val context: Context) {
     fun offers(tree: Uri,parentId: String?,entry: DirectoryEntry,snapshot: DirectoryResult.Entries,
                cancellation: CancellationSignal): List<String> =
         scoped.withVirtualTarget(tree,parentId,entry,snapshot,cancellation) { target,_ ->
-            cancellation.throwIfCanceled()
+            scoped.requireReadGrants(tree,parentId,target,cancellation)
             VirtualRepresentation.offered(context.contentResolver.getStreamTypes(target,"*/*")).also {
-                cancellation.throwIfCanceled()
+                scoped.requireReadGrants(tree,parentId,target,cancellation)
             }
         }
 
@@ -39,13 +39,13 @@ internal class SafVirtualRepresentation(private val context: Context) {
             { cancellation.isCanceled },progress) { consume ->
             scoped.withVirtualTarget(tree,parentId,entry,snapshot,cancellation) { target,_ ->
                 fun checkOffer() {
-                    cancellation.throwIfCanceled()
+                    scoped.requireReadGrants(tree,parentId,target,cancellation)
                     VirtualRepresentation.requireOffered(mime,context.contentResolver.getStreamTypes(target,"*/*"))
-                    cancellation.throwIfCanceled()
+                    scoped.requireReadGrants(tree,parentId,target,cancellation)
                 }
                 checkOffer()
                 consume({
-                    cancellation.throwIfCanceled()
+                    scoped.requireReadGrants(tree,parentId,target,cancellation)
                     val fd = context.contentResolver.openTypedAssetFileDescriptor(target,mime,null,cancellation)
                         ?: throw IOException("Missing typed representation")
                     fd.observedInputStream(ExportPolicy.MAX_BYTES) { cancellation.isCanceled }

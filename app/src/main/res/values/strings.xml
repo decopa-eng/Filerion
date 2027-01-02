@@ -794,4 +794,17 @@
     <string name="virtual_document_choose">Choose converted copy format</string>
     <string name="virtual_document_confirm">Source: %1$s\nSelected representation: %2$s\nSave only the bytes provided in this format (up to 32 MiB) to a new document. They may differ from the original; this is not an original-file copy or proof of conversion fidelity. No source changes.</string>
     <string name="virtual_document_unavailable">No supported converted format is available, or its verification failed. No original-byte fallback.</string>
+    <string name="provider_hints_notice">Provider operation flags (listing snapshot only; not verified permissions or safe mutation support):</string>
+    <string name="provider_hints_unknown">Provider operation flags are unknown. No mutation capability is inferred.</string>
+    <string name="provider_hint_row">%1$s: %2$s</string>
+    <string name="provider_hint_unknown">Unknown</string>
+    <string name="provider_hint_not_advertised">Not advertised</string>
+    <string name="provider_hint_advertised">Advertised, unqualified</string>
+    <string name="provider_op_write">Write</string>
+    <string name="provider_op_create">Create child</string>
+    <string name="provider_op_rename">Rename</string>
+    <string name="provider_op_copy">Copy</string>
+    <string name="provider_op_move">Move</string>
+    <string name="provider_op_delete">Delete</string>
+    <string name="provider_op_remove">Remove from parent</string>
 </resources>

@@ -458,6 +458,18 @@ class MainActivity : Activity() {
                 Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
     } catch (_: RuntimeException) { false }
 
+    /** Local folder-scope observation at listing delivery and use. No
+     * provider call on the UI thread and no grant lease assertion. */
+    private fun listingGrantsPresent(root: Uri, folderTrail: FolderTrail): Boolean = try {
+        val scope = TreeReadScope.resolve(DocumentsContract.getTreeDocumentId(root),
+            folderTrail.currentId,folderTrail.parentId)
+        scope != null && scope.grantsPresent({ isGrantedTree(root) }) { id ->
+            val uri = DocumentsContract.buildDocumentUriUsingTree(root,id)
+            checkUriPermission(uri,Process.myPid(),Process.myUid(),
+                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
+        }
+    } catch (_: RuntimeException) { false }
+
     /** Fast local grant recheck at result delivery. The worker already
      * verified containment and metadata; this does not query the provider
      * on the UI thread or claim an atomic permission lease. */
@@ -550,7 +562,7 @@ class MainActivity : Activity() {
                     runOnUiThread {
                         if (active && epoch.isCurrent(token) && tabs.active?.id == tabId &&
                             tree == selected && trail === selectedTrail) {
-                            val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
+                            val delivered = admitListingDelivery(listing,listingGrantsPresent(selected,selectedTrail),result)
                             if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                                 tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
                             recentPreviews.observeListing(tabId,selectedTrail,delivered)
@@ -568,7 +580,7 @@ class MainActivity : Activity() {
                     loading = false
                     signal = null
                     task = null
-                    val delivered = admitListingDelivery(listing,isGrantedTree(selected),result)
+                    val delivered = admitListingDelivery(listing,listingGrantsPresent(selected,selectedTrail),result)
                     if (delivered == DirectoryResult.Failure(ListingFailure.DENIED))
                         tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
                     recentPreviews.observeListing(tabId,selectedTrail,delivered)
@@ -577,7 +589,7 @@ class MainActivity : Activity() {
                         panePair()?.other(tabId) == read.tab.id &&
                             read.matches(tabs.tabs.firstOrNull { it.id == read.tab.id })
                     }?.let { read ->
-                        val admitted = admitListingDelivery(read.listing,isGrantedTree(read.tab.root))
+                        val admitted = admitListingDelivery(read.listing,listingGrantsPresent(read.tab.root,read.tab.trail))
                         recentPreviews.observeListing(read.tab.id,read.tab.trail,admitted)
                         if (admitted == DirectoryResult.Failure(ListingFailure.DENIED)) {
                             folderShortcuts.clearTab(read.tab.id)
@@ -598,7 +610,7 @@ class MainActivity : Activity() {
     private fun allowScopedSnapshot(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries): Boolean {
         if (!active || loading || pickerOpen || exportSession.busy ||
             tabs.active !== tab || result !== snapshot || tree != tab.root) return false
-        if (isGrantedTree(tab.root)) return true
+        if (listingGrantsPresent(tab.root,tab.trail)) return true
         propertiesDialog?.dismiss()
         propertiesDialog = null
         clearDeniedListing()
@@ -712,6 +724,25 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
+    private fun providerHintsText(entry: DirectoryEntry): String {
+        val hints = entry.providerHints ?: return getString(R.string.provider_hints_unknown)
+        val rows = listOf(R.string.provider_op_write to hints.write,
+            R.string.provider_op_create to hints.create,
+            R.string.provider_op_rename to hints.rename,
+            R.string.provider_op_copy to hints.copy,
+            R.string.provider_op_move to hints.move,
+            R.string.provider_op_delete to hints.delete,
+            R.string.provider_op_remove to hints.remove)
+        val lines = rows.map { (op,hint) ->
+            getString(R.string.provider_hint_row,getString(op),getString(when (hint) {
+                com.decopa.filerion.core.ProviderFlagHint.UNKNOWN -> R.string.provider_hint_unknown
+                com.decopa.filerion.core.ProviderFlagHint.NOT_ADVERTISED -> R.string.provider_hint_not_advertised
+                com.decopa.filerion.core.ProviderFlagHint.ADVERTISED_UNQUALIFIED -> R.string.provider_hint_advertised
+            }))
+        }
+        return (listOf(getString(R.string.provider_hints_notice))+lines).joinToString("\n")
+    }
+
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
         val tab = tabs.active ?: return
         if (!allowScopedEntry(tab,snapshot,entry)) return
@@ -735,7 +766,8 @@ class MainActivity : Activity() {
             getString(R.string.property_mime, properties.mime ?: unknown),
             getString(R.string.property_size, size),
             getString(R.string.property_modified, modified),
-            getString(R.string.property_snapshot_notice)
+            getString(R.string.property_snapshot_notice),
+            providerHintsText(entry)
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
         if (entry.virtualDocument == true) {
@@ -2328,7 +2360,7 @@ class MainActivity : Activity() {
         if (!allowScopedSnapshot(activeTab,snapshot)) return
         val peer = copyHint() ?: return
         val observation = passiveResult?.takeIf { it.matches(peer) } ?: return
-        if (!isGrantedTree(peer.root)) {
+        if (!listingGrantsPresent(peer.root,peer.trail)) {
             propertiesDialog?.dismiss()
             propertiesDialog = null
             passiveResult = null
@@ -6473,7 +6505,7 @@ class MainActivity : Activity() {
     /** Inspect the current tabs' root grants before reusing cached UI state.
      * Do not query providers or allow a denied tab's derived view to survive. */
     private fun workspaceViewsGranted(): Boolean {
-        val denied = tabs.tabs.filterNot { isGrantedTree(it.root) }
+        val denied = tabs.tabs.filterNot { listingGrantsPresent(it.root,it.trail) }
         if (denied.isEmpty()) return true
         for (tab in denied) {
             folderShortcuts.clearTab(tab.id)
@@ -6492,16 +6524,8 @@ class MainActivity : Activity() {
     /** Explicit persistence of nonsecret view settings, not saved locations. */
     /** Folder preferences are not locators or grants. Recheck the exact
      * current root, parent and folder permission before reading/applying. */
-    private fun folderViewGranted(tab: ExplorerTab<Uri>): Boolean = try {
-        val root = tab.root
-        val scope = TreeReadScope.resolve(DocumentsContract.getTreeDocumentId(root),
-            tab.trail.currentId,tab.trail.parentId)
-        scope != null && scope.grantsPresent({ isGrantedTree(root) }) { id ->
-            val uri = DocumentsContract.buildDocumentUriUsingTree(root,id)
-            checkUriPermission(uri,Process.myPid(),Process.myUid(),
-                Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
-        }
-    } catch (_: RuntimeException) { false }
+    private fun folderViewGranted(tab: ExplorerTab<Uri>): Boolean =
+        listingGrantsPresent(tab.root,tab.trail)
 
     private fun showFolderViewSettings(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries) {
         if (!allowScopedSnapshot(tab,snapshot)) return
@@ -6926,6 +6950,25 @@ class MainActivity : Activity() {
     private var renderIdentity: Any? = null
 
     private fun render() {
+        // Discard stale folder snapshots, including the passive pane, on
+        // every render. Do not query provider topology on the UI thread.
+        val currentTab = tabs.active
+        if (result is DirectoryResult.Entries && currentTab != null &&
+            !listingGrantsPresent(currentTab.root,currentTab.trail)) {
+            clearDeniedListing()
+            result = DirectoryResult.Failure(ListingFailure.DENIED)
+            message = R.string.access_denied
+        }
+        passiveResult?.let { read ->
+            if (read.listing is DirectoryResult.Entries &&
+                !listingGrantsPresent(read.tab.root,read.tab.trail)) {
+                folderShortcuts.clearTab(read.tab.id)
+                recentPreviews.clearTab(read.tab.id)
+                tabs.clearDeniedFilters(read.tab)?.let {
+                    passiveResult = PaneObservation(it,DirectoryResult.Failure(ListingFailure.DENIED))
+                } ?: run { passiveResult = null }
+            }
+        }
         val identity = Any()
         renderIdentity = identity
         val column = LinearLayout(this).apply {

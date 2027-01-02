@@ -10,7 +10,9 @@ data class DirectoryEntry(
     /** Provider observation: true = virtual representation only, false =
      * virtual flag absent in an observed nonnegative flags value, null =
      * capability unknown. Neither false nor null proves readable bytes. */
-    val virtualDocument: Boolean? = null
+    val virtualDocument: Boolean? = null,
+    /** Advisory listing-time provider flags, never a mutation contract. */
+    val providerHints: ProviderFlagHints? = null
 ) {
     init {
         require(documentId.isNotBlank() && documentId.length <= 4096)

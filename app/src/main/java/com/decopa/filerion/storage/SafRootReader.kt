@@ -79,11 +79,12 @@ class SafRootReader(private val context: Context) {
                         val itemId = c.getString(id) ?: throw IllegalArgumentException("Missing identity")
                         val label = c.getString(name) ?: throw IllegalArgumentException("Missing display name")
                         if (itemId == root || itemId == target || itemId == parentId) throw IllegalArgumentException("Ancestor returned as child")
+                        val flags = c.observedDocumentFlags()
                         yield(DirectoryEntry(itemId, label,
                             if (mime < 0 || c.isNull(mime)) null else c.getString(mime),
                             if (size < 0 || c.isNull(size)) null else c.getLong(size).takeIf { it >= 0 },
                             if (modified < 0 || c.isNull(modified)) null else c.getLong(modified).takeIf { it >= 0 },
-                            c.observedVirtualDocument()))
+                            flags.virtualDocumentFlag(),flags.providerFlagHints()))
                     }
                 }
                 val listing = DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })

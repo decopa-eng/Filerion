@@ -794,4 +794,17 @@
     <string name="virtual_document_choose">Dönüştürülmüş kopya biçimini seç</string>
     <string name="virtual_document_confirm">Kaynak: %1$s\nSeçilen biçim: %2$s\nYalnızca bu biçimde sunulan baytlar (en fazla 32 MiB) yeni belgeye kaydedilir. Bunlar özgün belgeden farklı olabilir; özgün dosya kopyası veya dönüşüm doğruluğu kanıtı değildir. Kaynak değiştirilmez.</string>
     <string name="virtual_document_unavailable">Desteklenen dönüştürülmüş biçim bulunamadı veya doğrulama başarısız oldu. Özgün baytlara otomatik geçiş yapılmaz.</string>
+    <string name="provider_hints_notice">Sağlayıcı işlem bayrakları (yalnızca listeleme anı; doğrulanmış izin veya güvenli değiştirme desteği değildir):</string>
+    <string name="provider_hints_unknown">Sağlayıcı işlem bayrakları bilinmiyor. Değiştirme yetkisi varsayılmaz.</string>
+    <string name="provider_hint_row">%1$s: %2$s</string>
+    <string name="provider_hint_unknown">Bilinmiyor</string>
+    <string name="provider_hint_not_advertised">Beyan edilmemiş</string>
+    <string name="provider_hint_advertised">Beyan edilmiş, doğrulanmamış</string>
+    <string name="provider_op_write">Yazma</string>
+    <string name="provider_op_create">Alt belge oluşturma</string>
+    <string name="provider_op_rename">Yeniden adlandırma</string>
+    <string name="provider_op_copy">Kopyalama</string>
+    <string name="provider_op_move">Taşıma</string>
+    <string name="provider_op_delete">Silme</string>
+    <string name="provider_op_remove">Üst klasörden kaldırma</string>
 </resources>
