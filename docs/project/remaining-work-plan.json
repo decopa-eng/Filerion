@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-009",
-  "next_implementation": "RP-009",
+  "next_implementation": "RP-010",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -2931,7 +2931,7 @@
         "RP-003",
         "RP-004"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-035",
         "REQ-036",
@@ -2983,7 +2983,24 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "91f0612ca24edb72fc6dfbd5bda009e3675a4276",
+          "scope": "Independent RP-010 Vault backup read isolation: prior foreground inspection checked permission at open and delivery but did not observe permission around every actual stream read. Add scoped inspection and verification entry points sharing existing ScopedInputObservation; recheck current exact URI grant and cancellation before/after each stream operation and before delivery, observed denial sticky even when restored on close, no escaped stream/factory. Recovery code CharArray cleared even when scope admission fails before authentication. Wire both actual VaultInspectionActivity paths; preserve existing bounded provider descriptor, worker, cancellation, FLAG_SECURE, foreground lifecycle and read-only semantics. One new VaultBackupInspectionTest.scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored uses real authenticated synthetic backup fixture for denied prefix/payload reads, restoration on close, code clearing, denied initial scope, cancellation, no extra open and independent successful fresh observation. No continuous OS grant lease, app lock/key lifecycle or physical/OEM claim. Expected 894 tests, exact CI pending.",
+          "prior_foundation": {
+            "run": 53261531081,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53261531122
+        }
+      ],
+      "residual_blockers": [
+        "New Vault scoped read guard and recovery code cleanup require exact changed-source Foundation and applicable Vault CI (894 expected).",
+        "App lock/authentication expiry, cross-profile/locked-space derivative isolation and physical OEM/device behavior remain open; no provider grant lease or encryption lifecycle claim."
+      ],
+      "next_action": "Read preceding Foundation 53261531081 result, correct concrete failures only, then promote rp010-vault-read-isolation-candidate on unchanged main and verify exact cumulative Foundation (894 expected), Planning and applicable Vault workflow. If preceding RP-009 succeeds, record bounded software verification retaining explicit scheduler/offset/restart/notification residuals. Continue permission and locked-space admission without persisting secret or cached authority."
     },
     {
       "id": "RP-011",

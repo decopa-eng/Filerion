@@ -205,7 +205,9 @@ internal class VaultInspectionActivity : Activity() {
         preview = null
         result = null
         memberPage = null
-        dispatch(uri,null, { work, _ -> VaultBackupInspection.inspect({ open(uri,work) }, work::stopped) }) {
+        dispatch(uri,null, { work, _ ->
+            VaultBackupInspection.inspectScoped({ requireRead(uri) },{ open(uri,work) },work::stopped)
+        }) {
             selected = uri
             preview = it
         }
@@ -225,8 +227,8 @@ internal class VaultInspectionActivity : Activity() {
         result = null
         memberPage = null
         dispatch(uri,entered, { work, progress ->
-            VaultBackupInspection.verifyObserved(expected, entered, VaultBackupInspection.MAX_BYTES,
-                { open(uri,work) }, work::stopped, progress)
+            VaultBackupInspection.verifyScoped(expected, entered, VaultBackupInspection.MAX_BYTES,
+                { requireRead(uri) },{ open(uri,work) },work::stopped,progress)
         }) { result = it }
     }
 

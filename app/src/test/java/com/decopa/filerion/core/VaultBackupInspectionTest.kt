@@ -144,4 +144,61 @@ class VaultBackupInspectionTest {
         assertFalse(eofRead)
         assertTrue(code.all { it == '\u0000' })
     }
+    @Test fun scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored() = fixture { bytes, secret, _ ->
+        var granted = true
+        var opens = 0
+        var closes = 0
+        fun checkAccess() { if (!granted) throw SecurityException("Private provider detail") }
+        fun stream(revokeAfter: Int = Int.MAX_VALUE): ByteArrayInputStream {
+            opens++
+            return object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray,off: Int,len: Int): Int =
+                    super.read(b,off,minOf(len,97)).also {
+                        if (pos >= revokeAfter) granted = false
+                    }
+                override fun close() { closes++; granted = true; super.close() }
+            }
+        }
+        fun expectDenial(action: () -> Unit) {
+            try { action(); fail("Revoked observation accepted") }
+            catch (e: SecurityException) {
+                assertEquals("Vault backup access denied",e.message)
+                assertNull(e.cause)
+            }
+        }
+        val preview = VaultBackupInspection.inspectScoped(::checkAccess,{ stream() })
+        expectDenial { VaultBackupInspection.inspectScoped(::checkAccess,{ stream(1) }) }
+        assertTrue(granted)
+        val code = VaultRecoveryCode.encode(secret)
+        expectDenial {
+            VaultBackupInspection.verifyScoped(preview,code,bytes.size.toLong(),::checkAccess,
+                { stream(bytes.size-128) })
+        }
+        assertTrue(granted)
+        assertTrue(code.all { it == '\u0000' })
+        assertEquals(3,opens)
+        assertEquals(opens,closes)
+        granted = false
+        val denied = VaultRecoveryCode.encode(secret)
+        expectDenial {
+            VaultBackupInspection.verifyScoped(preview,denied,bytes.size.toLong(),::checkAccess,{ stream() })
+        }
+        assertTrue(denied.all { it == '\u0000' })
+        assertEquals(3,opens)
+        granted = true
+        val cancelled = VaultRecoveryCode.encode(secret)
+        try {
+            VaultBackupInspection.verifyScoped(preview,cancelled,bytes.size.toLong(),::checkAccess,
+                { stream() },{ true })
+            fail("Cancelled scope opened")
+        } catch (_: StagedCopy.Cancelled) {}
+        assertTrue(cancelled.all { it == '\u0000' })
+        assertEquals(3,opens)
+        val fresh = VaultRecoveryCode.encode(secret)
+        assertEquals(bytes.size.toLong(),VaultBackupInspection.verifyScoped(preview,fresh,bytes.size.toLong(),
+            ::checkAccess,{ stream() }).checkedBytes)
+        assertEquals(4,closes)
+        assertTrue(fresh.all { it == '\u0000' })
+    }
+
 }

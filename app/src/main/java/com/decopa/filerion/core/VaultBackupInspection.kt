@@ -90,6 +90,39 @@ internal object VaultBackupInspection {
         result
     }
 
+    /** Foreground provider entry points: no cached permission or escaped
+     * descriptor. Observe current access before/after each stream operation
+     * and reject an observed denial even if permission later returns. */
+    fun inspectScoped(checkAccess: () -> Unit,open: () -> InputStream,
+                      cancelled: () -> Boolean = { false }): Preview =
+        checked {
+            ScopedInputObservation.consume({
+                check(cancelled)
+                checkAccess()
+                check(cancelled)
+            },open) { scoped -> inspect(scoped,cancelled) }
+        }
+
+    fun verifyScoped(expected: Preview,entered: CharArray,limit: Long,
+                     checkAccess: () -> Unit,open: () -> InputStream,
+                     cancelled: () -> Boolean = { false },
+                     progress: (TransferProgress) -> Unit = {}): Result {
+        try {
+            return checked {
+                ScopedInputObservation.consume({
+                    check(cancelled)
+                    checkAccess()
+                    check(cancelled)
+                },open) { scoped ->
+                    verifyObserved(expected,entered,limit,scoped,cancelled,progress)
+                }
+            }
+        } finally {
+            // Scope admission can fail before verifyObserved consumes it.
+            entered.fill('\u0000')
+        }
+    }
+
     /** Reopen the selected source and require the exact reviewed prefix.
      * The caller owns the code buffer, which is consumed on every exit. */
     fun verify(expected: Preview, entered: CharArray, limit: Long, open: () -> InputStream,
