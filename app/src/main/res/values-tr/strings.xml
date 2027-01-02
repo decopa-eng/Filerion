@@ -968,4 +968,8 @@
     <string name="profile_label">Profil adı</string>
     <string name="profile_create">Ayrı profil oluştur</string>
     <string name="profile_open_catalog">Profil kataloğunu aç</string>
+    <string name="diagnostics_title">Hassas verilerden arındırılmış destek raporu</string>
+    <string name="diagnostics_notice">Yalnızca aşağıdaki genel gezgin durumu yer alır. Adlar, yollar, sağlayıcı kimlikleri, dosya içerikleri ve kurtarma kayıtları dahil değildir. Bu bir güvenlik testi değildir. Paylaşım sistem seçicisini açar; seçilen alıcı raporu saklayabilir veya iletebilir. Otomatik toplama veya yükleme yoktur.</string>
+    <string name="diagnostics_share">Raporu onayla ve paylaş</string>
+    <string name="diagnostics_share_unavailable">Rapor paylaşımı açılamadı.</string>
 </resources>

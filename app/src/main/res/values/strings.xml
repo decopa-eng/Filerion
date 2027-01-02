@@ -968,4 +968,8 @@
     <string name="profile_label">Profile label</string>
     <string name="profile_create">Create separate profile</string>
     <string name="profile_open_catalog">Open profile catalog</string>
+    <string name="diagnostics_title">Redacted support report</string>
+    <string name="diagnostics_notice">Only the coarse Explorer status shown below is included. No names, paths, provider IDs, file contents or recovery records. This is not a security test. Share opens the system chooser; the selected recipient may retain or transmit the report. No automatic collection or upload.</string>
+    <string name="diagnostics_share">Approve and share report</string>
+    <string name="diagnostics_share_unavailable">Report sharing could not be opened.</string>
 </resources>

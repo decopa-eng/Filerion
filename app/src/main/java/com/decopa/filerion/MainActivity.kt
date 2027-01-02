@@ -32,6 +32,7 @@ import android.widget.ListView
 import android.widget.TextView
 import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.RedactedDiagnostics
 import com.decopa.filerion.core.admitListingDelivery
 import com.decopa.filerion.core.DisplayLabel
 import com.decopa.filerion.core.FolderTrail
@@ -214,6 +215,7 @@ class MainActivity : Activity() {
     private val tabs = ExplorerTabs<Uri>()
     private val folderShortcuts = FolderShortcuts()
     private val recentPreviews = RecentPreviews()
+    private val diagnostics = RedactedDiagnostics()
     private val selection = ExplorerSelection()
     private val panes = ExplorerPanes()
     private var passiveResult: PaneObservation<Uri>? = null
@@ -541,6 +543,7 @@ class MainActivity : Activity() {
     }
 
     private fun cancelQuery(keepBatch: Boolean = false) {
+        diagnostics.clear()
         batchPauseRequest = null
         batchStopRequest = null
         if (!keepBatch) batchPublication = null
@@ -7976,6 +7979,46 @@ class MainActivity : Activity() {
         if (active && tree != null) load() else render()
     }
 
+    private fun showRedactedDiagnostics() {
+        if (!active || explorerGate.locked || loading || pickerOpen || exportSession.busy ||
+            recoveryCheckSession.busy || propertiesDialog != null) return
+        val report = diagnostics.preview(RedactedDiagnostics.State(
+            RedactedDiagnostics.listing(result),!screenCaptureAllowed,recentPreviews.enabled,
+            if (message != null || folderPickerNotice != null || exportNotice != null)
+                RedactedDiagnostics.Notice.PRESENT else RedactedDiagnostics.Notice.NONE))
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.diagnostics_title)
+            .setMessage(getString(R.string.diagnostics_notice)+"\n\n"+report.text)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.diagnostics_share,null)
+            .create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener {
+            if (propertiesDialog === dialog) {
+                propertiesDialog = null
+                diagnostics.clear()
+            }
+        }
+        dialog.show()
+        dialog.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            if (!active || explorerGate.locked || loading || pickerOpen || exportSession.busy ||
+                recoveryCheckSession.busy || propertiesDialog !== dialog || !dialog.isShowing) return@setOnClickListener
+            val text = diagnostics.approve(report) ?: return@setOnClickListener
+            consumePrivateDialog(dialog) {
+                try {
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT,text)
+                    },getString(R.string.diagnostics_share)))
+                } catch (_: RuntimeException) {
+                    folderPickerNotice = R.string.diagnostics_share_unavailable
+                    render()
+                }
+            }
+        }
+    }
+
     /** Clear the live navigation workspace, not documents or private recovery data. */
     private fun confirmClearWorkspace() {
         if (!active || loading || pickerOpen || exportSession.busy) return
@@ -8602,6 +8645,8 @@ class MainActivity : Activity() {
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })
+        column.addView(button(R.string.diagnostics_title,navigationEnabled && !loading &&
+            !recoveryCheckSession.busy) { showRedactedDiagnostics() })
         column.addView(button(R.string.explorer_lock_title,navigationEnabled && !loading &&
             !recoveryCheckSession.busy) { lockExplorer() })
         column.addView(button(if (screenCaptureAllowed) R.string.screen_capture_protect
