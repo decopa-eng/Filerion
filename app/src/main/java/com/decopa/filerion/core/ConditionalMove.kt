@@ -44,9 +44,15 @@ internal object ConditionalMove {
 
     enum class Separation { DISTINCT, ALIASED, UNKNOWN }
     enum class Retention { DURABLE_AND_PROTECTED, UNKNOWN }
+    /** Missing data is not absence. Only an authoritative, exact-object
+     * absence observation under current scope may confirm removal. */
+    enum class SourcePresence { PRESENT, CONFIRMED_ABSENT, UNKNOWN }
     data class Observation(val source: ObjectVersion?, val target: ObjectVersion?,
                            val sourceRemovalGranted: Boolean, val targetReadGranted: Boolean,
-                           val separation: Separation, val retention: Retention)
+                           val separation: Separation, val retention: Retention,
+                           val sourcePresence: SourcePresence) {
+        init { require((sourcePresence == SourcePresence.PRESENT) == (source != null)) }
+    }
 
     /** APPLIED acknowledges this exact conditional removal and continued
      * durable target retention, not merely a successful method/HTTP return.
@@ -87,7 +93,8 @@ internal object ConditionalMove {
         cancelled() || Thread.currentThread().isInterrupted
 
     private fun ready(intent: Intent, observed: Observation): Boolean =
-        observed.source == intent.source && observed.target == intent.target &&
+        observed.sourcePresence == SourcePresence.PRESENT &&
+            observed.source == intent.source && observed.target == intent.target &&
             observed.sourceRemovalGranted && observed.targetReadGranted &&
             observed.separation == Separation.DISTINCT &&
             observed.retention == Retention.DURABLE_AND_PROTECTED
@@ -132,6 +139,12 @@ internal object ConditionalMove {
                 return finish(Phase.NOT_APPLIED,Result.NOT_APPLIED)
         } catch (_: Exception) { return finish(Phase.NOT_APPLIED,Result.NOT_APPLIED) }
 
+        // Recheck the exact pending record after all external observations.
+        // A missing or changed journal cannot confer effect authority.
+        try {
+            if (journal.read(approved.id) != pending) return Result.UNRESOLVED
+        } catch (_: Exception) { return Result.UNRESOLVED }
+        if (Thread.currentThread().isInterrupted) return finish(Phase.NOT_APPLIED,Result.NOT_APPLIED)
         val effect = try { adapter.removeIfExactAndTargetRetained(approved) }
             catch (_: Exception) { Effect.Unknown }
         if (effect == Effect.NotApplied) return finish(Phase.NOT_APPLIED,Result.NOT_APPLIED)
@@ -144,7 +157,8 @@ internal object ConditionalMove {
             if (stopped(cancelled) || adapter.contract != approved.contract) false
             else {
                 val observed = adapter.observe(approved)
-                observed.source == null && observed.target == approved.target &&
+                observed.sourcePresence == SourcePresence.CONFIRMED_ABSENT &&
+                    observed.target == approved.target &&
                     observed.targetReadGranted &&
                     observed.retention == Retention.DURABLE_AND_PROTECTED && !stopped(cancelled)
             }

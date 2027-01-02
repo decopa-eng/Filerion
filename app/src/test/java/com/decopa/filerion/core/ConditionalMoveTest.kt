@@ -48,9 +48,18 @@ class ConditionalMoveTest {
         var beforeEffect: () -> Unit = {}
         var afterEffect: () -> Unit = {}
         var loseAcknowledgement = false
+        var absenceObservable = true
+        var afterObserve: () -> Unit = {}
         var calls = 0
-        override fun observe(intent: ConditionalMove.Intent) = ConditionalMove.Observation(
-            actualSource,actualTarget,granted,granted,separation,retention)
+        override fun observe(intent: ConditionalMove.Intent): ConditionalMove.Observation {
+            val presence = if (actualSource != null) ConditionalMove.SourcePresence.PRESENT
+                else if (absenceObservable && granted) ConditionalMove.SourcePresence.CONFIRMED_ABSENT
+                else ConditionalMove.SourcePresence.UNKNOWN
+            val result = ConditionalMove.Observation(actualSource,actualTarget,granted,granted,
+                separation,retention,presence)
+            afterObserve()
+            return result
+        }
         override fun removeIfExactAndTargetRetained(intent: ConditionalMove.Intent): ConditionalMove.Effect {
             calls++
             beforeEffect()
@@ -132,13 +141,14 @@ class ConditionalMoveTest {
 
     @Test fun ambiguousAcknowledgementOrConfirmationFailureNeverReplays() {
         val plan = intent()
-        for (mode in 0..2) {
+        for (mode in 0..3) {
             val provider = Provider()
             val journal = Journal()
             when (mode) {
                 0 -> provider.loseAcknowledgement = true
                 1 -> provider.afterEffect = { provider.actualTarget = target.copy(version="changed") }
                 2 -> journal.rejectPhase = ConditionalMove.Phase.COMMITTED
+                3 -> provider.afterEffect = { provider.absenceObservable = false }
             }
             assertEquals(ConditionalMove.Result.UNRESOLVED,ConditionalMove.execute(plan,provider,journal))
             assertEquals(if (mode == 2) ConditionalMove.Phase.REMOVAL_PENDING else ConditionalMove.Phase.UNRESOLVED,
@@ -160,5 +170,17 @@ class ConditionalMoveTest {
         assertEquals(0,provider.calls)
         assertEquals(source,provider.actualSource)
         assertEquals(target,provider.actualTarget)
+
+        val lostPending = Journal()
+        val changed = Provider()
+        changed.afterObserve = {
+            if (lostPending.record?.phase == ConditionalMove.Phase.REMOVAL_PENDING)
+                lostPending.unreadable = true
+        }
+        assertEquals(ConditionalMove.Result.UNRESOLVED,ConditionalMove.execute(plan,changed,lostPending))
+        assertEquals(ConditionalMove.Phase.REMOVAL_PENDING,lostPending.record?.phase)
+        assertEquals(0,changed.calls)
+        assertEquals(source,changed.actualSource)
+        assertEquals(target,changed.actualTarget)
     }
 }

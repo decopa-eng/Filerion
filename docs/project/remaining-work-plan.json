@@ -2007,13 +2007,31 @@
             "conclusion": null
           },
           "prior_planning": 53251532731
+        },
+        {
+          "source": "0f0ac6d50561f2d1fba5fddc54106e16b5ab3928",
+          "foundation_run": 53251532763,
+          "job": 164909692337,
+          "planning_run": 53251532731,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5981433,
+          "apk_sha256": "e61d235d50dc7a64d188dfa210b8eed9f0144680419160e5c71a2352055a546f",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all five BatchRenamePolicyTest methods passed including cycle/dependency and stale snapshot assertions. Actual device/runtime and release not_run."
+        },
+        {
+          "base": "badc359b543f237430a1097533ca80c9f9e355c7",
+          "scope": "Before promotion fix two concrete conditional move contract defects: null source observation conflated confirmed absence and unavailable observation, and pending journal was not reread after the last external pre-effect observation. Explicit PRESENT/CONFIRMED_ABSENT/UNKNOWN source presence, authoritative absence required for confirmation; reread exact pending record immediately before sole conditional effect, refuse on unreadable or mismatched journal. Two of the five new synthetic test methods expanded for lost absence evidence after acknowledgement and lost journal after pre-effect observation. No production effect path or additional test count. Candidate plus corrections promoted only after prior exact Foundation success; 880 methods expected."
         }
       ],
       "residual_blockers": [
-        "Exact prior rename-review and new conditional move core build/lint/regression still require CI receipts.",
+        "New conditional move candidate including explicit absence and pending journal guard requires exact changed-source build/lint/regression (880 expected).",
         "Conditional move candidate has no qualified production provider or persistent durable journal implementation; source removal remains disabled. Native rename/replace execution, physical atomicity, durability, alias and metadata update guarantees remain open."
       ],
-      "next_action": "Read prior 0f0ac6d5 Foundation result, correct any actual failure, then promote rp007-conditional-move-candidate on unchanged main and verify exact cumulative Foundation (880 expected). Implement/qualify actual provider and durable intent adapter only when exact conditional source version and retained durable target semantics are available; no generic SAF delete fallback."
+      "next_action": "Verify exact cumulative Foundation (880 expected) and Planning. Inspect actual failures only; implement bounded persistent journal and candidate conditional mutation contracts where supported, without activating unqualified provider effects. Do not infer authority from absence, hash, flags or acknowledgement alone."
     },
     {
       "id": "RP-008",
