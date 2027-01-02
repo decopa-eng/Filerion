@@ -3225,13 +3225,31 @@
         {
           "base": "57baa033d49961a07e66abf4aeeacacaca1cf920",
           "scope": "Candidate process-owned profile recovery adapter connects persistent catalog ownership to actual PrivateCopyStager producer and inventory consumer. Separate new no-backup profiles-v1 namespace with no automatic initialization/migration; distinct active binding and exact authenticated session, explicit scoped READ grant plus live permission checks around actual stream operations, catalog ownership and current session rechecked before/after staging and inventory. Lock/switch severs old binding without waiting for provider callbacks; no raw path/stager/stream returned, no external publication/delete or cross-profile fallback. Retired or revoked session suppresses delivery, retains any already created private bytes in original partition. Single process owner caches one stager per UUID; no automatic session restoration after reopen. Two new filesystem-backed tests create actual separate profile copies with identical operation ID, reject stale grants/metadata access and old delivery, verify reopen and legacy bytes untouched, and revoke access or lock during actual read. Trusted synthetic authentication/live provider callbacks only; Android AppProfileWorkspace owner is added but no existing Explorer/Vault callsite switched, no actual platform auth integration, profile selection, persistent grant associations or derivative/vault partition proof. Expected 905 tests; exact cumulative CI pending."
+        },
+        {
+          "source": "211e63324ff8af5020101d8a2c1be3258eafc934",
+          "foundation_run": 53266294077,
+          "job": 164956453109,
+          "planning_run": 53266294079,
+          "tests": 905,
+          "reports": 140,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6243253,
+          "apk_sha256": "e0411fd624d34f69fa20e63d4c8b2a01a7669da92812fde5c83df00cc586a1ec",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; both ProfileRecoveryWorkspaceTest methods passed including actual distinct private stages, old session refusal, observed denial and lock during read. Host filesystem and synthetic credential/provider callbacks only; device runtime and release not_run."
+        },
+        {
+          "base": "211e63324ff8af5020101d8a2c1be3258eafc934",
+          "scope": "First bounded production entry point for isolated profile-private recovery: nonexported FLAG_SECURE ProfileRecoveryActivity launched only through unlocked Explorer UI, separate from legacy Explorer, Vault and saved tree grants. Explicit device credential confirmation for catalog viewing/creation and a fresh exact broker challenge for selected profile inventory; single selected document picker followed by a separate fresh credential confirmation for staging. No persisted auth, selected URI, catalog display or session in instance state; exact nonreused request code, foreground work identity, 60-second display expiry limited by broker session expiry, pause/focus-loss clearing and cooperative provider cancellation. New SafProfileDocument adapter accepts one canonical raw document with current read grant, strict complete metadata, known size <=32 MiB, exact observed document ID/MIME/size/modified/virtual state, bounded descriptor and post-close metadata recheck; passes actual scoped read into profile-private stager, no persisted URI grant, source mutation, stable version or external publication. Existing shared workspace untouched; no full Explorer/Vault profile switch, profile deletion, derivative isolation or original-location restore. Explicit EN/TR limitations and private inventory capped at 32 displayed candidates. Packaged activity allowlist and negative policy fixture updated to require new Activity nonexported; no permission/dependency addition. Existing 905 tests retained; changed-source build/lint/packaged policy and device credential/picker/lifecycle behavior not yet verified. No claim of actual Android runtime qualification."
         }
       ],
       "residual_blockers": [
-        "Profile recovery adapter and process-owned Android entry point require exact changed-source Foundation (905 expected) and Planning.",
-        "Production Explorer/Vault profile switching, actual platform authentication and grant association, per-profile derivative/vault ownership and migration policy remain open. Existing common recovery workspace unchanged; no app-wide lock, physical isolation, OS user boundary or cryptographic protection claim. Actual Android credential and device lifecycle unqualified."
+        "New isolated profile recovery screen and actual SAF document adapter require exact changed-source Foundation (905 expected), packaged manifest validation and Planning.",
+        "Device credential/picker/lifecycle, grant timing and display behavior remain device-unqualified. Whole Explorer/Vault switching, actual derivative/index and vault key binding, persistent profile grant associations, profile deletion and app-wide lock remain open; no migration, OS user boundary or encryption claim."
       ],
-      "next_action": "Verify exact cumulative Foundation (905 expected) and Planning; correct actual failures only. Bind remaining real consumers to verified profile/session and source ownership, including derivative and vault admission; qualify trusted Android credential result and explicit profile grant association before exposing profile switching. Preserve legacy storage and protected records."
+      "next_action": "Verify exact cumulative Foundation (905 expected) and Planning; correct actual compile/lint/package-policy failures only. Review bounded user-facing profile recovery and remaining fourteen RP-010 criteria; proceed with actual profile-bound derivative and vault admission in their dependent tasks without silently treating legacy workspace as profile-owned. Physical credential, picker and lifecycle acceptance remains open."
     },
     {
       "id": "RP-011",

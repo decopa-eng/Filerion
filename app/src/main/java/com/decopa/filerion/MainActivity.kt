@@ -8610,6 +8610,10 @@ class MainActivity : Activity() {
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,ConnectActivity::class.java))
         })
+        column.addView(button(R.string.profile_recovery_title,navigationEnabled && !loading &&
+            !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
+            startActivity(Intent(this,ProfileRecoveryActivity::class.java))
+        })
         column.addView(button(R.string.vault_inspect_title,navigationEnabled && !loading &&
             !previewLoading && !scanLoading && !externalLoading && !recoveryLoading) {
             startActivity(Intent(this,VaultInspectionActivity::class.java))

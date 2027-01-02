@@ -291,7 +291,7 @@ def check_backup_policy(project):
 # packaged identity, permissions and exported component policy together.
 ACTIVITY_PREFIX = "com.decopa.filerion."
 ACTIVITIES = {ACTIVITY_PREFIX+name: name == "MainActivity" for name in (
-    "MainActivity","VaultInspectionActivity","DocumentComparisonActivity","SelectedMediaActivity",
+    "MainActivity","ProfileRecoveryActivity","VaultInspectionActivity","DocumentComparisonActivity","SelectedMediaActivity",
     "ConnectActivity","PeerPairingActivity","PeerTransferActivity")}
 
 def packaged_identity(badging, package, expected_permissions):
@@ -404,7 +404,7 @@ def self_check_packaged_policy():
             "    A: android:allowBackup=(type 0x12)0x0\n"
             "    A: android:fullBackupContent=@0x7f010001\n"
             "    A: android:dataExtractionRules=@0x7f010002\n")
-    for name in ("MainActivity","VaultInspectionActivity","DocumentComparisonActivity","SelectedMediaActivity",
+    for name in ("MainActivity","ProfileRecoveryActivity","VaultInspectionActivity","DocumentComparisonActivity","SelectedMediaActivity",
                  "ConnectActivity","PeerPairingActivity","PeerTransferActivity"):
         flag = "0xffffffff" if name == "MainActivity" else "0x0"
         tree += (f'    E: activity (line=3)\n      A: android:name="com.decopa.filerion.{name}"\n'

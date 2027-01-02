@@ -956,4 +956,16 @@
     <string name="provider_op_typed_export">Dönüştürülmüş biçim aktarımı</string>
     <string name="provider_cap_conditional">Koşullu; güncel doğrulama gerekli</string>
     <string name="provider_cap_unsupported">Bu temsil biçiminde desteklenmiyor</string>
+    <string name="profile_recovery_title">Profil kurtarma kopyaları</string>
+    <string name="profile_recovery_notice">Yalnızca yeni özel kopyalar için ayrı yerel profiller. Gezgin, kayıtlı klasör izinleri ve Vault profili değiştirilmez. Seçilen ham belge başına en fazla 32 MiB; özgün konuma geri yükleme, şifreleme veya sağlayıcı dosyası silme yoktur. Cihaz kimlik doğrulaması gerekir; görünüm 60 saniye sonra veya ekrandan ayrılınca temizlenir.</string>
+    <string name="profile_auth_description">Bu profil işlemi için geçerli Android cihaz kimliğini doğrulayın.</string>
+    <string name="profile_locked">Profil görünümü temizlendi. Cihaz kimliğinizi yeniden doğrulayın.</string>
+    <string name="profile_failed">Profil işlemi doğrulanamadı. Saklanan kopyalar ve kayıtlar otomatik olarak kaldırılmadı.</string>
+    <string name="profile_working">Profil işlemi sürüyor</string>
+    <string name="profile_inventory">Kullanılabilir özel kopya: %1$d · harici inceleme kaydı: %2$d · korunan öğe: %3$d. En fazla 32 kullanılabilir kopya gösteriliyor.</string>
+    <string name="profile_import">Belge seç ve özel kopya hazırla</string>
+    <string name="profile_lock">Profil ekranını kilitle</string>
+    <string name="profile_label">Profil adı</string>
+    <string name="profile_create">Ayrı profil oluştur</string>
+    <string name="profile_open_catalog">Profil kataloğunu aç</string>
 </resources>

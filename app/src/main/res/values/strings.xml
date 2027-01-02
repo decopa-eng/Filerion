@@ -956,4 +956,16 @@
     <string name="provider_op_typed_export">Typed representation export</string>
     <string name="provider_cap_conditional">Conditional; live verification required</string>
     <string name="provider_cap_unsupported">Not supported for this representation</string>
+    <string name="profile_recovery_title">Profile recovery copies</string>
+    <string name="profile_recovery_notice">Separate local profiles for new private copies only. The Explorer, saved tree grants and Vault are not switched. Up to 32 MiB per selected raw document; no original-location restore, encryption or provider deletion. Device credential required; display clears after 60 seconds or when leaving this screen.</string>
+    <string name="profile_auth_description">Confirm the current Android device credential for this profile operation.</string>
+    <string name="profile_locked">Profile display cleared. Confirm your device credential again.</string>
+    <string name="profile_failed">Profile operation not confirmed. Retained copies and records were not automatically removed.</string>
+    <string name="profile_working">Profile operation in progress</string>
+    <string name="profile_inventory">Available private copies: %1$d · external review records: %2$d · protected entries: %3$d. Showing up to 32 available copies.</string>
+    <string name="profile_import">Choose a document and prepare a private copy</string>
+    <string name="profile_lock">Lock profile screen</string>
+    <string name="profile_label">Profile label</string>
+    <string name="profile_create">Create separate profile</string>
+    <string name="profile_open_catalog">Open profile catalog</string>
 </resources>
