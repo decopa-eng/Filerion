@@ -780,4 +780,13 @@
 
     <string name="recovery_independent_save">Bağımsız kurtarma kopyası kaydet</string>
     <string name="recovery_independent_confirm">Saklanan verinin yeni doğrulanmış özel kopyası oluşturulur, ardından sistem seçicisinde yeni ve boş bir hedef seçilir. Eski kurtarma kaydı ve veriler korunur. Kayıtlı özgün hedefe yazma reddedilir; fiziksel takma kimlikler güvenilir biçimde saptanamadığından ilgisiz yeni bir belge seçin. Seçici doğrulamadan önce belge oluşturabilir. Otomatik yeniden deneme veya üzerine yazma yapılmaz. Ek geçici depolama gerekir.</string>
+
+    <string name="vault_inspect_authenticated_identity">Gözlemlenen yedekte doğrulanmış kimlikler:\nKasa: %1$s\nNesil: %2$s\nAnlık görüntü sırası: %3$s\nAnlık görüntü: %4$s\nKurtarma: %5$s</string>
+    <string name="vault_inspect_backup_digest">Gözlemlenen yedeğin tamamının SHA-256 değeri: %1$s</string>
+    <string name="vault_inspect_members_show">Doğrulanmış nesne envanterini göster</string>
+    <string name="vault_inspect_members_hide">Nesne envanterini gizle</string>
+    <string name="vault_inspect_members_page">Envanter sayfası %1$d / %2$d. Bildirilen özgün boyut ve gözlemlenen şifreli boyut; nesne şifresinin çözülmesi denetlenmedi.</string>
+    <string name="vault_inspect_member">Nesne: %1$s\nRevizyon: %2$d · Özgün: %3$s · Şifreli: %4$s</string>
+    <string name="vault_inspect_members_previous">Önceki envanter sayfası</string>
+    <string name="vault_inspect_members_next">Sonraki envanter sayfası</string>
 </resources>

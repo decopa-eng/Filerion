@@ -14,8 +14,11 @@ internal object VaultBackupInspection {
     internal const val MAX_BYTES = 2L * 1024 * 1024 * 1024
     internal data class Preview(val manifest: VaultManifestId, val recovery: VaultRecoveryId,
                                 val prefixSha256: String)
+    internal data class Member(val id: java.util.UUID,val revision: Long,
+                               val plaintextBytes: Long,val ciphertextBytes: Long)
     internal data class Result(val objects: Int, val checkedBytes: Long,
-                               val declaredPlaintextBytes: Long)
+                               val declaredPlaintextBytes: Long,val backupSha256: String,
+                               val members: List<Member>)
     private data class Prefix(val preview: Preview, val record: ByteArray, val manifest: ByteArray,
                               val bytes: Long)
 
@@ -55,7 +58,8 @@ internal object VaultBackupInspection {
         }.concatToString()
     }
 
-    private fun prefix(input: InputStream, limit: Long, cancelled: () -> Boolean): Prefix {
+    private fun prefix(input: InputStream, limit: Long, cancelled: () -> Boolean,
+                       whole: MessageDigest? = null): Prefix {
         if (limit !in 1..MAX_BYTES || limit < VaultBackup.HEADER_BYTES) throw rejected()
         val raw = read(input, VaultBackup.HEADER_BYTES, cancelled)
         val h = ByteBuffer.wrap(raw)
@@ -73,6 +77,9 @@ internal object VaultBackupInspection {
         hash.update(raw)
         hash.update(record)
         hash.update(manifest)
+        whole?.update(raw)
+        whole?.update(record)
+        whole?.update(manifest)
         return Prefix(Preview(id, recovery, hex(hash.digest())), record, manifest, bytes)
     }
 
@@ -97,7 +104,8 @@ internal object VaultBackupInspection {
             return checked {
                 check(cancelled)
                 val result = open().use { input ->
-                    val p = prefix(input, limit, cancelled)
+                    val whole = MessageDigest.getInstance("SHA-256")
+                    val p = prefix(input, limit, cancelled,whole)
                     if (p.preview != expected) throw rejected()
                     val secret = VaultRecoveryCode.decode(entered) ?: throw rejected()
                     val key = try { VaultRecovery.open(expected.recovery, p.record, secret) }
@@ -130,6 +138,7 @@ internal object VaultBackupInspection {
                                 check(cancelled)
                                 if (n <= 0 || n > request) throw rejected()
                                 digest.update(buffer, 0, n)
+                                whole.update(buffer,0,n)
                                 left -= n
                                 observed += n
                                 progress(TransferProgress(TransferPass.READBACK,observed,total))
@@ -140,7 +149,14 @@ internal object VaultBackupInspection {
                         check(cancelled)
                         if (input.read() != -1) throw rejected()
                     } finally { buffer.fill(0) }
-                    Result(entries.size, total, declaredPlaintext)
+                    // Retain only bounded authenticated metadata, never plaintext,
+                    // a data key, recovery code or object ciphertext. The outer
+                    // stream must still close and cancellation must be checked.
+                    Result(entries.size,total,declaredPlaintext,hex(whole.digest()),
+                        java.util.Collections.unmodifiableList(entries.map {
+                            Member(it.context.objectId,it.context.revision,
+                                it.context.plaintextBytes,it.ciphertextBytes)
+                        }))
                 }
                 check(cancelled)
                 result

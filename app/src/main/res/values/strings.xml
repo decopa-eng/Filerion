@@ -780,4 +780,13 @@
 
     <string name="recovery_independent_save">Save independent recovery copy</string>
     <string name="recovery_independent_confirm">Create a new verified private copy of the retained data, then select a new empty destination in the system picker. The old recovery record and data remain protected. The original recorded destination is rejected for writing; physical aliases cannot be detected reliably, so choose an unrelated new document. The picker itself may create a document before verification. No automatic replay or overwrite. Extra temporary storage is required.</string>
+
+    <string name="vault_inspect_authenticated_identity">Authenticated identities in observed backup:\nVault: %1$s\nGeneration: %2$s\nSnapshot sequence: %3$s\nSnapshot: %4$s\nRecovery: %5$s</string>
+    <string name="vault_inspect_backup_digest">SHA-256 of complete observed backup: %1$s</string>
+    <string name="vault_inspect_members_show">Show authenticated object inventory</string>
+    <string name="vault_inspect_members_hide">Hide object inventory</string>
+    <string name="vault_inspect_members_page">Inventory page %1$d / %2$d. Declared original and observed ciphertext sizes; object decryption not checked.</string>
+    <string name="vault_inspect_member">Object: %1$s\nRevision: %2$d · Original: %3$s · Ciphertext: %4$s</string>
+    <string name="vault_inspect_members_previous">Previous inventory page</string>
+    <string name="vault_inspect_members_next">Next inventory page</string>
 </resources>

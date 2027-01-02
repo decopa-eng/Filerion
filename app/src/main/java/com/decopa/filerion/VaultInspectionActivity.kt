@@ -43,6 +43,7 @@ import java.util.concurrent.atomic.AtomicReference
 internal class VaultInspectionActivity : Activity() {
     companion object {
         private const val NEXT_PICKER_CODE = "vault_next_picker_code"
+        private const val MEMBER_PAGE = 16
         private val worker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
             SynchronousQueue<Runnable>())
         private val cancellationWorker = ThreadPoolExecutor(0, 1, 20L, TimeUnit.SECONDS,
@@ -79,6 +80,7 @@ internal class VaultInspectionActivity : Activity() {
     private var selected: Uri? = null
     private var preview: VaultBackupInspection.Preview? = null
     private var result: VaultBackupInspection.Result? = null
+    private var memberPage: Int? = null
     private var job: Job? = null
     private var notice: Int? = null
     private var code: EditText? = null
@@ -115,6 +117,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
+        memberPage = null
         notice = null
         render()
         super.onPause()
@@ -181,6 +184,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
+        memberPage = null
         code?.text?.clear()
         notice = R.string.access_denied
     }
@@ -200,6 +204,7 @@ internal class VaultInspectionActivity : Activity() {
         selected = null
         preview = null
         result = null
+        memberPage = null
         dispatch(uri,null, { work, _ -> VaultBackupInspection.inspect({ open(uri,work) }, work::stopped) }) {
             selected = uri
             preview = it
@@ -218,6 +223,7 @@ internal class VaultInspectionActivity : Activity() {
             return
         }
         result = null
+        memberPage = null
         dispatch(uri,entered, { work, progress ->
             VaultBackupInspection.verifyObserved(expected, entered, VaultBackupInspection.MAX_BYTES,
                 { open(uri,work) }, work::stopped, progress)
@@ -345,7 +351,8 @@ internal class VaultInspectionActivity : Activity() {
         val p = preview
         val uri = selected
         if (p != null && uri != null) {
-            line(getString(R.string.vault_inspect_identity, p.manifest.vault.toString(),
+            line(getString(if (result == null) R.string.vault_inspect_identity
+                else R.string.vault_inspect_authenticated_identity, p.manifest.vault.toString(),
                 p.manifest.generation.toString(), p.manifest.sequence.toString(),
                 p.manifest.id.toString(), p.recovery.id.toString()))
             if (job == null) {
@@ -369,9 +376,38 @@ internal class VaultInspectionActivity : Activity() {
                 }
             }
         }
-        result?.let { line(getString(R.string.vault_inspect_result, it.objects,
-            android.text.format.Formatter.formatFileSize(this,it.checkedBytes),
-            android.text.format.Formatter.formatFileSize(this,it.declaredPlaintextBytes))) }
+        result?.let { checked ->
+            line(getString(R.string.vault_inspect_result, checked.objects,
+                android.text.format.Formatter.formatFileSize(this,checked.checkedBytes),
+                android.text.format.Formatter.formatFileSize(this,checked.declaredPlaintextBytes)))
+            line(getString(R.string.vault_inspect_backup_digest,checked.backupSha256))
+            val page = memberPage
+            val pages = (checked.members.size+MEMBER_PAGE-1)/MEMBER_PAGE
+            if (pages > 0) {
+                button(if (page == null) R.string.vault_inspect_members_show
+                    else R.string.vault_inspect_members_hide,job == null && !picker) {
+                    memberPage = if (page == null) 0 else null
+                    render()
+                }
+                if (page != null && page in 0 until pages) {
+                    line(getString(R.string.vault_inspect_members_page,page+1,pages))
+                    for (member in checked.members.drop(page*MEMBER_PAGE).take(MEMBER_PAGE)) {
+                        line(getString(R.string.vault_inspect_member,member.id.toString(),
+                            member.revision,
+                            android.text.format.Formatter.formatFileSize(this,member.plaintextBytes),
+                            android.text.format.Formatter.formatFileSize(this,member.ciphertextBytes)))
+                    }
+                    button(R.string.vault_inspect_members_previous,page>0 && job == null && !picker) {
+                        memberPage = page-1
+                        render()
+                    }
+                    button(R.string.vault_inspect_members_next,page+1<pages && job == null && !picker) {
+                        memberPage = page+1
+                        render()
+                    }
+                }
+            }
+        }
         notice?.let { line(getString(it)) }
         job?.let { running ->
             if (!running.stopped()) {

@@ -16,7 +16,7 @@ class VaultBackupInspectionTest {
 
     /** Synthetic ciphertext, real authenticated manifest and recovery record.
      * This test deliberately does not claim object AEAD verification. */
-    private fun fixture(run: (ByteArray, ByteArray) -> Unit) {
+    private fun fixture(run: (ByteArray, ByteArray, VaultStoredObject) -> Unit) {
         val vault = UUID.randomUUID()
         val id = VaultManifestId(vault, 1, 1, UUID.randomUUID())
         val recovery = VaultRecoveryId(vault, 1, UUID.randomUUID())
@@ -31,13 +31,13 @@ class VaultBackupInspectionTest {
                 val secret = material.takeSecret()
                 try {
                     run(VaultBackup.prefix(material.record(),VaultManifest.seal(id,key,listOf(entry))) +
-                        ciphertext, secret)
+                        ciphertext, secret,entry)
                 } finally { secret.fill(0) }
             }
         } finally { key.fill(0) }
     }
 
-    @Test fun readOnlyInspectionAuthenticatesInventoryAndExactCiphertext() = fixture { bytes, secret ->
+    @Test fun readOnlyInspectionAuthenticatesInventoryAndExactCiphertext() = fixture { bytes, secret, entry ->
         var observed = 0
         val p = VaultBackupInspection.inspect({
             object : ByteArrayInputStream(bytes) {
@@ -50,7 +50,18 @@ class VaultBackupInspectionTest {
         val samples=mutableListOf<TransferProgress>()
         val result = VaultBackupInspection.verifyObserved(p,code,bytes.size.toLong()+100,
             { ByteArrayInputStream(bytes) },{ false },{ samples.add(it) })
-        assertEquals(VaultBackupInspection.Result(1,bytes.size.toLong(),7),result)
+        assertEquals(1,result.objects)
+        assertEquals(bytes.size.toLong(),result.checkedBytes)
+        assertEquals(7L,result.declaredPlaintextBytes)
+        assertEquals(MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it.toInt() and 255) },result.backupSha256)
+        assertEquals(listOf(VaultBackupInspection.Member(entry.context.objectId,entry.context.revision,
+            entry.context.plaintextBytes,entry.ciphertextBytes)),result.members)
+        assertEquals(result,VaultBackupInspection.verify(p,VaultRecoveryCode.encode(secret),
+            bytes.size.toLong(),{ object : ByteArrayInputStream(bytes) {
+                override fun read(b: ByteArray,off: Int,len: Int): Int =
+                    super.read(b,off,minOf(len,37))
+            } }))
         assertEquals(observed.toLong(),samples.first().bytes)
         assertEquals(bytes.size.toLong(),samples.last().bytes)
         assertTrue(samples.all { it.pass==TransferPass.READBACK && it.total==bytes.size.toLong() })
@@ -58,7 +69,7 @@ class VaultBackupInspectionTest {
         assertTrue(code.all { it == '\u0000' })
     }
 
-    @Test fun rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure() = fixture { bytes, secret ->
+    @Test fun rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure() = fixture { bytes, secret, _ ->
         val p = VaultBackupInspection.inspect({ ByteArrayInputStream(bytes) })
         fun reject(raw: ByteArray, code: CharArray = VaultRecoveryCode.encode(secret),
                    limit: Long = bytes.size.toLong()+1, closeFails: Boolean = false) {
@@ -107,7 +118,7 @@ class VaultBackupInspectionTest {
         assertTrue(code.all { it == '\u0000' })
     }
 
-    @Test fun observedProgressRequiresAuthenticatedPrefixAndCanStopBeforeEof() = fixture { bytes, secret ->
+    @Test fun observedProgressRequiresAuthenticatedPrefixAndCanStopBeforeEof() = fixture { bytes, secret, _ ->
         val p = VaultBackupInspection.inspect({ ByteArrayInputStream(bytes) })
         val wrong = VaultRecoveryCode.encode(secret).also { it[0]=if (it[0]=='A') 'B' else 'A' }
         denied {
