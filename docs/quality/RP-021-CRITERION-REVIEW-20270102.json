@@ -1,0 +1,372 @@
+{
+  "date": "2027-01-02",
+  "source": "90028182b7ff68850138141a881e1ce51e5a2f68",
+  "status": "review_in_progress",
+  "verified_foundation": "docs/quality/FOUNDATION-53302606287.json",
+  "pending_runs": [
+    53303273813,
+    53303891110
+  ],
+  "scope": "20/20 criterion inventory; correct earlier narrative count of 19. Existing triage is bounded evidence, not canonical product verdict. General HTTPS/WebDAV server criteria remain explicitly unimplemented; no silent exclusion.",
+  "criteria": [
+    {
+      "test": "TST-023",
+      "canonical_status": "not_run",
+      "prior_classification": "unmatched_direct_evidence",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerTransferActivity/PeerDiscovery; approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement",
+      "residual": "Actual Android Network and DNS-SD scope; 933/934 pending."
+    },
+    {
+      "test": "TST-024",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ],
+      "review_evidence": "PeerDiscovery minimal ephemeral name/port; publicPairingCardRoundTripsWithoutGrantingTrust",
+      "residual": "Actual advertisement contents and unregister."
+    },
+    {
+      "test": "TST-027",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Verify peer with short-lived scoped pairing; reject replay/expiry."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Verify peer with short-lived scoped pairing; reject replay/expiry."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "PeerReadGrantTest; PeerReceiveConsentTest; PeerTlsTransportTest",
+      "residual": "Real Android Keystore/peer and pairing lifecycle."
+    },
+    {
+      "test": "TST-028",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
+          ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Stop session on user request/network change; no out-of-scope access."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "revocationAfterBodyPreventsVerifiedAndReplay"
+          ],
+          "registry_steps": [
+            "Stop session on user request/network change; no out-of-scope access."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "cancelledOneShotListenerClosesBoundPort; userStopRevokesAlreadyRedeemedLease; approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement",
+      "residual": "933 pending; real network transition and cancellation timing."
+    },
+    {
+      "test": "TST-029",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerSocketOpening one-shot mTLS listener; no general HTTPS/WebDAV listener",
+      "residual": "General authenticated HTTP server not implemented or admitted; cannot mark accepted."
+    },
+    {
+      "test": "TST-030",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerTransferExchangeTest exact grant/frame/receipt; no general HTTP request surface",
+      "residual": "General path/method authorization not implemented; cannot mark accepted."
+    },
+    {
+      "test": "TST-151",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Explicit peer pairing and verification, scoped expiring tokens and default-deny session."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Explicit peer pairing and verification, scoped expiring tokens and default-deny session."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "PeerReadGrantTest; PeerReceiveConsentTest; PeerTlsTransportTest",
+      "residual": "Real peer/credential/OS qualification."
+    },
+    {
+      "test": "TST-215",
+      "canonical_status": "not_run",
+      "prior_classification": "unmatched_direct_evidence",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerDiscovery minimal advertisement and sticky hint; independent mTLS",
+      "residual": "934 pending; actual DNS-SD/network scope and shutdown."
+    },
+    {
+      "test": "TST-308",
+      "canonical_status": "not_run",
+      "prior_classification": "unmatched_direct_evidence",
+      "prior_host_method_refs": [],
+      "review_evidence": "approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement; PeerTransferActivity epoch",
+      "residual": "933 pending; actual Android Network generation."
+    },
+    {
+      "test": "TST-309",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData",
+            "publicPairingCardRoundTripsWithoutGrantingTrust"
+          ]
+        }
+      ],
+      "review_evidence": "discoveryHintRejectsWithdrawnAmbiguousOrChangedEndpointWithoutRevival; wrong enrolled pin test",
+      "residual": "934 pending; actual callbacks and malicious discovery behavior."
+    },
+    {
+      "test": "TST-310",
+      "canonical_status": "not_run",
+      "prior_classification": "unmatched_direct_evidence",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerDiscovery registration code; no stable identifier or file metadata",
+      "residual": "934 pending; actual advertisement wire/unregister not run."
+    },
+    {
+      "test": "TST-311",
+      "canonical_status": "not_run",
+      "prior_classification": "unmatched_direct_evidence",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerTransferActivity approvedLink exact confirmation; PeerDiscoveryHint",
+      "residual": "933/934 pending; actual network transition and peer."
+    },
+    {
+      "test": "TST-316",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "tokenIsIssuedOnceAndRedeemedOnce",
+            "exactSessionSnapshotAndPeerAreRequired",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Create pairing for one peer; redeem concurrently; replay after expiration and change peer identity."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Create pairing for one peer; redeem concurrently; replay after expiration and change peer identity."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "PeerReadGrantTest; PeerReceiveConsentTest; revokedPairingAuthorityPreventsTrustPublicationAndDeletion",
+      "residual": "Real device identity/keystore and pairing."
+    },
+    {
+      "test": "TST-317",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "trustedCertificateWithWrongEnrolledPinCannotExchangeApplicationData"
+          ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "exactSessionSnapshotAndPeerAreRequired"
+          ],
+          "registry_steps": [
+            "Attempt transfer with each transport/origin variant; inspect whether content is transmitted before authorization."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval"
+          ],
+          "registry_steps": [
+            "Attempt transfer with each transport/origin variant; inspect whether content is transmitted before authorization."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "PeerTlsTransportTest; PeerTransferExchangeTest",
+      "residual": "Custom pinned TLS protocol only; general browser/HTTPS transport unadmitted."
+    },
+    {
+      "test": "TST-318",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "approvedManifestReceivesOnlyOnceWithLocalOperationIdentity",
+            "mismatchedSessionScopeAndChannelEachInvalidateApproval",
+            "revocationAfterBodyPreventsVerifiedAndReplay",
+            "digestMismatchAndSourceFailureConsumeApproval"
+          ],
+          "registry_steps": [
+            "Approve manifest; change sender selection or destination; interrupt and retry; compare published bytes."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "PeerReceiveConsentTest; PeerTransferExchangeTest",
+      "residual": "Actual provider/device save and manifest lifecycle."
+    },
+    {
+      "test": "TST-319",
+      "canonical_status": "not_run",
+      "prior_classification": "direct_partial_host",
+      "prior_host_method_refs": [
+        {
+          "group": "peer_tls",
+          "methods": [
+            "forgettingEnrolledPeerInterruptsBlockedTlsReceiveAndPreventsReuse"
+          ]
+        },
+        {
+          "group": "peer_grant_exact",
+          "methods": [
+            "userStopRevokesAlreadyRedeemedLease",
+            "replayDoesNotCancelOrExtendActiveLeaseAndCloseIsTerminal"
+          ],
+          "registry_steps": [
+            "Start multiple transfers; exceed budget; switch network and cancel; restart and inspect journal."
+          ],
+          "scope": "partial_host_only"
+        },
+        {
+          "group": "peer_receive_exact",
+          "methods": [
+            "revocationAfterBodyPreventsVerifiedAndReplay"
+          ],
+          "registry_steps": [
+            "Start multiple transfers; exceed budget; switch network and cancel; restart and inspect journal."
+          ],
+          "scope": "partial_host_only"
+        }
+      ],
+      "review_evidence": "cancelledOneShotListenerClosesBoundPort; processCapacityRejectsThirdExchangeAndRecoversAfterCleanup; revocationAfterBodyPreventsVerifiedAndReplay",
+      "residual": "Actual background/OS shutdown."
+    },
+    {
+      "test": "TST-320",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerSocketOpening explicit bounded one-shot listener",
+      "residual": "General file server not implemented; actual interface and restart."
+    },
+    {
+      "test": "TST-321",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "No arbitrary path or HTTP request in custom paired transfer",
+      "residual": "General WebDAV/HTTPS path/method authorization not implemented."
+    },
+    {
+      "test": "TST-322",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "PeerTransferExchangeTest bounds and quota; processCapacityRejectsThirdExchangeAndRecoversAfterCleanup",
+      "residual": "General HTTP header/body/depth/auth-attempt policy not implemented."
+    },
+    {
+      "test": "TST-323",
+      "canonical_status": "not_run",
+      "prior_classification": "full_scope_feature_gated",
+      "prior_host_method_refs": [],
+      "review_evidence": "Private verified staging and explicit local save; no remote mutation",
+      "residual": "General conditional server writes/move/delete not implemented; no owner exclusion."
+    }
+  ]
+}

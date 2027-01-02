@@ -18,6 +18,7 @@ internal class CloudAuthorization private constructor(
     private val redirect: String,
     private val nowNanos: () -> Long,
     private val started: Long,
+    private val admission: RemoteSessionAdmission,
     private var verifier: CharArray?,
     private var state: ByteArray?
 ) : AutoCloseable {
@@ -31,22 +32,35 @@ internal class CloudAuthorization private constructor(
     class Exchange internal constructor(val scope: UUID, val issuer: String,
                    val redirect: String, private var code: CharArray?,
                    private var verifier: CharArray?, private val nowNanos: () -> Long,
-                   private val started: Long) : AutoCloseable {
+                   private val started: Long,
+                   private val admission: RemoteSessionAdmission) : AutoCloseable {
         @Synchronized
         fun <T> useOnce(action: (CharArray,CharArray) -> T): T {
-            val age = nowNanos() - started
-            if (age < 0 || age >= MAX_AGE_NANOS) {
-                close()
-                rejected()
+            fun check() {
+                val age = try { nowNanos() - started } catch (_: Exception) { -1L }
+                if (age < 0 || age >= MAX_AGE_NANOS || !admission.permitted()) {
+                    close()
+                    rejected()
+                }
             }
+            check()
             val c = code ?: rejected()
             val v = verifier ?: rejected()
             code = null
             verifier = null
-            try { return action(c,v) }
-            finally { c.fill('\u0000'); v.fill('\u0000') }
+            try {
+                val result = action(c,v)
+                // A future adapter must discard any token produced by a
+                // cancelled/failed exchange; no token store exists here.
+                check()
+                return result
+            } finally {
+                c.fill('\u0000'); v.fill('\u0000')
+                admission.retire()
+            }
         }
         @Synchronized override fun close() {
+            admission.retire()
             code?.fill('\u0000')
             verifier?.fill('\u0000')
             code = null
@@ -59,7 +73,7 @@ internal class CloudAuthorization private constructor(
     /** Expose only the state and S256 challenge, exactly once. */
     @Synchronized
     fun request(): Request {
-        if (issued || expired() || verifier == null || state == null) {
+        if (issued || expired() || !admission.permitted() || verifier == null || state == null) {
             close()
             rejected()
         }
@@ -77,7 +91,7 @@ internal class CloudAuthorization private constructor(
     @Synchronized
     fun accept(expectedScope: UUID, callback: String): Exchange {
         try {
-            if (!issued || expired() || expectedScope != scope ||
+            if (!issued || expired() || !admission.permitted() || expectedScope != scope ||
                 verifier == null || state == null || callback.length > 16384) rejected()
             val uri = URI(callback)
             if (uri.rawFragment != null || callback.substringBefore('?') != redirect) rejected()
@@ -98,19 +112,27 @@ internal class CloudAuthorization private constructor(
             val code = fields["code"] ?: rejected()
             if (code.isBlank() || code.length > 4096) rejected()
             val owned = verifier ?: rejected()
-            val exchange = Exchange(scope,issuer,redirect,code.toCharArray(),owned,nowNanos,started)
+            if (expired() || !admission.permitted()) rejected()
+            val exchange = Exchange(scope,issuer,redirect,code.toCharArray(),owned,nowNanos,started,admission)
             verifier = null
             return exchange
-        } catch (_: Exception) { rejected() }
-        finally { close() }
+        } catch (_: Exception) {
+            admission.retire()
+            rejected()
+        } finally { clearSecrets() }
     }
 
     private fun expired(): Boolean {
-        val age = nowNanos() - started
+        val age = try { nowNanos() - started } catch (_: Exception) { -1L }
         return age < 0 || age >= MAX_AGE_NANOS
     }
 
     @Synchronized override fun close() {
+        admission.retire()
+        clearSecrets()
+    }
+
+    private fun clearSecrets() {
         verifier?.fill('\u0000')
         state?.fill(0)
         verifier = null
@@ -138,8 +160,13 @@ internal class CloudAuthorization private constructor(
         }
 
         fun start(scope: UUID, issuer: String, redirect: String,
+                  live: () -> Boolean = { true },
                   nowNanos: () -> Long = System::nanoTime): CloudAuthorization {
             require(https(issuer) && https(redirect) && issuer != redirect)
+            // Default only for controlled fixtures. Actual provider adapters
+            // must capture exact account/profile and authority generation.
+            val admission = RemoteSessionAdmission(live)
+            if (!admission.permitted()) rejected()
             val random = SecureRandom()
             val seed = ByteArray(32)
             try {
@@ -148,7 +175,7 @@ internal class CloudAuthorization private constructor(
                 try {
                     random.nextBytes(seed)
                     return CloudAuthorization(scope,issuer,redirect,nowNanos,nowNanos(),
-                        verifier,base64(seed).toByteArray(Charsets.US_ASCII))
+                        admission,verifier,base64(seed).toByteArray(Charsets.US_ASCII))
                 } catch (failure: Exception) {
                     verifier.fill('\u0000')
                     throw failure

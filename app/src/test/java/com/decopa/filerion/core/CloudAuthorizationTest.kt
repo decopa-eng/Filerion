@@ -104,4 +104,60 @@ class CloudAuthorizationTest {
             catch (_: IllegalArgumentException) { }
         }
     }
+    @Test fun capturedAuthoritySurvivesHandoffButRevocationIsTerminal() {
+        var active = true
+        var clock = 0L
+        fun start() = CloudAuthorization.start(scope,issuer,redirect,live={ active },nowNanos={clock})
+        val beforeRequest = start()
+        active=false
+        denied { beforeRequest.request() }
+        active=true
+        denied { beforeRequest.request() }
+
+        val beforeCallback = start()
+        val request = beforeCallback.request()
+        active=false
+        denied { beforeCallback.accept(scope,callback(request.state)) }
+        active=true
+        denied { beforeCallback.accept(scope,callback(request.state)) }
+
+        val beforeExchange = start()
+        val pending = beforeExchange.accept(scope,callback(beforeExchange.request().state))
+        active=false
+        denied { pending.useOnce { _,_ -> fail("Revoked code delivered") } }
+        active=true
+        denied { pending.useOnce { _,_ -> fail("Old authority revived") } }
+
+        val closed = start()
+        val closedHandoff = closed.accept(scope,callback(closed.request().state))
+        closed.close()
+        denied { closedHandoff.useOnce { _,_ -> fail("Closed authorization revived") } }
+
+        val inFlight = start()
+        val work = inFlight.accept(scope,callback(inFlight.request().state))
+        lateinit var code: CharArray
+        lateinit var verifier: CharArray
+        denied {
+            work.useOnce { c,v ->
+                code=c; verifier=v
+                active=false
+                "synthetic late result"
+            }
+        }
+        assertTrue(code.all { it=='\u0000' })
+        assertTrue(verifier.all { it=='\u0000' })
+        active=true
+        denied { work.useOnce { _,_ -> fail("Late response revived") } }
+
+        val fresh = start()
+        val exchange = fresh.accept(scope,callback(fresh.request().state))
+        assertEquals("approved",exchange.useOnce { _,_ -> "approved" })
+        val invalid = CloudAuthorization.start(scope,issuer,redirect,
+            live={ true },nowNanos={ clock })
+        val delayed = invalid.accept(scope,callback(invalid.request().state))
+        denied { delayed.useOnce { _,_ -> clock=300_000_000_000L; "expired response" } }
+        denied { CloudAuthorization.start(scope,issuer,redirect,
+            live={ throw SecurityException("Authority unavailable") }) }
+    }
+
 }

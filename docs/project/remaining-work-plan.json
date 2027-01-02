@@ -4723,13 +4723,17 @@
           "run": 53302606287,
           "job": 165072666657,
           "scope": "Exact 932/932 Foundation, 146 reports, zero failures/errors/skips; signed standard 6383125-byte zero-permission and signed lint-passing Connect 6383237-byte two-permission APK. Pairing mutation authority regression verified; Planning passed."
+        },
+        {
+          "source": "90028182b7ff68850138141a881e1ce51e5a2f68",
+          "scope": "20/20 criterion inventory and distinct residuals retained in docs/quality/RP-021-CRITERION-REVIEW-20270102.json; earlier narrative 19 was incorrect. Six general HTTP server criteria remain feature-gated, no owner exclusion or canonical PASS; 933/934 exact evidence pending."
         }
       ],
       "residual_blockers": [
-        "Exact 932-test pairing authority Foundation 53302606287 and Planning passed; receipt retained. 933-test Foundation 53303273813 and 934-test Foundation 53303891110 pending at review.",
-        "Android Network identity, network-bound socket and DNS-SD scope and actual unregister/device behavior unqualified; controlled 19-criterion coverage remains to reconcile. No production or canonical PASS."
+        "Exact 932-test Foundation passed; 933/934 exact results pending.",
+        "Actual Android Network identity, DNS-SD scope and physical behavior remain unqualified. General HTTPS/WebDAV server, per-request method/path/resource controls and conditional mutation not implemented; no silent exclusion. 20 criteria mapped with residuals."
       ],
-      "next_action": "Review exact changed CI results and map 19 RP-021 criteria to existing bounded peer evidence; retain actual network identity/OS scope as explicit residual or blocker rather than repeatedly changing verified code."
+      "next_action": "Review exact 933/934 CI and remaining general server admission; do not mark full RP-021 accepted on custom paired transfer alone. Continue independent P1 work."
     },
     {
       "id": "RP-022",
@@ -4788,7 +4792,7 @@
         "RP-016",
         "RP-010"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-025",
         "REQ-158",
@@ -4823,7 +4827,17 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "90028182b7ff68850138141a881e1ce51e5a2f68",
+          "scope": "Unwired CloudAuthorization previously checked scope only at callback and age only before handing code to adapter; captured authority was not observed after callback, and late result could be returned after revoke/expiry. Share sticky live admission across authorization and one-shot exchange; check before request/callback/dispatch and after action, retire on explicit close/denial/completion, wipe borrowed arrays. Existing RFC 9207/PKCE/redirect checks retained; one focused regression, 935 cumulative expected. No real provider, token storage, account access, or network/permission expansion. Actual adapter must bind exact profile/account generation and discard late token response."
+        }
+      ],
+      "residual_blockers": [
+        "Exact 935-test Foundation and Planning pending. Real provider registration, contract, owner authorization and account/refresh/typed export implementation remain open; no production cloud admission."
+      ],
+      "next_action": "Verify changed-source CI; implement remaining scoped token refresh and typed representation only with admitted contract or controlled fake endpoint. Reuse existing authorization/CloudReadContract evidence."
     },
     {
       "id": "RP-024",
