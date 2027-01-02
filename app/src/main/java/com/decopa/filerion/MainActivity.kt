@@ -349,6 +349,7 @@ class MainActivity : Activity() {
         return sampler::accept
     }
     private var batchPauseRequest: AtomicBoolean? = null
+    private var batchStopRequest: AtomicBoolean? = null
     private var recoveryLoading = false
     private var exportNotice: Int? = null
 
@@ -428,6 +429,7 @@ class MainActivity : Activity() {
 
     private fun cancelQuery(keepBatch: Boolean = false) {
         batchPauseRequest = null
+        batchStopRequest = null
         if (!keepBatch) batchPublication = null
         selection.end()
         passiveResult = null
@@ -1713,12 +1715,62 @@ class MainActivity : Activity() {
             .setNeutralButton(R.string.recovery_protected_previous,null)
         if (labels.isEmpty()) builder.setMessage(R.string.recovery_phase_unknown)
         else builder.setItems(labels,null)
+        if (BatchRunHistory.canForget(row)) builder.setNegativeButton(R.string.batch_history_forget,null)
         val dialog = builder.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { confirmForgetBatch(row) }
+        }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
             consumePrivateDialog(dialog) { showBatchHistory(review,offset) }
+        }
+    }
+
+    private fun confirmForgetBatch(row: BatchRunHistory.Row) {
+        if (!active || loading || pickerOpen || exportSession.busy || !BatchRunHistory.canForget(row)) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.batch_history_forget)
+            .setMessage(getString(R.string.batch_history_forget_warning,row.id.toString()))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.batch_history_forget,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { forgetBatchHistory(row) }
+        }
+    }
+
+    private fun forgetBatchHistory(row: BatchRunHistory.Row) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val removed = try {
+                    AppCopyWorkspace.forgetBatch(applicationContext,row) { cancellation.isCanceled }
+                    true
+                } catch (_: Exception) { false }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = if (removed) R.string.batch_history_forgotten else R.string.batch_history_forget_uncertain
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.batch_history_forget_uncertain
+            render()
         }
     }
 
@@ -3426,7 +3478,9 @@ class MainActivity : Activity() {
         val cancellation = CancellationSignal()
         signal = cancellation
         val pause = AtomicBoolean(false)
-        batchPauseRequest = pause
+        val stop = AtomicBoolean(false)
+        batchPauseRequest = if (end) null else pause
+        batchStopRequest = if (end) null else stop
         loading = true
         exportLoading = true
         exportNotice = null
@@ -3436,6 +3490,7 @@ class MainActivity : Activity() {
             task = worker.submit {
                 var stale = false
                 var denied = false
+                var historyFull = false
                 var persisted: BatchRunHistory.Record? = null
                 val slice = try {
                     val history = AppCopyWorkspace.batchHistory(applicationContext)
@@ -3463,9 +3518,10 @@ class MainActivity : Activity() {
                             else history.transition(previous,BatchRunHistory.Phase.RUNNING)
                         val importer = SafCopyImporter(applicationContext,AppCopyWorkspace.get(applicationContext))
                         val completed = plan.runSlice(observed,resume,
-                            { cancellation.isCanceled || !storageSession.current(session) },
-                            { pause.get() }) { entry,id ->
-                            if (!storageSession.current(session)) throw StagedCopy.Cancelled()
+                            { stop.get() || cancellation.isCanceled || !storageSession.current(session) },
+                            { pause.get() && !stop.get() }) { entry,id ->
+                            if (stop.get() || cancellation.isCanceled || !storageSession.current(session))
+                                throw StagedCopy.Cancelled()
                             importer.stage(root,selectedTrail.currentId,entry,observed,id,
                                 requireNotNull(entry.sizeBytes),cancellation,observer)
                         }
@@ -3481,11 +3537,13 @@ class MainActivity : Activity() {
                         completed
                     }
                     }
-                } catch (_: Exception) { null }
+                } catch (_: BatchRunHistory.Capacity) { historyFull = true; null }
+                catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
                         tree != root || trail !== selectedTrail || result !== plan.source) return@runOnUiThread
                     batchPauseRequest = null
+                    batchStopRequest = null
                     loading = false
                     exportLoading = false
                     signal = null
@@ -3504,7 +3562,8 @@ class MainActivity : Activity() {
                         exportNotice = R.string.batch_pause_stale
                         load()
                     } else {
-                        exportNotice = if (slice == null) R.string.export_failed else null
+                        exportNotice = if (historyFull) R.string.batch_history_full
+                            else if (slice == null) R.string.export_failed else null
                         render()
                         if (slice != null) {
                             if (slice.paused) showPausedBatch(tab,plan,slice,requireNotNull(persisted))
@@ -8503,15 +8562,27 @@ class MainActivity : Activity() {
             }.also { column.addView(it, LinearLayout.LayoutParams(-1, -2)) }
         }
         val pause = batchPauseRequest
-        if (pause != null && active && exportLoading && loading) {
+        val stop = batchStopRequest
+        if (pause != null && stop != null && active && exportLoading && loading) {
             column.addView(Button(this).apply {
                 setText(if (pause.get()) R.string.batch_pause_requested else R.string.batch_pause_request)
-                isEnabled = !pause.get()
+                isEnabled = !pause.get() && !stop.get()
                 setOnClickListener {
-                    if (batchPauseRequest === pause && active && loading && exportLoading) {
+                    if (batchPauseRequest === pause && batchStopRequest === stop &&
+                        active && loading && exportLoading && !stop.get()) {
                         pause.set(true)
-                        setText(R.string.batch_pause_requested)
-                        isEnabled = false
+                        render()
+                    }
+                }
+            })
+            column.addView(Button(this).apply {
+                setText(if (stop.get()) R.string.batch_stop_requested else R.string.batch_stop_request)
+                isEnabled = !stop.get()
+                setOnClickListener {
+                    if (batchPauseRequest === pause && batchStopRequest === stop &&
+                        active && loading && exportLoading) {
+                        stop.set(true)
+                        render()
                     }
                 }
             })

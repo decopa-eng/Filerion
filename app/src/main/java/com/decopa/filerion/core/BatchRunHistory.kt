@@ -20,8 +20,10 @@ internal class BatchRunHistory(private val directory: Path) {
     enum class Phase { RUNNING, PAUSED, FINISHED, STOPPED, STALE, CANCELLED, FAILED }
     data class Record(val id: UUID,val items: List<UUID>,val phase: Phase,val revision: Long = 0)
     data class Item(val id: UUID,val phase: CopyPhase?)
-    data class Row(val id: UUID,val phase: Phase?,val items: List<Item>)
+    data class Row(val id: UUID,val phase: Phase?,val items: List<Item>,val revision: Long?)
     data class Review(val rows: List<Row>,val complete: Boolean)
+
+    class Capacity : IOException("Batch history capacity reached")
 
     private fun reject(): Nothing = throw IOException("Batch history unavailable")
     private fun path(id: UUID) = directory.resolve("$id.batch")
@@ -65,7 +67,8 @@ internal class BatchRunHistory(private val directory: Path) {
         var count = 0
         Files.newDirectoryStream(directory).use { entries ->
             for (entry in entries) {
-                if (++count >= MAX_RUNS || !Files.isRegularFile(entry,NOFOLLOW_LINKS) ||
+                if (++count >= MAX_RUNS) throw Capacity()
+                if (!Files.isRegularFile(entry,NOFOLLOW_LINKS) ||
                     Files.size(entry) > MAX_BYTES) reject()
                 val name = entry.fileName.toString()
                 val existing = try { UUID.fromString(name.removeSuffix(".batch")) }
@@ -130,13 +133,40 @@ internal class BatchRunHistory(private val directory: Path) {
                 val observed = try { checkpoint(item) } catch (_: IOException) { null }
                 Item(item,observed?.takeIf { it.id == item }?.progress?.phase)
             } ?: emptyList()
-            Row(id,record?.phase,java.util.Collections.unmodifiableList(items))
+            Row(id,record?.phase,java.util.Collections.unmodifiableList(items),record?.revision)
         }
         check()
         return Review(java.util.Collections.unmodifiableList(rows),complete)
     }
 
+    /** Explicitly forget only one exact terminal history observation with
+     * stable observed item checkpoint phases. Never remove item journals or
+     * payloads. Unknown/active/publishing items remain protected. This does
+     * not free payload space or restore permission to execute the old run. */
+    @Synchronized fun forget(row: Row,cancelled: () -> Boolean,
+                             checkpoint: (UUID) -> CopyCheckpoint?) {
+        fun check() { if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled() }
+        check()
+        if (!canForget(row) || !Files.isDirectory(directory,NOFOLLOW_LINKS)) reject()
+        val current = read(row.id) ?: reject()
+        if (current.phase != row.phase || current.revision != row.revision ||
+            current.items != row.items.map { it.id }) reject()
+        for (item in row.items) {
+            check()
+            val observed = checkpoint(item.id) ?: reject()
+            if (observed.id != item.id || observed.progress.phase != item.phase) reject()
+        }
+        check()
+        if (read(row.id) != current) reject()
+        Files.delete(path(row.id))
+        if (!Files.notExists(path(row.id),NOFOLLOW_LINKS)) reject()
+    }
+
     companion object {
+        private val terminalRuns = setOf(Phase.FINISHED,Phase.STOPPED,Phase.STALE,Phase.CANCELLED,Phase.FAILED)
+        private val terminalItems = setOf(CopyPhase.VERIFIED,CopyPhase.COMMITTED,CopyPhase.CANCELLED,CopyPhase.FAILED)
+        fun canForget(row: Row): Boolean = row.phase in terminalRuns && row.revision != null &&
+            row.items.isNotEmpty() && row.items.all { it.phase in terminalItems }
         const val MAX_RUNS = 128
         const val MAX_BYTES = 1536
     }

@@ -2793,13 +2793,23 @@
         {
           "base": "83725a456158285a4b2f51de46068317279c126a",
           "scope": "Persistent redacted foreground batch history: exclusive run record before staging with exact bounded run/item IDs (32 items), canonical checksummed record and monotonic revision; forced file write, atomic state replacement and exact readback; separate process-owned no-backup directory. At explicit pause/continue/end and normal/failed/cancelled slice return record observed state; stale observation terminates remaining work. Interrupted history writes or lifecycle loss may leave historical RUNNING, never automatic replay or success. Recovery chooser exposes read-only 32-run pages and item checkpoint phases, no absent-checkpoint inference or grant reconstruction; two filesystem-backed tests cover reopen, stale revision including repeated pause, corruption, cancellation and absent records. No raw provider fields, URI, paths, filenames, background execution or byte-offset resume. Bound 128 records of at most 1536 bytes; no automatic eviction, full/invalid history blocks new batch admission; explicit safe history retention policy remains required. File force/atomic rename is not physical directory/power-loss proof. Expected 892 tests, exact new CI pending."
+        },
+        {
+          "base": "3930cfc84a889093bfd3a76293b828a34191f892",
+          "scope": "Bounded batch history capacity recovery: explicit confirmed removal of one terminal run history entry only, require exact historical revision, item IDs and current known stable item checkpoint phases; unknown, active, publishing and unresolved records protected. No deletion of item checkpoints, stage payloads, external documents or automatic eviction. Capacity-specific refusal and EN/TR removal warning/result. Explicit current foreground run end-after-file request isolated to same active request instance; cooperative stop at item boundary, recheck before next importer admission, no cancellation of completed private bytes, no stream-offset claim. One new filesystem-backed test covers full history, capacity restored by explicit terminal entry removal, stale and unknown observations, cancellation, no changes to item checkpoint/payload and no repeated removal. Remaining all-protected capacity requires explicit future disposition, no silent removal. Expected 893 tests; exact changed-source CI pending.",
+          "prior_foundation": {
+            "run": 53260404855,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53260404797
         }
       ],
       "residual_blockers": [
-        "Persistent redacted batch history and item checkpoint review requires exact changed-source CI (892 expected); actual Android UI, device durability and cancellation timing unqualified.",
-        "History limit/retention and confirmed byte-offset/current content version/grant, notification stop identity and OS scheduler qualification remain open. No persisted executable queue or restart/background resume; no destructive automatic replay."
+        "Preceding persistent history and new explicit terminal history retention/stop behavior require exact changed-source CI (893 expected); actual device UI and cancellation timing unqualified.",
+        "Confirmed byte-offset/current content version/grant, durable executable queue, OS scheduler and notification action identity remain open. If all history records are protected, new batch admission remains blocked. No automatic eviction or restart/background resume."
       ],
-      "next_action": "Verify exact cumulative Foundation (892 expected) and Planning; correct actual failures only. Address safe bounded history retention and explicit interruption/stop semantics, assess eleven criteria; do not infer executable queue or byte-offset resume authority from history."
+      "next_action": "Read preceding Foundation 53260404855, correct actual failures, then promote rp009-history-retention-candidate on unchanged main and verify exact cumulative Foundation (893 expected). Assess eleven criteria and retain explicit unsupported scheduler/offset/restart/notification residuals; avoid repeated candidate refinements without real defects."
     },
     {
       "id": "RP-010",

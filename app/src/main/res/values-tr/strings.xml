@@ -313,6 +313,13 @@
     <string name="folder_copy_notice">Sınırlı ve tam kaynak gözlemi; hedef ayırma işlemi değildir. Bir dosyayı seçerek ayrı bir yeni belgeye kopyalayabilirsin. İstenen hedef klasörleri kendin oluştur. Boş klasörler listelenir ancak oluşturulmaz. Otomatik klasör oluşturma veya özyinelemeli silme yoktur.</string>
     <string name="folder_copy_file_confirm">%1$s yeni bir belgeye kopyalansın mı? Kaynak yeniden denetlenir; hedef ayrıca seçilir.</string>
     <string name="folder_copy_blocked">Klasör planı veya dosya kabul edilmedi: eksik, değişmiş, desteklenmeyen, çakışan veya kapsam sınırını aşan veri. Hedefe yazma yetkisi verilmedi.</string>
+    <string name="batch_history_full">Toplu işlem geçmişi dolu. Yeni işlem başlatmadan önce kurtarma bölümündeki sonlanmış kayıtları inceleyin.</string>
+    <string name="batch_history_forget">Geçmiş kaydını kaldır</string>
+    <string name="batch_history_forget_warning">Yalnızca %1$s geçmiş çalışma kaydı kaldırılsın mı? Öğelerin bağlantıları burada artık gösterilmez. Özel kopyalar, dosya işlem kayıtları ve harici belgeler silinmez. Belirsiz veya değişmiş gözlemler kaldırmayı engeller.</string>
+    <string name="batch_history_forgotten">Geçmiş çalışma kaydı kaldırıldı; öğe kayıtları ve kopyalar korundu.</string>
+    <string name="batch_history_forget_uncertain">Geçmiş kaydının kaldırılması doğrulanamadı. İncelemek için geçmişi yeniden açın; öğe kopyaları ve işlem kayıtları kaldırılmadı.</string>
+    <string name="batch_stop_request">Geçerli dosyadan sonra bitir</string>
+    <string name="batch_stop_requested">Bitirme istendi — geçerli dosya tamamlanıyor</string>
     <string name="batch_history_title">Toplu hazırlama geçmişi</string>
     <string name="batch_history_notice">Yalnızca geçmiş kayıtlar. Yeniden başlatma sonrası sürdürme, güncel dosya durumu veya yetki değildir. Saklanan kopyalar için kurtarmayı açın.</string>
     <string name="batch_history_interrupted">Çalışma kaydedildi; tamamlanma kaydı yok</string>
