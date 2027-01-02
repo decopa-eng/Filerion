@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-018",
-  "next_implementation": "RP-018",
+  "next_task": "RP-019",
+  "next_implementation": "RP-019",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -4409,7 +4409,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "in_progress",
+      "status": "blocked",
       "requirement_ids": [],
       "steps": [
         "Reuse pinned JSch evidence",
@@ -4462,12 +4462,25 @@
         {
           "base": "305848c3145a366bd769f68cfc7721f6f31e580c",
           "scope": "New DEP-011 release evidence: exact official annotated unsigned tag e5b2909f, source 1f1070c5, tree f0c0b6d7; release commit signed but GitHub unknown_key; issuer fingerprint is only a lead. Targeted isolated no-execution origin probe obtains pinned binary/POM/source, exact upstream Git tree/source comparison, three notice checks, detached signature observations against public account/fingerprint leads. Neither key retrieval nor mapping alone grants publisher trust, license or adoption. Free public runner, no unchanged functional rerun."
+        },
+        {
+          "source": "305848c3145a366bd769f68cfc7721f6f31e580c",
+          "run": 53298488407,
+          "job": 165058710989,
+          "scope": "930/930 Foundation, 146 reports, zero failures/errors/skips; signed standard zero-permission and Connect two-permission APK/lint. Exact SSH client key binding regression passed. Planning passed."
+        },
+        {
+          "source": "e89cdea44743cd4b5b11e3042350098886aee546",
+          "run": 53299241988,
+          "job": 165061080657,
+          "scope": "Exact release source tree: 309 byte-identical Java source members, 22 unmatched (includes Windows multi-release generated candidates), every binary class has a named source member, all three retained notices match binary/source/upstream. Detached signatures available for JAR/POM/source, but neither retrieved key lead yielded scoped verification. Probe success is not publisher trust, binary equivalence or license clearance."
         }
       ],
       "residual_blockers": [
-        "Exact SFTP candidate signed/lint and Planning passed; 930-test Foundation pending. Targeted DEP-011 source/publisher observation pending. No production admission; actual LAN/provider/device, key grants, route identity and atomic remote identity residuals remain."
+        "DEP-011 provenance and distribution admission: 22 unmatched source members, no verified publisher signature or source-to-binary build equivalence. Exact observations retained; no unchanged key/functional rerun.",
+        "Actual LAN/provider/device, key-picker grant lifecycle, route identity and atomic remote identity residuals remain. SFTP v3 size/mtime and observed realpath are not immutable version proof."
       ],
-      "next_action": "Review exact 930 Foundation and new origin receipt; resolve only newly evidenced provenance/license gaps. Proceed independent ready RP-019 if DEP-011 remains blocked."
+      "next_action": "Resume with material new publisher certificate/issuer binding or exact generated source provenance/distribution evidence. Existing controlled read-only and Android package evidence retained. Independent RP-019 ready."
     },
     {
       "id": "RP-019",
@@ -4477,7 +4490,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [],
       "steps": [
         "Reuse pinned SMBJ/BC receipts",
@@ -4495,7 +4508,32 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "source": "b0009085e52dc8ed93826d108dd8da12648b85e7",
+          "run": 52161839305,
+          "scope": "Reuse actual isolated SMB3.1.1 encrypted list/read/no-follow Samba fixture; exact five-artifact pinned graph."
+        },
+        {
+          "source": "b0009085e52dc8ed93826d108dd8da12648b85e7",
+          "run": 52161839437,
+          "scope": "Reuse six synthetic frame-gate/authenticated plaintext/silent TCP cancellation fixtures."
+        },
+        {
+          "source": "103fa48f29ed93d40fd6ad8f5392a62837c4a6bc",
+          "run": 53294041633,
+          "scope": "Reuse exact signed/lint isolated LAN APK with eight notices and three candidate permissions; actual runtime not run."
+        },
+        {
+          "base": "e89cdea44743cd4b5b11e3042350098886aee546",
+          "scope": "SMB screen previously omitted global Explorer lock and exact epoch checks. Join global lock; refuse locked/stale recreation; retire worker/browser/network approval/password dialog on revoke; preserve expected permission-only pause. Recheck exact work/owner before prompting, dispatch and delivery; exact dialog confirmation and secure window. Retain network binding/foreground-only transport. Only isolated SMB Android package and Planning needed; no unchanged core/localhost rerun."
+        }
+      ],
+      "residual_blockers": [
+        "Changed isolated SMB APK and Planning pending. DEP-009 and exact graph publisher/distribution admission still open, including BC replacement provenance and remaining publisher/source obligations. NTLMv2 is not independently pinned server identity. Actual Android LAN/provider, route and handle lifecycle final."
+      ],
+      "next_action": "Review changed SMB candidate package; address remaining transport/admission gaps using new evidence; reuse exact successful fixture and graph receipts."
     },
     {
       "id": "RP-020",
@@ -14576,8 +14614,8 @@
       "RP-010"
     ],
     "foundation_rule": "Reuse accepted/bounded software evidence. Resolve applicable residuals at their dependent task or final physical gate; reopen early only for a concrete defect or newly admitted scope.",
-    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-018 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
+    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-019 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
     "current_priority": "RP-011",
-    "current_ready_implementation": "RP-018"
+    "current_ready_implementation": "RP-019"
   }
 }

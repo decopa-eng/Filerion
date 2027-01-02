@@ -1,0 +1,2025 @@
+{
+  "commit": "e89cdea44743cd4b5b11e3042350098886aee546",
+  "run_id": 53299241988,
+  "job_id": 165061080657,
+  "conclusion": "success",
+  "planning_run": 53299242024,
+  "source": {
+    "binary_equivalence": false,
+    "class_members_without_named_source": [],
+    "commit": "e89cdea44743cd4b5b11e3042350098886aee546",
+    "notices": [
+      {
+        "name": "LICENSE.JZlib.txt",
+        "sha256": "9aa93e9bc58ae423a9e6476f608ee8f46063f5679e3bac0bc55f2f4b10d243ee",
+        "source_matches": [
+          "META-INF/LICENSE.JZlib.txt"
+        ],
+        "upstream_exact": true
+      },
+      {
+        "name": "LICENSE.jBCrypt.txt",
+        "sha256": "a85927641ed1c8b95a5cef79b127b2392d80e0aa9d8e2d6f3b7b7401c5396af9",
+        "source_matches": [
+          "META-INF/LICENSE.jBCrypt.txt"
+        ],
+        "upstream_exact": true
+      },
+      {
+        "name": "LICENSE.txt",
+        "sha256": "9c3537ab0b485b391b887b95fdff761de3dd3273a6931e8a1942dde4d2093cc5",
+        "source_matches": [
+          "META-INF/LICENSE.txt"
+        ],
+        "upstream_exact": true
+      }
+    ],
+    "per_file_license_clearance": false,
+    "source_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+    "source_mapping": {
+      "exact": [
+        {
+          "member": "META-INF/versions/10/com/jcraft/jsch/JavaVersion.java",
+          "paths": [
+            "src/main/java10/com/jcraft/jsch/JavaVersion.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/11/com/jcraft/jsch/jce/XDH.java",
+          "paths": [
+            "src/main/java11/com/jcraft/jsch/jce/XDH.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/15/com/jcraft/jsch/jce/KeyPairGenEdDSA.java",
+          "paths": [
+            "src/main/java15/com/jcraft/jsch/jce/KeyPairGenEdDSA.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/15/com/jcraft/jsch/jce/SignatureEd25519.java",
+          "paths": [
+            "src/main/java15/com/jcraft/jsch/jce/SignatureEd25519.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/15/com/jcraft/jsch/jce/SignatureEd448.java",
+          "paths": [
+            "src/main/java15/com/jcraft/jsch/jce/SignatureEd448.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/15/com/jcraft/jsch/jce/SignatureEdDSA.java",
+          "paths": [
+            "src/main/java15/com/jcraft/jsch/jce/SignatureEdDSA.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/16/com/jcraft/jsch/UnixDomainSocketFactory.java",
+          "paths": [
+            "src/main/java16/com/jcraft/jsch/UnixDomainSocketFactory.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/19/com/jcraft/jsch/JavaThreadId.java",
+          "paths": [
+            "src/main/java19/com/jcraft/jsch/JavaThreadId.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/23/com/jcraft/jsch/PageantFFMConnector.java",
+          "paths": [
+            "src/main/java23/com/jcraft/jsch/PageantFFMConnector.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/24/com/jcraft/jsch/jce/MLKEM.java",
+          "paths": [
+            "src/main/java24/com/jcraft/jsch/jce/MLKEM.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/24/com/jcraft/jsch/jce/MLKEM1024.java",
+          "paths": [
+            "src/main/java24/com/jcraft/jsch/jce/MLKEM1024.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/24/com/jcraft/jsch/jce/MLKEM768.java",
+          "paths": [
+            "src/main/java24/com/jcraft/jsch/jce/MLKEM768.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/9/com/jcraft/jsch/JavaVersion.java",
+          "paths": [
+            "src/main/java9/com/jcraft/jsch/JavaVersion.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/9/com/jcraft/jsch/JplLogger.java",
+          "paths": [
+            "src/main/java9/com/jcraft/jsch/JplLogger.java"
+          ]
+        },
+        {
+          "member": "META-INF/versions/9/module-info.java",
+          "paths": [
+            "src/main/java9/module-info.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/AgentConnector.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/AgentConnector.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/AgentIdentity.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/AgentIdentity.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/AgentIdentityRepository.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/AgentIdentityRepository.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/AgentProxy.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/AgentProxy.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/AgentProxyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/AgentProxyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Argon2.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Argon2.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/BCrypt.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/BCrypt.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Buffer.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Buffer.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Channel.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Channel.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelAgentForwarding.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelAgentForwarding.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelDirectStreamLocal.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelDirectStreamLocal.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelDirectTCPIP.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelDirectTCPIP.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelExec.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelExec.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelForwardedTCPIP.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelForwardedTCPIP.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelSession.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelSession.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelSftp.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelSftp.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelShell.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelShell.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelSubsystem.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelSubsystem.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ChannelX11.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ChannelX11.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Cipher.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Cipher.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/CipherNone.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/CipherNone.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Compression.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Compression.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ConfigRepository.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ConfigRepository.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DH25519.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DH25519.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DH25519MLKEM768.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DH25519MLKEM768.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DH25519SNTRUP761.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DH25519SNTRUP761.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DH448.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DH448.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHEC256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHEC256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHEC256MLKEM768.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHEC256MLKEM768.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHEC384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHEC384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHEC384MLKEM1024.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHEC384MLKEM1024.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHEC521.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHEC521.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHECN.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHECN.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHECNKEM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHECNKEM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG1.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG1.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG14.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG14.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG14224.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG14224.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG14256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG14256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG14N.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG14N.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG15.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG15.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG15256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG15256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG15384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG15384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG15N.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG15N.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG16.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG16.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG16384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG16384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG16N.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG16N.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG17.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG17.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHG18.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHG18.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX1.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX1.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX224.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX224.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGEX512.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGEX512.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHGN.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHGN.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHXEC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHXEC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/DHXECKEM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/DHXECKEM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ECDH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ECDH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/FileChannelFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/FileChannelFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ForwardedTCPIPDaemon.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ForwardedTCPIPDaemon.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/GSSContext.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/GSSContext.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/HASH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/HASH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/HostKey.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/HostKey.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/HostKeyRepository.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/HostKeyRepository.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/IO.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/IO.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Identity.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Identity.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/IdentityFile.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/IdentityFile.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/IdentityRepository.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/IdentityRepository.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/IdentityRepositoryWrapper.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/IdentityRepositoryWrapper.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSch.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSch.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchAlgoNegoFailException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchAlgoNegoFailException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchAuthCancelException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchAuthCancelException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchChangedHostKeyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchChangedHostKeyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchHostKeyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchHostKeyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchInvalidHostCertificateException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchInvalidHostCertificateException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchPartialAuthException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchPartialAuthException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchProxyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchProxyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchRevokedHostKeyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchRevokedHostKeyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchSessionDisconnectException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchSessionDisconnectException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchStrictKexException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchStrictKexException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchUnknownCAKeyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchUnknownCAKeyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchUnknownHostKeyException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchUnknownHostKeyException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JSchUnknownPublicKeyAlgorithmException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JSchUnknownPublicKeyAlgorithmException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JUnixSocketFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JUnixSocketFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JavaThreadId.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JavaThreadId.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JavaVersion.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JavaVersion.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JplLogger.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JplLogger.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/JulLogger.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/JulLogger.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KDF.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KDF.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KEM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KEM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyExchange.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyExchange.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPair.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPair.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairECDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairECDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairEd25519.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairEd25519.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairEd448.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairEd448.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairGenDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairGenDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairGenECDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairGenECDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairGenEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairGenEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairGenRSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairGenRSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairPKCS8.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairPKCS8.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KeyPairRSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KeyPairRSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/KnownHosts.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/KnownHosts.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/LocalIdentityRepository.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/LocalIdentityRepository.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Log4j2Logger.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Log4j2Logger.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Logger.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Logger.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/MAC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/MAC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSSHConfig.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSSHConfig.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificate.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificate.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateAwareIdentityFile.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateAwareIdentityFile.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateBuffer.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateBuffer.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateHostKeyVerifier.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateHostKeyVerifier.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateKeyTypes.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateKeyTypes.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateParser.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateParser.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/OpenSshCertificateUtil.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/OpenSshCertificateUtil.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/PBKDF.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/PBKDF.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/PBKDF2.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/PBKDF2.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Packet.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Packet.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/PageantConnector.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/PageantConnector.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/PageantFFMConnector.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/PageantFFMConnector.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/PortWatcher.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/PortWatcher.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Proxy.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Proxy.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ProxyHTTP.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ProxyHTTP.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ProxySOCKS4.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ProxySOCKS4.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ProxySOCKS5.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ProxySOCKS5.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Random.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Random.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Request.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Request.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestAgentForwarding.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestAgentForwarding.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestEnv.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestEnv.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestExec.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestExec.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestPtyReq.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestPtyReq.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestSftp.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestSftp.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestShell.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestShell.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestSignal.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestSignal.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestSubsystem.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestSubsystem.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestWindowChange.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestWindowChange.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/RequestX11.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/RequestX11.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SCrypt.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SCrypt.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SSHAgentConnector.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SSHAgentConnector.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/ServerSocketFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/ServerSocketFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Session.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Session.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SftpATTRS.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SftpATTRS.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SftpException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SftpException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SftpProgressMonitor.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SftpProgressMonitor.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SftpStatVFS.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SftpStatVFS.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Signature.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Signature.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SignatureDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SignatureDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SignatureECDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SignatureECDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SignatureEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SignatureEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SignatureRSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SignatureRSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SignatureWrapper.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SignatureWrapper.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Slf4jLogger.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Slf4jLogger.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/SocketFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/SocketFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UIKeyboardInteractive.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UIKeyboardInteractive.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/USocketFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/USocketFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UnixDomainSocketFactory.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UnixDomainSocketFactory.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuth.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuth.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuthGSSAPIWithMIC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuthGSSAPIWithMIC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuthKeyboardInteractive.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuthKeyboardInteractive.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuthNone.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuthNone.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuthPassword.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuthPassword.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserAuthPublicKey.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserAuthPublicKey.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/UserInfo.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/UserInfo.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/Util.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/Util.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/WindowsSSHAgentConnector.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/WindowsSSHAgentConnector.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/XDH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/XDH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/annotations/SuppressForbiddenApi.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/annotations/SuppressForbiddenApi.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/asn1/ASN1.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/asn1/ASN1.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/asn1/ASN1Exception.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/asn1/ASN1Exception.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Argon2.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Argon2.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/CAST128CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/CAST128CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/CAST128CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/CAST128CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/ChaCha20Poly1305.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/ChaCha20Poly1305.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/HMAC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/HMAC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/HMACRIPEMD160.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/HMACRIPEMD160.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/HMACRIPEMD160ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/HMACRIPEMD160ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/HMACRIPEMD160OpenSSH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/HMACRIPEMD160OpenSSH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/KeyPairGenEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/KeyPairGenEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/MLKEM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/MLKEM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/MLKEM1024.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/MLKEM1024.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/MLKEM768.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/MLKEM768.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SCrypt.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SCrypt.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SEEDCBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SEEDCBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SNTRUP761.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SNTRUP761.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SignatureEd25519.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SignatureEd25519.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SignatureEd448.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SignatureEd448.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/SignatureEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/SignatureEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish128CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish128CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish128CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish128CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish192CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish192CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish192CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish192CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish256CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish256CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/Twofish256CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/Twofish256CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/TwofishCBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/TwofishCBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/TwofishCTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/TwofishCTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/bc/XDH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/bc/XDH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jbcrypt/BCrypt.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jbcrypt/BCrypt.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jbcrypt/JBCrypt.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jbcrypt/JBCrypt.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES128CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES128CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES128CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES128CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES128GCM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES128GCM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES192CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES192CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES192CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES192CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES256CBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES256CBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES256CTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES256CTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AES256GCM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AES256GCM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/AESGCM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/AESGCM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ARCFOUR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ARCFOUR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ARCFOUR128.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ARCFOUR128.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ARCFOUR256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ARCFOUR256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/BlowfishCBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/BlowfishCBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/BlowfishCTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/BlowfishCTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/DH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/DH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ECDH256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ECDH256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ECDH384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ECDH384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ECDH521.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ECDH521.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/ECDHN.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/ECDHN.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMAC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMAC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACMD5.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACMD5.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACMD596.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACMD596.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACMD596ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACMD596ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACMD5ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACMD5ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA1.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA1.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA196.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA196.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA196ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA196ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA1ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA1ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA224SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA224SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA2562SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA2562SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA256ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA256ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA256SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA256SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA384SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA384SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA512.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA512.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA512ETM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA512ETM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/HMACSHA512SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/HMACSHA512SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/KeyPairGenDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/KeyPairGenDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/KeyPairGenECDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/KeyPairGenECDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/KeyPairGenEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/KeyPairGenEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/KeyPairGenRSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/KeyPairGenRSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/MD5.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/MD5.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/MLKEM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/MLKEM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/MLKEM1024.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/MLKEM1024.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/MLKEM768.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/MLKEM768.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/PBKDF2.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/PBKDF2.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/Random.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/Random.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SHA1.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SHA1.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SHA224.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SHA224.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SHA256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SHA256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SHA384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SHA384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SHA512.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SHA512.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureECDSA256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureECDSA256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureECDSA384.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureECDSA384.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureECDSA521.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureECDSA521.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureECDSAN.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureECDSAN.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureEd25519.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureEd25519.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureEd448.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureEd448.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureEdDSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureEdDSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSA.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSA.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSAN.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSAN.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA224SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA224SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA256.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA256.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA256SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA256SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA384SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA384SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA512.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA512.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/SignatureRSASHA512SSHCOM.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/SignatureRSASHA512SSHCOM.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/TripleDESCBC.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/TripleDESCBC.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/TripleDESCTR.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/TripleDESCTR.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/Util.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/Util.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jce/XDH.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jce/XDH.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jgss/GSSContextKrb5.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jgss/GSSContextKrb5.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/juz/Compression.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/juz/Compression.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Adler32.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Adler32.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/CRC32.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/CRC32.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Checksum.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Checksum.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Compression.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Compression.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Deflate.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Deflate.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Deflater.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Deflater.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/DeflaterOutputStream.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/DeflaterOutputStream.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/GZIPException.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/GZIPException.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/GZIPHeader.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/GZIPHeader.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/InfBlocks.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/InfBlocks.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/InfCodes.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/InfCodes.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/InfTree.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/InfTree.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Inflate.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Inflate.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Inflater.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Inflater.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/InflaterInputStream.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/InflaterInputStream.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/JZlib.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/JZlib.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/StaticTree.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/StaticTree.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/Tree.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/Tree.java"
+          ]
+        },
+        {
+          "member": "com/jcraft/jsch/jzlib/ZStream.java",
+          "paths": [
+            "src/main/java/com/jcraft/jsch/jzlib/ZStream.java"
+          ]
+        }
+      ],
+      "normalized_line_endings": [],
+      "unmatched": [
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/foundation/Apis.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/foundation/Constants.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/foundation/WIN32_ERROR.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/ACL.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/Apis.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/SECURITY_ATTRIBUTES.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/SECURITY_DESCRIPTOR.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/SECURITY_DESCRIPTOR_CONTROL.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/SID_AND_ATTRIBUTES.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/TOKEN_ACCESS_MASK.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/TOKEN_INFORMATION_CLASS.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/security/TOKEN_USER.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/dataexchange/COPYDATASTRUCT.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/memory/Apis.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/memory/FILE_MAP.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/memory/PAGE_PROTECTION_FLAGS.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/systemservices/Constants.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/threading/Apis.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/system/threading/PROCESS_ACCESS_RIGHTS.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/ui/windowsandmessaging/Apis.java"
+        },
+        {
+          "candidate_paths": [],
+          "member": "META-INF/versions/23/com/jcraft/jsch/windowsapi/windows/win32/ui/windowsandmessaging/Constants.java"
+        },
+        {
+          "candidate_paths": [
+            "src/main/java-templates/com/jcraft/jsch/Version.java"
+          ],
+          "member": "com/jcraft/jsch/Version.java"
+        }
+      ]
+    },
+    "sources_sha256": "c44497b44ca2a5ddb30d360d8bd7b2fb131004d83502d6084e62e4decd61f73a",
+    "tag_object": "e5b2909f4078ef9d03ce63b623ac1412494c7629",
+    "tree": "f0c0b6d70bbad12087c8434ac204461ebb65ed8e"
+  },
+  "publisher": {
+    "commit": "e89cdea44743cd4b5b11e3042350098886aee546",
+    "coordinate": "com.github.mwiede:jsch:2.28.9",
+    "dependency_adoption": false,
+    "distribution_clearance": false,
+    "key_leads": [
+      {
+        "certificate_sha256": "ea23c38d85238dfb5676b7bf89652798c7f3496da055d76e58fac89c46c69f17",
+        "checks": {},
+        "lead": "upstream_account",
+        "primary": null,
+        "retrieved": true,
+        "signer": "D4D4DEC73685B1A135E45E5C47933D17F199636B"
+      },
+      {
+        "certificate_sha256": "83caa9aa94a2b93ef748176ada02a7e8682b0645299d48818332d1c736037ad4",
+        "checks": {},
+        "lead": "fingerprint_lookup",
+        "primary": null,
+        "retrieved": true,
+        "signer": "D4D4DEC73685B1A135E45E5C47933D17F199636B"
+      }
+    ],
+    "publisher_trust_verified": false,
+    "signature_availability": {
+      "-sources.jar": true,
+      ".jar": true,
+      ".pom": true
+    },
+    "source_build_equivalence": false
+  }
+}

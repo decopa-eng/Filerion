@@ -227,7 +227,22 @@
         "commit_verification": "unknown_key",
         "signature_issuer_lead": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
         "publisher_trust_verified": false,
-        "source_mapping": "pending targeted origin probe"
+        "source_mapping": {
+          "exact": 309,
+          "normalized": 0,
+          "unmatched": 22,
+          "class_members_without_named_source": 0,
+          "notices_exact": 3,
+          "evidence": "docs/quality/SFTP-ORIGIN-53299241988.json"
+        },
+        "publisher_observation": {
+          "detached_signature_files": 3,
+          "scoped_signature_checks": 0,
+          "account_key_retrieved": true,
+          "fingerprint_key_retrieved": true,
+          "publisher_trust_verified": false,
+          "evidence": "docs/quality/SFTP-ORIGIN-53299241988.json"
+        }
       }
     },
     {

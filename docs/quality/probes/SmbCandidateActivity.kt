@@ -18,6 +18,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.decopa.filerion.core.*
 import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.AppSensitiveSessions
 import java.io.IOException
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.SynchronousQueue
@@ -30,6 +31,8 @@ internal class SmbCandidateActivity : Activity() {
         private val worker=ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
     @Volatile private var active = false
+    @Volatile private var grant: SensitiveSessionEpoch.Token? = null
+    private val globalRevoke: () -> Unit = { retire(); finish() }
     private var screen = Any()
     private var permissionPending = false
     private var permissionReturned = false
@@ -42,7 +45,8 @@ internal class SmbCandidateActivity : Activity() {
     private var secret: EditText? = null
     private var notice: String? = null
 
-    private fun permitted() = packageName == "com.decopa.filerion.smbtest" &&
+    private fun permitted() = grant?.let { AppSensitiveSessions.epoch.current(it) } == true &&
+        packageName == "com.decopa.filerion.smbtest" &&
         checkSelfPermission(Manifest.permission.INTERNET) == PackageManager.PERMISSION_GRANTED &&
         checkSelfPermission(Manifest.permission.ACCESS_NETWORK_STATE) == PackageManager.PERMISSION_GRANTED &&
         (android.os.Build.VERSION.SDK_INT < 37 ||
@@ -51,11 +55,20 @@ internal class SmbCandidateActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!AppSensitiveSessions.canEnter(applicationContext)) { finish(); return }
+        grant=AppSensitiveSessions.epoch.capture()
+        if (grant==null) { finish(); return }
+        AppSensitiveSessions.add(globalRevoke)
         active = true
         render()
     }
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AppSensitiveSessions.canEnter(applicationContext) ||
+            grant?.let { AppSensitiveSessions.epoch.current(it) } != true ||
+            browser?.admitted == false) {
+            retire(); finish(); return
+        }
         active = true
         if (permissionReturned) {
             permissionReturned=false
@@ -91,14 +104,19 @@ internal class SmbCandidateActivity : Activity() {
 
     private fun confirm(message: String,action: ()->Unit) {
         val owner=screen
-        dialog=AlertDialog.Builder(this).setTitle(R.string.smb_candidate_title)
+        val d=AlertDialog.Builder(this).setTitle(R.string.smb_candidate_title)
             .setMessage(message).setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (active && screen===owner && permitted()) action()
-            }.create().also { d ->
-                d.setOnDismissListener { if(dialog===d) dialog=null }
-                d.show()
+            .setPositiveButton(R.string.connect_continue,null).create()
+        dialog=d
+        d.setOnDismissListener { if(dialog===d) dialog=null }
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if(active && screen===owner && permitted() && dialog===d) {
+                d.dismiss()
+                action()
             }
+        }
     }
 
     private fun abandon() {
@@ -111,7 +129,8 @@ internal class SmbCandidateActivity : Activity() {
     private fun choosePassword(work: SmbBrowserSession.Work?) {
         val owner=browser ?: return
         if(work==null) return
-        if(!active || !permitted() || networkApproval?.isCurrent()!=true || pending!=null || running) {
+        if(!active || !permitted() || !owner.admitted || networkApproval?.isCurrent()!=true ||
+            pending!=null || running || work.cancelled) {
             owner.abandon(work); render(); return
         }
         val approval=networkApproval ?: run { owner.abandon(work); render(); return }
@@ -119,7 +138,7 @@ internal class SmbCandidateActivity : Activity() {
         render()
         // render() can synchronously retire the approval and detach the work.
         if (!active || browser!==owner || pending!==work || networkApproval!==approval ||
-            !permitted() || !approval.isCurrent()) {
+            !permitted() || !owner.admitted || work.cancelled || !approval.isCurrent()) {
             if(networkApproval===approval) retireNetwork(approval)
             return
         }
@@ -142,7 +161,8 @@ internal class SmbCandidateActivity : Activity() {
                 for(i in password.indices) password[i]=input.text[i]
                 input.text.clear()
                 if(!active || !permitted() || networkApproval!==approval || !approval.isCurrent() ||
-                    browser!==owner || pending!==work || transport?.acceptsPassword(password)!=true) {
+                    browser!==owner || pending!==work || !owner.admitted || work.cancelled ||
+                    transport?.acceptsPassword(password)!=true) {
                     password.fill('\u0000')
                 } else {
                     dispatched=true
@@ -156,6 +176,7 @@ internal class SmbCandidateActivity : Activity() {
                     if(!dispatched && active && pending===work) abandon()
                 }
                 d.show()
+                d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
             }
     }
 
@@ -163,7 +184,7 @@ internal class SmbCandidateActivity : Activity() {
         val owner=browser
         val adapter=transport
         if(!active || owner==null || adapter==null || pending!==work || running || !permitted() ||
-            networkApproval?.isCurrent()!=true) {
+            networkApproval?.isCurrent()!=true || !owner.admitted || work.cancelled) {
             password.fill('\u0000'); abandon(); return
         }
         val approval=networkApproval ?: run { password.fill('\u0000'); abandon(); return }
@@ -171,7 +192,7 @@ internal class SmbCandidateActivity : Activity() {
         notice=getString(R.string.connect_working)
         render()
         if (!active || browser!==owner || pending!==work || networkApproval!==approval ||
-            !permitted() || !approval.isCurrent()) {
+            !permitted() || !approval.isCurrent() || !owner.admitted || work.cancelled) {
             password.fill('\u0000')
             if(networkApproval===approval) retireNetwork(approval)
             return
@@ -185,7 +206,7 @@ internal class SmbCandidateActivity : Activity() {
                 runOnUiThread {
                     if(!active || browser!==owner || pending!==work || networkApproval!==approval)
                         return@runOnUiThread
-                    if(!permitted() || !approval.isCurrent()) {
+                    if(!permitted() || !approval.isCurrent() || !owner.admitted) {
                         retireNetwork(approval); return@runOnUiThread
                     }
                     pending=null; running=false
@@ -255,7 +276,7 @@ internal class SmbCandidateActivity : Activity() {
                         return@runOnUiThread
                     }
                     running=false
-                    if (prepared==null || !permitted() || !approval.isCurrent()) {
+                    if (prepared==null || !permitted() || !approval.isCurrent() || !prepared.admitted) {
                         prepared?.close()
                         releaseNetwork()
                         notice=getString(R.string.smb_candidate_failed)
@@ -279,6 +300,9 @@ internal class SmbCandidateActivity : Activity() {
 
     private fun render() {
         if (!active) return
+        if (grant?.let { AppSensitiveSessions.epoch.current(it) } != true) {
+            retire(); finish(); return
+        }
         screen=Any()
         val owner=screen
         val root=LinearLayout(this).apply {
@@ -318,7 +342,7 @@ internal class SmbCandidateActivity : Activity() {
         line(getString(R.string.smb_candidate_notice))
         notice?.let { line(it) }
         val approval=networkApproval
-        if(approval!=null && (!permitted() || !approval.isCurrent())) {
+        if(approval!=null && (!permitted() || !approval.isCurrent() || browser?.admitted == false)) {
             retireNetwork(approval); return
         }
         val current=browser
@@ -396,24 +420,32 @@ internal class SmbCandidateActivity : Activity() {
         setContentView(ScrollView(this).apply { isFillViewport=true; addView(root) })
     }
 
-    override fun onPause() {
+    private fun retire(keepPermissionRequest: Boolean = false) {
         active=false
+        screen=Any()
+        if (!keepPermissionRequest) {
+            grant=null
+            permissionPending=false
+            permissionReturned=false
+        }
         stopWork()
         browser?.close(); browser=null; transport=null; pending=null; running=false
         releaseNetwork()
-        secret?.text?.clear()
-        dialog?.dismiss(); dialog=null; secret=null
-        if (!permissionPending) finish()
+        secret?.text?.clear(); secret=null
+        val oldDialog=dialog; dialog=null
+        oldDialog?.dismiss()
+    }
+
+    override fun onPause() {
+        val expectedPermissionPause=permissionPending && browser==null && !running
+        retire(keepPermissionRequest=expectedPermissionPause)
+        if (!expectedPermissionPause) finish()
         super.onPause()
     }
 
     override fun onDestroy() {
-        active=false
-        stopWork()
-        browser?.close(); browser=null; pending=null; transport=null; running=false
-        releaseNetwork()
-        secret?.text?.clear(); secret=null
-        dialog?.dismiss(); dialog=null
+        AppSensitiveSessions.remove(globalRevoke)
+        retire()
         super.onDestroy()
     }
 }
