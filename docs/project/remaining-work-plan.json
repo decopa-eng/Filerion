@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-006",
-  "next_implementation": "RP-006",
+  "next_implementation": "RP-007",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -1895,7 +1895,7 @@
         "RP-005",
         "RP-006"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-006",
         "REQ-015",
@@ -1950,7 +1950,24 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "ed2ee02439e0f2948211cdb09124e04facb6d0ab",
+          "scope": "Independent read-only RP-007 rename review: distinguish selected-object name dependencies, cycles and ambiguous normalized existing names without allowing any blocked rename; immutable exact bound complete listing and proposals, recheck fresh provider enumeration by exact ID/metadata set (order independent), reject partial/foreign/missing/added/changed objects. UI explicit recheck button invalidated by edit, selection, dialog or mode change; selected row local grant observations before preview and recheck delivery; stale observation clears old plan/listing and reloads. EN/TR. Extend existing BatchRenamePolicyTest.collisionsWithExistingNamesAndOtherProposalsNeverAdmit with synthetic explicit swap, chain, ambiguous name, changed selected/unselected metadata and stale/foreign observations. No mutation adapter, temporary name effects, replacement, move, source deletion, provider capability, durable or stable-version claim. Exact changed-source CI pending; 875 methods expected.",
+          "prior_foundation": {
+            "run": 53250690308,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53250690333
+        }
+      ],
+      "residual_blockers": [
+        "RP-006 exact cumulative evidence required before dependent mutation work; only independent read-only rename review started.",
+        "No qualified provider conditional version/no-replace or transactional rename/move/replace adapter; physical atomicity, durability and alias guarantees unverified."
+      ],
+      "next_action": "After prior Foundation finishes, inspect any actual failures, promote candidate on unchanged main and verify exact cumulative build/lint and focused tests. Preserve source/target on unqualified mutation and assess actual provider contracts before enabling any effect."
     },
     {
       "id": "RP-008",

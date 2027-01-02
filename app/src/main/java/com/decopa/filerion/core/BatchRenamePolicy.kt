@@ -93,3 +93,71 @@ internal object BatchRenamePolicy {
         })
     }
 }
+
+/** Read-only dependency analysis and exact snapshot recheck. Neither an
+ * available name nor a matching observation establishes a provider mutation
+ * contract, stable content version, or permission to rename an object. */
+internal class BatchRenameReview private constructor(
+    val scope: TreeListingIdentity,
+    private val original: Map<String,DirectoryEntry>,
+    val rows: List<BatchRenameRow>,
+    private val dependencies: Map<String,Dependency>
+) {
+    enum class Dependency { OCCUPIED_BY_SELECTED, CYCLE, AMBIGUOUS_NAME }
+    fun dependency(row: BatchRenameRow): Dependency? = dependencies[row.source.documentId]
+
+    fun matches(current: DirectoryResult.Entries): Boolean =
+        current.complete && current.treeIdentity == scope &&
+            current.entries.size == original.size &&
+            current.entries.associateBy { it.documentId } == original
+
+    companion object {
+        fun capture(listing: DirectoryResult.Entries, rows: List<BatchRenameRow>): BatchRenameReview? {
+            val scope = listing.treeIdentity ?: return null
+            if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES ||
+                rows.isEmpty() || rows.size > listing.entries.size) return null
+            val original = listing.entries.associateBy { it.documentId }
+            if (original.size != listing.entries.size ||
+                rows.map { it.source.documentId }.toSet().size != rows.size ||
+                rows.any { original[it.source.documentId] !== it.source }) return null
+            val selected = rows.associateBy { it.source.documentId }
+            val byName = listing.entries.groupBy { DestinationNamePolicy.key(it.displayName) }
+            val edges = HashMap<String,String>()
+            val dependencies = HashMap<String,Dependency>()
+            for (row in rows) {
+                val name = row.proposed ?: continue
+                if (name == row.source.displayName || DestinationNamePolicy.rejection(name) != null ||
+                    row.status == BatchRenameStatus.UNSUPPORTED_SOURCE ||
+                    row.status == BatchRenameStatus.SAME_KEY) continue
+                val occupied = byName[DestinationNamePolicy.key(name)] ?: continue
+                val id = row.source.documentId
+                if (occupied.size != 1) {
+                    dependencies[id] = Dependency.AMBIGUOUS_NAME
+                    continue
+                }
+                val other = occupied.single().documentId
+                if (other != id && other in selected) {
+                    dependencies[id] = Dependency.OCCUPIED_BY_SELECTED
+                    edges[id] = other
+                }
+            }
+            // Functional graph: walk each component once, mark only actual
+            // cycle members. A chain leading into a cycle stays blocked too.
+            val done = HashSet<String>()
+            for (id in edges.keys) {
+                if (id in done) continue
+                val path = LinkedHashSet<String>()
+                var at: String? = id
+                while (at != null && at !in done && path.add(at)) at = edges[at]
+                val cycle = at
+                if (cycle != null && cycle in path) {
+                    for (member in path.dropWhile { it != cycle })
+                        dependencies[member] = Dependency.CYCLE
+                }
+                done.addAll(path)
+            }
+            return BatchRenameReview(scope,original.toMap(),
+                java.util.Collections.unmodifiableList(ArrayList(rows)),dependencies.toMap())
+        }
+    }
+}

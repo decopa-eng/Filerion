@@ -38,6 +38,38 @@ class BatchRenamePolicyTest {
         assertTrue(plan.all { it.status==BatchRenameStatus.BATCH_CONFLICT })
         val same=BatchRenamePolicy.plan(listing(c),listOf(c),"X","x")!!.single()
         assertEquals(BatchRenameStatus.SAME_KEY,same.status)
+
+        // Exact-name dependency analysis is conservative and never changes
+        // a blocked proposal into an executable mutation.
+        val one = file("1","one.txt")
+        val two = file("2","two.txt")
+        val three = file("3","three.txt")
+        val unrelated = file("4","unrelated")
+        val bound = listing(one,two,three,unrelated).copy(
+            treeIdentity=TreeListingIdentity("provider","root","root","root"))
+        val swap = listOf(BatchRenameRow(one,two.displayName,BatchRenameStatus.EXISTING_CONFLICT),
+            BatchRenameRow(two,one.displayName,BatchRenameStatus.EXISTING_CONFLICT),
+            BatchRenameRow(three,one.displayName,BatchRenameStatus.EXISTING_CONFLICT))
+        val review = requireNotNull(BatchRenameReview.capture(bound,swap))
+        assertEquals(BatchRenameReview.Dependency.CYCLE,review.dependency(swap[0]))
+        assertEquals(BatchRenameReview.Dependency.CYCLE,review.dependency(swap[1]))
+        assertEquals(BatchRenameReview.Dependency.OCCUPIED_BY_SELECTED,review.dependency(swap[2]))
+        assertTrue(review.rows.all { it.status == BatchRenameStatus.EXISTING_CONFLICT })
+        assertTrue(review.matches(bound.copy(entries=bound.entries.reversed().map { it.copy() })))
+        assertFalse(review.matches(bound.copy(complete=false)))
+        assertFalse(review.matches(bound.copy(treeIdentity=null)))
+        assertFalse(review.matches(bound.copy(entries=bound.entries+file("new","another"))))
+        assertFalse(review.matches(bound.copy(entries=bound.entries.map {
+            if (it === unrelated) it.copy(displayName="changed") else it
+        })))
+        assertFalse(review.matches(bound.copy(entries=bound.entries.map {
+            if (it === one) it.copy(sizeBytes=2) else it
+        })))
+        assertNull(BatchRenameReview.capture(bound.copy(complete=false),swap))
+        assertNull(BatchRenameReview.capture(bound,swap.map { it.copy(source=it.source.copy()) }))
+        val ambiguous = bound.copy(entries=bound.entries+file("alias","TWO.TXT"))
+        val uncertain = requireNotNull(BatchRenameReview.capture(ambiguous,swap))
+        assertEquals(BatchRenameReview.Dependency.AMBIGUOUS_NAME,uncertain.dependency(swap[0]))
     }
 
     @Test fun partialAndUnsupportedRowsAndInvalidPortableNamesAreExplicit() {

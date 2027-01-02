@@ -254,6 +254,12 @@
     <string name="draft_export">Kopyayı kaydet…</string>
     <string name="draft_bad_name">Kaynaktan farklı, geçerli ve taşınabilir bir ad seç.</string>
     <string name="draft_restored">Hazırlık başarısız. Taslağın geri getirildi; otomatik tekrar yapılmadı.</string>
+    <string name="rename_cycle">Adlandırma döngüsü; engellendi</string>
+    <string name="rename_dependency">Ad başka seçili nesneye ait; engellendi</string>
+    <string name="rename_ambiguous">Belirsiz mevcut ad; engellendi</string>
+    <string name="rename_recheck">Planı yeniden denetle</string>
+    <string name="rename_recheck_same">Klasör bilgileri önizlemeyle hâlâ eşleşiyor. Yeniden adlandırma kapalı; sağlayıcı işlem sözleşmesi yok.</string>
+    <string name="rename_recheck_stale">Önizleme güncel değil veya doğrulanamıyor. Yenile ve yeni plan oluştur. Dosyalar değiştirilmedi.</string>
     <string name="rename_preview">Yeniden adlandırma önizlemesi</string>
     <string name="rename_preview_notice">Yalnızca önizleme. Dosyalar yeniden adlandırılmaz; uygunluk yüklenen klasör listesiyle sınırlıdır.</string>
     <string name="rename_find">Düz metin ara (büyük/küçük harf duyarlı)</string>

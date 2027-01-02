@@ -51,6 +51,7 @@ import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.BatchStagePlan
 import com.decopa.filerion.core.BatchSaveSession
 import com.decopa.filerion.core.BatchRenamePolicy
+import com.decopa.filerion.core.BatchRenameReview
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
 import com.decopa.filerion.core.FileChecksum
@@ -3261,6 +3262,9 @@ class MainActivity : Activity() {
         }
         val rows = ArrayAdapter<String>(this,android.R.layout.simple_list_item_1)
         val preview = Button(this).apply { setText(R.string.rename_generate) }
+        val recheck = Button(this).apply { setText(R.string.rename_recheck); isEnabled = false }
+        var review: BatchRenameReview? = null
+        fun invalidateReview() { review = null; recheck.isEnabled = false }
         val rejectedNotice = TextView(this).apply {
             setText(R.string.input_rejected_notice)
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
@@ -3274,6 +3278,7 @@ class MainActivity : Activity() {
             field.filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
                 guard.filter(end-start,dest,dstart,dend)?.also {
                     rows.clear()
+                    invalidateReview()
                     preview.isEnabled = false
                     rejectedNotice.visibility = View.VISIBLE
                     acknowledge.visibility = View.VISIBLE
@@ -3289,6 +3294,7 @@ class MainActivity : Activity() {
         content.addView(find)
         content.addView(replacement)
         content.addView(preview)
+        content.addView(recheck)
         content.addView(status)
         content.addView(ListView(this).apply {
             adapter = rows
@@ -3304,6 +3310,7 @@ class MainActivity : Activity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 rows.clear()
+                invalidateReview()
                 status.text = getString(R.string.rename_preview_pending)
             }
             override fun afterTextChanged(s: Editable?) = Unit
@@ -3313,6 +3320,7 @@ class MainActivity : Activity() {
         fun applyMode() {
             val selectedMode = modes.getOrNull(mode.selectedItemPosition) ?: return
             rows.clear()
+            invalidateReview()
             status.setText(R.string.rename_preview_pending)
             find.visibility = if (selectedMode == BatchRenamePolicy.Mode.EXTENSION) View.GONE else View.VISIBLE
             replacement.visibility = if (selectedMode == BatchRenamePolicy.Mode.NUMBER) View.GONE else View.VISIBLE
@@ -3336,11 +3344,13 @@ class MainActivity : Activity() {
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {
                 rows.clear()
+                invalidateReview()
                 status.setText(R.string.rename_preview_pending)
             }
         }
         applyMode()
         dialog.setOnDismissListener {
+            invalidateReview()
             rows.clear()
             find.text?.clear()
             replacement.text?.clear()
@@ -3359,10 +3369,18 @@ class MainActivity : Activity() {
         preview.setOnClickListener {
             if (rejectedInput()) return@setOnClickListener
             rows.clear()
+            invalidateReview()
             if (propertiesDialog !== dialog || !dialog.isShowing ||
                 !allowScopedSnapshot(tab,snapshot)) return@setOnClickListener
             if (selection.selectedVisible(visible,snapshot) != chosen) {
                 status.text = getString(R.string.rename_preview_invalid)
+                return@setOnClickListener
+            }
+            if (chosen.any { !previewGrantsPresent(tab.root,tab.trail.currentId,it) }) {
+                dialog.dismiss()
+                clearDeniedListing()
+                message = R.string.access_denied
+                render()
                 return@setOnClickListener
             }
             val selectedMode = modes.getOrNull(mode.selectedItemPosition) ?: return@setOnClickListener
@@ -3379,8 +3397,15 @@ class MainActivity : Activity() {
                 val cut = if (raw.length > 160 && Character.isHighSurrogate(raw[159])) 159 else 160
                 return if (raw.length > 160) raw.take(cut)+"…" else raw
             }
+            val captured = BatchRenameReview.capture(snapshot,plan)
+            review = captured
+            recheck.isEnabled = captured != null
             rows.addAll(plan.map { row ->
-                val description = when (row.status) {
+                val description = when (captured?.dependency(row)) {
+                    BatchRenameReview.Dependency.CYCLE -> R.string.rename_cycle
+                    BatchRenameReview.Dependency.OCCUPIED_BY_SELECTED -> R.string.rename_dependency
+                    BatchRenameReview.Dependency.AMBIGUOUS_NAME -> R.string.rename_ambiguous
+                    null -> when (row.status) {
                     BatchRenameStatus.UNCHANGED -> R.string.rename_unchanged
                     BatchRenameStatus.INVALID_NAME -> R.string.rename_invalid_name
                     BatchRenameStatus.UNSUPPORTED_SOURCE -> R.string.batch_unsupported
@@ -3389,6 +3414,7 @@ class MainActivity : Activity() {
                     BatchRenameStatus.BATCH_CONFLICT -> R.string.batch_selection_conflict
                     BatchRenameStatus.INCOMPLETE -> R.string.batch_incomplete
                     BatchRenameStatus.AVAILABLE_IN_SNAPSHOT -> R.string.batch_available
+                    }
                 }
                 getString(R.string.rename_row,label(row.source.displayName),
                     row.proposed?.let(::label) ?: getString(R.string.rename_no_proposal),getString(description))
@@ -3396,7 +3422,66 @@ class MainActivity : Activity() {
             status.text = getString(R.string.rename_summary,
                 plan.count { it.status == BatchRenameStatus.AVAILABLE_IN_SNAPSHOT },plan.size)
         }
+        recheck.setOnClickListener {
+            val captured = review ?: return@setOnClickListener
+            if (rejectedInput() || selection.selectedVisible(visible,snapshot) != chosen)
+                return@setOnClickListener
+            consumeScopedDialog(dialog,tab,snapshot) { recheckRenameReview(tab,snapshot,captured) }
+        }
         dialog.show()
+    }
+
+    private fun recheckRenameReview(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries,
+                                    review: BatchRenameReview) {
+        if (!allowScopedSnapshot(tab,snapshot) || !review.matches(snapshot)) return
+        val root = tab.root
+        val trailAtStart = tab.trail
+        val session = storageSession.capture()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        scanLoading = true
+        message = null
+        render()
+        try {
+            task = worker.submit {
+                val current = try {
+                    SafRootReader(applicationContext).list(root,cancellation,
+                        trailAtStart.currentId,trailAtStart.parentId)
+                } catch (_: Exception) { DirectoryResult.Failure(ListingFailure.UNAVAILABLE) }
+                val matches = current is DirectoryResult.Entries && review.matches(current)
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab || tree != root ||
+                        trail !== trailAtStart || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    scanLoading = false
+                    if (!storageSession.current(session) ||
+                        current == DirectoryResult.Failure(ListingFailure.DENIED) ||
+                        !listingGrantsPresent(root,trailAtStart) ||
+                        review.rows.any { !previewGrantsPresent(root,trailAtStart.currentId,it.source) }) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (!matches) {
+                        // Do not retain the stale listing or plan after a mismatch.
+                        result = null
+                        selection.end()
+                        exportNotice = R.string.rename_recheck_stale
+                        load()
+                    } else {
+                        exportNotice = R.string.rename_recheck_same
+                        render()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.rename_recheck_stale
+            render()
+        }
     }
 
     private fun copyHint(): ExplorerTab<Uri>? {

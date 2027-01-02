@@ -254,6 +254,12 @@
     <string name="draft_export">Save copy…</string>
     <string name="draft_bad_name">Choose a valid portable name different from the source.</string>
     <string name="draft_restored">Preparation failed. Your draft is restored; nothing was automatically retried.</string>
+    <string name="rename_cycle">Rename cycle; blocked</string>
+    <string name="rename_dependency">Name occupied by another selected object; blocked</string>
+    <string name="rename_ambiguous">Ambiguous existing name; blocked</string>
+    <string name="rename_recheck">Recheck observed plan</string>
+    <string name="rename_recheck_same">Folder metadata still matches the preview. Rename remains disabled; no provider mutation contract.</string>
+    <string name="rename_recheck_stale">Preview is stale or cannot be verified. Refresh and generate a new plan. No files changed.</string>
     <string name="rename_preview">Rename preview</string>
     <string name="rename_preview_notice">Preview only. No file will be renamed; availability is limited to the loaded folder snapshot.</string>
     <string name="rename_find">Find literal text (case-sensitive)</string>
