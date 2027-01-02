@@ -44,6 +44,9 @@ internal class ConnectActivity : Activity() {
     private var active = false
     private var dialog: AlertDialog? = null
     private var notice: Int? = null
+    // Only an exact delivered private-stage receipt can identify a successful
+    // recovery handoff. This is a display hint, never an export authority.
+    private var recoveryId: java.util.UUID? = null
     private var screen = Any()
     private val uiHandler = Handler(Looper.getMainLooper())
     private var progressPoll: Runnable? = null
@@ -54,6 +57,7 @@ internal class ConnectActivity : Activity() {
 
     private fun retireScreen() {
         active = false
+        recoveryId = null
         preparing = false
         stopProgress()
         screen = Any()
@@ -368,12 +372,19 @@ internal class ConnectActivity : Activity() {
 
     private fun request(work: DavSession.Work) {
         val owner = session ?: return
+        recoveryId = null
+        if (notice == R.string.connect_staged) notice = null
         if (!owner.admitted) {
             owner.abandon(work)
             renderSession()
             return
         }
         renderSession()
+        if (!active || session !== owner || !owner.admitted) {
+            owner.abandon(work)
+            if (active && session === owner) renderSession()
+            return
+        }
         if (work.authMode == DavAuthMode.ANONYMOUS) {
             dispatch(owner,work,null,null)
             return
@@ -432,9 +443,13 @@ internal class ConnectActivity : Activity() {
                 runOnUiThread {
                     if (!active || session !== owner) return@runOnUiThread
                     val done = owner.finish(work) ?: return@runOnUiThread
+                    recoveryId = if (done.status == DavSession.Status.STAGED)
+                        done.receipt?.operationId?.takeIf { it == done.operationId }
+                    else null
                     notice = when (done.status) {
                         DavSession.Status.LISTED -> null
-                        DavSession.Status.STAGED -> R.string.connect_staged
+                        DavSession.Status.STAGED -> if (recoveryId != null) R.string.connect_staged
+                            else R.string.connect_failed
                         DavSession.Status.FAILED -> R.string.connect_failed
                         DavSession.Status.CANCELLED -> R.string.connect_cancelled
                     }
@@ -450,6 +465,7 @@ internal class ConnectActivity : Activity() {
         stopProgress()
         val owner = session ?: return
         if (!owner.admitted) {
+            recoveryId = null
             owner.close()
             session = null
             dialog?.dismiss()
@@ -462,7 +478,11 @@ internal class ConnectActivity : Activity() {
         val identity = screen
         val root = column()
         line(root,getString(R.string.connect_title))
-        notice?.let { line(root,getString(it)) }
+        notice?.let {
+            val id = recoveryId
+            line(root,if (it == R.string.connect_staged && id != null)
+                getString(R.string.connect_recovery_id,id.toString()) else getString(it))
+        }
         button(root,R.string.refresh,!owner.busy) { owner.refresh()?.let { request(it) } }
         button(root,R.string.parent_folder,!owner.busy && owner.depth>0) { owner.up()?.let { request(it) } }
         button(root,R.string.cancel_read,owner.busy && !owner.cancelling) {

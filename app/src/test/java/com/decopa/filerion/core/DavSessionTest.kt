@@ -353,4 +353,63 @@ class DavSessionTest {
         assertEquals(1,reads)
     }
 
+    @Test fun deliveredDavReceiptSupportsOnlyFreshVerifiedLocalRecoveryExport() {
+        val root = temp.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        var networkReads = 0
+        val s = session(stager,file=DavFileTransport { req,_ ->
+            networkReads++
+            response(req)
+        })
+        val listing = loaded(s)
+        val work = requireNotNull(s.stage(listing,listing.listing.entries.single()))
+        assertTrue(work.run())
+        val completion = requireNotNull(s.finish(work))
+        assertEquals(DavSession.Status.STAGED,completion.status)
+        val receipt = requireNotNull(completion.receipt)
+        val id = receipt.operationId
+        assertEquals(work.operationId,id)
+        assertNull(s.finish(work))
+        s.close()
+
+        val target = object : NewDocumentTarget {
+            override val fingerprint = "a".repeat(64)
+            val bytes = java.io.ByteArrayOutputStream()
+            var writes = 0
+            override fun checkEmpty() {
+                if (bytes.size() != 0) throw IOException("Target not empty")
+            }
+            override fun openOutput(): java.io.OutputStream {
+                writes++
+                return bytes
+            }
+            override fun openRead(): java.io.InputStream =
+                ByteArrayInputStream(bytes.toByteArray())
+            override fun checkAfter(expectedBytes: Long) {
+                if (bytes.size().toLong() != expectedBytes) throw IOException("Target size mismatch")
+            }
+        }
+        fun reject(action: () -> Unit) {
+            try { action(); fail("Unexpected export") } catch (_: IOException) {}
+        }
+        // Same-size modification after the remote stage cannot authorize output.
+        val stage = root.resolve("$id.stage")
+        java.nio.file.Files.write(stage,"abd".toByteArray())
+        reject { stager.revalidate(id) }
+        reject { stager.exportNewDocument(receipt,target) }
+        assertEquals(0,target.writes)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(id)?.progress?.phase)
+        java.nio.file.Files.write(stage,"abc".toByteArray())
+        val fresh = stager.revalidate(id)
+        assertEquals(receipt,fresh)
+        val exported = stager.exportNewDocument(fresh,target)
+        assertEquals(id,exported.operationId)
+        assertEquals(receipt.evidence,exported.evidence)
+        assertArrayEquals("abc".toByteArray(),target.bytes.toByteArray())
+        assertEquals(CopyPhase.COMMITTED,stager.checkpoint(id)?.progress?.phase)
+        reject { stager.exportNewDocument(fresh,target) }
+        assertEquals(1,target.writes)
+        assertEquals(1,networkReads)
+    }
+
 }

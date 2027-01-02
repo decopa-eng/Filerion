@@ -4378,12 +4378,16 @@
         {
           "base": "103fa48f29ed93d40fd6ad8f5392a62837c4a6bc",
           "scope": "RP-017 exact selected version: request getetag in PROPFIND; parse bounded strong ASCII opaque tags, weak/missing display only, malformed/duplicate reject. Require strong version at UI/navigation and direct importer before transport/journal; conditional GET exact If-Match and matching strong response ETag before body; 412/missing/weak/changed rejected; one-shot selected snapshot consumed on read attempt. Server-asserted identity, not independent remote digest; no writes. Three targeted regressions; 928 expected. Historical unadopted OkHttp probe requires explicit rebaseline to new version contract if revived, no unrelated rerun."
+        },
+        {
+          "base": "36d831d9786c600c61fa43b3844f93c430276003",
+          "scope": "Verified existing MainActivity Recovery export pipeline: exact checkpoint selection, fresh revalidation, explicitly chosen new document, bound identity and readback, no automatic external effect; platform DAV allows only GET/PROPFIND, no remote write path. Correct ambiguous Connect recovery handoff by displaying exact delivered operation UUID only while admitted; clear it at new request/retirement, reject stale credential prompt after synchronous retirement. One end-to-end host regression connects conditional read receipt, same-length local corruption rejection before output, fresh explicit new-document export, readback and replay denial without new network IO. 929 expected; new CI pending."
         }
       ],
       "residual_blockers": [
-        "Exact changed-source 928-test Foundation and Planning pending. Server without strong ETag deliberately display-only; server identity assertions are not independent digest. Actual provider compatibility/runtime, verified fresh external export and conditional-write admission remain."
+        "928-test Foundation 53296376237 still running at review; Planning 53296376292 passed. 929-test changed-source CI required. Actual Android chooser/provider/runtime and server compatibility final; remote mutation deliberately unadmitted, no production network admission."
       ],
-      "next_action": "Review exact 928-test CI; verify fresh private-stage export and conditional-write deny boundary, then record bounded RP-017 disposition. No repeat of unchanged candidate probes."
+      "next_action": "Review exact 929-test CI and bounded RP-017 evidence; if passed advance RP-018. Reuse any completed 928 receipt; no unchanged rerun."
     },
     {
       "id": "RP-018",
