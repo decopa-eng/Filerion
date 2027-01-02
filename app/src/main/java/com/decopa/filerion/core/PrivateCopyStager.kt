@@ -403,11 +403,14 @@ class PrivateCopyStager(private val directory: Path,
             // From here on, failure is uncertain, never an authorization to retry.
             // The deterministic name is already bound by the checkpoint operation ID.
             try {
-                if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                // Journal persistence may take time. Recheck cancellation at
+                // the actual effect boundary, not just before BEGIN_PUBLISH.
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                 val stage = stagePath(id)
                 Files.createLink(target, stage)
                 verifyPath(target, receipt.evidence, cancelled)
                 if (!Files.isSameFile(stage, target)) throw IOException("Publication identity mismatch")
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                 if (checkpoints.advance(id, 3, CopyEvent.CONFIRM) == null) {
                     throw IOException("Publication confirmation rejected")
                 }

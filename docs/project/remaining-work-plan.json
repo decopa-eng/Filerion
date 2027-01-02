@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-003",
-  "next_implementation": "RP-003",
+  "next_implementation": "RP-004",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -994,7 +994,7 @@
       "depends_on": [
         "RP-003"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-087",
         "REQ-088",
@@ -1063,7 +1063,18 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "594fd2164e9ed7ee563aae6389e27fa76d4b9792",
+          "scope": "Independent admitted app-private SafeCore path: after durable BEGIN_PUBLISH recheck cancellation immediately before exclusive link and again after identity check before confirmation; preserve UNRESOLVED and no replay on post-intent cancellation. Existing focused PrivatePublicationTest.cancellationBeforeEffectKeepsVerifiedState expanded to assert zero target effect when cancellation is first visible in PUBLISHING, retained bytes and blocked retry/discard. No provider admission, new permission or general atomic cancellation claim; exact cumulative CI pending."
+        }
+      ],
+      "residual_blockers": [
+        "RP-003 exact cumulative CI and applicable accepted identity/capability evidence required for dependent provider operations; independent dedicated private workspace path only started.",
+        "Cancellation is cooperative; no atomic cancellation/OS filesystem effect guarantee."
+      ],
+      "next_action": "Read exact changed-source Foundation, then audit remaining independently admitted immutable intent/effect boundaries; keep provider operations gated by RP-003 evidence."
     },
     {
       "id": "RP-005",

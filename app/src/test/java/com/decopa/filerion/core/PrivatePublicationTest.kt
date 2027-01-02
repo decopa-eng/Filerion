@@ -73,6 +73,18 @@ class PrivatePublicationTest {
         expectIo { stager.publishPrivate(receipt, cancelled = { true }) }
         assertFalse(Files.exists(root.resolve("$id.published")))
         assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
+
+        // Cancellation becomes visible only after the publication intent
+        // is persisted. No link may be created, even though the journal
+        // conservatively remains protected/uncertain and cannot be replayed.
+        expectIo { stager.publishPrivate(receipt) {
+            stager.checkpoint(id)?.progress?.phase == CopyPhase.PUBLISHING
+        } }
+        assertFalse(Files.exists(root.resolve("$id.published")))
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(id)?.progress?.phase)
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
+        expectIo { stager.publishPrivate(receipt) }
+        expectIo { stager.discardVerified(receipt) }
     }
 
     @Test fun cancellationAfterLinkRecordsUnresolvedAndNeverReplays() {
