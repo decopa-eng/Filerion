@@ -8,6 +8,8 @@ import java.nio.file.LinkOption
 import java.nio.file.Path
 import java.nio.file.StandardCopyOption
 import java.nio.file.StandardOpenOption
+import java.security.MessageDigest
+import java.util.Base64
 import java.util.UUID
 
 data class CopyCheckpoint(val id: UUID, val revision: Long, val progress: CopyProgress,
@@ -52,7 +54,7 @@ class CopyCheckpointStore(private val directory: Path) {
         if (Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) return null
         if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid checkpoint entry")
         val bytes = Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS).use { input ->
-            val buffer = ByteArray(257)
+            val buffer = ByteArray(MAX_RECORD_BYTES + 1)
             var count = 0
             while (count < buffer.size) {
                 val n = input.read(buffer, count, buffer.size - count)
@@ -60,9 +62,15 @@ class CopyCheckpointStore(private val directory: Path) {
                 if (n == 0) throw IOException("Incomplete checkpoint read")
                 count += n
             }
-            if (count > 256) throw IOException("Checkpoint exceeds limit")
+            if (count > MAX_RECORD_BYTES) throw IOException("Checkpoint exceeds limit")
             buffer.copyOf(count)
         }
+        val text = bytes.toString(Charsets.UTF_8)
+        if (text.startsWith("5|")) return decodeChecked(id,bytes,text)
+        return decodeLegacy(id,bytes)
+    }
+
+    private fun decodeLegacy(id: UUID, bytes: ByteArray): CopyCheckpoint {
         val fields = bytes.toString(Charsets.UTF_8).split('|')
         val legacy = fields.size == 4 && fields[0] == "1"
         val withEvidence = fields.size == 6 && fields[0] == "2"
@@ -85,7 +93,7 @@ class CopyCheckpointStore(private val directory: Path) {
         } catch (e: IllegalArgumentException) {
             throw IOException("Invalid checkpoint evidence or revision", e)
         }
-        if (!validRevision(phase, revision) || !encode(value).contentEquals(bytes)) {
+        if (!validRevision(phase, revision) || !encodeLegacy(value).contentEquals(bytes)) {
             throw IOException("Noncanonical or inconsistent checkpoint")
         }
         return value
@@ -137,7 +145,7 @@ class CopyCheckpointStore(private val directory: Path) {
         CopyPhase.CANCELLED, CopyPhase.FAILED -> revision in 1L..3L
     }
 
-    private fun encode(value: CopyCheckpoint): ByteArray {
+    private fun encodeLegacy(value: CopyCheckpoint): ByteArray {
         val common = "${value.id}|${value.revision}|${value.progress.phase.name}"
         val evidence = value.evidence
         val record = when {
@@ -149,12 +157,63 @@ class CopyCheckpointStore(private val directory: Path) {
         return record.toByteArray(Charsets.UTF_8)
     }
 
+    // V5 uses compact canonical base64url for all 32-byte hashes. Even the
+    // largest valid source-set record plus its checksum fits the existing
+    // 256-byte limit and two-record 512-byte peak quota. Unkeyed integrity
+    // detects accidental damage, not malicious rewrites or rollback.
+    private fun compact(hex: String?): String =
+        if (hex == null) "-" else Base64.getUrlEncoder().withoutPadding().encodeToString(
+            ByteArray(32) { i -> hex.substring(i*2,i*2+2).toInt(16).toByte() })
+
+    private fun expand(value: String): String? {
+        if (value == "-") return null
+        if (value.length != 43) throw IOException("Invalid checkpoint hash encoding")
+        val decoded = try { Base64.getUrlDecoder().decode(value) }
+            catch (e: IllegalArgumentException) { throw IOException("Invalid checkpoint hash encoding",e) }
+        if (decoded.size != 32 || Base64.getUrlEncoder().withoutPadding().encodeToString(decoded) != value)
+            throw IOException("Noncanonical checkpoint hash encoding")
+        return decoded.joinToString("") { (it.toInt() and 255).toString(16).padStart(2,'0') }
+    }
+
+    private fun checksum(body: String): String = Base64.getUrlEncoder().withoutPadding()
+        .encodeToString(MessageDigest.getInstance("SHA-256").digest(body.toByteArray(Charsets.UTF_8)))
+
+    private fun encode(value: CopyCheckpoint): ByteArray {
+        val body = listOf("5",value.id.toString(),value.revision.toString(),value.progress.phase.name,
+            value.evidence?.bytes?.toString() ?: "-",compact(value.evidence?.sha256),
+            compact(value.externalTargetSha256),compact(value.mergeSourcesSha256)).joinToString("|")
+        val bytes = (body+"|"+checksum(body)).toByteArray(Charsets.UTF_8)
+        if (bytes.size > MAX_RECORD_BYTES) throw IOException("Checkpoint exceeds limit")
+        return bytes
+    }
+
+    private fun decodeChecked(id: UUID, bytes: ByteArray, text: String): CopyCheckpoint {
+        val f = text.split('|')
+        if (f.size != 9 || f[1] != id.toString() ||
+            f[8] != checksum(f.take(8).joinToString("|")))
+            throw IOException("Checkpoint integrity mismatch")
+        val rev = f[2].toLongOrNull() ?: throw IOException("Invalid revision")
+        val phase = CopyPhase.entries.firstOrNull { it.name == f[3] }
+            ?: throw IOException("Unknown checkpoint phase")
+        val digest = expand(f[5])
+        val value = try {
+            val evidence = if (digest == null && f[4] == "-") null
+                else StagedCopyEvidence(f[4].toLongOrNull() ?: throw IOException("Invalid evidence size"),
+                    digest ?: throw IOException("Missing evidence digest"))
+            CopyCheckpoint(id,rev,CopyProgress(phase),evidence,expand(f[6]),expand(f[7]))
+        } catch (e: IllegalArgumentException) { throw IOException("Invalid checkpoint evidence or revision",e) }
+        if (!validRevision(phase,rev) || !encode(value).contentEquals(bytes))
+            throw IOException("Noncanonical or inconsistent checkpoint")
+        return value
+    }
+
     private fun persist(value: CopyCheckpoint): CopyCheckpoint {
         val path = target(value.id)
+        val encoded = encode(value)
         val temp = Files.createTempFile(directory, ".checkpoint-", ".tmp")
         try {
             FileChannel.open(temp, StandardOpenOption.WRITE).use { channel ->
-                val buffer = ByteBuffer.wrap(encode(value))
+                val buffer = ByteBuffer.wrap(encoded)
                 while (buffer.hasRemaining()) {
                     if (channel.write(buffer) <= 0) throw IOException("Incomplete checkpoint write")
                 }
@@ -166,5 +225,9 @@ class CopyCheckpointStore(private val directory: Path) {
         } finally {
             Files.deleteIfExists(temp)
         }
+    }
+
+    companion object {
+        internal const val MAX_RECORD_BYTES = 256
     }
 }

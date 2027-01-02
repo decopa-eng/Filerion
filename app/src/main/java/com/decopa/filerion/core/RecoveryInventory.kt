@@ -8,7 +8,10 @@ data class RecoveryInventory(val regularBytes: Long, val regularEntries: Int,
                              val protectedEntries: Int, val candidates: List<RecoveryCandidate>,
                              val externalReviews: List<RecoveryCandidate> = emptyList(),
                              val protectedJournals: List<ProtectedRecoveryJournal> = emptyList(),
-                             val protectedJournalCount: Int = 0)
+                             val protectedJournalCount: Int = 0,
+                             internal val protectedJournalIds: List<java.util.UUID> = emptyList())
+
+internal const val PROTECTED_JOURNAL_PAGE_SIZE = 64
 
 /** Read-only observation, never a recovery candidate or an effect receipt.
  * No path, provider ID, fingerprint or content digest is exposed. */

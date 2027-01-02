@@ -126,7 +126,9 @@
     <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
     <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
     <string name="recovery_protected_journals">Korunan kayıtlar (%1$d)</string>
-    <string name="recovery_protected_summary">Salt okunur korunan kayıtlar · %1$d / %2$d</string>
+    <string name="recovery_protected_range">Salt okunur kayıtlar · %1$d–%2$d / %3$d</string>
+    <string name="recovery_protected_previous">Önceki</string>
+    <string name="recovery_protected_next">Sonraki</string>
     <string name="recovery_phase_planned">Planlandı</string>
     <string name="recovery_phase_staging">Kesintili veya eksik hazırlama</string>
     <string name="recovery_phase_verified">Geçmiş doğrulama</string>

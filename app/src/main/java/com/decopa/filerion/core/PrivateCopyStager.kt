@@ -653,28 +653,53 @@ class PrivateCopyStager(private val directory: Path,
             val protected = journalIds.filter { it !in actionable }.sortedBy { it.toString() }
             // Bound detail reads and UI rows independently of the inventory cap.
             // Unknown/corrupt records and absent payloads are inspection-only.
-            val journalRows = protected.take(64).map { id ->
-                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-                val checkpoint = try { checkpoints.read(id) } catch (_: IOException) { null }
-                val path = stagePath(id)
-                val payload = try {
-                    if (Files.notExists(path,LinkOption.NOFOLLOW_LINKS)) RecoveryPayloadObservation.ABSENT
-                    else {
-                        val attrs = Files.readAttributes(path,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
-                        if (attrs.isRegularFile && checkpoint?.evidence?.bytes == attrs.size())
-                            RecoveryPayloadObservation.PRESENT_UNVERIFIED
-                        else RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT
-                    }
-                } catch (_: IOException) { RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT }
-                ProtectedRecoveryJournal(id,checkpoint?.progress?.phase,payload)
-            }
+            val journalRows = observeProtectedJournals(protected,0,cancelled)
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             return RecoveryInventory(bytes, regular, count - candidates.size,
                 candidates.sortedBy { it.checkpoint.id.toString() },
-                externalReviews.sortedBy { it.checkpoint.id.toString() },journalRows,protected.size)
+                externalReviews.sortedBy { it.checkpoint.id.toString() },journalRows,protected.size,
+                java.util.Collections.unmodifiableList(ArrayList(protected)))
         } finally {
             staging = false
         }
+    }
+
+    /** Continue an exact bounded inventory's inspection only. Read current
+     * journal/stage observations for these IDs, never grant a mutation or
+     * reclassify them into actionable candidates. Refresh for new membership. */
+    @Synchronized
+    internal fun protectedJournalPage(inventory: RecoveryInventory, offset: Int,
+                                      cancelled: () -> Boolean = { false }): List<ProtectedRecoveryJournal> {
+        if (staging) throw IOException("A staging operation is active")
+        val ids = inventory.protectedJournalIds
+        if (ids.size != inventory.protectedJournalCount || ids.size > 4096 ||
+            offset < 0 || offset >= ids.size || offset % PROTECTED_JOURNAL_PAGE_SIZE != 0)
+            throw IOException("Invalid protected journal page")
+        staging = true
+        try {
+            return observeProtectedJournals(ids,offset,cancelled)
+        } finally { staging = false }
+    }
+
+    private fun observeProtectedJournals(ids: List<UUID>, offset: Int,
+                                         cancelled: () -> Boolean): List<ProtectedRecoveryJournal> {
+        val rows = ids.drop(offset).take(PROTECTED_JOURNAL_PAGE_SIZE).map { id ->
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            val checkpoint = try { checkpoints.read(id) } catch (_: IOException) { null }
+            val path = stagePath(id)
+            val payload = try {
+                if (Files.notExists(path,LinkOption.NOFOLLOW_LINKS)) RecoveryPayloadObservation.ABSENT
+                else {
+                    val attrs = Files.readAttributes(path,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
+                    if (attrs.isRegularFile && checkpoint?.evidence?.bytes == attrs.size())
+                        RecoveryPayloadObservation.PRESENT_UNVERIFIED
+                    else RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT
+                }
+            } catch (_: IOException) { RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT }
+            ProtectedRecoveryJournal(id,checkpoint?.progress?.phase,payload)
+        }
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        return java.util.Collections.unmodifiableList(rows)
     }
 
     private fun eligibleExternalReview(value: CopyCheckpoint): Boolean =

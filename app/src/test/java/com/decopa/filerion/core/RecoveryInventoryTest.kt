@@ -287,6 +287,21 @@ class RecoveryInventoryTest {
         assertTrue(ProtectedRecoveryJournal(missing,CopyPhase.STAGING,RecoveryPayloadObservation.ABSENT)
             in observed.protectedJournals)
         assertEquals(before,store.read(missing))
+
+        // More than one page of retained records: exact stable membership,
+        // no overlap, no mutation, no payload reads or effect admission.
+        repeat(65) { n -> store.begin(UUID(0,n.toLong())) }
+        val snapshot = stager.recoveryInventory()
+        assertEquals(67,snapshot.protectedJournalCount)
+        assertEquals(64,snapshot.protectedJournals.size)
+        val tail = stager.protectedJournalPage(snapshot,64)
+        assertEquals(3,tail.size)
+        assertEquals(67,(snapshot.protectedJournals+tail).map { it.operationId }.toSet().size)
+        assertEquals(snapshot.protectedJournals,stager.protectedJournalPage(snapshot,0))
+        expectIo { stager.protectedJournalPage(snapshot,64) { true } }
+        expectIo { stager.protectedJournalPage(snapshot,128) }
+        assertEquals(before,store.read(missing))
+        assertEquals(67,stager.recoveryInventory().protectedJournalCount)
     }
     @Test fun canRecoverQuotaAfterLoweringLimit() {
         val root = temporary.newFolder().toPath()

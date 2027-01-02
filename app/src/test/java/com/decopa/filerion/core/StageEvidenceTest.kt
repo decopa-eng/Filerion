@@ -29,17 +29,48 @@ class StageEvidenceTest {
         assertEquals(evidence, saved?.evidence)
         assertEquals(saved, CopyCheckpointStore(root).read(id))
         assertNull(store.recordVerified(id, 2, evidence))
+        val path = root.resolve("$id.checkpoint")
+        val encoded = Files.readAllBytes(path)
+        assertTrue(encoded.toString(Charsets.UTF_8).startsWith("5|"))
+        val changed = encoded.toString(Charsets.UTF_8).replace("|VERIFIED|3|","|VERIFIED|4|")
+        assertNotEquals(encoded.toString(Charsets.UTF_8),changed)
+        Files.write(path,changed.toByteArray())
+        expectIo { store.read(id) }
+        expectIo { store.begin(id) }
+        expectIo { store.advance(id,2,CopyEvent.CANCEL) }
+        assertArrayEquals(changed.toByteArray(),Files.readAllBytes(path))
+        Files.write(path,encoded)
+        assertEquals(saved,store.read(id))
     }
 
     @Test fun legacyCheckpointReadableButNotFreshEvidence() {
         val root = temporary.newFolder().toPath()
         val store = CopyCheckpointStore(root)
-        store.begin(id)
-        store.advance(id, 0, CopyEvent.START)
-        store.advance(id, 1, CopyEvent.VERIFY)
+        val path = root.resolve("$id.checkpoint")
+        val legacy = "1|$id|2|VERIFIED".toByteArray()
+        Files.write(path,legacy)
         Files.write(root.resolve("$id.stage"), "abc".toByteArray())
         assertNull(store.read(id)?.evidence)
+        assertArrayEquals(legacy,Files.readAllBytes(path))
         expectIo { PrivateCopyStager(root).revalidate(id) }
+        // Valid legacy v2–v4 records remain readable. Only a legal
+        // transition writes v5, preserving exact existing bindings.
+        val target = "a".repeat(64)
+        val merge = "b".repeat(64)
+        for (record in listOf("2|$id|2|VERIFIED|3|${evidence.sha256}",
+            "3|$id|3|PUBLISHING|3|${evidence.sha256}|$target",
+            "4|$id|3|PUBLISHING|33554432|${evidence.sha256}|$target|$merge")) {
+            Files.write(path,record.toByteArray())
+            val old = requireNotNull(store.read(id))
+            assertEquals(record,Files.readAllBytes(path).toString(Charsets.UTF_8))
+            val next = requireNotNull(store.advance(id,old.revision,CopyEvent.INTERRUPTED))
+            assertEquals(old.evidence,next.evidence)
+            assertEquals(old.externalTargetSha256,next.externalTargetSha256)
+            assertEquals(old.mergeSourcesSha256,next.mergeSourcesSha256)
+            assertTrue(Files.size(path) <= CopyCheckpointStore.MAX_RECORD_BYTES.toLong())
+            assertTrue(Files.readAllBytes(path).toString(Charsets.UTF_8).startsWith("5|"))
+            assertEquals(next,CopyCheckpointStore(root).read(id))
+        }
     }
 
     @Test fun rejectsMalformedOrInconsistentEvidenceRecords() {

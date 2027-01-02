@@ -126,7 +126,9 @@
     <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
     <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
     <string name="recovery_protected_journals">Protected records (%1$d)</string>
-    <string name="recovery_protected_summary">Read-only protected records · %1$d of %2$d</string>
+    <string name="recovery_protected_range">Read-only records · %1$d–%2$d of %3$d</string>
+    <string name="recovery_protected_previous">Previous</string>
+    <string name="recovery_protected_next">Next</string>
     <string name="recovery_phase_planned">Planned</string>
     <string name="recovery_phase_staging">Interrupted or incomplete staging</string>
     <string name="recovery_phase_verified">Historical verification</string>

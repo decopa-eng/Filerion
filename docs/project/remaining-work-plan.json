@@ -1594,15 +1594,18 @@
             }
           ],
           "qualification": "Prior method names observed passed on 6d719bb1; protected inventory added later, requires exact cumulative CI. No full acceptance."
+        },
+        {
+          "base": "829a3b580fa438eb930e23dd2f29a1e3f43fee31",
+          "scope": "V5 compact canonical base64url encoding and independent SHA-256 checksum for new CopyCheckpointStore writes. Preserve v1–4 read compatibility and exact legal transitions; strict decode and canonical re-encode, no auto reset/bulk migration. All v5 fields plus checksum fit existing 256-byte cap, peak reserve remains 512 bytes; shared quota constant. Existing evidence tests now inject valid-looking field corruption, reject read/begin/advance without erasure, restore original, and exercise actual v1–4 reads and legal transitions including maximum merged size. Protected journal continuation over immutable bounded ID membership, 64 metadata rows/page, worker-driven previous/next, current observations only, no mutation, no repeated full inventory scan or payload reads. EN/TR; existing recovery test expands 67 records, distinct pages, cancellation and bounds. Unkeyed checksum not authentication, anti-rollback, or physical durability; device not_run; exact Android CI pending."
         }
       ],
       "residual_blockers": [
-        "RP-004 exact cumulative verification needed for dependent mutation paths; independent read-only inspection only admitted.",
-        "CopyCheckpointStore v1–4 canonical syntax cannot detect all syntactically valid accidental field corruption; new integrity envelope and bounded legacy transition rules require implementation/verification.",
-        "Protected record details currently capped at 64 with no continuation; read-only bounded paging needed for larger inventories.",
-        "Device reboot, storage errors and power-loss durability/migration qualification remain open. No automatic removal of tombstones or unresolved records."
+        "RP-004 exact cumulative verification needed for dependent mutation paths.",
+        "V5 integrity and bounded page implementation prepared; exact build/lint/regression evidence required.",
+        "Device reboot, storage errors and power-loss durability/migration qualification remain open. Legacy v1–4 lack checksums; v5 is not authentication or anti-rollback. No automatic removal of tombstones or unresolved records."
       ],
-      "next_action": "After existing cumulative Foundation concludes, implement one bounded RP-005 package: checksummed new checkpoint format with strict legacy read/transition compatibility, update all record-size/peak-quota budgets together and test valid-looking corruption without auto-reset or replay; add bounded read-only protected-record continuation without new effects. Do not claim authenticated or rollback-proof state from unkeyed checksum. Keep legacy records readable, no bulk migration or automatic deletion; test old-format transitions, max record, quota and cancellation."
+      "next_action": "Review exact cumulative 20a86d10 Foundation; merge prepared v5 journal/inspection candidate on unchanged main, then verify one exact cumulative Android build (875 expected). If prior CI fails, correct actual defect in candidate before promotion. No blind replay, bulk migration or auto-removal."
     },
     {
       "id": "RP-006",

@@ -1469,9 +1469,10 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun showProtectedRecoveryJournals(inventory: RecoveryInventory) {
+    private fun showProtectedRecoveryJournals(inventory: RecoveryInventory, offset: Int = 0,
+        rows: List<com.decopa.filerion.core.ProtectedRecoveryJournal> = inventory.protectedJournals) {
         if (!active || loading || pickerOpen || exportSession.busy) return
-        val labels = inventory.protectedJournals.map { row ->
+        val labels = rows.map { row ->
             val phase = when (row.phase) {
                 CopyPhase.PLANNED -> R.string.recovery_phase_planned
                 CopyPhase.STAGING -> R.string.recovery_phase_staging
@@ -1490,12 +1491,60 @@ class MainActivity : Activity() {
             getString(R.string.recovery_row,row.operationId.toString(),getString(phase),getString(payload))
         }.toTypedArray()
         val dialog = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.recovery_protected_summary,labels.size,inventory.protectedJournalCount))
+            .setTitle(getString(R.string.recovery_protected_range,offset+1,offset+labels.size,
+                inventory.protectedJournalCount))
             .setItems(labels,null)
-            .setPositiveButton(android.R.string.ok,null).create()
+            .setPositiveButton(android.R.string.ok,null)
+            .apply {
+                if (offset > 0) setNegativeButton(R.string.recovery_protected_previous,null)
+                if (offset+labels.size < inventory.protectedJournalCount)
+                    setNeutralButton(R.string.recovery_protected_next,null)
+            }.create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { loadProtectedRecoveryPage(inventory,
+                offset-com.decopa.filerion.core.PROTECTED_JOURNAL_PAGE_SIZE) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { loadProtectedRecoveryPage(inventory,
+                offset+com.decopa.filerion.core.PROTECTED_JOURNAL_PAGE_SIZE) }
+        }
+    }
+
+    private fun loadProtectedRecoveryPage(inventory: RecoveryInventory, offset: Int) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val rows = try {
+                    AppCopyWorkspace.get(applicationContext).protectedJournalPage(inventory,offset) {
+                        cancellation.isCanceled
+                    }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = if (rows == null) R.string.recovery_failed else null
+                    render()
+                    if (rows != null) showProtectedRecoveryJournals(inventory,offset,rows)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.recovery_failed
+            render()
+        }
     }
 
     private fun confirmRecoveryReview(candidate: RecoveryCandidate) {

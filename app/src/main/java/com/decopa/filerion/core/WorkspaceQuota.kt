@@ -17,16 +17,16 @@ internal class WorkspaceQuota(private val maxBytes: Long, private val maxEntries
     init { require(maxBytes >= 0 && maxEntries in 3..4096) }
 
     fun admit(directory: Path, payloadBytes: Long) =
-        admitPeak(directory, payloadBytes, extraEntries = 3, journalBytes = 512)
+        admitPeak(directory, payloadBytes, extraEntries = 3, journalBytes = 2L * CopyCheckpointStore.MAX_RECORD_BYTES)
 
     /** No new payload. Reserve one temp entry and up to 512 bytes total for
-     * the growing v3 checkpoint plus its atomic replacement, without double
+     * the growing versioned checkpoint plus its atomic replacement, without double
      * charging the existing canonical checkpoint. */
     fun admitExternalPublication(directory: Path, checkpoint: Path) {
         require(checkpoint.parent == directory)
         val attrs = Files.readAttributes(checkpoint, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
-        if (!attrs.isRegularFile || attrs.size() !in 1L..256L) throw IOException("Invalid existing checkpoint")
-        admitPeak(directory, 0, extraEntries = 1, journalBytes = 512 - attrs.size())
+        if (!attrs.isRegularFile || attrs.size() !in 1L..CopyCheckpointStore.MAX_RECORD_BYTES.toLong()) throw IOException("Invalid existing checkpoint")
+        admitPeak(directory, 0, extraEntries = 1, journalBytes = 2L * CopyCheckpointStore.MAX_RECORD_BYTES - attrs.size())
     }
 
     private fun admitPeak(directory: Path, payloadBytes: Long, extraEntries: Int, journalBytes: Long) {
