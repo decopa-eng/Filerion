@@ -362,7 +362,7 @@ class MainActivity : Activity() {
         volumeGeneration = Any()
         // Keep observing through our own picker/background transitions.
         // No background polling or worker is created. On destruction the
-        // listener is removed; API29 has no equivalent volume callback.
+        // listener is removed; API29 uses system media lifecycle broadcasts.
         if (volumeWatchSession == null) {
             val watchSession = Any()
             volumeWatchSession = watchSession

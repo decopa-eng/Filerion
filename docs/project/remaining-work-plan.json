@@ -697,9 +697,19 @@
         {
           "base": "80b9b9817993aeee4bea4e4d88d02930ab94c901",
           "scope": "Correct observed capability expiry: once grant loss or different listing is observed, latch invalidation for the lifetime of that Observation, including provider advertisement evidence; new admission required. Existing focused regression expanded; exact changed-source CI pending."
+        },
+        {
+          "source": "2d9f7804649fa41d49c5cbc3735c11633c08f7da",
+          "planning_run": 53239179804,
+          "foundation_run": 53239179873,
+          "scope": "Capability expiry Planning passed; exact Foundation running at observation"
+        },
+        {
+          "base": "2d9f7804649fa41d49c5cbc3735c11633c08f7da",
+          "scope": "Android 10 minSdk 29 storage lifecycle notification coverage: dynamic receiver for documented media lifecycle events, existing generation/session invalidation, no path authority, no permissions, existing API30+ callback unchanged; exact build/lint pending, physical device not_run."
         }
       ],
-      "next_action": "Verify exact changed-source Foundation (875 expected) and Planning; then review remaining direct shared-storage, provider conformance/version/alias and device gaps against bounded software acceptance and move independent admitted SafeCore implementation forward without declaring product PASS."
+      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning; disposition remaining direct shared-storage authorization, provider conformance/version/alias and device gaps against bounded software acceptance before dependent work; advance only independent admitted SafeCore work, no product PASS."
     },
     {
       "id": "RP-004",

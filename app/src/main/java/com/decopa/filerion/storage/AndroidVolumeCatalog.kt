@@ -1,7 +1,10 @@
 package com.decopa.filerion.storage
 
+import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.net.Uri
 import android.os.Environment
 import android.os.storage.StorageManager
@@ -37,14 +40,43 @@ internal class AndroidVolumeCatalog(private val context: Context) {
         return VolumeCatalog.Snapshot(generation,rows,volumes.size <= VolumeCatalog.MAX_ROWS)
     }
 
-    /** Notifications invalidate only advisory selection, not provider identity. */
+    /** Observed changes invalidate live sessions, never identify the backing
+     * provider or grant access. Keep the listener scoped to its Activity owner. */
     fun watch(onChange: () -> Unit): (() -> Unit)? {
-        if (android.os.Build.VERSION.SDK_INT < 30) return null
+        if (android.os.Build.VERSION.SDK_INT < 30) return watchLegacyMedia(onChange)
         val manager = context.getSystemService(StorageManager::class.java) ?: return null
         val callback = object : StorageManager.StorageVolumeCallback() {
             override fun onStateChanged(volume: android.os.storage.StorageVolume) { onChange() }
         }
         manager.registerStorageVolumeCallback(context.mainExecutor,callback)
         return { manager.unregisterStorageVolumeCallback(callback) }
+    }
+
+    /** API 29 predates StorageVolumeCallback. Register only documented
+     * system media lifecycle broadcasts, never interpret their paths as
+     * identities, and never register a manifest receiver or background worker.
+     * Initial sticky delivery is a snapshot, not a new detach/mount event.
+     * Receiver export flags were introduced in API 33; this branch is API 29. */
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
+    private fun watchLegacyMedia(onChange: () -> Unit): () -> Unit {
+        val actions = setOf(
+            Intent.ACTION_MEDIA_MOUNTED, Intent.ACTION_MEDIA_CHECKING,
+            Intent.ACTION_MEDIA_UNMOUNTED, Intent.ACTION_MEDIA_EJECT,
+            Intent.ACTION_MEDIA_UNMOUNTABLE, Intent.ACTION_MEDIA_REMOVED,
+            Intent.ACTION_MEDIA_BAD_REMOVAL
+        )
+        val filter = IntentFilter().apply {
+            actions.forEach { addAction(it) }
+            addDataScheme("file")
+        }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                val event = intent ?: return
+                if (!isInitialStickyBroadcast && event.action in actions &&
+                    event.data?.scheme == "file") onChange()
+            }
+        }
+        context.registerReceiver(receiver,filter)
+        return { context.unregisterReceiver(receiver) }
     }
 }
