@@ -12,3 +12,18 @@ internal class SensitiveSessionEpoch {
     fun block() { epoch.set(null) }
     fun unblock() { epoch.compareAndSet(null,Token()) }
 }
+
+/** Sticky live authority for an individual remote candidate session. The
+ * supplied observation must be fast, thread-safe and tied to the exact
+ * approved account/profile, endpoint and permission generation. No network
+ * call is made here. Once denied, only a newly authorized session can proceed.
+ * Cooperative checks do not retract an already completed remote read. */
+internal class RemoteSessionAdmission(private val live: () -> Boolean) {
+    private var retired = false
+    @Synchronized fun permitted(): Boolean {
+        if (retired) return false
+        if (!try { live() } catch (_: Exception) { false }) retired = true
+        return !retired
+    }
+    @Synchronized fun retire() { retired = true }
+}

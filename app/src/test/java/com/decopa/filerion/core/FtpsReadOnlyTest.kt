@@ -149,4 +149,41 @@ class FtpsReadOnlyTest {
         assertEquals(3,fixture.completed)
         assertEquals(fixture.opened,fixture.closed)
     }
+    @Test fun revokedAuthorityIsStickyAndSuppressesLateVerifiedReceipt() {
+        val fixture = Fixture()
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val client = FtpsReadOnly(spec,fixture,stager)
+        var granted = true
+        val queued = FtpsBrowserSession(client) { granted }
+        val waiting = requireNotNull(queued.refresh())
+        granted = false
+        assertTrue(waiting.run())
+        granted = true
+        assertEquals(FtpsBrowserSession.Status.CANCELLED,queued.finish(waiting)?.status)
+        assertEquals(0,fixture.opened)
+        assertNull(queued.refresh())
+        val browser = FtpsBrowserSession(client) { granted }
+        val first = requireNotNull(browser.refresh())
+        assertTrue(first.run())
+        assertEquals(FtpsBrowserSession.Status.LISTED,browser.finish(first)?.status)
+        val listing = requireNotNull(browser.current)
+        val entry = listing.entries.single()
+        val stage = requireNotNull(browser.stage(listing,entry))
+        assertTrue(stage.run())
+        granted = false
+        val completion = requireNotNull(browser.finish(stage))
+        assertEquals(FtpsBrowserSession.Status.CANCELLED,completion.status)
+        assertNull(completion.receipt)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(requireNotNull(stage.operationId))?.progress?.phase)
+        granted = true
+        assertNull(browser.current)
+        assertNull(browser.refresh())
+        assertFalse(browser.canStage(listing,entry))
+        val denied = FtpsBrowserSession(client) { throw SecurityException("Fixture authority unavailable") }
+        assertNull(denied.refresh())
+        assertNull(denied.current)
+        val fresh = FtpsBrowserSession(client) { granted }
+        assertNotNull(fresh.refresh())
+    }
+
 }

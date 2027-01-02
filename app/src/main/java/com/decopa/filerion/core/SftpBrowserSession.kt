@@ -11,7 +11,11 @@ import java.util.concurrent.atomic.AtomicReference
  * Transport authentication is injected and must be freshly scoped per open.
  * No default connection, credential persistence or external publication.
  */
-internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoCloseable {
+internal class SftpBrowserSession(private val client: SftpReadOnly,
+                                 live: () -> Boolean = { true }) : AutoCloseable {
+    // Default is for controlled host fixtures; real adapters must supply
+    // the exact live authority before admitting a production session.
+    private val admission = RemoteSessionAdmission(live)
     internal enum class Status { LISTED, STAGED, FAILED, CANCELLED }
     internal data class Completion(val status: Status, val operationId: UUID? = null,
                                    val receipt: PrivateStageReceipt? = null)
@@ -25,6 +29,7 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
 
     internal class Work internal constructor(
         val operationId: UUID?,
+        private val admission: RemoteSessionAdmission,
         private val execute: (() -> Boolean, (TransferProgress) -> Unit) -> Outcome
     ) {
         private val started = AtomicBoolean(false)
@@ -32,7 +37,7 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
         private val result = AtomicReference<Outcome?>(null)
         private val sample = AtomicReference<TransferProgress?>(null)
         val progress: TransferProgress? get() = sample.get()
-        val cancelled: Boolean get() = cancellation.get()
+        val cancelled: Boolean get() = cancellation.get() || !admission.permitted()
         internal fun cancel() { cancellation.set(true) }
         internal fun outcome(): Outcome? = result.get()
 
@@ -61,16 +66,17 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
     private var visible: SftpReadOnly.Listing? = null
     private var active: Work? = null
     private var closed = false
-    val current: SftpReadOnly.Listing? get() = visible
+    val admitted: Boolean get() = !closed && admission.permitted()
+    val current: SftpReadOnly.Listing? get() = if (admitted) visible else null
     val depth: Int get() = path.size
     val busy: Boolean get() = active != null
     val progress: TransferProgress? get() = active?.progress
     val cancelling: Boolean get() = active?.cancelled == true
 
     private fun load(target: List<String>): Work? {
-        if (closed || busy) return null
+        if (!admitted || busy) return null
         visible = null
-        return Work(null) { cancelled, _ ->
+        return Work(null,admission) { cancelled, _ ->
             Outcome.Listed(client.list(target,cancelled))
         }.also { active = it }
     }
@@ -78,7 +84,7 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
     fun refresh(): Work? = load(path)
 
     private fun selected(listing: SftpReadOnly.Listing, entry: SftpReadOnly.Entry): Boolean =
-        !closed && !busy && visible === listing && listing.entries.any { it === entry }
+        admitted && !busy && visible === listing && listing.entries.any { it === entry }
 
     fun enter(listing: SftpReadOnly.Listing, entry: SftpReadOnly.Entry): Work? =
         if (selected(listing,entry) && entry.attributes.kind == SftpNodeKind.DIRECTORY)
@@ -99,7 +105,7 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
         val id = UUID.randomUUID()
         // Consume the visible snapshot. A retry requires an explicit refresh.
         visible = null
-        return Work(id) { cancelled, progress ->
+        return Work(id,admission) { cancelled, progress ->
             Outcome.Staged(client.stage(listing,entry,id,cancelled,progress))
         }.also { active = it }
     }
@@ -119,8 +125,13 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
         if (closed || active !== work) return null
         val result = work.outcome() ?: return null
         active = null
-        if (work.cancelled || result === Outcome.Cancelled)
+        if (work.cancelled || result === Outcome.Cancelled) {
+            if (!admitted) {
+                visible = null
+                path = emptyList()
+            }
             return Completion(Status.CANCELLED,work.operationId)
+        }
         return when (result) {
             is Outcome.Listed -> {
                 if (work.operationId != null) Completion(Status.FAILED,work.operationId)
@@ -139,6 +150,7 @@ internal class SftpBrowserSession(private val client: SftpReadOnly) : AutoClosea
 
     override fun close() {
         closed = true
+        admission.retire()
         active?.cancel()
         active = null
         visible = null

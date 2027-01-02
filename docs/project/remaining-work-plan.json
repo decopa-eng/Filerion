@@ -4294,13 +4294,17 @@
         {
           "base": "a5ecefbdcf9f58e0914891995b862b87db2d022b",
           "scope": "Strict versioned WebDAV profile form portability: exact canonical origin/root/auth fields only, unknown/duplicate fields, embedded credentials/query/fragment/trust references, traversal and oversized or ambiguous encoding rejected atomically. Explicit UI paste imports only editable form, no session/network/trust/permission; explicit reviewed text-only sharing discloses potentially private host/path and recipient retention. No saved secrets, auto-connect, automatic clipboard read or new permissions. Two focused codec regressions; 921 cumulative expected, exact CI pending. Other protocols and actual chooser/device behavior remain open."
+        },
+        {
+          "base": "02387d20245b2eab02647ffa27b67b79c88f6797",
+          "scope": "Common remote candidate admission: SFTP/SMB/FTPS browser coordinators lacked sticky external authority checks. Add shared per-session fail-closed live observation, reject new work or stale selection after denial, check queued work before transport and during cooperative reads, suppress late completion and retain verified private recovery evidence, prevent restored permission from reviving retired sessions. Existing default controlled fixture usage preserved; actual adapters must inject exact profile/account/endpoint/permission-generation authority. Three focused regressions, 924 cumulative expected. No protocol dependency or production activation."
         }
       ],
       "residual_blockers": [
-        "Exact 919-test account/live admission software evidence retained. New 921-test profile portability Foundation/Planning pending. Historical unadopted OkHttp experiment remains failed under obsolete fixture; no relevance to platform transport acceptance.",
-        "Other protocol-specific admission, full profile-scoped credential persistence if admitted, network identity and actual Android runtime remain open; profile export cannot infer secrets embedded in a user-selected ordinary path, explicit review required."
+        "921-test portability Foundation 53292250182 still pending at review; Planning 53292250165 passed. New 924-test Foundation/Planning required for changed source.",
+        "Candidate SFTP/SMB/FTPS authority contract implemented but actual adapter injection, production admission and physical provider/runtime remain open. Full credential persistence and network identity depend on affected provider/profile gates. No imported trust or automatic connection."
       ],
-      "next_action": "Review exact 921-test Foundation and Planning; reconcile RP-016 bounded criteria, continue actual remaining common transport and protocol scopes. No unchanged historical experiment rerun."
+      "next_action": "Verify exact 924-test Foundation and Planning, reconcile all 17 RP-016 criteria against existing and new evidence, then move to ready RP-017 bounded integration without claiming production acceptance."
     },
     {
       "id": "RP-017",

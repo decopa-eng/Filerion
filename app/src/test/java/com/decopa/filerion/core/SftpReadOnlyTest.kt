@@ -154,4 +154,41 @@ class SftpReadOnlyTest {
         assertEquals(2,fixture.reads)
         assertEquals(fixture.opens,fixture.closes)
     }
+    @Test fun revokedAuthorityIsStickyAndSuppressesLateVerifiedReceipt() {
+        val fixture = Fixture()
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val client = SftpReadOnly(spec,fixture,stager)
+        var granted = true
+        val queued = SftpBrowserSession(client) { granted }
+        val waiting = requireNotNull(queued.refresh())
+        granted = false
+        assertTrue(waiting.run())
+        granted = true
+        assertEquals(SftpBrowserSession.Status.CANCELLED,queued.finish(waiting)?.status)
+        assertEquals(0,fixture.opens)
+        assertNull(queued.refresh())
+        val browser = SftpBrowserSession(client) { granted }
+        val first = requireNotNull(browser.refresh())
+        assertTrue(first.run())
+        assertEquals(SftpBrowserSession.Status.LISTED,browser.finish(first)?.status)
+        val listing = requireNotNull(browser.current)
+        val entry = listing.entries.single()
+        val stage = requireNotNull(browser.stage(listing,entry))
+        assertTrue(stage.run())
+        granted = false
+        val completion = requireNotNull(browser.finish(stage))
+        assertEquals(SftpBrowserSession.Status.CANCELLED,completion.status)
+        assertNull(completion.receipt)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(requireNotNull(stage.operationId))?.progress?.phase)
+        granted = true
+        assertNull(browser.current)
+        assertNull(browser.refresh())
+        assertFalse(browser.canStage(listing,entry))
+        val denied = SftpBrowserSession(client) { throw SecurityException("Fixture authority unavailable") }
+        assertNull(denied.refresh())
+        assertNull(denied.current)
+        val fresh = SftpBrowserSession(client) { granted }
+        assertNotNull(fresh.refresh())
+    }
+
 }
