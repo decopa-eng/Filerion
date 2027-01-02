@@ -4452,12 +4452,22 @@
         {
           "base": "c21dc2747fdca32d4b8a4d0579038945082913e1",
           "scope": "Close cross-key listing reuse: bind decrypted JSch identity public wire blob before network to ephemeral salted digest for exact session; missing/changed key permanently retires binding, BrowserSession observes same authority, no private key/passphrase/raw public key retained. Wipe binding on disconnect/retirement/failed preparation. One host regression; expected 930. Candidate package/lint and Foundation required. First attempted key binds even if authentication later fails; reconnect to change key. No network/permission/dependency expansion."
+        },
+        {
+          "source": "305848c3145a366bd769f68cfc7721f6f31e580c",
+          "run": 53298488471,
+          "job": 165058711108,
+          "scope": "Exact changed SFTP candidate signed/lint PASS; pinned JSch and two permissions, three notices; key binding Android compile validated, runtime not run."
+        },
+        {
+          "base": "305848c3145a366bd769f68cfc7721f6f31e580c",
+          "scope": "New DEP-011 release evidence: exact official annotated unsigned tag e5b2909f, source 1f1070c5, tree f0c0b6d7; release commit signed but GitHub unknown_key; issuer fingerprint is only a lead. Targeted isolated no-execution origin probe obtains pinned binary/POM/source, exact upstream Git tree/source comparison, three notice checks, detached signature observations against public account/fingerprint leads. Neither key retrieval nor mapping alone grants publisher trust, license or adoption. Free public runner, no unchanged functional rerun."
         }
       ],
       "residual_blockers": [
-        "Exact changed-source 930-test Foundation, SFTP isolated APK and Planning pending. DEP-011 publisher certification/source provenance and exact distribution/license obligations unresolved; no production adoption. Actual LAN/provider/device, route identity, key-picker grant lifecycle and server identity final. SFTP v3 size/mtime and observed realpath do not prove atomic remote identity."
+        "Exact SFTP candidate signed/lint and Planning passed; 930-test Foundation pending. Targeted DEP-011 source/publisher observation pending. No production admission; actual LAN/provider/device, key grants, route identity and atomic remote identity residuals remain."
       ],
-      "next_action": "Verify changed-source 930 and candidate APK; resolve concrete DEP-011 publisher/source/license gaps with new evidence only, no repeated unchanged localhost qualification."
+      "next_action": "Review exact 930 Foundation and new origin receipt; resolve only newly evidenced provenance/license gaps. Proceed independent ready RP-019 if DEP-011 remains blocked."
     },
     {
       "id": "RP-019",

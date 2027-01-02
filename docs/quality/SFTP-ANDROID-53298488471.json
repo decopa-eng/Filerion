@@ -1,0 +1,28 @@
+{
+  "commit": "305848c3145a366bd769f68cfc7721f6f31e580c",
+  "package": "com.decopa.filerion.sftptest",
+  "jar_sha256": "c474d2eaebc8b7d9ff019d9bec37ede5d8d9a102ceae5fcec39b79cee0402c98",
+  "apk_sha256": "28e201cc5ba8b7cd1f54c7e3bdcff116b762f5b5d19b1d9f4da0bfa6f4e349aa",
+  "apk_bytes": 7053728,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_LOCAL_NETWORK"
+  ],
+  "packaged_notices": 3,
+  "dex_definitions": [
+    "Lcom/decopa/filerion/SftpCandidateActivity;",
+    "Lcom/decopa/filerion/core/JschLanTransport;",
+    "Lcom/decopa/filerion/core/JschLoopbackTransport;",
+    "Lcom/decopa/filerion/core/JschReadChannelCandidate;",
+    "Lcom/jcraft/jsch/Session;"
+  ],
+  "lint": "passed",
+  "debug_signature_verified": true,
+  "android_runtime": "not_run",
+  "dependency_adoption": false,
+  "publisher_trust_verified": false,
+  "run_id": 53298488471,
+  "job_id": 165058711108,
+  "conclusion": "success",
+  "planning_run": 53298488422
+}

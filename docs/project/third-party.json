@@ -216,7 +216,19 @@
         "SRC-151",
         "SRC-152"
       ],
-      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved."
+      "reuse_constraint": "No import until exact stable release artifact, source paths, transitive obligations, security and Android compatibility verified; product license unresolved.",
+      "exact_release_observation": {
+        "coordinate": "com.github.mwiede:jsch:2.28.9",
+        "tag": "jsch-2.28.9",
+        "tag_object": "e5b2909f4078ef9d03ce63b623ac1412494c7629",
+        "source_commit": "1f1070c5fa44503d6a127be0191e022804a5e9d1",
+        "tree": "f0c0b6d70bbad12087c8434ac204461ebb65ed8e",
+        "tag_verification": "unsigned",
+        "commit_verification": "unknown_key",
+        "signature_issuer_lead": "D4D4DEC73685B1A135E45E5C47933D17F199636B",
+        "publisher_trust_verified": false,
+        "source_mapping": "pending targeted origin probe"
+      }
     },
     {
       "id": "DEP-012",
