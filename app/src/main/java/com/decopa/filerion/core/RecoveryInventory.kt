@@ -6,4 +6,12 @@ data class RecoveryCandidate(val checkpoint: CopyCheckpoint) {
 }
 data class RecoveryInventory(val regularBytes: Long, val regularEntries: Int,
                              val protectedEntries: Int, val candidates: List<RecoveryCandidate>,
-                             val externalReviews: List<RecoveryCandidate> = emptyList())
+                             val externalReviews: List<RecoveryCandidate> = emptyList(),
+                             val protectedJournals: List<ProtectedRecoveryJournal> = emptyList(),
+                             val protectedJournalCount: Int = 0)
+
+/** Read-only observation, never a recovery candidate or an effect receipt.
+ * No path, provider ID, fingerprint or content digest is exposed. */
+data class ProtectedRecoveryJournal(val operationId: java.util.UUID, val phase: CopyPhase?,
+                                    val payload: RecoveryPayloadObservation)
+enum class RecoveryPayloadObservation { ABSENT, PRESENT_UNVERIFIED, UNKNOWN_OR_INCONSISTENT }

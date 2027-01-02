@@ -125,6 +125,17 @@
     <string name="export_uncertain">Kopyalama sonucu belirsiz. Bu işlemi tekrarlama. Hedefi ve korunan kurtarma kayıtlarını incele; otomatik silme yok.</string>
     <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
     <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
+    <string name="recovery_protected_journals">Korunan kayıtlar (%1$d)</string>
+    <string name="recovery_protected_summary">Salt okunur korunan kayıtlar · %1$d / %2$d</string>
+    <string name="recovery_phase_planned">Planlandı</string>
+    <string name="recovery_phase_staging">Kesintili veya eksik hazırlama</string>
+    <string name="recovery_phase_verified">Geçmiş doğrulama</string>
+    <string name="recovery_phase_cancelled">İptal edildi</string>
+    <string name="recovery_phase_failed">Başarısız</string>
+    <string name="recovery_phase_unknown">Okunamayan veya belirsiz kayıt</string>
+    <string name="recovery_payload_absent">Özel hazırlama dosyası yok</string>
+    <string name="recovery_payload_unverified">Özel dosya mevcut; içerik denetlenmedi</string>
+    <string name="recovery_payload_unknown">Özel dosya belirsiz veya tutarsız</string>
     <string name="recovery_title">Özel kurtarma kopyaları</string>
     <string name="recovery_summary">Özel dosyalar: %1$s · %2$d normal öğe · %3$d kaldırılması önerilmeyen öğe (işlem kayıtları dahil).</string>
     <string name="recovery_none">Kaldırılabilecek kurtarma kopyası yok. Eksik veya belirsiz veriler korunur.</string>

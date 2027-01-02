@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-004",
-  "next_implementation": "RP-004",
+  "next_implementation": "RP-005",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -1173,13 +1173,189 @@
         {
           "base": "6d719bb17161acca7bb91c8b5e9f9902aa682c6d",
           "scope": "Existing one-shot SAF new-document export now binds first valid provider-observed actual selected display name (not initial suggested title), rejects missing/invalid/changed name at existing metadata checks with sticky invalidation; no extra query or payload pass. MainActivity distinguishes protected/unknown publication outcomes from pre-publication failure based on exact receipt checkpoint, with EN/TR explicit recovery/no retry notice; never claims success based on checkpoint alone. Existing DestinationNamePolicyTest.validUnicodeAndHiddenNamesPreservedExactly expanded; 875 methods expected. UI/provider device behavior unqualified; exact cumulative CI pending."
+        },
+        {
+          "source": "1ff968c7dc2f82f2df4d0c839fd7bd854ce2782a",
+          "review": "19/19 RP-004 criterion dispositions; bounded evidence, no canonical PASS",
+          "prior_method_receipt": {
+            "source": "b9d2d1a6071295e03abe5d450ede6cd8693cee0a",
+            "foundation_run": 53245211715,
+            "job": 164889538630,
+            "tests": 875,
+            "reports": 132,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "latest_foundation": {
+            "run": 53245924803,
+            "status": "pending",
+            "conclusion": null
+          },
+          "latest_planning": 53245924765,
+          "criteria": [
+            {
+              "test": "TST-087",
+              "prior_passed_methods": [
+                "CopyCheckpointStoreTest.reopenPreservesCheckpoint",
+                "NewDocumentExportTest.exactExportBindsTargetBeforeWritingAndPreservesStage"
+              ],
+              "bounded_scope_and_residual": "Versioned receipt/journal and target binding; general operation graph not qualified"
+            },
+            {
+              "test": "TST-088",
+              "prior_passed_methods": [
+                "CopyProgressTest.cancellationDuringPublishIsUnresolved",
+                "StageDiscardTest.unresolvedPublicationCannotDiscard"
+              ],
+              "bounded_scope_and_residual": "Uncertain retained; general paused queue RP-009"
+            },
+            {
+              "test": "TST-089",
+              "prior_passed_methods": [
+                "PeerReadGrantTest.exactSessionSnapshotAndPeerAreRequired",
+                "NewDocumentExportTest.badFingerprintAndReceiptDoNotOpenTarget"
+              ],
+              "bounded_scope_and_residual": "Bounded admitted paths; other parsers/network gates remain"
+            },
+            {
+              "test": "TST-090",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding",
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence"
+              ],
+              "bounded_scope_and_residual": "No bypass via omitted source set or flags; universal mutation wiring not proven"
+            },
+            {
+              "test": "TST-120",
+              "prior_passed_methods": [
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence",
+                "CopyProgressTest.failedPublishIsUnresolved"
+              ],
+              "bounded_scope_and_residual": "No generic atomicity; resume/trash later gates"
+            },
+            {
+              "test": "TST-146",
+              "prior_passed_methods": [
+                "PrivatePublicationTest.conflictAtActualLinkCannotReplaceExistingTarget",
+                "NewDocumentExportTest.nonemptyTargetNeverOpened"
+              ],
+              "bounded_scope_and_residual": "Exclusive private link and checked empty selected target; provider exclusivity unqualified"
+            },
+            {
+              "test": "TST-149",
+              "prior_passed_methods": [
+                "ScopedCopyIntentTest.bindsExactRowAndObservedBytesAcrossTabChanges",
+                "NewDocumentExportTest.changedFingerprintAfterWriteNeverConfirms"
+              ],
+              "bounded_scope_and_residual": "Source scope and observed identity; later local effect and name assertions pending exact CI"
+            },
+            {
+              "test": "TST-159",
+              "prior_passed_methods": [
+                "StagedCopyTest.verifiesKnownDigest",
+                "StageEvidenceTest.legacyCheckpointReadableButNotFreshEvidence"
+              ],
+              "bounded_scope_and_residual": "SHA-256/length only, stable version/provenance not inferred"
+            },
+            {
+              "test": "TST-203",
+              "prior_passed_methods": [
+                "StagedCopyTest.sameLengthCorruptionFails",
+                "NewDocumentExportTest.corruptOutputIsUnresolvedAndCannotReplay"
+              ],
+              "bounded_scope_and_residual": "Staged verification and no source overwrite"
+            },
+            {
+              "test": "TST-208",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.interruptedExternalPublicationCanBeReviewedWithoutChangingItsProtectedState",
+                "CopyCheckpointStoreTest.interruptedPublishPersistsUnresolved"
+              ],
+              "bounded_scope_and_residual": "Read-only comparison; no durability or transaction claim"
+            },
+            {
+              "test": "TST-216",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.reportedOutputCompletionErrorPreservesSourceAndNeverConfirms",
+                "NewDocumentExportTest.reportedReadbackCompletionErrorNeverConfirmsAndCloses"
+              ],
+              "bounded_scope_and_residual": "Close/readback failures retain original; no destructive source operation"
+            },
+            {
+              "test": "TST-243",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding",
+                "DestinationPreflightTest.changedIdentityRejectsEvenQualifiedContract"
+              ],
+              "bounded_scope_and_residual": "Known canonical aliases denied; generic replacement unavailable"
+            },
+            {
+              "test": "TST-246",
+              "prior_passed_methods": [
+                "StagedCopyTest.verifiesKnownDigest",
+                "StageDiscardTest.discardReclaimsPayloadBudgetEvenAfterQuotaLowered"
+              ],
+              "bounded_scope_and_residual": "Content verification and logical quota separate; later uncertainty UI pending exact CI"
+            },
+            {
+              "test": "TST-276",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.sameAuthorityIdentityWinsEvenIfNameChanged",
+                "DestinationPreflightTest.changedIdentityRejectsEvenQualifiedContract"
+              ],
+              "bounded_scope_and_residual": "Exact alias preview; recursive execution/ancestry not implemented, RP-006 gated"
+            },
+            {
+              "test": "TST-277",
+              "prior_passed_methods": [
+                "DestinationPreflightTest.invalidNameFailsBeforeAttempt",
+                "DestinationPreflightTest.conflictSuggestionIsNotAnAuthorizedNewName"
+              ],
+              "bounded_scope_and_residual": "No silent renaming; actual picker name observation pending exact CI"
+            },
+            {
+              "test": "TST-430",
+              "prior_passed_methods": [
+                "PrivatePublicationTest.committedPublicationCannotBeReplayedOrDiscarded",
+                "NewDocumentExportTest.interruptedBoundExportKeepsFingerprintAndNoReplay"
+              ],
+              "bounded_scope_and_residual": "Single operation ID and protected uncertainty; no general destructive authority"
+            },
+            {
+              "test": "TST-431",
+              "prior_passed_methods": [
+                "CopyProgressTest.terminalStatesCannotReplay",
+                "CopyProgressTest.prematureConfirmationDenied",
+                "CopyCheckpointStoreTest.staleRevisionAndDuplicateBeginDenied"
+              ],
+              "bounded_scope_and_residual": "Legal state transitions and receipt binding; journal migration RP-005"
+            },
+            {
+              "test": "TST-432",
+              "prior_passed_methods": [
+                "PrivatePublicationTest.publicationCallbackCannotReenterMutatingOperations",
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence"
+              ],
+              "bounded_scope_and_residual": "Existing private boundary and no generic provider authority; full call graph proof pending"
+            },
+            {
+              "test": "TST-433",
+              "prior_passed_methods": [
+                "PeerReadGrantTest.exactSessionSnapshotAndPeerAreRequired",
+                "NewDocumentExportTest.badFingerprintAndReceiptDoNotOpenTarget"
+              ],
+              "bounded_scope_and_residual": "Scoped grants/receipt checks; general authorization graph and audit later"
+            }
+          ],
+          "qualification": "All method names from prior exact passing run; later source changes require exact cumulative CI; unresolved broader features are not accepted."
         }
       ],
       "residual_blockers": [
         "Only already admitted scoped adapters and dedicated private workspace may progress; RP-003 unresolved broad direct and provider/physical gates remain closed.",
         "Cooperative cancellation and observed identity checks are not atomic provider leases."
       ],
-      "next_action": "Read exact cumulative Foundation (875 expected), assess remaining 19 criteria against existing admitted paths and proceed with bounded software acceptance if evidence sufficient. Preserve deferred generic provider mutation and device gates. No speculative micro-revisions."
+      "next_action": "Verify exact cumulative Foundation and use 19-criterion disposition review. Do not reopen speculative mutation changes; keep generic provider features gated."
     },
     {
       "id": "RP-005",
@@ -1189,7 +1365,7 @@
       "depends_on": [
         "RP-004"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-043",
         "REQ-044",
@@ -1248,7 +1424,18 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "1ff968c7dc2f82f2df4d0c839fd7bd854ce2782a",
+          "scope": "Independent existing private workspace journal inspection: inventory now exposes up to 64 protected canonical operation records with phase and observed stage presence/unknown state, even if no actionable payload, plus total count. No digest, provider identity or path shown; no new action, journal write, cleanup, replay or payload read. EN/TR read-only detail list; stale dialog admission; existing malformed/unowned fixture extended for journal-only missing payload and untouched corrupt record. Exact cumulative CI pending, 875 methods."
+        }
+      ],
+      "residual_blockers": [
+        "RP-004 applicable accepted software evidence required for dependent mutation paths; only independent read-only private journal inspection started.",
+        "Actual device/power-loss durability and migration qualification remain open."
+      ],
+      "next_action": "Verify exact cumulative Foundation; inspect remaining journal/recovery integrity and retention gaps, without deleting protected records."
     },
     {
       "id": "RP-006",

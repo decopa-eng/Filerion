@@ -621,16 +621,22 @@ class PrivateCopyStager(private val directory: Path,
             var bytes = 0L
             val candidates = ArrayList<RecoveryCandidate>()
             val externalReviews = ArrayList<RecoveryCandidate>()
+            val journalIds = ArrayList<UUID>()
             Files.newDirectoryStream(directory).use { paths ->
                 for (path in paths) {
                     if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                     if (++count > 4096) throw IOException("Recovery inventory exceeds scan bound")
+                    val name = path.fileName.toString()
+                    if (name.endsWith(".checkpoint")) {
+                        val journalId = try { UUID.fromString(name.removeSuffix(".checkpoint")) }
+                            catch (_: IllegalArgumentException) { null }
+                        if (journalId != null && name == "$journalId.checkpoint") journalIds.add(journalId)
+                    }
                     val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
                     if (!attrs.isRegularFile) continue
                     regular++
                     if (attrs.size() < 0 || attrs.size() > Long.MAX_VALUE - bytes) throw IOException("Inventory overflow")
                     bytes += attrs.size()
-                    val name = path.fileName.toString()
                     if (!name.endsWith(".stage")) continue
                     val id = try { UUID.fromString(name.removeSuffix(".stage")) }
                         catch (_: IllegalArgumentException) { continue }
@@ -643,10 +649,29 @@ class PrivateCopyStager(private val directory: Path,
                     }
                 }
             }
+            val actionable = (candidates + externalReviews).mapTo(HashSet()) { it.checkpoint.id }
+            val protected = journalIds.filter { it !in actionable }.sortedBy { it.toString() }
+            // Bound detail reads and UI rows independently of the inventory cap.
+            // Unknown/corrupt records and absent payloads are inspection-only.
+            val journalRows = protected.take(64).map { id ->
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                val checkpoint = try { checkpoints.read(id) } catch (_: IOException) { null }
+                val path = stagePath(id)
+                val payload = try {
+                    if (Files.notExists(path,LinkOption.NOFOLLOW_LINKS)) RecoveryPayloadObservation.ABSENT
+                    else {
+                        val attrs = Files.readAttributes(path,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
+                        if (attrs.isRegularFile && checkpoint?.evidence?.bytes == attrs.size())
+                            RecoveryPayloadObservation.PRESENT_UNVERIFIED
+                        else RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT
+                    }
+                } catch (_: IOException) { RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT }
+                ProtectedRecoveryJournal(id,checkpoint?.progress?.phase,payload)
+            }
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             return RecoveryInventory(bytes, regular, count - candidates.size,
                 candidates.sortedBy { it.checkpoint.id.toString() },
-                externalReviews.sortedBy { it.checkpoint.id.toString() })
+                externalReviews.sortedBy { it.checkpoint.id.toString() },journalRows,protected.size)
         } finally {
             staging = false
         }

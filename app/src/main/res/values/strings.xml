@@ -125,6 +125,17 @@
     <string name="export_uncertain">Copy outcome uncertain. Do not retry this operation. Inspect the destination and protected recovery records; no automatic removal.</string>
     <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
     <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
+    <string name="recovery_protected_journals">Protected records (%1$d)</string>
+    <string name="recovery_protected_summary">Read-only protected records · %1$d of %2$d</string>
+    <string name="recovery_phase_planned">Planned</string>
+    <string name="recovery_phase_staging">Interrupted or incomplete staging</string>
+    <string name="recovery_phase_verified">Historical verification</string>
+    <string name="recovery_phase_cancelled">Cancelled</string>
+    <string name="recovery_phase_failed">Failed</string>
+    <string name="recovery_phase_unknown">Unreadable or unknown record</string>
+    <string name="recovery_payload_absent">Private stage absent</string>
+    <string name="recovery_payload_unverified">Private stage present; bytes not checked</string>
+    <string name="recovery_payload_unknown">Private stage unknown or inconsistent</string>
     <string name="recovery_title">Private recovery copies</string>
     <string name="recovery_summary">Private files: %1$s · %2$d regular entries · %3$d entries not offered for removal (including journals).</string>
     <string name="recovery_none">No eligible recovery copy. Incomplete or uncertain data is preserved.</string>

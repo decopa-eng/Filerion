@@ -268,6 +268,25 @@ class RecoveryInventoryTest {
         val inventory = stager.recoveryInventory()
         assertTrue(inventory.candidates.isEmpty())
         assertEquals(3, inventory.protectedEntries)
+        assertEquals(1,inventory.protectedJournalCount)
+        assertEquals(ProtectedRecoveryJournal(id,null,RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT),
+            inventory.protectedJournals.single())
+        assertArrayEquals("invalid".toByteArray(),Files.readAllBytes(root.resolve("$id.checkpoint")))
+
+        // A journal-only operation must remain inspectable without offering
+        // a removal/retry action or falsely asserting a verified payload.
+        val missing = UUID.randomUUID()
+        val store = CopyCheckpointStore(root)
+        store.begin(missing)
+        store.advance(missing,0,CopyEvent.START)
+        val before = store.read(missing)
+        val observed = stager.recoveryInventory()
+        assertEquals(2,observed.protectedJournalCount)
+        assertTrue(observed.candidates.isEmpty())
+        assertTrue(observed.externalReviews.isEmpty())
+        assertTrue(ProtectedRecoveryJournal(missing,CopyPhase.STAGING,RecoveryPayloadObservation.ABSENT)
+            in observed.protectedJournals)
+        assertEquals(before,store.read(missing))
     }
     @Test fun canRecoverQuotaAfterLoweringLimit() {
         val root = temporary.newFolder().toPath()

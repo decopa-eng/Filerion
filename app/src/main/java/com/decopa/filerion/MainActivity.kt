@@ -1433,6 +1433,13 @@ class MainActivity : Activity() {
             .setPositiveButton(android.R.string.ok, null)
         val candidates = inventory.candidates + inventory.externalReviews
         lateinit var listDialog: AlertDialog
+        if (inventory.protectedJournalCount > 0) {
+            builder.setNeutralButton(getString(R.string.recovery_protected_journals,inventory.protectedJournalCount)) { _,_ ->
+                // A dialog action may be delivered after replacement; use the
+                // same private-dialog admission as all other recovery actions.
+                consumePrivateDialog(listDialog) { showProtectedRecoveryJournals(inventory) }
+            }
+        }
         if (candidates.isEmpty()) {
             builder.setMessage(summary + "\n\n" + getString(R.string.recovery_none))
         } else {
@@ -1457,6 +1464,35 @@ class MainActivity : Activity() {
         propertiesDialog?.dismiss()
         val dialog = builder.create()
         listDialog = dialog
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private fun showProtectedRecoveryJournals(inventory: RecoveryInventory) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val labels = inventory.protectedJournals.map { row ->
+            val phase = when (row.phase) {
+                CopyPhase.PLANNED -> R.string.recovery_phase_planned
+                CopyPhase.STAGING -> R.string.recovery_phase_staging
+                CopyPhase.VERIFIED -> R.string.recovery_phase_verified
+                CopyPhase.PUBLISHING,CopyPhase.UNRESOLVED -> R.string.recovery_review_uncertain
+                CopyPhase.COMMITTED -> R.string.recovery_committed
+                CopyPhase.CANCELLED -> R.string.recovery_phase_cancelled
+                CopyPhase.FAILED -> R.string.recovery_phase_failed
+                null -> R.string.recovery_phase_unknown
+            }
+            val payload = when (row.payload) {
+                com.decopa.filerion.core.RecoveryPayloadObservation.ABSENT -> R.string.recovery_payload_absent
+                com.decopa.filerion.core.RecoveryPayloadObservation.PRESENT_UNVERIFIED -> R.string.recovery_payload_unverified
+                com.decopa.filerion.core.RecoveryPayloadObservation.UNKNOWN_OR_INCONSISTENT -> R.string.recovery_payload_unknown
+            }
+            getString(R.string.recovery_row,row.operationId.toString(),getString(phase),getString(payload))
+        }.toTypedArray()
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.recovery_protected_summary,labels.size,inventory.protectedJournalCount))
+            .setItems(labels,null)
+            .setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
