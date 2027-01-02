@@ -109,14 +109,12 @@ internal class SafScopedReader(private val context: Context) {
                     extras.getString(DocumentsContract.EXTRA_INFO) != null ||
                     !it.moveToFirst()) throw IOException("Preview metadata changed or incomplete")
                 fun optionalLong(column: String): Long? {
-                    val index = it.getColumnIndex(column)
-                    return if (index < 0 || it.isNull(index)) null
-                        else it.getLong(index).takeIf { value -> value >= 0 }
+                    return it.strictProviderInteger(it.getColumnIndex(column))?.takeIf { value -> value >= 0 }
                 }
                 val observed = DirectoryEntry(
-                    it.getString(it.getColumnIndexOrThrow(columns[0])) ?: throw IOException("Missing identity"),
-                    it.getString(it.getColumnIndexOrThrow(columns[1])) ?: throw IOException("Missing name"),
-                    it.getString(it.getColumnIndexOrThrow(columns[2])),
+                    it.strictProviderText(it.getColumnIndexOrThrow(columns[0])) ?: throw IOException("Missing identity"),
+                    it.strictProviderText(it.getColumnIndexOrThrow(columns[1])) ?: throw IOException("Missing name"),
+                    it.strictProviderText(it.getColumnIndexOrThrow(columns[2])),
                     optionalLong(columns[3]), optionalLong(columns[4]),it.observedVirtualDocument())
                 if (!representationAllowed(observed) || !entry.matchesKnownMetadata(observed) || it.moveToNext())
                     throw IOException("Preview metadata changed or incomplete")

@@ -58,6 +58,35 @@ class DirectoryListingTest {
         // request's denial or recover an earlier denied snapshot.
         assertTrue(admitListingDelivery(listing,true,null) === listing)
     }
+    @Test fun providerFieldsRejectCoercionBeforeReadingAndPreserveUnknown() {
+        val p = ProviderColumn
+        // A missing value is not zero or an empty identity.
+        assertEquals(null,p.text(ProviderColumn.Kind.ABSENT) { error("Absent text read") })
+        assertEquals(null,p.integer(ProviderColumn.Kind.ABSENT) { error("Absent integer read") })
+        assertEquals("opaque:001",p.text(ProviderColumn.Kind.TEXT) { "opaque:001" })
+        assertEquals(0L,p.integer(ProviderColumn.Kind.INTEGER) { 0L })
+        assertEquals(Long.MAX_VALUE,p.integer(ProviderColumn.Kind.INTEGER) { Long.MAX_VALUE })
+        // Numeric IDs and MIME fields must not become text through coercion.
+        for (kind in listOf(ProviderColumn.Kind.INTEGER,ProviderColumn.Kind.OTHER)) {
+            try {
+                p.text(kind) { error("Malformed text coerced") }
+                throw AssertionError("Invalid text accepted")
+            } catch (_: IllegalArgumentException) {}
+        }
+        // Strings such as "0", blobs and floating values must not be
+        // interpreted as a valid size or modification timestamp.
+        for (kind in listOf(ProviderColumn.Kind.TEXT,ProviderColumn.Kind.OTHER)) {
+            try {
+                p.integer(kind) { error("Malformed number coerced") }
+                throw AssertionError("Invalid integer accepted")
+            } catch (_: IllegalArgumentException) {}
+        }
+        try {
+            p.text(ProviderColumn.Kind.TEXT) { null }
+            throw AssertionError("Inconsistent provider text accepted")
+        } catch (_: IllegalArgumentException) {}
+    }
+
     @Test fun unknownMetadataIsNotFabricated() {
         val row = entry("a")
         assertEquals(null, row.sizeBytes)

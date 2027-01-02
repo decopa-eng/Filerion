@@ -515,9 +515,31 @@
         {
           "base": "9e70854d5cd6da4ba2e6e6add73683c8016b0021",
           "scope": "Exact APK component allowlist now includes only non-exported SelectedMediaActivity; synthetic negative case explicitly rejects its export. All existing security restrictions preserved. Exact cumulative CI pending."
+        },
+        {
+          "source": "9e70854d5cd6da4ba2e6e6add73683c8016b0021",
+          "foundation_run": 53228189835,
+          "job": 164835294347,
+          "result": "failed",
+          "tests": 866,
+          "reports": 129,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "All host tests passed; same pre-fix packaged component allowlist rejection; no complete signed candidate"
+        },
+        {
+          "source": "740dec19836722ee2e7dae15fc436d2b2597303e",
+          "planning_run": 53228571462,
+          "foundation_run": 53228571445,
+          "scope": "Planning passed; exact Foundation still running at observation"
+        },
+        {
+          "base": "740dec19836722ee2e7dae15fc436d2b2597303e",
+          "scope": "Correctness-only fix: strict Cursor storage types for identity/name/MIME/length/time across listing, scoped read, destination preflight and export admission; malformed optional numbers cannot coerce to zero, destination flags use existing strict advisory parser. One targeted pure host regression; exact cumulative CI pending."
         }
       ],
-      "next_action": "Require exact cumulative Foundation pass (866 host tests, standard and Connect packaged identity, lint and signature) before further feature changes; then finish RP-003 residual provider coverage and blocked scope review."
+      "next_action": "Require exact cumulative Foundation pass (867 host tests expected, standard/Connect packaged identity, lint and signature) before further feature expansion; review residual RP-003 provider coverage and explicit blockers."
     },
     {
       "id": "RP-004",

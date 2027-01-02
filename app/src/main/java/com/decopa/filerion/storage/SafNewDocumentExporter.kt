@@ -141,12 +141,12 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                 if (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
                     extras.getString(DocumentsContract.EXTRA_ERROR) != null ||
                     extras.getString(DocumentsContract.EXTRA_INFO) != null ||
-                    !it.moveToFirst() || it.getString(it.getColumnIndexOrThrow(columns[0])) != id ||
-                    it.getString(it.getColumnIndexOrThrow(columns[1])) != mime) {
+                    !it.moveToFirst() || it.strictProviderText(it.getColumnIndexOrThrow(columns[0])) != id ||
+                    it.strictProviderText(it.getColumnIndexOrThrow(columns[1])) != mime) {
                     throw IOException("Created document identity or type changed")
                 }
-                val sizeIndex = it.getColumnIndex(columns[2])
-                if (sizeIndex >= 0 && !it.isNull(sizeIndex) && it.getLong(sizeIndex) != expectedSize) {
+                val observedSize = it.strictProviderInteger(it.getColumnIndex(columns[2]))
+                if (observedSize != null && observedSize != expectedSize) {
                     throw IOException("Created document size mismatch")
                 }
                 if (it.moveToNext()) throw IOException("Ambiguous created document")
