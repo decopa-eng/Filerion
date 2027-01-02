@@ -267,6 +267,14 @@
     <string name="rename_no_proposal">No valid proposal</string>
     <string name="rename_row">%1$s → %2$s\n%3$s</string>
     <string name="rename_summary">%1$d of %2$d proposals available in snapshot; no write authority</string>
+    <string name="batch_prepare_private">Prepare private copies</string>
+    <string name="batch_prepare_confirm">Prepare %1$d eligible files out of %2$d as verified private recovery copies. Ineligible items are skipped. Stop on the first failure or cancellation. No destination writes or source deletion. Select a prepared row to save one file; remaining copies can be saved individually from recovery by operation ID.</string>
+    <string name="batch_stage_skipped">Skipped</string>
+    <string name="batch_stage_prepared">Verified private copy — select to save</string>
+    <string name="batch_stage_failed">Preparation not confirmed; recovery may remain</string>
+    <string name="batch_stage_cancelled">Cancelled; recovery may remain</string>
+    <string name="batch_stage_not_attempted">Not attempted</string>
+    <string name="batch_stage_summary">Private copies prepared: %1$d / %2$d</string>
     <string name="batch_preview">Batch copy preview</string>
     <string name="batch_notice">%1$d / %2$d appear available · %3$s. Snapshot only; no files copied and no write access verified. Names may be shortened for display.</string>
     <string name="batch_budget">Available items exceed the proposed 128 MiB batch budget.</string>

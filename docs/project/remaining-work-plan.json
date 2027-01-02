@@ -63,7 +63,7 @@
     }
   },
   "next_task": "RP-005",
-  "next_implementation": "RP-005",
+  "next_implementation": "RP-006",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -1636,13 +1636,22 @@
         {
           "base": "82f7fd0fcbc43afc606924f5c97e0875e3da6308",
           "scope": "Prepared journal integrity/paging candidate promoted after exact prior cumulative Foundation success; new source not yet built."
+        },
+        {
+          "source": "320ce4fc4b24d1f54bd1a2720604f5d550a5ce3d",
+          "foundation_run": 53247530266,
+          "job": 164896966972,
+          "result": "failed",
+          "tests": 875,
+          "failures": 1,
+          "scope": "Single failure NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding line 124: old v4 exact record-size assertion 255 incompatible with new v5 236-byte canonical maximum merged fixture. Update assertion to v5 exact size and bound, and target tamper to actual compact field (old hex substitution would be a no-op). No production checksum or quota weakening. Planning and Vault passed. Exact corrected cumulative CI pending."
         }
       ],
       "residual_blockers": [
         "V5 integrity and bounded page implementation prepared; exact build/lint/regression evidence required.",
         "Device reboot, storage errors and power-loss durability/migration qualification remain open. Legacy v1–4 lack checksums; v5 is not authentication or anti-rollback. No automatic removal of tombstones or unresolved records."
       ],
-      "next_action": "Verify exact cumulative v5 checksum and bounded recovery pagination build/lint/regression (875 expected); inspect real failures only. Keep legacy limitations, unqualified device durability/migration and protected retention explicit. Use prior 16-criterion review for bounded disposition after verification."
+      "next_action": "Verify corrected cumulative Foundation (875 expected); disposition existing 16 criteria for admitted journal scope, preserving legacy, migration and physical durability limits."
     },
     {
       "id": "RP-006",
@@ -1653,7 +1662,7 @@
         "RP-004",
         "RP-005"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-002",
         "REQ-005",
@@ -1699,7 +1708,19 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "320ce4fc4b24d1f54bd1a2720604f5d550a5ce3d",
+          "scope": "Independent admitted private staging part of RP-006: one-shot BatchStagePlan over exact complete bound source/target snapshots, distinct folder, max 32 selected rows and 128 MiB available budget; skip blocked preview rows, individually stage through SafCopyImporter/PrivateCopyStager, verify receipt ID/size, stop on first failure or cancellation, no rollback/replay. EN/TR explicit private preparation confirmation and per-item outcome dialog; one prepared row may launch existing one-shot scoped picker, other retained receipts accessible by operation ID from recovery. No batch target writes, recursive traversal, source removal or provider exclusive creation. Existing BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount expanded to exercise real private stages, skip, short-read failure, no duplicate execution, cancellation and incomplete/unbound/same-folder rejection. Exact cumulative CI pending; 875 methods."
+        }
+      ],
+      "residual_blockers": [
+        "RP-005 cumulative verification required before dependent publication features; only admitted existing single-item staging and one-shot export paths used.",
+        "Recursive folder copy and fully sequential multi-item publication are not implemented; generic provider exclusive creation remains gated.",
+        "Device provider picker/permission/containment and real storage behavior require later qualification."
+      ],
+      "next_action": "Verify exact cumulative Foundation, then complete bounded per-item publication using existing explicit picker authority, or record concrete provider limitation; no generalized recursive/destructive execution."
     },
     {
       "id": "RP-007",

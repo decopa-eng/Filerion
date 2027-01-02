@@ -48,6 +48,7 @@ import com.decopa.filerion.core.ExplorerSelection
 import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
+import com.decopa.filerion.core.BatchStagePlan
 import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
@@ -2826,11 +2827,138 @@ class MainActivity : Activity() {
                 adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_list_item_1, rows)
             }, LinearLayout.LayoutParams(-1, dp(240)))
         }
+        val stagePlan = BatchStagePlan.create(snapshot,chosen,target)
         val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.batch_preview)
             .setView(content)
             .setPositiveButton(android.R.string.ok, null)
-            .create()
+            .apply {
+                if (stagePlan != null) setNeutralButton(R.string.batch_prepare_private,null)
+            }.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        if (stagePlan != null) dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            if (selection.selectedVisible(visible,snapshot) != chosen ||
+                copyHint() !== peer || passiveResult !== observation ||
+                !listingGrantsPresent(peer.root,peer.trail)) {
+                dialog.dismiss()
+                return@setOnClickListener
+            }
+            consumeScopedDialog(dialog,activeTab,snapshot) {
+                confirmBatchPreparation(activeTab,stagePlan)
+            }
+        }
+    }
+
+    private fun confirmBatchPreparation(tab: ExplorerTab<Uri>, plan: BatchStagePlan) {
+        if (!allowScopedSnapshot(tab,plan.source)) return
+        val count = plan.rows.count { it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT }
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.batch_prepare_private)
+            .setMessage(getString(R.string.batch_prepare_confirm,count,plan.rows.size))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.batch_prepare_private,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,plan.source) { prepareBatchCopies(tab,plan) }
+        }
+    }
+
+    private fun prepareBatchCopies(tab: ExplorerTab<Uri>, plan: BatchStagePlan) {
+        if (!allowScopedSnapshot(tab,plan.source)) return
+        val selectedTrail = tab.trail
+        val root = tab.root
+        val session = storageSession.capture()
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        render()
+        val observer = transferObserver(token)
+        try {
+            task = worker.submit {
+                val outcomes = try {
+                    val importer = SafCopyImporter(applicationContext,AppCopyWorkspace.get(applicationContext))
+                    plan.execute({ cancellation.isCanceled || !storageSession.current(session) }) { entry,id ->
+                        if (!storageSession.current(session)) throw StagedCopy.Cancelled()
+                        importer.stage(root,selectedTrail.currentId,entry,plan.source,id,
+                            requireNotNull(entry.sizeBytes),cancellation,observer)
+                    }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != root || trail !== selectedTrail || result !== plan.source) return@runOnUiThread
+                    loading = false
+                    exportLoading = false
+                    signal = null
+                    task = null
+                    if (!storageSession.current(session) || !listingGrantsPresent(root,selectedTrail) ||
+                        plan.rows.any { it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT &&
+                            !previewGrantsPresent(root,selectedTrail.currentId,it.source) }) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else {
+                        exportNotice = if (outcomes == null) R.string.export_failed else null
+                        render()
+                        if (outcomes != null) showBatchPreparation(tab,plan.source,outcomes)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.export_failed
+            render()
+        }
+    }
+
+    private fun showBatchPreparation(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries,
+                                     outcomes: List<BatchStagePlan.Outcome>) {
+        if (!allowScopedSnapshot(tab,snapshot)) return
+        val labels = outcomes.map { item ->
+            val status = when (item.state) {
+                BatchStagePlan.State.SKIPPED -> R.string.batch_stage_skipped
+                BatchStagePlan.State.PREPARED -> R.string.batch_stage_prepared
+                BatchStagePlan.State.FAILED -> R.string.batch_stage_failed
+                BatchStagePlan.State.CANCELLED -> R.string.batch_stage_cancelled
+                BatchStagePlan.State.NOT_ATTEMPTED -> R.string.batch_stage_not_attempted
+            }
+            getString(R.string.batch_row,DisplayLabel.safe(item.row.source.displayName).take(240),
+                getString(status)) + (item.operationId?.let { "\n"+it.toString() } ?: "")
+        }.toTypedArray()
+        lateinit var dialog: AlertDialog
+        dialog = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.batch_stage_summary,outcomes.count { it.receipt != null },outcomes.size))
+            .setItems(labels) { _,index ->
+                val item = outcomes.getOrNull(index) ?: return@setItems
+                val receipt = item.receipt ?: return@setItems
+                val entry = item.row.source
+                consumeScopedDialog(dialog,tab,snapshot) {
+                    if (!previewGrantsPresent(tab.root,tab.trail.currentId,entry)) {
+                        exportNotice = R.string.export_interrupted
+                        render()
+                        return@consumeScopedDialog
+                    }
+                    val authority = tab.root.authority ?: return@consumeScopedDialog
+                    val mime = entry.mimeType ?: return@consumeScopedDialog
+                    // One explicit picker only. Other prepared receipts stay
+                    // available by operation ID in private recovery.
+                    val request = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = mime
+                        putExtra(Intent.EXTRA_TITLE,entry.displayName)
+                        flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                    }
+                    launchExportPicker(PendingExport(receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(tab.root,tab.trail.currentId,listOf(entry),snapshot)),request)
+                }
+            }.setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()

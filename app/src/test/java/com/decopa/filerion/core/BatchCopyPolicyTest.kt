@@ -32,6 +32,45 @@ class BatchCopyPolicyTest {
         assertTrue(p.withinBudget)
         assertSame(a,p.rows.first().source)
         assertTrue(p.rows.all { it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT })
+
+        val blocked = file("blocked","occupied")
+        val c = file("c",bytes=2)
+        val d = file("d",bytes=1)
+        val source = listing(a,blocked,b,c,d).copy(
+            treeIdentity=TreeListingIdentity("provider","root","root","root"))
+        val target = listing(file("target","occupied")).copy(
+            treeIdentity=TreeListingIdentity("provider","other","other","other"))
+        val selected = listOf(a,blocked,b,c,d)
+        assertNull(BatchStagePlan.create(source.copy(complete=false),selected,target))
+        assertNull(BatchStagePlan.create(source,selected,target.copy(treeIdentity=null)))
+        assertNull(BatchStagePlan.create(source,selected,source))
+        val batch = requireNotNull(BatchStagePlan.create(source,selected,target))
+        val root = java.nio.file.Files.createTempDirectory("batch-stage-test")
+        try {
+            val stager = PrivateCopyStager(root)
+            val calls = mutableListOf<DirectoryEntry>()
+            val outcomes = batch.execute({ false }) { entry,id ->
+                calls.add(entry)
+                stager.stage(id,{ java.io.ByteArrayInputStream(
+                    if (entry === b) byteArrayOf(1) else ByteArray(requireNotNull(entry.sizeBytes).toInt())) },
+                    requireNotNull(entry.sizeBytes),entry.sizeBytes)
+            }
+            assertEquals(listOf(a,b),calls)
+            assertEquals(listOf(BatchStagePlan.State.PREPARED,BatchStagePlan.State.SKIPPED,
+                BatchStagePlan.State.FAILED,BatchStagePlan.State.NOT_ATTEMPTED,
+                BatchStagePlan.State.NOT_ATTEMPTED),outcomes.map { it.state })
+            val saved = requireNotNull(outcomes.first().receipt)
+            assertEquals(saved,stager.revalidate(saved.operationId))
+            assertEquals(CopyPhase.FAILED,stager.checkpoint(requireNotNull(outcomes[2].operationId))?.progress?.phase)
+            assertTrue(outcomes.drop(1).all { it.receipt == null })
+            try { batch.execute({ false }) { _,_ -> error("replayed") }; fail("Replay accepted") }
+            catch (_: java.io.IOException) {}
+            val cancelled = requireNotNull(BatchStagePlan.create(source,selected,target))
+                .execute({ true }) { _,_ -> error("cancelled source opened") }
+            assertEquals(BatchStagePlan.State.CANCELLED,cancelled.first().state)
+            assertEquals(BatchStagePlan.State.SKIPPED,cancelled[1].state)
+            assertTrue(cancelled.drop(2).all { it.state == BatchStagePlan.State.NOT_ATTEMPTED })
+        } finally { root.toFile().deleteRecursively() }
     }
     @Test fun targetConflictsUseCompatibilityCaseAndTrailingDots() {
         val a = file("a","test.txt")

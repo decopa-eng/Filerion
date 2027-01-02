@@ -44,3 +44,69 @@ internal object BatchCopyPolicy {
         return BatchCopyPreview(rows, total, total <= MAX_TOTAL_BYTES)
     }
 }
+
+/** A one-shot private staging plan for an exact complete, bound selection
+ * and advisory target observation. It never grants target writes or removal.
+ * Each successful item has its own SafeCore journal and receipt. */
+internal class BatchStagePlan private constructor(
+    val source: DirectoryResult.Entries, val target: DirectoryResult.Entries,
+    rows: List<BatchCopyRow>
+) {
+    val rows: List<BatchCopyRow> = java.util.Collections.unmodifiableList(ArrayList(rows))
+    private val consumed = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    enum class State { SKIPPED, PREPARED, FAILED, CANCELLED, NOT_ATTEMPTED }
+    data class Outcome(val row: BatchCopyRow, val state: State,
+                       val operationId: java.util.UUID? = null,
+                       val receipt: PrivateStageReceipt? = null)
+
+    /** Trusted synchronous scoped staging adapter only. Stop on first
+     * failure/cancel; never roll back or retry any earlier item. */
+    fun execute(cancelled: () -> Boolean,
+                stage: (DirectoryEntry,java.util.UUID) -> PrivateStageReceipt): List<Outcome> {
+        if (!consumed.compareAndSet(false,true)) throw java.io.IOException("Batch plan already consumed")
+        var stopped = false
+        val outcomes = rows.map { row ->
+            when {
+                row.status != BatchCopyStatus.AVAILABLE_IN_SNAPSHOT -> Outcome(row,State.SKIPPED)
+                stopped -> Outcome(row,State.NOT_ATTEMPTED)
+                cancelled() || Thread.currentThread().isInterrupted -> {
+                    stopped = true
+                    Outcome(row,State.CANCELLED)
+                }
+                else -> {
+                    val id = java.util.UUID.randomUUID()
+                    try {
+                        val receipt = stage(row.source,id)
+                        if (receipt.operationId != id || receipt.evidence.bytes != row.source.sizeBytes)
+                            throw java.io.IOException("Batch receipt mismatch")
+                        Outcome(row,State.PREPARED,id,receipt)
+                    } catch (failure: Exception) {
+                        stopped = true
+                        if (failure is InterruptedException) Thread.currentThread().interrupt()
+                        Outcome(row,if (failure is StagedCopy.Cancelled ||
+                            failure is InterruptedException || Thread.currentThread().isInterrupted ||
+                            cancelled()) State.CANCELLED else State.FAILED,id)
+                    }
+                }
+            }
+        }
+        return java.util.Collections.unmodifiableList(outcomes)
+    }
+
+    companion object {
+        const val MAX_ITEMS = 32
+        fun create(source: DirectoryResult.Entries, selected: List<DirectoryEntry>,
+                   target: DirectoryResult.Entries): BatchStagePlan? {
+            val a = source.treeIdentity ?: return null
+            val b = target.treeIdentity ?: return null
+            if (!source.complete || !target.complete || selected.size !in 1..MAX_ITEMS ||
+                (a.authority == b.authority && a.folderId == b.folderId)) return null
+            val preview = BatchCopyPolicy.plan(source,selected,target,a.authority == b.authority)
+                ?: return null
+            if (!preview.withinBudget || preview.rows.none {
+                    it.status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT }) return null
+            return BatchStagePlan(source,target,preview.rows)
+        }
+    }
+}
