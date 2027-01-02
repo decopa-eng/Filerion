@@ -2203,14 +2203,124 @@
             "conclusion": null
           },
           "prior_planning": 53255319702
+        },
+        {
+          "source": "20312c6167574a6a3468174d2e2b0d2978544b2b",
+          "foundation_run": 53255319657,
+          "job": 164921751503,
+          "planning_run": 53255319702,
+          "tests": 888,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6063925,
+          "apk_sha256": "6289d0f7bcd8edb3b5bd146edf43b2fe24ee551becab1ca42e9ada3c62b3867e",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all seven ConditionalMoveTest and all six ConditionalPublicationTest methods passed, including persistent publication journal reopen and corruption. Synthetic provider and host filesystem only; device and release not_run."
+        },
+        {
+          "source": "20312c6167574a6a3468174d2e2b0d2978544b2b",
+          "review": "RP-007 updated 12-criterion candidate evidence and residuals; not acceptance",
+          "criteria": [
+            {
+              "test": "TST-006",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.conditionalRemovalRequiresPendingJournalAndExactRetainedTarget",
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Synthetic conditional removal with exact version/retained target. Production adapter unavailable."
+            },
+            {
+              "test": "TST-015",
+              "prior_passed_methods": [
+                "BatchRenamePolicyTest.collisionsWithExistingNamesAndOtherProposalsNeverAdmit",
+                "ConditionalPublicationTest.nativeRenameRequiresFreshExclusiveNameAndExactIdentity"
+              ],
+              "bounded_scope_and_residual": "Native rename candidate verifies exact identity and exclusive name in synthetic adapter; actual provider and UI runtime remain unqualified."
+            },
+            {
+              "test": "TST-062",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Version-checked staged text save remains RP-032 dependent scope; not established by move tests."
+            },
+            {
+              "test": "TST-064",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Transactional binary save remains RP-033 dependent scope; no in-place effect admitted by this candidate."
+            },
+            {
+              "test": "TST-068",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Format-aware scrub and decode verification remain RP-035; no metadata mutation established here."
+            },
+            {
+              "test": "TST-176",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.unknownContractAliasVersionOrRetentionNeverRemovesSource",
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Candidate fail-closed contract only; actual version and retained target guarantees unqualified."
+            },
+            {
+              "test": "TST-180",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Synthetic adapter enforces exact versions at effect; no unconditioned path-delete fallback. Actual provider not qualified."
+            },
+            {
+              "test": "TST-192",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Metadata read/write/remove matrix and unsupported-field preservation remain RP-035; no format-specific acceptance."
+            },
+            {
+              "test": "TST-293",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.ambiguousAcknowledgementOrConfirmationFailureNeverReplays",
+                "ConditionalMoveTest.persistentMoveJournalRejectsDifferentIntentCorruptionAndMissingPriorRecord",
+                "ConditionalPublicationTest.verifiedReplacementRetainsSourceAndExactOldTargetRecovery",
+                "ConditionalPublicationTest.changedTargetSourceGrantOrProtectionAtEffectCannotOverwrite",
+                "ConditionalPublicationTest.uncertainPublicationAndMissingPendingJournalNeverReplay"
+              ],
+              "bounded_scope_and_residual": "Synthetic conditional replacement protects original and old-target recovery, fails closed on changed inputs and unknown outcomes. Production replacement effect unqualified."
+            },
+            {
+              "test": "TST-295",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Actual metadata changes and resolution/unchanged content require format-specific qualification; not implemented."
+            },
+            {
+              "test": "TST-387",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.persistentMoveJournalReopensAndNeverReplaysConfirmedOrPendingEffect",
+                "ConditionalPublicationTest.verifiedReplacementRetainsSourceAndExactOldTargetRecovery",
+                "ConditionalPublicationTest.persistentPublicationJournalPreservesConfirmedAndPendingRecords"
+              ],
+              "bounded_scope_and_residual": "Generic candidate replacement and host journal semantics verified; actual transactional editor save and provider behavior remain RP-032/RP-033."
+            },
+            {
+              "test": "TST-399",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.ambiguousAcknowledgementOrConfirmationFailureNeverReplays",
+                "ConditionalPublicationTest.uncertainPublicationAndMissingPendingJournalNeverReplay",
+                "ConditionalPublicationTest.persistentPublicationJournalRejectsChangedRecoveryAndCorruptSlots"
+              ],
+              "bounded_scope_and_residual": "Synthetic replacement and host persistent journal protect uncertainty and forbid replay; production publication and physical durability remain unqualified."
+            }
+          ],
+          "qualification": "Actual exact host receipts for named methods; five format-specific rows remain without direct evidence; historical publication recovery UI in promoted candidate requires new CI."
+        },
+        {
+          "base": "670006771f085cfcddd4631fa1dc1ad591462f56",
+          "scope": "Historical publication recovery candidate promoted after exact passing preceding CI and unchanged main. Shared bounded decoder, separate recovery categories and read-only display; no effect or writer enabled."
         }
       ],
       "residual_blockers": [
-        "Preceding conditional publication/persistent journal and new historical recovery integration require exact build/lint/regression receipts (888 expected).",
+        "Promoted historical publication recovery integration requires exact changed-source build/lint/regression (888 expected).",
         "Qualified production provider effects and production journal workspace writer remain open. Actual provider identity, atomicity, durability, aliases and device behavior unqualified; no destructive path enabled.",
         "Dependent version-checked text/binary save and format-specific scrub remain open under RP-032/RP-033/RP-035; no silent scope exclusion."
       ],
-      "next_action": "Read preceding Foundation 53255319657 result, correct concrete failures only, then promote rp007-publication-recovery-candidate on unchanged main and verify exact cumulative Foundation (888 expected). Reassess twelve criteria; explicitly distinguish verified candidate semantics from production effects. No repeated micro-revision, unqualified provider effect or full acceptance claim."
+      "next_action": "Verify exact cumulative Foundation (888 expected) and Planning. If successful, record bounded candidate software verification with explicit unresolved production and format-specific scope; proceed with independent RP-008 admitted work without enabling unqualified destructive effects. Do not repeat verified candidate work without concrete defect."
     },
     {
       "id": "RP-008",
