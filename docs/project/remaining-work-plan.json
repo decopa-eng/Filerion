@@ -4717,10 +4717,16 @@
         {
           "base": "1e0aca5df648d80acc24eb8d42422796b8e91602",
           "scope": "DNS-SD retained stale numeric endpoint after an exact service update removed all usable addresses or changed port/type. Replace accumulating callback set with single-use sticky hint: require one current on-link endpoint, reject withdrawal/change/ambiguity/oversize, never revive after loss or delivery. Filter against exact approved link at update, preserve independent pinned TLS and explicit endpoint confirmation. Advertising checks live authority before registration/after registration and on late registered callback; request unregister on denied/renamed/type/port mismatch. Android asynchronous unregister and actual network scoping remain unqualified. One deterministic host regression; 934 expected. No new permission/dependency."
+        },
+        {
+          "source": "0c241582dfb0c2aead205bbabae5bbb31ba82b48",
+          "run": 53302606287,
+          "job": 165072666657,
+          "scope": "Exact 932/932 Foundation, 146 reports, zero failures/errors/skips; signed standard 6383125-byte zero-permission and signed lint-passing Connect 6383237-byte two-permission APK. Pairing mutation authority regression verified; Planning passed."
         }
       ],
       "residual_blockers": [
-        "Planning 53303273874 passed. 932-test Foundation 53302606287 in progress and 933-test Foundation 53303273813 pending at review; changed 934-test Foundation/Planning required.",
+        "Exact 932-test pairing authority Foundation 53302606287 and Planning passed; receipt retained. 933-test Foundation 53303273813 and 934-test Foundation 53303891110 pending at review.",
         "Android Network identity, network-bound socket and DNS-SD scope and actual unregister/device behavior unqualified; controlled 19-criterion coverage remains to reconcile. No production or canonical PASS."
       ],
       "next_action": "Review exact changed CI results and map 19 RP-021 criteria to existing bounded peer evidence; retain actual network identity/OS scope as explicit residual or blocker rather than repeatedly changing verified code."
