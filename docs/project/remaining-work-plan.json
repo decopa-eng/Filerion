@@ -3728,13 +3728,17 @@
             }
           ],
           "qualification": "Shared read-only/backup safety and passive streaming fixture verified; DEP-012 provenance/license gate is not satisfied. No owner scope exclusion, full task acceptance or canonical PASS."
+        },
+        {
+          "base": "a9599cec21e2c3fee7fab137d640abf2a774e038",
+          "scope": "New Gradle exported-keyring stripping root cause; independently scoped JSR305 full key candidate and AOSP R8 exact binary checksum corroboration. Passive certified-key retrieval and exact strict signature trial configured; no run or admission yet. AndroidX expired result unchanged. See docs/project/VAULT-DEPENDENCY-ALTERNATIVES.md."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Reopen only for materially new exact provenance/graph/license evidence or concrete defect; no repeat unchanged probes. Production-dependent features remain gated."
+      "next_action": "Review the new bounded certificate-recovery run (independently pinned fingerprints, full certified import, exact JAR/source signature verification). Resolve only material residual license/source/AndroidX evidence; no unchanged retries or production adoption."
     },
     {
       "id": "RP-012",

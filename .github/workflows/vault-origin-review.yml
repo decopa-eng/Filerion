@@ -1,10 +1,10 @@
-name: Vault scoped publisher signature review
+name: Vault scoped publisher certificate recovery
 
 on:
   push:
     branches: [main]
     paths:
-      - 'scripts/probe_vault_publisher.py'
+      - 'scripts/probe_vault_certified_keys.py'
       - 'docs/research/vault-publisher-keys/**'
       - 'docs/quality/VAULT-PUBLISHER-TRUST-LEADS.json'
       - 'docs/quality/VAULT-ORIGIN-52229154319.json'
@@ -42,8 +42,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Verify exact binary and source signatures against scoped public keys
-        run: python3 -B scripts/probe_vault_publisher.py
+      - name: Recover full scoped certificates and verify pinned artifact pairs
+        run: python3 -B scripts/probe_vault_certified_keys.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --
