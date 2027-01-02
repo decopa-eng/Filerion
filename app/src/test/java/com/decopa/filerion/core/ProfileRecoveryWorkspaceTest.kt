@@ -37,12 +37,18 @@ class ProfileRecoveryWorkspaceTest {
             val receiptA = owner.stage(sessionA,grantA,scope,id,1,{ true },{ byteArrayOf(1).inputStream() })
             assertEquals(receiptA.evidence,owner.inventory(sessionA).candidates.single().checkpoint.evidence)
             val sessionB = unlock(owner,snapshot,b)
+            assertFalse(owner.permitsSession(sessionA))
+            assertTrue(owner.permitsSession(sessionB))
             assertFalse(owner.permitsDelivery(sessionA))
             denied { owner.inventory(sessionA) }
             denied { owner.stage(sessionB,grantA,scope,id,1,{ true },{ error("Old grant opened source") }) }
             assertTrue(owner.inventory(sessionB).candidates.isEmpty())
             val grantB = requireNotNull(owner.admitRead(sessionB,scope) { true })
-            val receiptB = owner.stage(sessionB,grantB,scope,id,1,{ true },{ byteArrayOf(2).inputStream() })
+            // Late cleanup from the old profile cannot revoke this grant.
+            owner.revoke(grantA)
+            val replacement = requireNotNull(owner.admitRead(sessionB,scope) { true })
+            owner.revoke(grantB)
+            val receiptB = owner.stage(sessionB,replacement,scope,id,1,{ true },{ byteArrayOf(2).inputStream() })
             assertNotEquals(receiptA.evidence,receiptB.evidence)
             val freshA = unlock(owner,snapshot,a)
             assertEquals(receiptA.evidence,owner.inventory(freshA).candidates.single().checkpoint.evidence)

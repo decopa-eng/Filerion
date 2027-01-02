@@ -20,13 +20,13 @@ import android.widget.TextView
 import com.decopa.filerion.core.ExportRequestCodes
 import com.decopa.filerion.core.ProfileCatalog
 import com.decopa.filerion.core.ProfileRecoveryWorkspace
+import com.decopa.filerion.core.ProfileScreenOwner
 import com.decopa.filerion.core.RecoveryInventory
 import com.decopa.filerion.core.SinglePickerResult
 import com.decopa.filerion.core.WorkspaceAccessBroker
 import com.decopa.filerion.storage.AppProfileWorkspace
 import com.decopa.filerion.storage.SafProfileDocument
 import java.io.IOException
-import java.util.UUID
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.SynchronousQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -39,6 +39,7 @@ internal class ProfileRecoveryActivity : Activity() {
     private companion object {
         const val NEXT = "profile_next_request"
         const val DISPLAY_MS = 60_000L
+        val screens = ProfileScreenOwner()
         val worker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
         val cancellationWorker = ThreadPoolExecutor(0,1,20L,TimeUnit.SECONDS,SynchronousQueue<Runnable>())
     }
@@ -64,6 +65,7 @@ internal class ProfileRecoveryActivity : Activity() {
     private data class Opened(val catalog: ProfileCatalog.Snapshot,val profile: ProfileCatalog.Profile,
                               val session: WorkspaceAccessBroker.Session,val inventory: RecoveryInventory)
     private lateinit var owner: ProfileRecoveryWorkspace
+    private var lease: ProfileScreenOwner.Lease? = null
     private var active = false
     private var focused = false
     private var requests = ExportRequestCodes()
@@ -82,6 +84,11 @@ internal class ProfileRecoveryActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        lease = screens.acquire()
+        if (lease == null) {
+            finish()
+            return
+        }
         owner = AppProfileWorkspace.get(applicationContext)
         requests = ExportRequestCodes(savedInstanceState?.getInt(NEXT,ExportRequestCodes.LAST+1)
             ?: ExportRequestCodes.FIRST)
@@ -93,32 +100,54 @@ internal class ProfileRecoveryActivity : Activity() {
     }
     override fun onResume() {
         super.onResume()
+        if (!screens.owns(lease)) return
         active = true
-        val next = ready
+        render()
+        drainReady()
+    }
+
+    private fun drainReady() {
+        if (!active || !screens.owns(lease) || !hasWindowFocus()) return
+        val next = ready ?: return
         ready = null
-        if (next != null) next() else render()
+        next()
     }
     override fun onPause() {
         active = false
         focused = false
+        if (!screens.owns(lease)) {
+            super.onPause()
+            return
+        }
+        ready = null
         clearDisplay(preserveChallenge=pending is Pending.Profile)
         render()
         super.onPause()
     }
     override fun onDestroy() {
-        pending = null
-        ready = null
-        requests.clear()
-        clearDisplay()
+        val held = lease
+        if (held != null && screens.owns(held)) {
+            active = false
+            pending = null
+            ready = null
+            requests.clear()
+            clearDisplay()
+            screens.release(held)
+        }
+        lease = null
         super.onDestroy()
     }
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        if (!screens.owns(lease)) return
         val lost = focused && !hasFocus
         focused = hasFocus
         if (active && lost && pending == null) {
+            ready = null
             clearDisplay()
             render()
+        } else if (active && hasFocus) {
+            drainReady()
         }
     }
 
@@ -224,6 +253,7 @@ internal class ProfileRecoveryActivity : Activity() {
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int,resultCode: Int,data: Intent?) {
         super.onActivityResult(requestCode,resultCode,data)
+        if (!screens.owns(lease)) return
         val expected = pending ?: return
         if (expected.request != requestCode || !requests.consume(requestCode)) return
         pending = null
@@ -254,7 +284,9 @@ internal class ProfileRecoveryActivity : Activity() {
                 action
             }
         }
-        if (active) resume() else ready = resume
+        if (!screens.owns(lease)) return
+        ready = resume
+        drainReady()
     }
 
     private fun fresh(start: Long,resultCode: Int): Boolean {
@@ -269,7 +301,8 @@ internal class ProfileRecoveryActivity : Activity() {
     }
 
     private fun <T : Any> dispatch(action: (Work) -> T,deliver: (T) -> Unit) {
-        if (!active || work != null || pending != null) return
+        if (!active || !screens.owns(lease) || !hasWindowFocus() ||
+            work != null || pending != null) return
         val running = Work()
         work = running
         render()
@@ -281,9 +314,10 @@ internal class ProfileRecoveryActivity : Activity() {
                 } catch (_: Exception) { null }
                 if (running.stopped()) owner.lock()
                 runOnUiThread {
-                    if (!active || work !== running || running.stopped()) return@runOnUiThread
+                    if (!active || !screens.owns(lease) || work !== running ||
+                        running.stopped()) return@runOnUiThread
                     work = null
-                    if (result == null) denied() else { deliver(result); render() }
+                    if (!hasWindowFocus() || result == null) denied() else { deliver(result); render() }
                 }
             }
         } catch (_: RejectedExecutionException) {
@@ -336,6 +370,7 @@ internal class ProfileRecoveryActivity : Activity() {
     }
 
     private fun render() {
+        if (!screens.owns(lease)) return
         if (displayStart != null && !visibleNow() && pending == null) clearDisplay()
         val identity = Any()
         screen = identity
@@ -350,9 +385,9 @@ internal class ProfileRecoveryActivity : Activity() {
         fun button(label: String,action: () -> Unit) {
             column.addView(Button(this).apply {
                 text = label
-                isEnabled = active && pending == null && work == null
+                isEnabled = active && pending == null && ready == null && work == null
                 setOnClickListener {
-                    if (active && hasWindowFocus() && screen === identity && pending == null && work == null) action()
+                    if (active && hasWindowFocus() && screen === identity && pending == null && ready == null && work == null) action()
                 }
             })
         }

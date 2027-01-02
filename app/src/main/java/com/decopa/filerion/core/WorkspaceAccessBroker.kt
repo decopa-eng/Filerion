@@ -115,6 +115,11 @@ internal class WorkspaceAccessBroker(profileIds: Set<UUID>,private val clock: ()
         grants.remove(scope)
     }
 
+    /** End only the exact association, never a replacement token. */
+    @Synchronized fun revoke(grant: Grant) {
+        if (grants[grant.scope] === grant) revoke(grant.scope)
+    }
+
     /** Check the exact intended profile, scope, operation and session before
      * and after live observation. Observed denial invalidates the association
      * even if platform permission returns. No automatic grant restoration. */

@@ -27,7 +27,7 @@ internal class SafProfileDocument(private val context: Context) {
         val id = DocumentsContract.getDocumentId(uri)
         if (uri != DocumentsContract.buildDocumentUri(authority,id)) throw IOException("Noncanonical document")
         fun live(): Boolean = !stopped() && !signal.isCanceled &&
-            context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
+            owner.permitsSession(session) && context.checkUriPermission(uri,Process.myPid(),Process.myUid(),
                 Intent.FLAG_GRANT_READ_URI_PERMISSION) == PackageManager.PERMISSION_GRANTED
         fun requireLive() { if (!live()) throw SecurityException("Read scope unavailable") }
         fun observe(): Observation {
@@ -53,7 +53,9 @@ internal class SafProfileDocument(private val context: Context) {
                 Observation(id,mime,bytes,modified)
             }
         }
+        if (!owner.permitsDelivery(session)) throw SecurityException("Profile unavailable")
         val before = observe()
+        if (!owner.permitsDelivery(session)) throw SecurityException("Profile unavailable")
         // The exact single-document scope is its own root, not a tree grant.
         val scope = WorkspaceAccessBroker.Scope(authority,id,id,"raw:"+before.mime,null,
             WorkspaceAccessBroker.Operation.READ)
@@ -76,7 +78,7 @@ internal class SafProfileDocument(private val context: Context) {
                 }
             },stopped)
         } finally {
-            owner.revoke(scope)
+            owner.revoke(grant)
         }
     }
 }

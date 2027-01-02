@@ -101,7 +101,11 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
             ?.takeIf { binding === owner }
     }
 
-    fun revoke(scope: WorkspaceAccessBroker.Scope) { binding?.broker?.revoke(scope) }
+    /** A late cleanup must not revoke a different profile or new grant. */
+    fun revoke(grant: WorkspaceAccessBroker.Grant) {
+        val current = binding ?: return
+        current.broker.revoke(grant)
+    }
 
     fun stage(session: WorkspaceAccessBroker.Session,grant: WorkspaceAccessBroker.Grant,
               scope: WorkspaceAccessBroker.Scope,id: UUID,expectedBytes: Long,
@@ -147,6 +151,13 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
         if (location(owner,session) != owned.path || cancelled()) reject()
         return result
     }
+
+    /** Cheap current-session observation for adapter metadata/stream
+     * boundaries; no catalog read or provider operation. */
+    fun permitsSession(session: WorkspaceAccessBroker.Session): Boolean = try {
+        owner(session)
+        true
+    } catch (_: IOException) { false }
 
     fun permitsDelivery(session: WorkspaceAccessBroker.Session): Boolean = try {
         val owner = owner(session)
