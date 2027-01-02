@@ -10,6 +10,8 @@ import android.os.PatternMatcher
 import android.os.SystemClock
 import android.os.ext.SdkExtensions
 import com.decopa.filerion.core.PeerTransferCard
+import com.decopa.filerion.core.PeerDiscoveryHint
+import java.net.InetAddress
 import com.decopa.filerion.core.StagedCopy
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -39,17 +41,23 @@ internal object PeerDiscovery {
     }
 
     @Suppress("DEPRECATION")
-    fun advertise(context: Context, session: UUID, port: Int): AutoCloseable {
+    fun advertise(context: Context, session: UUID, port: Int,
+                  stopped: () -> Boolean): AutoCloseable {
         if (port !in 1024..65535) throw IOException("Invalid discovery port")
         val manager = manager(context)
         val name = PeerTransferCard.discoveryName(session)
         val closed = AtomicBoolean(false)
+        fun denied(): Boolean = try {
+            stopped() || !LocalNetworkAccess.granted(context)
+        } catch (_: Exception) { true }
+        if (denied()) throw StagedCopy.Cancelled()
         val listener = object : NsdManager.RegistrationListener {
             private fun unregister() {
                 try { manager.unregisterService(this) } catch (_: Exception) {}
             }
             override fun onServiceRegistered(info: NsdServiceInfo) {
-                if (closed.get() || info.serviceName != name) {
+                if (closed.get() || denied() || info.serviceName != name ||
+                    info.serviceType.trimEnd('.') != TYPE || info.port != port) {
                     closed.set(true)
                     unregister()
                 }
@@ -63,11 +71,19 @@ internal object PeerDiscovery {
             serviceType = TYPE
             this.port = port
         }
-        manager.registerService(info,NsdManager.PROTOCOL_DNS_SD,listener)
-        return AutoCloseable {
+        val registration = AutoCloseable {
             if (closed.compareAndSet(false,true)) {
                 try { manager.unregisterService(listener) } catch (_: Exception) {}
             }
+        }
+        try {
+            if (denied()) throw StagedCopy.Cancelled()
+            manager.registerService(info,NsdManager.PROTOCOL_DNS_SD,listener)
+            if (denied()) throw StagedCopy.Cancelled()
+            return registration
+        } catch (failure: Exception) {
+            registration.close()
+            throw failure
         }
     }
 
@@ -76,38 +92,28 @@ internal object PeerDiscovery {
      * Return one unambiguous numeric routing hint, never start a connection.
      */
     @SuppressLint("NewApi")
-    fun find(context: Context, session: UUID, stopped: () -> Boolean): InetSocketAddress? {
+    fun find(context: Context, session: UUID, admits: (InetAddress) -> Boolean,
+             stopped: () -> Boolean): InetSocketAddress? {
         val manager = manager(context)
         val name = PeerTransferCard.discoveryName(session)
         val request = DiscoveryRequest.Builder(TYPE)
             .setServiceNameFilter(PatternMatcher(name,PatternMatcher.PATTERN_LITERAL))
             .build()
-        val lock = Any()
-        val candidates = LinkedHashSet<InetSocketAddress>()
-        var failed = false
-        var finished = false
+        val hint = PeerDiscoveryHint(admits)
         val callback = object : NsdManager.ServiceInfoCallback {
-            override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) {
-                synchronized(lock) { failed = true }
-            }
-            override fun onServiceInfoCallbackUnregistered() {
-                synchronized(lock) { if (!finished) failed = true }
-            }
-            override fun onServiceLost() { synchronized(lock) { failed = true } }
+            override fun onServiceInfoCallbackRegistrationFailed(errorCode: Int) { hint.invalidate() }
+            override fun onServiceInfoCallbackUnregistered() { hint.invalidate() }
+            override fun onServiceLost() { hint.invalidate() }
             override fun onServiceLost(info: NsdServiceInfo) {
-                if (info.serviceName == name) synchronized(lock) { failed = true }
+                if (info.serviceName == name) hint.invalidate()
             }
             override fun onServiceUpdated(info: NsdServiceInfo) {
-                if (info.serviceName != name || info.serviceType.trimEnd('.') != TYPE) return
-                synchronized(lock) {
-                    if (finished || failed) return
-                    if (info.hostAddresses.size > 8) { failed = true; return }
-                    for (address in info.hostAddresses) {
-                        val endpoint = PeerTransferCard.discoveryEndpoint(address,info.port) ?: continue
-                        candidates.add(endpoint)
-                        if (candidates.size > 1) { failed = true; return }
-                    }
+                if (info.serviceName != name) return
+                if (info.serviceType.trimEnd('.') != TYPE) {
+                    hint.invalidate()
+                    return
                 }
+                hint.update(info.hostAddresses,info.port)
             }
         }
         val started = SystemClock.elapsedRealtime()
@@ -120,17 +126,14 @@ internal object PeerDiscovery {
             manager.registerServiceInfoCallback(request,Executor { it.run() },callback)
             while (SystemClock.elapsedRealtime()-started < FIND_MS) {
                 check()
-                if (synchronized(lock) { failed }) return null
+                if (hint.failed()) return null
                 try { Thread.sleep(100L) }
                 catch (_: InterruptedException) { Thread.currentThread().interrupt(); throw StagedCopy.Cancelled() }
             }
             check()
-            return synchronized(lock) {
-                finished = true
-                if (failed) null else candidates.singleOrNull()
-            }
+            return hint.finish()
         } finally {
-            synchronized(lock) { finished = true }
+            hint.invalidate()
             try { manager.unregisterServiceInfoCallback(callback) } catch (_: Exception) {}
         }
     }

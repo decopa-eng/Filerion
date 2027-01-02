@@ -66,4 +66,40 @@ class PeerSubnetTest {
         assertTrue(link().admitsRemote(remote))
     }
 
+    @Test fun discoveryHintRejectsWithdrawnAmbiguousOrChangedEndpointWithoutRevival() {
+        val local = ip(192,168,12,9)
+        val first = ip(192,168,12,10)
+        val second = ip(192,168,12,11)
+        val outside = ip(192,168,13,10)
+        fun hint() = PeerDiscoveryHint { PeerSubnet.admits(local,24,it) }
+        val valid = hint()
+        valid.update(listOf(first,first,outside),47473)
+        valid.update(listOf(first),47473)
+        assertEquals(java.net.InetSocketAddress(first,47473),valid.finish())
+        valid.update(listOf(first),47473)
+        assertNull(valid.finish())
+        for ((addresses,port) in listOf(
+            emptyList<InetAddress>() to 47473,
+            listOf(outside) to 47473,
+            listOf(first,second) to 47473,
+            listOf(second) to 47473,
+            listOf(first) to 47474,
+            listOf(first) to 0,
+            List(9) { first } to 47473)) {
+            val stale = hint()
+            stale.update(listOf(first),47473)
+            stale.update(addresses,port)
+            assertTrue(stale.failed())
+            stale.update(listOf(first),47473)
+            assertNull(stale.finish())
+        }
+        val lost = hint()
+        lost.update(listOf(first),47473)
+        lost.invalidate()
+        assertNull(lost.finish())
+        val unavailable = PeerDiscoveryHint { throw SecurityException("Scope unavailable") }
+        unavailable.update(listOf(first),47473)
+        assertTrue(unavailable.failed())
+    }
+
 }

@@ -310,7 +310,7 @@ internal class PeerTransferActivity : Activity() {
                 val endpoint = try {
                     work.check()
                     if (link.stopped(force = true)) throw StagedCopy.Cancelled()
-                    PeerDiscovery.find(applicationContext,preview.offer.session) {
+                    PeerDiscovery.find(applicationContext,preview.offer.session,link::admitsRemote) {
                         work.stopped() || !hasNetwork() || link.stopped()
                     }?.takeIf { endpoint ->
                         !link.stopped(force = true) && endpoint.address?.let(link::admitsRemote) == true
@@ -393,7 +393,9 @@ internal class PeerTransferActivity : Activity() {
                             val announcement: ((Int) -> AutoCloseable)? =
                                 if (advertise) { bound ->
                                     if (stopped() || link.stopped(force = true)) throw StagedCopy.Cancelled()
-                                    PeerDiscovery.advertise(applicationContext,preview.offer.session,bound)
+                                    PeerDiscovery.advertise(applicationContext,preview.offer.session,bound) {
+                                        stopped() || link.stopped(force = true)
+                                    }
                                 } else null
                             result = requireNotNull(prepared.executeAccept(
                                 InetSocketAddress(local,port),remote,::stopped,announcement) {

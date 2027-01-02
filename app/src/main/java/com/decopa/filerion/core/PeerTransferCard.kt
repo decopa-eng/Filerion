@@ -157,3 +157,42 @@ internal object PeerTransferCard {
         return text.toIntOrNull()?.takeIf { it in 1024..65535 }
     }
 }
+
+/** A discovery result is only a routing hint. Reject conflicting, lost or
+ * withdrawn observations permanently rather than retaining a stale endpoint.
+ * Callbacks are serialized here; network/permission authority is checked by
+ * the owning foreground operation independently. */
+internal class PeerDiscoveryHint(private val admits: (InetAddress) -> Boolean) {
+    private var candidate: InetSocketAddress? = null
+    private var terminal = false
+
+    @Synchronized fun update(addresses: List<InetAddress>, port: Int) {
+        if (terminal) return
+        if (addresses.size !in 1..8) { invalidate(); return }
+        val endpoints = try {
+            addresses.mapNotNull { PeerTransferCard.discoveryEndpoint(it,port) }
+                .filter { admits(it.address) }.distinct()
+        } catch (_: Exception) { invalidate(); return }
+        val next = endpoints.singleOrNull()
+        if (next == null || (candidate != null && candidate != next)) {
+            invalidate()
+            return
+        }
+        candidate = next
+    }
+
+    @Synchronized fun invalidate() {
+        terminal = true
+        candidate = null
+    }
+
+    @Synchronized fun failed(): Boolean = terminal
+
+    @Synchronized fun finish(): InetSocketAddress? {
+        if (terminal) return null
+        val result = candidate
+        invalidate()
+        return result
+    }
+    override fun toString() = "PeerDiscoveryHint(redacted)"
+}

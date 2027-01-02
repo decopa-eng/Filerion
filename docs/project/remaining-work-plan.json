@@ -4713,13 +4713,17 @@
         {
           "base": "0c241582dfb0c2aead205bbabae5bbb31ba82b48",
           "scope": "Local network continuity defect: previous discovery/transfer worker created a fresh interface snapshot after explicit confirmation. Now capture exact per-address PeerLocalLink during approved inventory refresh, retain it through discovery hint/confirmation/worker/connection admission, force immediate recheck before effect and hint delivery, use sticky throttled checks only during I/O. Observed permission/link loss retires prior inventory and hints; completed private receipt/local save survives. One focused deterministic regression, cumulative 933 expected. No new permission/dependency; interface sampling cannot prove actual Android Network identity, unchanged SSID/network replacement or scope Android DNS-SD to a single network."
+        },
+        {
+          "base": "1e0aca5df648d80acc24eb8d42422796b8e91602",
+          "scope": "DNS-SD retained stale numeric endpoint after an exact service update removed all usable addresses or changed port/type. Replace accumulating callback set with single-use sticky hint: require one current on-link endpoint, reject withdrawal/change/ambiguity/oversize, never revive after loss or delivery. Filter against exact approved link at update, preserve independent pinned TLS and explicit endpoint confirmation. Advertising checks live authority before registration/after registration and on late registered callback; request unregister on denied/renamed/type/port mismatch. Android asynchronous unregister and actual network scoping remain unqualified. One deterministic host regression; 934 expected. No new permission/dependency."
         }
       ],
       "residual_blockers": [
-        "Exact 931-test global lock Foundation and Planning passed, receipt retained. Pairing mutation 932 Foundation 53302606287 in_progress; changed 933-test Foundation/Planning required.",
-        "Actual Android Network identity/socket and DNS-SD registration scope remain unqualified without separately reviewed permission/admission change. Sampled interface continuity is not route/network identity; full 19-criterion coverage and physical/device final."
+        "Planning 53303273874 passed. 932-test Foundation 53302606287 in progress and 933-test Foundation 53303273813 pending at review; changed 934-test Foundation/Planning required.",
+        "Android Network identity, network-bound socket and DNS-SD scope and actual unregister/device behavior unqualified; controlled 19-criterion coverage remains to reconcile. No production or canonical PASS."
       ],
-      "next_action": "Review exact changed CI, then address remaining concrete listener/discovery scope and criterion evidence; do not repeat unchanged fixtures."
+      "next_action": "Review exact changed CI results and map 19 RP-021 criteria to existing bounded peer evidence; retain actual network identity/OS scope as explicit residual or blocker rather than repeatedly changing verified code."
     },
     {
       "id": "RP-022",
