@@ -849,4 +849,15 @@
     <string name="selected_media_failed">Selection or verification unavailable, changed or above the limit. No partial verification result retained.</string>
     <string name="selected_media_row">Item %1$d · %2$s\nObserved size: %3$s\nSHA-256: %4$s</string>
     <string name="storage_session_changed">Storage changed. Open folders again. Pending actions were interrupted; saved permissions and protected recovery files were not removed. Check the destination before retrying an export.</string>
+    <string name="visible_media_notice">Separate primary-storage collection view: only metadata visible to this app under current Android access rules. No collection permission is requested. Selected picker items do not enlarge this scope. Hidden media may exist; no file opening or mutation is offered here.</string>
+    <string name="visible_media_images">List visible image records</string>
+    <string name="visible_media_videos">List visible video records</string>
+    <string name="visible_media_page">%1$s · %2$d observed rows (maximum 32 per page)</string>
+    <string name="visible_media_row">%1$s\n%2$s · %3$s</string>
+    <string name="visible_media_unknown">Unknown</string>
+    <string name="visible_media_next">Next visible page</string>
+    <string name="visible_media_no_paging">More rows observed, but stable page continuation is unavailable. Refresh to start again.</string>
+    <string name="visible_media_end">No additional row was observed in this query. This does not establish collection completeness or global absence.</string>
+    <string name="visible_media_changed">Media collection changed. Refresh to start again.</string>
+    <string name="visible_media_failed">Visible collection unavailable, changed or invalid. No partial result retained.</string>
 </resources>

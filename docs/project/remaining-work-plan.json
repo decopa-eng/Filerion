@@ -537,9 +537,30 @@
         {
           "base": "740dec19836722ee2e7dae15fc436d2b2597303e",
           "scope": "Correctness-only fix: strict Cursor storage types for identity/name/MIME/length/time across listing, scoped read, destination preflight and export admission; malformed optional numbers cannot coerce to zero, destination flags use existing strict advisory parser. One targeted pure host regression; exact cumulative CI pending."
+        },
+        {
+          "source": "740dec19836722ee2e7dae15fc436d2b2597303e",
+          "foundation_run": 53228571445,
+          "planning_run": 53228571462,
+          "tests": 866,
+          "reports": 129,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact full signed standard and Connect build/lint/security passed; device not_run"
+        },
+        {
+          "source": "af6cea88df70376d9e096d4b588137753dd97587",
+          "foundation_run": 53229564280,
+          "planning_run": 53229564308,
+          "scope": "Strict provider metadata Planning passed; Foundation running at observation"
+        },
+        {
+          "base": "af6cea88df70376d9e096d4b588137753dd97587",
+          "scope": "Permissionless, primary-volume, OS-visible MediaStore image/video metadata collection separated from item picker grants; bounded keyset pages and change invalidation; CI pending"
         }
       ],
-      "next_action": "Require exact cumulative Foundation pass (867 host tests expected, standard/Connect packaged identity, lint and signature) before further feature expansion; review residual RP-003 provider coverage and explicit blockers."
+      "next_action": "Verify exact cumulative Foundation (868 expected); evaluate remaining RP-003 direct provider and unified provider-conformance scope. Full collection grant acquisition and mutation not enabled; actual MediaStore permission/paging/observer and provider evidence remains final device qualification."
     },
     {
       "id": "RP-004",

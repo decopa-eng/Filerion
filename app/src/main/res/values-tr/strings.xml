@@ -849,4 +849,15 @@
     <string name="selected_media_failed">Seçim veya doğrulama kullanılamıyor, değişmiş veya sınırı aşıyor. Kısmi doğrulama sonucu saklanmadı.</string>
     <string name="selected_media_row">Öğe %1$d · %2$s\nGözlemlenen boyut: %3$s\nSHA-256: %4$s</string>
     <string name="storage_session_changed">Depolama değişti. Klasörleri yeniden açın. Bekleyen işlemler kesildi; kayıtlı izinler ve korunan kurtarma dosyaları kaldırılmadı. Dışa aktarmayı yeniden denemeden önce hedefi denetleyin.</string>
+    <string name="visible_media_notice">Ayrı birincil depolama koleksiyonu: yalnızca mevcut Android erişim kurallarıyla uygulamaya görünür metadata. Koleksiyon izni istenmez. Seçicide seçilen öğeler bu kapsamı genişletmez. Gizli medya bulunabilir; burada dosya açma veya değiştirme sunulmaz.</string>
+    <string name="visible_media_images">Görünür görüntü kayıtlarını listele</string>
+    <string name="visible_media_videos">Görünür video kayıtlarını listele</string>
+    <string name="visible_media_page">%1$s · %2$d gözlemlenen kayıt (sayfa başına en fazla 32)</string>
+    <string name="visible_media_row">%1$s\n%2$s · %3$s</string>
+    <string name="visible_media_unknown">Bilinmiyor</string>
+    <string name="visible_media_next">Sonraki görünür sayfa</string>
+    <string name="visible_media_no_paging">Daha fazla kayıt gözlemlendi ancak güvenli sayfa devamı kullanılamıyor. Yenilemek için tekrar listeleyin.</string>
+    <string name="visible_media_end">Bu sorguda ek kayıt gözlemlenmedi. Bu, koleksiyonun tamamlandığını veya cihazda başka medya olmadığını kanıtlamaz.</string>
+    <string name="visible_media_changed">Medya koleksiyonu değişti. Yenilemek için tekrar listeleyin.</string>
+    <string name="visible_media_failed">Görünür koleksiyon kullanılamıyor, değişmiş veya geçersiz. Kısmi sonuç saklanmadı.</string>
 </resources>

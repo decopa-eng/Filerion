@@ -2,6 +2,12 @@ package com.decopa.filerion
 
 import android.app.Activity
 import android.content.Intent
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
+import com.decopa.filerion.core.VisibleMediaCollection
+import com.decopa.filerion.core.DisplayLabel
+import com.decopa.filerion.storage.AndroidVisibleMediaCollection
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -51,6 +57,9 @@ internal class SelectedMediaActivity : Activity() {
     private var result: List<SelectedMedia.Result>? = null
     private var notice: Int? = null
     private var screen = Any()
+    private var collection: VisibleMediaCollection.Page? = null
+    private var collectionObserver: ContentObserver? = null
+    private var collectionJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,6 +75,7 @@ internal class SelectedMediaActivity : Activity() {
     override fun onResume() { super.onResume(); active = true; render() }
     override fun onPause() {
         active = false
+        clearCollection()
         job?.stop()
         job = null
         selected = emptyList()
@@ -76,6 +86,7 @@ internal class SelectedMediaActivity : Activity() {
     }
     override fun onDestroy() {
         codes.clear()
+        clearCollection()
         picking = false
         selected = emptyList()
         result = null
@@ -93,6 +104,7 @@ internal class SelectedMediaActivity : Activity() {
     private fun pick() {
         if (Build.VERSION.SDK_INT < 33 || !active || picking || job != null) return
         val code = codes.allocate() ?: return
+        clearCollection()
         selected = emptyList()
         result = null
         notice = null
@@ -130,6 +142,79 @@ internal class SelectedMediaActivity : Activity() {
             else selected = rows
         }
         if (active) render()
+    }
+
+    private fun clearCollection() {
+        val observer = collectionObserver
+        collectionObserver = null
+        if (observer != null) try { contentResolver.unregisterContentObserver(observer) }
+            catch (_: RuntimeException) {}
+        collectionJob?.let { owner ->
+            owner.stop()
+            if (job === owner) job = null
+        }
+        collectionJob = null
+        collection = null
+    }
+
+    private fun listCollection(kind: VisibleMediaCollection.Kind,next: Boolean = false) {
+        if (!active || picking || job != null) return
+        val old = collection
+        val after = if (next) old?.takeIf { it.kind == kind }?.nextAfter ?: return else 0L
+        val expected = if (next) old?.stamp else null
+        clearCollection()
+        selected = emptyList()
+        result = null
+        val owner = Job()
+        job = owner
+        collectionJob = owner
+        notice = R.string.selected_media_working
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                if (collectionObserver !== this) return
+                clearCollection()
+                notice = R.string.visible_media_changed
+                if (active) render()
+            }
+        }
+        collectionObserver = observer
+        try {
+            contentResolver.registerContentObserver(AndroidVisibleMediaCollection.uri(kind),true,observer)
+        } catch (_: RuntimeException) {
+            clearCollection()
+            notice = R.string.visible_media_failed
+            render()
+            return
+        }
+        render()
+        try {
+            worker.execute {
+                var denied = false
+                val page = try {
+                    AndroidVisibleMediaCollection(applicationContext).page(kind,after,expected,
+                        owner.signal,owner::cancelled)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || job !== owner || collectionJob !== owner ||
+                        collectionObserver !== observer) return@runOnUiThread
+                    job = null
+                    collectionJob = null
+                    if (page == null || owner.cancelled()) {
+                        clearCollection()
+                        notice = if (denied) R.string.access_denied else R.string.visible_media_failed
+                    } else {
+                        collection = page
+                        notice = null
+                    }
+                    render()
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            clearCollection()
+            notice = R.string.visible_media_failed
+            render()
+        }
     }
 
     private fun inspect() {
@@ -219,7 +304,30 @@ internal class SelectedMediaActivity : Activity() {
         button(R.string.selected_media_choose,Build.VERSION.SDK_INT >= 33 && !picking && job == null) { pick() }
         if (selected.isNotEmpty()) line(getString(R.string.selected_media_count,selected.size))
         button(R.string.selected_media_inspect,selected.isNotEmpty() && !picking && job == null) { inspect() }
+        line(getString(R.string.visible_media_notice))
+        button(R.string.visible_media_images,!picking && job == null) {
+            listCollection(VisibleMediaCollection.Kind.IMAGES)
+        }
+        button(R.string.visible_media_videos,!picking && job == null) {
+            listCollection(VisibleMediaCollection.Kind.VIDEOS)
+        }
+        collection?.let { page ->
+            line(getString(R.string.visible_media_page,
+                getString(if (page.kind == VisibleMediaCollection.Kind.IMAGES)
+                    R.string.visible_media_images else R.string.visible_media_videos),page.rows.size))
+            for (row in page.rows) {
+                line(getString(R.string.visible_media_row,DisplayLabel.safe(row.name).take(256),
+                    row.mime ?: getString(R.string.visible_media_unknown),
+                    row.bytes?.let { android.text.format.Formatter.formatFileSize(this,it) }
+                        ?: getString(R.string.visible_media_unknown)))
+            }
+            if (page.nextAfter != null) button(R.string.visible_media_next,!picking && job == null) {
+                listCollection(page.kind,true)
+            } else if (page.moreObserved) line(getString(R.string.visible_media_no_paging))
+            else line(getString(R.string.visible_media_end))
+        }
         if (job != null) button(R.string.cancel_read,true) {
+            clearCollection()
             job?.stop()
             job = null
             result = null
