@@ -40,8 +40,14 @@ internal object AndroidPeerIdentity {
         } catch (_: Exception) { throw IOException("Android peer identity unavailable") }
     }
 
-    @Synchronized fun createExplicitly(): PeerLocalIdentity {
+    @Synchronized fun createExplicitly(cancelled: () -> Boolean = { false }): PeerLocalIdentity {
+        fun checkAuthority() {
+            if (Thread.currentThread().isInterrupted ||
+                (try { cancelled() } catch (_: Exception) { true }))
+                throw StagedCopy.Cancelled()
+        }
         try {
+            checkAuthority()
             if (store().containsAlias(ALIAS)) throw IOException("Existing identity must be retained")
             val now = System.currentTimeMillis()
             val serial = BigInteger(127,SecureRandom()).setBit(126)
@@ -55,6 +61,7 @@ internal object AndroidPeerIdentity {
                 .build()
             KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC,PROVIDER).apply {
                 initialize(spec)
+                checkAuthority()
                 generateKeyPair()
             }
             return load() ?: throw IOException("Generated identity unavailable")

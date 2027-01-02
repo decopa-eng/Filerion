@@ -86,8 +86,19 @@ internal class PeerTrustStore(private val directory: Path) {
         return Record(cert,raw.pin)
     }
 
+    /** Observe the exact foreground authority inside the serialized mutation.
+     * This is cooperative, not an atomic lock spanning OS key/file effects.
+     * A completed move or deletion cannot be rolled back by cancellation. */
+    private fun checkAuthority(cancelled: () -> Boolean) {
+        if (Thread.currentThread().isInterrupted ||
+            (try { cancelled() } catch (_: Exception) { true }))
+            throw StagedCopy.Cancelled()
+    }
+
     /** The fingerprint must be independently verified by explicit owner action. */
-    @Synchronized fun enroll(der: ByteArray, independentlyVerifiedSha256: String): Record {
+    @Synchronized fun enroll(der: ByteArray, independentlyVerifiedSha256: String,
+                             cancelled: () -> Boolean = { false }): Record {
+        checkAuthority(cancelled)
         if (!Files.notExists(path,LinkOption.NOFOLLOW_LINKS))
             throw IOException("Existing peer trust must be explicitly removed")
         val cert = PeerCertificateEnrollment.approve(der,independentlyVerifiedSha256)
@@ -97,11 +108,13 @@ internal class PeerTrustStore(private val directory: Path) {
         val bytes = ByteBuffer.allocate(HEADER+snapshot.size)
             .putInt(MAGIC).put(VERSION.toByte()).putInt(snapshot.size)
             .put(pin).put(snapshot).array()
+        checkAuthority(cancelled)
         val temp = Files.createTempFile(directory,".peer-trust-",".tmp")
         try {
             FileChannel.open(temp,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS).use { channel ->
                 val buffer = ByteBuffer.wrap(bytes)
                 while (buffer.hasRemaining()) {
+                    checkAuthority(cancelled)
                     if (channel.write(buffer) <= 0) throw IOException("Incomplete trust record write")
                 }
                 channel.force(true)
@@ -109,6 +122,7 @@ internal class PeerTrustStore(private val directory: Path) {
             // Single trusted owner; no concurrent external modifications allowed.
             if (!Files.notExists(path,LinkOption.NOFOLLOW_LINKS))
                 throw IOException("Peer trust changed")
+            checkAuthority(cancelled)
             Files.move(temp,path,StandardCopyOption.ATOMIC_MOVE)
             val record = read() ?: throw IOException("Peer trust record missing")
             if (!MessageDigest.isEqual(record.fingerprint(),pin) ||
@@ -126,11 +140,17 @@ internal class PeerTrustStore(private val directory: Path) {
      * observes this flag even during blocked I/O. A failed deletion does not
      * restore the revoked binding. A damaged record is not silently removed.
      */
-    @Synchronized fun forget(expectedFingerprint: ByteArray): Boolean {
+    @Synchronized fun forget(expectedFingerprint: ByteArray,
+                             cancelled: () -> Boolean = { false }): Boolean {
+        checkAuthority(cancelled)
         if (expectedFingerprint.size != 32) return false
         val raw = readRaw() ?: return false
         if (!MessageDigest.isEqual(raw.pin,expectedFingerprint)) return false
+        checkAuthority(cancelled)
         active?.close()
+        // A late denial may retire a binding without removing the trust
+        // record. Never revive the retired binding.
+        checkAuthority(cancelled)
         Files.delete(path)
         return true
     }

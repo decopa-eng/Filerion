@@ -171,6 +171,46 @@ class PeerTlsTransportTest {
         assertArrayEquals(client,reopened.enroll(client,clientHex).certificate.encoded)
     }
 
+    @Test fun revokedPairingAuthorityPreventsTrustPublicationAndDeletion() {
+        val m = material
+        val der = m.serverKeys.getCertificate("server").encoded
+        val hex = requireNotNull(PeerCertificateEnrollment.candidateFingerprint(der))
+        val root = temp.newFolder().toPath()
+        val store = PeerTrustStore(root)
+        fun reject(action: () -> Unit) {
+            try { action(); fail("Revoked trust mutation succeeded") }
+            catch (_: StagedCopy.Cancelled) { }
+        }
+        // Measure the successful path's observations instead of assuming
+        // how many writes a FileChannel needs to complete a record.
+        var observations = 0
+        store.enroll(der,hex) { observations++; false }
+        assertTrue(observations >= 4)
+        assertTrue(store.forget(m.serverPin))
+        for (stop in 1..observations) {
+            var checks = 0
+            reject { store.enroll(der,hex) { ++checks >= stop } }
+            assertNull(store.read())
+            Files.list(root).use { assertEquals(0L,it.count()) }
+        }
+        reject { store.enroll(der,hex) { throw SecurityException("Authority unavailable") } }
+        assertNull(store.read())
+        store.enroll(der,hex)
+        val binding = requireNotNull(store.bind())
+        reject { store.forget(m.serverPin) { true } }
+        assertFalse(binding.isRevoked())
+        assertArrayEquals(der,requireNotNull(store.read()).certificate.encoded)
+        var checks = 0
+        reject { store.forget(m.serverPin) { ++checks >= 3 } }
+        assertTrue(binding.isRevoked())
+        assertArrayEquals(der,requireNotNull(store.read()).certificate.encoded)
+        val fresh = requireNotNull(store.bind())
+        assertNotSame(binding,fresh)
+        assertTrue(store.forget(m.serverPin))
+        assertTrue(fresh.isRevoked())
+        assertNull(store.read())
+    }
+
     @Test fun damagedTrustRecordFailsClosedAndCannotBeSilentlyReplaced() {
         val m = material
         val der = m.serverKeys.getCertificate("server").encoded

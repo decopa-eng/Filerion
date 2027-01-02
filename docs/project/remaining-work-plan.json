@@ -4569,7 +4569,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "in_progress",
+      "status": "blocked",
       "requirement_ids": [],
       "steps": [
         "Reuse Commons Net evidence",
@@ -4607,12 +4607,18 @@
           "source": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
           "run": 53301390819,
           "scope": "Planning passed; isolated FTPS package 53301390821 remains pending at review."
+        },
+        {
+          "source": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
+          "run": 53301390821,
+          "job": 165067800567,
+          "scope": "Exact signed lint-passing 7423632-byte isolated FTPS candidate, pinned Commons Net/IO hashes, four notices and exactly two permissions; global lock/lifecycle code compiled. Planning passed. No actual remote or Android runtime, publisher trust or dependency adoption."
         }
       ],
       "residual_blockers": [
-        "Exact FTPS Planning passed; package 53301390821 not yet accepted. Commons Net/IO graph, publisher/source/distribution admission and actual TLS/provider/device remain open."
+        "Exact effective Commons Net/IO graph and publisher/source/distribution/security admission remain open. Existing explicit AUTH TLS, host/data peer and cancellation fixtures retained; actual Android TLS/provider/device unqualified."
       ],
-      "next_action": "Review exact changed package; resolve remaining material admission or transport gaps; do not rerun unchanged localhost fixtures."
+      "next_action": "Resume with material dependency or protocol security admission evidence; do not repeat unchanged successful fixtures. Continue RP-021 independently."
     },
     {
       "id": "RP-021",
@@ -4693,12 +4699,16 @@
         {
           "base": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
           "scope": "Concrete RP-021 defect: pairing and transfer screens were omitted from application-wide sensitive lock. Register both with exact process epoch; gate creation/resume, stale pairing confirmation, workers, picker results, discovery/transfer and local export. Revocation clears visible in-memory pairing/offer/receipt state and cancels owned transfer/listener/export job; private verified recovery retained. Idle public-card app switch and explicit local save without network permission preserved. Cooperative revocation does not retract completed trust write or external publication. Existing shared epoch/transfer tests reused; changed app Foundation/Planning required, no new permissions or dependency."
+        },
+        {
+          "base": "96b9cb15763de0181357aa347d103eff3861aaa7",
+          "scope": "Pairing worker's pre-action epoch check did not reach persistent mutation: add cooperative cancellation inside serialized PeerTrustStore enrollment before temporary file/write and immediately before atomic publication, and forget before binding revocation/deletion; cancelled temporary records removed, late denied forget retains trust but never revives a revoked binding. AndroidKeyStore checks exact live authority immediately before key generation; no destructive rollback of uncertain/completed OS effects. Pairing passes exact captured epoch callback. One host regression across observed pre-publication points and forget boundaries, cumulative 932 expected. No additional network/dependency/permissions."
         }
       ],
       "residual_blockers": [
-        "Changed Foundation/Planning pending. Actual network identity beyond existing interface sampling, discovery/listener scope, trust mutation race boundaries and full 19-criterion coverage remain open; actual LAN/device final."
+        "96b9cb1 Planning 53302006268 passed; Foundation 53302006279 pending at review. New 932-test changed-source Foundation/Planning required. Actual network identity beyond interface sampling, discovery/listener scope and full 19-criterion coverage remain open; device final. Cancellation is cooperative and cannot retract completed OS mutations."
       ],
-      "next_action": "Verify exact changed Foundation and inspect remaining network identity and listener/offer revocation gaps. Reuse existing peer transport and recovery fixtures."
+      "next_action": "Verify exact changed Foundation, then address actual network identity and discovery/offer revocation gaps. Reuse existing peer and recovery fixtures."
     },
     {
       "id": "RP-022",

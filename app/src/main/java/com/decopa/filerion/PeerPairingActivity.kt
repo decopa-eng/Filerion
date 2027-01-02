@@ -78,7 +78,7 @@ internal class PeerPairingActivity : Activity() {
             record?.fingerprint())
     }
 
-    private fun runAction(action: () -> Unit) {
+    private fun runAction(action: (() -> Boolean) -> Unit) {
         if (!admitted() || busy) return
         busy = true
         snapshot = null
@@ -88,9 +88,10 @@ internal class PeerPairingActivity : Activity() {
         try {
             worker.execute {
                 val result = try {
-                    if (!admitted() || grant !== owner) throw IOException("Pairing screen closed")
-                    action()
-                    if (!admitted() || grant !== owner) throw IOException("Pairing screen closed")
+                    val stopped = { !admitted() || grant !== owner }
+                    if (stopped()) throw IOException("Pairing screen closed")
+                    action(stopped)
+                    if (stopped()) throw IOException("Pairing screen closed")
                     readSnapshot()
                 } catch (_: Exception) { null }
                 runOnUiThread {
@@ -183,7 +184,7 @@ internal class PeerPairingActivity : Activity() {
             line(getString(R.string.peer_pairing_no_identity))
             button(R.string.peer_pairing_create) {
                 confirm(getString(R.string.peer_pairing_create_confirm)) {
-                    runAction { AndroidPeerIdentity.createExplicitly() }
+                    runAction { stopped -> AndroidPeerIdentity.createExplicitly(stopped) }
                 }
             }
         } else {
@@ -198,9 +199,9 @@ internal class PeerPairingActivity : Activity() {
                 line(current.peerFingerprint,true)
                 button(R.string.peer_pairing_forget) {
                     confirm(getString(R.string.peer_pairing_forget_confirm,current.peerFingerprint)) {
-                        runAction {
-                            if (!admitted()) throw IOException("Pairing screen closed")
-                            if (!AppPeerTrust.get(applicationContext).forget(current.peerPin))
+                        runAction { stopped ->
+                            if (stopped()) throw IOException("Pairing screen closed")
+                            if (!AppPeerTrust.get(applicationContext).forget(current.peerPin,stopped))
                                 throw IOException("Peer record changed")
                         }
                     }
@@ -218,15 +219,15 @@ internal class PeerPairingActivity : Activity() {
                         pin.error = getString(R.string.peer_pairing_invalid)
                     } else {
                         confirm(getString(R.string.peer_pairing_confirm,candidate)) {
-                            runAction {
+                            runAction { stopped ->
                                 val local = AndroidPeerIdentity.load() ?: throw IOException("Missing identity")
                                 val peer = PeerCertificateEnrollment.approve(der,expected)
                                     ?: throw IOException("Invalid peer")
                                 if (PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded) != current.localFingerprint ||
                                     MessageDigest.isEqual(local.certificate.publicKey.encoded,peer.publicKey.encoded))
                                     throw IOException("Local identity conflict")
-                                if (!admitted()) throw IOException("Pairing screen closed")
-                                AppPeerTrust.get(applicationContext).enroll(der,expected)
+                                if (stopped()) throw IOException("Pairing screen closed")
+                                AppPeerTrust.get(applicationContext).enroll(der,expected,stopped)
                             }
                         }
                     }

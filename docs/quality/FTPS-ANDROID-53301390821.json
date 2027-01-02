@@ -1,0 +1,32 @@
+{
+  "commit": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
+  "package": "com.decopa.filerion.ftpstest",
+  "jar_sha256": {
+    "commons-net:commons-net:3.13.0": "9e88444afadc9467f0bf3d328f93b9538da35a9be05cdee430766e64fddbd6c5",
+    "commons-io:commons-io:2.21.0": "7d643a2afea8b058b762aa6fb90e5b256f6c729739f8b3784c3370ddc609e88d"
+  },
+  "apk_sha256": "9eb5dc5561de253e9a6385f9c84c6945d0977bd9507dd79c42043945364fc747",
+  "apk_bytes": 7423632,
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_LOCAL_NETWORK"
+  ],
+  "packaged_notices": 4,
+  "dex_definitions": [
+    "Lcom/decopa/filerion/FtpsCandidateActivity;",
+    "Lcom/decopa/filerion/core/FtpsLanTransport;",
+    "Lcom/decopa/filerion/core/FtpsLoopbackTransport;",
+    "Lcom/decopa/filerion/core/FtpsReadChannelCandidate;",
+    "Lorg/apache/commons/io/IOUtils;",
+    "Lorg/apache/commons/net/ftp/FTPSClient;"
+  ],
+  "lint": "passed",
+  "debug_signature_verified": true,
+  "android_runtime": "not_run",
+  "dependency_adoption": false,
+  "publisher_trust_verified": false,
+  "run_id": 53301390821,
+  "job_id": 165067800567,
+  "conclusion": "success",
+  "planning_run": 53301390819
+}
