@@ -58,6 +58,7 @@ import com.decopa.filerion.core.SplitManifestExport
 import com.decopa.filerion.core.SplitManifestImport
 import com.decopa.filerion.core.SplitMerge
 import com.decopa.filerion.core.ChecksumManifest
+import com.decopa.filerion.core.StagedCopy
 import com.decopa.filerion.core.StagedCopyEvidence
 import com.decopa.filerion.storage.SafChecksumReader
 import com.decopa.filerion.storage.SafSplitManifestReader
