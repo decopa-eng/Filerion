@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-008",
+  "next_task": "RP-009",
   "next_implementation": "RP-009",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -2349,7 +2349,7 @@
         "RP-005",
         "RP-007"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-009",
         "REQ-010",
@@ -2559,13 +2559,134 @@
         {
           "base": "cad451d8cee0c8c0cea6fc672d02168c4ee9f9c1",
           "scope": "Promote retained terminal private restoration candidate after preceding exact Foundation success and unchanged main. New source has not been built or tested."
+        },
+        {
+          "source": "28fd80fbbec919075801e51c1c78a49a6e4abcfe",
+          "foundation_run": 53257992832,
+          "job": 164930208481,
+          "planning_run": 53257992859,
+          "vault_run": 53257992810,
+          "tests": 889,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6106661,
+          "apk_sha256": "2352194cb275e968638404f4ac40f33a5a5db7c200e8a124e06737ddde20ce39",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all 15 RecoveryInventoryTest methods passed including retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation. Host filesystem and synthetic target only; device runtime and release not_run."
+        },
+        {
+          "source": "28fd80fbbec919075801e51c1c78a49a6e4abcfe",
+          "review": "RP-008 updated 13-criterion bounded software disposition",
+          "criteria": [
+            {
+              "test": "TST-009",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Provider trash/undo unavailable; retained-copy save is not undo or forensic recovery."
+            },
+            {
+              "test": "TST-010",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation"
+              ],
+              "bounded_scope_and_residual": "Independent terminal-copy clone/export verified on host; exact old payload and journal preserved, known former target excluded, corrupt/missing/stale and same-ID paths refused. No original-location restore, provider trash/undo, or physical retention guarantee."
+            },
+            {
+              "test": "TST-048",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.changedBytesAndSymlinkCannotBeDiscarded",
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Exact private selection, identity/content and explicit disposal boundary; UI consent and physical identity not device-qualified."
+            },
+            {
+              "test": "TST-052",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.verifiedDiscardLeavesCancellationTombstone",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Explicit private payload disposal only; no automatic or other-app cleaning, provider trash or quarantine effect."
+            },
+            {
+              "test": "TST-126",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Provider-specific trash not admitted; no secure erase or forensic recovery."
+            },
+            {
+              "test": "TST-280",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "No supported provider trash effect or exact recoverable provider identity established."
+            },
+            {
+              "test": "TST-281",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport",
+                "RecoveryInventoryTest.retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation"
+              ],
+              "bounded_scope_and_residual": "Independent terminal-copy clone/export verified on host; exact old payload and journal preserved, known former target excluded, corrupt/missing/stale and same-ID paths refused. No original-location restore, provider trash/undo, or physical retention guarantee."
+            },
+            {
+              "test": "TST-282",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.malformedCheckpointAndUnownedStageProtected",
+                "RecoveryInventoryTest.uncertainAndPrivatePublicationProtected",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Protected/unknown and unpublished items excluded from bulk disposal; no reclaimed capacity claim. Actual provider cleanup unqualified."
+            },
+            {
+              "test": "TST-283",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.interruptedDiscardCanBeReselectedFromCancellationRecord"
+              ],
+              "bounded_scope_and_residual": "Retained bytes after interrupted disposal only; irreversible removal is not undo. Reversible provider trash/quarantine unimplemented."
+            },
+            {
+              "test": "TST-358",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.candidateWithUnexpectedPrivatePublicationIsProtected",
+                "RecoveryInventoryTest.retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation"
+              ],
+              "bounded_scope_and_residual": "Independent terminal-copy clone/export verified on host; exact old payload and journal preserved, known former target excluded, corrupt/missing/stale and same-ID paths refused. No original-location restore, provider trash/undo, or physical retention guarantee."
+            },
+            {
+              "test": "TST-365",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Stale/excluded candidates refused; explicit irreversible private removal. Actual UI consent not runtime verified."
+            },
+            {
+              "test": "TST-366",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget",
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation"
+              ],
+              "bounded_scope_and_residual": "Independent terminal-copy clone/export verified on host; exact old payload and journal preserved, known former target excluded, corrupt/missing/stale and same-ID paths refused. No original-location restore, provider trash/undo, or physical retention guarantee."
+            },
+            {
+              "test": "TST-367",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.inventoryDoesNotModifyAndCountsUnknownEntries",
+                "RecoveryInventoryTest.canRecoverQuotaAfterLoweringLimit"
+              ],
+              "bounded_scope_and_residual": "Private inventory observations and quota, not physical reclaimed capacity or provider-wide accounting."
+            }
+          ],
+          "qualification": "Admitted private recovery cleanup and independent retained-copy restoration software verified. Provider trash/undo, reversible quarantine and original-location restore remain explicit original-scope residuals; no canonical PASS."
         }
       ],
       "residual_blockers": [
-        "Retained-copy restoration candidate requires exact changed-source build/lint/regression (889 expected); actual device UI and provider behavior unqualified.",
-        "Provider trash/undo, reversible quarantine and original-location provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
+        "Provider trash/undo, reversible quarantine and original-location provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim.",
+        "Actual Android UI, provider effects and physical retention/storage behavior require later qualification."
       ],
-      "next_action": "Verify exact cumulative Foundation (889 expected) and Planning; correct only actual failures. Assess 13-criterion gap disposition using new restoration evidence. Proceed with provider-qualified trash/undo only if an actual supported reversible contract exists; otherwise retain explicit residuals and advance independent admitted work."
+      "next_action": "Bounded private cleanup and independent restoration software verified. Reopen only concrete defect or newly qualified provider trash/restore contract; preserve original-scope residuals."
     },
     {
       "id": "RP-009",
@@ -2635,13 +2756,32 @@
           },
           "prior_planning": 53257992859,
           "prior_vault": 53257992810
+        },
+        {
+          "source": "28fd80fbbec919075801e51c1c78a49a6e4abcfe",
+          "foundation_run": 53257992832,
+          "job": 164930208481,
+          "planning_run": 53257992859,
+          "vault_run": 53257992810,
+          "tests": 889,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6106661,
+          "apk_sha256": "2352194cb275e968638404f4ac40f33a5a5db7c200e8a124e06737ddde20ce39",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all 15 RecoveryInventoryTest methods passed including retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation. Host filesystem and synthetic target only; device runtime and release not_run."
+        },
+        {
+          "base": "16900daa76c6034ddd9e857bb2d3d840a727b353",
+          "scope": "Foreground queue candidate promoted after preceding exact Foundation, Planning and Vault passed and main unchanged; new source requires exact CI."
         }
       ],
       "residual_blockers": [
         "New foreground queue slice and pause UI requires exact changed-source build/lint/regression.",
         "Persistent bounded queue, restart reconciliation, confirmed offset/current content version, notification stop identity and OS scheduler qualification remain open; no destructive automatic resume or background execution enabled."
       ],
-      "next_action": "Read preceding Foundation 53257992832 result, correct actual failures if any, then promote rp009-foreground-queue-candidate on unchanged main and verify exact cumulative Foundation (890 expected). If prior RP-008 CI succeeds, record bounded cleanup/restore software verification retaining explicit provider trash, undo and original-location restore residuals. Continue persistent queue reconciliation without restoring grants or replaying effects."
+      "next_action": "Verify exact cumulative Foundation (890 expected) and Planning. Correct actual failures only. Add bounded persistent run/item identity and read-only restart reconciliation without restored grants, automatic replay or unsafe byte-offset resume."
     },
     {
       "id": "RP-010",
