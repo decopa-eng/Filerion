@@ -209,6 +209,17 @@ class ConditionalMoveTest {
             assertEquals(0,untouched.calls)
             assertEquals(source,untouched.actualSource)
             assertFalse(restored.transition(first,pending))
+            val review = ConditionalMoveJournal.inspect(dir)
+            assertTrue(review.complete)
+            assertEquals(mapOf(plan.id to ConditionalMove.Phase.COMMITTED,
+                pendingPlan.id to ConditionalMove.Phase.REMOVAL_PENDING),
+                review.rows.associate { it.id to it.phase })
+            assertEquals(pending,restored.read(pendingPlan.id))
+            assertEquals(1,provider.calls)
+            try {
+                ConditionalMoveJournal.inspect(dir) { true }
+                fail("Cancelled inspection")
+            } catch (_: StagedCopy.Cancelled) {}
         } finally { dir.toFile().deleteRecursively() }
     }
 
@@ -232,6 +243,8 @@ class ConditionalMoveTest {
             java.nio.file.Files.write(p,corrupt)
             assertEquals(ConditionalMove.Result.REVIEW_REQUIRED,ConditionalMove.execute(plan,provider,journal))
             assertArrayEquals(corrupt,java.nio.file.Files.readAllBytes(p))
+            assertNull(ConditionalMoveJournal.inspect(dir).rows.single().phase)
+            assertArrayEquals(corrupt,java.nio.file.Files.readAllBytes(p))
             java.nio.file.Files.write(p,original)
             assertTrue(journal.transition(first,first.copy(phase=ConditionalMove.Phase.REMOVAL_PENDING)))
             java.nio.file.Files.delete(p) // fixture simulates lost prior record
@@ -251,6 +264,15 @@ class ConditionalMoveTest {
             assertEquals(ConditionalMove.Result.UNRESOLVED,ConditionalMove.execute(blocked,provider,full))
             assertNull(full.read(blocked.id))
             assertEquals(0,provider.calls)
+            val fullReview = ConditionalMoveJournal.inspect(dir)
+            assertTrue(fullReview.complete)
+            assertEquals(256,fullReview.rows.size)
+            assertTrue(fullReview.rows.all { it.phase == null })
+            val missing = dir.resolve("missing")
+            assertTrue(ConditionalMoveJournal.inspect(missing).complete)
+            assertFalse(java.nio.file.Files.exists(missing))
+            java.nio.file.Files.write(dir.resolve("unrecognized"),byteArrayOf(1))
+            assertFalse(ConditionalMoveJournal.inspect(dir).complete)
         } finally { dir.toFile().deleteRecursively() }
     }
 

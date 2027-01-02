@@ -127,6 +127,8 @@ import android.os.SystemClock
 import com.decopa.filerion.core.RecoveryCandidate
 import com.decopa.filerion.core.RecoveryInventory
 import com.decopa.filerion.core.CopyPhase
+import com.decopa.filerion.core.ConditionalMove
+import com.decopa.filerion.core.ConditionalMoveJournal
 import com.decopa.filerion.storage.AppCopyWorkspace
 import com.decopa.filerion.storage.SafCopyImporter
 import com.decopa.filerion.storage.SafNewDocumentExporter
@@ -1457,6 +1459,7 @@ class MainActivity : Activity() {
             .setPositiveButton(android.R.string.ok, null)
         val candidates = inventory.candidates + inventory.externalReviews
         lateinit var listDialog: AlertDialog
+        builder.setNegativeButton(R.string.move_recovery_review,null)
         if (inventory.protectedJournalCount > 0) {
             builder.setNeutralButton(getString(R.string.recovery_protected_journals,inventory.protectedJournalCount)) { _,_ ->
                 // A dialog action may be delivered after replacement; use the
@@ -1491,6 +1494,74 @@ class MainActivity : Activity() {
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { inspectMoveRecovery() }
+        }
+    }
+
+    private fun inspectMoveRecovery() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val review = try {
+                    AppCopyWorkspace.inspectMoves(applicationContext) { cancellation.isCanceled }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = if (review == null) R.string.move_recovery_unavailable else null
+                    render()
+                    if (review != null) showMoveRecovery(review)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.move_recovery_unavailable
+            render()
+        }
+    }
+
+    private fun showMoveRecovery(review: ConditionalMoveJournal.Companion.Review,offset: Int = 0) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val page = review.rows.drop(offset).take(64)
+        val labels = page.map { row ->
+            val state = when (row.phase) {
+                ConditionalMove.Phase.INTENT -> R.string.move_recovery_intent
+                ConditionalMove.Phase.REMOVAL_PENDING,ConditionalMove.Phase.UNRESOLVED -> R.string.recovery_review_uncertain
+                ConditionalMove.Phase.COMMITTED -> R.string.move_recovery_committed
+                ConditionalMove.Phase.NOT_APPLIED -> R.string.move_recovery_not_applied
+                null -> R.string.recovery_phase_unknown
+            }
+            row.id.toString() + "\n" + getString(state)
+        }.toTypedArray()
+        val title = getString(R.string.move_recovery_review) + "\n" +
+            getString(if (review.complete) R.string.move_recovery_notice else R.string.move_recovery_partial)
+        val builder = AlertDialog.Builder(this).setTitle(title)
+            .setPositiveButton(android.R.string.ok,null)
+        if (labels.isEmpty()) builder.setMessage(getString(R.string.move_recovery_empty))
+        else builder.setItems(labels,null)
+        if (offset > 0) builder.setNegativeButton(R.string.recovery_protected_previous,null)
+        if (offset+page.size < review.rows.size) builder.setNeutralButton(R.string.recovery_protected_next,null)
+        val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { showMoveRecovery(review,offset-64) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { showMoveRecovery(review,offset+64) }
+        }
     }
 
     private fun showProtectedRecoveryJournals(inventory: RecoveryInventory, offset: Int = 0,

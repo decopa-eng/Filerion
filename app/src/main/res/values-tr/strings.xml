@@ -138,6 +138,14 @@
     <string name="recovery_payload_absent">Özel hazırlama dosyası yok</string>
     <string name="recovery_payload_unverified">Özel dosya mevcut; içerik denetlenmedi</string>
     <string name="recovery_payload_unknown">Özel dosya belirsiz veya tutarsız</string>
+    <string name="move_recovery_review">Taşıma kayıtları</string>
+    <string name="move_recovery_notice">Yalnızca geçmiş kayıtlar; güncel dosya durumu veya silme yetkisi değildir.</string>
+    <string name="move_recovery_partial">Kayıt taraması eksik. Belirsiz kayıtlar korundu. Dosya işlemi yetkilendirilmedi.</string>
+    <string name="move_recovery_empty">Tanınan taşıma kaydı gözlemlenmedi.</string>
+    <string name="move_recovery_intent">Niyet kaydedildi; silme bekleme kaydı yok</string>
+    <string name="move_recovery_committed">Geçmiş doğrulanmış sonuç; güncel dosya erişilebilirliği değil</string>
+    <string name="move_recovery_not_applied">Geçmiş ret; otomatik tekrar yok</string>
+    <string name="move_recovery_unavailable">Taşıma kayıtları incelenemedi. Dosya işlemi yetkilendirilmedi.</string>
     <string name="recovery_title">Özel kurtarma kopyaları</string>
     <string name="recovery_summary">Özel dosyalar: %1$s · %2$d normal öğe · %3$d kaldırılması önerilmeyen öğe (işlem kayıtları dahil).</string>
     <string name="recovery_none">Kaldırılabilecek kurtarma kopyası yok. Eksik veya belirsiz veriler korunur.</string>

@@ -138,6 +138,14 @@
     <string name="recovery_payload_absent">Private stage absent</string>
     <string name="recovery_payload_unverified">Private stage present; bytes not checked</string>
     <string name="recovery_payload_unknown">Private stage unknown or inconsistent</string>
+    <string name="move_recovery_review">Move records</string>
+    <string name="move_recovery_notice">Historical records only; no current file status or removal authority.</string>
+    <string name="move_recovery_partial">Incomplete record inventory. Unknown entries retained. No file operation authorized.</string>
+    <string name="move_recovery_empty">No recognized move records observed.</string>
+    <string name="move_recovery_intent">Intent recorded; no removal pending recorded</string>
+    <string name="move_recovery_committed">Historical confirmed result; not current file availability</string>
+    <string name="move_recovery_not_applied">Historical refusal; no automatic retry</string>
+    <string name="move_recovery_unavailable">Move records cannot be inspected. No file operation authorized.</string>
     <string name="recovery_title">Private recovery copies</string>
     <string name="recovery_summary">Private files: %1$s · %2$d regular entries · %3$d entries not offered for removal (including journals).</string>
     <string name="recovery_none">No eligible recovery copy. Incomplete or uncertain data is preserved.</string>

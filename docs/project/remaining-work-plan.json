@@ -2053,13 +2053,23 @@
         {
           "base": "ea10f1bcb54af6ca09665d263b96dc4f7fab5a05",
           "scope": "Persistent append-only journal candidate promoted after exact passing prior Foundation and unchanged main. The two new filesystem-backed host tests and changed source have not yet been verified. Record commitments alone cannot reconstruct the approved intent after restart; read-only phase inventory and production workspace integration remain required before any production effect."
+        },
+        {
+          "base": "c4a703a94132a9f6655364a4c7417fea448461ef",
+          "scope": "Read-only move journal inventory: share strict bounded slot decoder with exact-intent journal read; validate checksum, canonical operation ID, matching commitments and legal phase sequence. Enumerate at most 768 entries/256 operations, expose only operation UUID and historical phase or unknown; indicate incomplete coverage separately, retain all malformed/unrecognized records, cancellation without effects. Observe separate conditional-move-v1 no-backup namespace without creating it. Recovery dialog adds EN/TR move record inspection, background load, 64-row historical pages, stale-dialog admission and no actions on records. Existing two filesystem-backed ConditionalMoveTest methods extended for committed/pending historical observation, cancellation, corruption, orphan records, capacity and missing directory without creation. No production mutation adapter, intent reconstruction, retry or deletion, additional test methods, permission or dependency. Expected 882 methods; exact CI pending.",
+          "prior_foundation": {
+            "run": 53253437720,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53253437760
         }
       ],
       "residual_blockers": [
-        "Persistent conditional-move journal candidate requires exact changed-source build/lint/regression (882 expected).",
-        "Production workspace integration and read-only journal inventory without reconstructing or reauthorizing prior intent remain open. Qualified provider conditional effects, actual device directory force/power-loss and alias qualification remain open; native rename/replace execution is not admitted."
+        "Exact preceding persistent journal and new read-only move inventory build/lint/regression require CI receipts.",
+        "Production mutation workspace writer and qualified provider conditional effects, actual device directory force/power-loss and alias qualification remain open; native rename/replace execution not admitted. Historical phase inspection does not establish current file availability or recover approval."
       ],
-      "next_action": "Verify exact cumulative Foundation (882 expected) and Planning. Address real failures only. Add bounded read-only inspection of persisted move phases without raw metadata or renewed deletion authority; establish provider-specific rename/replace and conditional move contracts before enabling production effects. No automatic recovery mutation."
+      "next_action": "Read preceding Foundation 53253437720 result, inspect concrete failures, then promote rp007-move-recovery-review-candidate on unchanged main and verify exact cumulative Foundation (882 expected). Continue qualified rename/replace contracts; no production effects until provider and persistence admission."
     },
     {
       "id": "RP-008",
