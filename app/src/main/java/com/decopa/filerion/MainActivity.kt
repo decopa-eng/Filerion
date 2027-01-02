@@ -49,6 +49,7 @@ import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.BatchStagePlan
+import com.decopa.filerion.core.BatchRunHistory
 import com.decopa.filerion.core.BatchSaveSession
 import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameReview
@@ -1612,12 +1613,113 @@ class MainActivity : Activity() {
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(this).setTitle(R.string.mutation_recovery_review)
             .setItems(arrayOf(getString(R.string.move_recovery_review),
-                getString(R.string.publication_recovery_review))) { _,index ->
-                if (index in 0..1) consumePrivateDialog(dialog) { inspectMutationRecovery(index == 1) }
+                getString(R.string.publication_recovery_review),getString(R.string.batch_history_title))) { _,index ->
+                if (index in 0..2) consumePrivateDialog(dialog) {
+                    if (index == 2) inspectBatchHistory() else inspectMutationRecovery(index == 1)
+                }
             }.setPositiveButton(android.R.string.ok,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+    }
+
+    private fun inspectBatchHistory() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        recoveryLoading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val review = try {
+                    AppCopyWorkspace.inspectBatches(applicationContext) { cancellation.isCanceled }
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    recoveryLoading = false
+                    exportNotice = if (review == null) R.string.mutation_recovery_unavailable else null
+                    render()
+                    if (review != null) showBatchHistory(review)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.mutation_recovery_unavailable
+            render()
+        }
+    }
+
+    private fun showBatchHistory(review: BatchRunHistory.Review,offset: Int = 0) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val page = review.rows.drop(offset).take(32)
+        val labels = page.map { row ->
+            row.id.toString() + "\n" + getString(when (row.phase) {
+                BatchRunHistory.Phase.RUNNING -> R.string.batch_history_interrupted
+                BatchRunHistory.Phase.PAUSED -> R.string.batch_pause_title
+                BatchRunHistory.Phase.FINISHED -> R.string.batch_history_finished
+                BatchRunHistory.Phase.STOPPED -> R.string.batch_history_stopped
+                BatchRunHistory.Phase.STALE -> R.string.batch_pause_stale
+                BatchRunHistory.Phase.CANCELLED -> R.string.recovery_phase_cancelled
+                BatchRunHistory.Phase.FAILED -> R.string.recovery_phase_failed
+                null -> R.string.recovery_phase_unknown
+            })
+        }.toTypedArray()
+        lateinit var dialog: AlertDialog
+        val builder = AlertDialog.Builder(this)
+            .setTitle(getString(R.string.batch_history_title) + "\n" +
+                getString(if (review.complete) R.string.batch_history_notice else R.string.move_recovery_partial))
+            .setPositiveButton(android.R.string.ok,null)
+        if (page.isEmpty()) builder.setMessage(R.string.mutation_recovery_empty)
+        else builder.setItems(labels) { _,index ->
+            val row = page.getOrNull(index) ?: return@setItems
+            consumePrivateDialog(dialog) { showBatchHistoryItems(review,offset,row) }
+        }
+        if (offset > 0) builder.setNegativeButton(R.string.recovery_protected_previous,null)
+        if (offset+page.size < review.rows.size) builder.setNeutralButton(R.string.recovery_protected_next,null)
+        dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
+            consumePrivateDialog(dialog) { showBatchHistory(review,offset-32) }
+        }
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { showBatchHistory(review,offset+32) }
+        }
+    }
+
+    private fun showBatchHistoryItems(review: BatchRunHistory.Review,offset: Int,row: BatchRunHistory.Row) {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        val labels = row.items.map { item ->
+            item.id.toString() + "\n" + getString(when (item.phase) {
+                CopyPhase.PLANNED -> R.string.recovery_phase_planned
+                CopyPhase.STAGING -> R.string.recovery_phase_staging
+                CopyPhase.VERIFIED -> R.string.recovery_phase_verified
+                CopyPhase.PUBLISHING,CopyPhase.UNRESOLVED -> R.string.recovery_review_uncertain
+                CopyPhase.COMMITTED -> R.string.move_recovery_committed
+                CopyPhase.CANCELLED -> R.string.recovery_phase_cancelled
+                CopyPhase.FAILED -> R.string.recovery_phase_failed
+                null -> R.string.batch_history_missing_item
+            })
+        }.toTypedArray()
+        val builder = AlertDialog.Builder(this).setTitle(row.id.toString())
+            .setPositiveButton(android.R.string.ok,null)
+            .setNeutralButton(R.string.recovery_protected_previous,null)
+        if (labels.isEmpty()) builder.setMessage(R.string.recovery_phase_unknown)
+        else builder.setItems(labels,null)
+        val dialog = builder.create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumePrivateDialog(dialog) { showBatchHistory(review,offset) }
+        }
     }
 
     private data class HistoricalMutationRow(val id: UUID,val status: Int)
@@ -3313,7 +3415,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun prepareBatchCopies(tab: ExplorerTab<Uri>, plan: BatchStagePlan,resume: Boolean = false) {
+    private fun prepareBatchCopies(tab: ExplorerTab<Uri>, plan: BatchStagePlan,resume: Boolean = false,
+                                   previous: BatchRunHistory.Record? = null,end: Boolean = false) {
         if (!allowScopedSnapshot(tab,plan.source)) return
         val selectedTrail = tab.trail
         val root = tab.root
@@ -3333,23 +3436,50 @@ class MainActivity : Activity() {
             task = worker.submit {
                 var stale = false
                 var denied = false
+                var persisted: BatchRunHistory.Record? = null
                 val slice = try {
+                    val history = AppCopyWorkspace.batchHistory(applicationContext)
+                    if (resume != (previous != null) || (end && !resume) ||
+                        (previous != null && (previous.id != plan.runId || previous.items != plan.queuedIds)))
+                        throw java.io.IOException("Batch history mismatch")
+                    if (end) {
+                        val stopped = plan.endPaused()
+                        persisted = history.transition(requireNotNull(previous),BatchRunHistory.Phase.STOPPED)
+                        stopped
+                    } else {
                     val current = if (resume) SafRootReader(applicationContext).list(root,cancellation,
                         selectedTrail.currentId,selectedTrail.parentId) else plan.source
                     val observed = current as? DirectoryResult.Entries
                     if (observed == null || !plan.matchesFresh(observed)) {
                         stale = resume
                         denied = current == DirectoryResult.Failure(ListingFailure.DENIED)
-                        if (resume) plan.endPaused() else null
+                        if (resume) {
+                            val stopped = plan.endPaused()
+                            persisted = history.transition(requireNotNull(previous),BatchRunHistory.Phase.STALE)
+                            stopped
+                        } else null
                     } else {
+                        val running = if (previous == null) history.begin(plan.runId,plan.queuedIds)
+                            else history.transition(previous,BatchRunHistory.Phase.RUNNING)
                         val importer = SafCopyImporter(applicationContext,AppCopyWorkspace.get(applicationContext))
-                        plan.runSlice(observed,resume,
+                        val completed = plan.runSlice(observed,resume,
                             { cancellation.isCanceled || !storageSession.current(session) },
                             { pause.get() }) { entry,id ->
                             if (!storageSession.current(session)) throw StagedCopy.Cancelled()
                             importer.stage(root,selectedTrail.currentId,entry,observed,id,
                                 requireNotNull(entry.sizeBytes),cancellation,observer)
                         }
+                        val phase = when {
+                            completed.paused -> BatchRunHistory.Phase.PAUSED
+                            completed.outcomes.any { it.state == BatchStagePlan.State.CANCELLED } ->
+                                BatchRunHistory.Phase.CANCELLED
+                            completed.outcomes.any { it.state == BatchStagePlan.State.FAILED } ->
+                                BatchRunHistory.Phase.FAILED
+                            else -> BatchRunHistory.Phase.FINISHED
+                        }
+                        persisted = history.transition(running,phase)
+                        completed
+                    }
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
@@ -3377,7 +3507,7 @@ class MainActivity : Activity() {
                         exportNotice = if (slice == null) R.string.export_failed else null
                         render()
                         if (slice != null) {
-                            if (slice.paused) showPausedBatch(tab,plan,slice)
+                            if (slice.paused) showPausedBatch(tab,plan,slice,requireNotNull(persisted))
                             else showBatchPreparation(tab,plan.source,slice.outcomes)
                         }
                     }
@@ -3390,7 +3520,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun showPausedBatch(tab: ExplorerTab<Uri>,plan: BatchStagePlan,slice: BatchStagePlan.Slice) {
+    private fun showPausedBatch(tab: ExplorerTab<Uri>,plan: BatchStagePlan,slice: BatchStagePlan.Slice,
+                                record: BatchRunHistory.Record) {
         if (!slice.paused || !allowScopedSnapshot(tab,plan.source)) return
         val dialog = AlertDialog.Builder(this).setTitle(R.string.batch_pause_title)
             .setMessage(getString(R.string.batch_pause_notice,plan.runId.toString(),
@@ -3402,12 +3533,11 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
-            consumeScopedDialog(dialog,tab,plan.source) { prepareBatchCopies(tab,plan,resume=true) }
+            consumeScopedDialog(dialog,tab,plan.source) { prepareBatchCopies(tab,plan,resume=true,previous=record) }
         }
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
             consumeScopedDialog(dialog,tab,plan.source) {
-                val ended = plan.endPaused()
-                showBatchPreparation(tab,plan.source,ended.outcomes)
+                prepareBatchCopies(tab,plan,resume=true,previous=record,end=true)
             }
         }
     }

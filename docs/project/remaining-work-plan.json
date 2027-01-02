@@ -2775,13 +2775,31 @@
         {
           "base": "16900daa76c6034ddd9e857bb2d3d840a727b353",
           "scope": "Foreground queue candidate promoted after preceding exact Foundation, Planning and Vault passed and main unchanged; new source requires exact CI."
+        },
+        {
+          "source": "83725a456158285a4b2f51de46068317279c126a",
+          "foundation_run": 53259267665,
+          "job": 164934293487,
+          "planning_run": 53259267633,
+          "tests": 890,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6120205,
+          "apk_sha256": "a649f7e585ab62741dfad7526807534a2825a5311f59a660ff8a326e180dd608",
+          "scope": "Exact standard/Connect build/lint/debug signatures passed; all twelve BatchCopyPolicyTest methods passed, including batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns. Device runtime and release not_run."
+        },
+        {
+          "base": "83725a456158285a4b2f51de46068317279c126a",
+          "scope": "Persistent redacted foreground batch history: exclusive run record before staging with exact bounded run/item IDs (32 items), canonical checksummed record and monotonic revision; forced file write, atomic state replacement and exact readback; separate process-owned no-backup directory. At explicit pause/continue/end and normal/failed/cancelled slice return record observed state; stale observation terminates remaining work. Interrupted history writes or lifecycle loss may leave historical RUNNING, never automatic replay or success. Recovery chooser exposes read-only 32-run pages and item checkpoint phases, no absent-checkpoint inference or grant reconstruction; two filesystem-backed tests cover reopen, stale revision including repeated pause, corruption, cancellation and absent records. No raw provider fields, URI, paths, filenames, background execution or byte-offset resume. Bound 128 records of at most 1536 bytes; no automatic eviction, full/invalid history blocks new batch admission; explicit safe history retention policy remains required. File force/atomic rename is not physical directory/power-loss proof. Expected 892 tests, exact new CI pending."
         }
       ],
       "residual_blockers": [
-        "New foreground queue slice and pause UI requires exact changed-source build/lint/regression.",
-        "Persistent bounded queue, restart reconciliation, confirmed offset/current content version, notification stop identity and OS scheduler qualification remain open; no destructive automatic resume or background execution enabled."
+        "Persistent redacted batch history and item checkpoint review requires exact changed-source CI (892 expected); actual Android UI, device durability and cancellation timing unqualified.",
+        "History limit/retention and confirmed byte-offset/current content version/grant, notification stop identity and OS scheduler qualification remain open. No persisted executable queue or restart/background resume; no destructive automatic replay."
       ],
-      "next_action": "Verify exact cumulative Foundation (890 expected) and Planning. Correct actual failures only. Add bounded persistent run/item identity and read-only restart reconciliation without restored grants, automatic replay or unsafe byte-offset resume."
+      "next_action": "Verify exact cumulative Foundation (892 expected) and Planning; correct actual failures only. Address safe bounded history retention and explicit interruption/stop semantics, assess eleven criteria; do not infer executable queue or byte-offset resume authority from history."
     },
     {
       "id": "RP-010",

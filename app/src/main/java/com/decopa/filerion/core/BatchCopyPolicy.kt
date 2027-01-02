@@ -55,6 +55,8 @@ internal class BatchStagePlan private constructor(
     val rows: List<BatchCopyRow> = java.util.Collections.unmodifiableList(ArrayList(rows))
     val runId: java.util.UUID = java.util.UUID.randomUUID()
     private val ids = rows.map { java.util.UUID.randomUUID() }
+    val queuedIds: List<java.util.UUID> = java.util.Collections.unmodifiableList(
+        ids.filterIndexed { index,_ -> rows[index].status == BatchCopyStatus.AVAILABLE_IN_SNAPSHOT })
     private val results = ArrayList<Outcome>()
     private var started = false
     private var finished = false

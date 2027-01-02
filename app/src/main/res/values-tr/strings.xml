@@ -313,6 +313,12 @@
     <string name="folder_copy_notice">Sınırlı ve tam kaynak gözlemi; hedef ayırma işlemi değildir. Bir dosyayı seçerek ayrı bir yeni belgeye kopyalayabilirsin. İstenen hedef klasörleri kendin oluştur. Boş klasörler listelenir ancak oluşturulmaz. Otomatik klasör oluşturma veya özyinelemeli silme yoktur.</string>
     <string name="folder_copy_file_confirm">%1$s yeni bir belgeye kopyalansın mı? Kaynak yeniden denetlenir; hedef ayrıca seçilir.</string>
     <string name="folder_copy_blocked">Klasör planı veya dosya kabul edilmedi: eksik, değişmiş, desteklenmeyen, çakışan veya kapsam sınırını aşan veri. Hedefe yazma yetkisi verilmedi.</string>
+    <string name="batch_history_title">Toplu hazırlama geçmişi</string>
+    <string name="batch_history_notice">Yalnızca geçmiş kayıtlar. Yeniden başlatma sonrası sürdürme, güncel dosya durumu veya yetki değildir. Saklanan kopyalar için kurtarmayı açın.</string>
+    <string name="batch_history_interrupted">Çalışma kaydedildi; tamamlanma kaydı yok</string>
+    <string name="batch_history_finished">Hazırlama normal sona erdi; öğe kayıtlarını inceleyin</string>
+    <string name="batch_history_stopped">Hazırlama kullanıcı tarafından sonlandırıldı</string>
+    <string name="batch_history_missing_item">Okunabilir öğe kaydı gözlemlenmedi; durum belirsiz</string>
     <string name="batch_pause_request">Geçerli dosyadan sonra duraklat</string>
     <string name="batch_pause_requested">Duraklatma istendi — geçerli dosya tamamlanıyor</string>
     <string name="batch_pause_title">Toplu hazırlama duraklatıldı</string>

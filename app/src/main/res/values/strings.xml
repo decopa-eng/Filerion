@@ -313,6 +313,12 @@
     <string name="folder_copy_notice">Complete bounded source observation, not a target reservation. Select a file to copy it individually to a new document. Create the desired destination folders yourself. Empty folders are listed but not created. No recursive deletion or automatic folder creation.</string>
     <string name="folder_copy_file_confirm">Copy %1$s to a new document? Its source will be rechecked; the destination is chosen separately.</string>
     <string name="folder_copy_blocked">Folder copy plan or file not admitted: incomplete, changed, unsupported, conflicting or outside the bounded scope. No destination write authorized.</string>
+    <string name="batch_history_title">Batch preparation history</string>
+    <string name="batch_history_notice">Historical records only. No restart resume, current file status or permission. Open recovery to review retained copies.</string>
+    <string name="batch_history_interrupted">Running recorded; completion not recorded</string>
+    <string name="batch_history_finished">Preparation ended normally; inspect item records</string>
+    <string name="batch_history_stopped">Preparation ended by user</string>
+    <string name="batch_history_missing_item">No readable item checkpoint observed; state unknown</string>
     <string name="batch_pause_request">Pause after current file</string>
     <string name="batch_pause_requested">Pause requested — finishing current file</string>
     <string name="batch_pause_title">Batch preparation paused</string>
