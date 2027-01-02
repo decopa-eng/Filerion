@@ -480,15 +480,25 @@ class PrivateCopyStager(private val directory: Path,
             verifyRetained(id, receipt.evidence, cancelled)
             target.checkEmpty()
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
             if (checkpoints.beginExternalPublication(id, current.revision, fingerprint, sources?.commitment) == null) {
                 throw IOException("Export checkpoint rejected")
             }
             try {
                 if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+                fun checkTarget() {
+                    if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                    if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+                }
                 val actual = StagedCopy.verifyObserved({
                     Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
-                }, { target.openOutput() }, { target.openRead() },
-                    receipt.evidence.bytes, receipt.evidence.bytes, progress, cancelled)
+                }, {
+                    checkTarget()
+                    target.openOutput()
+                }, {
+                    checkTarget()
+                    target.openRead()
+                }, receipt.evidence.bytes, receipt.evidence.bytes, progress, cancelled)
                 if (actual != receipt.evidence) throw IOException("Export content differs from receipt")
                 target.checkAfter(actual.bytes)
                 if (target.fingerprint != fingerprint) throw IOException("Target identity changed")

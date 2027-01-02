@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-003",
+  "next_task": "RP-004",
   "next_implementation": "RP-004",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -304,7 +304,7 @@
       "depends_on": [
         "RP-001"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-003",
         "REQ-004",
@@ -1000,11 +1000,28 @@
         {
           "base": "f0c7e231700e5552a57ebbded81f5e5ab0d07944",
           "scope": "Correct synthetic nested listing to carry exact provider/root/child/parent identity; retain EXCLUSIVE_UNQUALIFIED expectation for valid scoped listing and assert IDENTITY_CHANGED for missing/foreign scope. No production logic weakened; expected 875 methods unchanged; exact cumulative CI pending."
+        },
+        {
+          "source": "e41cbcd674d08e19bc470e3f1f1031848ad67695",
+          "foundation_run": 53242949998,
+          "job": 164882256309,
+          "planning_run": 53242950117,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5853353,
+          "apk_sha256": "c45b86de1ba420f7ba06db85e91798dd11d9e0e5be281d42d7a1a336c61d7f9c",
+          "scope": "Exact cumulative standard/Connect build, lint, debug signatures passed; focused nestedListingDeliveryAndProviderHintsNeverConferMutationAuthority, sameLengthCorruptionOnReadbackIsRejected and cancellationBeforeEffectKeepsVerifiedState passed; device not_run."
+        },
+        {
+          "date": "2027-01-02",
+          "scope": "Bounded software acceptance for admitted SAF scoped read/export, app-private workspace, selected/visible MediaStore metadata, observed storage lifecycle and conditional capability gates. All 26 criteria disposition reviewed; exact cumulative host/build evidence available. software_verified is not accepted full original scope or product PASS. Broad shared direct path, raw USB, provider physical alias/version/durability and actual device grant/detach delivery remain gated. Applicable existing adapter contract evidence may support RP-004; no newly qualified provider operation."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation after correcting the stale nested-listing fixture; if successful, use existing 26-criterion review for bounded software disposition; no broad direct or physical admission inferred.",
+      "next_action": "Bounded software verification complete. Reopen only for a concrete defect or newly authorized provider scope; retain unresolved direct access/admission and physical scenarios for applicable later gates/RP-046. No product PASS.",
       "residual_blockers": [
-        "Exact cumulative Foundation for changed source (875 expected) and Planning required before software closure.",
         "Broad direct shared-path access remains authorization/admission-gated; no approved original-scope exclusion. Raw USB not admitted.",
         "Provider physical aliases, stable versions, actual detach/grant delivery and provider-specific mutation guarantees require applicable evidence; affected paths remain gated; physical qualification at RP-046."
       ]
@@ -1098,13 +1115,31 @@
           "job": 164880434794,
           "result": "failed",
           "scope": "Only reported failed method is the inherited RP-003 unbound fixture; no claim of complete RP-004 acceptance. Fix at next cumulative source."
+        },
+        {
+          "source": "e41cbcd674d08e19bc470e3f1f1031848ad67695",
+          "foundation_run": 53242949998,
+          "job": 164882256309,
+          "planning_run": 53242950117,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5853353,
+          "apk_sha256": "c45b86de1ba420f7ba06db85e91798dd11d9e0e5be281d42d7a1a336c61d7f9c",
+          "scope": "Exact cumulative standard/Connect build, lint, debug signatures passed; focused nestedListingDeliveryAndProviderHintsNeverConferMutationAuthority, sameLengthCorruptionOnReadbackIsRejected and cancellationBeforeEffectKeepsVerifiedState passed; device not_run."
+        },
+        {
+          "base": "e41cbcd674d08e19bc470e3f1f1031848ad67695",
+          "scope": "Existing one-shot new-document target: recheck bound target fingerprint after preflight before journal, and immediately before opening output/readback with cancellation. Expand existing changedFingerprintAfterWriteNeverConfirms test to change target during PUBLISHING before output and assert zero output opens/bytes, original journal target and UNRESOLVED. No new provider capability or atomic alias proof; exact cumulative CI pending."
         }
       ],
       "residual_blockers": [
-        "RP-003 exact cumulative CI and applicable accepted identity/capability evidence required for dependent provider operations; independent dedicated private workspace path only started.",
-        "Cancellation is cooperative; no atomic cancellation/OS filesystem effect guarantee."
+        "Only already admitted scoped adapters and dedicated private workspace may progress; RP-003 unresolved broad direct and provider/physical gates remain closed.",
+        "Cooperative cancellation and observed identity checks are not atomic provider leases."
       ],
-      "next_action": "Verify exact cumulative Foundation after RP-003 test-fixture correction; then continue independent SafeCore work."
+      "next_action": "Verify exact changed-source Foundation (875 expected); continue existing SafeCore mutation boundary audit without opening unqualified operations."
     },
     {
       "id": "RP-005",

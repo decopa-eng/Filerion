@@ -293,6 +293,23 @@ class NewDocumentExportTest {
         expectIo { stager.exportNewDocument(receipt, target) }
         assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)
         assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)
+
+        // A changed target observed after the journal intent, but before
+        // opening output, must not receive any bytes.
+        val second = stager.stage(UUID.randomUUID(),::source,3)
+        val changed = Target(identity)
+        var publishingChecks = 0
+        expectIo {
+            stager.exportNewDocument(second,changed) {
+                if (stager.checkpoint(second.operationId)?.progress?.phase == CopyPhase.PUBLISHING &&
+                    ++publishingChecks == 2) changed.fingerprint = "b".repeat(64)
+                false
+            }
+        }
+        assertEquals(0,changed.opens)
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(second.operationId)?.progress?.phase)
+        assertEquals(identity,stager.checkpoint(second.operationId)?.externalTargetSha256)
+        assertArrayEquals(byteArrayOf(),changed.bytes)
     }
 
     @Test fun observedTargetRevocationStopsPublicationAndPreservesProtectedStage() {
