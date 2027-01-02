@@ -30,6 +30,26 @@ class PreviewSlotCleanupTest {
         assertArrayEquals(byteArrayOf(8),Files.readAllBytes(recovery.resolve("receipt")))
     }
 
+    @Test fun cancellationBeforeUnlinkPreservesAllDisposableAndProtectedBytes() {
+        val root = temp.newFolder().toPath()
+        val protected = Files.write(root.resolve("protected-receipt"),byteArrayOf(8))
+        for (kind in PreviewSlotCleanup.Slot.entries) {
+            val dir = Files.createDirectory(root.resolve(kind.directory))
+            val slot = Files.write(dir.resolve(kind.file),byteArrayOf(7))
+            for (stopAt in 1..4) {
+                var observations = 0
+                try {
+                    PreviewSlotCleanup.clear(dir,kind) { ++observations >= stopAt }
+                    fail("Cancelled cleanup succeeded")
+                } catch (_: StagedCopy.Cancelled) { }
+                assertArrayEquals(byteArrayOf(7),Files.readAllBytes(slot))
+                assertArrayEquals(byteArrayOf(8),Files.readAllBytes(protected))
+            }
+            assertTrue(PreviewSlotCleanup.clear(dir,kind))
+            assertFalse(Files.exists(slot))
+        }
+    }
+
     @Test fun unknownEntriesAndLinksAreNotDeletedOrFollowed() {
         val root = temp.newFolder().toPath()
         val kind = PreviewSlotCleanup.Slot.PDF

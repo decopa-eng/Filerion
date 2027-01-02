@@ -36,10 +36,10 @@ internal object AppPdfPreview {
         workspace ?: PdfPreviewWorkspace(context.noBackupFilesDir.toPath().resolve("pdf-preview-v1"))
             .also { workspace = it }
 
-    @Synchronized fun clearDisposable(context: Context): Boolean =
-        workspace?.clearDisposable() ?: com.decopa.filerion.core.PreviewSlotCleanup.clear(
+    @Synchronized fun clearDisposable(context: Context,cancelled: () -> Boolean = { false }): Boolean =
+        workspace?.clearDisposable(cancelled) ?: com.decopa.filerion.core.PreviewSlotCleanup.clear(
             context.noBackupFilesDir.toPath().resolve(com.decopa.filerion.core.PreviewSlotCleanup.Slot.PDF.directory),
-            com.decopa.filerion.core.PreviewSlotCleanup.Slot.PDF)
+            com.decopa.filerion.core.PreviewSlotCleanup.Slot.PDF,cancelled)
 
     fun read(context: Context, tree: Uri, parentId: String?, entry: DirectoryEntry,
              snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,

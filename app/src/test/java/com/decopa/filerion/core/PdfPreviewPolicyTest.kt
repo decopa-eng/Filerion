@@ -57,6 +57,25 @@ class PdfPreviewPolicyTest {
             }
     }
 
+    @Test fun reentrantReadAndCleanupCannotRemoveActivePdfStage() {
+        val root = temp.newFolder().toPath()
+        val workspace = PdfPreviewWorkspace(root)
+        val bytes = byteArrayOf(1,2,3)
+        workspace.read({ ByteArrayInputStream(bytes) },3,null,{ false }) { path,_ ->
+            reject { workspace.clearDisposable() }
+            reject {
+                workspace.read({ error("Nested source must not open") },3,null,{ false }) { _,_ ->
+                    fail("Nested render")
+                }
+            }
+            assertArrayEquals(bytes,Files.readAllBytes(path))
+        }
+        assertFalse(Files.exists(root.resolve("preview.pdf")))
+        workspace.read({ ByteArrayInputStream(bytes) },3,null,{ false }) { path,_ ->
+            assertArrayEquals(bytes,Files.readAllBytes(path))
+        }
+    }
+
     @Test fun privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure() {
         val root = temp.newFolder().toPath()
         val workspace = PdfPreviewWorkspace(root)

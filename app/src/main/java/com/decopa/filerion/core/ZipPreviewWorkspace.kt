@@ -291,9 +291,9 @@ internal class ZipPreviewWorkspace(private val directory: Path) {
     }
 
     @Synchronized
-    fun clearDisposable(): Boolean {
+    fun clearDisposable(cancelled: () -> Boolean = { false }): Boolean {
         if (busy) throw IOException("ZIP preview active")
-        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.ZIP)
+        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.ZIP,cancelled)
     }
 
     @Synchronized

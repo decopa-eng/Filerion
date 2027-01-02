@@ -91,9 +91,9 @@ internal class AudioPreviewWorkspace(private val directory: Path) {
         Files.delete(slot)
     }
     @Synchronized
-    fun clearDisposable(): Boolean {
+    fun clearDisposable(cancelled: () -> Boolean = { false }): Boolean {
         if (busy) throw IOException("Audio preview active")
-        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.AUDIO)
+        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.AUDIO,cancelled)
     }
 
     @Synchronized

@@ -4181,12 +4181,16 @@
         {
           "base": "1eb55c39ba4a9b4406ac2f0480a725b8f10f44ef",
           "scope": "Ordinary positional and local-root view preference reads now distinguish absent records from malformed/future/extra-field records; corrupt records yield typed UI failure rather than missing preference, no partial application or fallback. Shared workspace preference actions serialized with folder-view operations, cancelled queued work checks interruption before access. Existing valid encoding, explicit root matching, import and ordinary backup exclusions unchanged. One focused host regression, expected 915 cumulative; exact CI pending."
+        },
+        {
+          "base": "2f298a4edae81ac9aad47735f7194972ecff8553",
+          "scope": "Concrete disposable privacy gaps: PDF workspace used a reentrant JVM monitor without active-owner guard, permitting nested cleanup/read to remove the active verified slot. Align with audio/ZIP busy guard through finally. Propagate explicit cleanup cancellation into all three process-owned slot boundaries and observe before unlink, including after waiting for synchronized owner; interrupted batch cannot report complete. No arbitrary paths, protected records or source mutation. Two focused host regressions, cumulative 917 expected; exact CI pending."
         }
       ],
       "residual_blockers": [
         "Redacted support report host/compile evidence passed within cumulative 914 tests. Actual chooser, OS/provider logs and backup/transfer exclusions remain unqualified; remaining settings/derivative cleanup and broader diagnostic criteria open."
       ],
-      "next_action": "Verify exact 915-test Foundation and Planning. Continue actual derivative/ordinary preference and privacy gaps; do not repeat successful unchanged evidence. Actual OS/provider device behavior final."
+      "next_action": "Review exact 917-test Foundation/Planning; correct concrete failures only; reconcile remaining RP-015 criteria against existing exact evidence, actual OS/provider/device and external retention final."
     },
     {
       "id": "RP-016",

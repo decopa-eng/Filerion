@@ -50,6 +50,7 @@ internal object PdfPreviewPolicy {
  * The renderer receives a read-only descriptor, not a path or provider grant. */
 internal class PdfPreviewWorkspace(private val directory: Path) {
     private val slot = directory.resolve("preview.pdf")
+    private var busy = false
     init {
         Files.createDirectories(directory)
         require(Files.isDirectory(directory,LinkOption.NOFOLLOW_LINKS))
@@ -62,8 +63,10 @@ internal class PdfPreviewWorkspace(private val directory: Path) {
     }
 
     @Synchronized
-    fun clearDisposable(): Boolean =
-        PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.PDF)
+    fun clearDisposable(cancelled: () -> Boolean = { false }): Boolean {
+        if (busy) throw IOException("PDF preview active")
+        return PreviewSlotCleanup.clear(directory,PreviewSlotCleanup.Slot.PDF,cancelled)
+    }
 
     @Synchronized
     fun <T> read(open: () -> InputStream, expected: Long?, approved: StagedCopyEvidence?,
@@ -71,35 +74,39 @@ internal class PdfPreviewWorkspace(private val directory: Path) {
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
-        if (expected != null && expected !in 1L..PdfPreviewPolicy.MAX_BYTES)
-            throw IOException("PDF size outside bound")
-        check()
-        Files.newDirectoryStream(directory).use { paths ->
-            for (path in paths) if (path != slot) throw IOException("Unexpected PDF workspace entry")
-        }
-        clear()
-        var created = false
-        var failure: Throwable? = null
+        if (busy) throw IOException("PDF preview already active")
+        busy = true
         try {
-            val evidence = StagedCopy.verify(open,{
-                Files.newOutputStream(slot,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,
-                    LinkOption.NOFOLLOW_LINKS).also { created = true }
-            },{ Files.newInputStream(slot,LinkOption.NOFOLLOW_LINKS) },
-                PdfPreviewPolicy.MAX_BYTES,expected,cancelled)
-            if (evidence.bytes == 0L || (approved != null && approved != evidence))
-                throw IOException("PDF observation changed")
+            if (expected != null && expected !in 1L..PdfPreviewPolicy.MAX_BYTES)
+                throw IOException("PDF size outside bound")
             check()
-            val result = action(slot,evidence)
-            check()
-            return result
-        } catch (t: Throwable) {
-            failure = t
-            throw t
-        } finally {
-            if (created) try { clear() } catch (e: Exception) {
-                val original = failure
-                if (original != null) original.addSuppressed(e) else throw e
+            Files.newDirectoryStream(directory).use { paths ->
+                for (path in paths) if (path != slot) throw IOException("Unexpected PDF workspace entry")
             }
-        }
+            clear()
+            var created = false
+            var failure: Throwable? = null
+            try {
+                val evidence = StagedCopy.verify(open,{
+                    Files.newOutputStream(slot,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE,
+                        LinkOption.NOFOLLOW_LINKS).also { created = true }
+                },{ Files.newInputStream(slot,LinkOption.NOFOLLOW_LINKS) },
+                    PdfPreviewPolicy.MAX_BYTES,expected,cancelled)
+                if (evidence.bytes == 0L || (approved != null && approved != evidence))
+                    throw IOException("PDF observation changed")
+                check()
+                val result = action(slot,evidence)
+                check()
+                return result
+            } catch (t: Throwable) {
+                failure = t
+                throw t
+            } finally {
+                if (created) try { clear() } catch (e: Exception) {
+                    val original = failure
+                    if (original != null) original.addSuppressed(e) else throw e
+                }
+            }
+        } finally { busy = false }
     }
 }

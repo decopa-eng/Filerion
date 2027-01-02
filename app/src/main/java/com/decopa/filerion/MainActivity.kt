@@ -1504,13 +1504,20 @@ class MainActivity : Activity() {
                 var removed = 0
                 var failed = false
                 val actions = listOf<() -> Boolean>(
-                    { AppAudioPreview.clearDisposable(context) },
-                    { AppPdfPreview.clearDisposable(context) },
-                    { AppZipPreview.clearDisposable(context) })
+                    { AppAudioPreview.clearDisposable(context) { cancellation.isCanceled } },
+                    { AppPdfPreview.clearDisposable(context) { cancellation.isCanceled } },
+                    { AppZipPreview.clearDisposable(context) { cancellation.isCanceled } })
                 for (action in actions) {
-                    if (cancellation.isCanceled || Thread.currentThread().isInterrupted) break
+                    if (cancellation.isCanceled || Thread.currentThread().isInterrupted) {
+                        failed = true
+                        break
+                    }
                     try { if (action()) removed++ }
                     catch (_: Exception) { failed = true }
+                    if (Thread.currentThread().isInterrupted) {
+                        failed = true
+                        break
+                    }
                 }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
