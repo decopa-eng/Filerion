@@ -1774,13 +1774,116 @@
             "conclusion": null
           },
           "prior_planning": 53249676112
+        },
+        {
+          "source": "d7bdbd5ac40c7416bb88b56a163f7a27b7f57d53",
+          "foundation_run": 53249676088,
+          "job": 164903810899,
+          "planning_run": 53249676112,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5929253,
+          "apk_sha256": "26176c37e24161f6a34273d7c6b9f86c0eacc34e8a84de9f6eaab271973f6f53",
+          "scope": "Exact standard/Connect build/lint/debug signatures passed; batch preparation and foreground per-item save state fixture passed. Actual Android picker/provider/device behavior not_run."
+        },
+        {
+          "source": "d7bdbd5ac40c7416bb88b56a163f7a27b7f57d53",
+          "review": "9/9 RP-006 preliminary disposition using exact prior passing methods, not canonical PASS",
+          "criteria": [
+            {
+              "test": "TST-002",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.selectionMustBeEntirelyVisibleAndObserved",
+                "ScopedCopyIntentTest.bindsExactRowAndObservedBytesAcrossTabChanges"
+              ],
+              "bounded_scope_and_residual": "Exact observed selection and scoped copy; rename outside RP-006, provider/device grants not qualified"
+            },
+            {
+              "test": "TST-005",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.exactExportBindsTargetBeforeWritingAndPreservesStage",
+                "NewDocumentExportTest.nonemptyTargetNeverOpened",
+                "StagedCopyTest.sameLengthCorruptionFails"
+              ],
+              "bounded_scope_and_residual": "Bounded stage and verified fresh-target output; physical exclusivity not inferred"
+            },
+            {
+              "test": "TST-016",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount"
+              ],
+              "bounded_scope_and_residual": "Actual staged item and export fixture, skipped/failed/cancelled and duplicate/late ticket handling; Android adapter/UI not device-tested"
+            },
+            {
+              "test": "TST-113",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.cancelledAfterWriteIsUnresolved",
+                "NewDocumentExportTest.corruptOutputIsUnresolvedAndCannotReplay"
+              ],
+              "bounded_scope_and_residual": "Copy paths do not delete source; move not admitted, RP-007"
+            },
+            {
+              "test": "TST-173",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.reportedOutputCompletionErrorPreservesSourceAndNeverConfirms",
+                "NewDocumentExportTest.reportedReadbackCompletionErrorNeverConfirmsAndCloses"
+              ],
+              "bounded_scope_and_residual": "Reported descriptor error and content observation; actual reliable provider completion remains unqualified"
+            },
+            {
+              "test": "TST-206",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.targetConflictsUseCompatibilityCaseAndTrailingDots",
+                "BatchCopyPolicyTest.batchCollisionMarksBothRows",
+                "DestinationPreflightTest.conflictSuggestionIsNotAnAuthorizedNewName",
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence"
+              ],
+              "bounded_scope_and_residual": "Advisory collision preview and explicit picker, no name-as-identity, general no-replace qualification pending"
+            },
+            {
+              "test": "TST-207",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.aggregateBudgetBoundary",
+                "StagedCopyTest.sourceOverBudgetNeverWritesPastLimit",
+                "StagedCopyTest.sourceShorterThanExpectedFails",
+                "StagedCopyTest.writeFailureClosesSourceAndStageWithoutReopen"
+              ],
+              "bounded_scope_and_residual": "32 MiB per-file and 128 MiB batch below FAT32 max, unknown sizes excluded from batch; actual storage-full/device not_run, no auto split"
+            },
+            {
+              "test": "TST-209",
+              "prior_passed_methods": [
+                "SubtreeAnalysisTest.duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport",
+                "SubtreeAnalysisTest.nestedTotalsAndBudgetsNeverClaimMoreThanObserved",
+                "PrivatePublicationTest.danglingTargetSymlinkNeverFollowedOrReplaced"
+              ],
+              "bounded_scope_and_residual": "Prior bounded traversal and private link safety; folder plan extension requires exact new CI, no physical alias proof or recursive hierarchy materialization/removal"
+            },
+            {
+              "test": "TST-294",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount",
+                "NewDocumentExportTest.interruptedBoundExportKeepsFingerprintAndNoReplay",
+                "NewDocumentExportTest.observedTargetRevocationStopsPublicationAndPreservesProtectedStage"
+              ],
+              "bounded_scope_and_residual": "Per-item verified outcome and protected uncertainty; session-only batch exclusions, restart journal not persisted batch graph, physical provider race unqualified"
+            }
+          ],
+          "qualification": "Folder plan changes in promoted candidate require exact cumulative verification."
+        },
+        {
+          "base": "ac7d1b8079e80649f375dffef872c3b090c67c7b",
+          "scope": "Prepared folder plan candidate promoted after exact passing previous cumulative Foundation and unchanged parent; new source not yet built."
         }
       ],
       "residual_blockers": [
-        "Exact cumulative CI needed for batch save and folder plan/file selection; device provider picker/permission/containment remains unqualified.",
+        "Folder plan and scoped per-file export require exact changed-source CI; actual provider picker, grants, containment, storage errors and physical behavior remain unqualified.",
         "Automatic recursive hierarchy publication including empty folders is not admitted by current SAF contract; existing fresh-document picker supports explicitly selected individual file only. No generic exclusive folder creation or physical alias proof."
       ],
-      "next_action": "Read prior d7bdbd5a Foundation result, correct any actual failure, then promote rp006-folder-plan-candidate on unchanged main and verify exact cumulative Foundation (875 expected). Assess nine canonical criteria for admitted scope; record hierarchy publication as explicit residual rather than silently excluding it."
+      "next_action": "Verify promoted folder-plan exact cumulative Foundation (875 expected) and Planning; inspect only concrete failures. Use existing nine-criterion disposition to assess bounded software verification while preserving unimplemented recursive hierarchy and physical gates; do not imply full acceptance."
     },
     {
       "id": "RP-007",
