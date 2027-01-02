@@ -2,9 +2,8 @@
   "date": "2027-01-02",
   "source": "90028182b7ff68850138141a881e1ce51e5a2f68",
   "status": "review_in_progress",
-  "verified_foundation": "docs/quality/FOUNDATION-53302606287.json",
+  "verified_foundation": "docs/quality/FOUNDATION-53303273813.json",
   "pending_runs": [
-    53303273813,
     53303891110
   ],
   "scope": "20/20 criterion inventory; correct earlier narrative count of 19. Existing triage is bounded evidence, not canonical product verdict. General HTTPS/WebDAV server criteria remain explicitly unimplemented; no silent exclusion.",
@@ -15,7 +14,7 @@
       "prior_classification": "unmatched_direct_evidence",
       "prior_host_method_refs": [],
       "review_evidence": "PeerTransferActivity/PeerDiscovery; approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement",
-      "residual": "Actual Android Network and DNS-SD scope; 933/934 pending."
+      "residual": "Actual Android Network and DNS-SD scope; 934 pending; 933 verified."
     },
     {
       "test": "TST-024",
@@ -105,7 +104,7 @@
         }
       ],
       "review_evidence": "cancelledOneShotListenerClosesBoundPort; userStopRevokesAlreadyRedeemedLease; approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement",
-      "residual": "933 pending; real network transition and cancellation timing."
+      "residual": "933 verified; real network transition and cancellation timing."
     },
     {
       "test": "TST-029",
@@ -177,7 +176,7 @@
       "prior_classification": "unmatched_direct_evidence",
       "prior_host_method_refs": [],
       "review_evidence": "approvedLinkCannotRebindAfterObservedInterfaceChangeOrPermissionRetirement; PeerTransferActivity epoch",
-      "residual": "933 pending; actual Android Network generation."
+      "residual": "933 verified; actual Android Network generation."
     },
     {
       "test": "TST-309",
@@ -209,7 +208,7 @@
       "prior_classification": "unmatched_direct_evidence",
       "prior_host_method_refs": [],
       "review_evidence": "PeerTransferActivity approvedLink exact confirmation; PeerDiscoveryHint",
-      "residual": "933/934 pending; actual network transition and peer."
+      "residual": "934 pending; 933 verified; actual network transition and peer."
     },
     {
       "test": "TST-316",
