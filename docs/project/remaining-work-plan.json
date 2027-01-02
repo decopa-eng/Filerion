@@ -2035,13 +2035,31 @@
             "conclusion": null
           },
           "prior_planning": 53252550499
+        },
+        {
+          "source": "6e04b4dbeb17183719837a4c52f411e43c1f5ab4",
+          "foundation_run": 53252550529,
+          "job": 164912939462,
+          "planning_run": 53252550499,
+          "tests": 880,
+          "reports": 133,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6004581,
+          "apk_sha256": "3200864c2d0bb7370e38f8803952854aed44047640690060fa29dace66329604",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all five ConditionalMoveTest methods passed, including explicit absence, stale version, retention, pending journal, conditional effect and unknown acknowledgement. Synthetic provider/journal only; device runtime and release not_run."
+        },
+        {
+          "base": "ea10f1bcb54af6ca09665d263b96dc4f7fab5a05",
+          "scope": "Persistent append-only journal candidate promoted after exact passing prior Foundation and unchanged main. The two new filesystem-backed host tests and changed source have not yet been verified. Record commitments alone cannot reconstruct the approved intent after restart; read-only phase inventory and production workspace integration remain required before any production effect."
         }
       ],
       "residual_blockers": [
-        "Exact preceding conditional-move and new persistent journal build/lint/regression still require CI receipts.",
-        "Persistent journal is a candidate for an isolated single-owner private workspace; production integration, provider conditional effects, actual device directory force/power-loss and alias qualification remain open. Native rename/replace execution is not admitted."
+        "Persistent conditional-move journal candidate requires exact changed-source build/lint/regression (882 expected).",
+        "Production workspace integration and read-only journal inventory without reconstructing or reauthorizing prior intent remain open. Qualified provider conditional effects, actual device directory force/power-loss and alias qualification remain open; native rename/replace execution is not admitted."
       ],
-      "next_action": "Read preceding Foundation 53252550529 result, inspect real failures only, then promote rp007-persistent-move-journal-candidate on unchanged main and verify exact cumulative Foundation (882 expected). No provider mutation until qualified effect and production journal integration; no automatic record deletion."
+      "next_action": "Verify exact cumulative Foundation (882 expected) and Planning. Address real failures only. Add bounded read-only inspection of persisted move phases without raw metadata or renewed deletion authority; establish provider-specific rename/replace and conditional move contracts before enabling production effects. No automatic recovery mutation."
     },
     {
       "id": "RP-008",
