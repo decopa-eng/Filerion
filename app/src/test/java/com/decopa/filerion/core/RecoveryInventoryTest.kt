@@ -24,6 +24,47 @@ class RecoveryInventoryTest {
         override fun openRead() = ByteArrayInputStream(data.toByteArray())
         override fun checkAfter(expectedBytes: Long) { check(data.size().toLong() == expectedBytes) }
     }
+    @Test fun explicitVirtualRepresentationIsBoundToSourceAndNeverUsesOriginalLength() {
+        val pdf = "application/pdf"
+        val text = "text/plain"
+        val offers = arrayOf(text,pdf,text,"application/x-unknown")
+        assertEquals(listOf(pdf,text),VirtualRepresentation.offered(offers))
+        assertEquals(emptyList<String>(),VirtualRepresentation.offered(null))
+        assertEquals("virtual-export.pdf",VirtualRepresentation.name(pdf))
+        expectIo { VirtualRepresentation.requireOffered(pdf,arrayOf(text)) }
+        expectIo { VirtualRepresentation.offered(arrayOf("image/*")) }
+        expectIo { VirtualRepresentation.offered(Array(65) { text }) }
+        expectIo { VirtualRepresentation.name("application/x-unknown") }
+        val stager = PrivateCopyStager(temporary.newFolder().toPath())
+        val sourceHash = "b".repeat(64)
+        val exclusion = MergeSourceExclusion.forVirtualSource(sourceHash)
+        val id = UUID.randomUUID()
+        val receipt = stager.stageVirtualRepresentation(id,exclusion,{ false },{}) { consume ->
+            VirtualRepresentation.requireOffered(pdf,offers)
+            consume(::source,{ false },null)
+        }
+        assertEquals(3L,receipt.evidence.bytes)
+        assertEquals(exclusion.commitment,stager.checkpoint(id)?.mergeSourcesSha256)
+        expectIo { stager.exportNewDocument(receipt,Target()) }
+        val original = Target(sourceHash)
+        expectIo { stager.exportMergedDocument(receipt,original,exclusion) }
+        assertEquals(0,original.openRead().readBytes().size)
+        val fresh = Target()
+        stager.exportMergedDocument(receipt,fresh,exclusion)
+        assertArrayEquals("abc".toByteArray(),fresh.openRead().readBytes())
+        val changed = UUID.randomUUID()
+        expectIo { stager.stageVirtualRepresentation(changed,exclusion,{ false },{}) { consume ->
+            consume(::source,{ false },null)
+            VirtualRepresentation.requireOffered(pdf,arrayOf(text))
+        } }
+        assertEquals(CopyPhase.FAILED,stager.checkpoint(changed)?.progress?.phase)
+        val oversized = UUID.randomUUID()
+        expectIo { stager.stageVirtualRepresentation(oversized,exclusion,{ false },{}) { consume ->
+            consume({ error("Oversized representation opened") },{ false },ExportPolicy.MAX_BYTES+1)
+        } }
+        assertEquals(CopyPhase.FAILED,stager.checkpoint(oversized)?.progress?.phase)
+    }
+
     @Test fun inventoryDoesNotModifyAndCountsUnknownEntries() {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)

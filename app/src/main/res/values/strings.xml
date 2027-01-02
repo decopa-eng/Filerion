@@ -790,5 +790,8 @@
     <string name="vault_inspect_members_previous">Previous inventory page</string>
     <string name="vault_inspect_members_next">Next inventory page</string>
     <string name="virtual_document_kind">Virtual document</string>
-    <string name="virtual_document_notice">The provider reports a virtual document. Its display MIME and size do not establish an original byte stream. Normal preview, copy, checksum and sharing are unavailable. Explicit typed representation export is not yet supported.</string>
+    <string name="virtual_document_notice">The provider reports a virtual document. Its display MIME and size do not establish an original byte stream. Normal preview, original-byte copy, checksum and sharing are unavailable. You may explicitly select a supported provider-supplied representation to save as a new document.</string>
+    <string name="virtual_document_choose">Choose converted copy format</string>
+    <string name="virtual_document_confirm">Source: %1$s\nSelected representation: %2$s\nSave only the bytes provided in this format (up to 32 MiB) to a new document. They may differ from the original; this is not an original-file copy or proof of conversion fidelity. No source changes.</string>
+    <string name="virtual_document_unavailable">No supported converted format is available, or its verification failed. No original-byte fallback.</string>
 </resources>

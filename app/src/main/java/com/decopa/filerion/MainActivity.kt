@@ -741,10 +741,14 @@ class MainActivity : Activity() {
         if (entry.virtualDocument == true) {
             val virtualDialog = AlertDialog.Builder(this).setTitle(R.string.properties)
                 .setMessage(description+"\n\n"+getString(R.string.virtual_document_notice))
-                .setPositiveButton(android.R.string.ok,null).create()
+                .setPositiveButton(android.R.string.ok,null)
+                .setNeutralButton(R.string.virtual_document_choose,null).create()
             propertiesDialog = virtualDialog
             virtualDialog.setOnDismissListener { if (propertiesDialog === virtualDialog) propertiesDialog = null }
             virtualDialog.show()
+            virtualDialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+                consumeScopedDialog(virtualDialog,tab,snapshot) { discoverVirtualFormats(tab,snapshot,entry) }
+            }
             return
         }
         lateinit var dialog: AlertDialog
@@ -2729,6 +2733,132 @@ class MainActivity : Activity() {
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
             consumeScopedDialog(dialog,tab,snapshot) { prepareCopy(entry,snapshot,hint,peerTransfer) }
+        }
+    }
+
+    private fun discoverVirtualFormats(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                       entry: DirectoryEntry) {
+        if (!allowScopedEntry(tab,snapshot,entry) || entry.virtualDocument != true || entry.isDirectory) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportNotice = null
+        render()
+        try {
+            task = worker.submit {
+                var denied = false
+                val offers = try {
+                    com.decopa.filerion.storage.SafVirtualRepresentation(applicationContext)
+                        .offers(selected,selectedTrail.currentId,entry,snapshot,cancellation)
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        render()
+                    } else if (offers.isNullOrEmpty()) {
+                        exportNotice = R.string.virtual_document_unavailable
+                        render()
+                    } else {
+                        render()
+                        val dialog = AlertDialog.Builder(this).setTitle(R.string.virtual_document_choose)
+                            .setItems(offers.toTypedArray()) { _,_ -> }
+                            .setNegativeButton(android.R.string.cancel,null).create()
+                        propertiesDialog = dialog
+                        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+                        dialog.show()
+                        dialog.listView.setOnItemClickListener { _,_,index,_ ->
+                            val mime = offers.getOrNull(index) ?: return@setOnItemClickListener
+                            consumeScopedDialog(dialog,tab,snapshot) {
+                                confirmVirtualCopy(tab,snapshot,entry,mime)
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.virtual_document_unavailable
+            render()
+        }
+    }
+
+    private fun confirmVirtualCopy(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                   entry: DirectoryEntry,mime: String) {
+        if (!allowScopedEntry(tab,snapshot,entry)) return
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.virtual_document_choose)
+            .setMessage(getString(R.string.virtual_document_confirm,DisplayLabel.safe(entry.displayName),mime))
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.export_prepare,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) { prepareVirtualCopy(tab,snapshot,entry,mime) }
+        }
+    }
+
+    private fun prepareVirtualCopy(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                   entry: DirectoryEntry,mime: String) {
+        if (!allowScopedEntry(tab,snapshot,entry) || entry.virtualDocument != true) return
+        val selected = tab.root
+        val selectedTrail = tab.trail
+        selection.end()
+        val token = epoch.begin()
+        val cancellation = CancellationSignal()
+        signal = cancellation
+        loading = true
+        exportLoading = true
+        exportNotice = null
+        message = null
+        render()
+        val observer = transferObserver(token)
+        try {
+            task = worker.submit {
+                var denied = false
+                val prepared = try {
+                    val stager = AppCopyWorkspace.get(applicationContext)
+                    val (receipt,exclusion) = com.decopa.filerion.storage.SafVirtualRepresentation(applicationContext)
+                        .stage(stager,selected,selectedTrail.currentId,entry,snapshot,mime,cancellation,observer)
+                    val request = SafNewDocumentExporter(applicationContext,stager).createIntent(
+                        com.decopa.filerion.core.VirtualRepresentation.name(mime),mime)
+                    val scope = ExportSourceScope.capture(selected,selectedTrail.currentId,listOf(entry),snapshot)
+                    cancellation.throwIfCanceled()
+                    PendingExport(receipt,null,null,mime,mergeSources=exclusion,mergeRoot=selected,
+                        sourceScope=scope) to request
+                } catch (_: SecurityException) { denied = true; null }
+                catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token) || tabs.active !== tab ||
+                        tree != selected || trail !== selectedTrail || result !== snapshot) return@runOnUiThread
+                    signal = null
+                    task = null
+                    loading = false
+                    exportLoading = false
+                    if (denied || !previewGrantsPresent(selected,selectedTrail.currentId,entry)) {
+                        clearDeniedListing()
+                        message = R.string.access_denied
+                        exportNotice = R.string.export_interrupted
+                        render()
+                    } else if (prepared == null) {
+                        exportNotice = R.string.virtual_document_unavailable
+                        render()
+                    } else launchExportPicker(prepared.first,prepared.second)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            exportNotice = R.string.virtual_document_unavailable
+            render()
         }
     }
 

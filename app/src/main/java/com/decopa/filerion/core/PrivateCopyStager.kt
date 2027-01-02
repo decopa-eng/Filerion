@@ -85,6 +85,20 @@ class PrivateCopyStager(private val directory: Path,
         }
     }
 
+    /** Typed representations have independent length, and the retained
+     * journal must bind the original provider identity exclusion. */
+    @Synchronized
+    internal fun stageVirtualRepresentation(id: UUID,sources: MergeSourceExclusion,
+                                             cancelled: () -> Boolean,progress: (TransferProgress) -> Unit,
+                                             withSource: ((() -> InputStream, () -> Boolean, Long?) -> Unit) -> Unit): PrivateStageReceipt {
+        if (staging || sources.count != 1) throw IOException("Invalid typed representation stage")
+        staging = true
+        try {
+            return stageOwned(id,ExportPolicy.MAX_BYTES,null,cancelled,progress,withSource,null,
+                mergeSourcesSha256=sources.commitment)
+        } finally { staging = false }
+    }
+
     /**
      * Receive a peer snapshot into a fresh private operation. The expected digest
      * and length must come from an independently approved transfer manifest over

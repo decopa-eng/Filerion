@@ -790,5 +790,8 @@
     <string name="vault_inspect_members_previous">Önceki envanter sayfası</string>
     <string name="vault_inspect_members_next">Sonraki envanter sayfası</string>
     <string name="virtual_document_kind">Sanal belge</string>
-    <string name="virtual_document_notice">Sağlayıcı bunun sanal belge olduğunu bildiriyor. Görünen MIME türü ve boyut özgün bayt akışını kanıtlamaz. Normal önizleme, kopyalama, checksum ve paylaşım kullanılamaz. Açıkça seçilen dönüştürülmüş belge dışa aktarımı henüz desteklenmiyor.</string>
+    <string name="virtual_document_notice">Sağlayıcı bunun sanal belge olduğunu bildiriyor. Görünen MIME türü ve boyut özgün bayt akışını kanıtlamaz. Normal önizleme, özgün bayt kopyalama, checksum ve paylaşım kullanılamaz. Sağlayıcının sunduğu desteklenen bir biçimi açıkça seçip yeni belge olarak kaydedebilirsiniz.</string>
+    <string name="virtual_document_choose">Dönüştürülmüş kopya biçimini seç</string>
+    <string name="virtual_document_confirm">Kaynak: %1$s\nSeçilen biçim: %2$s\nYalnızca bu biçimde sunulan baytlar (en fazla 32 MiB) yeni belgeye kaydedilir. Bunlar özgün belgeden farklı olabilir; özgün dosya kopyası veya dönüşüm doğruluğu kanıtı değildir. Kaynak değiştirilmez.</string>
+    <string name="virtual_document_unavailable">Desteklenen dönüştürülmüş biçim bulunamadı veya doğrulama başarısız oldu. Özgün baytlara otomatik geçiş yapılmaz.</string>
 </resources>

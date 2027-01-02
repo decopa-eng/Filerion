@@ -38,9 +38,21 @@ internal class SafScopedReader(private val context: Context) {
 
     fun <T> withVerifiedTarget(tree: Uri, parentId: String?, entry: DirectoryEntry,
                                snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
-                               action: (Uri, DirectoryEntry) -> T): T {
+                               action: (Uri, DirectoryEntry) -> T): T =
+        withTarget(tree,parentId,entry,snapshot,cancellation,false,action)
+
+    internal fun <T> withVirtualTarget(tree: Uri,parentId: String?,entry: DirectoryEntry,
+                                       snapshot: DirectoryResult.Entries,cancellation: CancellationSignal,
+                                       action: (Uri,DirectoryEntry) -> T): T =
+        withTarget(tree,parentId,entry,snapshot,cancellation,true,action)
+
+    private fun <T> withTarget(tree: Uri,parentId: String?,entry: DirectoryEntry,
+                               snapshot: DirectoryResult.Entries,cancellation: CancellationSignal,
+                               virtual: Boolean,action: (Uri,DirectoryEntry) -> T): T {
+        fun representationAllowed(row: DirectoryEntry) =
+            if (virtual) !row.isDirectory && row.virtualDocument == true else row.rawFileCandidate
         if (entry.mimeType == null) throw IOException("Missing MIME type")
-        if (!entry.rawFileCandidate || !DirectoryListing.containsUniqueRow(entry,snapshot) || tree.scheme != "content" ||
+        if (!representationAllowed(entry) || !DirectoryListing.containsUniqueRow(entry,snapshot) || tree.scheme != "content" ||
             !DocumentsContract.isTreeUri(tree)) throw IOException("Unsupported preview request")
         val authority = tree.authority?.takeIf { it.isNotBlank() }
             ?: throw IOException("Missing preview authority")
@@ -98,7 +110,7 @@ internal class SafScopedReader(private val context: Context) {
                     it.getString(it.getColumnIndexOrThrow(columns[1])) ?: throw IOException("Missing name"),
                     it.getString(it.getColumnIndexOrThrow(columns[2])),
                     optionalLong(columns[3]), optionalLong(columns[4]),it.observedVirtualDocument())
-                if (!observed.rawFileCandidate || !entry.matchesKnownMetadata(observed) || it.moveToNext())
+                if (!representationAllowed(observed) || !entry.matchesKnownMetadata(observed) || it.moveToNext())
                     throw IOException("Preview metadata changed or incomplete")
                 observed
             }

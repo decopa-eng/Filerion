@@ -395,9 +395,21 @@
         {
           "base": "4747678bb40568142e2a83a4629e9d2fe6532217",
           "scope": "SAF virtual flag observation, raw path exclusion, shared destination containment/grants, targeted host regression; changed-source Android CI pending"
+        },
+        {
+          "source": "467f81cdeed9fd0d877c2ef26f337c646865a89e",
+          "foundation_run": 53223593784,
+          "planning_run": 53223593780,
+          "tests": 860,
+          "failures": 0,
+          "scope": "Virtual flag/raw exclusion and destination containment exact-source CI passed; device not_run"
+        },
+        {
+          "base": "d7dbac7e456a043c5e533f3ff1ca1e379dcc02ee",
+          "scope": "Explicit provider typed representation discovery and bounded source-bound SafeCore staging/export; selected MIME exact, no original-size assumption or raw fallback; changed-source CI pending"
         }
       ],
-      "next_action": "Check exact changed-source CI; implement explicit typed virtual representation enumeration/export only with bounded verified stream and clear representation label; continue provider capability/volume/grant residuals."
+      "next_action": "Verify exact new CI; then remaining provider capability evidence, persisted-grant/volume and MediaStore scope review; real virtual provider runtime deferred to final qualification."
     },
     {
       "id": "RP-004",

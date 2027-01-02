@@ -66,6 +66,9 @@ internal class MergeSourceExclusion private constructor(fingerprints: List<Strin
         fun forRecoveryTarget(target: String): MergeSourceExclusion =
             MergeSourceExclusion(listOf(target),1)
 
+        fun forVirtualSource(source: String): MergeSourceExclusion =
+            MergeSourceExclusion(listOf(source),1)
+
         fun validFingerprint(value: String): Boolean =
             value.length == 64 && value.all { it in '0'..'9' || it in 'a'..'f' }
         fun fingerprint(canonical: String): String =
