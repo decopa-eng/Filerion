@@ -62,18 +62,14 @@ internal class SafDestinationInspector(private val context: Context) {
             val cursor = resolver.query(target, columns, null, null, null, cancellation)
                 ?: throw IOException("Missing destination metadata")
             return cursor.use {
+                it.providerQueryState().requireReady()
                 if (!it.moveToFirst() || it.strictProviderText(it.getColumnIndexOrThrow(columns[0])) != folder ||
                     it.strictProviderText(it.getColumnIndexOrThrow(columns[1])) != DocumentsContract.Document.MIME_TYPE_DIR) {
                     throw IOException("Destination identity or type changed")
                 }
                 val flags = it.observedDocumentFlags()
                 if (it.moveToNext()) throw IOException("Ambiguous destination metadata")
-                val extras = it.extras
-                if (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
-                    extras.getString(DocumentsContract.EXTRA_ERROR) != null ||
-                    extras.getString(DocumentsContract.EXTRA_INFO) != null) {
-                    throw IOException("Incomplete destination metadata")
-                }
+                it.providerQueryState().requireReady()
                 when {
                     flags == null || flags < 0 ||
                         (flags and DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT.toLong()) != 0L -> CreationSupport.UNKNOWN

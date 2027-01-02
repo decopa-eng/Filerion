@@ -103,11 +103,8 @@ internal class SafScopedReader(private val context: Context) {
             val cursor = resolver.query(target, columns, null, null, null, cancellation)
                 ?: throw IOException("Missing preview metadata")
             val actual = cursor.use {
-                val extras = it.extras
-                if (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
-                    extras.getString(DocumentsContract.EXTRA_ERROR) != null ||
-                    extras.getString(DocumentsContract.EXTRA_INFO) != null ||
-                    !it.moveToFirst()) throw IOException("Preview metadata changed or incomplete")
+                it.providerQueryState().requireReady()
+                if (!it.moveToFirst()) throw IOException("Preview metadata changed or incomplete")
                 fun optionalLong(column: String): Long? {
                     return it.strictProviderInteger(it.getColumnIndex(column))?.takeIf { value -> value >= 0 }
                 }
@@ -118,6 +115,7 @@ internal class SafScopedReader(private val context: Context) {
                     optionalLong(columns[3]), optionalLong(columns[4]),it.observedVirtualDocument())
                 if (!representationAllowed(observed) || !entry.matchesKnownMetadata(observed) || it.moveToNext())
                     throw IOException("Preview metadata changed or incomplete")
+                it.providerQueryState().requireReady()
                 observed
             }
             cancellation.throwIfCanceled()

@@ -558,9 +558,19 @@
         {
           "base": "af6cea88df70376d9e096d4b588137753dd97587",
           "scope": "Permissionless, primary-volume, OS-visible MediaStore image/video metadata collection separated from item picker grants; bounded keyset pages and change invalidation; CI pending"
+        },
+        {
+          "source": "9a55d921b910ae656cb0d4228b16f3bdf0a1bdc4",
+          "foundation_run": 53230100160,
+          "planning_run": 53230100141,
+          "scope": "Visible MediaStore collection Planning passed; Foundation pending at observation"
+        },
+        {
+          "base": "9a55d921b910ae656cb0d4228b16f3bdf0a1bdc4",
+          "scope": "Provider query outcome conformance v1 wired to actual SAF listing/read/destination/export and MediaStore collection: strict extras, sticky incomplete/failure, exact metadata requires ready before and after row iteration, reject known virtual output target; focused host regression. Exact CI pending."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (868 expected); evaluate remaining RP-003 direct provider and unified provider-conformance scope. Full collection grant acquisition and mutation not enabled; actual MediaStore permission/paging/observer and provider evidence remains final device qualification."
+      "next_action": "Verify exact cumulative Foundation (869 expected). Remaining direct shared path access requires separate authorization; no broad storage or private-directory bypass. Complete provider conformance/version/identity coverage and explicitly record device-dependent residuals; do not promote full RP-003 prematurely."
     },
     {
       "id": "RP-004",

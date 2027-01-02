@@ -55,6 +55,7 @@ internal class AndroidVisibleMediaCollection(private val context: Context) {
         val cursor = context.contentResolver.query(uri(kind),arrayOf(id,name,mime,size),args,signal)
             ?: throw IOException("Collection unavailable")
         return cursor.use { c ->
+            c.providerQueryState().requireReady()
             val i = c.getColumnIndexOrThrow(id)
             val n = c.getColumnIndexOrThrow(name)
             val m = c.getColumnIndex(mime)
@@ -72,6 +73,7 @@ internal class AndroidVisibleMediaCollection(private val context: Context) {
             }
             VisibleMediaCollection.collect(kind,after,expected,before,rows,
                 { signal.isCanceled || cancelled() || Thread.currentThread().isInterrupted },::stamp)
+                .also { c.providerQueryState().requireReady() }
         }.also { check() }
     }
 }

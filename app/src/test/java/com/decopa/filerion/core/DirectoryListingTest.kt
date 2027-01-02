@@ -87,6 +87,37 @@ class DirectoryListingTest {
         } catch (_: IllegalArgumentException) {}
     }
 
+    @Test fun providerQueryContractPreservesIncompleteAndFailureAcrossObservation() {
+        val ready = ProviderQueryState.READY
+        val partial = ProviderQueryState.PARTIAL
+        val unavailable = ProviderQueryState.UNAVAILABLE
+        val invalid = ProviderQueryState.INVALID
+        assertEquals(ready,ProviderQueryState.observe(null,null,null))
+        assertEquals(ready,ProviderQueryState.observe(false,null,null))
+        assertEquals(partial,ProviderQueryState.observe(true,null,null))
+        assertEquals(partial,ProviderQueryState.observe(false,"partial",null))
+        assertEquals(unavailable,ProviderQueryState.observe(true,"partial","failed"))
+        assertEquals(invalid,ProviderQueryState.observe("false",null,null))
+        assertEquals(invalid,ProviderQueryState.observe(null,1,null))
+        assertEquals(invalid,ProviderQueryState.observe(null,null,false))
+        val empty = DirectoryResult.Entries(emptyList(),true)
+        val full = DirectoryListing.collect(sequenceOf(entry("a")))
+        assertEquals(empty,ready.listing(empty))
+        assertEquals(DirectoryResult.Entries(emptyList(),false),partial.combine(ready).listing(empty))
+        assertEquals(DirectoryResult.Entries(listOf(entry("a")),false),ready.combine(partial).listing(full))
+        assertEquals(DirectoryResult.Failure(ListingFailure.UNAVAILABLE),partial.combine(unavailable).listing(full))
+        assertEquals(DirectoryResult.Failure(ListingFailure.INVALID_PROVIDER_DATA),invalid.combine(ready).listing(full))
+        val denied = DirectoryResult.Failure(ListingFailure.DENIED)
+        assertEquals(denied,invalid.listing(denied))
+        ready.requireReady()
+        for (state in listOf(partial,unavailable,invalid)) {
+            try {
+                ready.combine(state).requireReady()
+                throw AssertionError("Incomplete exact metadata admitted")
+            } catch (_: java.io.IOException) {}
+        }
+    }
+
     @Test fun unknownMetadataIsNotFabricated() {
         val row = entry("a")
         assertEquals(null, row.sizeBytes)

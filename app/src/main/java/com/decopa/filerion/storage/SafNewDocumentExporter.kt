@@ -133,15 +133,13 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
         fun metadata(expectedSize: Long) {
             checkGrants()
             val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
-                DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE)
+                DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE,
+                DocumentsContract.Document.COLUMN_FLAGS)
             val cursor = resolver.query(uri, columns, null, null, null, cancellation)
                 ?: throw IOException("Missing created document metadata")
             cursor.use {
-                val extras = it.extras
-                if (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
-                    extras.getString(DocumentsContract.EXTRA_ERROR) != null ||
-                    extras.getString(DocumentsContract.EXTRA_INFO) != null ||
-                    !it.moveToFirst() || it.strictProviderText(it.getColumnIndexOrThrow(columns[0])) != id ||
+                it.providerQueryState().requireReady()
+                if (!it.moveToFirst() || it.strictProviderText(it.getColumnIndexOrThrow(columns[0])) != id ||
                     it.strictProviderText(it.getColumnIndexOrThrow(columns[1])) != mime) {
                     throw IOException("Created document identity or type changed")
                 }
@@ -149,7 +147,9 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                 if (observedSize != null && observedSize != expectedSize) {
                     throw IOException("Created document size mismatch")
                 }
+                if (it.observedVirtualDocument() == true) throw IOException("Virtual export target")
                 if (it.moveToNext()) throw IOException("Ambiguous created document")
+                it.providerQueryState().requireReady()
             }
             checkGrants()
         }

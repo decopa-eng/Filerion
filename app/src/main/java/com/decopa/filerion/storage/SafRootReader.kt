@@ -69,6 +69,9 @@ class SafRootReader(private val context: Context) {
             val cursor = context.contentResolver.query(children, columns, null, null, null, cancellation)
                 ?: return failure(ListingFailure.UNAVAILABLE)
             val result = cursor.use { c ->
+                val initial = c.providerQueryState()
+                val admission = initial.listing(DirectoryResult.Entries(emptyList(),false))
+                if (admission is DirectoryResult.Failure) return@use admission
                 val id = c.getColumnIndexOrThrow(columns[0])
                 val name = c.getColumnIndexOrThrow(columns[1])
                 val mime = c.getColumnIndex(columns[2])
@@ -89,16 +92,7 @@ class SafRootReader(private val context: Context) {
                 }
                 val listing = DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })
                 if (listing is DirectoryResult.Failure) return@use listing
-                val extras = c.extras
-                if (extras.getString(DocumentsContract.EXTRA_ERROR) != null) {
-                    return@use failure(ListingFailure.UNAVAILABLE)
-                }
-                if (listing is DirectoryResult.Entries &&
-                    (extras.getBoolean(DocumentsContract.EXTRA_LOADING, false) ||
-                        extras.getString(DocumentsContract.EXTRA_INFO) != null)) {
-                    return@use listing.copy(complete = false)
-                }
-                listing
+                initial.combine(c.providerQueryState()).listing(listing)
             }
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             if (!withinScope()) return failure(ListingFailure.DENIED)
