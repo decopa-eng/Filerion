@@ -118,6 +118,31 @@ class DirectoryListingTest {
         }
     }
 
+    @Test fun identicalRowsCannotSubstituteAnotherProviderRootOrFolderObservation() {
+        val row = entry("same-id","same-name")
+        val plain = DirectoryListing.collect(sequenceOf(row)) as DirectoryResult.Entries
+        val identity = TreeListingIdentity("provider.a","root-a","folder-a","root-a")
+        val observed = plain.copy(treeIdentity=identity)
+        assertTrue(DirectoryListing.containsUniqueRow(row,observed))
+        assertTrue(observed.belongsTo("provider.a","root-a","folder-a"))
+        assertFalse(observed.belongsTo("provider.b","root-a","folder-a"))
+        assertFalse(observed.belongsTo("provider.a","root-b","folder-a"))
+        assertFalse(observed.belongsTo("provider.a","root-a","folder-b"))
+        assertFalse(observed.belongsTo(null,"root-a","folder-a"))
+        assertFalse(plain.belongsTo("provider.a","root-a","folder-a"))
+        assertFalse(DirectoryListing.containsUniqueRow(row.copy(),observed))
+        val partial = ProviderQueryState.PARTIAL.listing(observed) as DirectoryResult.Entries
+        assertFalse(partial.complete)
+        assertEquals(identity,partial.treeIdentity)
+        assertTrue(partial.belongsTo("provider.a","root-a","folder-a"))
+        assertFalse(observed.treeIdentity == identity.copy(parentId="another-parent"))
+        try {
+            (observed.entries as MutableList<DirectoryEntry>).clear()
+            throw AssertionError("Collected observation was mutable")
+        } catch (_: UnsupportedOperationException) {}
+        assertEquals(listOf(row),observed.entries)
+    }
+
     @Test fun unknownMetadataIsNotFabricated() {
         val row = entry("a")
         assertEquals(null, row.sizeBytes)

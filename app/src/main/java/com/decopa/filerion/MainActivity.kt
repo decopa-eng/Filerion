@@ -926,7 +926,14 @@ class MainActivity : Activity() {
     private fun allowScopedSnapshot(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries): Boolean {
         if (!active || loading || pickerOpen || exportSession.busy ||
             tabs.active !== tab || result !== snapshot || tree != tab.root) return false
-        if (listingGrantsPresent(tab.root,tab.trail)) return true
+        val expected = try {
+            val authority = tab.root.authority
+            val rootId = DocumentsContract.getTreeDocumentId(tab.root)
+            if (authority == null) null else com.decopa.filerion.core.TreeListingIdentity(
+                authority,rootId,tab.trail.currentId ?: rootId,tab.trail.parentId ?: rootId)
+        } catch (_: RuntimeException) { null }
+        if (expected != null && snapshot.treeIdentity == expected &&
+            listingGrantsPresent(tab.root,tab.trail)) return true
         propertiesDialog?.dismiss()
         propertiesDialog = null
         clearDeniedListing()

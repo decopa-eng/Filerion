@@ -70,6 +70,8 @@ internal class SafScopedReader(private val context: Context) {
         val scope = TreeReadScope.resolve(root,entry.documentId,parentId)
             ?: throw IOException("Invalid preview identity")
         val parent = scope.parent
+        if (!snapshot.belongsTo(authority,root,parent))
+            throw IOException("Preview listing belongs to a different or unknown tree scope")
         val id = scope.target
         val resolver = context.contentResolver
         val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)

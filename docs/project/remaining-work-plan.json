@@ -568,9 +568,31 @@
         {
           "base": "9a55d921b910ae656cb0d4228b16f3bdf0a1bdc4",
           "scope": "Provider query outcome conformance v1 wired to actual SAF listing/read/destination/export and MediaStore collection: strict extras, sticky incomplete/failure, exact metadata requires ready before and after row iteration, reject known virtual output target; focused host regression. Exact CI pending."
+        },
+        {
+          "source": "af6cea88df70376d9e096d4b588137753dd97587",
+          "foundation_run": 53229564280,
+          "job": 164839201074,
+          "planning_run": 53229564308,
+          "tests": 867,
+          "reports": 129,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact strict metadata build, lint, signed standard and Connect candidate passed; device not_run"
+        },
+        {
+          "source": "eba192faed398f363fe589771896990f12785d66",
+          "foundation_run": 53230556676,
+          "planning_run": 53230556723,
+          "scope": "Shared query state Planning passed; Foundation pending at observation"
+        },
+        {
+          "base": "eba192faed398f363fe589771896990f12785d66",
+          "scope": "Bind SAF listing observations to exact authority/root/folder/parent namespace, enforce on raw and typed reads, destination inspection and active UI snapshot admission; immutable collected row list; focused cross-scope substitution regression; exact CI pending"
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (869 expected). Remaining direct shared path access requires separate authorization; no broad storage or private-directory bypass. Complete provider conformance/version/identity coverage and explicitly record device-dependent residuals; do not promote full RP-003 prematurely."
+      "next_action": "Check cumulative Foundation (870 expected). Review remaining explicit direct shared-storage authorization and local/remote provider conformance gaps; preserve device-only qualification and distinguish scope evidence from stable object version or physical alias proof."
     },
     {
       "id": "RP-004",

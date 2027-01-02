@@ -36,8 +36,25 @@ data class DirectoryEntry(
 
 enum class ListingFailure { DENIED, CANCELLED, UNAVAILABLE, INVALID_PROVIDER_DATA }
 
+/** Exact provider namespace of a listing observation. Not a physical
+ * identity, stable content version, grant or current containment proof. */
+data class TreeListingIdentity(val authority: String,val rootId: String,
+                               val folderId: String,val parentId: String) {
+    init {
+        require(authority.isNotBlank() && authority.length <= 256)
+        require(listOf(rootId,folderId,parentId).all { it.isNotBlank() && it.length <= 4096 })
+        require(if (folderId == rootId) parentId == rootId else folderId != parentId)
+    }
+    internal fun matchesFolder(authority: String?,rootId: String,folderId: String): Boolean =
+        this.authority == authority && this.rootId == rootId && this.folderId == folderId
+}
+
 sealed interface DirectoryResult {
-    data class Entries(val entries: List<DirectoryEntry>, val complete: Boolean) : DirectoryResult
+    data class Entries(val entries: List<DirectoryEntry>, val complete: Boolean,
+                       val treeIdentity: TreeListingIdentity? = null) : DirectoryResult {
+        internal fun belongsTo(authority: String?,rootId: String,folderId: String): Boolean =
+            treeIdentity?.matchesFolder(authority,rootId,folderId) == true
+    }
     data class Failure(val reason: ListingFailure) : DirectoryResult
 }
 
@@ -78,11 +95,11 @@ object DirectoryListing {
             if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
             val hasNext = iterator.hasNext()
             if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
-            if (!hasNext) return DirectoryResult.Entries(items.toList(), true)
+            if (!hasNext) return DirectoryResult.Entries(java.util.Collections.unmodifiableList(items), true)
             val row = iterator.next()
             if (cancelled()) return DirectoryResult.Failure(ListingFailure.CANCELLED)
             if (!seen.add(row.documentId)) return DirectoryResult.Failure(ListingFailure.INVALID_PROVIDER_DATA)
-            if (items.size == limit) return DirectoryResult.Entries(items.toList(), false)
+            if (items.size == limit) return DirectoryResult.Entries(java.util.Collections.unmodifiableList(items), false)
             items.add(row)
         }
     }

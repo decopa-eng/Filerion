@@ -81,7 +81,10 @@ internal class SafDestinationInspector(private val context: Context) {
         checkScope()
         val before = metadata()
         val listing = SafRootReader(context).list(tree, cancellation, folderId, parentId)
-        if (listing !is DirectoryResult.Entries) throw IOException("Destination listing unavailable")
+        if (listing !is DirectoryResult.Entries ||
+            listing.treeIdentity != com.decopa.filerion.core.TreeListingIdentity(
+                authority,root,folder,scope.parent))
+            throw IOException("Destination listing unavailable or outside scope")
         checkScope()
         val after = metadata()
         checkScope()

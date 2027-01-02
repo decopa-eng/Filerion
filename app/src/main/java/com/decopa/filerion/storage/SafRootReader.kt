@@ -97,7 +97,10 @@ class SafRootReader(private val context: Context) {
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
             if (!withinScope()) return failure(ListingFailure.DENIED)
             if (cancellation.isCanceled) return failure(ListingFailure.CANCELLED)
-            return result
+            return if (result is DirectoryResult.Entries)
+                result.copy(treeIdentity = com.decopa.filerion.core.TreeListingIdentity(
+                    authority,scope.root,scope.target,scope.parent))
+            else result
         } catch (_: OperationCanceledException) {
             return failure(ListingFailure.CANCELLED)
         } catch (_: SecurityException) {
