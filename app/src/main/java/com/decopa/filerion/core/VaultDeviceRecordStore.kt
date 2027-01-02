@@ -23,6 +23,8 @@ internal class VaultDeviceRecordStore(
     private fun rejected() = IOException("Vault record unavailable")
     private inline fun <T> checked(action: () -> T): T = try {
         action()
+    } catch (failure: StagedCopy.Cancelled) {
+        throw failure
     } catch (_: GeneralSecurityException) {
         throw rejected()
     } catch (_: IOException) {
@@ -60,8 +62,13 @@ internal class VaultDeviceRecordStore(
         return buffer.array().copyOf(VaultDeviceRecord.SIZE)
     }
 
-    private fun authenticate(slot: VaultDeviceSlot, encoded: ByteArray) {
-        keys.openRecord(slot, encoded).fill(0)
+    private fun check(cancelled: () -> Boolean) {
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+    }
+
+    private fun authenticate(slot: VaultDeviceSlot, encoded: ByteArray,cancelled: () -> Boolean) {
+        keys.openRecord(slot, encoded,cancelled).fill(0)
+        check(cancelled)
     }
 
     private fun requireVacant(path: Path) {
@@ -80,20 +87,24 @@ internal class VaultDeviceRecordStore(
     }
 
     @Synchronized
-    fun publish(expected: VaultDeviceSlot, record: VaultDeviceRecord) = checked {
+    fun publish(expected: VaultDeviceSlot, record: VaultDeviceRecord,
+                cancelled: () -> Boolean = { false }) = checked {
+        check(cancelled)
         if (record.slot != expected) throw rejected()
         val encoded = record.encode()
-        authenticate(expected, encoded)
+        authenticate(expected, encoded,cancelled)
         initializeForPublication()
         val target = finalPath(expected)
         val pending = pendingPath(expected)
         requireVacant(target)
         requireVacant(pending)
         admit()
+        check(cancelled)
         // CREATE_NEW is atomic. Never truncate a pre-existing pending record.
         FileChannel.open(pending, CREATE_NEW, WRITE, NOFOLLOW_LINKS).use { channel ->
             val buffer = ByteBuffer.wrap(encoded)
             while (buffer.hasRemaining()) {
+                check(cancelled)
                 if (channel.write(buffer) <= 0) throw rejected()
             }
             channel.force(true)
@@ -101,27 +112,36 @@ internal class VaultDeviceRecordStore(
         if (!readExact(pending).contentEquals(encoded)) throw rejected()
         // Same-directory hard link gives exclusive publication of complete bytes.
         // Do not use a potentially replacing ATOMIC_MOVE or copy fallback.
+        check(cancelled)
         Files.createLink(target, pending)
+        check(cancelled)
         val observed = readExact(target)
         if (!observed.contentEquals(encoded) || !Files.isSameFile(pending, target))
             throw rejected()
-        authenticate(expected, observed)
+        authenticate(expected, observed,cancelled)
+        check(cancelled)
         // Only remove the exact owned staging name after successful verification.
         // If cleanup fails, report uncertainty and preserve the final name.
         Files.delete(pending)
+        check(cancelled)
     }
 
     /** Preflight record vacancy before irreversible fresh key provisioning.
      * Failure may leave an orphan alias or an uncertain record; never retry
      * or delete automatically. Caller must first verify the entire snapshot. */
     @Synchronized
-    fun provision(expected: VaultDeviceSlot, dataKey: ByteArray): Unit = checked {
+    fun provision(expected: VaultDeviceSlot, dataKey: ByteArray,
+                  cancelled: () -> Boolean = { false }): Unit = checked {
+        check(cancelled)
         if (dataKey.size != 32) throw rejected()
         initializeForPublication()
         requireVacant(finalPath(expected))
         requireVacant(pendingPath(expected))
         admit()
-        publish(expected, keys.createRecord(expected, dataKey))
+        check(cancelled)
+        val record = keys.createRecord(expected,dataKey,cancelled)
+        check(cancelled)
+        publish(expected,record,cancelled)
     }
 
     /** Only the explicitly expected final name may be opened. A pending name

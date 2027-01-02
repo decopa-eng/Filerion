@@ -17,12 +17,16 @@ class VaultDeviceRecordStoreTest {
         var unavailable = false
         var lookups = 0
         var failAt = -1
+        var onCreate: () -> Unit = {}
+        var onLookup: () -> Unit = {}
         override fun createUnused(slot: VaultDeviceSlot) {
             check(!entries.containsKey(slot))
             entries[slot] = SecretKeySpec(ByteArray(32) { (entries.size + 1).toByte() }, "AES")
+            onCreate()
         }
         override fun existing(slot: VaultDeviceSlot): SecretKey? {
             lookups++
+            onLookup()
             if (unavailable || lookups == failAt) throw IOException("private detail")
             return entries[slot]
         }
@@ -95,4 +99,52 @@ class VaultDeviceRecordStoreTest {
         denied { store.publish(slot, record) }
         assertTrue(Files.exists(pending))
     }
+    @Test fun cancellationAtKeyCreationAndPublicationBoundariesPreservesEvidence() {
+        val directory = temp.newFolder().toPath()
+        val backend = Keys()
+        val keys = VaultDeviceKeys(backend)
+        val store = VaultDeviceRecordStore(directory,keys)
+        val data = ByteArray(32) { 17 }
+        fun slot() = VaultDeviceSlot(UUID.randomUUID(),1,UUID.randomUUID())
+        fun name(s: VaultDeviceSlot,suffix: String) =
+            directory.resolve("${s.vault}.${s.generation}.${s.id}.$suffix")
+        fun cancelled(action: () -> Unit) {
+            try { action(); fail("Cancelled operation delivered success") }
+            catch (_: StagedCopy.Cancelled) {}
+        }
+        try {
+            val a = slot()
+            var stop = false
+            backend.onCreate = { stop = true }
+            cancelled { store.provision(a,data) { stop } }
+            assertEquals(0,backend.lookups)
+            assertFalse(Files.exists(name(a,"record")))
+            assertFalse(Files.exists(name(a,"pending")))
+            stop = false
+            backend.onCreate = {}
+            denied { store.provision(a,data) } // existing alias is never reused
+
+            val b = slot()
+            val record = keys.createRecord(b,data)
+            cancelled {
+                store.publish(b,record) { Files.exists(name(b,"pending")) }
+            }
+            assertTrue(Files.exists(name(b,"pending")))
+            assertFalse(Files.exists(name(b,"record")))
+            denied { store.publish(b,record) }
+
+            val c = slot()
+            val other = keys.createRecord(c,data)
+            backend.onLookup = { if (Files.exists(name(c,"record"))) stop = true }
+            cancelled { store.publish(c,other) { stop } }
+            assertTrue(Files.isSameFile(name(c,"record"),name(c,"pending")))
+            assertArrayEquals(other.encode(),Files.readAllBytes(name(c,"record")))
+            stop = false
+            backend.onLookup = {}
+            val reopened = store.open(c)
+            try { assertArrayEquals(data,reopened) } finally { reopened.fill(0) }
+            denied { store.publish(c,other) }
+        } finally { data.fill(0) }
+    }
+
 }

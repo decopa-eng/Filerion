@@ -571,8 +571,8 @@ internal class VaultObjectStore(
                     try {
                         verifySnapshotWithKey(expected, key, cipherFactory, maxVerifyBytes, cancelled)
                         check(cancelled)
-                        // No cancellation callback after provisioning begins.
-                        records.provision(destination, key)
+                        records.provision(destination,key,cancelled)
+                        check(cancelled)
                         VaultSnapshotBinding(expected, destination)
                     } finally { key.fill(0) }
                 } finally { active = false }
@@ -732,7 +732,8 @@ internal class VaultObjectStore(
             check(cancelled)
             linkRestored(pending,target,encoded.size.toLong())
             check(cancelled)
-            records.provision(binding.slot,key)
+            records.provision(binding.slot,key,cancelled)
+            check(cancelled)
             binding
         } finally {
             key.fill(0)

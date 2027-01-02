@@ -74,6 +74,8 @@ internal class VaultDeviceKeys(private val store: VaultDeviceKeyStore) {
     private fun rejected() = GeneralSecurityException("Vault device key unavailable")
     private inline fun <T> checked(action: () -> T): T = try {
         action()
+    } catch (failure: StagedCopy.Cancelled) {
+        throw failure
     } catch (_: GeneralSecurityException) {
         throw rejected()
     } catch (_: IOException) {
@@ -82,26 +84,48 @@ internal class VaultDeviceKeys(private val store: VaultDeviceKeyStore) {
         throw rejected()
     }
 
-    fun createRecord(slot: VaultDeviceSlot, dataKey: ByteArray): VaultDeviceRecord = checked {
+    private fun check(cancelled: () -> Boolean) {
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+    }
+
+    fun createRecord(slot: VaultDeviceSlot, dataKey: ByteArray,
+                     cancelled: () -> Boolean = { false }): VaultDeviceRecord = checked {
         if (dataKey.size != 32) throw rejected()
+        check(cancelled)
         val owned = dataKey.copyOf()
         try {
+            check(cancelled)
             store.createUnused(slot)
+            // A key may have been created before cancellation became visible.
+            // Do not use or delete that alias, and never retry its creation.
+            check(cancelled)
             val key = store.existing(slot) ?: throw rejected()
+            check(cancelled)
             val record = VaultDeviceRecord.create(slot, VaultKeyWrap.wrap(key, slot.context, owned))
+            check(cancelled)
             // Re-read the backend and verify the encoded record before return.
-            val opened = openRecord(slot, record.encode())
+            val opened = openRecord(slot, record.encode(),cancelled)
             try {
                 if (!MessageDigest.isEqual(owned, opened)) throw rejected()
+                check(cancelled)
             } finally { opened.fill(0) }
             record
         } finally { owned.fill(0) }
     }
 
-    fun openRecord(expected: VaultDeviceSlot, encoded: ByteArray): ByteArray = checked {
+    fun openRecord(expected: VaultDeviceSlot, encoded: ByteArray,
+                   cancelled: () -> Boolean = { false }): ByteArray = checked {
+        check(cancelled)
         val record = VaultDeviceRecord.decode(encoded) ?: throw rejected()
         if (record.slot != expected) throw rejected()
         val key = store.existing(expected) ?: throw rejected()
-        VaultKeyWrap.unwrap(key, expected.context, record.envelope())
+        check(cancelled)
+        val opened = VaultKeyWrap.unwrap(key, expected.context, record.envelope())
+        var delivered = false
+        try {
+            check(cancelled)
+            delivered = true
+            opened
+        } finally { if (!delivered) opened.fill(0) }
     }
 }

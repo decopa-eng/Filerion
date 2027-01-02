@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-011",
-  "next_implementation": "RP-011",
+  "next_task": "RP-012",
+  "next_implementation": "RP-012",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -3598,7 +3598,7 @@
         "RP-001",
         "RP-010"
       ],
-      "status": "in_progress",
+      "status": "blocked",
       "requirement_ids": [
         "REQ-033",
         "REQ-116",
@@ -3671,13 +3671,70 @@
         {
           "base": "a33014584eb6307370e1eced8d332098244b3cd3",
           "scope": "Promote independent backup source terminal failure correction after preceding exact CI success and unchanged main. Exact new Foundation (907 expected) and applicable Vault CI pending."
+        },
+        {
+          "source": "ff1ca11477a31c04b84698655892ad9210b45ce7",
+          "foundation_run": 53269367010,
+          "job": 164966175151,
+          "planning_run": 53269366983,
+          "vault_run": 53269366984,
+          "vault_job": 164966174677,
+          "tests": 907,
+          "reports": 142,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6299529,
+          "apk_sha256": "c69180b789cd7545b7e1a4a926e74d54033d4d6876e1a2c2e8581e1e02e32d65",
+          "scope": "Exact standard/Connect Android build/lint/debug signatures passed; VaultBackupSourceTest passed. Existing passive Vault streaming candidate Tink Android 1.24.0 pinned graph, StreamingAeadConfig2026/4096 bytes, three integration tests and legacy interoperability passed, Android compile passed, APK and runtime not_run for streaming candidate, dependency adoption/license/publisher trust false."
+        },
+        {
+          "source": "ff1ca11477a31c04b84698655892ad9210b45ce7",
+          "review": "RP-011 four-criterion explicit blocked disposition",
+          "criteria": [
+            {
+              "test": "TST-033",
+              "prior_passed_methods": [
+                "VaultObjectStreamsTest.completeReadbackAndBoundIdentity",
+                "VaultRecoveryTest.rejectMalformedWrongSecretAndScopeBeforeProvisioning"
+              ],
+              "bounded_scope_and_residual": "Bounded host AEAD/recovery fixture; actual streaming dependency provenance and production/device qualification blocked."
+            },
+            {
+              "test": "TST-116",
+              "prior_passed_methods": [
+                "VaultRecoveryTest.recoveryWithoutOriginalDeviceAndNoReplacement",
+                "VaultRecoveryTest.rejectMalformedWrongSecretAndScopeBeforeProvisioning",
+                "VaultRecoveryHandoffTest.confirmationRequiresExactRecordAndCorrectReentry"
+              ],
+              "bounded_scope_and_residual": "Independent synthetic recovery and exact handoff; no production key slot or physical provider proof."
+            },
+            {
+              "test": "TST-221",
+              "prior_passed_methods": [
+                "VaultBackupSourceTest.failedObjectReadCloseOrCancellationCannotBecomeSuccessfulEofOrReopen",
+                "VaultObjectStreamsTest.deniesLengthBudgetChangedReadbackAndCancellation",
+                "VaultBackupInspectionTest.rejectsWrongCodeChangedPrefixPayloadBudgetAndCloseFailure"
+              ],
+              "bounded_scope_and_residual": "Host stream failure/EOF and bounded readback; exact passive Tink candidate 3/3 and legacy interop, no admitted production primitive or actual runtime."
+            },
+            {
+              "test": "TST-222",
+              "prior_passed_methods": [
+                "VaultRecoveryHandoffTest.codeIsLosslessAndStrict",
+                "VaultRecoveryTest.rejectMalformedWrongSecretAndScopeBeforeProvisioning"
+              ],
+              "bounded_scope_and_residual": "Existing 256-bit random recovery secret encoding, wrong-secret refusal; no password KDF fallback or hidden master-key claim; production format admission remains blocked."
+            }
+          ],
+          "qualification": "Shared read-only/backup safety and passive streaming fixture verified; DEP-012 provenance/license gate is not satisfied. No owner scope exclusion, full task acceptance or canonical PASS."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
-        "New shared backup source regression (907 expected) requires exact cumulative verification. Actual Android cipher runtime, physical security and production encrypted object publication not admitted."
+        "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Verify exact cumulative Foundation (907 expected), Planning and applicable Vault workflow. Correct actual failures only. Review four criteria with exact prior candidate evidence and document DEP-012 production blocker; no repeated unchanged publisher probes or unadmitted crypto."
+      "next_action": "Reopen only for materially new exact provenance/graph/license evidence or concrete defect; no repeat unchanged probes. Production-dependent features remain gated."
     },
     {
       "id": "RP-012",
@@ -3688,7 +3745,7 @@
         "RP-010",
         "RP-011"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-175",
         "REQ-220",
@@ -3720,7 +3777,34 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "ff1ca11477a31c04b84698655892ad9210b45ce7",
+          "scope": "Independent candidate Vault key lifecycle correction: propagate cooperative cancellation through fresh slot creation, device record authentication, pending encrypted write, exclusive publication and final confirmation in initial snapshot creation and recovery. Before and after key backend boundaries, refuse further use on observed cancellation, clear owned plaintext buffers, never delete uncertain aliases or retry an occupied slot. Before link cancellation retains pending evidence only; after link cancellation suppresses success and retains encrypted final/pending evidence for explicit reconciliation. No rollback claim, no new cipher/provider/key backend adoption or production activation. One new host test VaultDeviceRecordStoreTest.cancellationAtKeyCreationAndPublicationBoundariesPreservesEvidence covers cancelled key creation with no subsequent lookup, no link on cancelled pending write, post-link cancellation preserving exact bytes, no replay and explicit authenticated reopen. Expected 908 tests; exact CI pending.",
+          "prior_receipt": {
+            "source": "ff1ca11477a31c04b84698655892ad9210b45ce7",
+            "foundation_run": 53269367010,
+            "job": 164966175151,
+            "planning_run": 53269366983,
+            "vault_run": 53269366984,
+            "vault_job": 164966174677,
+            "tests": 907,
+            "reports": 142,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0,
+            "apk_bytes": 6299529,
+            "apk_sha256": "c69180b789cd7545b7e1a4a926e74d54033d4d6876e1a2c2e8581e1e02e32d65",
+            "scope": "Exact standard/Connect Android build/lint/debug signatures passed; VaultBackupSourceTest passed. Existing passive Vault streaming candidate Tink Android 1.24.0 pinned graph, StreamingAeadConfig2026/4096 bytes, three integration tests and legacy interoperability passed, Android compile passed, APK and runtime not_run for streaming candidate, dependency adoption/license/publisher trust false."
+          }
+        }
+      ],
+      "residual_blockers": [
+        "RP-011/DEP-012 hard production cipher admission remains blocked; this is independent existing candidate device-record work, not activation or bypass.",
+        "New candidate cancellation regression requires exact cumulative Foundation (908 expected), Planning and applicable Vault workflow. Actual Android Keystore authorization, security level, StrongBox, profile key ownership, lock and physical lifecycle remain unqualified."
+      ],
+      "next_action": "Verify exact cumulative Foundation (908 expected), Planning and applicable Vault workflow. Correct actual failures only. Review RP-012 four criteria with existing exact candidate evidence, continue independent key/session lifecycle gaps without enabling unadmitted production crypto."
     },
     {
       "id": "RP-013",
