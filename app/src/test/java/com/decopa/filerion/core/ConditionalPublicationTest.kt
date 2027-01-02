@@ -174,4 +174,72 @@ class ConditionalPublicationTest {
         assertEquals(old,provider.target)
         assertEquals(source,provider.original)
     }
+    @Test fun persistentPublicationJournalPreservesConfirmedAndPendingRecords() {
+        val dir = java.nio.file.Files.createTempDirectory("publication-journal")
+        try {
+            for (plan in listOf(rename(),replace())) {
+                val provider = Provider(plan)
+                val journal = ConditionalPublicationJournal(dir,plan)
+                assertEquals(ConditionalPublication.Result.COMMITTED,
+                    ConditionalPublication.execute(plan,provider,journal))
+                val reopened = ConditionalPublicationJournal(dir,plan)
+                assertEquals(ConditionalPublication.Phase.COMMITTED,reopened.read(plan.id)?.phase)
+                assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
+                    ConditionalPublication.execute(plan,provider,reopened))
+                assertEquals(1,provider.calls)
+            }
+            val plan = replace()
+            val journal = ConditionalPublicationJournal(dir,plan)
+            val first = ConditionalPublication.Record(plan,ConditionalPublication.Phase.INTENT)
+            val pending = first.copy(phase=ConditionalPublication.Phase.PUBLICATION_PENDING)
+            assertTrue(journal.begin(first))
+            assertFalse(journal.transition(first,first.copy(phase=ConditionalPublication.Phase.COMMITTED)))
+            assertTrue(journal.transition(first,pending))
+            val reopened = ConditionalPublicationJournal(dir,plan)
+            val provider = Provider(plan)
+            assertEquals(pending,reopened.read(plan.id))
+            assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
+                ConditionalPublication.execute(plan,provider,reopened))
+            assertEquals(0,provider.calls)
+            assertEquals(old,provider.target)
+            assertEquals(recovery,provider.backup)
+        } finally { dir.toFile().deleteRecursively() }
+    }
+
+    @Test fun persistentPublicationJournalRejectsChangedRecoveryAndCorruptSlots() {
+        val dir = java.nio.file.Files.createTempDirectory("publication-journal")
+        try {
+            val plan = replace()
+            val journal = ConditionalPublicationJournal(dir,plan)
+            val first = ConditionalPublication.Record(plan,ConditionalPublication.Phase.INTENT)
+            assertTrue(journal.begin(first))
+            val altered = plan.copy(recovery=recovery.copy(version="other-version"))
+            val changed = Provider(altered)
+            assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
+                ConditionalPublication.execute(altered,changed,ConditionalPublicationJournal(dir,altered)))
+            assertEquals(0,changed.calls)
+            val path = dir.resolve("${plan.id}.publish.0")
+            val original = java.nio.file.Files.readAllBytes(path)
+            assertFalse(original.toString(Charsets.UTF_8).contains(old.exactName))
+            assertFalse(original.toString(Charsets.UTF_8).contains(recovery.exactName))
+            val damaged = original.copyOf().apply {
+                this[lastIndex] = if (this[lastIndex] == 48.toByte()) 49.toByte() else 48.toByte()
+            }
+            java.nio.file.Files.write(path,damaged)
+            val provider = Provider(plan)
+            assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
+                ConditionalPublication.execute(plan,provider,journal))
+            assertArrayEquals(damaged,java.nio.file.Files.readAllBytes(path))
+            java.nio.file.Files.write(path,original)
+            assertTrue(journal.transition(first,first.copy(phase=ConditionalPublication.Phase.PUBLICATION_PENDING)))
+            java.nio.file.Files.delete(path)
+            assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
+                ConditionalPublication.execute(plan,provider,journal))
+            assertEquals(0,provider.calls)
+            assertEquals(old,provider.target)
+            assertEquals(source,provider.original)
+            assertTrue(java.nio.file.Files.exists(dir.resolve("${plan.id}.publish.1")))
+        } finally { dir.toFile().deleteRecursively() }
+    }
+
 }
