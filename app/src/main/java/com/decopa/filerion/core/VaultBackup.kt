@@ -39,10 +39,11 @@ internal object VaultBackup {
         private var remaining = 0L
         private var digest: MessageDigest? = null
         private var closed = false
+        private var failed = false
         private val single = ByteArray(1)
 
         private fun check() {
-            if (closed) throw IOException("Backup source closed")
+            if (closed || failed) throw IOException("Backup source inactive")
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
         }
 
@@ -53,6 +54,23 @@ internal object VaultBackup {
 
         override fun read(b: ByteArray, off: Int, len: Int): Int {
             if (off < 0 || len < 0 || off > b.size - len) throw IndexOutOfBoundsException()
+            try {
+                return readObserved(b,off,len)
+            } catch (failure: Exception) {
+                // The stream is not a retryable operation. A read, close,
+                // hash or cancellation failure must never become a valid EOF.
+                failed = true
+                val input = current
+                current = null
+                digest = null
+                try { input?.close() } catch (cleanup: Exception) {
+                    if (cleanup !== failure) failure.addSuppressed(cleanup)
+                }
+                throw failure
+            }
+        }
+
+        private fun readObserved(b: ByteArray,off: Int,len: Int): Int {
             check()
             if (len == 0) return 0
             val initial = header.read(b, off, len)
@@ -69,11 +87,13 @@ internal object VaultBackup {
                 val hash = digest ?: throw IOException("Backup source unavailable")
                 if (remaining == 0L) {
                     if (input.read() != -1) throw IOException("Backup object length changed")
+                    check()
                     val observed = hash.digest().joinToString("") { "%02x".format(it.toInt() and 255) }
                     if (observed != entry.evidence.sha256) throw IOException("Backup object changed")
                     current = null
                     digest = null
                     input.close()
+                    check()
                     index++
                     continue
                 }
