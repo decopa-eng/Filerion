@@ -267,7 +267,8 @@
       "candidate_shared_core_regression_evidence": "docs/quality/VAULT-SHARED-CORE-52246195213.json",
       "candidate_shared_core_latest_regression_evidence": "docs/quality/VAULT-SHARED-CORE-52272173983.json",
       "candidate_replacement_publisher_evidence": "docs/quality/VAULT-ANDROIDX-REPLACEMENT-SIGNATURE-53285860669.json",
-      "candidate_replacement_artifact": "androidx.annotation:annotation-jvm:1.10.0"
+      "candidate_replacement_artifact": "androidx.annotation:annotation-jvm:1.10.0",
+      "candidate_replacement_qualification_evidence": "docs/quality/VAULT-REPLACEMENT-53287729253.json"
     },
     {
       "id": "DEP-013",

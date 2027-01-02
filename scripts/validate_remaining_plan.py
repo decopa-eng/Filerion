@@ -49,6 +49,14 @@ def main():
         visited.add(k)
     for k in tasks: walk(k)
     require(p["next_task"] in tasks and p["next_implementation"] in tasks, "Resume pointer")
+    order = p["execution_order"]
+    tracks = order["tracks"]
+    require([x["order"] for x in tracks] == list(range(1,9)), "Execution track order")
+    planned = [t for x in tracks for t in x["tasks"]]
+    require(planned == ["RP-%03d" % i for i in range(11,51)], "Execution task order")
+    require(order["foundation_residuals"] == ["RP-%03d" % i for i in range(1,11)], "Foundation residual scope")
+    require(Counter(planned + order["foundation_residuals"]) == Counter(tasks.keys()), "Execution coverage")
+    require(order["current_priority"] in tasks and order["current_ready_implementation"] == p["next_implementation"], "Execution resume pointer")
     require([x["pass"] for x in p["review_history"]][:5] == list(range(1,6)), "Missing review passes")
     doc = (ROOT / "docs/project/REMAINING-WORK-PLAN-v4.md").read_text(encoding="utf-8")
     for t in tasks.values():

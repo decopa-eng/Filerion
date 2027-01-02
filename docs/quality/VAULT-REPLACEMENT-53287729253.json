@@ -1,0 +1,399 @@
+{
+  "commit": "356574d6d4a13439a9e60578258a78b5af8fe858",
+  "jar_sha256": {
+    "com.google.code.findbugs:jsr305:3.0.2": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+    "com.google.code.gson:gson:2.13.2": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0",
+    "com.google.crypto.tink:tink-android:1.24.0": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e",
+    "com.google.errorprone:error_prone_annotations:2.41.0": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc",
+    "androidx.annotation:annotation-jvm:1.10.0": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697"
+  },
+  "graph_exact": true,
+  "integration": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "variant": {
+    "variant": "r8_diagnostic",
+    "apk_bytes": 2823951,
+    "apk_sha256": "b4197fd00a34c2546ba3ec01ad7939c78cd7034575ab7c489521be2494bc486a",
+    "dex_bytes": 2563028,
+    "dex_compressed_bytes": 2563028,
+    "defined_classes": 2498,
+    "candidate_class_counts": {
+      "tink": 359,
+      "protobuf": 137,
+      "gson": 0,
+      "jsr305": 0,
+      "androidx_annotation": 1,
+      "errorprone": 0
+    },
+    "jsr305_concurrent_classes": [],
+    "notice_lead_sha256": {
+      "assets/vault-candidate-notices/APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "assets/vault-candidate-notices/PROTOBUF-BSD-3-CLAUSE.txt": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "assets/vault-candidate-notices/JSR305-CC-BY-2.5-ATTRIBUTION-LEAD.txt": "3e497f6f2b8fb7a8b7562cc7e788cce0b1a12bb77d18ecb69dd7e1b33c8d7b47",
+      "assets/vault-candidate-notices/JSR305-HISTORICAL-RI-BSD-LICENSE.txt": "fb9bdee1ef51ee85a17d04fda7fbf0ea2af92454b151a252c13cea7a720f3a8b",
+      "assets/vault-candidate-notices/HISTORICAL-CANDIDATE-HEADERS.md": "1f2107f5228557a8f642e31b696a20efd9c520160fbc0f5dbb69e6cac5399a70",
+      "assets/vault-candidate-notices/ANDROIDX-1.10.0-NOTICE-0.txt": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+      "assets/vault-candidate-notices/ANDROIDX-1.10.0-NOTICE-1.txt": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+      "assets/vault-candidate-notices/ANDROIDX-1.10.0-SOURCE-HEADERS.json": "285c29601555bb7a0a517bea306e62f184521610ee20d036c420f91cde8a1042",
+      "assets/vault-candidate-notices/SOURCE-MANIFEST.json": "53c09346b7a77d2bca2bac8e37cc47d55ecf3c5eb075f143cc922f1255dfa199"
+    },
+    "jsr305_mapping_mentions": 0,
+    "jsr305_dex_descriptor_mentions": 0,
+    "jsr305_named_resources": [],
+    "r8_mapping_sha256": "4f8f8eeabb0aa6fbd67d552e10f7b96ce9e82e1f5ac567d93f0a65c6e31d301d",
+    "permissions": 0,
+    "debug_signature_verified": true,
+    "minified": true,
+    "obfuscation": false,
+    "zip_accounting": {
+      "total_bytes": 2823951,
+      "member_payload_bytes": 2815737,
+      "local_header_bytes": 1850,
+      "inter_member_gap_bytes": 4096,
+      "central_directory_and_tail_bytes": 2268,
+      "central_offset": 2821683,
+      "payload_by_group": {
+        "assets": 22361,
+        "dex": 2563028,
+        "meta_inf": 3614,
+        "other": 13643,
+        "resources": 213091
+      },
+      "largest_gaps": [
+        {
+          "offset": 2817587,
+          "bytes": 4096
+        }
+      ],
+      "nested_archives": []
+    }
+  },
+  "distribution": "not_authorized",
+  "android_runtime": "not_run",
+  "release": "not_run",
+  "license_clearance": false,
+  "dependency_adoption": false,
+  "run_id": 53287729253,
+  "job_id": 165024923009,
+  "conclusion": "success",
+  "planning_run": 53287729310,
+  "graph": {
+    "nodes": [
+      "androidx.annotation:annotation-jvm:1.10.0",
+      "com.google.code.findbugs:jsr305:3.0.2",
+      "com.google.code.gson:gson:2.13.2",
+      "com.google.crypto.tink:tink-android:1.24.0",
+      "com.google.errorprone:error_prone_annotations:2.41.0",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "org.jetbrains:annotations:13.0",
+      "project::app"
+    ],
+    "edges": [
+      {
+        "from": "project::app",
+        "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "constraint": false
+      },
+      {
+        "from": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "to": "org.jetbrains:annotations:13.0",
+        "requested": "org.jetbrains:annotations:13.0",
+        "constraint": false
+      },
+      {
+        "from": "project::app",
+        "to": "com.google.crypto.tink:tink-android:1.24.0",
+        "requested": "com.google.crypto.tink:tink-android:1.24.0",
+        "constraint": false
+      },
+      {
+        "from": "com.google.crypto.tink:tink-android:1.24.0",
+        "to": "androidx.annotation:annotation-jvm:1.10.0",
+        "requested": "androidx.annotation:annotation-jvm:1.8.2",
+        "constraint": false
+      },
+      {
+        "from": "androidx.annotation:annotation-jvm:1.10.0",
+        "to": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "requested": "org.jetbrains.kotlin:kotlin-stdlib:2.1.20",
+        "constraint": false
+      },
+      {
+        "from": "com.google.crypto.tink:tink-android:1.24.0",
+        "to": "com.google.code.findbugs:jsr305:3.0.2",
+        "requested": "com.google.code.findbugs:jsr305:3.0.2",
+        "constraint": false
+      },
+      {
+        "from": "com.google.crypto.tink:tink-android:1.24.0",
+        "to": "com.google.code.gson:gson:2.13.2",
+        "requested": "com.google.code.gson:gson:2.13.2",
+        "constraint": false
+      },
+      {
+        "from": "com.google.code.gson:gson:2.13.2",
+        "to": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "constraint": false
+      },
+      {
+        "from": "com.google.crypto.tink:tink-android:1.24.0",
+        "to": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "constraint": false
+      },
+      {
+        "from": "project::app",
+        "to": "androidx.annotation:annotation-jvm:1.10.0",
+        "requested": "androidx.annotation:annotation-jvm:{strictly 1.10.0}",
+        "constraint": true
+      }
+    ],
+    "artifacts": [
+      {
+        "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+        "name": "annotation-jvm-1.10.0.jar",
+        "bytes": 62171,
+        "sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697"
+      },
+      {
+        "coordinate": "org.jetbrains:annotations:13.0",
+        "name": "annotations-13.0.jar",
+        "bytes": 17536,
+        "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+      },
+      {
+        "coordinate": "com.google.errorprone:error_prone_annotations:2.41.0",
+        "name": "error_prone_annotations-2.41.0.jar",
+        "bytes": 20389,
+        "sha256": "a56e782b5b50811ac204073a355a21d915a2107fce13ec711331ad036f660fcc"
+      },
+      {
+        "coordinate": "com.google.code.gson:gson:2.13.2",
+        "name": "gson-2.13.2.jar",
+        "bytes": 289901,
+        "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0"
+      },
+      {
+        "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+        "name": "jsr305-3.0.2.jar",
+        "bytes": 19936,
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      },
+      {
+        "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+        "name": "kotlin-stdlib-2.4.20.jar",
+        "bytes": 1853314,
+        "sha256": "2226de463d309d4a5500a481320b3dea515a6981dcae1def531fbc158884e25f"
+      },
+      {
+        "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+        "name": "tink-android-1.24.0.jar",
+        "bytes": 3508938,
+        "sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e"
+      }
+    ]
+  },
+  "advisory": [
+    {
+      "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+      "advisories": []
+    }
+  ],
+  "replacement_notice": {
+    "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+    "source": {
+      "source_files": 72,
+      "header_groups": [
+        {
+          "sha256": "112331fa20ed11a2311644f2b9cef74da0274eac198f18ec6b16bac4e6f82613",
+          "text": "/*\n * Copyright (C) 2014 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/AnimRes.jvm.kt",
+            "jvmMain/androidx/annotation/AnimatorRes.jvm.kt",
+            "jvmMain/androidx/annotation/AnyRes.jvm.kt",
+            "jvmMain/androidx/annotation/ArrayRes.jvm.kt",
+            "jvmMain/androidx/annotation/AttrRes.jvm.kt",
+            "jvmMain/androidx/annotation/BoolRes.jvm.kt",
+            "jvmMain/androidx/annotation/ColorRes.jvm.kt",
+            "jvmMain/androidx/annotation/DimenRes.jvm.kt",
+            "jvmMain/androidx/annotation/DrawableRes.jvm.kt",
+            "jvmMain/androidx/annotation/FractionRes.jvm.kt",
+            "jvmMain/androidx/annotation/IdRes.jvm.kt",
+            "jvmMain/androidx/annotation/IntegerRes.jvm.kt",
+            "jvmMain/androidx/annotation/InterpolatorRes.jvm.kt",
+            "jvmMain/androidx/annotation/LayoutRes.jvm.kt",
+            "jvmMain/androidx/annotation/MenuRes.jvm.kt",
+            "jvmMain/androidx/annotation/PluralsRes.jvm.kt",
+            "jvmMain/androidx/annotation/RawRes.jvm.kt",
+            "jvmMain/androidx/annotation/StringRes.jvm.kt",
+            "jvmMain/androidx/annotation/StyleRes.jvm.kt",
+            "jvmMain/androidx/annotation/StyleableRes.jvm.kt",
+            "jvmMain/androidx/annotation/XmlRes.jvm.kt",
+            "commonMain/androidx/annotation/IntDef.kt",
+            "commonMain/androidx/annotation/StringDef.kt"
+          ]
+        },
+        {
+          "sha256": "3eef9d928917c18427704cbdf31a57e9548a88a918cbb3924a2cfbff04a86ffd",
+          "text": "/*\n * Copyright (C) 2015 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/BinderThread.jvm.kt",
+            "jvmMain/androidx/annotation/Keep.jvm.kt",
+            "jvmMain/androidx/annotation/RequiresPermission.jvm.kt",
+            "jvmMain/androidx/annotation/TransitionRes.jvm.kt",
+            "jvmMain/androidx/annotation/WorkerThread.jvm.kt",
+            "commonMain/androidx/annotation/CallSuper.kt",
+            "commonMain/androidx/annotation/CheckResult.kt",
+            "commonMain/androidx/annotation/ColorInt.kt",
+            "commonMain/androidx/annotation/FloatRange.kt",
+            "commonMain/androidx/annotation/IntRange.kt",
+            "commonMain/androidx/annotation/MainThread.kt",
+            "commonMain/androidx/annotation/Size.kt",
+            "commonMain/androidx/annotation/UiThread.kt",
+            "commonMain/androidx/annotation/VisibleForTesting.kt"
+          ]
+        },
+        {
+          "sha256": "f5021ffa3612486880f2e3307e1560862dd6e6dd8b2cb7bd9d0df85e8f6c6961",
+          "text": "/*\n * Copyright 2025 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/ChecksFlag.jvm.kt",
+            "jvmMain/androidx/annotation/RequiresFlag.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "fd14cf2373f18c32e45014401759f2d03327d918729be380314118647b82784c",
+          "text": "/*\n * Copyright (C) 2020 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/ChecksSdkIntAtLeast.jvm.kt",
+            "jvmMain/androidx/annotation/DoNotInline.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "0fb76639cf65ffb51bcc4bdf5c15623ef6cd1c4ae400c99fcf32187123bbc35c",
+          "text": "/*\n * Copyright 2019 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/ContentView.jvm.kt",
+            "jvmMain/androidx/annotation/InspectableProperty.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "a34cd7c49b07da7319aadce0fee47da135773758afb314667d92ecc29657deb4",
+          "text": "/*\n * Copyright (C) 2022 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/DeprecatedSinceApi.jvm.kt",
+            "jvmMain/androidx/annotation/RequiresExtension.jvm.kt",
+            "commonMain/androidx/annotation/EmptySuper.kt",
+            "commonMain/androidx/annotation/OpenForTesting.kt",
+            "commonMain/androidx/annotation/ReturnThis.kt"
+          ]
+        },
+        {
+          "sha256": "bd681efb8799978450f2abfdb13bf66aa8e2050c974625bf6ab8e184d4500b65",
+          "text": "/*\n * Copyright (C) 2016 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/Dimension.jvm.kt",
+            "jvmMain/androidx/annotation/DimensionUnit.jvm.kt",
+            "jvmMain/androidx/annotation/HalfFloat.jvm.kt",
+            "jvmMain/androidx/annotation/Px.jvm.kt",
+            "jvmMain/androidx/annotation/RequiresApi.jvm.kt",
+            "jvmMain/androidx/annotation/RestrictTo.jvm.kt",
+            "commonMain/androidx/annotation/AnyThread.kt",
+            "commonMain/androidx/annotation/ProductionVisibility.kt",
+            "commonMain/androidx/annotation/RestrictTo.kt"
+          ]
+        },
+        {
+          "sha256": "b698582c54bfdc53aace53dba7612f36ddbb0259cfddd6168604e1e0e56212ee",
+          "text": "/*\n * Copyright 2021 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/DisplayContext.jvm.kt",
+            "jvmMain/androidx/annotation/GravityInt.jvm.kt",
+            "jvmMain/androidx/annotation/NonUiContext.jvm.kt",
+            "jvmMain/androidx/annotation/UiContext.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "75dbadc0b3159a276c67a0bf4f5e7fb11b02fec4223eae12aa3a64e195a4fca6",
+          "text": "/*\n * Copyright (C) 2017 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/FontRes.jvm.kt",
+            "jvmMain/androidx/annotation/NavigationRes.jvm.kt",
+            "commonMain/androidx/annotation/ColorLong.kt",
+            "commonMain/androidx/annotation/GuardedBy.kt",
+            "commonMain/androidx/annotation/LongDef.kt"
+          ]
+        },
+        {
+          "sha256": "324242fc42ca1fe5892a57220c8a8720f68f1d5923bd69f0fc4e63f2b032656f",
+          "text": "/*\n * Copyright (C) 2013 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/NonNull.jvm.kt",
+            "jvmMain/androidx/annotation/Nullable.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "85d89e90bd56722f8d3a5386d12bacfc7eb6c0bb83e87d1f8e29d7f0ea871bf5",
+          "text": "/*\n * Copyright 2024 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "jvmMain/androidx/annotation/ReplaceWith.jvm.kt"
+          ]
+        },
+        {
+          "sha256": "883fc7ae513b62f8c406fe00a6dda4a281a059fc674b554c6e24ee0e36347193",
+          "text": "/*\n * Copyright (C) 2021 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "commonMain/androidx/annotation/Discouraged.kt"
+          ]
+        },
+        {
+          "sha256": "ffbf3b8a42860b5eaa8228cca1c1f328305ad749737bef00ef43520d8f5e48b7",
+          "text": "/*\n * Copyright 2023 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "commonMain/androidx/annotation/RequiresApi.kt"
+          ]
+        },
+        {
+          "sha256": "768f8c7388691bf175d55d8107d3bb9cd7c64ac1f74411309d0b138fa9895cb0",
+          "text": "/*\n * Copyright 2018 The Android Open Source Project\n *\n * Licensed under the Apache License, Version 2.0 (the \"License\");\n * you may not use this file except in compliance with the License.\n * You may obtain a copy of the License at\n *\n *      http://www.apache.org/licenses/LICENSE-2.0\n *\n * Unless required by applicable law or agreed to in writing, software\n * distributed under the License is distributed on an \"AS IS\" BASIS,\n * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n * See the License for the specific language governing permissions and\n * limitations under the License.\n */",
+          "members": [
+            "commonMain/androidx/annotation/RequiresFeature.kt"
+          ]
+        }
+      ],
+      "unclassified_leading_headers": []
+    },
+    "binary": {
+      "members": 88,
+      "classes": 77,
+      "packages": {
+        "androidx/annotation": 77
+      },
+      "nested_archives": [],
+      "native_members": [],
+      "signature_markers": []
+    },
+    "notices": [
+      {
+        "member": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+        "bytes": 10175,
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n",
+        "source_archive": false
+      },
+      {
+        "member": "META-INF/androidx/annotation/annotation/LICENSE.txt",
+        "bytes": 10175,
+        "sha256": "809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0",
+        "text": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n",
+        "source_archive": true
+      }
+    ]
+  }
+}

@@ -22,6 +22,19 @@ RP-002 decision scope accepted: app-local profiles A, GPL-3.0-only for original 
 - Final physical stage uses approved exact candidate and synthetic fixtures; no unauthorized release.
 - Start RP-001; reuse current receipt; first implementation RP-003, owner decisions RP-002 in parallel after baseline.
 
+## Owner-approved execution sequence — 2027-01-02
+
+1. RP-011 / DEP-012 — final exact distribution license/source review and production cipher/format admission.
+2. RP-012–014 — Vault lifecycle, freshness, encrypted backup and recovery.
+3. RP-015 — privacy and diagnostics (currently ready independent implementation).
+4. RP-016–025 — secure network, cloud and backup.
+5. RP-026–040 — Explorer and expert tools.
+6. RP-041–045 — optimization, design, supply chain and software freeze.
+7. RP-046–049 — physical, security, performance and release.
+8. RP-050 — maintenance.
+
+This is priority order, not a new hard dependency. Existing hard/disposition edges and canonical acceptance stay unchanged. Continue independent ready work when a branch is blocked. RP-001–010 accepted/bounded evidence is reused; resolve residuals at affected tasks or final physical gates, reopening only for concrete defects or newly admitted scope. No invented PASS or silent scope exclusion. Exact current technical receipts: Foundation 53286036703 (914/914) and replacement candidate 53287729253 (3/3, exact graph, signed R8 diagnostic, nine notice assets); neither establishes production or device acceptance.
+
 ## A. Baseline and decisions
 
 ### RP-001 — Baseline and evidence inventory [P0]
