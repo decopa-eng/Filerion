@@ -68,6 +68,13 @@ internal class WorkspaceViewPreset private constructor(views: List<View>) {
             if (tabs.size in 1..ExplorerTabs.MAX_TABS)
                 WorkspaceViewPreset(tabs.map { View(it.order,it.type) }) else null
 
+        /** Absence is not corruption. Never turn an invalid stored record
+         * into a normal missing preference or silently apply a fallback. */
+        fun readStored(value: String?): WorkspaceViewPreset? {
+            if (value == null) return null
+            return decode(value) ?: throw java.io.IOException("Invalid stored view preferences")
+        }
+
         fun decode(value: String): WorkspaceViewPreset? {
             if (value.length !in 3..MAX_CHARS) return null
             val fields = value.split('|')

@@ -37,6 +37,13 @@ internal class RootViewPreset private constructor(
             return RootViewPreset(keys.zip(tabs.map { WorkspaceViewPreset.View(it.order,it.type) }).toMap())
         }
 
+        /** Absence is not corruption. Never turn an invalid stored record
+         * into a normal missing preference or silently apply a fallback. */
+        fun readStored(value: String?): RootViewPreset? {
+            if (value == null) return null
+            return decode(value) ?: throw java.io.IOException("Invalid stored view preferences")
+        }
+
         fun decode(value: String): RootViewPreset? {
             if (value.length !in 3..MAX_CHARS) return null
             val fields = value.split('|')

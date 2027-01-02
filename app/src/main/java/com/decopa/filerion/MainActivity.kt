@@ -8356,6 +8356,11 @@ class MainActivity : Activity() {
                 var restored: WorkspaceViewPreset? = null
                 val status = try {
                     val preferences = getSharedPreferences("workspace_views_v1",MODE_PRIVATE)
+                    // Serialize all view mutations with folder-view operations.
+                    // A cancelled queued operation must not write preferences.
+                    synchronized(FolderViewSettings) {
+                    if (Thread.currentThread().isInterrupted)
+                        throw java.io.InterruptedIOException("View preferences cancelled")
                     when (action) {
                         6 -> synchronized(PinnedFolders) {
                             if (Thread.currentThread().isInterrupted)
@@ -8367,24 +8372,25 @@ class MainActivity : Activity() {
                         0 -> if (preferences.edit().putString("preset",requireNotNull(captured).encode()).commit())
                             R.string.workspace_views_saved else R.string.workspace_views_failed
                         1 -> {
-                            restored = preferences.getString("preset",null)?.let(WorkspaceViewPreset::decode)
+                            restored = WorkspaceViewPreset.readStored(preferences.getString("preset",null))
                             if (restored == null) R.string.workspace_views_missing
                             else R.string.workspace_views_applied
                         }
-                        2 -> synchronized(FolderViewSettings) {
+                        2 -> {
                             if (preferences.edit().remove("preset").remove("root_preset").remove("folder_views").commit())
                                 R.string.workspace_views_forgotten else R.string.workspace_views_failed
                         }
                         4 -> if (preferences.edit().putString("root_preset",requireNotNull(rootCaptured).encode()).commit())
                             R.string.workspace_roots_saved else R.string.workspace_views_failed
                         5 -> {
-                            val stored = preferences.getString("root_preset",null)?.let(RootViewPreset::decode)
+                            val stored = RootViewPreset.readStored(preferences.getString("root_preset",null))
                             restored = stored?.match(expected,Uri::toString)
                             if (stored == null) R.string.workspace_views_missing
                             else if (restored == null) R.string.workspace_roots_mismatch
                             else R.string.workspace_views_applied
                         }
                         else -> R.string.workspace_views_failed
+                    }
                     }
                 } catch (_: Exception) {
                     if (action == 6) R.string.pinned_folders_failed else R.string.workspace_views_failed

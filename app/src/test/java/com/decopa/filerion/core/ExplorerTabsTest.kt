@@ -250,6 +250,35 @@ class ExplorerTabsTest {
         assertNull(restored.match(original.tabs) { it })
     }
 
+    @Test fun storedViewPreferenceAbsenceCorruptionAndScopeMismatchAreDistinct() {
+        val tabs = ExplorerTabs<String>()
+        tabs.open("private-root")
+        tabs.setOrder(EntryOrder.SIZE_DESC)
+        val valid = requireNotNull(WorkspaceViewPreset.capture(tabs.tabs)).encode()
+        val root = requireNotNull(RootViewPreset.capture(tabs.tabs) { it }).encode()
+        assertNull(WorkspaceViewPreset.readStored(null))
+        assertNull(RootViewPreset.readStored(null))
+        assertEquals(valid,WorkspaceViewPreset.readStored(valid)?.encode())
+        assertEquals(root,RootViewPreset.readStored(root)?.encode())
+        val before = tabs.tabs
+        fun reject(action: () -> Unit) {
+            try { action(); fail("Corrupt stored preference accepted") }
+            catch (e: java.io.IOException) {
+                assertEquals("Invalid stored view preferences",e.message)
+                assertNull(e.cause)
+            }
+            assertEquals(before,tabs.tabs)
+        }
+        for (bad in listOf("", "2|NAME_ASC:ALL", valid+"|token:secret", valid+"|",
+            "x".repeat(513))) reject { WorkspaceViewPreset.readStored(bad) }
+        for (bad in listOf("", "2"+root.drop(1), root+"|token:secret", root+"|",
+            "x".repeat(1025))) reject { RootViewPreset.readStored(bad) }
+        val different = ExplorerTabs<String>()
+        different.open("other-root")
+        assertNull(RootViewPreset.readStored(root)?.match(different.tabs) { it })
+        assertEquals(before,tabs.tabs)
+    }
+
     @Test fun emptyUpdatesDoNotCreateImplicitRoot() {
         val tabs = ExplorerTabs<String>()
         tabs.navigate(FolderTrail.root())
