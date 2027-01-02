@@ -839,4 +839,13 @@
     <string name="persisted_tree_no_read">No saved read</string>
     <string name="persisted_tree_write">Saved write observed; unused here</string>
     <string name="persisted_tree_no_write">No saved write</string>
+    <string name="selected_media_title">Selected photos and videos</string>
+    <string name="selected_media_notice">Only items explicitly returned by the system picker are inspected. No media collection access, deletion, stored permission or background scan. Up to 8 items, 32 MiB per item and 64 MiB total. Results describe observed bytes, which may differ from the original representation. Unselected media are not counted or considered absent.</string>
+    <string name="selected_media_unsupported">This picker mode requires Android 13 or later. Use folder selection on older devices.</string>
+    <string name="selected_media_choose">Select photos and videos</string>
+    <string name="selected_media_count">Explicit selection: %1$d items</string>
+    <string name="selected_media_inspect">Check selected media integrity</string>
+    <string name="selected_media_working">Reading selected media…</string>
+    <string name="selected_media_failed">Selection or verification unavailable, changed or above the limit. No partial verification result retained.</string>
+    <string name="selected_media_row">Item %1$d · %2$s\nObserved size: %3$s\nSHA-256: %4$s</string>
 </resources>

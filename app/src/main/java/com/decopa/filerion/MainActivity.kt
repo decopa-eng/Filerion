@@ -7327,6 +7327,9 @@ class MainActivity : Activity() {
         column.addView(pickerRow)
         column.addView(button(R.string.volume_title,navigationEnabled && !loading) { showStorageVolumes() })
         column.addView(button(R.string.persisted_tree_title,navigationEnabled && !loading) { showPersistedTrees() })
+        column.addView(button(R.string.selected_media_title,navigationEnabled && !loading) {
+            startActivity(Intent(this,SelectedMediaActivity::class.java))
+        })
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })

@@ -453,9 +453,19 @@
         {
           "base": "a73644cff800865922954f6e108a1d27dff585c1",
           "scope": "Explicit persisted read-only tree selection, OS inventory, exact fresh reopen and explicit release, matching tabs closed; no auto restore or write acquisition; exact CI pending"
+        },
+        {
+          "source": "89e443f2dbd5d2a6af6fd70810a360867acc2f8a",
+          "planning_run": 53226921167,
+          "foundation_run": 53226921131,
+          "scope": "Persisted read tree management Planning passed, Foundation pending at observation"
+        },
+        {
+          "base": "89e443f2dbd5d2a6af6fd70810a360867acc2f8a",
+          "scope": "Android 33+ explicit selected-media picker, bounded exact selection/read-only digest, no collection access/permission or mutations; exact CI pending"
         }
       ],
-      "next_action": "Verify exact CI; scoped MediaStore/selected-document adapter remains; actual mounted provider detach/reconnect and persisted grant restart/revoke require final device evidence. Future app-local profile ownership must partition app-level persisted grant use before RP-027 acceptance."
+      "next_action": "Verify exact cumulative CI (865 expected); review residual collection access, direct local provider and detached/reconnected SAF session admission; actual device/provider evidence stays final and broad collection/mutation remains unqualified."
     },
     {
       "id": "RP-004",

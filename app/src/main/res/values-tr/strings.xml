@@ -839,4 +839,13 @@
     <string name="persisted_tree_no_read">Kayıtlı okuma yok</string>
     <string name="persisted_tree_write">Kayıtlı yazma gözlemlendi; burada kullanılmaz</string>
     <string name="persisted_tree_no_write">Kayıtlı yazma yok</string>
+    <string name="selected_media_title">Seçilen fotoğraf ve videolar</string>
+    <string name="selected_media_notice">Yalnızca sistem seçicisinde açıkça seçilen öğeler denetlenir. Medya koleksiyonuna erişim, silme, kayıtlı izin veya arka plan taraması yoktur. En fazla 8 öğe, öğe başına 32 MiB ve toplam 64 MiB. Sonuçlar gözlemlenen baytlara aittir; özgün biçimden farklı olabilir. Seçilmeyen medya sayılmaz veya yok kabul edilmez.</string>
+    <string name="selected_media_unsupported">Bu seçici modu Android 13 veya üzerini gerektirir. Eski cihazlarda klasör seçimini kullanın.</string>
+    <string name="selected_media_choose">Fotoğraf ve video seç</string>
+    <string name="selected_media_count">Açık seçim: %1$d öğe</string>
+    <string name="selected_media_inspect">Seçilen medyanın bütünlüğünü denetle</string>
+    <string name="selected_media_working">Seçilen medya okunuyor…</string>
+    <string name="selected_media_failed">Seçim veya doğrulama kullanılamıyor, değişmiş veya sınırı aşıyor. Kısmi doğrulama sonucu saklanmadı.</string>
+    <string name="selected_media_row">Öğe %1$d · %2$s\nGözlemlenen boyut: %3$s\nSHA-256: %4$s</string>
 </resources>
