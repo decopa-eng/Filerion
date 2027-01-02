@@ -2803,13 +2803,124 @@
             "conclusion": null
           },
           "prior_planning": 53260404797
+        },
+        {
+          "source": "3930cfc84a889093bfd3a76293b828a34191f892",
+          "foundation_run": 53260404855,
+          "job": 164937902200,
+          "planning_run": 53260404797,
+          "tests": 892,
+          "reports": 135,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6156429,
+          "apk_sha256": "fd18d7e7b5c9582bd789aee504838e2aac8f7951c0be762c74857f95403401c9",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed. All twelve BatchCopyPolicyTest and both BatchRunHistoryTest methods passed. Host filesystem and synthetic source only; Android runtime and release not_run."
+        },
+        {
+          "source": "3930cfc84a889093bfd3a76293b828a34191f892",
+          "review": "RP-009 preliminary 11-criterion bounded evidence and gap disposition; not acceptance",
+          "criteria": [
+            {
+              "test": "TST-007",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay"
+              ],
+              "bounded_scope_and_residual": "Bounded foreground plan, verified item-boundary pause, persistent redacted run and observed item phases; not a persisted executable queue or OS stop/pause contract."
+            },
+            {
+              "test": "TST-008",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns"
+              ],
+              "bounded_scope_and_residual": "Only previously unstarted items from byte zero with fresh listing; actual confirmed offset, immutable provider version and live grant resume not qualified."
+            },
+            {
+              "test": "TST-095",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "OS/background scheduler and quota policy not implemented; no timing guarantee or scheduler acceptance."
+            },
+            {
+              "test": "TST-096",
+              "prior_passed_methods": [
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay",
+                "BatchRunHistoryTest.corruptOrMissingRunHistoryDoesNotAuthorizeOrRewriteAnything"
+              ],
+              "bounded_scope_and_residual": "Stable run identity, phase/revision and read-only item reconciliation; exact exit cause on lifecycle loss and interrupted destructive effects not established here."
+            },
+            {
+              "test": "TST-147",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay",
+                "BatchRunHistoryTest.corruptOrMissingRunHistoryDoesNotAuthorizeOrRewriteAnything"
+              ],
+              "bounded_scope_and_residual": "Private copy checkpoints and historical IDs; no reconstructed authorization, restart replay, confirmed offset or version-qualified resume."
+            },
+            {
+              "test": "TST-152",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Version-specific OS scheduler qualification and separate Play eligibility remain open; no scheduling effect."
+            },
+            {
+              "test": "TST-204",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay"
+              ],
+              "bounded_scope_and_residual": "Explicit foreground pause/continue and observed terminal phase; interruption may leave RUNNING; reliable OS exit cause and resumable system interruption not established. No automatic replay."
+            },
+            {
+              "test": "TST-278",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.aggregateBudgetBoundary",
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay"
+              ],
+              "bounded_scope_and_residual": "Bounded serial foreground queue and isolated IDs; persisted executable queue and cross-task scheduler fairness unproven."
+            },
+            {
+              "test": "TST-279",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay",
+                "BatchRunHistoryTest.corruptOrMissingRunHistoryDoesNotAuthorizeOrRewriteAnything"
+              ],
+              "bounded_scope_and_residual": "Exact run/slice and record revision admission, stale observation refusal; actual notification action and device permission loss not runtime qualified. New end control requires changed-source CI."
+            },
+            {
+              "test": "TST-438",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay",
+                "BatchRunHistoryTest.corruptOrMissingRunHistoryDoesNotAuthorizeOrRewriteAnything"
+              ],
+              "bounded_scope_and_residual": "No automated restart replay or destructive queue; OS scheduling not implemented and exact notification/stop action not qualified."
+            },
+            {
+              "test": "TST-439",
+              "prior_passed_methods": [
+                "BatchCopyPolicyTest.batchPauseContinuesOnlyUnstartedItemsAndIsolatesOtherRuns",
+                "BatchRunHistoryTest.persistedRunReconcilesOnlyObservedItemCheckpointsWithoutReplay",
+                "BatchRunHistoryTest.corruptOrMissingRunHistoryDoesNotAuthorizeOrRewriteAnything"
+              ],
+              "bounded_scope_and_residual": "Host fixtures preserve recorded phases and refuse stale replay; device cancellation/resource timing and general retry contracts not established. Explicit history retention and end candidate still require CI."
+            }
+          ],
+          "qualification": "Named methods observed passed at exact source. Scheduler rows intentionally have no direct proof. Candidate retention/end requires exact changed-source evidence."
+        },
+        {
+          "base": "27a0783f35d31231e113bfe3358894e4387432fa",
+          "scope": "Explicit terminal history retention and foreground end-after-file candidate promoted after preceding exact CI success and unchanged main. No item journal/payload removal, unknown/active records protected. New source requires exact cumulative verification."
         }
       ],
       "residual_blockers": [
-        "Preceding persistent history and new explicit terminal history retention/stop behavior require exact changed-source CI (893 expected); actual device UI and cancellation timing unqualified.",
+        "Terminal history retention and foreground end-after-file candidate require exact changed-source build/lint/regression (893 expected); actual device UI and cancellation timing unqualified.",
         "Confirmed byte-offset/current content version/grant, durable executable queue, OS scheduler and notification action identity remain open. If all history records are protected, new batch admission remains blocked. No automatic eviction or restart/background resume."
       ],
-      "next_action": "Read preceding Foundation 53260404855, correct actual failures, then promote rp009-history-retention-candidate on unchanged main and verify exact cumulative Foundation (893 expected). Assess eleven criteria and retain explicit unsupported scheduler/offset/restart/notification residuals; avoid repeated candidate refinements without real defects."
+      "next_action": "Verify exact cumulative Foundation (893 expected) and Planning. Correct actual failures only. If successful, record bounded foreground queue/history software verification with explicit remaining original-scope scheduler/offset/restart/notification residuals; start independent RP-010 privacy isolation where admitted. Do not imply full product acceptance."
     },
     {
       "id": "RP-010",
