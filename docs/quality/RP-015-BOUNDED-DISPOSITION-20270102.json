@@ -1,0 +1,118 @@
+{
+  "date": "2027-01-02",
+  "source": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
+  "foundation": "docs/quality/FOUNDATION-53289629377.json",
+  "status": "software_verified",
+  "scope": "Bounded admitted software only; no canonical product PASS, owner exclusion, production or physical acceptance. Class references are reused cumulative evidence, not new individual receipt extraction.",
+  "criteria": [
+    {
+      "test": "TST-039",
+      "canonical_status": "not_run",
+      "evidence": "BACKUP-EXCLUSIONS-BUILD-52318269084.json; TST-039-LOG-PRIVACY-SOURCE-AUDIT-2026-12-29.md; RedactedDiagnosticsTest.typedReportOmitsSensitiveListingFieldsAndNeverInventsVerification",
+      "residual": "Actual OS/provider logs and restore; current complete runtime data-flow not proved."
+    },
+    {
+      "test": "TST-099",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs; workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields",
+      "residual": "Full settings/policy separation and actual export."
+    },
+    {
+      "test": "TST-100",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.storedViewPreferenceAbsenceCorruptionAndScopeMismatchAreDistinct; workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields",
+      "residual": "Actual restart/disk/migration behavior."
+    },
+    {
+      "test": "TST-101",
+      "canonical_status": "not_run",
+      "evidence": "RedactedDiagnosticsTest.typedReportOmitsSensitiveListingFieldsAndNeverInventsVerification",
+      "residual": "Bounded fixed current Explorer UI report only; broader diagnostics."
+    },
+    {
+      "test": "TST-102",
+      "canonical_status": "not_run",
+      "evidence": "RedactedDiagnosticsTest.previewApprovalIsExactOneShotAndClearedOnDismissOrSessionEnd; MainActivity.showRedactedDiagnostics",
+      "residual": "Actual chooser and external retention."
+    },
+    {
+      "test": "TST-171",
+      "canonical_status": "not_run",
+      "evidence": "BACKUP-EXCLUSIONS-BUILD-52318269084.json; current source backup rules and compiled manifest checks",
+      "residual": "Real OS cloud/D2D restore and no auto-resume."
+    },
+    {
+      "test": "TST-193",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.storedViewPreferenceAbsenceCorruptionAndScopeMismatchAreDistinct; current source preference/security/journal separation",
+      "residual": "Full versioned migration and actual permissions/restore."
+    },
+    {
+      "test": "TST-340",
+      "canonical_status": "not_run",
+      "evidence": "RedactedDiagnosticsTest.typedReportOmitsSensitiveListingFieldsAndNeverInventsVerification",
+      "residual": "No persistence in this report; broader OS logs and runtime behavior."
+    },
+    {
+      "test": "TST-341",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields; BACKUP-EXCLUSIONS-BUILD-52318269084.json",
+      "residual": "Actual system restore and network/replay behavior."
+    },
+    {
+      "test": "TST-342",
+      "canonical_status": "not_run",
+      "evidence": "RecentPreviewsTest; PreviewSlotCleanupTest.onlyReservedDisposableSlotsAreRemovedAndMissingDirectoriesStayMissing; cancellationBeforeUnlinkPreservesAllDisposableAndProtectedBytes",
+      "residual": "Actual device lifecycle and external retention."
+    },
+    {
+      "test": "TST-343",
+      "canonical_status": "not_run",
+      "evidence": "Standard zero-permission APK; no optional network enablement by ordinary settings; prior lexical log inventory",
+      "residual": "Candidate network consent/revocation under RP-016/021; runtime traffic unobserved."
+    },
+    {
+      "test": "TST-368",
+      "canonical_status": "not_run",
+      "evidence": "RecentPreviewsTest; ProfileVaultKeyOwnershipTest; PdfPreviewPolicyTest.reentrantReadAndCleanupCannotRemoveActivePdfStage",
+      "residual": "Full profile-bound index/cache at RP-027; actual device/provider."
+    },
+    {
+      "test": "TST-369",
+      "canonical_status": "not_run",
+      "evidence": "WorkspaceQuotaTest; PreviewSlotCleanupTest; PdfPreviewPolicyTest.reentrantReadAndCleanupCannotRemoveActivePdfStage",
+      "residual": "Actual device resource/active descriptor behavior."
+    },
+    {
+      "test": "TST-370",
+      "canonical_status": "not_run",
+      "evidence": "PdfPreviewPolicyTest.privateSlotIsVerifiedBoundToDigestAndRemovedOnFailure; reentrantReadAndCleanupCannotRemoveActivePdfStage; PreviewSlotCleanupTest.cancellationBeforeUnlinkPreservesAllDisposableAndProtectedBytes",
+      "residual": "Physical restart and incomplete cleanup observation."
+    },
+    {
+      "test": "TST-442",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs; workspaceViewPresetFileRejectsTruncationOversizeAndUntrustedFields",
+      "residual": "Actual complete settings import/export and policy."
+    },
+    {
+      "test": "TST-443",
+      "canonical_status": "not_run",
+      "evidence": "ExplorerTabsTest.storedViewPreferenceAbsenceCorruptionAndScopeMismatchAreDistinct; workspaceViewPresetContainsOnlyBoundedPreferencesAndAppliesToExactTabs",
+      "residual": "Actual durable settings write/restart/migration."
+    },
+    {
+      "test": "TST-444",
+      "canonical_status": "not_run",
+      "evidence": "RedactedDiagnosticsTest.typedReportOmitsSensitiveListingFieldsAndNeverInventsVerification; PreviewSlotCleanupTest",
+      "residual": "Broader diagnostics retention and actual OS behavior."
+    },
+    {
+      "test": "TST-445",
+      "canonical_status": "not_run",
+      "evidence": "RedactedDiagnosticsTest.previewApprovalIsExactOneShotAndClearedOnDismissOrSessionEnd; typedReportOmitsSensitiveListingFieldsAndNeverInventsVerification",
+      "residual": "Actual system chooser and recipient behavior."
+    }
+  ],
+  "remaining": "RP-016/021/027/043 and RP-046/047 applicable gates"
+}

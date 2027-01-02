@@ -13,16 +13,61 @@ import java.util.concurrent.atomic.AtomicReference
 internal class DavSession private constructor(
     private val endpoint: HttpsEndpoint, private val navigation: DavNavigation,
     private val client: DavFolderClient, private val importer: DavFileImporter,
-    private val authMode: DavAuthMode
+    private val authMode: DavAuthMode,
+    private val access: Access
 ) {
+    /** Exact session-local admission. A single observed loss or account change
+     * permanently retires this instance, even if permission later returns.
+     * No raw username, password or reusable account tag is persisted. */
+    internal class Access(private val live: () -> Boolean) {
+        private val nonce = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        private var tag: ByteArray? = null
+        private var retired = false
+
+        @Synchronized fun permitted(): Boolean {
+            if (retired) return false
+            val allowed = try { live() } catch (_: Exception) { false }
+            if (!allowed) retire()
+            return !retired
+        }
+
+        @Synchronized fun bind(credential: DavBasicCredential): Boolean {
+            if (!permitted()) return false
+            val candidate = credential.accountTag(nonce) ?: return false
+            try {
+                val existing = tag
+                if (existing == null) {
+                    tag = candidate.copyOf()
+                    return true
+                }
+                if (!java.security.MessageDigest.isEqual(existing,candidate)) {
+                    retire()
+                    return false
+                }
+                return true
+            } finally { candidate.fill(0) }
+        }
+
+        @Synchronized fun retire() {
+            retired = true
+            tag?.fill(0)
+            tag = null
+            nonce.fill(0)
+        }
+    }
     companion object {
         fun start(endpoint: HttpsEndpoint, root: List<String>, client: DavFolderClient,
-                  importer: DavFileImporter, authMode: DavAuthMode = DavAuthMode.ANONYMOUS): DavSession? =
-            DavNavigation.start(endpoint,root)?.let { DavSession(endpoint,it,client,importer,authMode) }
+                  importer: DavFileImporter, authMode: DavAuthMode = DavAuthMode.ANONYMOUS,
+                  live: () -> Boolean = { true }): DavSession? {
+            val navigation = DavNavigation.start(endpoint,root) ?: return null
+            val access = Access(live)
+            if (!access.permitted()) return null
+            return DavSession(endpoint,navigation,client,importer,authMode,access)
+        }
 
         fun start(spec: DavConnectionSpec, client: DavFolderClient,
-                  importer: DavFileImporter): DavSession? =
-            start(spec.endpoint,spec.root,client,importer,spec.authMode)
+                  importer: DavFileImporter, live: () -> Boolean = { true }): DavSession? =
+            start(spec.endpoint,spec.root,client,importer,spec.authMode,live)
     }
 
     internal sealed interface Outcome {
@@ -38,6 +83,7 @@ internal class DavSession private constructor(
     internal class Work internal constructor(
         internal val load: DavNavigation.Load?, val operationId: UUID?,
         val target: java.net.URI, val authMode: DavAuthMode,
+        private val access: Access,
         private val makeCredential: (CharArray, CharArray) -> DavBasicCredential?,
         private val execute: (DavBasicCredential?, () -> Boolean, (TransferProgress) -> Unit) -> Outcome
     ) {
@@ -46,7 +92,7 @@ internal class DavSession private constructor(
         private val result = AtomicReference<Outcome?>(null)
         private val sample = AtomicReference<TransferProgress?>(null)
         val progress: TransferProgress? get() = sample.get()
-        val cancelled: Boolean get() = cancellation.get()
+        val cancelled: Boolean get() = cancellation.get() || !access.permitted()
         internal fun cancel() { cancellation.set(true) }
         internal fun outcome(): Outcome? = result.get()
 
@@ -64,7 +110,8 @@ internal class DavSession private constructor(
                 else {
                     val credential = credentialFactory?.invoke()
                     credential.use {
-                        if (stopped()) Outcome.Cancelled
+                        if (stopped() || (credential != null && !access.bind(credential))) Outcome.Cancelled
+                        else if (stopped()) Outcome.Cancelled
                         else execute(credential,::stopped) { sample.set(it) }
                     }
                 }
@@ -108,17 +155,18 @@ internal class DavSession private constructor(
 
     private var active: Work? = null
     private var closed = false
-    val current: DavNavigation.View? get() = navigation.current
+    val admitted: Boolean get() = !closed && access.permitted()
+    val current: DavNavigation.View? get() = if (admitted) navigation.current else null
     val depth: Int get() = navigation.depth
     val busy: Boolean get() = active != null
     val progress: TransferProgress? get() = active?.progress
     val cancelling: Boolean get() = active?.cancelled == true
 
     private fun listing(start: () -> DavNavigation.Load?): Work? {
-        if (closed || busy) return null
+        if (!admitted || busy) return null
         val ticket = start() ?: return null
         val target = requireNotNull(endpoint.resource(ticket.path,true))
-        return Work(ticket,null,target,authMode,{ user,pass ->
+        return Work(ticket,null,target,authMode,access,{ user,pass ->
             DavBasicCredential.create(endpoint,ticket.path,user,pass)
         }) { credential, cancelled, _ ->
             Outcome.Listed(ticket.read(client,credential,cancelled))
@@ -132,12 +180,12 @@ internal class DavSession private constructor(
     fun up(): Work? = listing(navigation::up)
 
     fun canStage(view: DavNavigation.View, entry: DavEntry): Boolean =
-        !closed && !busy && navigation.canRead(view,entry)
+        admitted && !busy && navigation.canRead(view,entry)
 
     fun stage(view: DavNavigation.View, entry: DavEntry): Work? {
         if (!canStage(view,entry)) return null
         val id = UUID.randomUUID()
-        return Work(null,id,entry.resource,authMode,{ user,pass ->
+        return Work(null,id,entry.resource,authMode,access,{ user,pass ->
             DavBasicCredential.createForFile(endpoint,view.path+entry.name,user,pass)
         }) { credential, cancelled, progress ->
             val receipt = if (credential == null)
@@ -193,6 +241,7 @@ internal class DavSession private constructor(
 
     fun close() {
         closed = true
+        access.retire()
         active?.cancel()
         active = null
         navigation.close()

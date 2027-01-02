@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-015",
-  "next_implementation": "RP-015",
+  "next_task": "RP-016",
+  "next_implementation": "RP-016",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -4092,7 +4092,7 @@
         "RP-005",
         "RP-010"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-039",
         "REQ-099",
@@ -4185,12 +4185,22 @@
         {
           "base": "2f298a4edae81ac9aad47735f7194972ecff8553",
           "scope": "Concrete disposable privacy gaps: PDF workspace used a reentrant JVM monitor without active-owner guard, permitting nested cleanup/read to remove the active verified slot. Align with audio/ZIP busy guard through finally. Propagate explicit cleanup cancellation into all three process-owned slot boundaries and observe before unlink, including after waiting for synchronized owner; interrupted batch cannot report complete. No arbitrary paths, protected records or source mutation. Two focused host regressions, cumulative 917 expected; exact CI pending."
+        },
+        {
+          "source": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
+          "run": 53289629377,
+          "job": 165032062529,
+          "scope": "Exact cumulative 917/917, signed standard zero-permission APK, Planning passed; stored preference and three cleanup regressions verified. No product/device verdict."
+        },
+        {
+          "source": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
+          "scope": "18/18 criterion-level bounded evidence/residual mapping retained in docs/quality/RP-015-BOUNDED-DISPOSITION-20270102.json; all canonical verdicts unchanged."
         }
       ],
       "residual_blockers": [
-        "Redacted support report host/compile evidence passed within cumulative 914 tests. Actual chooser, OS/provider logs and backup/transfer exclusions remain unqualified; remaining settings/derivative cleanup and broader diagnostic criteria open."
+        "RP-015 bounded existing software is verified; product-wide settings schema/migration, profile cache isolation (RP-027), optional network consent and revocation (RP-016/021), actual OS/provider/chooser/backup and external retention behavior (RP-046/047) remain open. No original-scope exclusion."
       ],
-      "next_action": "Review exact 917-test Foundation/Planning; correct concrete failures only; reconcile remaining RP-015 criteria against existing exact evidence, actual OS/provider/device and external retention final."
+      "next_action": "Reuse exact 917-test receipt and criterion disposition. Continue dependent RP-016 and RP-027 scope; final actual device/OS qualification remains. Reopen RP-015 for concrete uncovered software defect."
     },
     {
       "id": "RP-016",
@@ -4201,7 +4211,7 @@
         "RP-003",
         "RP-010"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-021",
         "REQ-022",
@@ -4263,7 +4273,17 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
+          "scope": "RP-016 concrete WebDAV account/session isolation gap: per-request BASIC username could change while reusing another account's listing. Bind ephemeral session-local salted account tag before transport; account change retires exact session, no password in tag or persistence. Actual candidate permission and global sensitive epoch checked before credential factory, transport work and delivery; observed loss sticky, restored permission cannot revive old session. Connect screen joins global lock and exact preparation callback scope. Existing offline standard APK and no automatic connection preserved. Two focused host tests, 919 cumulative expected; CI pending."
+        }
+      ],
+      "residual_blockers": [
+        "Exact changed-source 919-test Foundation and Planning pending. Other protocol-specific admission, sanitized profile import/export, network identity and physical provider/runtime remain open. Candidate permission conservatively required before any WebDAV network request."
+      ],
+      "next_action": "Review exact 919-test CI, then close remaining common Connect account/root credential and sanitized profile configuration gaps, with protocol adapters and device evidence at affected tasks."
     },
     {
       "id": "RP-017",
@@ -14434,6 +14454,6 @@
     "foundation_rule": "Reuse accepted/bounded software evidence. Resolve applicable residuals at their dependent task or final physical gate; reopen early only for a concrete defect or newly admitted scope.",
     "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-015 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
     "current_priority": "RP-011",
-    "current_ready_implementation": "RP-015"
+    "current_ready_implementation": "RP-016"
   }
 }

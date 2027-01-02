@@ -27,8 +27,9 @@ class DavSessionTest {
                         listing: DavPropfindTransport = DavPropfindTransport { req,_ ->
                             DavPropfindResponse(req.uri,207,"application/xml",xml)
                         }, file: DavFileTransport = DavFileTransport { req,_ -> response(req) },
-                        authMode: DavAuthMode = DavAuthMode.ANONYMOUS) =
-        requireNotNull(DavSession.start(ep,listOf("share"),DavFolderClient(listing),DavFileImporter(file,stager),authMode))
+                        authMode: DavAuthMode = DavAuthMode.ANONYMOUS,
+                        live: () -> Boolean = { true }) =
+        requireNotNull(DavSession.start(ep,listOf("share"),DavFolderClient(listing),DavFileImporter(file,stager),authMode,live))
     private fun loaded(s: DavSession): DavNavigation.View {
         val w = requireNotNull(s.refresh())
         assertTrue(w.run())
@@ -239,6 +240,68 @@ class DavSessionTest {
         assertTrue(s.cancel())
         cleared(next,true)
         assertEquals(DavSession.Status.CANCELLED,s.finish(next)?.status)
+    }
+
+    @Test fun basicAccountChangeRetiresOldListingBeforeCredentialTransmission() {
+        var calls = 0
+        val s = session(listing=DavPropfindTransport { req,_ ->
+            calls++
+            assertEquals("Basic dTpw",req.takeBasicAuthorization())
+            DavPropfindResponse(req.uri,207,"application/xml",xml)
+        },file=DavFileTransport { _,_ -> fail("Changed account reached transport"); error("Unexpected") },
+            authMode=DavAuthMode.BASIC)
+        val initial = requireNotNull(s.refresh())
+        initial.runBasic("u".toCharArray(),"p".toCharArray())
+        assertEquals(DavSession.Status.LISTED,s.finish(initial)?.status)
+        val view = requireNotNull(s.current)
+        val work = requireNotNull(s.stage(view,view.listing.entries.single()))
+        val user = "another".toCharArray()
+        val password = "secret".toCharArray()
+        assertTrue(work.runBasic(user,password))
+        assertEquals(DavSession.Status.CANCELLED,s.finish(work)?.status)
+        assertTrue(user.all { it == '\u0000' })
+        assertTrue(password.all { it == '\u0000' })
+        assertEquals(1,calls)
+        assertNull(s.current)
+        assertNull(s.refresh())
+        assertFalse(s.canStage(view,view.listing.entries.single()))
+        s.close()
+    }
+
+    @Test fun liveAuthorityLossIsStickyBeforeDuringAndAfterWorker() {
+        var granted = true
+        var calls = 0
+        val s = session(authMode=DavAuthMode.BASIC,live={ granted },
+            listing=DavPropfindTransport { _,_ -> calls++; error("Unexpected network") })
+        val work = requireNotNull(s.refresh())
+        granted = false
+        assertTrue(work.run { error("Credential factory must not execute") })
+        granted = true
+        assertEquals(DavSession.Status.CANCELLED,s.finish(work)?.status)
+        assertEquals(0,calls)
+        assertNull(s.refresh())
+        val during = session(live={ granted },listing=DavPropfindTransport { req,stopped ->
+            granted = false
+            assertTrue(stopped())
+            granted = true
+            assertTrue(stopped())
+            DavPropfindResponse(req.uri,207,"application/xml",xml)
+        })
+        val inflight = requireNotNull(during.refresh())
+        assertTrue(inflight.run())
+        assertEquals(DavSession.Status.CANCELLED,during.finish(inflight)?.status)
+        assertNull(during.current)
+        assertNull(during.refresh())
+        val after = session(live={ granted })
+        val completed = requireNotNull(after.refresh())
+        assertTrue(completed.run())
+        granted = false
+        assertEquals(DavSession.Status.CANCELLED,after.finish(completed)?.status)
+        granted = true
+        assertNull(after.current)
+        assertNull(after.refresh())
+        // Explicit new session only; permission restoration cannot revive old authority.
+        assertNotNull(session(live={ granted }).refresh())
     }
 
     @Test fun runningCancellationKeepsSlotUntilWorkerReturns() {

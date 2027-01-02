@@ -24,6 +24,7 @@ import android.widget.ListView
 import android.widget.TextView
 import com.decopa.filerion.core.*
 import com.decopa.filerion.storage.AppCopyWorkspace
+import com.decopa.filerion.storage.AppSensitiveSessions
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.SynchronousQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -46,6 +47,21 @@ internal class ConnectActivity : Activity() {
     private var screen = Any()
     private val uiHandler = Handler(Looper.getMainLooper())
     private var progressPoll: Runnable? = null
+    private val globalRevoke: () -> Unit = {
+        retireScreen()
+        finish()
+    }
+
+    private fun retireScreen() {
+        active = false
+        preparing = false
+        stopProgress()
+        screen = Any()
+        session?.close()
+        session = null
+        dialog?.dismiss()
+        dialog = null
+    }
 
     private fun stopProgress() {
         progressPoll?.let { uiHandler.removeCallbacks(it) }
@@ -55,7 +71,12 @@ internal class ConnectActivity : Activity() {
     private fun watchProgress(owner: DavSession, identity: Any, label: TextView) {
         val poll = object : Runnable {
             override fun run() {
-                if (!active || session !== owner || screen !== identity || !owner.busy || owner.cancelling) return
+                if (!active || session !== owner || screen !== identity) return
+                if (!owner.admitted) {
+                    renderSession()
+                    return
+                }
+                if (!owner.busy || owner.cancelling) return
                 val sample = owner.progress
                 if (sample != null) {
                     val phase = getString(if (sample.pass == TransferPass.COPY) R.string.transfer_copy else R.string.transfer_verify)
@@ -76,6 +97,11 @@ internal class ConnectActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!AppSensitiveSessions.canEnter(applicationContext)) {
+            finish()
+            return
+        }
+        AppSensitiveSessions.add(globalRevoke)
         active = true
         renderForm()
     }
@@ -158,6 +184,11 @@ internal class ConnectActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AppSensitiveSessions.canEnter(applicationContext)) {
+            retireScreen()
+            finish()
+            return
+        }
         active = true
         if (permissionReturned) completePermissionRequest()
     }
@@ -187,6 +218,9 @@ internal class ConnectActivity : Activity() {
             if (spec == null) { origin.error = getString(R.string.connect_invalid); return@button }
             if (!hasNetwork()) {
                 showDialog(getString(R.string.connect_offline),spec.rootUri.toASCIIString(),null)
+            } else if (!LocalNetworkAccess.granted(this)) {
+                notice = R.string.connect_local_permission_denied
+                renderForm()
             } else {
                 showDialog(getString(R.string.connect_title),
                     getString(R.string.connect_confirm,spec.rootUri.toASCIIString()),{ prepare(spec) })
@@ -216,10 +250,14 @@ internal class ConnectActivity : Activity() {
     }
 
     private fun prepare(spec: DavConnectionSpec) {
-        if (!active || !hasNetwork() || preparing || session != null) return
+        if (!active || !LocalNetworkAccess.granted(this) || preparing || session != null) return
+        val grant = AppSensitiveSessions.epoch.capture() ?: return
         preparing = true
         notice = R.string.connect_working
         renderForm()
+        val identity = screen
+        val context = applicationContext
+        val live = { AppSensitiveSessions.epoch.current(grant) && LocalNetworkAccess.granted(context) }
         try {
             worker.execute {
                 val pair = try {
@@ -227,15 +265,20 @@ internal class ConnectActivity : Activity() {
                     DavFolderClient(transport) to DavFileImporter(transport,AppCopyWorkspace.get(applicationContext))
                 } catch (_: Exception) { null }
                 runOnUiThread {
-                    if (!active) return@runOnUiThread
+                    if (!active || screen !== identity || !preparing) return@runOnUiThread
                     preparing = false
-                    if (pair == null) {
+                    if (pair == null || !live()) {
                         notice = R.string.connect_failed
                         renderForm()
                     } else {
-                        session = DavSession.start(spec,pair.first,pair.second)
-                        notice = null
-                        renderSession()
+                        session = DavSession.start(spec,pair.first,pair.second,live)
+                        if (session == null) {
+                            notice = R.string.connect_failed
+                            renderForm()
+                        } else {
+                            notice = null
+                            renderSession()
+                        }
                         // User explicitly starts the first request with Refresh. Do not
                         // race the worker's return to its synchronous handoff queue.
                     }
@@ -250,6 +293,11 @@ internal class ConnectActivity : Activity() {
 
     private fun request(work: DavSession.Work) {
         val owner = session ?: return
+        if (!owner.admitted) {
+            owner.abandon(work)
+            renderSession()
+            return
+        }
         renderSession()
         if (work.authMode == DavAuthMode.ANONYMOUS) {
             dispatch(owner,work,null,null)
@@ -270,7 +318,7 @@ internal class ConnectActivity : Activity() {
         val d = AlertDialog.Builder(this).setTitle(R.string.connect_basic).setView(inputs)
             .setNegativeButton(android.R.string.cancel,null)
             .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (active && session === owner && !owner.cancelling) {
+                if (active && session === owner && owner.admitted && !owner.cancelling) {
                     val u = CharArray(user.length()) { user.text[it] }
                     val p = CharArray(pass.length()) { pass.text[it] }
                     clearFields()
@@ -296,7 +344,7 @@ internal class ConnectActivity : Activity() {
 
     private fun dispatch(owner: DavSession, work: DavSession.Work, user: CharArray?, pass: CharArray?) {
         fun wipe() { user?.fill('\u0000'); pass?.fill('\u0000') }
-        if (!active || session !== owner || !hasNetwork()) {
+        if (!active || session !== owner || !owner.admitted) {
             wipe(); owner.abandon(work); if (active) renderSession(); return
         }
         notice = R.string.connect_working
@@ -326,6 +374,15 @@ internal class ConnectActivity : Activity() {
     private fun renderSession() {
         stopProgress()
         val owner = session ?: return
+        if (!owner.admitted) {
+            owner.close()
+            session = null
+            dialog?.dismiss()
+            dialog = null
+            notice = R.string.connect_failed
+            renderForm()
+            return
+        }
         screen = Any()
         val identity = screen
         val root = column()
@@ -378,14 +435,14 @@ internal class ConnectActivity : Activity() {
     }
 
     override fun onPause() {
-        active = false
-        stopProgress()
-        screen = Any()
-        dialog?.dismiss()
-        dialog = null
-        session?.close()
-        session = null
+        retireScreen()
         if (!permissionPending) finish()
         super.onPause()
+    }
+
+    override fun onDestroy() {
+        AppSensitiveSessions.remove(globalRevoke)
+        retireScreen()
+        super.onDestroy()
     }
 }

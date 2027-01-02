@@ -46,6 +46,18 @@ internal class DavBasicCredential private constructor(
         return true
     }
 
+    /** Ephemeral account binding only; never includes password bytes or leaves
+     * the owning session. Must be evaluated before the credential is consumed. */
+    @Synchronized internal fun accountTag(nonce: ByteArray): ByteArray? {
+        if (!available || claimed || nonce.size != 32) return null
+        val separator = secret.indexOf(':'.code.toByte())
+        if (separator <= 0) return null
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        digest.update(nonce)
+        digest.update(secret,0,separator)
+        return digest.digest()
+    }
+
     @Synchronized internal fun permits(uri: URI): Boolean = available && target == uri
     @Synchronized internal fun wasConsumed(): Boolean = consumed
 

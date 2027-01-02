@@ -1,0 +1,21 @@
+{
+  "commit": "bd7c73fed8a9bbd5aa33dd0c63214f8adc028068",
+  "apk_sha256": "f9908dbb4f8a16b37d2513a899ac0c6b3def88cea340226c7408c0b961059dde",
+  "apk_bytes": 6344653,
+  "unit_tests": {
+    "tests": 917,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "permissions": 0,
+  "debug_signature_verified": true,
+  "signer_certificate_sha256": "c8f8c9b63f7b28ff40088aae083cdf30d1494f54d013fabee5ba10204f23a12b",
+  "device_runtime": "not_run",
+  "release": "not_run",
+  "dependency_adoption": false,
+  "run_id": 53289629377,
+  "job_id": 165032062529,
+  "conclusion": "success",
+  "planning_run": 53289629410
+}
