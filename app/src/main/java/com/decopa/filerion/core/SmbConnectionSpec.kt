@@ -53,3 +53,41 @@ internal class SmbConnectionSpec private constructor(
 
     override fun toString()="SmbConnectionSpec(redacted)"
 }
+
+/** Continuity of the server-reported SMB negotiation GUID across connections
+ * for one exact approved browser. NOT a trusted pin or independent peer
+ * authentication: a malicious server can copy a GUID. Only the first sealed,
+ * authenticated connection may establish the initial value. A changed or
+ * missing observation permanently retires this session before reuse. */
+internal class SmbServerContinuity : AutoCloseable {
+    private var observed: java.util.UUID? = null
+    private var retired = false
+
+    @Synchronized fun current(): Boolean = !retired
+
+    @Synchronized fun beforeAuthentication(guid: java.util.UUID?): Boolean {
+        if (retired) return false
+        if (guid == null || (guid.mostSignificantBits == 0L && guid.leastSignificantBits == 0L) ||
+            (observed != null && observed != guid)) {
+            close()
+            return false
+        }
+        return true
+    }
+
+    @Synchronized fun authenticated(negotiated: java.util.UUID?, sealed: java.util.UUID?): Boolean {
+        if (!beforeAuthentication(negotiated)) return false
+        if (negotiated != sealed) {
+            close()
+            return false
+        }
+        observed = negotiated
+        return true
+    }
+
+    @Synchronized override fun close() {
+        retired = true
+        observed = null
+    }
+    override fun toString() = "SmbServerContinuity(redacted)"
+}

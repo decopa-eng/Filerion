@@ -239,7 +239,7 @@ internal class SmbCandidateActivity : Activity() {
     private fun retireNetwork(expected:SmbNetworkApproval) {
         if(networkApproval!==expected) return
         val operation=pending?.operationId
-        browser?.close(); browser=null; transport=null; pending=null
+        browser?.close(); transport?.close(); browser=null; transport=null; pending=null
         running=false
         releaseNetwork()
         secret?.text?.clear(); secret=null
@@ -252,13 +252,14 @@ internal class SmbCandidateActivity : Activity() {
 
     private fun prepare(adapter: SmbLanTransport) {
         if (!active || running || browser!=null || !permitted() || networkApproval?.isCurrent()!=true) {
-            releaseNetwork(); return
+            adapter.close(); releaseNetwork(); return
         }
-        val approval=networkApproval ?: return
+        val approval=networkApproval ?: run { adapter.close(); return }
         running=true
         notice=getString(R.string.connect_working)
         render()
         if (!active || networkApproval!==approval || !permitted() || !approval.isCurrent()) {
+            adapter.close()
             if(networkApproval===approval) retireNetwork(approval)
             return
         }
@@ -267,17 +268,19 @@ internal class SmbCandidateActivity : Activity() {
                 val prepared=try {
                     SmbBrowserSession(SmbReadOnly(adapter.approvedSpec,adapter,
                         AppCopyWorkspace.get(applicationContext))) {
-                        active && permitted() && approval.isCurrent()
+                        active && permitted() && approval.isCurrent() && adapter.serverCurrent()
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || isFinishing || networkApproval!==approval) {
                         prepared?.close()
+                        adapter.close()
                         return@runOnUiThread
                     }
                     running=false
                     if (prepared==null || !permitted() || !approval.isCurrent() || !prepared.admitted) {
                         prepared?.close()
+                        adapter.close()
                         releaseNetwork()
                         notice=getString(R.string.smb_candidate_failed)
                         render()
@@ -290,6 +293,7 @@ internal class SmbCandidateActivity : Activity() {
             }
         } catch (_: RejectedExecutionException) {
             running=false
+            adapter.close()
             releaseNetwork()
             notice=getString(R.string.connect_busy)
             render()
@@ -412,7 +416,7 @@ internal class SmbCandidateActivity : Activity() {
                 }
             }
             button(R.string.smb_candidate_disconnect) {
-                current.close(); browser=null; transport=null; pending=null
+                current.close(); transport?.close(); browser=null; transport=null; pending=null
                 releaseNetwork(); notice=null; render()
             }
         }
@@ -429,7 +433,7 @@ internal class SmbCandidateActivity : Activity() {
             permissionReturned=false
         }
         stopWork()
-        browser?.close(); browser=null; transport=null; pending=null; running=false
+        browser?.close(); transport?.close(); browser=null; transport=null; pending=null; running=false
         releaseNetwork()
         secret?.text?.clear(); secret=null
         val oldDialog=dialog; dialog=null

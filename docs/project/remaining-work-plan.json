@@ -4528,12 +4528,21 @@
         {
           "base": "e89cdea44743cd4b5b11e3042350098886aee546",
           "scope": "SMB screen previously omitted global Explorer lock and exact epoch checks. Join global lock; refuse locked/stale recreation; retire worker/browser/network approval/password dialog on revoke; preserve expected permission-only pause. Recheck exact work/owner before prompting, dispatch and delivery; exact dialog confirmation and secure window. Retain network binding/foreground-only transport. Only isolated SMB Android package and Planning needed; no unchanged core/localhost rerun."
+        },
+        {
+          "source": "9285ef7ae0345b490136ca5b3c265e72337b3817",
+          "scope": "Planning 53300081707 passed. Previous exact SMB candidate signed/lint and Planning passed; receipt retained: 53300081728/job 165063740387."
+        },
+        {
+          "base": "9285ef7ae0345b490136ca5b3c265e72337b3817",
+          "scope": "SMB session reconnect continuity: exact upstream SMBJ v0.15.0 commit c7f50d327361fc1a8cf915f30e44ecab3b749e70 ConnectionContext.getServerGuid API inspected. First sealed/authenticated connection establishes nonzero GUID; changed/missing subsequent negotiate GUID rejects before authentication, changed during authentication rejects before share, sticky authority suppresses old selections and late delivery; clear on close. Existing numeric network binding and SMB3.1.1 frame gate retained. GUID is server-asserted, not independent peer authentication or immutable identity. One focused host regression, 931 expected; changed isolated package and Foundation required."
         }
       ],
       "residual_blockers": [
-        "Changed isolated SMB APK and Planning pending. DEP-009 and exact graph publisher/distribution admission still open, including BC replacement provenance and remaining publisher/source obligations. NTLMv2 is not independently pinned server identity. Actual Android LAN/provider, route and handle lifecycle final."
+        "Changed-source 931-test Foundation, isolated SMB package/Planning pending. Previous exact SMB candidate signed/lint and Planning passed; receipt retained: 53300081728/job 165063740387.",
+        "DEP-009 and exact graph publisher/distribution admission open. NTLMv2 plus observed GUID continuity is not independently pinned peer identity; actual Android LAN/provider, route and handle lifecycle final."
       ],
-      "next_action": "Review changed SMB candidate package; address remaining transport/admission gaps using new evidence; reuse exact successful fixture and graph receipts."
+      "next_action": "Verify exact changed package and 931 Foundation; inspect remaining material source/publisher gaps, then record explicit dependency disposition and continue independent ready tasks."
     },
     {
       "id": "RP-020",

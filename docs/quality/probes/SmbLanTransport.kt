@@ -7,7 +7,10 @@ import java.io.IOException
 internal class SmbLanTransport private constructor(
     val approvedSpec:SmbConnectionSpec,private val permitted:()->Boolean,
     private val binder:SmbEncryptedTransportCandidate.SocketBinder
-): SmbReadTransport {
+): SmbReadTransport, AutoCloseable {
+    private val continuity=SmbServerContinuity()
+    fun serverCurrent()=continuity.current()
+    override fun close() { continuity.close() }
     companion object {
         fun validScope(spec:SmbConnectionSpec):Boolean {
             if(!SmbReadScopeCandidate.lanHost(spec.host)) return false
@@ -24,7 +27,7 @@ internal class SmbLanTransport private constructor(
     fun acceptsPassword(password:CharArray)=password.size in 1..1024 && password.all { it.code in 33..126 }
     fun execute(work:SmbBrowserSession.Work,password:CharArray):Boolean {
         try {
-            if(credential.get()!=null || !acceptsPassword(password) || !permitted())
+            if(credential.get()!=null || !acceptsPassword(password) || !permitted() || !serverCurrent())
                 throw IOException("SMB credential rejected")
             credential.set(password)
             try { return work.run() } finally { credential.remove() }
@@ -35,8 +38,8 @@ internal class SmbLanTransport private constructor(
         val password=credential.get() ?: throw IOException("Missing one-shot credential")
         credential.remove()
         try {
-            if(cancelled() || Thread.currentThread().isInterrupted || !permitted()) throw StagedCopy.Cancelled()
-            val adapter=SmbLoopbackTransport.createLan(spec,password,permitted,binder)
+            if(cancelled() || Thread.currentThread().isInterrupted || !permitted() || !serverCurrent()) throw StagedCopy.Cancelled()
+            val adapter=SmbLoopbackTransport.createLan(spec,password,permitted,binder,continuity)
                 ?: throw IOException("SMB candidate rejected")
             return adapter.use { it.open(spec,cancelled) }
         } finally { password.fill('\u0000') }

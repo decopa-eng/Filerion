@@ -19,7 +19,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal class SmbLoopbackTransport private constructor(
     val approvedSpec: SmbConnectionSpec,private val supplied: CharArray,
     private val permitted: ()->Boolean,
-    private val binder:SmbEncryptedTransportCandidate.SocketBinder?
+    private val binder:SmbEncryptedTransportCandidate.SocketBinder?,
+    private val continuity:SmbServerContinuity? = null
 ): SmbReadTransport,AutoCloseable {
     companion object {
         fun create(spec: SmbConnectionSpec,password: CharArray): SmbLoopbackTransport? {
@@ -34,12 +35,13 @@ internal class SmbLoopbackTransport private constructor(
         }
         /** Used only by the isolated LAN UI with explicit foreground approval. */
         fun createLan(spec:SmbConnectionSpec,password:CharArray,permitted:()->Boolean,
-                      binder:SmbEncryptedTransportCandidate.SocketBinder):SmbLoopbackTransport? {
+                      binder:SmbEncryptedTransportCandidate.SocketBinder,
+                      continuity:SmbServerContinuity? = null):SmbLoopbackTransport? {
             try {
                 if(!permitted() || !SmbReadScopeCandidate.lanHost(spec.host) || spec.port!=445 ||
                     password.size !in 1..1024 || password.any { it.code !in 33..126 }) return null
                 SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
-                return SmbLoopbackTransport(spec,password.copyOf(),permitted,binder)
+                return SmbLoopbackTransport(spec,password.copyOf(),permitted,binder,continuity)
             } catch(_:Exception) { return null }
             finally { password.fill('\u0000') }
         }
@@ -65,7 +67,8 @@ internal class SmbLoopbackTransport private constructor(
             if(spec!==approvedSpec || !claimed.compareAndSet(false,true)) rejected()
             supplied.copyOf().also { supplied.fill('\u0000') }
         }
-        fun stopped()=cancelled() || Thread.currentThread().isInterrupted || !permitted()
+        fun stopped()=cancelled() || Thread.currentThread().isInterrupted || !permitted() ||
+            continuity?.current()==false
         val scope=SmbReadScopeCandidate(spec.host,spec.share,spec.root.joinToString("\\"))
         val factory=SmbEncryptedTransportCandidate(spec.port,{ stopped() },scope,binder)
         var client: SMBClient?=null
@@ -76,12 +79,17 @@ internal class SmbLoopbackTransport private constructor(
             if(stopped()) throw StagedCopy.Cancelled()
             val openedClient=SMBClient(factory.config()); client=openedClient
             val connected=openedClient.connect(spec.host,spec.port); connection=connected
+            val negotiatedGuid=if(continuity!=null) connected.connectionContext.serverGuid else null
+            if(stopped() || continuity?.beforeAuthentication(negotiatedGuid)==false)
+                throw StagedCopy.Cancelled()
             val auth=AuthenticationContext(spec.username,secret,spec.domain)
             val authenticated=try { connected.authenticate(auth) }
                 finally { auth.password.fill('\u0000'); secret.fill('\u0000') }
             session=authenticated
             if(stopped()) throw StagedCopy.Cancelled()
             factory.seal(authenticated)
+            if(continuity?.authenticated(negotiatedGuid,connected.connectionContext.serverGuid)==false ||
+                stopped()) throw StagedCopy.Cancelled()
             val tree=authenticated.connectShare(spec.share); share=tree
             val disk=SmbScopedDiskCandidate(authenticated,tree,scope)
             if(stopped()) throw StagedCopy.Cancelled()

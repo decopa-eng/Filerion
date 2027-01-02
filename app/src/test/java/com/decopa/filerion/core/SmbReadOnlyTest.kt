@@ -192,4 +192,47 @@ class SmbReadOnlyTest {
         assertNotNull(fresh.refresh())
     }
 
+    @Test fun serverContinuityRejectsReplacementBeforeAuthenticationAndRetiresOldSelection() {
+        val first=UUID(1,2)
+        val second=UUID(3,4)
+        val binding=SmbServerContinuity()
+        // An uncompleted negotiation cannot establish the first binding.
+        assertTrue(binding.beforeAuthentication(second))
+        assertTrue(binding.beforeAuthentication(first))
+        assertTrue(binding.authenticated(first,first))
+        assertTrue(binding.beforeAuthentication(first))
+        assertTrue(binding.authenticated(first,first))
+        val fixture=Fixture()
+        val stager=PrivateCopyStager(temp.newFolder().toPath())
+        val browser=SmbBrowserSession(SmbReadOnly(spec,fixture,stager),binding::current)
+        val load=requireNotNull(browser.refresh())
+        assertTrue(load.run())
+        assertEquals(SmbBrowserSession.Status.LISTED,browser.finish(load)?.status)
+        val listing=requireNotNull(browser.current)
+        val entry=listing.entries.single()
+        val work=requireNotNull(browser.stage(listing,entry))
+        assertFalse(binding.beforeAuthentication(second))
+        assertFalse(binding.authenticated(first,first))
+        assertTrue(work.run())
+        assertEquals(SmbBrowserSession.Status.CANCELLED,browser.finish(work)?.status)
+        assertEquals(1,fixture.opens)
+        assertEquals(0,fixture.handles)
+        assertNull(stager.checkpoint(requireNotNull(work.operationId)))
+        assertNull(browser.refresh())
+        assertFalse(browser.canStage(listing,entry))
+        assertEquals("SmbServerContinuity(redacted)",binding.toString())
+        val fresh=SmbServerContinuity()
+        assertTrue(fresh.authenticated(second,second))
+        fresh.close()
+        assertFalse(fresh.beforeAuthentication(second))
+        for (bad in listOf(null,UUID(0,0))) {
+            val invalid=SmbServerContinuity()
+            assertFalse(invalid.beforeAuthentication(bad))
+            assertFalse(invalid.authenticated(first,first))
+        }
+        val changedDuringAuthentication=SmbServerContinuity()
+        assertFalse(changedDuringAuthentication.authenticated(first,second))
+        assertFalse(changedDuringAuthentication.current())
+    }
+
 }
