@@ -4298,10 +4298,16 @@
         {
           "base": "02387d20245b2eab02647ffa27b67b79c88f6797",
           "scope": "Common remote candidate admission: SFTP/SMB/FTPS browser coordinators lacked sticky external authority checks. Add shared per-session fail-closed live observation, reject new work or stale selection after denial, check queued work before transport and during cooperative reads, suppress late completion and retain verified private recovery evidence, prevent restored permission from reviving retired sessions. Existing default controlled fixture usage preserved; actual adapters must inject exact profile/account/endpoint/permission-generation authority. Three focused regressions, 924 cumulative expected. No protocol dependency or production activation."
+        },
+        {
+          "source": "02387d20245b2eab02647ffa27b67b79c88f6797",
+          "run": 53292250182,
+          "job": 165039126163,
+          "scope": "Exact 921/921 in 146 reports, zero failures/errors/skips; standard signed 6361221-byte zero-permission APK and signed lint-passing Connect 6361337-byte APK with exactly INTERNET and ACCESS_LOCAL_NETWORK. Portable WebDAV profile codec regression and changed UI compile verified; actual chooser and physical/runtime unqualified."
         }
       ],
       "residual_blockers": [
-        "921-test portability Foundation 53292250182 still pending at review; Planning 53292250165 passed. New 924-test Foundation/Planning required for changed source.",
+        "Exact 921-test portability Foundation 53292250182 and Planning 53292250165 passed; receipt retained. Changed-source 924-test Foundation 53293076747 and Planning 53293076831 pending; actual adapter integration and physical gates remain.",
         "Candidate SFTP/SMB/FTPS authority contract implemented but actual adapter injection, production admission and physical provider/runtime remain open. Full credential persistence and network identity depend on affected provider/profile gates. No imported trust or automatic connection."
       ],
       "next_action": "Verify exact 924-test Foundation and Planning, reconcile all 17 RP-016 criteria against existing and new evidence, then move to ready RP-017 bounded integration without claiming production acceptance."
