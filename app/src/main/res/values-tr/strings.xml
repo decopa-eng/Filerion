@@ -397,6 +397,12 @@
     <string name="connect_folder">Kodlanmamış klasör yolu, / ile başlar</string>
     <string name="connect_basic">Basic kimlik doğrulama (her istekte sor)</string>
     <string name="connect_validate">Bağlantıyı doğrula</string>
+    <string name="connect_profile_import">Bağlantı profilini içe aktar</string>
+    <string name="connect_profile_export">Bağlantı profilini paylaş</string>
+    <string name="connect_profile_paste">Profil metnini aynen yapıştırın</string>
+    <string name="connect_profile_invalid">Geçersiz, çok büyük veya desteklenmeyen profil. Hiçbir alan uygulanmadı.</string>
+    <string name="connect_profile_import_review">İçe aktarılan ayarlara henüz güvenilmez. Adres ve klasörü inceleyip ayrıca doğrulayın. Kayıtlı kimlik bilgileri veya güven onayları içe aktarılmaz.</string>
+    <string name="connect_profile_share_review">Bu ayarlar aynen paylaşılsın mı? Sunucu adresi ve klasör özel olabilir. Gizli bilgi içeren bir yolu paylaşmayın. Kimlik bilgileri veya güven onayları dahil değildir. Alıcı metni saklayabilir.\n\n%1$s</string>
     <string name="connect_invalid">HTTPS sunucu adresi veya klasör yolu geçersiz.</string>
     <string name="connect_confirm">Bu salt okunur HTTPS konumu açılsın mı? %1$s</string>
     <string name="connect_continue">Devam et</string>

@@ -212,6 +212,30 @@ internal class ConnectActivity : Activity() {
         root.addView(folder)
         root.addView(basic)
         notice?.let { line(root,getString(it)) }
+        button(root,R.string.connect_profile_import,!preparing && !permissionPending) {
+            importProfile(origin,folder,basic)
+        }
+        button(root,R.string.connect_profile_export,!preparing && !permissionPending) {
+            val spec = DavConnectionSpec.create(origin.text.toString(),folder.text.toString(),
+                if (basic.isChecked) DavAuthMode.BASIC else DavAuthMode.ANONYMOUS)
+            if (spec == null) {
+                origin.error = getString(R.string.connect_invalid)
+                return@button
+            }
+            val payload = DavPortableProfile.encode(spec)
+            showDialog(getString(R.string.connect_profile_export),
+                getString(R.string.connect_profile_share_review,payload)) {
+                try {
+                    startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT,payload)
+                    },getString(R.string.connect_profile_export)))
+                } catch (_: Exception) {
+                    notice = R.string.connect_failed
+                    renderForm()
+                }
+            }
+        }
         button(root,R.string.connect_validate,!preparing) {
             val spec = DavConnectionSpec.create(origin.text.toString(),folder.text.toString(),
                 if (basic.isChecked) DavAuthMode.BASIC else DavAuthMode.ANONYMOUS)
@@ -236,16 +260,67 @@ internal class ConnectActivity : Activity() {
         setContentView(ScrollView(this).apply { isFillViewport = true; addView(root) })
     }
 
+    private fun importProfile(origin: EditText,folder: EditText,basic: CheckBox) {
+        val identity = screen
+        var oversized = false
+        val input = EditText(this).apply {
+            hint = getString(R.string.connect_profile_paste)
+            isSaveEnabled = false
+            importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or
+                InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+            maxLines = 8
+            filters = arrayOf(InputFilter { _,start,end,dest,dstart,dend ->
+                oversized = dest.length.toLong() - (dend-dstart) + (end-start) > DavPortableProfile.MAX_CHARS
+                if (oversized) {
+                    error = getString(R.string.connect_profile_invalid)
+                    ""
+                } else null
+            })
+        }
+        val d = AlertDialog.Builder(this).setTitle(R.string.connect_profile_import)
+            .setMessage(R.string.connect_profile_import_review).setView(input)
+            .setNegativeButton(android.R.string.cancel,null)
+            .setPositiveButton(R.string.connect_continue,null).create()
+        dialog = d
+        d.setOnDismissListener {
+            input.text.clear()
+            if (dialog === d) dialog = null
+        }
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (!active || screen !== identity || dialog !== d || preparing) return@setOnClickListener
+            val spec = if (oversized) null else DavPortableProfile.decode(input.text.toString())
+            if (spec == null) {
+                input.error = getString(R.string.connect_profile_invalid)
+                return@setOnClickListener
+            }
+            // Only editable form fields change. No permission request, session,
+            // credential, trust reference or network call is initiated by import.
+            origin.setText(DavPortableProfile.origin(spec))
+            folder.setText(DavPortableProfile.folder(spec))
+            basic.isChecked = spec.authMode == DavAuthMode.BASIC
+            origin.error = null
+            d.dismiss()
+        }
+    }
+
     private fun showDialog(title: String, message: String, proceed: (() -> Unit)?) {
         val identity = screen
         val builder = AlertDialog.Builder(this).setTitle(title).setMessage(message)
             .setNegativeButton(android.R.string.cancel,null)
-        if (proceed != null) builder.setPositiveButton(R.string.connect_continue) { _,_ ->
-            if (active && screen === identity) proceed()
-        }
-        dialog = builder.create().also {
-            it.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-            it.show()
+        if (proceed != null) builder.setPositiveButton(R.string.connect_continue,null)
+        val d = builder.create()
+        dialog = d
+        d.setOnDismissListener { if (dialog === d) dialog = null }
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (proceed != null) d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (!active || screen !== identity || dialog !== d) return@setOnClickListener
+            d.dismiss()
+            proceed()
         }
     }
 

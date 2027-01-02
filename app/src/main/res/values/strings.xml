@@ -397,6 +397,12 @@
     <string name="connect_folder">Raw folder path, starting with /</string>
     <string name="connect_basic">Basic authentication (ask for each request)</string>
     <string name="connect_validate">Validate connection</string>
+    <string name="connect_profile_import">Import connection profile</string>
+    <string name="connect_profile_export">Share connection profile</string>
+    <string name="connect_profile_paste">Paste exact profile text</string>
+    <string name="connect_profile_invalid">Invalid, oversized or unsupported profile. No fields were applied.</string>
+    <string name="connect_profile_import_review">Imported settings are untrusted. Review the address and folder, then validate separately. No saved credentials or trust decisions are imported.</string>
+    <string name="connect_profile_share_review">Share these exact settings? The server address and folder may be private. Do not share a path containing a secret. No credentials or trust decisions are included. The recipient may retain the text.\n\n%1$s</string>
     <string name="connect_invalid">Invalid HTTPS origin or folder path.</string>
     <string name="connect_confirm">Open this read-only HTTPS location? %1$s</string>
     <string name="connect_continue">Continue</string>

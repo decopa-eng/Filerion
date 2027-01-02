@@ -4284,12 +4284,23 @@
           "run": 53291278197,
           "job": 165036050058,
           "scope": "Historical unadopted OkHttp packaging probe stopped before build at old two-activity/no-service manifest guard. Correct unrelated shared credential/client path trigger; preserve old fail-closed guard, manual and material probe-change triggers. Current PlatformDavTransport and both actual APKs remain covered by mandatory Foundation."
+        },
+        {
+          "source": "d6e95be2151b3c559f7974e17b38cafd253d8ad2",
+          "run": 53291278204,
+          "job": 165036049912,
+          "scope": "Exact 919/919 in 145 reports, 0 failures/errors/skips; signed 6350201-byte standard zero-permission APK and signed lint-passing 6350313-byte Connect APK with exact INTERNET and ACCESS_LOCAL_NETWORK; account and live admission regressions verified. Planning passed. No device, release or dependency admission."
+        },
+        {
+          "base": "a5ecefbdcf9f58e0914891995b862b87db2d022b",
+          "scope": "Strict versioned WebDAV profile form portability: exact canonical origin/root/auth fields only, unknown/duplicate fields, embedded credentials/query/fragment/trust references, traversal and oversized or ambiguous encoding rejected atomically. Explicit UI paste imports only editable form, no session/network/trust/permission; explicit reviewed text-only sharing discloses potentially private host/path and recipient retention. No saved secrets, auto-connect, automatic clipboard read or new permissions. Two focused codec regressions; 921 cumulative expected, exact CI pending. Other protocols and actual chooser/device behavior remain open."
         }
       ],
       "residual_blockers": [
-        "Exact changed-source 919-test Foundation 53291278204 pending; Planning 53291278180 passed. Historical OkHttp probe not applicable to current PlatformDavTransport change; any future DEP-015 consideration requires explicit new baseline."
+        "Exact 919-test account/live admission software evidence retained. New 921-test profile portability Foundation/Planning pending. Historical unadopted OkHttp experiment remains failed under obsolete fixture; no relevance to platform transport acceptance.",
+        "Other protocol-specific admission, full profile-scoped credential persistence if admitted, network identity and actual Android runtime remain open; profile export cannot infer secrets embedded in a user-selected ordinary path, explicit review required."
       ],
-      "next_action": "Review exact 919-test CI, then close remaining common Connect account/root credential and sanitized profile configuration gaps, with protocol adapters and device evidence at affected tasks."
+      "next_action": "Review exact 921-test Foundation and Planning; reconcile RP-016 bounded criteria, continue actual remaining common transport and protocol scopes. No unchanged historical experiment rerun."
     },
     {
       "id": "RP-017",
