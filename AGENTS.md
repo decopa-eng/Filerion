@@ -1,6 +1,6 @@
 # FILERION — permanent agent instructions
 
-Start with [PROJECT-STATE.md](PROJECT-STATE.md), [index](docs/INDEX.md), [work plan](docs/project/WORK-PLAN.md), [directives](docs/project/DIRECTIVES.md) and the machine registers. GitHub is canonical; conversation memory is not required.
+Start with [PROJECT-STATE.md](PROJECT-STATE.md), [index](docs/INDEX.md), [work plan](docs/project/WORK-PLAN.md), [directives](docs/project/DIRECTIVES.md) and the machine registers. GitHub is canonical; conversation memory is not required. For remaining WP-11/WP-12 execution, follow [v4.0](docs/project/REMAINING-WORK-PLAN-v4.md) and its [machine register](docs/project/remaining-work-plan.json). Use current task, dependencies, admission and exact evidence; update task status/evidence and resume pointer after substantive work.
 
 - Obey owner-approved brand and directives. Label proposals, assumptions, uncertainties, and conflicts. Do not silently reinterpret or overwrite owner decisions; record corrections and supersession with evidence. Ask only when a consequential decision actually requires owner input.
 - Before work, inspect current branch/HEAD and task dependencies. After each substantive pass, record task IDs, changes, evidence, tests (including failed/not run), findings, open blockers and precise next action. Update state and relevant registers in the same commit; preserve historical records. Avoid empty/repetitive logs and fabricated progress.

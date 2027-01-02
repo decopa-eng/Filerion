@@ -6,6 +6,8 @@
 | [Current state](../PROJECT-STATE.md) | Resume point and blockers |
 | [Owner directives](project/DIRECTIVES.md) | Approved instructions vs proposals |
 | [Work plan](project/WORK-PLAN.md) | Phases and both mandatory replans |
+| [Remaining plan v4.0](project/REMAINING-WORK-PLAN-v4.md) | Active 50-task sequence, measurable acceptance, five review passes |
+| [Remaining machine register](project/remaining-work-plan.json) | RP IDs, dependencies, status, 455 original criteria and 143 finding links |
 | [Post-Foundation review](project/POST-FOUNDATION-REPLAN.md) | WP-13 / G9 evidence, deltas and acceptance |
 | [Work packages](project/work-packages.json) | Machine-readable task index |
 | [Feature register](product/features.json) | FLR-01..40, CORE-01..16 proposed scope |

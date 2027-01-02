@@ -30,3 +30,6 @@ Prioritize useful product functionality and proportionate verification. Add or r
 
 ## FIL-DIR-008 — 2027-01-01 — owner direction: final product software
 Prioritize substantive user-facing implementation and closing real software gaps. Stop unnecessary verification, small documentation-only revisions and repetitive evidence reconciliation; keep only required build/regression/security checks for changed behavior. Preserve previously approved safety, free-runner and final device qualification boundaries.
+
+## FIL-DIR-009 — 2027-01-02 — owner direction: remaining execution replan
+Prepare a detailed stepwise remaining plan, measurable per-task acceptance, proactive omissions and five structured review/correction cycles before GitHub publication. Follow [v4.0](REMAINING-WORK-PLAN-v4.md) and [machine register](remaining-work-plan.json); existing delivery-first, free runner, necessary verification and final device gates remain. No new owner-only decision or product acceptance inferred.

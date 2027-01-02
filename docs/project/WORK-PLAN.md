@@ -1,4 +1,6 @@
-# Master work plan — rev 3.0 (2026-12-27)
+# Master work plan — rev 4.0 execution overlay (2027-01-02)
+
+**Current execution:** [remaining work plan v4.0](REMAINING-WORK-PLAN-v4.md) and [machine task/acceptance register](remaining-work-plan.json). This is the controlling remaining WP-11/WP-12 sequence; preserve the historic rev 3.0 phase baseline, both mandatory replans, bounded acceptances and dependency DAG below. Resume from `next_task`.
 
 Objective: deliver an original premium Android advanced file manager with safety and privacy, measured efficiency and predictable failure behavior. Do not optimize feature count at the expense of usefulness. Canonical tasks: [work-packages.json](work-packages.json). Scope baseline: [features](../product/features.json). Research: [protocol](../research/PROTOCOL.md), [topics](../research/topics.json).
 

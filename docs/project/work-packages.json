@@ -1,5 +1,5 @@
 {
-  "revision": 17,
+  "revision": 18,
   "packages": [
     {
       "id": "WP-00",
@@ -169,7 +169,8 @@
         "WP-09",
         "WP-10"
       ],
-      "start_record": "docs/project/QUALIFICATION-EXECUTION.md"
+      "start_record": "docs/project/QUALIFICATION-EXECUTION.md",
+      "execution_plan": "docs/project/remaining-work-plan.json"
     },
     {
       "id": "WP-12",
@@ -178,7 +179,8 @@
       "status": "pending",
       "depends_on": [
         "WP-11"
-      ]
+      ],
+      "execution_plan": "docs/project/remaining-work-plan.json"
     }
   ]
 }
