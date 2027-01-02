@@ -102,6 +102,61 @@ internal class ConditionalIntentSlots<P : Enum<P>>(
         const val MAX_ENTRIES = 768
         data class Slot<P>(val commitment: String,val phase: P)
 
+        /** Bounded historical observations, not effect authority or current provider status. */
+        data class ReviewRow<P>(val id: UUID,val phase: P?)
+        data class Review<P>(val rows: List<ReviewRow<P>>,val complete: Boolean)
+
+        fun <P : Enum<P>> inspect(directory: Path,suffix: String,phases: List<P>,
+                                  initial: P,pendingPhase: P,terminal: Set<P>,
+                                  cancelled: () -> Boolean = { false }): Review<P> {
+            require(suffix == "move" || suffix == "publish")
+            fun check() {
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            }
+            check()
+            // Never create a workspace during inspection.
+            if (Files.notExists(directory,NOFOLLOW_LINKS)) return Review(emptyList(),true)
+            if (!Files.isDirectory(directory,NOFOLLOW_LINKS)) return Review(emptyList(),false)
+            val ids = HashSet<UUID>()
+            var complete = true
+            var count = 0
+            Files.newDirectoryStream(directory).use { entries ->
+                for (entry in entries) {
+                    check()
+                    if (++count > MAX_ENTRIES) { complete = false; break }
+                    val name = entry.fileName.toString()
+                    val id = try { UUID.fromString(name.substringBefore(".$suffix.")) }
+                        catch (_: IllegalArgumentException) { null }
+                    if (id == null || (0..2).none { name == "$id.$suffix.$it" }) {
+                        complete = false
+                        continue
+                    }
+                    ids.add(id)
+                    if (ids.size > MAX_ENTRIES/3) { complete = false; break }
+                }
+            }
+            val rows = ids.sortedBy { it.toString() }.take(MAX_ENTRIES/3).map { id ->
+                check()
+                val phase = try {
+                    val slots = (0..2).map { slot ->
+                        val path = directory.resolve("$id.$suffix.$slot")
+                        if (Files.notExists(path,NOFOLLOW_LINKS)) null else decodeSlot(path,id,phases)
+                    }
+                    val first = slots[0]
+                    val pending = slots[1]
+                    val final = slots[2]
+                    if (first == null || first.phase != initial ||
+                        (pending != null && pending.phase != pendingPhase) ||
+                        (final != null && (pending == null || final.phase !in terminal)) ||
+                        slots.filterNotNull().map { it.commitment }.toSet().size != 1) null
+                    else final?.phase ?: pending?.phase ?: first.phase
+                } catch (_: IOException) { null }
+                ReviewRow(id,phase)
+            }
+            check()
+            return Review(java.util.Collections.unmodifiableList(rows),complete)
+        }
+
         private fun <P : Enum<P>> encode(id: UUID,commitment: String,phase: P): ByteArray {
             val body = "1|$id|$commitment|${phase.name}"
             return (body+"|"+MergeSourceExclusion.fingerprint(body)).toByteArray(Charsets.UTF_8)

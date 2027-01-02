@@ -138,6 +138,12 @@
     <string name="recovery_payload_absent">Özel hazırlama dosyası yok</string>
     <string name="recovery_payload_unverified">Özel dosya mevcut; içerik denetlenmedi</string>
     <string name="recovery_payload_unknown">Özel dosya belirsiz veya tutarsız</string>
+    <string name="mutation_recovery_review">Dosya işlem kayıtları</string>
+    <string name="publication_recovery_review">Yeniden adlandırma ve değiştirme kayıtları</string>
+    <string name="publication_recovery_intent">Niyet kaydedildi; yayımlama bekleme kaydı yok</string>
+    <string name="mutation_recovery_notice">Yalnızca geçmiş kayıtlar; güncel dosya durumu veya değiştirme yetkisi değildir.</string>
+    <string name="mutation_recovery_empty">Tanınan kayıt gözlemlenmedi.</string>
+    <string name="mutation_recovery_unavailable">Kayıtlar incelenemedi. Dosya işlemi yetkilendirilmedi.</string>
     <string name="move_recovery_review">Taşıma kayıtları</string>
     <string name="move_recovery_notice">Yalnızca geçmiş kayıtlar; güncel dosya durumu veya silme yetkisi değildir.</string>
     <string name="move_recovery_partial">Kayıt taraması eksik. Belirsiz kayıtlar korundu. Dosya işlemi yetkilendirilmedi.</string>

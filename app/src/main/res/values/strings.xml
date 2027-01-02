@@ -138,6 +138,12 @@
     <string name="recovery_payload_absent">Private stage absent</string>
     <string name="recovery_payload_unverified">Private stage present; bytes not checked</string>
     <string name="recovery_payload_unknown">Private stage unknown or inconsistent</string>
+    <string name="mutation_recovery_review">Mutation records</string>
+    <string name="publication_recovery_review">Rename and replacement records</string>
+    <string name="publication_recovery_intent">Intent recorded; no publication pending recorded</string>
+    <string name="mutation_recovery_notice">Historical records only; no current file status or mutation authority.</string>
+    <string name="mutation_recovery_empty">No recognized records observed.</string>
+    <string name="mutation_recovery_unavailable">Records cannot be inspected. No file operation authorized.</string>
     <string name="move_recovery_review">Move records</string>
     <string name="move_recovery_notice">Historical records only; no current file status or removal authority.</string>
     <string name="move_recovery_partial">Incomplete record inventory. Unknown entries retained. No file operation authorized.</string>

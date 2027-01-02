@@ -128,7 +128,7 @@ import com.decopa.filerion.core.RecoveryCandidate
 import com.decopa.filerion.core.RecoveryInventory
 import com.decopa.filerion.core.CopyPhase
 import com.decopa.filerion.core.ConditionalMove
-import com.decopa.filerion.core.ConditionalMoveJournal
+import com.decopa.filerion.core.ConditionalPublication
 import com.decopa.filerion.storage.AppCopyWorkspace
 import com.decopa.filerion.storage.SafCopyImporter
 import com.decopa.filerion.storage.SafNewDocumentExporter
@@ -1459,7 +1459,7 @@ class MainActivity : Activity() {
             .setPositiveButton(android.R.string.ok, null)
         val candidates = inventory.candidates + inventory.externalReviews
         lateinit var listDialog: AlertDialog
-        builder.setNegativeButton(R.string.move_recovery_review,null)
+        builder.setNegativeButton(R.string.mutation_recovery_review,null)
         if (inventory.protectedJournalCount > 0) {
             builder.setNeutralButton(getString(R.string.recovery_protected_journals,inventory.protectedJournalCount)) { _,_ ->
                 // A dialog action may be delivered after replacement; use the
@@ -1495,11 +1495,28 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
-            consumePrivateDialog(dialog) { inspectMoveRecovery() }
+            consumePrivateDialog(dialog) { chooseMutationRecovery() }
         }
     }
 
-    private fun inspectMoveRecovery() {
+    private fun chooseMutationRecovery() {
+        if (!active || loading || pickerOpen || exportSession.busy) return
+        lateinit var dialog: AlertDialog
+        dialog = AlertDialog.Builder(this).setTitle(R.string.mutation_recovery_review)
+            .setItems(arrayOf(getString(R.string.move_recovery_review),
+                getString(R.string.publication_recovery_review))) { _,index ->
+                if (index in 0..1) consumePrivateDialog(dialog) { inspectMutationRecovery(index == 1) }
+            }.setPositiveButton(android.R.string.ok,null).create()
+        propertiesDialog = dialog
+        dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
+        dialog.show()
+    }
+
+    private data class HistoricalMutationRow(val id: UUID,val status: Int)
+    private data class HistoricalMutationReview(val rows: List<HistoricalMutationRow>,val complete: Boolean,
+                                                val publication: Boolean)
+
+    private fun inspectMutationRecovery(publication: Boolean) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val token = epoch.begin()
         val cancellation = CancellationSignal()
@@ -1511,7 +1528,33 @@ class MainActivity : Activity() {
         try {
             task = worker.submit {
                 val review = try {
-                    AppCopyWorkspace.inspectMoves(applicationContext) { cancellation.isCanceled }
+                    if (publication) {
+                        val observed = AppCopyWorkspace.inspectPublications(applicationContext) {
+                            cancellation.isCanceled
+                        }
+                        HistoricalMutationReview(observed.rows.map { row ->
+                            HistoricalMutationRow(row.id,when (row.phase) {
+                                ConditionalPublication.Phase.INTENT -> R.string.publication_recovery_intent
+                                ConditionalPublication.Phase.PUBLICATION_PENDING,ConditionalPublication.Phase.UNRESOLVED ->
+                                    R.string.recovery_review_uncertain
+                                ConditionalPublication.Phase.COMMITTED -> R.string.move_recovery_committed
+                                ConditionalPublication.Phase.NOT_APPLIED -> R.string.move_recovery_not_applied
+                                null -> R.string.recovery_phase_unknown
+                            })
+                        },observed.complete,true)
+                    } else {
+                        val observed = AppCopyWorkspace.inspectMoves(applicationContext) { cancellation.isCanceled }
+                        HistoricalMutationReview(observed.rows.map { row ->
+                            HistoricalMutationRow(row.id,when (row.phase) {
+                                ConditionalMove.Phase.INTENT -> R.string.move_recovery_intent
+                                ConditionalMove.Phase.REMOVAL_PENDING,ConditionalMove.Phase.UNRESOLVED ->
+                                    R.string.recovery_review_uncertain
+                                ConditionalMove.Phase.COMMITTED -> R.string.move_recovery_committed
+                                ConditionalMove.Phase.NOT_APPLIED -> R.string.move_recovery_not_applied
+                                null -> R.string.recovery_phase_unknown
+                            })
+                        },observed.complete,false)
+                    }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -1519,36 +1562,28 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     recoveryLoading = false
-                    exportNotice = if (review == null) R.string.move_recovery_unavailable else null
+                    exportNotice = if (review == null) R.string.mutation_recovery_unavailable else null
                     render()
-                    if (review != null) showMoveRecovery(review)
+                    if (review != null) showMutationRecovery(review)
                 }
             }
         } catch (_: RejectedExecutionException) {
             cancelQuery()
-            exportNotice = R.string.move_recovery_unavailable
+            exportNotice = R.string.mutation_recovery_unavailable
             render()
         }
     }
 
-    private fun showMoveRecovery(review: ConditionalMoveJournal.Companion.Review,offset: Int = 0) {
+    private fun showMutationRecovery(review: HistoricalMutationReview,offset: Int = 0) {
         if (!active || loading || pickerOpen || exportSession.busy) return
         val page = review.rows.drop(offset).take(64)
-        val labels = page.map { row ->
-            val state = when (row.phase) {
-                ConditionalMove.Phase.INTENT -> R.string.move_recovery_intent
-                ConditionalMove.Phase.REMOVAL_PENDING,ConditionalMove.Phase.UNRESOLVED -> R.string.recovery_review_uncertain
-                ConditionalMove.Phase.COMMITTED -> R.string.move_recovery_committed
-                ConditionalMove.Phase.NOT_APPLIED -> R.string.move_recovery_not_applied
-                null -> R.string.recovery_phase_unknown
-            }
-            row.id.toString() + "\n" + getString(state)
-        }.toTypedArray()
-        val title = getString(R.string.move_recovery_review) + "\n" +
-            getString(if (review.complete) R.string.move_recovery_notice else R.string.move_recovery_partial)
+        val labels = page.map { row -> row.id.toString() + "\n" + getString(row.status) }.toTypedArray()
+        val title = getString(if (review.publication) R.string.publication_recovery_review
+            else R.string.move_recovery_review) + "\n" +
+            getString(if (review.complete) R.string.mutation_recovery_notice else R.string.move_recovery_partial)
         val builder = AlertDialog.Builder(this).setTitle(title)
             .setPositiveButton(android.R.string.ok,null)
-        if (labels.isEmpty()) builder.setMessage(getString(R.string.move_recovery_empty))
+        if (labels.isEmpty()) builder.setMessage(getString(R.string.mutation_recovery_empty))
         else builder.setItems(labels,null)
         if (offset > 0) builder.setNegativeButton(R.string.recovery_protected_previous,null)
         if (offset+page.size < review.rows.size) builder.setNeutralButton(R.string.recovery_protected_next,null)
@@ -1557,10 +1592,10 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setOnClickListener {
-            consumePrivateDialog(dialog) { showMoveRecovery(review,offset-64) }
+            consumePrivateDialog(dialog) { showMutationRecovery(review,offset-64) }
         }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
-            consumePrivateDialog(dialog) { showMoveRecovery(review,offset+64) }
+            consumePrivateDialog(dialog) { showMutationRecovery(review,offset+64) }
         }
     }
 

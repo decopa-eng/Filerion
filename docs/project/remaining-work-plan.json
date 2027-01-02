@@ -2193,14 +2193,24 @@
         {
           "base": "21b7a43019bab169c922e0383f7ad3fbc7b75e99",
           "scope": "Promote native rename and replacement candidate after prior exact CI success; consolidate persistent publication journal in same Android verification. Extract existing bounded append-only slot storage/decoder into a shared typed primitive, retain byte-exact move phase format, intent commitment and .move slot names. Separate publication namespace with .publish slots and domain-separated commitment including operation kind, requested name, exact source, old target and recovery objects and qualification. Exclusive append, legal phases, bounded reservation, file/directory force and readback; no raw provider fields, reconstruction of approval, deletion or retry. Two new filesystem-backed tests cover committed and pending reopen for native rename/replacement, changed recovery version, corrupt and missing prior slots; existing move tests exercise unchanged behavior. No qualified production effect, production journal writer or device power-loss guarantee. Expected 888 methods; exact changed-source CI pending."
+        },
+        {
+          "base": "20312c6167574a6a3468174d2e2b0d2978544b2b",
+          "scope": "Read-only conditional publication recovery integration: shared bounded historical slot inspection for move and publication namespaces, exact canonical checksum/phase sequence/commitment agreement, 768 slots/256 operations per namespace, unknown or incomplete records preserved. No directory creation, provider IDs, names, payload reads, intent reconstruction or effect authority. Existing move inspection remains available through typed wrapper; recovery chooser and shared 64-row historical screen expose separate move and rename/replacement categories in EN/TR, with worker cancellation and stale-dialog admission. Existing two persistent publication tests expanded for committed/pending inventory, cancellation, corrupt/orphan records, namespace isolation and absent directory without creation. No new test count (888 expected), disk format change, permission, dependency or production mutation writer. Exact changed-source CI pending.",
+          "prior_foundation": {
+            "run": 53255319657,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53255319702
         }
       ],
       "residual_blockers": [
-        "Combined conditional publication and persistent journal candidate requires exact changed-source build/lint/regression (888 expected).",
-        "Qualified production provider effects, production workspace writer and read-only publication record integration remain open. Actual provider identity, atomicity, durability, aliases and device behavior unqualified; no destructive path enabled.",
+        "Preceding conditional publication/persistent journal and new historical recovery integration require exact build/lint/regression receipts (888 expected).",
+        "Qualified production provider effects and production journal workspace writer remain open. Actual provider identity, atomicity, durability, aliases and device behavior unqualified; no destructive path enabled.",
         "Dependent version-checked text/binary save and format-specific scrub remain open under RP-032/RP-033/RP-035; no silent scope exclusion."
       ],
-      "next_action": "Verify exact cumulative Foundation (888 expected) and Planning; correct actual failures only. Integrate read-only publication inventory using shared decoder; admit production mutation only with qualified provider and durable workspace contract. Reassess twelve criteria without treating host fixture as actual provider proof."
+      "next_action": "Read preceding Foundation 53255319657 result, correct concrete failures only, then promote rp007-publication-recovery-candidate on unchanged main and verify exact cumulative Foundation (888 expected). Reassess twelve criteria; explicitly distinguish verified candidate semantics from production effects. No repeated micro-revision, unqualified provider effect or full acceptance claim."
     },
     {
       "id": "RP-008",

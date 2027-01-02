@@ -203,6 +203,15 @@ class ConditionalPublicationTest {
             assertEquals(0,provider.calls)
             assertEquals(old,provider.target)
             assertEquals(recovery,provider.backup)
+            val review = ConditionalPublicationJournal.inspect(dir)
+            assertTrue(review.complete)
+            assertEquals(3,review.rows.size)
+            assertEquals(2,review.rows.count { it.phase == ConditionalPublication.Phase.COMMITTED })
+            assertEquals(ConditionalPublication.Phase.PUBLICATION_PENDING,
+                review.rows.single { it.id == plan.id }.phase)
+            assertEquals(pending,reopened.read(plan.id))
+            try { ConditionalPublicationJournal.inspect(dir) { true }; fail("Cancellation ignored") }
+            catch (_: StagedCopy.Cancelled) {}
         } finally { dir.toFile().deleteRecursively() }
     }
 
@@ -230,6 +239,8 @@ class ConditionalPublicationTest {
             assertEquals(ConditionalPublication.Result.REVIEW_REQUIRED,
                 ConditionalPublication.execute(plan,provider,journal))
             assertArrayEquals(damaged,java.nio.file.Files.readAllBytes(path))
+            assertNull(ConditionalPublicationJournal.inspect(dir).rows.single().phase)
+            assertArrayEquals(damaged,java.nio.file.Files.readAllBytes(path))
             java.nio.file.Files.write(path,original)
             assertTrue(journal.transition(first,first.copy(phase=ConditionalPublication.Phase.PUBLICATION_PENDING)))
             java.nio.file.Files.delete(path)
@@ -239,6 +250,13 @@ class ConditionalPublicationTest {
             assertEquals(old,provider.target)
             assertEquals(source,provider.original)
             assertTrue(java.nio.file.Files.exists(dir.resolve("${plan.id}.publish.1")))
+            assertNull(ConditionalPublicationJournal.inspect(dir).rows.single().phase)
+            assertFalse(ConditionalMoveJournal.inspect(dir).complete)
+            val missing = dir.resolve("missing")
+            assertTrue(ConditionalPublicationJournal.inspect(missing).complete)
+            assertFalse(java.nio.file.Files.exists(missing))
+            java.nio.file.Files.write(dir.resolve("unrecognized"),byteArrayOf(1))
+            assertFalse(ConditionalPublicationJournal.inspect(dir).complete)
         } finally { dir.toFile().deleteRecursively() }
     }
 

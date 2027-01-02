@@ -16,8 +16,7 @@ internal class ConditionalPublicationJournal(directory: Path,
     private val slots = ConditionalIntentSlots(directory,approved.id,commitment(approved),"publish",
         ConditionalPublication.Phase.entries,ConditionalPublication.Phase.INTENT,
         ConditionalPublication.Phase.PUBLICATION_PENDING,
-        setOf(ConditionalPublication.Phase.COMMITTED,ConditionalPublication.Phase.NOT_APPLIED,
-            ConditionalPublication.Phase.UNRESOLVED))
+        TERMINAL)
 
     override fun read(id: UUID): ConditionalPublication.Record? {
         if (id != approved.id) throw IOException("Conditional publication journal unavailable")
@@ -32,6 +31,14 @@ internal class ConditionalPublicationJournal(directory: Path,
             slots.transition(expected.phase,next.phase)
 
     companion object {
+        private val TERMINAL = setOf(ConditionalPublication.Phase.COMMITTED,
+            ConditionalPublication.Phase.NOT_APPLIED,ConditionalPublication.Phase.UNRESOLVED)
+
+        fun inspect(directory: Path,cancelled: () -> Boolean = { false }) =
+            ConditionalIntentSlots.inspect(directory,"publish",ConditionalPublication.Phase.entries,
+                ConditionalPublication.Phase.INTENT,ConditionalPublication.Phase.PUBLICATION_PENDING,
+                TERMINAL,cancelled)
+
         private fun commitment(intent: ConditionalPublication.Intent): String {
             val bytes = ByteArrayOutputStream()
             DataOutputStream(bytes).use { out ->

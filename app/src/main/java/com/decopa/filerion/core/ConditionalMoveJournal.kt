@@ -3,8 +3,6 @@ package com.decopa.filerion.core
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
 import java.io.IOException
-import java.nio.file.Files
-import java.nio.file.LinkOption.NOFOLLOW_LINKS
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.util.UUID
@@ -50,51 +48,11 @@ internal class ConditionalMoveJournal(private val directory: Path,
         data class Review(val rows: List<ReviewRow>,val complete: Boolean)
 
         fun inspect(directory: Path,cancelled: () -> Boolean = { false }): Review {
-            fun check() {
-                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            }
-            check()
-            // Never create a workspace during inspection.
-            if (Files.notExists(directory,NOFOLLOW_LINKS)) return Review(emptyList(),true)
-            if (!Files.isDirectory(directory,NOFOLLOW_LINKS)) return Review(emptyList(),false)
-            val ids = HashSet<UUID>()
-            var complete = true
-            var count = 0
-            Files.newDirectoryStream(directory).use { entries ->
-                for (entry in entries) {
-                    check()
-                    if (++count > MAX_ENTRIES) { complete = false; break }
-                    val name = entry.fileName.toString()
-                    val id = try { UUID.fromString(name.substringBefore(".move.")) }
-                        catch (_: IllegalArgumentException) { null }
-                    if (id == null || (0..2).none { name == "$id.move.$it" }) {
-                        complete = false
-                        continue
-                    }
-                    ids.add(id)
-                    if (ids.size > MAX_ENTRIES/3) { complete = false; break }
-                }
-            }
-            val rows = ids.sortedBy { it.toString() }.take(MAX_ENTRIES/3).map { id ->
-                check()
-                val phase = try {
-                    val slots = (0..2).map { slot ->
-                        val path = directory.resolve("$id.move.$slot")
-                        if (Files.notExists(path,NOFOLLOW_LINKS)) null else ConditionalIntentSlots.decodeSlot(path,id,ConditionalMove.Phase.entries)
-                    }
-                    val first = slots[0]
-                    val pending = slots[1]
-                    val final = slots[2]
-                    if (first?.phase != ConditionalMove.Phase.INTENT ||
-                        (pending != null && pending.phase != ConditionalMove.Phase.REMOVAL_PENDING) ||
-                        (final != null && (pending == null || final.phase !in TERMINAL)) ||
-                        slots.filterNotNull().map { it.commitment }.toSet().size != 1) null
-                    else final?.phase ?: pending?.phase ?: first.phase
-                } catch (_: IOException) { null }
-                ReviewRow(id,phase)
-            }
-            check()
-            return Review(java.util.Collections.unmodifiableList(rows),complete)
+            val observed = ConditionalIntentSlots.inspect(directory,"move",ConditionalMove.Phase.entries,
+                ConditionalMove.Phase.INTENT,ConditionalMove.Phase.REMOVAL_PENDING,TERMINAL,cancelled)
+            return Review(java.util.Collections.unmodifiableList(observed.rows.map {
+                ReviewRow(it.id,it.phase)
+            }),observed.complete)
         }
 
         private fun commitment(intent: ConditionalMove.Intent): String {
