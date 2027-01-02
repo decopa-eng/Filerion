@@ -422,6 +422,7 @@
     <string name="connect_copy">Copy to private recovery area</string>
     <string name="connect_copy_confirm">Read %1$s into the private recovery area? No external file will be created.</string>
     <string name="connect_unsupported">Only files with a known size up to 32 MiB can be copied here.</string>
+    <string name="connect_version_missing">No strong file version available. Refresh; if the server cannot provide one, copying is unavailable.</string>
     <string name="connect_cancelling">Cancellation requested; waiting for the worker to close.</string>
     <string name="peer_pairing_title">Device pairing</string>
     <string name="peer_pairing_notice">Compare the full SHA-256 fingerprint directly on the other device before trusting its public certificate. A pairing card alone is not proof of identity. This screen does not open a network connection.</string>

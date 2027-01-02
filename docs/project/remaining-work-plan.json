@@ -4320,11 +4320,16 @@
         {
           "source": "812ac6c9d674aaa06bdd1bb7448520db50581fec",
           "scope": "17/17 bounded criterion evidence and residual mapping: docs/quality/RP-016-BOUNDED-DISPOSITION-20270102.json"
+        },
+        {
+          "source": "103fa48f29ed93d40fd6ad8f5392a62837c4a6bc",
+          "run": 53294041633,
+          "job": 165044729090,
+          "scope": "Exact isolated SMB LAN APK 13430702 bytes, signed/lint passed, five pinned artifacts, eight exact notices, three candidate permissions, current strict component inventory including isolated PDF service and live callback compile; no actual LAN runtime or distribution clearance."
         }
       ],
       "residual_blockers": [
-        "Bounded common software verification only. Actual provider-specific adapters, persistent profile-scoped credentials, trust/key import, network identity and runtime remain at RP-018/019/020/021/023/027 and final RP-046/047; no production network admission or canonical product PASS.",
-        "SMB candidate packaging manifest correction and live callback integration pending exact changed-source CI; not treated as passed."
+        "Bounded common software and isolated SMB packaging verified. Actual provider-specific adapters, persistent profile-scoped credentials, trust/key import, network identity and runtime remain at RP-018/019/020/021/023/027 and final RP-046/047; no production network admission or canonical product PASS."
       ],
       "next_action": "Reuse exact 924-test Foundation and SMB compile; resolve provider-specific remaining admission at dependent tasks; verify candidate packaging correction without repeating unrelated probes."
     },
@@ -4363,12 +4368,22 @@
         {
           "base": "71ce2f4581e9606a8b2e82a91724d08ac260658d",
           "scope": "RP-017 acceptance requires rejection of partial multistatus as operation authority. Prior parser/GUI correctly exposed partial listing but navigation and direct importer allowed observed successful rows to authorize actions. Keep typed partial display and refresh; deny navigation and private copy from incomplete snapshot in both coordinator and importer before network/journal. Preserve known-size complete read and unknown HTTP Content-Length handling. Replace obsolete permissive regression assertions; one new session test with actual partial XML fixture, 925 total expected. No remote mutation or new dependency."
+        },
+        {
+          "source": "103fa48f29ed93d40fd6ad8f5392a62837c4a6bc",
+          "run": 53294041602,
+          "job": 165044729109,
+          "scope": "925/925 in 146 reports, zero failures/errors/skips; signed standard APK 6364981 bytes zero permissions, Connect candidate 6365093 bytes two permissions/lint. Partial-list display-only regression verified. Planning passed."
+        },
+        {
+          "base": "103fa48f29ed93d40fd6ad8f5392a62837c4a6bc",
+          "scope": "RP-017 exact selected version: request getetag in PROPFIND; parse bounded strong ASCII opaque tags, weak/missing display only, malformed/duplicate reject. Require strong version at UI/navigation and direct importer before transport/journal; conditional GET exact If-Match and matching strong response ETag before body; 412/missing/weak/changed rejected; one-shot selected snapshot consumed on read attempt. Server-asserted identity, not independent remote digest; no writes. Three targeted regressions; 928 expected. Historical unadopted OkHttp probe requires explicit rebaseline to new version contract if revived, no unrelated rerun."
         }
       ],
       "residual_blockers": [
-        "Exact 925-test Foundation and Planning pending. Strong remote version identity/freshness, selected read/export integration and conditional-write policy remain; actual provider/runtime final."
+        "Exact changed-source 928-test Foundation and Planning pending. Server without strong ETag deliberately display-only; server identity assertions are not independent digest. Actual provider compatibility/runtime, verified fresh external export and conditional-write admission remain."
       ],
-      "next_action": "Review changed-source 925-test CI; continue exact selected remote version/freshness verification without enabling writes."
+      "next_action": "Review exact 928-test CI; verify fresh private-stage export and conditional-write deny boundary, then record bounded RP-017 disposition. No repeat of unchanged candidate probes."
     },
     {
       "id": "RP-018",

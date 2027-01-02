@@ -16,7 +16,7 @@ class DavFileImporterTest {
     private val endpoint = requireNotNull(HttpsEndpoint.parse("https://nas.example"))
     private val parent = listOf("root")
     private val target = requireNotNull(endpoint.resource(parent+"file",false))
-    private val entry = DavEntry("file",false,3,target)
+    private val entry = DavEntry("file",false,3,target,"\"v1\"")
     private val snapshot = DavListing(listOf(entry),0)
     private val id = UUID.fromString("11111111-2222-3333-4444-555555555555")
     private fun reject(action: () -> Unit) {
@@ -28,7 +28,8 @@ class DavFileImporterTest {
                         override val contentLength: Long? = 3,
                         override val contentEncoding: String? = null,
                         override val contentRange: String? = null,
-                        private val bytes: ByteArray = "abc".toByteArray()) : DavFileResponse {
+                        private val bytes: ByteArray = "abc".toByteArray(),
+                        override val entityTag: String? = "\"v1\"") : DavFileResponse {
         var opens = 0
         var closes = 0
         var bodyClosed = false
@@ -251,4 +252,32 @@ class DavFileImporterTest {
         assertEquals(0L,receipt.evidence.bytes)
         assertEquals(CopyPhase.VERIFIED,phase(stager))
     }
+    @Test fun exactVersionRequiredBeforeTransportAndBeforeBody() {
+        var calls = 0
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val importer = DavFileImporter({ req,_ ->
+            calls++
+            assertEquals("\"v1\"",req.ifMatch)
+            Reply(target,entityTag="\"v2\"")
+        },stager)
+        for (tag in listOf(null,"W/\"v1\"","*","\"bad\r\nheader\"")) {
+            val unqualified = entry.copy(strongTag=tag)
+            reject { importer.stage(endpoint,parent,DavListing(listOf(unqualified),0),unqualified,id) }
+        }
+        assertEquals(0,calls)
+        assertNull(phase(stager))
+        for (tag in listOf(null,"W/\"v1\"","\"v2\"")) {
+            val reply = Reply(target,entityTag=tag)
+            val next = UUID.randomUUID()
+            reject { DavFileImporter({req,_ ->
+                assertEquals("\"v1\"",req.ifMatch)
+                reply
+            },stager).stage(endpoint,parent,snapshot,entry,next) }
+            assertEquals(0,reply.opens)
+            assertEquals(1,reply.closes)
+            assertEquals(CopyPhase.FAILED,stager.checkpoint(next)?.progress?.phase)
+        }
+        assertEquals(0,calls)
+    }
+
 }

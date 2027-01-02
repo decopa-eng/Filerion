@@ -71,6 +71,7 @@ class PlatformDavTransportTest {
                         check(actual.size == size && expectedBody != null && actual.contentEquals(expectedBody)) { "PROPFIND request body" }
                     } else {
                         check("depth" !in fields && "content-length" !in fields)
+                        check(fields["if-match"] == "\"v1\"") { "If-Match header" }
                     }
                     requests.incrementAndGet()
                     peer.outputStream.write(response)
@@ -141,9 +142,11 @@ class PlatformDavTransportTest {
                 SSLContext.getInstance("TLS").apply { init(null,tm.trustManagers,null) })
         }
 
-    private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/root/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/root/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
-    private fun reply(status: String = "200 OK", headers: String, body: ByteArray): ByteArray =
-        ("HTTP/1.1 $status\r\n$headers\r\n\r\n").toByteArray(StandardCharsets.US_ASCII)+body
+    private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/root/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/root/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength><d:getetag>"v1"</d:getetag></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
+    private fun reply(status: String = "200 OK", headers: String, body: ByteArray,
+                      tag: String? = "\"v1\""): ByteArray =
+        ("HTTP/1.1 $status\r\n$headers"+(if (status == "200 OK" && tag != null) "\r\nETag: $tag" else "")+"\r\n\r\n")
+            .toByteArray(StandardCharsets.US_ASCII)+body
     private fun propReply() = reply("207 Multi-Status",
         "Content-Type: application/xml\r\nContent-Length: ${xml.size}\r\nConnection: close",xml)
     private fun transport() = PlatformDavTransport(valid.client.socketFactory as SSLSocketFactory)
@@ -356,7 +359,7 @@ class PlatformDavTransportTest {
             "https://EXAMPLE.invalid/root/a", "http://127.0.0.1/root/a")
         for (url in invalidFiles) {
             try {
-                transport.open(DavFileRequest(java.net.URI(url),3,null),cancelled).close()
+                transport.open(DavFileRequest(java.net.URI(url),3,null,"\"v1\""),cancelled).close()
                 fail("Malformed file request accepted")
             } catch (_: IOException) {}
         }
@@ -376,7 +379,7 @@ class PlatformDavTransportTest {
         var checks = 0
         val cancelled = { checks++; true }
         try {
-            transport.open(DavFileRequest(requireNotNull(endpoint.resource(listOf("root","Türkçe dosya"),false)),3,null),cancelled)
+            transport.open(DavFileRequest(requireNotNull(endpoint.resource(listOf("root","Türkçe dosya"),false)),3,null,"\"v1\""),cancelled)
             fail("Cancelled")
         } catch (_: IOException) {}
         try {
@@ -394,7 +397,7 @@ class PlatformDavTransportTest {
             Server(valid.server,reply(headers=headers,body=body.toByteArray()),"GET").use { server ->
                 val ep = server.endpoint()
                 val uri = requireNotNull(ep.resource(listOf("root","a"),false))
-                transport().open(DavFileRequest(uri,3,null)) { false }.use { response ->
+                transport().open(DavFileRequest(uri,3,null,"\"v1\"")) { false }.use { response ->
                     response.openBody().use { stream ->
                         assertArrayEquals("abc".toByteArray(),stream.readNBytes(3))
                         assertEquals(-1,stream.read())
@@ -435,7 +438,7 @@ class PlatformDavTransportTest {
         Server(valid.server,reply(headers="Content-Length: 3",body="abc".toByteArray()),"GET").use { server ->
             val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
             val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
-            transport().open(DavFileRequest(uri,3,null),cancelled::get).use { response ->
+            transport().open(DavFileRequest(uri,3,null,"\"v1\""),cancelled::get).use { response ->
                 cancelled.set(true)
                 try {
                     response.openBody().close()
@@ -451,7 +454,7 @@ class PlatformDavTransportTest {
             val time = java.util.concurrent.atomic.AtomicLong(0L)
             val transport = PlatformDavTransport(valid.client.socketFactory,time::get)
             val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
-            transport.open(DavFileRequest(uri,3,null)) { false }.use { response ->
+            transport.open(DavFileRequest(uri,3,null,"\"v1\"")) { false }.use { response ->
                 response.openBody().use { stream ->
                     time.set(15_000_000_000L)
                     val buffer = ByteArray(3) { 42 }
@@ -470,7 +473,7 @@ class PlatformDavTransportTest {
         Server(valid.server,reply(headers="Content-Length: 3",body="abc".toByteArray()),"GET").use { server ->
             val cancelled = java.util.concurrent.atomic.AtomicBoolean(false)
             val uri = requireNotNull(server.endpoint().resource(listOf("root","a"),false))
-            transport().open(DavFileRequest(uri,3,null),cancelled::get).use { response ->
+            transport().open(DavFileRequest(uri,3,null,"\"v1\""),cancelled::get).use { response ->
                 response.openBody().use { stream ->
                     assertEquals('a'.code,stream.read())
                     cancelled.set(true)
@@ -496,4 +499,18 @@ class PlatformDavTransportTest {
             assertEquals(0,server.requests.get())
         }
     }
+    @Test fun conditionalGetRejectsChangedMissingWeakAndPreconditionFailedVersion() {
+        val body = "abc".toByteArray()
+        for (response in listOf(
+            reply(headers="Content-Length: 3",body=body,tag="\"v2\""),
+            reply(headers="Content-Length: 3",body=body,tag=null),
+            reply(headers="Content-Length: 3",body=body,tag="W/\"v1\""),
+            reply("412 Precondition Failed","Content-Length: 0",ByteArray(0)))) {
+            Server(valid.server,response,"GET").use { server ->
+                val (ep,row) = entry(server)
+                failStage(server,ep,row)
+            }
+        }
+    }
+
 }

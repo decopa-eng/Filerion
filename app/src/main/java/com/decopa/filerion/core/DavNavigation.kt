@@ -80,7 +80,8 @@ internal class DavNavigation private constructor(
             val expected = endpoint.resource(ticket.path+row.name,row.collection) ?: return null
             if (expected != row.resource || !names.add(DestinationNamePolicy.key(row.name)) ||
                 !resources.add(row.resource) ||
-                (row.collection && row.bytes != null) ||
+                (row.collection && (row.bytes != null || row.strongTag != null)) ||
+                (row.strongTag != null && !DavEntityTag.strong(row.strongTag)) ||
                 (row.bytes?.let { it < 0 } == true)) return null
         }
         return DavListing(rows,listing.failed)
@@ -108,8 +109,15 @@ internal class DavNavigation private constructor(
     /** UI preflight only. Worker must still use the importer and cancellation checks. */
     fun canRead(view: View, entry: DavEntry): Boolean =
         !closed && pending == null && visible === view && view.listing.complete && !entry.collection &&
-            view.listing.entries.any { it === entry } &&
+            view.listing.entries.any { it === entry } && DavEntityTag.strong(entry.strongTag) &&
             entry.bytes?.let { it in 0..DavFileImporter.MAX_BYTES } == true
+
+    /** Each read attempt consumes the observed selection, including failures. */
+    fun consumeRead(view: View, entry: DavEntry): Boolean {
+        if (!canRead(view,entry)) return false
+        visible = null
+        return true
+    }
 
     fun close() {
         closed = true

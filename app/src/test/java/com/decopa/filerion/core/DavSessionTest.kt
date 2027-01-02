@@ -13,13 +13,14 @@ import org.junit.rules.TemporaryFolder
 class DavSessionTest {
     @get:Rule val temp = TemporaryFolder()
     private val ep = requireNotNull(HttpsEndpoint.parse("https://nas.example"))
-    private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/share/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/share/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
+    private val xml = """<d:multistatus xmlns:d="DAV:"><d:response><d:href>/share/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response><d:response><d:href>/share/a</d:href><d:propstat><d:prop><d:resourcetype/><d:getcontentlength>3</d:getcontentlength><d:getetag>"v1"</d:getetag></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>""".toByteArray()
     private fun response(req: DavFileRequest): DavFileResponse = object : DavFileResponse {
         override val uri = req.uri
         override val status = 200
         override val contentLength = 3L
         override val contentEncoding: String? = null
         override val contentRange: String? = null
+        override val entityTag: String? = "\"v1\""
         override fun openBody() = ByteArrayInputStream("abc".toByteArray())
         override fun close() = Unit
     }

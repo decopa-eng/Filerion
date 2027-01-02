@@ -22,7 +22,7 @@ internal class DavPropfindRequest internal constructor(val uri: URI,
     fun body(): ByteArray = (
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
         "<d:propfind xmlns:d=\"DAV:\"><d:prop><d:resourcetype/>" +
-        "<d:getcontentlength/></d:prop></d:propfind>"
+        "<d:getcontentlength/><d:getetag/></d:prop></d:propfind>"
     ).toByteArray(Charsets.UTF_8)
 }
 

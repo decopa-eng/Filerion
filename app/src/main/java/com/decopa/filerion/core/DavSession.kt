@@ -183,7 +183,7 @@ internal class DavSession private constructor(
         admitted && !busy && navigation.canRead(view,entry)
 
     fun stage(view: DavNavigation.View, entry: DavEntry): Work? {
-        if (!canStage(view,entry)) return null
+        if (!canStage(view,entry) || !navigation.consumeRead(view,entry)) return null
         val id = UUID.randomUUID()
         return Work(null,id,entry.resource,authMode,access,{ user,pass ->
             DavBasicCredential.createForFile(endpoint,view.path+entry.name,user,pass)

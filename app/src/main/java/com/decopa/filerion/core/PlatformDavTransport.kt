@@ -194,8 +194,10 @@ internal class PlatformDavTransport(
     }
 
     private fun exchange(uri: URI, method: String, body: ByteArray,
-                         authorization: () -> String?, cancelled: () -> Boolean): Wire {
+                         authorization: () -> String?, cancelled: () -> Boolean,
+                         ifMatch: String? = null): Wire {
         checkUri(uri,method)
+        if (method == "GET" && !DavEntityTag.strong(ifMatch) || method != "GET" && ifMatch != null) reject()
         val started = nanoTime()
         fun check() {
             if (cancelled() || Thread.currentThread().isInterrupted)
@@ -245,6 +247,7 @@ internal class PlatformDavTransport(
                 .append("Connection: close\r\n")
                 .append("Accept-Encoding: identity\r\n")
                 .append("Cache-Control: no-store\r\n")
+            if (ifMatch != null) headers.append("If-Match: ").append(ifMatch).append("\r\n")
             if (method == "PROPFIND") {
                 headers.append("Depth: 1\r\n")
                     .append("Accept: application/xml, text/xml\r\n")
@@ -381,9 +384,9 @@ internal class PlatformDavTransport(
     override fun open(request: DavFileRequest, cancelled: () -> Boolean): DavFileResponse {
         if (request.expectedBytes !in 0..DavFileImporter.MAX_BYTES) reject()
         val wire = exchange(request.uri,request.method,ByteArray(0),
-            request::takeBasicAuthorization,cancelled)
+            request::takeBasicAuthorization,cancelled,request.ifMatch)
         try {
-            if (wire.status != 200) reject()
+            if (wire.status != 200 || wire.headers["etag"] != request.ifMatch) reject()
             val length = (wire.framing as? Framing.Fixed)?.length
             if (length != null && (length > DavFileImporter.MAX_BYTES || length != request.expectedBytes))
                 reject()
@@ -396,6 +399,7 @@ internal class PlatformDavTransport(
                 override val contentLength: Long? = length
                 override val contentEncoding: String? = wire.headers["content-encoding"]
                 override val contentRange: String? = wire.headers["content-range"]
+                override val entityTag: String? = wire.headers["etag"]
 
                 override fun openBody(): InputStream {
                     if (closed || consumed) reject()

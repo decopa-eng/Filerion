@@ -118,4 +118,15 @@ class WebDavListingTest {
         val p = parse(row("/root/a&amp;b"),row("/root/%23x"))
         assertEquals(listOf("a&b","#x"),p.entries.map { it.name })
     }
+    @Test fun onlyStrongVersionEvidenceIsRetainedAndAmbiguityRejects() {
+        fun tagged(value: String) = row("/root/a").replace("</d:prop>","<d:getetag>$value</d:getetag></d:prop>")
+        assertEquals("\"v1\"",parse(tagged("&quot;v1&quot;")).entries.single().strongTag)
+        assertNull(parse(tagged("W/&quot;v1&quot;")).entries.single().strongTag)
+        assertNull(parse(row("/root/a")).entries.single().strongTag)
+        for (value in listOf("*","v1","&quot;a&quot;, &quot;b&quot;","&quot;a&#10;b&quot;","&quot;"+"x".repeat(257)+"&quot;")) {
+            reject { parse(tagged(value)) }
+        }
+        reject { parse(tagged("&quot;v1&quot;").replace("</d:prop>","<d:getetag>&quot;v2&quot;</d:getetag></d:prop>")) }
+    }
+
 }

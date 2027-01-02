@@ -26,6 +26,7 @@ class DavFolderClientTest {
             val body = req.body().toString(Charsets.UTF_8)
             assertTrue(body.contains("<d:resourcetype/>"))
             assertTrue(body.contains("<d:getcontentlength/>"))
+            assertTrue(body.contains("<d:getetag/>"))
             assertFalse(body.contains("allprop"))
             req.body().fill(0)
             assertEquals(body,req.body().toString(Charsets.UTF_8))

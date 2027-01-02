@@ -8,7 +8,7 @@ class DavNavigationTest {
     private val ep = requireNotNull(HttpsEndpoint.parse("https://nas.example:8443"))
     private fun nav(root: List<String> = listOf("share")) = requireNotNull(DavNavigation.start(ep,root))
     private fun row(path: List<String>, name: String, folder: Boolean = true, bytes: Long? = if (folder) null else 3L) =
-        DavEntry(name,folder,bytes,requireNotNull(ep.resource(path+name,folder)))
+        DavEntry(name,folder,bytes,requireNotNull(ep.resource(path+name,folder)),if (folder) null else "\"v1\"")
     private fun result(load: DavNavigation.Load, vararg rows: DavEntry, failed: Int = 0) =
         DavNavigation.Loaded(load,DavListing(rows.toList(),failed))
     private fun refresh(n: DavNavigation, vararg rows: DavEntry): DavNavigation.View {

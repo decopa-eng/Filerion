@@ -10,7 +10,7 @@ import java.util.UUID
  * request headers, range, redirects, automatic retries or mutation.
  */
 internal class DavFileRequest internal constructor(val uri: URI, val expectedBytes: Long,
-                                                    private val credential: DavBasicCredential?) {
+                                                    private val credential: DavBasicCredential?, val ifMatch: String? = null) {
     val method: String get() = "GET"
     val acceptEncoding: String get() = "identity"
     fun takeBasicAuthorization(): String? = credential?.take(uri)
@@ -28,6 +28,7 @@ internal interface DavFileResponse : AutoCloseable {
     val contentLength: Long?
     val contentEncoding: String?
     val contentRange: String?
+    val entityTag: String? get() = null
     fun openBody(): InputStream
 }
 
@@ -37,7 +38,9 @@ internal fun interface DavFileTransport {
 
 /** Read-only import into the existing private verified workspace; no publication.
  * Exact observed row identity, canonical direct-child URI and known length are
- * required. This is not remote version identity, independent digest or TLS proof.
+ * required, plus a strong opaque entity tag from the selected listing and an
+ * exact matching response to conditional GET. This is server-asserted version
+ * identity, not an independent digest or proof of server honesty.
  * No default transport or network permission.
  */
 internal class DavFileImporter(private val transport: DavFileTransport,
@@ -73,18 +76,19 @@ internal class DavFileImporter(private val transport: DavFileTransport,
             listing.entries.none { it === entry } ||
             listing.entries.count { it.resource == entry.resource } != 1 ||
             listing.entries.count { DestinationNamePolicy.key(it.name) == DestinationNamePolicy.key(entry.name) } != 1) reject()
+        val tag = entry.strongTag?.takeIf(DavEntityTag::strong) ?: reject()
         val size = entry.bytes ?: reject()
         if (size !in 0..MAX_BYTES) reject()
         val target = endpoint.resource(parent.toList()+entry.name,false) ?: reject()
         if (target != entry.resource || credential != null && !credential.permits(target)) reject()
-        val request = DavFileRequest(target,size,credential)
+        val request = DavFileRequest(target,size,credential,tag)
         return stager.stageScopedObserved(operationId,MAX_BYTES,size,cancelled,progress) { consume ->
             try {
                 check()
                 transport.open(request,cancelled).use { response ->
                     check()
                     if (credential != null && !credential.wasConsumed() ||
-                        response.uri != target || response.status != 200 ||
+                        response.uri != target || response.status != 200 || response.entityTag != tag ||
                         response.contentRange != null ||
                         response.contentEncoding?.equals("identity",true) == false ||
                         response.contentLength?.let { it != size } == true) reject()

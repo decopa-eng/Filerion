@@ -422,6 +422,7 @@
     <string name="connect_copy">Özel kurtarma alanına kopyala</string>
     <string name="connect_copy_confirm">%1$s özel kurtarma alanına okunsun mu? Harici dosya oluşturulmayacak.</string>
     <string name="connect_unsupported">Burada yalnızca boyutu bilinen, en fazla 32 MiB dosyalar kopyalanabilir.</string>
+    <string name="connect_version_missing">Güçlü dosya sürümü bilgisi yok. Listeyi yenileyin; sunucu bu bilgiyi sağlamıyorsa kopyalama kullanılamaz.</string>
     <string name="connect_cancelling">İptal istendi; işlemin kapanması bekleniyor.</string>
     <string name="peer_pairing_title">Cihaz eşleştirme</string>
     <string name="peer_pairing_notice">Açık sertifikaya güvenmeden önce SHA-256 parmak izinin tamamını doğrudan diğer cihazdan karşılaştırın. Eşleştirme kartı tek başına kimlik kanıtı değildir. Bu ekran ağ bağlantısı açmaz.</string>

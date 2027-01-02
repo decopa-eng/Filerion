@@ -12,8 +12,20 @@ import org.xml.sax.InputSource
 import org.xml.sax.SAXException
 import org.xml.sax.helpers.DefaultHandler
 
+/** Conservative ASCII opaque-tag subset, no header injection, lists, weak
+ * validators or wildcard accepted as strong version evidence. */
+internal object DavEntityTag {
+    fun strong(value: String?): Boolean = value != null && value.length in 2..258 &&
+        value.first() == '"' && value.last() == '"' &&
+        value.substring(1,value.lastIndex).all { it.code in 33..126 && it != '"' && it.code != 92 }
+    fun valid(value: String): Boolean = strong(value) ||
+        (value.startsWith("W/") && strong(value.substring(2)))
+}
+
 internal data class DavEntry(val name: String, val collection: Boolean,
-                             val bytes: Long?, val resource: URI)
+                             val bytes: Long?, val resource: URI, val strongTag: String? = null) {
+    override fun toString(): String = "DavEntry(redacted)"
+}
 internal data class DavListing(val entries: List<DavEntry>, val failed: Int) {
     val complete: Boolean get() = failed == 0
 }
@@ -179,8 +191,10 @@ internal object WebDavListing {
                 var unavailable = false
                 var resourceType: Node? = null
                 var length: Node? = null
+                var tag: Node? = null
                 var typeSeen = false
                 var lengthSeen = false
+                var tagSeen = false
                 for (propstat in props) {
                     propstat.container()
                     propstat.only("status", "prop")
@@ -188,7 +202,7 @@ internal object WebDavListing {
                     val prop = propstat.required("prop")
                     prop.container()
                     if (code != 200 && code !in 400..599) reject()
-                    prop.only("resourcetype", "getcontentlength")
+                    prop.only("resourcetype", "getcontentlength", "getetag")
                     if (prop.children.isEmpty()) reject()
                     prop.one("resourcetype")?.let {
                         if (typeSeen) reject()
@@ -199,6 +213,12 @@ internal object WebDavListing {
                         if (lengthSeen) reject()
                         lengthSeen = true
                         if (code == 200) length = it
+                        else if (code != 404) unavailable = true
+                    }
+                    prop.one("getetag")?.let {
+                        if (tagSeen) reject()
+                        tagSeen = true
+                        if (code == 200) tag = it
                         else if (code != 404) unavailable = true
                     }
                 }
@@ -222,7 +242,12 @@ internal object WebDavListing {
                     if (it.length !in 1..19 || it.any { ch -> ch !in '0'..'9' }) reject()
                     it.toLongOrNull() ?: reject()
                 }
-                if (!isSelf) entries.add(DavEntry(id.components.last(),directory,if (directory) null else bytes,id.uri))
+                val validator = tag?.scalar()?.let {
+                    if (!DavEntityTag.valid(it)) reject()
+                    it.takeIf(DavEntityTag::strong)
+                }
+                if (!isSelf) entries.add(DavEntry(id.components.last(),directory,if (directory) null else bytes,id.uri,
+                    if (directory) null else validator))
             }
             if (!self || entries.size+failed > 512) reject()
             check()

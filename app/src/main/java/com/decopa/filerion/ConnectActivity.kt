@@ -503,7 +503,8 @@ internal class ConnectActivity : Activity() {
                                     if (session === owner) owner.stage(view,row)?.let { request(it) }
                                 })
                         } else {
-                            notice = R.string.connect_unsupported
+                            notice = if (!DavEntityTag.strong(row.strongTag)) R.string.connect_version_missing
+                                else R.string.connect_unsupported
                             renderSession()
                         }
                     }
