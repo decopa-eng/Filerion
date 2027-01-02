@@ -3738,13 +3738,19 @@
           "run": 53282566747,
           "job": 165008415264,
           "scope": "Exact certificate recovery verified Tink and Error Prone binary/source pairs, SHA-512. Gson non-UTF8 GPG diagnostic decoding defect corrected; JSR305 coordinate candidate failed NO_PUBKEY, two separately group-scoped full candidates now targeted. Reuse successful pairs. No admission."
+        },
+        {
+          "source": "4592e1c4ff283bee3f0892488c705ea488e9e23a",
+          "run": 53282886900,
+          "job": 165009419093,
+          "scope": "Four strict verified binary/source pairs; final AndroidX new complete-certificate transport configured, no result. Exact candidate notice inventory and header text assembled; no distribution clearance."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Review residual Gson/JSR305 strict verification using exact first receipt; resolve AndroidX expired key and distribution/license closure without repeating successful pairs."
+      "next_action": "Review only new AndroidX complete-certificate receipt; close actual candidate distribution notice/source obligations and production qualification. Do not repeat the four successful pairs."
     },
     {
       "id": "RP-012",
@@ -3939,6 +3945,12 @@
             }
           ],
           "qualification": "Independent candidate key provisioning/use, exact record publication and synthetic recovery evidence verified. Hard RP-011/DEP-012 cipher/format admission remains blocked, actual Keystore and profile-bound key lifecycle/lock remain unqualified; no full acceptance or owner exclusion."
+        },
+        {
+          "source": "5135ce95a6cb12ec0237339aac0fe9157afa9507",
+          "run": 53282687326,
+          "job": 165008806016,
+          "scope": "Foundation 912/912 in 144 reports, 0 failures/errors/skips, APK 6322673 bytes, zero permissions, debug signature verified; candidate Keystore security observation/policy test passed. No actual hardware, production key ownership or lock acceptance."
         }
       ],
       "residual_blockers": [
