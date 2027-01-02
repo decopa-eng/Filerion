@@ -13,11 +13,17 @@ import java.util.UUID
  * Retained partial or verified bytes stay in their original private partition.
  */
 internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
-                                        private val clock: () -> Long) {
-    private data class Binding(val snapshot: ProfileCatalog.Snapshot,val broker: WorkspaceAccessBroker)
+                                        private val clock: () -> Long,
+                                        private val epoch: SensitiveSessionEpoch = SensitiveSessionEpoch(),
+                                        private val vaultKeys: VaultDeviceKeys? = null) {
+    private data class Binding(val snapshot: ProfileCatalog.Snapshot,val broker: WorkspaceAccessBroker,
+                               val epoch: SensitiveSessionEpoch.Token)
     @Volatile private var binding: Binding? = null
     private data class Owned(val path: Path,val stager: PrivateCopyStager)
     private val stores = HashMap<UUID,Owned>()
+    private data class OwnedVault(val path: Path,val records: VaultDeviceRecordStore)
+    private val vaults = HashMap<UUID,OwnedVault>()
+    private fun current(owner: Binding) = binding === owner && epoch.current(owner.epoch)
 
     private fun reject(): Nothing = throw IOException("Profile recovery scope unavailable")
     fun readCatalog(): ProfileCatalog.Snapshot? = catalog.read()
@@ -34,11 +40,12 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
 
     @Synchronized fun activate(expected: ProfileCatalog.Snapshot,id: UUID): Boolean {
         lock()
+        val token = epoch.capture()
         if (catalog.read() != expected || expected.profiles.none { it.id == id }) return false
-        val next = Binding(expected,WorkspaceAccessBroker(expected.profiles.map { it.id }.toSet(),clock))
-        if (!next.broker.activate(id)) return false
+        val next = Binding(expected,WorkspaceAccessBroker(expected.profiles.map { it.id }.toSet(),clock),token)
+        if (!next.broker.activate(id) || !epoch.current(token)) return false
         binding = next
-        return true
+        return current(next)
     }
 
     @Synchronized fun lock() {
@@ -49,18 +56,20 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
 
     fun beginAuthentication(): WorkspaceAccessBroker.Challenge? {
         val owner = binding ?: return null
-        return owner.broker.beginAuthentication()?.takeIf { binding === owner }
+        if (!current(owner)) return null
+        return owner.broker.beginAuthentication()?.takeIf { current(owner) }
     }
 
     fun completeAuthentication(expected: WorkspaceAccessBroker.Challenge,authenticated: Boolean):
         WorkspaceAccessBroker.Session? {
         val owner = binding ?: return null
-        return owner.broker.completeAuthentication(expected,authenticated)?.takeIf { binding === owner }
+        if (!current(owner)) return null
+        return owner.broker.completeAuthentication(expected,authenticated)?.takeIf { current(owner) }
     }
 
     private fun check(owner: Binding,session: WorkspaceAccessBroker.Session) {
-        if (binding !== owner || owner.broker.checkSession(session) != WorkspaceAccessBroker.Decision.ALLOWED ||
-            binding !== owner) reject()
+        if (!current(owner) || owner.broker.checkSession(session) != WorkspaceAccessBroker.Decision.ALLOWED ||
+            !current(owner)) reject()
     }
 
     private fun owner(session: WorkspaceAccessBroker.Session): Binding =
@@ -77,7 +86,7 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
         // No broker calls under the owner monitor: provider observations can
         // reenter lock/switch without waiting on an inverse monitor order.
         val stored = synchronized(this) {
-            if (binding !== owner) reject()
+            if (!current(owner)) reject()
             val existing = stores[session.profile]
             if (existing != null) {
                 if (existing.path != path) reject()
@@ -98,7 +107,7 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
         val owner = owner(session)
         location(owner,session)
         return owner.broker.admit(session,scope,checkLive)
-            ?.takeIf { binding === owner }
+            ?.takeIf { current(owner) }
     }
 
     /** A late cleanup must not revoke a different profile or new grant. */
@@ -123,7 +132,7 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
         }
         access()
         val owned = store(owner,session)
-        val stopped = { cancelled() || binding !== owner }
+        val stopped = { cancelled() || !current(owner) }
         val receipt = owned.stager.stageScoped(id,expectedBytes,expectedBytes,stopped) { consume ->
             ScopedInputObservation.consume(::access,open) { scoped ->
                 consume(scoped,cancelled)
@@ -145,11 +154,65 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
         val owner = owner(session)
         val owned = store(owner,session)
         val result = owned.stager.recoveryInventory {
-            cancelled() || binding !== owner ||
+            cancelled() || !current(owner) ||
                 owner.broker.checkSession(session) != WorkspaceAccessBroker.Decision.ALLOWED
         }
         if (location(owner,session) != owned.path || cancelled()) reject()
         return result
+    }
+
+    private fun vaultLocation(owner: Binding,session: WorkspaceAccessBroker.Session): Path {
+        check(owner,session)
+        return catalog.partition(owner.snapshot,session.profile,ProfileCatalog.Partition.VAULT)
+            .resolve("device-records-v2").also { check(owner,session) }
+    }
+
+    private fun vaultStore(owner: Binding,session: WorkspaceAccessBroker.Session): OwnedVault {
+        val path = vaultLocation(owner,session)
+        val keys = vaultKeys ?: reject()
+        val stored = synchronized(this) {
+            if (!current(owner)) reject()
+            val existing = vaults[session.profile]
+            if (existing != null) {
+                if (existing.path != path) reject()
+                existing
+            } else OwnedVault(path,VaultDeviceRecordStore(path,keys,session.profile))
+                .also { vaults[session.profile] = it }
+        }
+        check(owner,session)
+        return stored
+    }
+
+    /** Candidate only; trusted caller must verify the corresponding snapshot first.
+     * A profile switch, timeout or global revoke retires the exact session. */
+    fun provisionVaultKey(session: WorkspaceAccessBroker.Session,slot: VaultDeviceSlot,
+                          dataKey: ByteArray,cancelled: () -> Boolean = { false }) {
+        if (slot.profile != session.profile) reject()
+        val owner = owner(session)
+        val owned = vaultStore(owner,session)
+        val stopped = { cancelled() || !current(owner) ||
+            owner.broker.checkSession(session) != WorkspaceAccessBroker.Decision.ALLOWED }
+        owned.records.provision(slot,dataKey,stopped)
+        if (stopped() || vaultLocation(owner,session) != owned.path) throw StagedCopy.Cancelled()
+    }
+
+    /** No raw key returned. Trusted synchronous operation must not retain or
+     * copy the key and must honor cancellation at its own I/O boundaries.
+     * Already disclosed bytes cannot be retracted. */
+    fun withVaultKey(session: WorkspaceAccessBroker.Session,slot: VaultDeviceSlot,
+                     cancelled: () -> Boolean = { false },
+                     use: (ByteArray, () -> Boolean) -> Unit) {
+        if (slot.profile != session.profile) reject()
+        val owner = owner(session)
+        val owned = vaultStore(owner,session)
+        val stopped = { cancelled() || !current(owner) ||
+            owner.broker.checkSession(session) != WorkspaceAccessBroker.Decision.ALLOWED }
+        val key = owned.records.open(slot,stopped)
+        try {
+            if (stopped()) throw StagedCopy.Cancelled()
+            use(key,stopped)
+            if (stopped() || vaultLocation(owner,session) != owned.path) throw StagedCopy.Cancelled()
+        } finally { key.fill(0) }
     }
 
     /** Cheap current-session observation for adapter metadata/stream

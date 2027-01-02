@@ -16,8 +16,8 @@ import javax.crypto.spec.GCMParameterSpec
 internal object VaultKeyWrap {
     internal enum class Purpose(val wire: Byte) { DEVICE(1), RECOVERY(2) }
     internal data class Context(val vault: UUID, val generation: Long, val purpose: Purpose,
-                                val binding: UUID) {
-        init { require(generation > 0) }
+                                val binding: UUID, val profile: UUID? = null) {
+        init { require(generation > 0 && (profile == null || purpose == Purpose.DEVICE)) }
     }
 
     private const val VERSION: Byte = 2
@@ -30,12 +30,13 @@ internal object VaultKeyWrap {
         envelope.size == SIZE && envelope[0] == VERSION
 
     private fun aad(context: Context): ByteArray =
-        ByteBuffer.allocate(4 + 1 + 1 + 16 + 8 + 16)
+        ByteBuffer.allocate(4 + 1 + 1 + 16 + 8 + 16 + if (context.profile == null) 0 else 16)
             .putInt(0x464C5256) // FLRV, domain separation for key wrapping
-            .put(VERSION).put(context.purpose.wire)
+            .put(if (context.profile == null) VERSION else 3.toByte()).put(context.purpose.wire)
             .putLong(context.vault.mostSignificantBits).putLong(context.vault.leastSignificantBits)
             .putLong(context.generation)
-            .putLong(context.binding.mostSignificantBits).putLong(context.binding.leastSignificantBits).array()
+            .putLong(context.binding.mostSignificantBits).putLong(context.binding.leastSignificantBits)
+            .apply { context.profile?.let { putLong(it.mostSignificantBits).putLong(it.leastSignificantBits) } }.array()
 
     private fun rejected() = GeneralSecurityException("Vault key wrap rejected")
 

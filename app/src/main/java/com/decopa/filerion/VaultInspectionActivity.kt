@@ -96,11 +96,27 @@ internal class VaultInspectionActivity : Activity() {
     private var progressText: TextView? = null
     private var progressBar: ProgressBar? = null
 
+    private val globalRevoke: () -> Unit = {
+        active = false
+        returned = null
+        pickerCodes.clear()
+        picker = false
+        job?.stop()
+        job = null
+        code?.text?.clear()
+        selected = null
+        preview = null
+        clearDisclosure()
+        render()
+        finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pickerCodes = ExportRequestCodes(savedInstanceState?.getInt(
             NEXT_PICKER_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        com.decopa.filerion.storage.AppSensitiveSessions.add(globalRevoke)
         render()
     }
 
@@ -189,6 +205,7 @@ internal class VaultInspectionActivity : Activity() {
     }
 
     override fun onDestroy() {
+        com.decopa.filerion.storage.AppSensitiveSessions.remove(globalRevoke)
         clearDisclosure()
         returned = null
         pickerCodes.clear()

@@ -81,6 +81,17 @@ internal class ProfileRecoveryActivity : Activity() {
     private var displayExpiry: Runnable? = null
     private var displayStart: Long? = null
 
+    private val globalRevoke: () -> Unit = {
+        active = false
+        pending = null
+        ready = null
+        requests.clear()
+        // The global epoch is already revoked; avoid waiting for catalog I/O.
+        clearDisplay(preserveChallenge=true)
+        render()
+        finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -92,6 +103,7 @@ internal class ProfileRecoveryActivity : Activity() {
         owner = AppProfileWorkspace.get(applicationContext)
         requests = ExportRequestCodes(savedInstanceState?.getInt(NEXT,ExportRequestCodes.LAST+1)
             ?: ExportRequestCodes.FIRST)
+        com.decopa.filerion.storage.AppSensitiveSessions.add(globalRevoke)
         render()
     }
     override fun onSaveInstanceState(outState: Bundle) {
@@ -125,6 +137,7 @@ internal class ProfileRecoveryActivity : Activity() {
         super.onPause()
     }
     override fun onDestroy() {
+        com.decopa.filerion.storage.AppSensitiveSessions.remove(globalRevoke)
         val held = lease
         if (held != null && screens.owns(held)) {
             active = false

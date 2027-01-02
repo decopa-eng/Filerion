@@ -94,10 +94,10 @@ internal class VaultCreation private constructor(
     override fun toString() = "VaultCreation(redacted)"
 
     companion object {
-        fun prepare(): VaultCreation {
+        fun prepare(profile: UUID? = null): VaultCreation {
             val vault = UUID.randomUUID()
             val id = VaultManifestId(vault,1,1,UUID.randomUUID())
-            val slot = VaultDeviceSlot(vault,1,UUID.randomUUID())
+            val slot = VaultDeviceSlot(vault,1,UUID.randomUUID(),profile)
             val recovery = VaultRecoveryId(vault,1,UUID.randomUUID())
             val key = ByteArray(32)
             try {

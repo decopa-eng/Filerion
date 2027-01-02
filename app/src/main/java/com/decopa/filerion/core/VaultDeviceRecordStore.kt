@@ -18,7 +18,8 @@ import java.security.GeneralSecurityException
  * reconciliation. File force is not proof of directory/power-loss durability. */
 internal class VaultDeviceRecordStore(
     private val directory: Path,
-    private val keys: VaultDeviceKeys
+    private val keys: VaultDeviceKeys,
+    private val profile: java.util.UUID? = null
 ) {
     private fun rejected() = IOException("Vault record unavailable")
     private inline fun <T> checked(action: () -> T): T = try {
@@ -47,10 +48,11 @@ internal class VaultDeviceRecordStore(
     private fun finalPath(slot: VaultDeviceSlot) = directory.resolve(stem(slot) + ".record")
     private fun pendingPath(slot: VaultDeviceSlot) = directory.resolve(stem(slot) + ".pending")
 
-    private fun readExact(path: Path): ByteArray {
+    private fun readExact(path: Path, slot: VaultDeviceSlot): ByteArray {
+        val size = VaultDeviceRecord.encodedSize(slot)
         if (!Files.isRegularFile(path, NOFOLLOW_LINKS)) throw rejected()
         // One extra byte distinguishes exact length from a trailing payload.
-        val buffer = ByteBuffer.allocate(VaultDeviceRecord.SIZE + 1)
+        val buffer = ByteBuffer.allocate(size + 1)
         FileChannel.open(path, READ, NOFOLLOW_LINKS).use { channel ->
             while (buffer.hasRemaining()) {
                 val count = channel.read(buffer)
@@ -58,8 +60,8 @@ internal class VaultDeviceRecordStore(
                 if (count == 0) throw rejected()
             }
         }
-        if (buffer.position() != VaultDeviceRecord.SIZE) throw rejected()
-        return buffer.array().copyOf(VaultDeviceRecord.SIZE)
+        if (buffer.position() != size) throw rejected()
+        return buffer.array().copyOf(size)
     }
 
     private fun check(cancelled: () -> Boolean) {
@@ -90,7 +92,7 @@ internal class VaultDeviceRecordStore(
     fun publish(expected: VaultDeviceSlot, record: VaultDeviceRecord,
                 cancelled: () -> Boolean = { false }) = checked {
         check(cancelled)
-        if (record.slot != expected) throw rejected()
+        if (expected.profile != profile || record.slot != expected) throw rejected()
         val encoded = record.encode()
         authenticate(expected, encoded,cancelled)
         initializeForPublication()
@@ -109,13 +111,13 @@ internal class VaultDeviceRecordStore(
             }
             channel.force(true)
         }
-        if (!readExact(pending).contentEquals(encoded)) throw rejected()
+        if (!readExact(pending,expected).contentEquals(encoded)) throw rejected()
         // Same-directory hard link gives exclusive publication of complete bytes.
         // Do not use a potentially replacing ATOMIC_MOVE or copy fallback.
         check(cancelled)
         Files.createLink(target, pending)
         check(cancelled)
-        val observed = readExact(target)
+        val observed = readExact(target,expected)
         if (!observed.contentEquals(encoded) || !Files.isSameFile(pending, target))
             throw rejected()
         authenticate(expected, observed,cancelled)
@@ -133,7 +135,7 @@ internal class VaultDeviceRecordStore(
     fun provision(expected: VaultDeviceSlot, dataKey: ByteArray,
                   cancelled: () -> Boolean = { false }): Unit = checked {
         check(cancelled)
-        if (dataKey.size != 32) throw rejected()
+        if (expected.profile != profile || dataKey.size != 32) throw rejected()
         initializeForPublication()
         requireVacant(finalPath(expected))
         requireVacant(pendingPath(expected))
@@ -150,8 +152,9 @@ internal class VaultDeviceRecordStore(
     fun open(expected: VaultDeviceSlot,
              cancelled: () -> Boolean = { false }): ByteArray = checked {
         check(cancelled)
+        if (expected.profile != profile) throw rejected()
         requireDirectory()
-        val encoded = readExact(finalPath(expected))
+        val encoded = readExact(finalPath(expected),expected)
         check(cancelled)
         keys.openRecord(expected,encoded,cancelled)
     }

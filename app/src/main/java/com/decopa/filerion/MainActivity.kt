@@ -475,6 +475,7 @@ class MainActivity : Activity() {
                 // Persist before exposing a locked UI. A failed write still
                 // locks this instance but is explicitly not restart protection.
                 val saved = explorerGate.lock(::persistExplorerLock)
+                com.decopa.filerion.storage.AppSensitiveSessions.revoke()
                 protectScreen()
                 storageSession.invalidate()
                 cancelQuery()

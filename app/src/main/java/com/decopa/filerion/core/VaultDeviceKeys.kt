@@ -9,11 +9,13 @@ import javax.crypto.SecretKey
 
 /** A fresh slot permits recovery on a new device without replacing an old key.
  * Persisting/authorizing slots and ensuring freshness are separate contracts. */
-internal data class VaultDeviceSlot(val vault: UUID, val generation: Long, val id: UUID) {
+internal data class VaultDeviceSlot(val vault: UUID, val generation: Long, val id: UUID, val profile: UUID? = null) {
     init { require(generation > 0) }
-    internal val alias: String get() = "filerion.vault.v2.$vault.$generation.$id"
+    internal val alias: String get() = if (profile == null)
+        "filerion.vault.v2.$vault.$generation.$id"
+    else "filerion.vault.v3.$profile.$vault.$generation.$id"
     internal val context: VaultKeyWrap.Context get() =
-        VaultKeyWrap.Context(vault, generation, VaultKeyWrap.Purpose.DEVICE, id)
+        VaultKeyWrap.Context(vault, generation, VaultKeyWrap.Purpose.DEVICE, id, profile)
 }
 
 /** Trusted backend: createUnused must refuse existing entries of any type.
@@ -31,16 +33,21 @@ internal class VaultDeviceRecord private constructor(
 ) {
     internal fun envelope() = sealed.copyOf()
     fun encode(): ByteArray =
-        ByteBuffer.allocate(SIZE).putInt(MAGIC).put(VERSION)
+        ByteBuffer.allocate(encodedSize(slot)).putInt(MAGIC)
+            .put(if (slot.profile == null) VERSION else PROFILE_VERSION)
             .putLong(slot.vault.mostSignificantBits).putLong(slot.vault.leastSignificantBits)
             .putLong(slot.generation)
             .putLong(slot.id.mostSignificantBits).putLong(slot.id.leastSignificantBits)
+            .apply { slot.profile?.let { putLong(it.mostSignificantBits).putLong(it.leastSignificantBits) } }
             .put(sealed).array()
 
     companion object {
         private const val MAGIC = 0x464C5244 // FLRD
         private const val VERSION: Byte = 1
         internal const val SIZE = 4 + 1 + 16 + 8 + 16 + VaultKeyWrap.SIZE
+        private const val PROFILE_VERSION: Byte = 2
+        private const val PROFILE_SIZE = SIZE + 16
+        internal fun encodedSize(slot: VaultDeviceSlot) = if (slot.profile == null) SIZE else PROFILE_SIZE
 
         internal fun create(slot: VaultDeviceSlot, envelope: ByteArray): VaultDeviceRecord {
             require(envelope.size == VaultKeyWrap.SIZE)
@@ -50,17 +57,21 @@ internal class VaultDeviceRecord private constructor(
         }
 
         fun decode(bytes: ByteArray): VaultDeviceRecord? {
-            if (bytes.size != SIZE) return null
+            if (bytes.size != SIZE && bytes.size != PROFILE_SIZE) return null
             val b = ByteBuffer.wrap(bytes.copyOf())
-            if (b.int != MAGIC || b.get() != VERSION) return null
+            if (b.int != MAGIC) return null
+            val version = b.get()
+            if (!(version == VERSION && bytes.size == SIZE ||
+                    version == PROFILE_VERSION && bytes.size == PROFILE_SIZE)) return null
             val vault = UUID(b.long, b.long)
             val generation = b.long
             if (generation <= 0) return null
             val id = UUID(b.long, b.long)
+            val profile = if (version == PROFILE_VERSION) UUID(b.long,b.long) else null
             val envelope = ByteArray(VaultKeyWrap.SIZE)
             b.get(envelope)
             if (!VaultKeyWrap.hasShape(envelope)) return null
-            return VaultDeviceRecord(VaultDeviceSlot(vault, generation, id), envelope)
+            return VaultDeviceRecord(VaultDeviceSlot(vault, generation, id, profile), envelope)
         }
     }
 }

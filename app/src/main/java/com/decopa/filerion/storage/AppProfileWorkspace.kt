@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.SystemClock
 import com.decopa.filerion.core.ProfileCatalog
 import com.decopa.filerion.core.ProfileRecoveryWorkspace
+import com.decopa.filerion.core.VaultDeviceKeys
 
 /** Single process-owned entry point for NEW app-local profile workspaces.
  * No legacy AppCopyWorkspace migration or implicit initialization.
@@ -14,6 +15,6 @@ internal object AppProfileWorkspace {
     @Synchronized fun get(context: Context): ProfileRecoveryWorkspace =
         owner ?: ProfileRecoveryWorkspace(
             ProfileCatalog(context.applicationContext.noBackupFilesDir.toPath().resolve("profiles-v1")),
-            SystemClock::elapsedRealtime
+            SystemClock::elapsedRealtime, AppSensitiveSessions.epoch, VaultDeviceKeys(AndroidVaultDeviceKeyStore)
         ).also { owner = it }
 }
