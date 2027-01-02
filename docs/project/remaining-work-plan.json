@@ -2165,14 +2165,24 @@
         {
           "base": "f0298a7ebf3642e4e063a0457360010671d3cad8",
           "scope": "Read-only historical move recovery candidate promoted after exact preceding Foundation passed and unchanged main; changed-source CI pending."
+        },
+        {
+          "base": "b375e3fbb184e34db4660e20f465c609017503d7",
+          "scope": "Candidate conditional native rename and verified replacement core: exact immutable intent, operation-specific qualified contract, source version and name, authoritative absence for exclusive rename; replacement requires exact old target plus separate verified retained recovery object and unchanged source. Durable intent/pending journal contract before sole atomic adapter effect; no delete/create, truncation, copy/delete, retry or blind fallback. Recheck exact record before effect, require exact acknowledgement and fresh durable result observation, stable canonical identity for rename, changed version if replacement reuses target ID, and preserved source and recovery. Four new synthetic host tests for native rename, replacement, effect-boundary target/source/grant/protection changes, missing pending record, cancellation and uncertain postcondition. No production adapter or persistent publication journal implementation; synthetic results cannot qualify provider or physical durability. Expected 886 tests; exact changed-source CI pending.",
+          "prior_foundation": {
+            "run": 53254284973,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53254285024
         }
       ],
       "residual_blockers": [
-        "Read-only historical move inventory requires exact changed-source build/lint/regression (882 expected).",
-        "Production workspace writer and qualified conditional provider effects remain open; native rename/replace and transactional edit publication not admitted. Physical directory force, power loss, alias qualification and actual UI remain unverified.",
-        "Dependent format-specific save/scrub acceptance remains open under RP-032/RP-033/RP-035; no silent scope exclusion."
+        "Exact preceding historical move inspection and new conditional publication build/lint/regression require CI receipts.",
+        "Native rename/replace candidate has no qualified production provider or persistent publication journal implementation; production move writer also remains unintegrated. Actual provider identity, atomicity, durability and alias evidence remain open. No destructive path enabled.",
+        "Dependent version-checked text/binary save and format-specific scrub remain open under RP-032/RP-033/RP-035; no silent scope exclusion."
       ],
-      "next_action": "Verify exact cumulative Foundation (882 expected) and Planning; inspect actual failures only. Define candidate conditional rename and verified replacement semantics preserving original and old target until commit, using existing qualification and protected journal boundaries. Avoid reworking verified move and journal unless a real defect arises."
+      "next_action": "Read preceding Foundation 53254284973 result, correct actual failures, then promote rp007-conditional-publication-candidate on unchanged main and verify cumulative Foundation (886 expected). Reuse protected journal primitives for persistent rename/replace intents; qualify actual adapter and recovery behavior before effects. Do not repeat already verified move tests beyond cumulative CI."
     },
     {
       "id": "RP-008",
