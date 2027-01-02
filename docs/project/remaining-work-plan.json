@@ -492,9 +492,32 @@
         {
           "base": "0f46852f437aaaba81514bbe4da111163e72452e",
           "scope": "Observed OS storage change closes all live SAF navigation, cancels outstanding picker/worker and invalidates source publication generation; observer stays registered during picker/background while Activity exists; exact CI pending"
+        },
+        {
+          "source": "0f46852f437aaaba81514bbe4da111163e72452e",
+          "foundation_run": 53227713752,
+          "job": 164833597816,
+          "result": "failed",
+          "tests": 865,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "reports": 129,
+          "lint": "passed",
+          "scope": "Resource correction compiled, all host tests and standard lint passed. Packaged APK identity gate rejected newly introduced non-exported SelectedMediaActivity because fixed allowlist and fixture were not updated. No signed APK or Connect result from this run."
+        },
+        {
+          "source": "9e70854d5cd6da4ba2e6e6add73683c8016b0021",
+          "planning_run": 53228189925,
+          "foundation_run": 53228189835,
+          "scope": "Storage change invalidation source Planning passed; Foundation in progress at observation"
+        },
+        {
+          "base": "9e70854d5cd6da4ba2e6e6add73683c8016b0021",
+          "scope": "Exact APK component allowlist now includes only non-exported SelectedMediaActivity; synthetic negative case explicitly rejects its export. All existing security restrictions preserved. Exact cumulative CI pending."
         }
       ],
-      "next_action": "Verify exact cumulative CI. Review scoped MediaStore collection and direct local provider gaps; physical mapping/actual callback delivery, API29 or missing callback and device qualification remain open. No automatic reattachment or generic destructive authority."
+      "next_action": "Require exact cumulative Foundation pass (866 host tests, standard and Connect packaged identity, lint and signature) before further feature changes; then finish RP-003 residual provider coverage and blocked scope review."
     },
     {
       "id": "RP-004",
