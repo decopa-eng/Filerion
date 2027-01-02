@@ -191,4 +191,41 @@ class SftpReadOnlyTest {
         assertNotNull(fresh.refresh())
     }
 
+    @Test fun clientKeyChangeRetiresSelectionEvenForSameUsername() {
+        val fixture = Fixture()
+        val stager = PrivateCopyStager(temp.newFolder().toPath())
+        val binding = SftpClientKeyBinding()
+        val first = ByteArray(32) { 1 }
+        val other = ByteArray(32) { 2 }
+        val client = SftpReadOnly(spec,fixture,stager)
+        val browser = SftpBrowserSession(client,binding::current)
+        assertTrue(binding.bind(first))
+        assertTrue(binding.bind(first.copyOf()))
+        val load = requireNotNull(browser.refresh())
+        assertTrue(load.run())
+        assertEquals(SftpBrowserSession.Status.LISTED,browser.finish(load)?.status)
+        val listing = requireNotNull(browser.current)
+        val entry = listing.entries.single()
+        val work = requireNotNull(browser.stage(listing,entry))
+        assertFalse(binding.bind(other))
+        assertFalse(binding.bind(first))
+        assertTrue(work.run())
+        assertEquals(SftpBrowserSession.Status.CANCELLED,browser.finish(work)?.status)
+        assertEquals(1,fixture.opens)
+        assertEquals(0,fixture.reads)
+        assertNull(stager.checkpoint(requireNotNull(work.operationId)))
+        assertNull(browser.refresh())
+        assertNull(browser.current)
+        assertFalse(browser.canStage(listing,entry))
+        assertArrayEquals(ByteArray(32) { 1 },first)
+        assertEquals("SftpClientKeyBinding(redacted)",binding.toString())
+        val fresh = SftpClientKeyBinding()
+        assertTrue(fresh.bind(other))
+        fresh.close()
+        assertFalse(fresh.bind(other))
+        val invalid = SftpClientKeyBinding()
+        assertFalse(invalid.bind(null))
+        assertFalse(invalid.bind(first))
+    }
+
 }

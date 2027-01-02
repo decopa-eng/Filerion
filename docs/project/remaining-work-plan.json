@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-017",
-  "next_implementation": "RP-017",
+  "next_task": "RP-018",
+  "next_implementation": "RP-018",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -4343,7 +4343,7 @@
         "RP-004",
         "RP-005"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [],
       "steps": [
         "Wire foreground listing/read and verified fresh export",
@@ -4388,12 +4388,18 @@
           "run": 53296376237,
           "job": 165052046744,
           "scope": "Exact 928/928 in 146 reports, zero errors/failures/skips; signed standard 6369781-byte zero-permission APK, signed Connect 6369893-byte two-permission lint PASS. Strong ETag, conditional GET and negative version fixtures verified. Planning passed."
+        },
+        {
+          "source": "ff461914754c71ca58bd99f9c938e9d8a4c0470b",
+          "run": 53297141034,
+          "job": 165054601880,
+          "scope": "929/929 in 146 reports, zero errors/failures/skips; exact standard signed zero-permission APK 6370673 bytes, Connect signed two-permission 6370785-byte APK/lint; fresh recovery export chain verified including same-length tamper rejection, readback and replay denial. Planning passed."
         }
       ],
       "residual_blockers": [
-        "928-test Foundation and Planning passed; exact receipt retained. Final 929-test recovery-handoff Foundation 53297141034 pending. Actual Android chooser/provider/runtime and server compatibility final. Remote mutation deliberately unadmitted."
+        "Bounded read-only candidate software verified. Actual Android chooser/provider/runtime, server compatibility and provider-asserted ETag honesty remain final; remote conditional writes unadmitted and deliberately not enabled, production network admission still open. FIND-104 not closed by bounded result."
       ],
-      "next_action": "Review exact 929-test receipt, then record bounded disposition; independent RP-018 candidate work can proceed under RP-016."
+      "next_action": "Reuse exact 929-test receipt. Actual runtime and provider mutation admission at affected final gates; reopen only for concrete defect or newly admitted scope."
     },
     {
       "id": "RP-018",
@@ -4436,12 +4442,22 @@
         {
           "base": "ff461914754c71ca58bd99f9c938e9d8a4c0470b",
           "scope": "Candidate SFTP Activity now joins process-global lock and exact epoch, feeds live permission/epoch to sticky BrowserSession and foreground carrier, rejects stale key picker/passphrase/dispatch after revocation, permits expected picker pause only without worker, retires on unexpected background. Packaging reuses exact current strict Foundation manifest policy with only one nonexported SFTP Activity. No dependency/permission expansion, no runtime or production claim. Focused isolated SFTP APK build/lint and Planning required; existing common host revocation test retained."
+        },
+        {
+          "source": "c21dc2747fdca32d4b8a4d0579038945082913e1",
+          "run": 53297824632,
+          "job": 165056626462,
+          "scope": "Exact isolated SFTP APK 7051508 bytes, pinned JSch 2.28.9 SHA-256, two candidate permissions, three notices, required DEX definitions, signed/lint PASS; global epoch/permission/lifecycle code compiled. Planning passed. No Android runtime or publisher trust/adoption."
+        },
+        {
+          "base": "c21dc2747fdca32d4b8a4d0579038945082913e1",
+          "scope": "Close cross-key listing reuse: bind decrypted JSch identity public wire blob before network to ephemeral salted digest for exact session; missing/changed key permanently retires binding, BrowserSession observes same authority, no private key/passphrase/raw public key retained. Wipe binding on disconnect/retirement/failed preparation. One host regression; expected 930. Candidate package/lint and Foundation required. First attempted key binds even if authentication later fails; reconnect to change key. No network/permission/dependency expansion."
         }
       ],
       "residual_blockers": [
-        "Changed isolated SFTP candidate APK/Planning pending. Exact publisher certification/source provenance and distribution/license obligations unresolved (DEP-011); no production adoption. Actual LAN/provider/device, key-picker grant lifecycle and server identity remain final."
+        "Exact changed-source 930-test Foundation, SFTP isolated APK and Planning pending. DEP-011 publisher certification/source provenance and exact distribution/license obligations unresolved; no production adoption. Actual LAN/provider/device, route identity, key-picker grant lifecycle and server identity final. SFTP v3 size/mtime and observed realpath do not prove atomic remote identity."
       ],
-      "next_action": "Review exact candidate APK receipt; close concrete remaining adapter/trust/license evidence gaps only, do not repeat unchanged localhost qualification."
+      "next_action": "Verify changed-source 930 and candidate APK; resolve concrete DEP-011 publisher/source/license gaps with new evidence only, no repeated unchanged localhost qualification."
     },
     {
       "id": "RP-019",
@@ -14550,8 +14566,8 @@
       "RP-010"
     ],
     "foundation_rule": "Reuse accepted/bounded software evidence. Resolve applicable residuals at their dependent task or final physical gate; reopen early only for a concrete defect or newly admitted scope.",
-    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-017 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
+    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-018 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
     "current_priority": "RP-011",
-    "current_ready_implementation": "RP-017"
+    "current_ready_implementation": "RP-018"
   }
 }

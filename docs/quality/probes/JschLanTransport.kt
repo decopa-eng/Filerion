@@ -12,7 +12,10 @@ import java.util.Base64
 internal class JschLanTransport private constructor(
     val approvedSpec: SftpConnectionSpec, private val address: InetAddress,
     private val pin: ByteArray, private val permitted: () -> Boolean
-) : SftpReadTransport {
+) : SftpReadTransport, AutoCloseable {
+    private val keyBinding = SftpClientKeyBinding()
+    fun keyCurrent(): Boolean = keyBinding.current()
+    override fun close() { keyBinding.close() }
     companion object {
         const val MAX_KEY_BYTES = 65536
         fun create(origin: String, account: String, folder: String, fingerprint: String,
@@ -56,7 +59,7 @@ internal class JschLanTransport private constructor(
         if (spec !== approvedSpec) throw IOException("SFTP approval mismatch")
         val key = current.get() ?: throw IOException("Missing one-shot SSH identity")
         current.remove()
-        fun stopped() = cancelled() || Thread.currentThread().isInterrupted || !permitted()
+        fun stopped() = cancelled() || Thread.currentThread().isInterrupted || !permitted() || !keyCurrent()
         val client = JSch()
         val carrier = try {
             if (stopped()) throw StagedCopy.Cancelled()
@@ -66,6 +69,9 @@ internal class JschLanTransport private constructor(
             val identities = client.identityRepository.identities
             if (identities.size!=1 || identities[0].isEncrypted ||
                 identities[0].algName!="ecdsa-sha2-nistp256") throw IOException("Unsupported SSH identity")
+            // Public blob from the decrypted exact identity, before any socket.
+            // Bind the first attempted identity; changing it requires disconnect.
+            if (!keyBinding.bind(identities[0].publicKeyBlob)) throw StagedCopy.Cancelled()
             if (stopped()) throw StagedCopy.Cancelled()
             JschReadChannelCandidate.openLan(client,spec.username,spec.host,address,spec.port,
                 JschReadChannelCandidate.Pin(spec.host,spec.port,pin)) { stopped() }

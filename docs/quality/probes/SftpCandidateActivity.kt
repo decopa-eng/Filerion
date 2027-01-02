@@ -52,6 +52,7 @@ internal class SftpCandidateActivity : Activity() {
         screen=Any()
         stopWork()
         browser?.close()
+        transport?.close()
         browser=null; transport=null; pending=null; selectedKey=null
         running=false; pickerOpen=false; pickerReturned=false
         permissionPending=false; permissionReturned=false
@@ -331,17 +332,19 @@ internal class SftpCandidateActivity : Activity() {
                 val prepared=try {
                     SftpBrowserSession(SftpReadOnly(adapter.approvedSpec,adapter,
                         AppCopyWorkspace.get(applicationContext))) {
-                        permitted()
+                        permitted() && adapter.keyCurrent()
                     }
                 } catch (_: Exception) { null }
                 runOnUiThread {
                     if (!active || isFinishing) {
                         prepared?.close()
+                        adapter.close()
                         return@runOnUiThread
                     }
                     running=false
                     if (prepared==null || !permitted() || !prepared.admitted) {
                         prepared?.close()
+                        adapter.close()
                         notice=getString(R.string.sftp_candidate_failed)
                         render()
                     } else {
@@ -353,6 +356,7 @@ internal class SftpCandidateActivity : Activity() {
             }
         } catch (_: RejectedExecutionException) {
             running=false
+            adapter.close()
             notice=getString(R.string.connect_busy)
             render()
         }
@@ -456,7 +460,7 @@ internal class SftpCandidateActivity : Activity() {
                 }
             }
             button(R.string.sftp_candidate_disconnect) {
-                current.close(); browser=null; transport=null; notice=null; render()
+                current.close(); transport?.close(); browser=null; transport=null; notice=null; render()
             }
         }
         button(R.string.connect_close) { stopWork(); finish() }
