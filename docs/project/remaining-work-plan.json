@@ -717,9 +717,41 @@
         {
           "base": "f0a654ef8a4866d0d7049cdb3133bf17a696aa55",
           "scope": "Existing uncertain-publication recovery review now checks target access at bounded hash read boundaries; denial aborts even if grant returns at close. Existing regression expanded, protected checkpoint/stage unchanged. No new permission or mutation; exact CI pending."
+        },
+        {
+          "source": "2d9f7804649fa41d49c5cbc3735c11633c08f7da",
+          "foundation_run": 53239179873,
+          "planning_run": 53239179804,
+          "job": 164870178087,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact capability expiry build, lint, debug signatures standard/Connect passed; device not_run"
+        },
+        {
+          "source": "2222c232dba41d58661c5fa33203313153fd355a",
+          "planning_run": 53240165286,
+          "vault_run": 53240165309,
+          "foundation_run": 53240165437,
+          "scope": "Planning and Vault integration passed; Foundation 53240165437 in_progress/none"
+        },
+        {
+          "base": "2222c232dba41d58661c5fa33203313153fd355a",
+          "scope": "Bind destination listing namespace, reject duplicate document IDs for name absence, compare local nofollow file identity/metadata around stage readback and retained verification; existing regressions expanded; no extra payload pass; exact CI pending."
+        },
+        {
+          "date": "2027-01-02",
+          "scope": "RP-003 bounded storage disposition: direct app-owned local access is limited to existing dedicated private workspace; explicit SAF tree and new-document grants and OS-visible MediaStore are separate authorities. Broad direct shared-path and raw USB not admitted; standard manifest stays permissionless. No bypass of other apps' private areas or inferred grant. This is a gate, not an owner-approved exclusion of original requirements. SAF identity is authority/root/folder/opaque ID; metadata is observation, not stable content version; provider alias/atomicity unknown, generic mutation stays closed. Local fileKey if available and metadata agreement across observed read plus byte digest; no inference from paths or null fileKey. Final provider/USB/device validation RP-046, release scope/authorization unresolved as applicable."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning. Resolve actual failures; disposition remaining direct shared-storage authorization and provider conformance/version/alias/device gaps. Move admitted independent SafeCore implementation forward without claiming product PASS."
+      "next_action": "Read exact cumulative CI, correct actual failures, review 25 original criteria against scoped source and focused evidence; separate bounded software acceptance from gated full scope. Do not repeatedly extend RP-003 without material remaining defects; move independent admitted RP-004 work forward.",
+      "residual_blockers": [
+        "Exact cumulative Foundation for changed source (875 expected) and Planning required before software closure.",
+        "Broad direct shared-path access remains authorization/admission-gated; no approved original-scope exclusion. Raw USB not admitted.",
+        "Provider physical aliases, stable versions, actual detach/grant delivery and provider-specific mutation guarantees require applicable evidence; affected paths remain gated; physical qualification at RP-046."
+      ]
     },
     {
       "id": "RP-004",

@@ -229,6 +229,7 @@ class PrivateCopyStager(private val directory: Path,
                 verifyPath(stagePath(id),approved,cancelled,progress)
             } else {
                 var captured: StagedCopyEvidence? = null
+                var readbackObservation: BasicFileAttributes? = null
                 var invoked = false
                 var repeated = false
                 val owner = Thread.currentThread()
@@ -249,7 +250,7 @@ class PrivateCopyStager(private val directory: Path,
                             (observedBytes != null && observedBytes !in 0L..maxBytes))
                             throw IOException("Scoped source length outside admitted bound")
                         captured = StagedCopy.verifyObserved(openSource, { createStage(path) }, {
-                            if (!Files.isRegularFile(path, LinkOption.NOFOLLOW_LINKS)) throw IOException("Invalid stage")
+                            readbackObservation = observePrivateRegularFile(path)
                             Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
                         }, maxBytes, observedBytes, progress) { cancelled() || sourceCancelled() }
                     }
@@ -259,6 +260,9 @@ class PrivateCopyStager(private val directory: Path,
                 if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                 if (repeated) throw IOException("Source adapter repeated")
                 val verified = captured ?: throw IOException("Source adapter did not complete verification")
+                requireSamePrivateObservation(requireNotNull(readbackObservation),
+                    observePrivateRegularFile(path,verified.bytes))
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
                 if (approvedEvidence != null && approvedEvidence != verified)
                     throw IOException("Approved stage evidence mismatch")
                 verified
@@ -831,11 +835,31 @@ class PrivateCopyStager(private val directory: Path,
 
     private fun verifyPath(path: Path, evidence: StagedCopyEvidence,
                            cancelled: () -> Boolean, progress: ((TransferProgress) -> Unit)? = null): StagedCopyEvidence {
-        return StagedCopy.revalidateObserved({
-            val attrs = Files.readAttributes(path, BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
-            if (!attrs.isRegularFile || attrs.size() != evidence.bytes) throw IOException("Invalid stage")
+        var before: BasicFileAttributes? = null
+        val verified = StagedCopy.revalidateObserved({
+            before = observePrivateRegularFile(path,evidence.bytes)
             Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
         }, evidence, cancelled, progress)
+        requireSamePrivateObservation(requireNotNull(before),observePrivateRegularFile(path,evidence.bytes))
+        if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        return verified
+    }
+
+    /** Local app-owned regular files only. fileKey is optional; metadata
+     * agreement and a digest do not prove atomic identity or future retention.
+     * No inferred equivalence with SAF or MediaStore IDs. */
+    private fun observePrivateRegularFile(path: Path,expectedBytes: Long? = null): BasicFileAttributes {
+        val attrs = Files.readAttributes(path,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
+        if (!attrs.isRegularFile || (expectedBytes != null && attrs.size() != expectedBytes))
+            throw IOException("Invalid private file observation")
+        return attrs
+    }
+
+    private fun requireSamePrivateObservation(before: BasicFileAttributes,after: BasicFileAttributes) {
+        if (before.fileKey() != after.fileKey() || before.size() != after.size() ||
+            before.creationTime() != after.creationTime() ||
+            before.lastModifiedTime() != after.lastModifiedTime())
+            throw IOException("Private file changed during observation")
     }
 
     private fun createStage(path: Path): OutputStream {

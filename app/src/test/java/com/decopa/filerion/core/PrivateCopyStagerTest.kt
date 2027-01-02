@@ -104,6 +104,29 @@ class PrivateCopyStagerTest {
         expectIo { stager.stage(id, { corruptingSource }, 3) }
         assertEquals(CopyPhase.FAILED, stager.checkpoint(id)?.progress?.phase)
         assertArrayEquals("abd".toByteArray(), Files.readAllBytes(root.resolve("$id.stage")))
+
+        // A different local object with identical bytes must not replace the
+        // file being observed through the already-open descriptor.
+        val otherId = UUID.randomUUID()
+        val receipt = stager.stage(otherId,::input,3)
+        val stage = root.resolve("$otherId.stage")
+        val original = root.resolve("retained-original")
+        val replacement = Files.write(root.resolve("replacement"),"abc".toByteArray())
+        var checks = 0
+        expectIo {
+            stager.revalidate(otherId) {
+                if (++checks == 3) {
+                    Files.move(stage,original)
+                    Files.move(replacement,stage)
+                }
+                false
+            }
+        }
+        assertTrue(Files.exists(original))
+        assertFalse(Files.isSameFile(original,stage))
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(stage))
+        assertEquals(receipt.evidence,stager.checkpoint(otherId)?.evidence)
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(otherId)?.progress?.phase)
     }
 
     @Test fun restartedVerifiedStageCannotAuthorizeFurtherEffects() {

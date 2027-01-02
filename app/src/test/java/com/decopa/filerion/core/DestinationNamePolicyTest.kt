@@ -57,6 +57,10 @@ class DestinationNamePolicyTest {
         assertEquals(DestinationNamePlan.IncompleteListing, DestinationNamePolicy.plan("new.txt", listing(complete = false)))
         val oversized = DirectoryResult.Entries(List(513) { DirectoryEntry(it.toString(), "x$it", null, null, null) }, true)
         assertEquals(DestinationNamePlan.IncompleteListing, DestinationNamePolicy.plan("new.txt", oversized))
+        val repeated = DirectoryResult.Entries(listOf(
+            DirectoryEntry("same","a",null,null,null),
+            DirectoryEntry("same","b",null,null,null)),true)
+        assertEquals(DestinationNamePlan.IncompleteListing,DestinationNamePolicy.plan("new.txt",repeated))
     }
 
     @Test fun canonicalCaseAndCompatibilityCollisions() {

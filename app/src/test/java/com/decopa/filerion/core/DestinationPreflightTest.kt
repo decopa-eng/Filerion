@@ -5,7 +5,8 @@ import org.junit.Test
 
 class DestinationPreflightTest {
     private val id = DestinationIdentity("test.provider", "root", "folder")
-    private val empty = DirectoryResult.Entries(emptyList(), true)
+    private val scope = TreeListingIdentity(id.authority,id.rootId,id.folderId,id.rootId)
+    private val empty = DirectoryResult.Entries(emptyList(), true,scope)
     private val observation = DestinationObservation(id, true, true, CreationSupport.YES, empty)
     private val contract = DestinationContract(id, ExclusiveCreation.EXACT_NAME_NO_REPLACE, 100)
     private fun evaluate(o: DestinationObservation = observation, c: DestinationContract? = contract,
@@ -35,14 +36,19 @@ class DestinationPreflightTest {
             id.copy(folderId = "other"))) {
             assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED), evaluate(observation.copy(identity = other)))
             assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED), evaluate(c = contract.copy(identity = other)))
+            val foreign = TreeListingIdentity(other.authority,other.rootId,other.folderId,other.rootId)
+            assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED),
+                evaluate(observation.copy(listing = empty.copy(treeIdentity = foreign))))
         }
+        assertEquals(DestinationAdmission.Blocked(DestinationBlock.IDENTITY_CHANGED),
+            evaluate(observation.copy(listing = empty.copy(treeIdentity = null))))
     }
     @Test fun incompleteListingCannotAuthorizeAttempt() {
         assertEquals(DestinationAdmission.NameBlocked(DestinationNamePlan.IncompleteListing),
             evaluate(observation.copy(listing = empty.copy(complete = false))))
     }
     @Test fun conflictSuggestionIsNotAnAuthorizedNewName() {
-        val occupied = DirectoryResult.Entries(listOf(DirectoryEntry("existing", "FILE.TXT", null, null, null)), true)
+        val occupied = DirectoryResult.Entries(listOf(DirectoryEntry("existing", "FILE.TXT", null, null, null)), true,scope)
         assertEquals(DestinationAdmission.NameBlocked(DestinationNamePlan.Conflict("file (1).txt")),
             evaluate(observation.copy(listing = occupied)))
     }

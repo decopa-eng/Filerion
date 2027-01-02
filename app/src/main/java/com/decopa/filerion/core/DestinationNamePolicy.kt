@@ -61,7 +61,8 @@ object DestinationNamePolicy {
 
     fun plan(requested: String, listing: DirectoryResult.Entries): DestinationNamePlan {
         rejection(requested)?.let { return DestinationNamePlan.Invalid(it) }
-        if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES) {
+        if (!listing.complete || listing.entries.size > DirectoryListing.MAX_ENTRIES ||
+            listing.entries.map { it.documentId }.toSet().size != listing.entries.size) {
             return DestinationNamePlan.IncompleteListing
         }
         val occupied = listing.entries.mapTo(HashSet()) { key(it.displayName) }

@@ -49,7 +49,10 @@ object DestinationPreflight {
                  observed: DestinationObservation, contract: DestinationContract?): DestinationAdmission {
         require(bytes >= 0)
         fun blocked(reason: DestinationBlock) = DestinationAdmission.Blocked(reason)
-        if (observed.identity != expected || (contract != null && contract.identity != expected)) {
+        // A claimed destination identity cannot make a foreign or unbound
+        // directory snapshot evidence for the requested folder.
+        if (observed.identity != expected || (contract != null && contract.identity != expected) ||
+            !observed.listing.belongsTo(expected.authority,expected.rootId,expected.folderId)) {
             return blocked(DestinationBlock.IDENTITY_CHANGED)
         }
         if (!observed.readGranted) return blocked(DestinationBlock.READ_DENIED)
