@@ -476,9 +476,25 @@
           "foundation_run": 53226921131,
           "result": "failed",
           "scope": "Android mergeDebugResources: unescaped apostrophes in EN/TR persisted_tree_notice; unit tests not reached. Both wording errors corrected in current candidate."
+        },
+        {
+          "source": "a07bc236e82073f6f4828a2af931b461a9724d57",
+          "foundation_run": 53227566876,
+          "result": "failed",
+          "scope": "Same persisted_tree_notice resource parser failure before fix; no unit test verdict"
+        },
+        {
+          "source": "0f46852f437aaaba81514bbe4da111163e72452e",
+          "foundation_run": 53227713752,
+          "planning_run": 53227713881,
+          "scope": "Corrected resource source Planning passed; Foundation in progress at observation"
+        },
+        {
+          "base": "0f46852f437aaaba81514bbe4da111163e72452e",
+          "scope": "Observed OS storage change closes all live SAF navigation, cancels outstanding picker/worker and invalidates source publication generation; observer stays registered during picker/background while Activity exists; exact CI pending"
         }
       ],
-      "next_action": "Verify exact cumulative CI (865 expected); review residual collection access, direct local provider and detached/reconnected SAF session admission; actual device/provider evidence stays final and broad collection/mutation remains unqualified."
+      "next_action": "Verify exact cumulative CI. Review scoped MediaStore collection and direct local provider gaps; physical mapping/actual callback delivery, API29 or missing callback and device qualification remain open. No automatic reattachment or generic destructive authority."
     },
     {
       "id": "RP-004",

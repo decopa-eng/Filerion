@@ -848,4 +848,5 @@
     <string name="selected_media_working">Reading selected media…</string>
     <string name="selected_media_failed">Selection or verification unavailable, changed or above the limit. No partial verification result retained.</string>
     <string name="selected_media_row">Item %1$d · %2$s\nObserved size: %3$s\nSHA-256: %4$s</string>
+    <string name="storage_session_changed">Storage changed. Open folders again. Pending actions were interrupted; saved permissions and protected recovery files were not removed. Check the destination before retrying an export.</string>
 </resources>

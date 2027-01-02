@@ -213,6 +213,7 @@ class MainActivity : Activity() {
     private val order: EntryOrder get() = tabs.active?.order ?: EntryOrder.NAME_ASC
     private val type: EntryFilter get() = tabs.active?.type ?: EntryFilter.ALL
     private var volumeGeneration: Any = Any()
+    private val storageSession = com.decopa.filerion.core.StorageSessionGeneration()
     private var volumeWatchSession: Any? = null
     private var volumeDialog: AlertDialog? = null
     private var stopVolumeWatch: (() -> Unit)? = null
@@ -359,22 +360,19 @@ class MainActivity : Activity() {
         super.onResume()
         active = true
         volumeGeneration = Any()
-        val watchSession = Any()
-        volumeWatchSession = watchSession
-        stopVolumeWatch = try {
-            com.decopa.filerion.storage.AndroidVolumeCatalog(applicationContext).watch {
-                if (active && volumeWatchSession === watchSession) {
-                    volumeGeneration = Any()
-                    val dialog = volumeDialog
-                    if (dialog != null && propertiesDialog === dialog) {
-                        dialog.dismiss()
-                        volumeDialog = null
-                        folderPickerNotice = R.string.volume_changed
-                        render()
-                    }
+        // Keep observing through our own picker/background transitions.
+        // No background polling or worker is created. On destruction the
+        // listener is removed; API29 has no equivalent volume callback.
+        if (volumeWatchSession == null) {
+            val watchSession = Any()
+            volumeWatchSession = watchSession
+            stopVolumeWatch = try {
+                com.decopa.filerion.storage.AndroidVolumeCatalog(applicationContext).watch {
+                    if (volumeWatchSession === watchSession) invalidateStorageSession()
                 }
-            }
-        } catch (_: RuntimeException) { null }
+            } catch (_: RuntimeException) { null }
+            if (stopVolumeWatch == null) volumeWatchSession = null
+        }
         val ready = exportSession.take()
         val review = recoveryCheckSession.take()
         if (ready != null) performExport(ready.first, ready.second)
@@ -386,7 +384,8 @@ class MainActivity : Activity() {
         // Reprotect before clearing/dismissing any visible derivative.
         protectScreen()
         active = false
-        stopVolumeObservation()
+        volumeGeneration = Any()
+        volumeDialog = null
         copyClipboard = null
         folderShortcuts.clear()
         recentPreviews.endSession()
@@ -625,6 +624,41 @@ class MainActivity : Activity() {
             folderPickerNotice = R.string.persisted_tree_unavailable
             if (forget && tree != null) load() else render()
         }
+    }
+
+    /**
+     * A volume callback does not identify the backing volume of a tree URI.
+     * Conservatively close every live tree and invalidate in-flight picker
+     * authority. Do not revoke saved OS grants, delete private stages, or
+     * replay an uncertain publication. Explicit re-selection is required.
+     */
+    private fun invalidateStorageSession() {
+        storageSession.invalidate()
+        volumeGeneration = Any()
+        val affected = tabs.tabs.isNotEmpty() || pickerOpen || loading || exportSession.busy ||
+            recoveryCheckSession.busy || propertiesDialog != null
+        if (!affected) return
+        val interrupted = exportLoading || exportSession.busy
+        val recoveryInterrupted = recoveryLoading || recoveryCheckSession.busy
+        cancelQuery()
+        volumeDialog = null
+        pickerRequestCodes.clear()
+        exportSession.clear()
+        recoveryCheckSession.clear()
+        pickerOpen = false
+        openNewTab = false
+        rememberPickedRoot = false
+        copyClipboard = null
+        folderShortcuts.clear()
+        recentPreviews.endSession()
+        tabs.clear()
+        panes.setEnabled(false,null,emptyList())
+        result = null
+        message = null
+        folderPickerNotice = R.string.storage_session_changed
+        if (interrupted) exportNotice = R.string.export_interrupted
+        else if (recoveryInterrupted) exportNotice = R.string.recovery_failed
+        if (active) render()
     }
 
     private fun stopVolumeObservation() {
@@ -3296,12 +3330,14 @@ class MainActivity : Activity() {
         exportNotice = null
         render()
         val observer = transferObserver(token)
+        val session = storageSession.capture()
         try {
             task = worker.submit {
                 val completed = try {
                     val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
                     val scope = pending.sourceScope
-                    fun sourceGranted(): Boolean = scope?.allGranted(::previewGrantsPresent) ?: true
+                    fun sourceGranted(): Boolean = storageSession.current(session) &&
+                        (scope?.allGranted(::previewGrantsPresent) ?: true)
                     if (!sourceGranted()) throw SecurityException("Export source grant revoked")
                     if (pending.recoveryExclusion != null) {
                         exporter.exportMergedCreated(pending.receipt,target,pending.recoveryExclusion,

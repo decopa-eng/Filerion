@@ -15,3 +15,12 @@ internal object VolumeCatalog {
             row.takeIf { current === generation && row.selectable && rows.any { it === row } }
     }
 }
+
+/** Cross-thread session generation; invalidation is irreversible for old
+ * requests even if the provider later reports the same URI or grant. */
+internal class StorageSessionGeneration {
+    @Volatile private var generation: Any = Any()
+    fun capture(): Any = generation
+    fun current(token: Any): Boolean = token === generation
+    fun invalidate() { generation = Any() }
+}

@@ -4,6 +4,29 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class VolumeCatalogTest {
+    @Test fun observedStorageChangeInvalidatesPendingAndRunningSourceAdmission() {
+        val session = StorageSessionGeneration()
+        val old = session.capture()
+        val picker = ExportPickerSession<Any,String>()
+        assertTrue(picker.begin(old))
+        assertTrue(session.current(old))
+        session.invalidate()
+        // Mirrors Activity invalidation: a result for the obsolete picker
+        // is not admitted, even if the provider grant reappears.
+        picker.clear()
+        assertFalse(picker.receive("old target"))
+        assertNull(picker.take())
+        assertFalse(session.current(old))
+        val fresh = session.capture()
+        assertTrue(session.current(fresh))
+        assertTrue(picker.begin(fresh))
+        assertTrue(picker.receive("new target"))
+        assertTrue(session.current(requireNotNull(picker.take()).first))
+        session.invalidate()
+        assertFalse(session.current(fresh))
+        assertFalse(session.current(old))
+    }
+
     @Test fun currentMountedRowsOnlyAndNoLabelOrGenerationReuse() {
         val generation = Any()
         val a = VolumeCatalog.Row("USB",VolumeCatalog.State.MOUNTED,false,true,"hint-A")
