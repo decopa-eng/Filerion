@@ -3195,13 +3195,25 @@
         {
           "base": "d2c5dd0c9106a429f259351d00c7eb77268272b2",
           "scope": "Manual Explorer credential lock candidate promoted after preceding exact CI success and unchanged main. New production UI path and two host gate tests require exact changed-source CI; not an app-wide or multi-instance lock or profile isolation claim."
+        },
+        {
+          "source": "25390b9f4fb7eecbfa4853422bd966f39b8dba47",
+          "foundation_run": 53264913631,
+          "job": 164952067989,
+          "planning_run": 53264913533,
+          "foundation_conclusion": "failure",
+          "scope": "Kotlin compileDebugKotlin failed before unit tests due to duplicate android.os.SystemClock imports in MainActivity.kt (lines 6 and 130). Planning passed. No new test, APK or lint success claimed for this commit. Remove duplicate import only; no weakening of lock behavior."
+        },
+        {
+          "base": "25390b9f4fb7eecbfa4853422bd966f39b8dba47",
+          "scope": "Candidate app-local persistent profile catalog: explicit initial creation and append-only immutable random UUID identity, duplicate display labels allowed, 32 profile limit and canonical bounded checksummed catalog. Exact expected snapshot, forced file writes and atomic catalog replacement; invalid or interrupted catalog refuses reset, orphan directories are never automatically adopted or removed. Each newly provisioned UUID owns separate fixed derivatives/vault/recovery/grants directories and exact owner marker; resolve only a current catalog member with matching marker and observed non-symlink directories. No legacy storage migration, automatic active profile, profile deletion, persisted grants or production consumer; returned storage paths are not authority, actual session/grant/version and data ownership at use remain mandatory. Three host tests cover reopen and label collision, separate storage, stale/unknown IDs, corrupt/interrupted catalog preservation, symlink and owner marker substitution. Single process trusted private workspace assumption; not device power-loss, malicious same-process tampering, physical alias or OS user isolation proof. Correct actual duplicate import and include new profile catalog in one cumulative build (903 expected)."
         }
       ],
       "residual_blockers": [
-        "Manual Explorer lock candidate requires exact changed-source Foundation (900 expected) and Planning.",
-        "Actual platform credential/lifecycle behavior and persistence under process death or storage failure require device qualification. App-wide automatic lock, multiple Activity instances, persistent profile catalog and per-profile grant/storage/derivative ownership remain open; manual Explorer lock not encryption."
+        "Corrected Explorer lock and new profile catalog candidate require exact changed-source Foundation (903 expected) and Planning; preceding 900-test CI failed at compile before running tests.",
+        "Actual Android credential/lifecycle/persistence, multi-instance and app-wide automatic lock, profile catalog production owner, per-profile grant/storage/derivative integration and profile switching remain open. No migration or deletion of legacy data; no encryption or physical isolation claim."
       ],
-      "next_action": "Verify exact cumulative Foundation (900 expected) and Planning. Correct actual failures only. Implement persistent profile catalog and partition admission before enabling profile switches, without treating Explorer lock as app-wide or key isolation."
+      "next_action": "Verify exact cumulative Foundation (903 expected) and Planning; correct actual failures only. Integrate catalog with a process-owned no-backup store and bind real data producers/consumers and grants to current profile/session before exposing switching. Preserve legacy data and do not claim actual cross-profile isolation from paths alone."
     },
     {
       "id": "RP-011",
