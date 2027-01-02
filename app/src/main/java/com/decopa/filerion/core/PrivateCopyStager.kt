@@ -758,26 +758,42 @@ class PrivateCopyStager(private val directory: Path,
     @Synchronized
     internal fun cloneInterruptedExport(candidate: RecoveryCandidate,newId: UUID,
                                         cancelled: () -> Boolean): Pair<PrivateStageReceipt,MergeSourceExclusion> {
+        val (receipt,exclusion) = cloneRecoveryStage(candidate,newId,true,cancelled)
+        return receipt to requireNotNull(exclusion)
+    }
+
+    /** Restore retained terminal private bytes as a separate new operation.
+     * The old checkpoint and payload remain unchanged. No old target replay,
+     * undelete, original-name restoration or provider trash authority. */
+    @Synchronized
+    internal fun cloneRetainedRecovery(candidate: RecoveryCandidate,newId: UUID,
+                                       cancelled: () -> Boolean): Pair<PrivateStageReceipt,MergeSourceExclusion?> =
+        cloneRecoveryStage(candidate,newId,false,cancelled)
+
+    private fun cloneRecoveryStage(candidate: RecoveryCandidate,newId: UUID,interrupted: Boolean,
+                                   cancelled: () -> Boolean): Pair<PrivateStageReceipt,MergeSourceExclusion?> {
         if (staging) throw IOException("A staging operation is active")
         staging = true
         try {
             val current = checkpoints.read(candidate.checkpoint.id)
                 ?: throw IOException("Missing recovery checkpoint")
+            val admitted = if (interrupted) eligibleExternalReview(current)
+                else eligibleRecovery(current) && current.progress.phase in setOf(CopyPhase.CANCELLED,CopyPhase.COMMITTED)
             if (current != candidate.checkpoint || newId == current.id ||
-                !eligibleExternalReview(current) || current.mergeSourcesSha256 != null ||
+                !admitted || current.mergeSourcesSha256 != null ||
                 !Files.notExists(publishedPath(current.id),LinkOption.NOFOLLOW_LINKS))
                 throw IOException("Recovery copy unavailable")
             val evidence = requireNotNull(current.evidence)
-            val exclusion = MergeSourceExclusion.forRecoveryTarget(requireNotNull(current.externalTargetSha256))
+            val exclusion = current.externalTargetSha256?.let { MergeSourceExclusion.forRecoveryTarget(it) }
             val source = stagePath(current.id)
-            val attrs = Files.readAttributes(source,BasicFileAttributes::class.java,LinkOption.NOFOLLOW_LINKS)
-            if (!attrs.isRegularFile || attrs.size() != evidence.bytes)
-                throw IOException("Invalid recovery stage")
+            val observed = observePrivateRegularFile(source,evidence.bytes)
             val receipt = stageOwned(newId,ExportPolicy.MAX_BYTES,evidence.bytes,cancelled,{},
                 { consume ->
                     consume({ Files.newInputStream(source,LinkOption.NOFOLLOW_LINKS) },cancelled,evidence.bytes)
+                    requireSamePrivateObservation(observed,observePrivateRegularFile(source,evidence.bytes))
+                    requireNoPrivatePublication(current.id)
                     if (checkpoints.read(current.id) != current) throw IOException("Recovery checkpoint changed")
-                },evidence,mergeSourcesSha256=exclusion.commitment)
+                },evidence,mergeSourcesSha256=exclusion?.commitment)
             return receipt to exclusion
         } finally { staging = false }
     }

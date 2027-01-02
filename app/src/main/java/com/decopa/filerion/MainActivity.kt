@@ -1476,6 +1476,7 @@ class MainActivity : Activity() {
                 val state = when (it.checkpoint.progress.phase) {
                     CopyPhase.PUBLISHING, CopyPhase.UNRESOLVED -> R.string.recovery_review_uncertain
                     CopyPhase.COMMITTED -> R.string.recovery_committed
+                    CopyPhase.CANCELLED -> R.string.recovery_phase_cancelled
                     else -> R.string.recovery_unpublished
                 }
                 getString(R.string.recovery_row, it.checkpoint.id.toString(),
@@ -1888,13 +1889,17 @@ class MainActivity : Activity() {
 
     private fun showRecoveryActions(candidate: RecoveryCandidate) {
         if (!active || loading || pickerOpen || exportSession.busy) return
-        if (candidate.checkpoint.progress.phase != CopyPhase.VERIFIED || candidate.checkpoint.mergeSourcesSha256 != null) {
+        val checkpoint = candidate.checkpoint
+        if (checkpoint.mergeSourcesSha256 != null ||
+            checkpoint.progress.phase !in setOf(CopyPhase.VERIFIED,CopyPhase.COMMITTED,CopyPhase.CANCELLED)) {
             confirmRecoveryDiscard(candidate)
             return
         }
+        val retained = checkpoint.progress.phase != CopyPhase.VERIFIED
         propertiesDialog?.dismiss()
         val dialog = AlertDialog.Builder(this).setTitle(R.string.recovery_title)
-            .setMessage(getString(R.string.recovery_save_warning,candidate.checkpoint.id.toString()))
+            .setMessage(getString(if (retained) R.string.recovery_retained_save_warning
+                else R.string.recovery_save_warning,checkpoint.id.toString()))
             .setPositiveButton(R.string.recovery_save,null)
             .setNeutralButton(R.string.recovery_remove,null)
             .setNegativeButton(android.R.string.cancel,null).create()
@@ -1902,7 +1907,7 @@ class MainActivity : Activity() {
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
         dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
-            consumePrivateDialog(dialog) { prepareRecoveryExport(candidate) }
+            consumePrivateDialog(dialog) { prepareRecoveryExport(candidate,retained=retained) }
         }
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
             consumePrivateDialog(dialog) { confirmRecoveryDiscard(candidate) }
@@ -2014,11 +2019,15 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun prepareRecoveryExport(candidate: RecoveryCandidate,independent: Boolean = false) {
+    private fun prepareRecoveryExport(candidate: RecoveryCandidate,independent: Boolean = false,
+                                      retained: Boolean = false) {
         if (!active || loading || pickerOpen || exportSession.busy || recoveryCheckSession.busy ||
-            candidate.checkpoint.mergeSourcesSha256 != null ||
-            (if (independent) candidate.checkpoint.progress.phase !in setOf(CopyPhase.PUBLISHING,CopyPhase.UNRESOLVED)
-                else candidate.checkpoint.progress.phase != CopyPhase.VERIFIED)) return
+            candidate.checkpoint.mergeSourcesSha256 != null || (independent && retained) ||
+            (when {
+                independent -> candidate.checkpoint.progress.phase !in setOf(CopyPhase.PUBLISHING,CopyPhase.UNRESOLVED)
+                retained -> candidate.checkpoint.progress.phase !in setOf(CopyPhase.COMMITTED,CopyPhase.CANCELLED)
+                else -> candidate.checkpoint.progress.phase != CopyPhase.VERIFIED
+            })) return
         val token = epoch.begin()
         val cancellation = CancellationSignal()
         signal = cancellation
@@ -2033,9 +2042,15 @@ class MainActivity : Activity() {
                     val checkpoint = candidate.checkpoint
                     if (stager.checkpoint(checkpoint.id) != checkpoint)
                         throw java.io.IOException("Recovery selection changed")
-                    val cloned = if (independent) stager.cloneInterruptedExport(candidate,UUID.randomUUID()) {
-                        cancellation.isCanceled
-                    } else null
+                    val cloned = when {
+                        independent -> stager.cloneInterruptedExport(candidate,UUID.randomUUID()) {
+                            cancellation.isCanceled
+                        }
+                        retained -> stager.cloneRetainedRecovery(candidate,UUID.randomUUID()) {
+                            cancellation.isCanceled
+                        }
+                        else -> null
+                    }
                     val receipt = cloned?.first ?: stager.revalidate(checkpoint.id) { cancellation.isCanceled }
                     if (receipt.evidence != checkpoint.evidence ||
                         receipt.evidence.bytes > ExportPolicy.MAX_BYTES)

@@ -2429,13 +2429,23 @@
         {
           "base": "9ae2dfb9764f753f928a6c6c98917ab76e799410",
           "scope": "Independent private cleanup candidate promoted after preceding exact Foundation passed and unchanged main; new source requires verification."
+        },
+        {
+          "base": "d2d327696203de8d3b5163a5abea1be9f80ef83e",
+          "scope": "Restore retained terminal private recovery copies to independent newly selected documents: admit only exact cancelled/committed checkpoint with verified evidence and no unreconstructable source-set commitment, require fresh UUID, bounded stage with exact historical byte count and digest, source identity observations before/after and unchanged checkpoint. Retain original bytes and record, bind known former export target exclusion to new journal, reject previous target and ordinary unbound export for bound clone. Existing interrupted-clone path shares bounded implementation and retains its prior admission; no rearming, original-location restoration, provider trash, overwriting, source deletion or current external availability claim. EN/TR recovery UI exposes explicit save option for retained eligible terminal copies, cancelled status distinct, warns original filename/type not retained. New filesystem-backed RecoveryInventoryTest.retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation exercises actual clone/export for cancelled and committed stages, prior-target exclusion, original bytes/journal unchanged, rejected verified/same-ID/cancelled/corrupt/missing copies. Expected 889 methods, exact CI pending.",
+          "prior_foundation": {
+            "run": 53256950348,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53256951665
         }
       ],
       "residual_blockers": [
-        "New explicit private cleanup flow requires exact build/lint/regression; device UI and physical storage behavior unqualified.",
-        "Provider trash/undo, reversible quarantine and provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
+        "Private cleanup and retained-copy restoration require exact changed-source build/lint/regression; actual device UI and provider behavior unqualified.",
+        "Provider trash/undo, reversible quarantine and original-location provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
       ],
-      "next_action": "Verify exact cumulative Foundation (888 expected) and Planning. Correct actual failures only. Extend genuinely reversible retained-copy restoration in existing admitted scope, preserving source/target and protected records. No generic provider trash or deletion authority."
+      "next_action": "Read preceding Foundation 53256950348 result, correct actual failures if any, then promote rp008-retained-restore-candidate on unchanged main and verify exact cumulative Foundation (889 expected). Preserve previous source-set commitments and protected records. Continue actual qualified trash/undo admission and assess thirteen criteria; no generic provider deletion or overwrite."
     },
     {
       "id": "RP-009",

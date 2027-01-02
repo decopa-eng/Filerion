@@ -421,4 +421,54 @@ class RecoveryInventoryTest {
         assertFalse(Files.isSameFile(path,original))
         assertEquals(CopyPhase.CANCELLED,stager.checkpoint(second.operationId)?.progress?.phase)
     }
+    @Test fun retainedTerminalCopyRestoresToFreshDocumentWithoutRearmingOldOperation() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val exported = stager.stage(UUID.randomUUID(),::source,3)
+        val previous = Target("b".repeat(64))
+        stager.exportNewDocument(exported,previous)
+        val cancelled = stager.stage(UUID.randomUUID(),::source,3)
+        val journal = CopyCheckpointStore(root)
+        journal.advance(cancelled.operationId,2,CopyEvent.CANCEL)
+        val unpublished = stager.stage(UUID.randomUUID(),::source,3)
+        val inventory = stager.recoveryInventory()
+        val old = inventory.candidates.single { it.checkpoint.id == exported.operationId }
+        val stopped = inventory.candidates.single { it.checkpoint.id == cancelled.operationId }
+        val verified = inventory.candidates.single { it.checkpoint.id == unpublished.operationId }
+        expectIo { stager.cloneRetainedRecovery(verified,UUID.randomUUID()) { false } }
+        expectIo { stager.cloneRetainedRecovery(old,old.checkpoint.id) { false } }
+        val noEffect = UUID.randomUUID()
+        expectIo { stager.cloneRetainedRecovery(stopped,noEffect) { true } }
+        assertNull(stager.checkpoint(noEffect))
+        for (candidate in listOf(old,stopped)) {
+            val id = candidate.checkpoint.id
+            val bytesBefore = Files.readAllBytes(root.resolve("$id.stage"))
+            val recordBefore = Files.readAllBytes(root.resolve("$id.checkpoint"))
+            val (copy,exclusion) = stager.cloneRetainedRecovery(candidate,UUID.randomUUID()) { false }
+            assertEquals(candidate.checkpoint.evidence,copy.evidence)
+            val fresh = Target("c".repeat(64))
+            if (candidate === old) {
+                assertNotNull(exclusion)
+                val blocked = Target(previous.fingerprint)
+                expectIo { stager.exportMergedDocument(copy,blocked,requireNotNull(exclusion)) }
+                assertEquals(0,blocked.openRead().readBytes().size)
+                expectIo { stager.exportNewDocument(copy,fresh) }
+                stager.exportMergedDocument(copy,fresh,requireNotNull(exclusion))
+            } else {
+                assertNull(exclusion)
+                stager.exportNewDocument(copy,fresh)
+            }
+            assertArrayEquals(bytesBefore,fresh.openRead().readBytes())
+            assertArrayEquals(bytesBefore,Files.readAllBytes(root.resolve("$id.stage")))
+            assertArrayEquals(recordBefore,Files.readAllBytes(root.resolve("$id.checkpoint")))
+        }
+        assertArrayEquals("abc".toByteArray(),previous.openRead().readBytes())
+        Files.write(root.resolve("${cancelled.operationId}.stage"),"bad".toByteArray())
+        expectIo { stager.cloneRetainedRecovery(stopped,UUID.randomUUID()) { false } }
+        assertEquals(stopped.checkpoint,stager.checkpoint(cancelled.operationId))
+        assertArrayEquals("bad".toByteArray(),Files.readAllBytes(root.resolve("${cancelled.operationId}.stage")))
+        stager.discardRecovery(old)
+        expectIo { stager.cloneRetainedRecovery(old,UUID.randomUUID()) { false } }
+    }
+
 }

@@ -434,6 +434,7 @@
     <string name="peer_send_local">Eşleştirilmiş cihaza gönder…</string>
     <string name="peer_send_local_confirm">%1$s için doğrulanmış özel kopya hazırlansın mı? Bağlantı açılmadan önce aktarım ekranında ayrıca onay gerekecek.</string>
     <string name="recovery_save">Yeni dosya olarak kaydet…</string>
+    <string name="recovery_retained_save_warning">Saklanan özel kopya %1$s. Bağımsız doğrulanmış kopya oluşturup yeni belge seçin. Eski kayıt ve veri korunur; bilinen önceki aktarım hedefi hariç tutulur. Bu, geri alma veya özgün konuma geri yükleme değildir. Özgün ad ve tür saklanmaz.</string>
     <string name="recovery_save_warning">Doğrulanmış özel kopya %1$s. Kullanıcının seçtiği yeni belgeye kaydedin veya özel kopyayı ayrıca kaldırın. Özgün ad ve tür burada saklanmaz; seçicide istediğiniz adı belirleyin.</string>
     <string name="peer_transfer_addresses">Kullanılabilir yerel IPv4 adresleri (cihaz keşfi değil)</string>
     <string name="peer_transfer_choose_address">Yerel adresi seç</string>

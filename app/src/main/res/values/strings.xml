@@ -434,6 +434,7 @@
     <string name="peer_send_local">Send to paired device…</string>
     <string name="peer_send_local_confirm">Prepare a verified private copy of %1$s? The transfer screen will require a separate approval before opening a connection.</string>
     <string name="recovery_save">Save as new file…</string>
+    <string name="recovery_retained_save_warning">Retained private copy %1$s. Create an independent verified copy and choose a new document. The old record and payload remain; a known previous export target is excluded. This is not undo or restoration to the original location. Original name and type are not retained.</string>
     <string name="recovery_save_warning">Verified private copy %1$s. Save to a new user-selected document, or separately remove the private copy. Original name and type are not retained here; choose the desired name in the picker.</string>
     <string name="peer_transfer_addresses">Available local IPv4 addresses (not device discovery)</string>
     <string name="peer_transfer_choose_address">Choose local address</string>
