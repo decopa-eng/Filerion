@@ -14,8 +14,10 @@ import java.util.UUID
  */
 internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
                                         private val clock: () -> Long,
-                                        private val epoch: SensitiveSessionEpoch = SensitiveSessionEpoch(),
-                                        private val vaultKeys: VaultDeviceKeys? = null) {
+                                        private val epoch: SensitiveSessionEpoch,
+                                        private val vaultKeys: VaultDeviceKeys?) {
+    constructor(catalog: ProfileCatalog,clock: () -> Long) :
+        this(catalog,clock,SensitiveSessionEpoch(),null)
     private data class Binding(val snapshot: ProfileCatalog.Snapshot,val broker: WorkspaceAccessBroker,
                                val epoch: SensitiveSessionEpoch.Token)
     @Volatile private var binding: Binding? = null

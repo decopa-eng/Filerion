@@ -1,10 +1,10 @@
-name: Vault final scoped AndroidX certificate review
+name: Vault alternative stable AndroidX publisher review
 
 on:
   push:
     branches: [main]
     paths:
-      - 'scripts/probe_vault_androidx_certificate.py'
+      - 'scripts/probe_vault_androidx_alternative.py'
       - 'docs/research/vault-publisher-keys/**'
       - 'docs/quality/VAULT-PUBLISHER-TRUST-LEADS.json'
       - 'docs/quality/VAULT-ORIGIN-52229154319.json'
@@ -42,8 +42,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --quiet HEAD --
           printf 'Verified checkout: %s\n' "$(git rev-parse HEAD)"
-      - name: Verify only AndroidX with independently scoped full certificate
-        run: python3 -B scripts/probe_vault_androidx_certificate.py
+      - name: Inspect stable alternative AndroidX 1.10.0 signatures only
+        run: python3 -B scripts/probe_vault_androidx_alternative.py
       - name: Ensure tracked files unchanged
         if: always()
         run: git diff --exit-code HEAD --

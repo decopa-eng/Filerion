@@ -3744,13 +3744,19 @@
           "run": 53282886900,
           "job": 165009419093,
           "scope": "Four strict verified binary/source pairs; final AndroidX new complete-certificate transport configured, no result. Exact candidate notice inventory and header text assembled; no distribution clearance."
+        },
+        {
+          "source": "d17e6e1bff6b00ebe9461bf4ca79693527997eb5",
+          "run": 53284610720,
+          "job": 165014975177,
+          "scope": "Old AndroidX exact current strict pair remains rejected; exact signing subkey expired, historical VALIDSIG only. New stable 1.10.0 alternative passive verification configured with official full signing key scopes. No graph or adoption change."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
         "Actual Android streaming cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Review only new AndroidX complete-certificate receipt; close actual candidate distribution notice/source obligations and production qualification. Do not repeat the four successful pairs."
+      "next_action": "Review new stable AndroidX 1.10.0 alternative strict pair; if verified, exact graph/source/license and interoperability delta. No old-version retry or production adoption without clearance."
     },
     {
       "id": "RP-012",
@@ -3951,13 +3957,17 @@
           "run": 53282687326,
           "job": 165008806016,
           "scope": "Foundation 912/912 in 144 reports, 0 failures/errors/skips, APK 6322673 bytes, zero permissions, debug signature verified; candidate Keystore security observation/policy test passed. No actual hardware, production key ownership or lock acceptance."
+        },
+        {
+          "base": "b215467ba3131065da27fb267089dca7d22dfc34",
+          "scope": "Profile-bound key record candidate: new separate alias namespace, authenticated profile identity and record version, exact profile-owned no-backup record directory, session-scoped key callback with zeroization and cancellation, process epoch revoke from confirmed manual Explorer lock, close/revoke existing profile recovery and Vault inspection screens. Legacy unprofiled record codec preserved. Two host regressions expected (914 cumulative); exact CI pending. Production cipher and full physical/platform lock remain gated."
         }
       ],
       "residual_blockers": [
         "RP-011/DEP-012 production cipher/format admission remains blocked; no production activation.",
         "Actual Android Keystore authorization/security level, StrongBox policy and resource evidence, per-profile key ownership and app-wide lock remain unqualified. Host cancellation is not a hardware or instantaneous lock guarantee."
       ],
-      "next_action": "Reopen for material dependency admission, qualified key ownership/platform lock or concrete defect. RP-013/014 production-dependent scope remains gated; independent admitted work may proceed."
+      "next_action": "Review exact profile-key ownership and revocation Foundation/Planning and applicable Vault CI; correct actual defects. Continue production admission and actual device qualification only after dependency approval."
     },
     {
       "id": "RP-013",
