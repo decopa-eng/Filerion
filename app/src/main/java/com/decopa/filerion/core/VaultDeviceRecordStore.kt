@@ -147,9 +147,13 @@ internal class VaultDeviceRecordStore(
     /** Only the explicitly expected final name may be opened. A pending name
      * is never an authority. The caller owns the returned plaintext key. */
     @Synchronized
-    fun open(expected: VaultDeviceSlot): ByteArray = checked {
+    fun open(expected: VaultDeviceSlot,
+             cancelled: () -> Boolean = { false }): ByteArray = checked {
+        check(cancelled)
         requireDirectory()
-        keys.openRecord(expected, readExact(finalPath(expected)))
+        val encoded = readExact(finalPath(expected))
+        check(cancelled)
+        keys.openRecord(expected,encoded,cancelled)
     }
 
     companion object { private const val MAX_ENTRIES = 1024 }

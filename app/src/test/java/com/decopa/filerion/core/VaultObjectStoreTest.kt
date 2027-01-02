@@ -380,7 +380,11 @@ class VaultObjectStoreTest {
             entries[slot] = javax.crypto.spec.SecretKeySpec(
                 ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }, "AES")
         }
-        override fun existing(slot: VaultDeviceSlot) = entries[slot]
+        var onLookup: () -> Unit = {}
+        override fun existing(slot: VaultDeviceSlot): javax.crypto.SecretKey? {
+            onLookup()
+            return entries[slot]
+        }
     }
 
     @Test fun recoveredSnapshotBindingRequiresFullVerificationAndFreshSlot() {
@@ -571,4 +575,56 @@ class VaultObjectStoreTest {
             assertEquals(1,backend.creates)
         } finally { key.fill(0) }
     }
+    @Test fun cancelledDeviceKeyLookupStopsAllBoundOperationsBeforeCipherOrSourceAccess() {
+        val root = temp.newFolder().toPath()
+        val recordRoot = temp.root.toPath().resolve("cancelled-key-records")
+        val backend = BindingKeys()
+        val records = VaultDeviceRecordStore(recordRoot,VaultDeviceKeys(backend))
+        val store = VaultObjectStore(root,4096,16)
+        val ctx = context()
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        val id = VaultManifestId(ctx.vault,ctx.generation,1,UUID.randomUUID())
+        val slot = VaultDeviceSlot(ctx.vault,ctx.generation,UUID.randomUUID())
+        val binding = VaultSnapshotBinding(id,slot)
+        try {
+            val entry = store.seal(ctx,8,FixtureCipher(),::input)
+            store.publishManifest(id,key,listOf(entry),FixtureCipher(),4)
+            records.provision(slot,key)
+            val next = id.copy(sequence=2,id=UUID.randomUUID())
+            val added = ctx.copy(objectId=UUID.randomUUID())
+            val recordPath = recordRoot.resolve("${slot.vault}.${slot.generation}.${slot.id}.record")
+            val original = Files.readAllBytes(recordPath)
+            var stop = false
+            var lookups = 0
+            backend.onLookup = { lookups++; stop = true }
+            val stopped = { stop }
+            val noCipher: (ByteArray) -> VaultObjectCipher = { error("Cancelled key reached cipher") }
+            val actions: List<() -> Unit> = listOf(
+                { records.open(slot,stopped).fill(0) },
+                { store.readBoundInventory(binding,records,stopped) },
+                { store.openBoundSnapshot(binding,records,noCipher,4,stopped) },
+                { store.readBoundObject(binding,entry,records,noCipher,3,stopped).fill(0) },
+                { store.addBoundObject(binding,next,added,records,noCipher,8,12,
+                    { error("Cancelled key reached source") },stopped) }
+            )
+            for ((index,action) in actions.withIndex()) {
+                stop = false
+                try { action(); fail("Cancelled key delivered success") }
+                catch (_: StagedCopy.Cancelled) {}
+                assertEquals(index+1,lookups)
+            }
+            assertFalse(Files.exists(root.resolve(stem(added)+".object")))
+            assertFalse(Files.exists(root.resolve(stem(added)+".pending")))
+            assertFalse(Files.exists(root.resolve(manifestStem(next)+".manifest")))
+            assertFalse(Files.exists(root.resolve(manifestStem(next)+".manifest.pending")))
+            assertArrayEquals(original,Files.readAllBytes(recordPath))
+            assertEquals(1,backend.creates)
+            stop = false
+            backend.onLookup = {}
+            assertEquals(listOf(entry),store.openBoundSnapshot(binding,records,{ FixtureCipher() },4))
+            val opened = store.readBoundObject(binding,entry,records,{ FixtureCipher() },3)
+            try { assertArrayEquals(byteArrayOf(1,2,3),opened) } finally { opened.fill(0) }
+        } finally { key.fill(0) }
+    }
+
 }

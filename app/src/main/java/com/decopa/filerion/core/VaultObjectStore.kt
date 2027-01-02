@@ -591,7 +591,7 @@ internal class VaultObjectStore(
         active = true
         try {
             check(cancelled)
-            val key = records.open(binding.slot)
+            val key = records.open(binding.slot,cancelled)
             try {
                 verifySnapshotWithKey(binding.manifest, key, cipherFactory, maxVerifyBytes, cancelled)
             } finally { key.fill(0) }
@@ -621,7 +621,7 @@ internal class VaultObjectStore(
         active = true
         try {
             check(cancelled)
-            val key = records.open(binding.slot)
+            val key = records.open(binding.slot,cancelled)
             try {
                 check(cancelled)
                 if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
@@ -664,7 +664,7 @@ internal class VaultObjectStore(
         active = true
         try {
             check(cancelled)
-            val key = records.open(binding.slot)
+            val key = records.open(binding.slot,cancelled)
             try {
                 check(cancelled)
                 if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
@@ -763,7 +763,7 @@ internal class VaultObjectStore(
         active = true
         try {
             check(cancelled)
-            val key = records.open(binding.slot)
+            val key = records.open(binding.slot,cancelled)
             try {
                 if (!Files.isDirectory(directory, NOFOLLOW_LINKS)) throw rejected()
                 val prior = VaultManifest.open(old,key,

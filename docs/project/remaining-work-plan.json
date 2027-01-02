@@ -3798,13 +3798,24 @@
             "apk_sha256": "c69180b789cd7545b7e1a4a926e74d54033d4d6876e1a2c2e8581e1e02e32d65",
             "scope": "Exact standard/Connect Android build/lint/debug signatures passed; VaultBackupSourceTest passed. Existing passive Vault streaming candidate Tink Android 1.24.0 pinned graph, StreamingAeadConfig2026/4096 bytes, three integration tests and legacy interoperability passed, Android compile passed, APK and runtime not_run for streaming candidate, dependency adoption/license/publisher trust false."
           }
+        },
+        {
+          "base": "4119b9c1eed7c46567d967bf52d09216e7ba351d",
+          "scope": "Independent existing candidate key-use cancellation boundary: VaultDeviceRecordStore.open now checks cancellation before record access, after exact bounded encrypted read and through VaultDeviceKeys.openRecord; all four bound snapshot operations (inventory, full verification, small plaintext preview and object addition) pass their actual cancellation signal into the device record/key lookup. Observed cancellation during backend lookup prevents unwrap and subsequent cipher/source access, no new record or object publication; retained encrypted bytes remain unchanged and fresh independent authentication may reopen. One new filesystem-backed VaultObjectStoreTest.cancelledDeviceKeyLookupStopsAllBoundOperationsBeforeCipherOrSourceAccess exercises direct record opening and all four operations with lookup-time cancellation, no new alias, exact original record, no new object/manifest names and successful independent later reopen. Expected 909 tests. Cooperative observation, not instantaneous lock or hardware authorization guarantee; no production Vault activation, new dependency, permission or weakened fallback.",
+          "prior_foundation": {
+            "run": 53270682331,
+            "status": "in_progress",
+            "conclusion": null
+          },
+          "prior_planning": 53270682379,
+          "prior_vault": 53270682384
         }
       ],
       "residual_blockers": [
-        "RP-011/DEP-012 hard production cipher admission remains blocked; this is independent existing candidate device-record work, not activation or bypass.",
-        "New candidate cancellation regression requires exact cumulative Foundation (908 expected), Planning and applicable Vault workflow. Actual Android Keystore authorization, security level, StrongBox, profile key ownership, lock and physical lifecycle remain unqualified."
+        "RP-011/DEP-012 hard production cipher admission remains blocked; independent candidate device-record work only, no activation or bypass.",
+        "Preceding key provisioning cancellation and new existing-key access cancellation require exact cumulative Foundation (909 expected); actual Android Keystore authorization, security level, StrongBox, profile key ownership and app-wide lock remain unqualified."
       ],
-      "next_action": "Verify exact cumulative Foundation (908 expected), Planning and applicable Vault workflow. Correct actual failures only. Review RP-012 four criteria with existing exact candidate evidence, continue independent key/session lifecycle gaps without enabling unadmitted production crypto."
+      "next_action": "Read preceding Foundation 53270682331, correct actual failures only, then promote rp012-key-use-cancellation-candidate on unchanged main and verify exact cumulative Foundation (909 expected), Planning and applicable Vault CI. Assess four RP-012 criteria and preserve explicit production DEP-012 and physical/key-lock residuals; do not repeat unchanged provenance experiments."
     },
     {
       "id": "RP-013",
