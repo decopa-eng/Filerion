@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-005",
+  "next_task": "RP-006",
   "next_implementation": "RP-006",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -1399,7 +1399,7 @@
       "depends_on": [
         "RP-004"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-043",
         "REQ-044",
@@ -1653,13 +1653,30 @@
           "planning_run": 53248138500,
           "result": "failed",
           "scope": "compileDebugKotlin failed at MainActivity.kt:2888:69, unresolved StagedCopy.Cancelled and consequent Throwable type mismatch. Root cause is missing import of existing com.decopa.filerion.core.StagedCopy; add import only, no behavior change. Tests did not execute; previous V5 fixture correction not yet verified. Planning passed."
+        },
+        {
+          "source": "c1a56e2683e469f4983a3612c58f2e91fb9f4635",
+          "foundation_run": 53248478581,
+          "job": 164900001394,
+          "planning_run": 53248478617,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5907585,
+          "apk_sha256": "108274e18bebdbd9c6c377ec10f2615963ae9f223bd3c71aea705f07e81c8246",
+          "scope": "Exact standard/Connect build/lint/debug signatures passed; 875 methods observed. Focused StageEvidenceTest.atomicEvidenceSurvivesReopen, legacyCheckpointReadableButNotFreshEvidence, NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding, RecoveryInventoryTest.malformedCheckpointAndUnownedStageProtected and BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount passed. Device not_run, no release."
+        },
+        {
+          "date": "2027-01-02",
+          "scope": "Bounded software verification of admitted private checkpoint and recovery paths using prior 16-criterion disposition and exact cumulative evidence: v5 integrity and strict legacy reads/legal transitions, bounded quota and read-only protected pagination, no replay or automatic deletion. Legacy records lack checksum, general DB migration/backup/rollback, provider durability and actual storage error/reboot/power-loss qualification remain open; not full original-scope accepted or canonical PASS."
         }
       ],
       "residual_blockers": [
-        "V5 integrity and bounded page implementation prepared; exact build/lint/regression evidence required.",
         "Device reboot, storage errors and power-loss durability/migration qualification remain open. Legacy v1–4 lack checksums; v5 is not authentication or anti-rollback. No automatic removal of tombstones or unresolved records."
       ],
-      "next_action": "Verify exact cumulative Foundation after resolving missing StagedCopy import (875 expected). Do not add another Android source change before result unless correcting an actual failure; use existing 16-criterion review for bounded disposition."
+      "next_action": "Bounded software verification complete. Reopen only material new defect or newly admitted dependent scope; retain migration/device and retention limitations for applicable gates."
     },
     {
       "id": "RP-006",
@@ -1729,14 +1746,31 @@
           "planning_run": 53248138500,
           "result": "failed",
           "scope": "compileDebugKotlin failed at MainActivity.kt:2888:69, unresolved StagedCopy.Cancelled and consequent Throwable type mismatch. Root cause is missing import of existing com.decopa.filerion.core.StagedCopy; add import only, no behavior change. Tests did not execute; previous V5 fixture correction not yet verified. Planning passed."
+        },
+        {
+          "source": "c1a56e2683e469f4983a3612c58f2e91fb9f4635",
+          "foundation_run": 53248478581,
+          "job": 164900001394,
+          "planning_run": 53248478617,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5907585,
+          "apk_sha256": "108274e18bebdbd9c6c377ec10f2615963ae9f223bd3c71aea705f07e81c8246",
+          "scope": "Exact standard/Connect build/lint/debug signatures passed; 875 methods observed. Focused StageEvidenceTest.atomicEvidenceSurvivesReopen, legacyCheckpointReadableButNotFreshEvidence, NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding, RecoveryInventoryTest.malformedCheckpointAndUnownedStageProtected and BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount passed. Device not_run, no release."
+        },
+        {
+          "base": "c1a56e2683e469f4983a3612c58f2e91fb9f4635",
+          "scope": "RP-006 foreground batch save review: activity-instance-only per-item state and ticket, explicit independent picker for each ready stage, fresh bound complete source listing and exact row metadata before each next attempt, existing scoped source guard and SafeCore receipt at publication. Retain batch only across its own picker; discard on unrelated pause/navigation, denied listing, storage invalidation or recreation. Canonical selected source fingerprints and prior successful destination fingerprints excluded before target effect, including zero-byte aliases; exclusion is session-only (not physical alias proof or durable cross-batch authority). Stop on failed/cancelled/uncertain publication; keep prior committed outcomes and remaining private records, no automatic retry or deletion. EN/TR review button/labels. Existing fixture expanded for fresh observations, exact ticket, real private-stage export, replay/duplicate target and cancellation; exact changed-source CI pending, 875 expected."
         }
       ],
       "residual_blockers": [
-        "RP-005 cumulative verification required before dependent publication features; only admitted existing single-item staging and one-shot export paths used.",
-        "Recursive folder copy and fully sequential multi-item publication are not implemented; generic provider exclusive creation remains gated.",
+        "Recursive folder copy remains unavailable; per-item explicit picker continuation implemented but exact changed-source CI and physical adapter qualification pending. Generic exclusive creation remains gated.",
         "Device provider picker/permission/containment and real storage behavior require later qualification."
       ],
-      "next_action": "Verify exact cumulative Foundation with import correction; only then advance bounded per-item publication with explicit picker authority; keep recursive/generic mutation gates closed."
+      "next_action": "Verify exact cumulative Android Foundation (875 expected). Continue bounded folder-copy planning and execution only through admitted fresh-target contracts; no recursive source removal or unqualified provider creation. Assess nine criteria against actual evidence."
     },
     {
       "id": "RP-007",

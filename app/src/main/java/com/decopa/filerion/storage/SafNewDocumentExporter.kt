@@ -73,10 +73,13 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
     fun exportCreated(receipt: PrivateStageReceipt, result: Intent, sourceAuthority: String,
                       sourceId: String, mime: String, cancellation: CancellationSignal,
                       sourceGranted: () -> Boolean,
-                      progress: (TransferProgress) -> Unit = {}): NewDocumentReceipt {
+                      progress: (TransferProgress) -> Unit = {},
+                      excludedTargets: Set<String> = emptySet()): NewDocumentReceipt {
         require(sourceAuthority.isNotBlank() && sourceId.isNotBlank())
+        require(excludedTargets.size <= 2 * com.decopa.filerion.core.BatchStagePlan.MAX_ITEMS &&
+            excludedTargets.all { MergeSourceExclusion.validFingerprint(it) })
         return exportCreatedInternal(receipt,result,sourceAuthority,sourceId,mime,cancellation,progress,
-            cancelled={ !sourceGranted() })
+            cancelled={ !sourceGranted() },excludedTargets=excludedTargets)
     }
 
     /** A verified app-private source has no external provider identity. Still
@@ -106,7 +109,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                       cancellation: CancellationSignal,
                       progress: (TransferProgress) -> Unit,
                       cancelled: () -> Boolean = { false },
-                      mergeSources: MergeSourceExclusion? = null): NewDocumentReceipt {
+                      mergeSources: MergeSourceExclusion? = null,
+                      excludedTargets: Set<String> = emptySet()): NewDocumentReceipt {
         fun stopped() = cancelled() || cancellation.isCanceled || Thread.currentThread().isInterrupted
         fun checkCancellation() {
             if (stopped()) throw StagedCopy.Cancelled()
@@ -169,7 +173,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             checkGrants()
         }
         val targetHash = MergeSourceExclusion.fingerprint(uri.toString())
-        if (mergeSources?.excludes(targetHash) == true) throw IOException("Target aliases a merge source")
+        if (mergeSources?.excludes(targetHash) == true || targetHash in excludedTargets)
+            throw IOException("Target aliases a protected source or earlier destination")
         val target = object : NewDocumentTarget {
             override val fingerprint = targetHash
             override fun checkEmpty() {

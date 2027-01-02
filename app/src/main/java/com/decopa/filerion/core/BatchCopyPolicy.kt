@@ -110,3 +110,89 @@ internal class BatchStagePlan private constructor(
         }
     }
 }
+
+/** Activity-instance-only publication review. Each attempt consumes a distinct
+ * prepared receipt and requires a freshly bound source observation and a new
+ * explicit picker. No replay, implicit destination, or persistent authority. */
+internal class BatchSaveSession(
+    val source: TreeListingIdentity,
+    outcomes: List<BatchStagePlan.Outcome>,
+    sourceFingerprints: Set<String>
+) {
+    enum class State { SKIPPED, READY, FAILED_PREPARATION, CANCELLED_PREPARATION,
+        NOT_ATTEMPTED, PICKING, COMMITTED, FAILED, CANCELLED, UNRESOLVED }
+    data class Row(val outcome: BatchStagePlan.Outcome, val state: State)
+    class Ticket internal constructor(val index: Int, val entry: DirectoryEntry,
+        val receipt: PrivateStageReceipt, excluded: Set<String>) {
+        val excludedTargets: Set<String> = java.util.Collections.unmodifiableSet(HashSet(excluded))
+    }
+    private val items = outcomes.map { outcome ->
+        Row(outcome,when (outcome.state) {
+            BatchStagePlan.State.SKIPPED -> State.SKIPPED
+            BatchStagePlan.State.PREPARED -> State.READY
+            BatchStagePlan.State.FAILED -> State.FAILED_PREPARATION
+            BatchStagePlan.State.CANCELLED -> State.CANCELLED_PREPARATION
+            BatchStagePlan.State.NOT_ATTEMPTED -> State.NOT_ATTEMPTED
+        })
+    }.toMutableList()
+    private val excluded = HashSet(sourceFingerprints)
+    private var inFlight: Ticket? = null
+    private var stopped = false
+    init {
+        require(items.size in 1..BatchStagePlan.MAX_ITEMS &&
+            items.map { it.outcome.row.source.documentId }.toSet().size == items.size &&
+            excluded.size == items.size && excluded.all { MergeSourceExclusion.validFingerprint(it) })
+        require(items.all { row ->
+            (row.state == State.READY) == (row.outcome.receipt != null) &&
+                (row.outcome.receipt == null || row.outcome.receipt.operationId == row.outcome.operationId)
+        })
+        require(items.mapNotNull { it.outcome.receipt?.operationId }.let { it.size == it.toSet().size })
+    }
+    val rows: List<Row> get() = items.toList()
+    val awaiting: Boolean get() = inFlight != null
+    fun owns(ticket: Ticket): Boolean = inFlight === ticket
+    fun matches(current: DirectoryResult.Entries): Boolean =
+        current.complete && current.treeIdentity == source
+
+    fun begin(index: Int,current: DirectoryResult.Entries): Ticket? {
+        if (stopped || inFlight != null || !matches(current)) return null
+        val row = items.getOrNull(index)?.takeIf { it.state == State.READY } ?: return null
+        val original = row.outcome.row.source
+        val entry = current.entries.singleOrNull { it.documentId == original.documentId }
+            ?.takeIf { it == original && ExportPolicy.eligible(it,current) } ?: return null
+        val ticket = Ticket(index,entry,requireNotNull(row.outcome.receipt),excluded)
+        items[index] = row.copy(state=State.PICKING)
+        inFlight = ticket
+        return ticket
+    }
+
+    fun finish(ticket: Ticket, receipt: NewDocumentReceipt?): Boolean {
+        if (inFlight !== ticket) return false
+        if (receipt == null || receipt.operationId != ticket.receipt.operationId ||
+            receipt.evidence != ticket.receipt.evidence ||
+            !MergeSourceExclusion.validFingerprint(receipt.targetSha256) ||
+            !excluded.add(receipt.targetSha256)) {
+            stop(State.UNRESOLVED)
+            return false
+        }
+        items[ticket.index] = items[ticket.index].copy(state=State.COMMITTED)
+        inFlight = null
+        return true
+    }
+
+    fun fail(ticket: Ticket,state: State) {
+        require(state == State.FAILED || state == State.CANCELLED || state == State.UNRESOLVED)
+        if (inFlight === ticket) stop(state)
+    }
+
+    fun cancelPicker() { if (inFlight != null) stop(State.CANCELLED) }
+
+    private fun stop(state: State) {
+        val ticket = inFlight ?: return
+        items[ticket.index] = items[ticket.index].copy(state=state)
+        inFlight = null
+        stopped = true
+        for (i in items.indices) if (items[i].state == State.READY)
+            items[i] = items[i].copy(state=State.NOT_ATTEMPTED)
+    }
+}

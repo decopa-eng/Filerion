@@ -49,6 +49,7 @@ import com.decopa.filerion.core.SelectionMatch
 import com.decopa.filerion.core.BatchCopyPolicy
 import com.decopa.filerion.core.BatchCopyStatus
 import com.decopa.filerion.core.BatchStagePlan
+import com.decopa.filerion.core.BatchSaveSession
 import com.decopa.filerion.core.BatchRenamePolicy
 import com.decopa.filerion.core.BatchRenameStatus
 import com.decopa.filerion.core.DuplicateReport
@@ -275,11 +276,14 @@ class MainActivity : Activity() {
                                      val mergeSources: MergeSourceExclusion? = null,
                                      val mergeRoot: Uri? = null,
                                      val sourceScope: ExportSourceScope<Uri>? = null,
-                                     val recoveryExclusion: MergeSourceExclusion? = null) {
+                                     val recoveryExclusion: MergeSourceExclusion? = null,
+                                     val batchTicket: BatchSaveSession.Ticket? = null) {
         init {
             require(recoveryExclusion == null || (recoveryExclusion.count == 1 &&
                 authority == null && mergeSources == null && sourceScope == null))
             require((authority == null) == (sourceId == null))
+            require(batchTicket == null || (authority != null && batchTicket.receipt == receipt &&
+                batchTicket.entry.documentId == sourceId && batchTicket.entry.mimeType == mime))
             require((mergeSources == null) == (mergeRoot == null))
             require(mergeSources == null || authority == null)
             require((authority != null || mergeSources != null) == (sourceScope != null))
@@ -293,6 +297,8 @@ class MainActivity : Activity() {
             }
         }
     }
+    private data class ActiveBatch(val tabId: Long,val saves: BatchSaveSession)
+    private var batchPublication: ActiveBatch? = null
     private val exportSession = ExportPickerSession<PendingExport, Intent>()
     private val recoveryCheckSession = ExportPickerSession<RecoveryCandidate, Intent>()
     private var copyClipboard: ScopedCopyIntent<Uri>? = null
@@ -393,13 +399,15 @@ class MainActivity : Activity() {
         recentPreviews.endSession()
         if (recoveryLoading) exportNotice = R.string.recovery_failed
         else if (exportLoading) exportNotice = R.string.export_interrupted
-        cancelQuery()
+        cancelQuery(keepBatch = pickerOpen && exportSession.busy &&
+            batchPublication?.saves?.awaiting == true)
         result = null
         render()
         super.onPause()
     }
 
     private fun clearDeniedListing() {
+        batchPublication = null
         copyClipboard = null
         tabs.active?.let { folderShortcuts.clearTab(it.id); recentPreviews.clearTab(it.id); tabs.clearDeniedFilters(it) }
         selection.end()
@@ -407,7 +415,8 @@ class MainActivity : Activity() {
         result = null
     }
 
-    private fun cancelQuery() {
+    private fun cancelQuery(keepBatch: Boolean = false) {
+        if (!keepBatch) batchPublication = null
         selection.end()
         passiveResult = null
         propertiesDialog?.dismiss()
@@ -815,7 +824,10 @@ class MainActivity : Activity() {
             val accepted = exportSession.receive(if (resultCode == RESULT_OK) data else null)
             if (!accepted) return
             pickerOpen = false
-            if (resultCode != RESULT_OK || data == null) exportNotice = R.string.export_picker_cancelled
+            if (resultCode != RESULT_OK || data == null) {
+                batchPublication?.saves?.cancelPicker()
+                exportNotice = R.string.export_picker_cancelled
+            }
             if (active) {
                 val ready = exportSession.take()
                 if (ready != null) performExport(ready.first, ready.second)
@@ -2922,47 +2934,83 @@ class MainActivity : Activity() {
     private fun showBatchPreparation(tab: ExplorerTab<Uri>, snapshot: DirectoryResult.Entries,
                                      outcomes: List<BatchStagePlan.Outcome>) {
         if (!allowScopedSnapshot(tab,snapshot)) return
-        val labels = outcomes.map { item ->
-            val status = when (item.state) {
-                BatchStagePlan.State.SKIPPED -> R.string.batch_stage_skipped
-                BatchStagePlan.State.PREPARED -> R.string.batch_stage_prepared
-                BatchStagePlan.State.FAILED -> R.string.batch_stage_failed
-                BatchStagePlan.State.CANCELLED -> R.string.batch_stage_cancelled
-                BatchStagePlan.State.NOT_ATTEMPTED -> R.string.batch_stage_not_attempted
+        val scope = snapshot.treeIdentity ?: return
+        val fingerprints = outcomes.map { item ->
+            MergeSourceExclusion.fingerprint(DocumentsContract.buildDocumentUri(
+                scope.authority,item.row.source.documentId).toString())
+        }.toSet()
+        val session = ActiveBatch(tab.id,BatchSaveSession(scope,outcomes,fingerprints))
+        batchPublication = session
+        render()
+        showBatchPublication(tab,snapshot,session)
+    }
+
+    private fun showBatchPublication(tab: ExplorerTab<Uri>,snapshot: DirectoryResult.Entries,
+                                     session: ActiveBatch) {
+        if (batchPublication !== session || tab.id != session.tabId ||
+            !session.saves.matches(snapshot) || !allowScopedSnapshot(tab,snapshot)) return
+        val rows = session.saves.rows
+        val labels = rows.map { row ->
+            val item = row.outcome
+            val status = when (row.state) {
+                BatchSaveSession.State.SKIPPED -> R.string.batch_stage_skipped
+                BatchSaveSession.State.READY -> R.string.batch_stage_prepared
+                BatchSaveSession.State.FAILED_PREPARATION -> R.string.batch_stage_failed
+                BatchSaveSession.State.CANCELLED_PREPARATION -> R.string.batch_stage_cancelled
+                BatchSaveSession.State.NOT_ATTEMPTED -> R.string.batch_stage_not_attempted
+                BatchSaveSession.State.PICKING -> R.string.batch_save_picking
+                BatchSaveSession.State.COMMITTED -> R.string.batch_save_committed
+                BatchSaveSession.State.FAILED -> R.string.batch_save_failed
+                BatchSaveSession.State.CANCELLED -> R.string.batch_save_cancelled
+                BatchSaveSession.State.UNRESOLVED -> R.string.export_uncertain
             }
             getString(R.string.batch_row,DisplayLabel.safe(item.row.source.displayName).take(240),
                 getString(status)) + (item.operationId?.let { "\n"+it.toString() } ?: "")
         }.toTypedArray()
         lateinit var dialog: AlertDialog
         dialog = AlertDialog.Builder(this)
-            .setTitle(getString(R.string.batch_stage_summary,outcomes.count { it.receipt != null },outcomes.size))
+            .setTitle(getString(R.string.batch_save_summary,rows.count { it.state == BatchSaveSession.State.COMMITTED },
+                rows.size))
             .setItems(labels) { _,index ->
-                val item = outcomes.getOrNull(index) ?: return@setItems
-                val receipt = item.receipt ?: return@setItems
-                val entry = item.row.source
+                if (rows.getOrNull(index)?.state != BatchSaveSession.State.READY) return@setItems
                 consumeScopedDialog(dialog,tab,snapshot) {
-                    if (!previewGrantsPresent(tab.root,tab.trail.currentId,entry)) {
+                    if (batchPublication !== session) return@consumeScopedDialog
+                    val ticket = session.saves.begin(index,snapshot)
+                    if (ticket == null) {
                         exportNotice = R.string.export_interrupted
                         render()
                         return@consumeScopedDialog
                     }
-                    val authority = tab.root.authority ?: return@consumeScopedDialog
-                    val mime = entry.mimeType ?: return@consumeScopedDialog
-                    // One explicit picker only. Other prepared receipts stay
-                    // available by operation ID in private recovery.
+                    val entry = ticket.entry
+                    if (!previewGrantsPresent(tab.root,tab.trail.currentId,entry)) {
+                        session.saves.fail(ticket,BatchSaveSession.State.FAILED)
+                        exportNotice = R.string.export_interrupted
+                        render()
+                        return@consumeScopedDialog
+                    }
+                    val authority = requireNotNull(tab.root.authority)
+                    val mime = requireNotNull(entry.mimeType)
                     val request = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                         addCategory(Intent.CATEGORY_OPENABLE)
                         type = mime
                         putExtra(Intent.EXTRA_TITLE,entry.displayName)
                         flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                     }
-                    launchExportPicker(PendingExport(receipt,authority,entry.documentId,mime,
-                        sourceScope=ExportSourceScope.capture(tab.root,tab.trail.currentId,listOf(entry),snapshot)),request)
+                    launchExportPicker(PendingExport(ticket.receipt,authority,entry.documentId,mime,
+                        sourceScope=ExportSourceScope.capture(tab.root,tab.trail.currentId,listOf(entry),snapshot),
+                        batchTicket=ticket),request)
                 }
-            }.setPositiveButton(android.R.string.ok,null).create()
+            }.setPositiveButton(android.R.string.ok,null)
+            .setNeutralButton(R.string.batch_save_end,null).create()
         propertiesDialog = dialog
         dialog.setOnDismissListener { if (propertiesDialog === dialog) propertiesDialog = null }
         dialog.show()
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            consumeScopedDialog(dialog,tab,snapshot) {
+                if (batchPublication === session) batchPublication = null
+                render()
+            }
+        }
     }
 
     private fun showRenamePreview(snapshot: DirectoryResult.Entries, visible: List<DirectoryEntry>) {
@@ -3524,7 +3572,12 @@ class MainActivity : Activity() {
 
     @Suppress("DEPRECATION")
     private fun launchExportPicker(pending: PendingExport, request: Intent) {
+        fun failedBatchLaunch() {
+            pending.batchTicket?.let { batchPublication?.saves?.fail(it,BatchSaveSession.State.FAILED) }
+        }
+        if (pending.batchTicket == null) batchPublication = null
         if (!active || pickerOpen || !exportSession.begin(pending)) {
+            failedBatchLaunch()
             exportNotice = R.string.export_interrupted
             render()
             return
@@ -3532,6 +3585,7 @@ class MainActivity : Activity() {
         val requestCode = pickerRequestCodes.allocate()
         if (requestCode == null) {
             exportSession.clear()
+            failedBatchLaunch()
             exportNotice = R.string.export_interrupted
             render()
             return
@@ -3543,13 +3597,16 @@ class MainActivity : Activity() {
             pickerRequestCodes.clear()
             exportSession.clear()
             pickerOpen = false
+            failedBatchLaunch()
             exportNotice = R.string.export_failed
         }
         render()
     }
 
     private fun performExport(pending: PendingExport, target: Intent) {
-        if (!active || loading || pickerOpen) {
+        if (!active || loading || pickerOpen ||
+            (pending.batchTicket != null && batchPublication?.saves?.owns(pending.batchTicket) != true)) {
+            pending.batchTicket?.let { batchPublication?.saves?.fail(it,BatchSaveSession.State.FAILED) }
             exportNotice = R.string.export_interrupted
             render()
             return
@@ -3576,7 +3633,7 @@ class MainActivity : Activity() {
                     if (!sourceGranted()) throw SecurityException("Export source grant revoked")
                     sourceGuard?.requireCurrentContainment()
                     if (!sourceGranted()) throw SecurityException("Export source grant revoked")
-                    if (pending.recoveryExclusion != null) {
+                    val confirmed = if (pending.recoveryExclusion != null) {
                         exporter.exportMergedCreated(pending.receipt,target,pending.recoveryExclusion,
                             pending.mime,cancellation,::sourceGranted,observer)
                     } else if (pending.mergeSources != null) {
@@ -3586,8 +3643,9 @@ class MainActivity : Activity() {
                         exporter.exportPrivateCreatedWithCancellation(pending.receipt,target,pending.mime,
                             cancellation,{ !sourceGranted() },observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
-                        requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer)
-                    R.string.export_completed
+                        requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer,
+                        pending.batchTicket?.excludedTargets ?: emptySet())
+                    R.string.export_completed to confirmed
                 } catch (_: Exception) {
                     // Only report confirmed success from the actual receipt.
                     // A publication intent or unreadable journal requires
@@ -3596,8 +3654,8 @@ class MainActivity : Activity() {
                         AppCopyWorkspace.get(applicationContext).checkpoint(pending.receipt.operationId)
                             ?.takeIf { it.evidence == pending.receipt.evidence }?.progress?.phase
                     } catch (_: Exception) { null }
-                    if (phase == CopyPhase.VERIFIED) R.string.export_failed
-                    else R.string.export_uncertain
+                    (if (phase == CopyPhase.VERIFIED) R.string.export_failed
+                    else R.string.export_uncertain) to null
                 }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -3605,7 +3663,16 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     exportLoading = false
-                    exportNotice = outcome
+                    exportNotice = outcome.first
+                    pending.batchTicket?.let { ticket ->
+                        batchPublication?.saves?.let { saves ->
+                            val confirmed = outcome.second
+                            if (confirmed != null) {
+                                if (!saves.finish(ticket,confirmed)) exportNotice = R.string.export_uncertain
+                            } else saves.fail(ticket,if (outcome.first == R.string.export_failed)
+                                BatchSaveSession.State.FAILED else BatchSaveSession.State.UNRESOLVED)
+                        }
+                    }
                     if (tree != null && result == null) load() else render()
                 }
             }
@@ -7631,6 +7698,14 @@ class MainActivity : Activity() {
         })
         column.addView(button(R.string.template_title, active && !loading && !pickerOpen && !exportSession.busy) { showNewTextTemplate() })
         column.addView(button(R.string.recovery_title, active && !loading && !pickerOpen && !exportSession.busy) { manageRecovery() })
+        val batch = batchPublication
+        val batchTab = tabs.active
+        val batchListing = result as? DirectoryResult.Entries
+        if (batch != null && batchTab != null && batchTab.id == batch.tabId &&
+            batchListing != null && batch.saves.matches(batchListing)) {
+            column.addView(button(R.string.batch_save_review,active && !loading && !pickerOpen &&
+                !exportSession.busy) { showBatchPublication(batchTab,batchListing,batch) })
+        }
         column.addView(button(R.string.preview_cleanup_title, active && !loading && !pickerOpen && !exportSession.busy) {
             confirmClearPreviewFiles()
         })

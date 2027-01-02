@@ -70,6 +70,50 @@ class BatchCopyPolicyTest {
             assertEquals(BatchStagePlan.State.CANCELLED,cancelled.first().state)
             assertEquals(BatchStagePlan.State.SKIPPED,cancelled[1].state)
             assertTrue(cancelled.drop(2).all { it.state == BatchStagePlan.State.NOT_ATTEMPTED })
+            val hashes = selected.indices.map { i -> i.toString().repeat(64) }.toSet()
+            val allReady = requireNotNull(BatchStagePlan.create(source,selected,target))
+                .execute({ false }) { entry,id ->
+                    stager.stage(id,{ java.io.ByteArrayInputStream(ByteArray(requireNotNull(entry.sizeBytes).toInt())) },
+                        requireNotNull(entry.sizeBytes),entry.sizeBytes)
+                }
+            val saves = BatchSaveSession(requireNotNull(source.treeIdentity),allReady,hashes)
+            assertNull(saves.begin(1,source))
+            assertNull(saves.begin(0,source.copy(treeIdentity=null)))
+            assertNull(saves.begin(0,source.copy(entries=source.entries.map {
+                if (it === a) it.copy(sizeBytes=2) else it
+            })))
+            val fresh = source.copy(entries=source.entries.map { it.copy() })
+            val first = requireNotNull(saves.begin(0,fresh))
+            assertSame(fresh.entries.first(),first.entry)
+            assertEquals(hashes,first.excludedTargets)
+            assertNull(saves.begin(2,fresh))
+            val used = "a".repeat(64)
+            val output = java.io.ByteArrayOutputStream()
+            val actual = stager.exportNewDocument(first.receipt,object : NewDocumentTarget {
+                override val fingerprint = used
+                override fun checkEmpty() { assertEquals(0,output.size()) }
+                override fun openOutput(): java.io.OutputStream = output
+                override fun openRead() = java.io.ByteArrayInputStream(output.toByteArray())
+                override fun checkAfter(expectedBytes: Long) {
+                    assertEquals(expectedBytes,output.size().toLong())
+                }
+            })
+            assertTrue(saves.finish(first,actual))
+            assertEquals(CopyPhase.COMMITTED,stager.checkpoint(first.receipt.operationId)?.progress?.phase)
+            assertNull(saves.begin(0,fresh))
+            val second = requireNotNull(saves.begin(2,fresh))
+            assertTrue(used in second.excludedTargets)
+            assertFalse(saves.finish(first,NewDocumentReceipt(first.receipt.operationId,first.receipt.evidence,used)))
+            assertFalse(saves.finish(second,NewDocumentReceipt(second.receipt.operationId,second.receipt.evidence,used)))
+            assertEquals(BatchSaveSession.State.UNRESOLVED,saves.rows[2].state)
+            assertEquals(BatchSaveSession.State.COMMITTED,saves.rows[0].state)
+            assertNull(saves.begin(3,fresh))
+            val stopped = BatchSaveSession(requireNotNull(source.treeIdentity),allReady,hashes)
+            val picked = requireNotNull(stopped.begin(0,fresh))
+            stopped.cancelPicker()
+            assertEquals(BatchSaveSession.State.CANCELLED,stopped.rows[0].state)
+            assertFalse(stopped.finish(picked,NewDocumentReceipt(picked.receipt.operationId,picked.receipt.evidence,used)))
+            assertNull(stopped.begin(2,fresh))
         } finally { root.toFile().deleteRecursively() }
     }
     @Test fun targetConflictsUseCompatibilityCaseAndTrailingDots() {

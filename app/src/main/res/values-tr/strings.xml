@@ -267,8 +267,15 @@
     <string name="rename_no_proposal">Geçerli öneri yok</string>
     <string name="rename_row">%1$s → %2$s\n%3$s</string>
     <string name="rename_summary">%1$d / %2$d öneri listede uygun; yazma yetkisi yok</string>
+    <string name="batch_save_review">Toplu kaydetmeleri incele</string>
+    <string name="batch_save_summary">Doğrulanan aktarımlar: %1$d / %2$d</string>
+    <string name="batch_save_picking">Hedef seçiliyor</string>
+    <string name="batch_save_committed">Aktarım doğrulandı</string>
+    <string name="batch_save_failed">Aktarım doğrulanamadı; kalan kopyalar korundu</string>
+    <string name="batch_save_cancelled">Hedef seçimi iptal edildi; kalan kopyalar korundu</string>
+    <string name="batch_save_end">İncelemeyi bitir</string>
     <string name="batch_prepare_private">Özel kopyaları hazırla</string>
-    <string name="batch_prepare_confirm">%2$d dosyadan uygun olan %1$d tanesini doğrulanmış özel kurtarma kopyası olarak hazırla. Uygun olmayanlar atlanır. İlk hata veya iptalde durulur. Hedefe yazma ve kaynak silme yoktur. Bir dosyayı kaydetmek için hazır satırı seç; kalan kopyaları işlem kimliğiyle kurtarma bölümünden ayrı ayrı kaydedebilirsin.</string>
+    <string name="batch_prepare_confirm">%2$d dosyadan uygun olan %1$d tanesini doğrulanmış özel kurtarma kopyası olarak hazırla. Uygun olmayanlar atlanır. İlk hata veya iptalde durulur. Hedefe yazma ve kaynak silme yoktur. Hazır satırları tek tek seç. Başarılı kaydetmeden sonra toplu incelemeyi yeniden aç. Durdurulursa kalan kopyalar işlem kimliğiyle özel kurtarmada kalır.</string>
     <string name="batch_stage_skipped">Atlandı</string>
     <string name="batch_stage_prepared">Doğrulanmış özel kopya — kaydetmek için seç</string>
     <string name="batch_stage_failed">Hazırlama doğrulanamadı; kurtarma verisi kalmış olabilir</string>

@@ -267,8 +267,15 @@
     <string name="rename_no_proposal">No valid proposal</string>
     <string name="rename_row">%1$s → %2$s\n%3$s</string>
     <string name="rename_summary">%1$d of %2$d proposals available in snapshot; no write authority</string>
+    <string name="batch_save_review">Review batch saves</string>
+    <string name="batch_save_summary">Verified exports: %1$d / %2$d</string>
+    <string name="batch_save_picking">Choosing destination</string>
+    <string name="batch_save_committed">Export verified</string>
+    <string name="batch_save_failed">Export not confirmed; remaining copies retained</string>
+    <string name="batch_save_cancelled">Destination selection cancelled; remaining copies retained</string>
+    <string name="batch_save_end">End review</string>
     <string name="batch_prepare_private">Prepare private copies</string>
-    <string name="batch_prepare_confirm">Prepare %1$d eligible files out of %2$d as verified private recovery copies. Ineligible items are skipped. Stop on the first failure or cancellation. No destination writes or source deletion. Select a prepared row to save one file; remaining copies can be saved individually from recovery by operation ID.</string>
+    <string name="batch_prepare_confirm">Prepare %1$d eligible files out of %2$d as verified private recovery copies. Ineligible items are skipped. Stop on the first failure or cancellation. No destination writes or source deletion. Select prepared rows one at a time. Reopen the batch review after each successful save. If stopped, remaining copies stay in private recovery by operation ID.</string>
     <string name="batch_stage_skipped">Skipped</string>
     <string name="batch_stage_prepared">Verified private copy — select to save</string>
     <string name="batch_stage_failed">Preparation not confirmed; recovery may remain</string>
