@@ -590,9 +590,31 @@
         {
           "base": "eba192faed398f363fe589771896990f12785d66",
           "scope": "Bind SAF listing observations to exact authority/root/folder/parent namespace, enforce on raw and typed reads, destination inspection and active UI snapshot admission; immutable collected row list; focused cross-scope substitution regression; exact CI pending"
+        },
+        {
+          "source": "9a55d921b910ae656cb0d4228b16f3bdf0a1bdc4",
+          "foundation_run": 53230100160,
+          "job": 164841699579,
+          "planning_run": 53230100141,
+          "tests": 868,
+          "reports": 130,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact visible media collection source build, lint, signed standard/Connect passed; device not_run"
+        },
+        {
+          "source": "f2f19f857bace61ab8d001132c90021123023df6",
+          "foundation_run": 53231063842,
+          "planning_run": 53231063762,
+          "scope": "Exact listing namespace Planning passed; Foundation pending at observation"
+        },
+        {
+          "base": "f2f19f857bace61ab8d001132c90021123023df6",
+          "scope": "Shared scoped stream admission around actual read/skip/available/reset, sticky observed revocation and stream ownership; wired to raw SAF, typed virtual and selected media; one focused host regression; exact CI pending"
         }
       ],
-      "next_action": "Check cumulative Foundation (870 expected). Review remaining explicit direct shared-storage authorization and local/remote provider conformance gaps; preserve device-only qualification and distinguish scope evidence from stable object version or physical alias proof."
+      "next_action": "Verify exact cumulative Foundation (871 expected); review remaining local direct provider access and provider conformance gates rather than repeat narrow tests. Physical permission and latency behavior, stable object version and direct/shared access remain unqualified."
     },
     {
       "id": "RP-004",

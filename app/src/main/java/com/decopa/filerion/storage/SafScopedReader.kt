@@ -11,6 +11,7 @@ import com.decopa.filerion.core.DirectoryEntry
 import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.TreeReadScope
+import com.decopa.filerion.core.ScopedInputObservation
 import java.io.InputStream
 import java.io.IOException
 
@@ -24,24 +25,30 @@ internal class SafScopedReader(private val context: Context) {
      * still independently verified by withTarget before and after the action. */
     internal fun requireReadGrants(tree: Uri,parentId: String?,target: Uri,
                                   cancellation: CancellationSignal) {
-        cancellation.throwIfCanceled()
+        readGrantCheck(tree,parentId,target,cancellation)()
+    }
+
+    internal fun readGrantCheck(tree: Uri,parentId: String?,target: Uri,
+                                cancellation: CancellationSignal): () -> Unit {
         val parent = parentId ?: DocumentsContract.getTreeDocumentId(tree)
         val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree,parent)
-        if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
-            throw SecurityException("Scoped read grant revoked")
-        cancellation.throwIfCanceled()
+        return {
+            cancellation.throwIfCanceled()
+            if (!hasRead(tree) || !hasRead(parentUri) || !hasRead(target))
+                throw SecurityException("Scoped read grant revoked")
+            cancellation.throwIfCanceled()
+        }
     }
 
     fun <T> read(tree: Uri, parentId: String?, entry: DirectoryEntry,
                  snapshot: DirectoryResult.Entries, cancellation: CancellationSignal,
                  consume: (() -> InputStream, () -> Boolean, Long?) -> T): T =
         withVerifiedTarget(tree, parentId, entry, snapshot, cancellation) { target, observed ->
-            consume({
-                requireReadGrants(tree,parentId,target,cancellation)
+            ScopedInputObservation.consume(readGrantCheck(tree,parentId,target,cancellation),{
                 val descriptor = context.contentResolver.openFileDescriptor(target, "r", cancellation)
                     ?: throw IOException("Missing preview stream")
                 descriptor.observedInputStream()
-            }, { cancellation.isCanceled }, observed.sizeBytes)
+            }) { open -> consume(open,{ cancellation.isCanceled },observed.sizeBytes) }
         }
 
     fun <T> withVerifiedTarget(tree: Uri, parentId: String?, entry: DirectoryEntry,

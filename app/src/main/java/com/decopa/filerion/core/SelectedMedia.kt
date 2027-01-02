@@ -40,7 +40,9 @@ internal object SelectedMedia {
                     throw IOException("Unsupported media representation")
                 check()
                 val limit = minOf(MAX_ITEM_BYTES,remaining)
-                val evidence = StagedCopy.hashBounded({ check(); open(row,limit) },limit,buffer,cancelled)
+                val evidence = ScopedInputObservation.consume(::check,{ open(row,limit) }) { source ->
+                    StagedCopy.hashBounded(source,limit,buffer,cancelled)
+                }
                 check()
                 if (mime(row) != type) throw IOException("Media representation changed")
                 check()

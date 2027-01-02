@@ -12,6 +12,7 @@ import com.decopa.filerion.core.PrivateCopyStager
 import com.decopa.filerion.core.PrivateStageReceipt
 import com.decopa.filerion.core.TransferProgress
 import com.decopa.filerion.core.VirtualRepresentation
+import com.decopa.filerion.core.ScopedInputObservation
 import java.io.IOException
 import java.util.UUID
 
@@ -44,12 +45,11 @@ internal class SafVirtualRepresentation(private val context: Context) {
                     scoped.requireReadGrants(tree,parentId,target,cancellation)
                 }
                 checkOffer()
-                consume({
-                    scoped.requireReadGrants(tree,parentId,target,cancellation)
+                ScopedInputObservation.consume(scoped.readGrantCheck(tree,parentId,target,cancellation),{
                     val fd = context.contentResolver.openTypedAssetFileDescriptor(target,mime,null,cancellation)
                         ?: throw IOException("Missing typed representation")
                     fd.observedInputStream(ExportPolicy.MAX_BYTES) { cancellation.isCanceled }
-                },{ cancellation.isCanceled },null)
+                }) { open -> consume(open,{ cancellation.isCanceled },null) }
                 checkOffer()
             }
         }
