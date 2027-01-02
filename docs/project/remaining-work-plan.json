@@ -663,9 +663,27 @@
         {
           "base": "3ea54bd4f8157733172f8968425eb75d41cdb0ab",
           "scope": "Publication source guard retains original namespace across picker, rechecks exact ancestor/current grants and containment before any exporter call, deduplicates shared observations, rejects unbound scopes, checks local grants during publication; storage generation now also gates private export. Focused regression; exact CI pending"
+        },
+        {
+          "source": "f2f19f857bace61ab8d001132c90021123023df6",
+          "foundation_run": 53231063842,
+          "job": 164846033642,
+          "tests": 870,
+          "failures": 0,
+          "scope": "Latest fully verified Android candidate at observation"
+        },
+        {
+          "source": "1f4e385ce15a3870c450604f923a488a0d3415b7",
+          "planning_run": 53232839691,
+          "foundation_run": 53232839697,
+          "scope": "Export source scope Planning passed; Foundation pending at observation"
+        },
+        {
+          "base": "1f4e385ce15a3870c450604f923a488a0d3415b7",
+          "scope": "Versioned scoped operation capability observation (unknown provider version, exact snapshot freshness, policy/advertisement distinction), wired to SAF admission and properties; target grant checks during SafeCore publication with sticky denial and protected unresolved checkpoint. Two focused regressions; cumulative CI pending."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (873 expected). Then consolidate remaining RP-003 capability/conformance evidence and explicitly identify shared direct-path and device/version/alias limits. No full-scope acceptance by assumption; progress other admitted SafeCore work when dependencies permit."
+      "next_action": "Verify exact cumulative Foundation (875 expected). Resolve failures first. Review and disposition remaining full direct shared-storage, provider conformance/version/alias and device gaps; move independent admitted SafeCore implementation forward without declaring full RP-003 product PASS."
     },
     {
       "id": "RP-004",

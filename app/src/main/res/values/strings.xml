@@ -860,4 +860,8 @@
     <string name="visible_media_end">No additional row was observed in this query. This does not establish collection completeness or global absence.</string>
     <string name="visible_media_changed">Media collection changed. Refresh to start again.</string>
     <string name="visible_media_failed">Visible collection unavailable, changed or invalid. No partial result retained.</string>
+    <string name="provider_op_raw_read">Original byte read</string>
+    <string name="provider_op_typed_export">Typed representation export</string>
+    <string name="provider_cap_conditional">Conditional; live verification required</string>
+    <string name="provider_cap_unsupported">Not supported for this representation</string>
 </resources>

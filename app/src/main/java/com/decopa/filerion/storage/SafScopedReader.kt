@@ -12,6 +12,7 @@ import com.decopa.filerion.core.DirectoryListing
 import com.decopa.filerion.core.DirectoryResult
 import com.decopa.filerion.core.TreeReadScope
 import com.decopa.filerion.core.ScopedInputObservation
+import com.decopa.filerion.core.ProviderCapabilityRegistry
 import java.io.InputStream
 import java.io.IOException
 
@@ -82,6 +83,10 @@ internal class SafScopedReader(private val context: Context) {
         val resolver = context.contentResolver
         val uris = scope.documentIds.associateWith { DocumentsContract.buildDocumentUriUsingTree(tree,it) }
         val target = uris.getValue(scope.target)
+        val capability = ProviderCapabilityRegistry.observe(entry,snapshot)
+            ?: throw IOException("Missing scoped capability observation")
+        val operation = if (virtual) ProviderCapabilityRegistry.Operation.TYPED_EXPORT
+            else ProviderCapabilityRegistry.Operation.RAW_READ
         fun checkReadGrants() {
             cancellation.throwIfCanceled()
             if (!scope.grantsPresent({ hasRead(tree) },{ hasRead(uris.getValue(it)) }))
@@ -128,6 +133,8 @@ internal class SafScopedReader(private val context: Context) {
             return actual
         }
         checkScope()
+        if (capability.assess(operation,snapshot,true).state != ProviderCapabilityRegistry.State.CONDITIONAL)
+            throw IOException("Representation not admitted by adapter policy")
         val before = checkMetadata()
         checkScope()
         val preview = action(target, before)

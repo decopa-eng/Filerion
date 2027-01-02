@@ -295,6 +295,46 @@ class NewDocumentExportTest {
         assertEquals(identity, stager.checkpoint(id)?.externalTargetSha256)
     }
 
+    @Test fun observedTargetRevocationStopsPublicationAndPreservesProtectedStage() {
+        val root = temporary.newFolder().toPath()
+        val stager = PrivateCopyStager(root)
+        val receipt = stager.stage(id,::source,3)
+        var granted = true
+        val access = PublicationAccess { granted }
+        var readback = false
+        var bytes = byteArrayOf()
+        val target = object : NewDocumentTarget {
+            override val fingerprint = identity
+            override fun checkEmpty() { access.requireCurrent() }
+            override fun openOutput(): OutputStream = object : ByteArrayOutputStream() {
+                override fun write(b: ByteArray,off: Int,len: Int) {
+                    super.write(b,off,len)
+                    granted = false
+                }
+                override fun close() {
+                    bytes = toByteArray()
+                }
+            }
+            override fun openRead(): ByteArrayInputStream {
+                readback = true
+                throw AssertionError("Denied target readback")
+            }
+            override fun checkAfter(expectedBytes: Long) = error("Denied target confirmed")
+        }
+        try {
+            stager.exportNewDocument(receipt,target) { access.requireCurrent(); false }
+            fail("Denied publication accepted")
+        } catch (_: SecurityException) {}
+        assertFalse(readback)
+        assertArrayEquals("abc".toByteArray(),bytes)
+        assertArrayEquals(bytes,Files.readAllBytes(root.resolve("$id.stage")))
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(id)?.progress?.phase)
+        granted = true
+        try { access.requireCurrent(); fail("Restored grant reused") }
+        catch (_: SecurityException) {}
+        expectIo { stager.exportNewDocument(receipt,Target(identity)) }
+    }
+
     @Test fun cancellationBeforeEffectLeavesStageVerified() {
         val stager = PrivateCopyStager(temporary.newFolder().toPath())
         val receipt = stager.stage(id, ::source, 3)

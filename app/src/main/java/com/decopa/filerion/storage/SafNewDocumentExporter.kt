@@ -125,10 +125,22 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
         val needed = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         if ((result.flags and needed) != needed) throw SecurityException("Missing picker grants")
         val resolver = context.contentResolver
+        val access = com.decopa.filerion.core.PublicationAccess {
+            context.checkUriPermission(uri,Process.myPid(),Process.myUid(),needed) ==
+                PackageManager.PERMISSION_GRANTED
+        }
         fun checkGrants() {
             checkCancellation()
-            if (context.checkUriPermission(uri, Process.myPid(), Process.myUid(), needed) !=
-                PackageManager.PERMISSION_GRANTED) throw SecurityException("Export grant revoked")
+            access.requireCurrent()
+            checkCancellation()
+        }
+        // StagedCopy checks cancellation around each read/write iteration,
+        // and again before journal confirmation. Latch observed target
+        // denial there too, not only at descriptor and metadata boundaries.
+        fun stopOrCheckTarget(): Boolean {
+            if (stopped()) return true
+            access.requireCurrent()
+            return stopped()
         }
         fun metadata(expectedSize: Long) {
             checkGrants()
@@ -192,8 +204,8 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             }
             override fun checkAfter(expectedBytes: Long) = metadata(expectedBytes)
         }
-        return if (mergeSources == null) stager.exportNewDocumentObserved(receipt,target,progress,::stopped)
-            else stager.exportMergedDocument(receipt,target,mergeSources,progress,::stopped)
+        return if (mergeSources == null) stager.exportNewDocumentObserved(receipt,target,progress,::stopOrCheckTarget)
+            else stager.exportMergedDocument(receipt,target,mergeSources,progress,::stopOrCheckTarget)
     }
 
 }

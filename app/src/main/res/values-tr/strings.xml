@@ -860,4 +860,8 @@
     <string name="visible_media_end">Bu sorguda ek kayıt gözlemlenmedi. Bu, koleksiyonun tamamlandığını veya cihazda başka medya olmadığını kanıtlamaz.</string>
     <string name="visible_media_changed">Medya koleksiyonu değişti. Yenilemek için tekrar listeleyin.</string>
     <string name="visible_media_failed">Görünür koleksiyon kullanılamıyor, değişmiş veya geçersiz. Kısmi sonuç saklanmadı.</string>
+    <string name="provider_op_raw_read">Özgün bayt okuma</string>
+    <string name="provider_op_typed_export">Dönüştürülmüş biçim aktarımı</string>
+    <string name="provider_cap_conditional">Koşullu; güncel doğrulama gerekli</string>
+    <string name="provider_cap_unsupported">Bu temsil biçiminde desteklenmiyor</string>
 </resources>

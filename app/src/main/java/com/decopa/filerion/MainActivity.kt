@@ -1047,23 +1047,34 @@ class MainActivity : Activity() {
         dialog.show()
     }
 
-    private fun providerHintsText(entry: DirectoryEntry): String {
-        val hints = entry.providerHints ?: return getString(R.string.provider_hints_unknown)
-        val rows = listOf(R.string.provider_op_write to hints.write,
-            R.string.provider_op_create to hints.create,
-            R.string.provider_op_rename to hints.rename,
-            R.string.provider_op_copy to hints.copy,
-            R.string.provider_op_move to hints.move,
-            R.string.provider_op_delete to hints.delete,
-            R.string.provider_op_remove to hints.remove)
-        val lines = rows.map { (op,hint) ->
-            getString(R.string.provider_hint_row,getString(op),getString(when (hint) {
-                com.decopa.filerion.core.ProviderFlagHint.UNKNOWN -> R.string.provider_hint_unknown
+    private fun providerHintsText(entry: DirectoryEntry,snapshot: DirectoryResult.Entries): String {
+        val observation = com.decopa.filerion.core.ProviderCapabilityRegistry.observe(entry,snapshot)
+            ?: return getString(R.string.provider_hints_unknown)
+        fun assess(operation: com.decopa.filerion.core.ProviderCapabilityRegistry.Operation) =
+            observation.assess(operation,snapshot,true)
+        val rows = listOf(R.string.provider_op_write to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.WRITE,
+            R.string.provider_op_create to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.CREATE,
+            R.string.provider_op_rename to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.RENAME,
+            R.string.provider_op_copy to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.COPY,
+            R.string.provider_op_move to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.MOVE,
+            R.string.provider_op_delete to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.DELETE,
+            R.string.provider_op_remove to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.REMOVE)
+        val lines = rows.map { (label,operation) ->
+            getString(R.string.provider_hint_row,getString(label),getString(when (assess(operation).hint) {
                 com.decopa.filerion.core.ProviderFlagHint.NOT_ADVERTISED -> R.string.provider_hint_not_advertised
                 com.decopa.filerion.core.ProviderFlagHint.ADVERTISED_UNQUALIFIED -> R.string.provider_hint_advertised
+                else -> R.string.provider_hint_unknown
             }))
         }
-        return (listOf(getString(R.string.provider_hints_notice))+lines).joinToString("\n")
+        val representation = listOf(R.string.provider_op_raw_read to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.RAW_READ,
+            R.string.provider_op_typed_export to com.decopa.filerion.core.ProviderCapabilityRegistry.Operation.TYPED_EXPORT).map { (label,operation) ->
+            getString(R.string.provider_hint_row,getString(label),getString(when (assess(operation).state) {
+                com.decopa.filerion.core.ProviderCapabilityRegistry.State.CONDITIONAL -> R.string.provider_cap_conditional
+                com.decopa.filerion.core.ProviderCapabilityRegistry.State.UNSUPPORTED -> R.string.provider_cap_unsupported
+                else -> R.string.provider_hint_unknown
+            }))
+        }
+        return (listOf(getString(R.string.provider_hints_notice))+representation+lines).joinToString("\n")
     }
 
     private fun showProperties(entry: DirectoryEntry, snapshot: DirectoryResult.Entries) {
@@ -1090,7 +1101,7 @@ class MainActivity : Activity() {
             getString(R.string.property_size, size),
             getString(R.string.property_modified, modified),
             getString(R.string.property_snapshot_notice),
-            providerHintsText(entry)
+            providerHintsText(entry,snapshot)
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
         if (entry.virtualDocument == true) {
