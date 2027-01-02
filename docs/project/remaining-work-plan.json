@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-006",
+  "next_task": "RP-007",
   "next_implementation": "RP-007",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -1687,7 +1687,7 @@
         "RP-004",
         "RP-005"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-002",
         "REQ-005",
@@ -1877,13 +1877,31 @@
         {
           "base": "ac7d1b8079e80649f375dffef872c3b090c67c7b",
           "scope": "Prepared folder plan candidate promoted after exact passing previous cumulative Foundation and unchanged parent; new source not yet built."
+        },
+        {
+          "source": "ed2ee02439e0f2948211cdb09124e04facb6d0ab",
+          "foundation_run": 53250690308,
+          "job": 164907042031,
+          "planning_run": 53250690333,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5963965,
+          "apk_sha256": "3da849ceb7c2e9d7fd07d57d129330dc7704d83e51dc1ea91e46c0e2a3590f53",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed. BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount, SubtreeAnalysisTest.nestedTotalsAndBudgetsNeverClaimMoreThanObserved and duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport passed. Device runtime and release not_run."
+        },
+        {
+          "date": "2027-01-02",
+          "scope": "Bounded software verification supported by nine-criterion disposition and exact cumulative CI: single fresh-document copy, bounded batch private staging and explicit per-item picker, complete bounded source-folder plan and individually selected nested-file export. Full automatic recursive hierarchy publication, empty-folder creation, generic exclusive creation and physical identity/durability are not admitted, not owner-excluded and remain explicit original-scope residuals. No full-scope accepted or canonical PASS."
         }
       ],
       "residual_blockers": [
-        "Folder plan and scoped per-file export require exact changed-source CI; actual provider picker, grants, containment, storage errors and physical behavior remain unqualified.",
-        "Automatic recursive hierarchy publication including empty folders is not admitted by current SAF contract; existing fresh-document picker supports explicitly selected individual file only. No generic exclusive folder creation or physical alias proof."
+        "Actual provider picker, grants, containment, storage errors, physical aliases and device behavior remain unqualified.",
+        "Automatic recursive hierarchy publication including empty folders is not admitted by the existing SAF contract; this original-scope capability remains open, not owner-excluded. Existing fresh-document picker supports explicit individual file only."
       ],
-      "next_action": "Verify promoted folder-plan exact cumulative Foundation (875 expected) and Planning; inspect only concrete failures. Use existing nine-criterion disposition to assess bounded software verification while preserving unimplemented recursive hierarchy and physical gates; do not imply full acceptance."
+      "next_action": "Bounded admitted software verified. Reopen only concrete defect or newly qualified recursive/hierarchy adapter; retain original-scope and physical residuals for applicable gates."
     },
     {
       "id": "RP-007",
@@ -1961,13 +1979,31 @@
             "conclusion": null
           },
           "prior_planning": 53250690333
+        },
+        {
+          "source": "ed2ee02439e0f2948211cdb09124e04facb6d0ab",
+          "foundation_run": 53250690308,
+          "job": 164907042031,
+          "planning_run": 53250690333,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5963965,
+          "apk_sha256": "3da849ceb7c2e9d7fd07d57d129330dc7704d83e51dc1ea91e46c0e2a3590f53",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed. BatchCopyPolicyTest.availableRowsKeepExactObjectsAndByteCount, SubtreeAnalysisTest.nestedTotalsAndBudgetsNeverClaimMoreThanObserved and duplicateIdentityDeniedScopeAndCancellationNeverReturnEarlierReport passed. Device runtime and release not_run."
+        },
+        {
+          "base": "2cfb85d3277b3dcb47d44d6b72ff366826ff4eab",
+          "scope": "Independent read-only rename review candidate promoted after exact passing RP-006 cumulative CI. New source has not yet been compiled or tested."
         }
       ],
       "residual_blockers": [
-        "RP-006 exact cumulative evidence required before dependent mutation work; only independent read-only rename review started.",
-        "No qualified provider conditional version/no-replace or transactional rename/move/replace adapter; physical atomicity, durability and alias guarantees unverified."
+        "No qualified provider conditional version/no-replace or transactional rename/move/replace adapter; physical atomicity, durability and alias guarantees unverified.",
+        "Read-only rename dependency and fresh snapshot review requires exact changed-source build/lint/regression. RP-006 recursive hierarchy residual does not authorize dependent generic mutation."
       ],
-      "next_action": "After prior Foundation finishes, inspect any actual failures, promote candidate on unchanged main and verify exact cumulative build/lint and focused tests. Preserve source/target on unqualified mutation and assess actual provider contracts before enabling any effect."
+      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning; inspect any actual failures. Define provider conditional exact-version, no-replace, durable target and recovery contracts, and enable only actually admitted candidate adapters. Do not infer source removal authority from hash, flags, descriptor or HTTP success."
     },
     {
       "id": "RP-008",
