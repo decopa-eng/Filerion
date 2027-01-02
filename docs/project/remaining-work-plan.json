@@ -3177,13 +3177,31 @@
             "conclusion": "success"
           },
           "prior_planning": 53263999785
+        },
+        {
+          "source": "2009b9ab2307f39b79a89138c43aed4d61c5cf68",
+          "foundation_run": 53263999787,
+          "job": 164949182372,
+          "planning_run": 53263999785,
+          "tests": 898,
+          "reports": 137,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6199017,
+          "apk_sha256": "752f2a51e183a6b1573f85b0ff73854c628f335081608c587a896a981c563f1c",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; ForegroundDisclosureTest and all three WorkspaceAccessBrokerTest methods passed. API29 lint error corrected. Candidate broker has no production profile/auth adapter; actual Android runtime, OS credential result and release not_run."
+        },
+        {
+          "base": "d2c5dd0c9106a429f259351d00c7eb77268272b2",
+          "scope": "Manual Explorer credential lock candidate promoted after preceding exact CI success and unchanged main. New production UI path and two host gate tests require exact changed-source CI; not an app-wide or multi-instance lock or profile isolation claim."
         }
       ],
       "residual_blockers": [
-        "Preceding API29 correction and access broker, and new Explorer credential lock candidate require exact changed-source Foundation (900 expected) and Planning.",
+        "Manual Explorer lock candidate requires exact changed-source Foundation (900 expected) and Planning.",
         "Actual platform credential/lifecycle behavior and persistence under process death or storage failure require device qualification. App-wide automatic lock, multiple Activity instances, persistent profile catalog and per-profile grant/storage/derivative ownership remain open; manual Explorer lock not encryption."
       ],
-      "next_action": "Read preceding Foundation 53263999787 result, correct actual failures, then promote rp010-explorer-credential-lock-candidate on unchanged main and verify exact cumulative Foundation (900 expected) and Planning. Implement actual profile catalog and partition admission before enabling switches; do not treat manual Explorer lock as app-wide or key isolation."
+      "next_action": "Verify exact cumulative Foundation (900 expected) and Planning. Correct actual failures only. Implement persistent profile catalog and partition admission before enabling profile switches, without treating Explorer lock as app-wide or key isolation."
     },
     {
       "id": "RP-011",
