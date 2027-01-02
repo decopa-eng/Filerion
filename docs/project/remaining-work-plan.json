@@ -249,7 +249,7 @@
       "depends_on": [
         "RP-001"
       ],
-      "status": "blocked",
+      "status": "accepted",
       "requirement_ids": [
         "REQ-119",
         "REQ-241",
@@ -277,7 +277,24 @@
         "Actual receipt or explicit blocker"
       ],
       "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
-      "blocker": "Owner must choose profile semantics A/B/C, original project license and production distribution/signing authority. No assumptions; unrelated implementation proceeds."
+      "evidence": [
+        {
+          "date": "2027-01-02",
+          "document": "docs/project/RP-002-OWNER-DECISIONS.md",
+          "directive": "FIL-DIR-010",
+          "decisions": {
+            "profiles": "A_app_local",
+            "license": "GPL-3.0-only",
+            "channel": "GitHub Releases",
+            "signing": "delegated automated persistent key via protected GitHub Actions Secrets"
+          },
+          "scope": "Owner decisions and documented delegated technical method; secure key provisioning remains blocked at RP-043/RP-049; no product verdict, dependency admission or release approval."
+        }
+      ],
+      "residual_blockers": [
+        "Current GitHub connector does not expose authorized Secrets write/protected persistent key custody. Resolve before production signing; no owner key handling requested.",
+        "Actual dependency license/source distribution clearance and final release authorization remain required."
+      ]
     },
     {
       "id": "RP-003",
@@ -1708,7 +1725,14 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "owner_decision": {
+        "date": "2027-01-02",
+        "choice": "A_app_local",
+        "document": "docs/project/TST-286-PROFILE-ISOLATION-DESIGN.md",
+        "status": "approved",
+        "remaining": "RP-010/RP-026 prerequisites and architecture Gate 1, implementation and actual device isolation proof."
+      }
     },
     {
       "id": "RP-028",
@@ -2579,7 +2603,15 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "owner_decision": {
+        "date": "2027-01-02",
+        "license": "GPL-3.0-only",
+        "distribution": "GitHub Releases",
+        "signing_method": "protected persistent project key; automated free Actions",
+        "document": "docs/project/RELEASE-SIGNING-POLICY.md",
+        "remaining": "Secure authorized key provisioning and protected recovery custody unavailable through current connector; corresponding-source/notice qualification, signer continuity and release authorization remain open."
+      }
     },
     {
       "id": "RP-044",
@@ -2805,7 +2837,15 @@
         "Actual scenario outcome and sanitized evidence",
         "Canonical acceptance and finding disposition"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "owner_decision": {
+        "date": "2027-01-02",
+        "license": "GPL-3.0-only",
+        "distribution": "GitHub Releases",
+        "signing_method": "protected persistent project key; automated free Actions",
+        "document": "docs/project/RELEASE-SIGNING-POLICY.md",
+        "remaining": "Secure authorized key provisioning and protected recovery custody unavailable through current connector; corresponding-source/notice qualification, signer continuity and release authorization remain open."
+      }
     },
     {
       "id": "RP-050",

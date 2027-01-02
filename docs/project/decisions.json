@@ -1,5 +1,5 @@
 {
-  "revision": 3,
+  "revision": 4,
   "decisions": [
     {
       "id": "ADR-001",
@@ -68,6 +68,36 @@
       ],
       "document": "RESEARCH-REPLAN-DECISION.md",
       "limitation": "Planning decision only; no product, release or dependency acceptance."
+    },
+    {
+      "id": "ADR-004",
+      "title": "App-local workspace profiles",
+      "status": "owner_approved",
+      "directive": "FIL-DIR-010",
+      "research": [],
+      "sources": [],
+      "document": "TST-286-PROFILE-ISOLATION-DESIGN.md",
+      "limitation": "App-local logical isolation only; no OS/work-profile or account-backed identity; architecture, integration and product acceptance open."
+    },
+    {
+      "id": "ADR-005",
+      "title": "GPL version 3 and GitHub Releases",
+      "status": "owner_approved",
+      "directive": "FIL-DIR-010",
+      "research": [],
+      "sources": [],
+      "document": "RP-002-OWNER-DECISIONS.md",
+      "limitation": "GPL-3.0-only interpretation for original software; third-party licensing and corresponding-source qualification separate. No immediate release authority."
+    },
+    {
+      "id": "ADR-006",
+      "title": "Delegated persistent APK signing",
+      "status": "accepted_policy_provisioning_blocked",
+      "directive": "FIL-DIR-010",
+      "research": [],
+      "sources": [],
+      "document": "RELEASE-SIGNING-POLICY.md",
+      "limitation": "No secret-write mechanism exposed by current connector; no production key created, no credential storage, no signing or release performed. RP-043/049 enforce secure provisioning and update qualification."
     }
   ]
 }

@@ -17,7 +17,11 @@ Brand name, tagline, Trust Blue palette (A), and the metallic hexagonal folder/F
 
 [Original PNG](assets/branding/filerion-trust-blue-brand-board.png) — integrity metadata is recorded in the brand identity document. Do not substitute another design without owner approval.
 
-Feature scope, technical architecture, supported Android versions, distribution and licensing are not yet decided. Branding approval is not feature implementation or release approval.
+The owner selected app-local profiles, GNU GPL version 3 for original FILERION source code (GPL-3.0-only), and GitHub Releases as the initial APK distribution channel on 2027-01-02. This is a channel and licensing decision, not release approval. See [owner decisions](docs/project/RP-002-OWNER-DECISIONS.md). Feature qualification and production signing remain separate gates.
+
+## License
+
+Original FILERION software source and build/test scripts are licensed under [GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`). Third-party materials retain their original licenses and notices; this statement does not relicense them or grant trademark/brand rights. See [licensing policy](docs/project/OPEN-SOURCE-POLICY.md).
 
 ## Project execution and research
 

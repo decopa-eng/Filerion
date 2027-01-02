@@ -5,6 +5,8 @@
 | [Agent instructions](../AGENTS.md) | How every future agent works |
 | [Current state](../PROJECT-STATE.md) | Resume point and blockers |
 | [Owner directives](project/DIRECTIVES.md) | Approved instructions vs proposals |
+| [RP-002 owner decisions](project/RP-002-OWNER-DECISIONS.md) | Approved app-local profiles, GPLv3, GitHub Releases and signing delegation |
+| [Release signing policy](project/RELEASE-SIGNING-POLICY.md) | Stable signing identity, secret custody and release gate |
 | [Work plan](project/WORK-PLAN.md) | Phases and both mandatory replans |
 | [Remaining plan v4.0](project/REMAINING-WORK-PLAN-v4.md) | Active 50-task sequence, measurable acceptance, five review passes |
 | [Remaining machine register](project/remaining-work-plan.json) | RP IDs, dependencies, status, 455 original criteria and 143 finding links |

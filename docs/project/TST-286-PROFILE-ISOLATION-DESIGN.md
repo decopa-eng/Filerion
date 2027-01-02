@@ -1,7 +1,7 @@
 # TST-286 — profile and private-data isolation design gate
 
 **Date:** 2026-12-29  
-**Status:** design proposal; owner decision required before implementation  
+**Status:** owner selected option A on 2027-01-02; architecture and implementation gates remain open  
 **Product test status:** `not_run`  
 **Evidence status:** unmatched direct evidence  
 **Scope:** WP-05 / FLR-06
@@ -14,7 +14,7 @@ The product test TST-286 requires at least two profiles, opted-in text, a vault 
 
 ## 2. First owner decision — what does “profile” mean?
 
-Choose one product concept before implementation:
+Owner decision: option A, app-local workspace profiles. The alternatives remain historical context:
 
 | Option | Meaning | Consequences |
 |---|---|---|
@@ -22,9 +22,9 @@ Choose one product concept before implementation:
 | B. Android OS user/work profile | Separate Android user or managed work-profile installation | Android owns user separation; Filerion should not pretend it can switch, enumerate or manage OS users. Cross-profile access depends on platform/admin policy. |
 | C. Account/sync profile | Identity backed by an online account or remote synchronization | Requires account lifecycle, authentication, server-side tenancy, recovery, network policy and threat model. This is a materially larger product scope. |
 
-**Proposal, not an adopted decision:** A is the smallest coherent Filerion-owned feature if the intent is to keep unrelated data sets separate inside one app install. It must not be described as equivalent to Android OS multi-user isolation. If OS-level isolation is intended, select B instead. Do not implement C implicitly.
+**Adopted product semantics (FIL-DIR-010):** A. Profiles partition app-owned data within one installation; they are not Android OS user isolation or online accounts. Do not implement B/C implicitly. [Owner decision](RP-002-OWNER-DECISIONS.md).
 
-## 3. Required identity and ownership contracts (only after decision A)
+## 3. Required identity and ownership contracts (decision A adopted)
 
 - Generate an opaque, immutable, random profile ID. Display names are labels only and never security identities.
 - Bind every derived object to `profileId + source identity + source version + grant epoch + feature/model version`. A tab ID, URI string, path or provider display name is not a profile identity.
@@ -33,7 +33,7 @@ Choose one product concept before implementation:
 - Store profile-owned Vault metadata and key envelopes with a profile binding. A device key or vault ID alone must not authorize another profile. Recovery export must preserve this binding and must not silently merge profiles.
 - Keep SAF grants independent from profile identity: an Android URI grant is platform authority, not proof of ownership by a profile. The app's profile-to-grant association must be explicit, rechecked at use, and invalidated on revocation. No persisted grant is added without a separate decision.
 - Cross-profile search, previews, clipboard/share intents, recents, caches, notifications, logs and temporary files must fail closed. No profile identifier or user-controlled label is accepted as an authorization token.
-- Profile deletion must revoke workers, stop/close index stores, delete profile-owned derivatives and journals, and leave external source documents untouched. Interrupted deletion must be resumable and never expose a half-deleted profile as active.
+- Profile deletion must revoke workers, stop/close index stores, delete only disposable profile-owned derivatives, preserve protected or unresolved SafeCore journals and recovery payloads until separately and safely disposed, and leave external source documents untouched. Interrupted deletion must be resumable and never expose a half-deleted profile as active.
 
 ## 4. Transaction and concurrency model
 
@@ -52,7 +52,7 @@ Choose one product concept before implementation:
 5. Change the source version while indexing; reject stale publication and require a fresh authorized observation.
 6. Interrupt the index generation before publish and after atomic switch; incomplete generations are never queryable and the previous verified generation remains intact.
 7. Switch profiles while a query/preview is pending; late results from A cannot render in B.
-8. Delete A; confirm only A-owned records, indexes, journals and ephemeral files are removed, B remains intact, and original SAF documents are unchanged.
+8. Delete A; confirm only admitted A-owned records, indexes and ephemeral derivatives are removed; unresolved journals/payloads remain protected and explicitly reconcilable, B remains intact, and original SAF documents are unchanged.
 
 Record test seeds and synthetic fixture digests only. Product PASS requires Android instrumentation/device evidence for lifecycle, process death, provider revocation and actual storage behavior; host tests alone are insufficient.
 
@@ -66,13 +66,13 @@ Record test seeds and synthetic fixture digests only. Product PASS requires Andr
 
 ## 7. Decision and implementation gates
 
-- **Gate 0 — product owner:** select A, B or C and confirm whether profiles are expected within one installation.
+- **Gate 0 — product owner: accepted** on 2027-01-02; A, profiles within one installation.
 - Gate 1 — architecture: approve identity, profile-owned data inventory, deletion/recovery semantics and backup exclusion.
 - Gate 2 — implementation: catalog/session boundary, profile-scoped vault/index adapters, revocation and atomic publication.
 - Gate 3 — host tests: identity collision, cross-profile negative access, stale epoch, source version change, interruption and deletion isolation.
 - Gate 4 — Android/device acceptance: process death, SAF grant revocation, storage cleanup and lifecycle transitions.
 
-Until Gate 0 is resolved, do not implement a speculative profile UI/database and do not create synthetic host tests that merely pass a made-up identity helper.
+Gate 0 is resolved. RP-027 may proceed after its software prerequisites and Gate 1 architecture review, not through a speculative profile UI/database or tests that merely pass a made-up identity helper.
 
 ## 8. Current disposition
 

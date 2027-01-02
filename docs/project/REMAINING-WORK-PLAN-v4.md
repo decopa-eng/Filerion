@@ -6,6 +6,10 @@ Baseline `9f26fd672343b4d849b8cfd37333c6b1be60c016`; [Foundation 53220200563](ht
 
 [Machine task/criterion register](remaining-work-plan.json) contains all 455 original fixtures/steps/expected results and 143 finding links. [Original requirements](../product/requirements.json), [tests](../quality/tests.json), [findings](findings.json), [device handoff](STANDARD-DEVICE-HANDOFF.md), [performance contract](../research/PERFORMANCE-MEASUREMENT-CONTRACT.md) remain controlling.
 
+## Owner decision update — FIL-DIR-010 (2027-01-02)
+
+RP-002 decision scope accepted: app-local profiles A, GPL-3.0-only for original software, GitHub Releases, delegated persistent automated signing. See [RP-002 decision](RP-002-OWNER-DECISIONS.md) and [signing policy](RELEASE-SIGNING-POLICY.md). Profile product semantics is no longer an owner blocker; RP-027 architecture and evidence gates remain. The signing method is selected, but actual secure provisioning is blocked at RP-043/RP-049 until authorized secret-write and recovery custody are available. Original task acceptance criteria below remain unchanged; actual current status is in the machine register. No release approval inferred.
+
 ## Execution rules
 
 - Use only approved free runners. No repeated experiments without material changed risk or scope.
