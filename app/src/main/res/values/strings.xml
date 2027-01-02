@@ -807,4 +807,19 @@
     <string name="provider_op_move">Move</string>
     <string name="provider_op_delete">Delete</string>
     <string name="provider_op_remove">Remove from parent</string>
+    <string name="volume_title">Storage volumes</string>
+    <string name="volume_notice">Android shared-storage observations, not direct filesystem access or USB hardware detection. Select a mounted volume to open the system folder picker. The initial location is a suggestion only; access is limited to the folder actually granted. No saved volume identity or automatic reconnect.</string>
+    <string name="volume_partial">Partial list: at most 32 volumes shown.</string>
+    <string name="volume_no_watch">Live change notifications unavailable; this list is a snapshot only.</string>
+    <string name="volume_empty">No shared-storage volumes reported; this does not establish absence of files or USB hardware.</string>
+    <string name="volume_changed">Storage state changed. Open the volume list again.</string>
+    <string name="volume_unavailable">Storage volume observation unavailable.</string>
+    <string name="volume_mounted">Mounted</string>
+    <string name="volume_read_only">Mounted read-only</string>
+    <string name="volume_not_mounted">Unavailable or unmounted</string>
+    <string name="volume_state_unknown">Unknown state</string>
+    <string name="volume_primary">Primary shared storage</string>
+    <string name="volume_removable">Removable storage</string>
+    <string name="volume_other">Other shared storage</string>
+    <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
 </resources>

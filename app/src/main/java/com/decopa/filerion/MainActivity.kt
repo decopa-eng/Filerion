@@ -212,6 +212,10 @@ class MainActivity : Activity() {
     private val filter: String get() = tabs.active?.filter.orEmpty()
     private val order: EntryOrder get() = tabs.active?.order ?: EntryOrder.NAME_ASC
     private val type: EntryFilter get() = tabs.active?.type ?: EntryFilter.ALL
+    private var volumeGeneration: Any = Any()
+    private var volumeWatchSession: Any? = null
+    private var volumeDialog: AlertDialog? = null
+    private var stopVolumeWatch: (() -> Unit)? = null
     private var openNewTab = false
     private var result: DirectoryResult? = null
     private var loading = false
@@ -353,6 +357,23 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         active = true
+        volumeGeneration = Any()
+        val watchSession = Any()
+        volumeWatchSession = watchSession
+        stopVolumeWatch = try {
+            com.decopa.filerion.storage.AndroidVolumeCatalog(applicationContext).watch {
+                if (active && volumeWatchSession === watchSession) {
+                    volumeGeneration = Any()
+                    val dialog = volumeDialog
+                    if (dialog != null && propertiesDialog === dialog) {
+                        dialog.dismiss()
+                        volumeDialog = null
+                        folderPickerNotice = R.string.volume_changed
+                        render()
+                    }
+                }
+            }
+        } catch (_: RuntimeException) { null }
         val ready = exportSession.take()
         val review = recoveryCheckSession.take()
         if (ready != null) performExport(ready.first, ready.second)
@@ -364,6 +385,7 @@ class MainActivity : Activity() {
         // Reprotect before clearing/dismissing any visible derivative.
         protectScreen()
         active = false
+        stopVolumeObservation()
         copyClipboard = null
         folderShortcuts.clear()
         recentPreviews.endSession()
@@ -413,7 +435,7 @@ class MainActivity : Activity() {
     }
 
     @Suppress("DEPRECATION")
-    private fun pick(newTab: Boolean = false) {
+    private fun pick(newTab: Boolean = false,initialHint: Uri? = null) {
         if (!active || pickerOpen || exportLoading || exportSession.busy ||
             (newTab && !tabs.canOpen)) return
         val requestCode = pickerRequestCodes.allocate()
@@ -433,6 +455,7 @@ class MainActivity : Activity() {
         try {
             startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                if (initialHint != null) putExtra(DocumentsContract.EXTRA_INITIAL_URI,initialHint)
             }, requestCode)
         } catch (_: SecurityException) {
             pickerOpen = false
@@ -446,6 +469,101 @@ class MainActivity : Activity() {
             openNewTab = false
         }
         if (!pickerOpen && active && tree != null) load() else render()
+    }
+
+    private fun stopVolumeObservation() {
+        volumeWatchSession = null
+        volumeGeneration = Any()
+        volumeDialog = null
+        val stop = stopVolumeWatch
+        stopVolumeWatch = null
+        try { stop?.invoke() } catch (_: RuntimeException) { }
+    }
+
+    private fun showStorageVolumes() {
+        if (!active || loading || pickerOpen || exportSession.busy || propertiesDialog != null) return
+        val generation = volumeGeneration
+        val token = epoch.begin()
+        loading = true
+        folderPickerNotice = null
+        render()
+        try {
+            task = worker.submit {
+                val snapshot = try {
+                    com.decopa.filerion.storage.AndroidVolumeCatalog(applicationContext).observe(generation)
+                } catch (_: Exception) { null }
+                runOnUiThread {
+                    if (!active || !epoch.isCurrent(token)) return@runOnUiThread
+                    task = null
+                    loading = false
+                    if (generation !== volumeGeneration || snapshot == null) {
+                        folderPickerNotice = if (generation !== volumeGeneration) R.string.volume_changed
+                            else R.string.volume_unavailable
+                        render()
+                    } else {
+                        render()
+                        showVolumeSnapshot(snapshot,generation)
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            cancelQuery()
+            folderPickerNotice = R.string.volume_unavailable
+            render()
+        }
+    }
+
+    private fun showVolumeSnapshot(snapshot: com.decopa.filerion.core.VolumeCatalog.Snapshot<Uri>,
+                                   generation: Any) {
+        if (!active || loading || pickerOpen || exportSession.busy || generation !== volumeGeneration) return
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(16),dp(12),dp(16),dp(12))
+        }
+        content.addView(TextView(this).apply {
+            text = getString(R.string.volume_notice) +
+                (if (!snapshot.complete) "\n"+getString(R.string.volume_partial) else "") +
+                (if (stopVolumeWatch == null) "\n"+getString(R.string.volume_no_watch) else "")
+            isSaveEnabled = false
+        })
+        if (snapshot.rows.isEmpty()) content.addView(TextView(this).apply {
+            text = getString(R.string.volume_empty)
+        })
+        val dialog = AlertDialog.Builder(this).setTitle(R.string.volume_title)
+            .setView(ScrollView(this).apply { addView(content) })
+            .setPositiveButton(android.R.string.ok,null).create()
+        for ((index,row) in snapshot.rows.withIndex()) {
+            val state = when (row.state) {
+                com.decopa.filerion.core.VolumeCatalog.State.MOUNTED -> R.string.volume_mounted
+                com.decopa.filerion.core.VolumeCatalog.State.READ_ONLY -> R.string.volume_read_only
+                com.decopa.filerion.core.VolumeCatalog.State.UNAVAILABLE -> R.string.volume_not_mounted
+                com.decopa.filerion.core.VolumeCatalog.State.UNKNOWN -> R.string.volume_state_unknown
+            }
+            val kind = if (row.primary) R.string.volume_primary
+                else if (row.removable) R.string.volume_removable else R.string.volume_other
+            val label = DisplayLabel.safe(row.label).take(128).ifBlank { getString(R.string.unknown_name) }
+            content.addView(Button(this).apply {
+                text = getString(R.string.volume_row,index+1,label,getString(kind),getString(state))
+                isEnabled = row.selectable
+                isSaveEnabled = false
+                setOnClickListener {
+                    consumePrivateDialog(dialog) {
+                        val selected = snapshot.select(row,volumeGeneration)
+                        if (selected == null) {
+                            folderPickerNotice = R.string.volume_changed
+                            render()
+                        } else pick(initialHint=selected.hint)
+                    }
+                }
+            })
+        }
+        propertiesDialog = dialog
+        volumeDialog = dialog
+        dialog.setOnDismissListener {
+            if (volumeDialog === dialog) volumeDialog = null
+            if (propertiesDialog === dialog) propertiesDialog = null
+        }
+        dialog.show()
     }
 
     private fun isGrantedTree(uri: Uri): Boolean = try {
@@ -6924,6 +7042,7 @@ class MainActivity : Activity() {
 
     override fun onDestroy() {
         active = false
+        stopVolumeObservation()
         copyClipboard = null
         pickerRequestCodes.clear()
         exportSession.clear()
@@ -7042,6 +7161,7 @@ class MainActivity : Activity() {
         pickerRow.addView(button(R.string.new_tab, navigationEnabled && tabs.canOpen) { pick(newTab = true) },
             LinearLayout.LayoutParams(0, -2, 1f))
         column.addView(pickerRow)
+        column.addView(button(R.string.volume_title,navigationEnabled && !loading) { showStorageVolumes() })
         column.addView(button(R.string.workspace_views_title,navigationEnabled && !loading) {
             showWorkspaceViews()
         })

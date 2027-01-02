@@ -417,9 +417,27 @@
         {
           "base": "a8bf72d26823c5d1b6320495260e152fb68ba4f6",
           "scope": "Folder/parent/root grant checks at listing delivery, render and snapshot reuse; immediate typed-offer/open grant checks; advisory operation flags separated from authority, EN/TR; one host regression; exact CI pending"
+        },
+        {
+          "source": "a8bf72d26823c5d1b6320495260e152fb68ba4f6",
+          "foundation_run": 53224898240,
+          "planning_run": 53224898281,
+          "tests": 861,
+          "failures": 0,
+          "scope": "Exact typed virtual export host/build/lint/Connect passed; device not_run"
+        },
+        {
+          "source": "06d3e7f6fe010c82bb52d7b0b5b5647f2514a8e5",
+          "planning_run": 53225576014,
+          "foundation_run": 53225575955,
+          "scope": "Folder grant freshness and provider flags Planning passed; Foundation in progress at observation"
+        },
+        {
+          "base": "06d3e7f6fe010c82bb52d7b0b5b5647f2514a8e5",
+          "scope": "Bounded OS volume inventory, advisory picker hints and generation invalidation; exact changed-source CI pending"
         }
       ],
-      "next_action": "Check exact changed-source CI. Review actual volume/MediaStore adapter and persisted-grant behavior (transient-only baseline remains); explicit scope blockers and final provider runtime qualification."
+      "next_action": "Verify exact CI. MediaStore selected-document/collection scope and persisted-grant observation remain; mounted-volume SAF session binding/reconnect requires actual provider evidence and is not inferred from inventory."
     },
     {
       "id": "RP-004",

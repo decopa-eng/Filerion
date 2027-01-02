@@ -807,4 +807,19 @@
     <string name="provider_op_move">Taşıma</string>
     <string name="provider_op_delete">Silme</string>
     <string name="provider_op_remove">Üst klasörden kaldırma</string>
+    <string name="volume_title">Depolama birimleri</string>
+    <string name="volume_notice">Android paylaşılan depolama gözlemleri; doğrudan dosya sistemi erişimi veya USB donanım tespiti değildir. Sistem klasör seçicisini açmak için bağlı birim seçin. Başlangıç konumu yalnızca öneridir; erişim gerçekten izin verilen klasörle sınırlıdır. Birim kimliği saklanmaz, otomatik yeniden bağlantı yapılmaz.</string>
+    <string name="volume_partial">Kısmi liste: en fazla 32 birim gösterilir.</string>
+    <string name="volume_no_watch">Canlı değişiklik bildirimleri kullanılamıyor; liste yalnızca anlık gözlemdir.</string>
+    <string name="volume_empty">Paylaşılan depolama birimi bildirilmedi; bu, dosyaların veya USB donanımının bulunmadığını kanıtlamaz.</string>
+    <string name="volume_changed">Depolama durumu değişti. Birim listesini yeniden açın.</string>
+    <string name="volume_unavailable">Depolama birimleri gözlemlenemedi.</string>
+    <string name="volume_mounted">Bağlı</string>
+    <string name="volume_read_only">Salt okunur bağlı</string>
+    <string name="volume_not_mounted">Kullanılamıyor veya bağlı değil</string>
+    <string name="volume_state_unknown">Durum bilinmiyor</string>
+    <string name="volume_primary">Birincil paylaşılan depolama</string>
+    <string name="volume_removable">Çıkarılabilir depolama</string>
+    <string name="volume_other">Diğer paylaşılan depolama</string>
+    <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
 </resources>
