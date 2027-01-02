@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-010",
+  "next_task": "RP-011",
   "next_implementation": "RP-011",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -3041,7 +3041,7 @@
         "RP-003",
         "RP-004"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-035",
         "REQ-036",
@@ -3418,13 +3418,176 @@
         {
           "base": "ea39e90f612280c195add3fdd0bfd541ba0ac106",
           "scope": "Profile lifecycle and exact-grant cleanup candidate promoted after preceding exact CI success and unchanged main; cumulative 906-test CI pending."
+        },
+        {
+          "source": "c1f564aa0fc7c534165ca453a166acb19c2b01d6",
+          "foundation_run": 53268560363,
+          "job": 164963584727,
+          "planning_run": 53268560311,
+          "tests": 906,
+          "reports": 141,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6299265,
+          "apk_sha256": "163cfdf0f72e39a62eb0b7d476c991f4b028da223b7e5827b1a086cf34dc4ca3",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures and packaged manifest passed; ProfileRecoveryActivity nonexported. Both ProfileRecoveryWorkspaceTest methods and ProfileScreenOwnerTest passed. No device lifecycle/credential/picker runtime or release qualification."
+        },
+        {
+          "source": "c1f564aa0fc7c534165ca453a166acb19c2b01d6",
+          "review": "RP-010 updated 14-criterion bounded software disposition",
+          "criteria": [
+            {
+              "test": "TST-035",
+              "prior_passed_methods": [
+                "WorkspaceAccessBrokerTest.profileSwitchAndLockDoNotRestoreGrantsOrAcceptStaleAuthentication",
+                "WorkspaceAccessBrokerTest.expiryDenialAndReentrantRevocationNeverConferCachedAuthority",
+                "WorkspaceAccessBrokerTest.exactVersionRepresentationAndGrantCapacityStayBounded",
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage"
+              ],
+              "bounded_scope_and_residual": "Exact profile/session and read/derive/share scopes in broker; host profile-private staging verified. Persistent provider grant ownership and full production operation coverage open."
+            },
+            {
+              "test": "TST-036",
+              "prior_passed_methods": [
+                "ExplorerCredentialGateTest.lockRequiresMatchingFreshCredentialResultAndSuccessfulPersistence",
+                "ExplorerCredentialGateTest.recreationAndAbandonedOrFailedLockDoNotRestoreCredentialAuthority",
+                "ForegroundDisclosureTest.expiryRevocationAndReplacementNeverRestoreOldDisplayAuthority",
+                "WorkspaceAccessBrokerTest.expiryDenialAndReentrantRevocationNeverConferCachedAuthority",
+                "ProfileScreenOwnerTest.rejectedOrRetiredScreenCannotClearNewOwner"
+              ],
+              "bounded_scope_and_residual": "Manual Explorer UI lock and expiring profile/display authority host-tested. App-wide automatic lock and physical credential/lifecycle behavior unqualified; not encryption. Exact screen lease and stale/replaced grant cleanup host fixtures passed; Android lifecycle remains unqualified."
+            },
+            {
+              "test": "TST-040",
+              "prior_passed_methods": [
+                "ForegroundDisclosureTest.expiryRevocationAndReplacementNeverRestoreOldDisplayAuthority",
+                "VaultBackupInspectionTest.scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored",
+                "LocalSharePolicyTest.commonMimeAndExactSelection",
+                "LocalSharePolicyTest.rejectsFoldersUnknownMimeAndExcessSelection"
+              ],
+              "bounded_scope_and_residual": "Bounded Vault display and scoped share policy, source read/secret cleanup. Actual clipboard/IME/OEM capture, redacted export and diagnostics integration require separate evidence."
+            },
+            {
+              "test": "TST-091",
+              "prior_passed_methods": [
+                "WorkspaceAccessBrokerTest.profileSwitchAndLockDoNotRestoreGrantsOrAcceptStaleAuthentication",
+                "WorkspaceAccessBrokerTest.exactVersionRepresentationAndGrantCapacityStayBounded",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape",
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage"
+              ],
+              "bounded_scope_and_residual": "Exact app-local profile and transient scoped read observations; actual OS permission/version/profile persistent associations unqualified."
+            },
+            {
+              "test": "TST-092",
+              "prior_passed_methods": [
+                "ProfileRecoveryWorkspaceTest.observedRevocationDuringActualReadPreventsVerifiedDeliveryAndPreservesOtherProfile",
+                "VaultBackupInspectionTest.scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape",
+                "RequestEpochTest.newRequestInvalidatesOldResult",
+                "ProfileScreenOwnerTest.rejectedOrRetiredScreenCannotClearNewOwner"
+              ],
+              "bounded_scope_and_residual": "Observed revoke stops scoped work and delivery; request epochs invalidate old results. Whole-app queue, cache/index and derivative invalidation remains open. Exact screen lease and stale/replaced grant cleanup host fixtures passed; Android lifecycle remains unqualified."
+            },
+            {
+              "test": "TST-139",
+              "prior_passed_methods": [
+                "ProfileCatalogTest.immutableIdsAndSeparatePartitionsSurviveReopenWithoutLabelAuthority",
+                "ProfileCatalogTest.ownerMarkerAndSymlinkSubstitutionFailClosed",
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage",
+                "ExplorerCredentialGateTest.lockRequiresMatchingFreshCredentialResultAndSuccessfulPersistence",
+                "ProfileScreenOwnerTest.rejectedOrRetiredScreenCannotClearNewOwner"
+              ],
+              "bounded_scope_and_residual": "Actual private stages separated in host filesystem; profile UI and denied external intents not yet verified on Android; no whole-Vault or legacy isolation claim. Exact screen lease and stale/replaced grant cleanup host fixtures passed; Android lifecycle remains unqualified."
+            },
+            {
+              "test": "TST-223",
+              "prior_passed_methods": [
+                "ForegroundDisclosureTest.expiryRevocationAndReplacementNeverRestoreOldDisplayAuthority",
+                "VaultBackupInspectionTest.scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored",
+                "LocalSharePolicyTest.commonMimeAndExactSelection",
+                "LocalSharePolicyTest.rejectsFoldersUnknownMimeAndExcessSelection"
+              ],
+              "bounded_scope_and_residual": "Host sensitive observation/display and scoped share checks; device snapshots, IME/accessibility, clipboard and diagnostic/recipient behavior unqualified."
+            },
+            {
+              "test": "TST-225",
+              "prior_passed_methods": [
+                "LocalSharePolicyTest.commonMimeAndExactSelection",
+                "LocalSharePolicyTest.rejectsFoldersUnknownMimeAndExcessSelection",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape"
+              ],
+              "bounded_scope_and_residual": "Host local-share shape and owned-stream boundaries; prior packaged manifest policy verified at 211e6332. New nonexported profile Activity package check pending, device negative intents and broader server/parser boundaries remain open."
+            },
+            {
+              "test": "TST-332",
+              "prior_passed_methods": [
+                "WorkspaceAccessBrokerTest.profileSwitchAndLockDoNotRestoreGrantsOrAcceptStaleAuthentication",
+                "WorkspaceAccessBrokerTest.exactVersionRepresentationAndGrantCapacityStayBounded",
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage",
+                "ProfileRecoveryWorkspaceTest.observedRevocationDuringActualReadPreventsVerifiedDeliveryAndPreservesOtherProfile"
+              ],
+              "bounded_scope_and_residual": "Exact profile read scope and stale rejection for private staging; no generic mutation/alias or durable provider effect guarantee."
+            },
+            {
+              "test": "TST-333",
+              "prior_passed_methods": [
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage",
+                "ProfileCatalogTest.immutableIdsAndSeparatePartitionsSurviveReopenWithoutLabelAuthority",
+                "ProfileCatalogTest.ownerMarkerAndSymlinkSubstitutionFailClosed",
+                "ProfileScreenOwnerTest.rejectedOrRetiredScreenCannotClearNewOwner"
+              ],
+              "bounded_scope_and_residual": "Host private storage and metadata inventory separation; whole Explorer/Vault, derivative index, persistent profile grants and UI runtime not qualified. Exact screen lease and stale/replaced grant cleanup host fixtures passed; Android lifecycle remains unqualified."
+            },
+            {
+              "test": "TST-334",
+              "prior_passed_methods": [
+                "ExplorerCredentialGateTest.lockRequiresMatchingFreshCredentialResultAndSuccessfulPersistence",
+                "ExplorerCredentialGateTest.recreationAndAbandonedOrFailedLockDoNotRestoreCredentialAuthority",
+                "WorkspaceAccessBrokerTest.expiryDenialAndReentrantRevocationNeverConferCachedAuthority",
+                "ProfileCatalogTest.corruptCatalogAndInterruptedInitializationNeverResetOrAdoptStorage"
+              ],
+              "bounded_scope_and_residual": "Fail-closed lock/auth/catalog with preserved bytes; cryptographic key invalidation and qualified recovery require dependent Vault work."
+            },
+            {
+              "test": "TST-335",
+              "prior_passed_methods": [
+                "LocalSharePolicyTest.commonMimeAndExactSelection",
+                "LocalSharePolicyTest.rejectsFoldersUnknownMimeAndExcessSelection",
+                "WorkspaceAccessBrokerTest.profileSwitchAndLockDoNotRestoreGrantsOrAcceptStaleAuthentication",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape"
+              ],
+              "bounded_scope_and_residual": "Scoped read cannot grant share, sticky observed loss and selection bound. Actual recipient grants, external copies and credential leakage paths not device-qualified."
+            },
+            {
+              "test": "TST-434",
+              "prior_passed_methods": [
+                "WorkspaceAccessBrokerTest.profileSwitchAndLockDoNotRestoreGrantsOrAcceptStaleAuthentication",
+                "WorkspaceAccessBrokerTest.expiryDenialAndReentrantRevocationNeverConferCachedAuthority",
+                "WorkspaceAccessBrokerTest.exactVersionRepresentationAndGrantCapacityStayBounded",
+                "ProfileRecoveryWorkspaceTest.realRecoveryCopiesArePartitionedAndOldSessionsCannotReadOrStage"
+              ],
+              "bounded_scope_and_residual": "Exact scope and profile/expiry/denial semantics verified at host; physical adapter and platform tests remain separate."
+            },
+            {
+              "test": "TST-435",
+              "prior_passed_methods": [
+                "ProfileRecoveryWorkspaceTest.observedRevocationDuringActualReadPreventsVerifiedDeliveryAndPreservesOtherProfile",
+                "VaultBackupInspectionTest.scopedInspectionAndVerificationRefuseObservedGrantLossEvenIfRestored",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape",
+                "RequestEpochTest.replacementAfterInvalidationIsDistinct",
+                "ProfileScreenOwnerTest.rejectedOrRetiredScreenCannotClearNewOwner"
+              ],
+              "bounded_scope_and_residual": "Observed denial/lock suppresses fresh effect/delivery within admitted reads; already durable bytes retained, no device timing or general committed provider mutation reconciliation proof. Exact screen lease and stale/replaced grant cleanup host fixtures passed; Android lifecycle remains unqualified."
+            }
+          ],
+          "qualification": "Admitted manual Explorer UI lock, Vault scoped read/display, isolated profile-private recovery and access/lifecycle contracts software verified. Actual whole Explorer/Vault and derivative/key ownership, persistent profile grant partition, app-wide lock and physical behavior remain explicit original-scope residuals. No full acceptance, owner exclusion or canonical PASS."
         }
       ],
       "residual_blockers": [
-        "Profile recovery UI/SAF and lifecycle/authority race corrections require exact changed-source Foundation (906 expected) and packaged manifest verification.",
         "Whole Explorer/Vault, app-wide lock, persistent profile grant ownership and derivative/index/key isolation remain open; dependent product tasks must implement and qualify these, no silent original-scope exclusion. Physical Android credential/picker/focus/grant/capture behavior remains unqualified."
       ],
-      "next_action": "Verify exact cumulative Foundation (906 expected), packaged manifest and Planning; correct actual failures only. If successful, record bounded RP-010 software verification with explicit remaining original-scope whole-Explorer/Vault, persistent grant, app-wide lock and derivative/key isolation residuals. Advance RP-011 only within admitted dependency scope; no canonical PASS or device qualification."
+      "next_action": "Bounded software verified; retain original-scope residuals and continue their dependent integration; do not repeat exact successful tests without changed source or concrete defect."
     },
     {
       "id": "RP-011",
@@ -3490,13 +3653,31 @@
             "docs/project/VAULT-DEPENDENCY-ALTERNATIVES.md"
           ],
           "scope": "Exact Tink Android 1.24.0 StreamingAeadConfig2026 4096-byte candidate fixture 3/3 and Android compile passed at 0bb75ace; legacy interoperability passed. Prior graph and diagnostic package checks passed in bounded scope. Zero strictly accepted binary/source signature pairs; binary/source equivalence and notice/license clearance not established. Pinned source-build route has unresolved executable dependency/toolchain closure. No repeated origin probes or new dependency execution, no production adoption."
+        },
+        {
+          "source": "c1f564aa0fc7c534165ca453a166acb19c2b01d6",
+          "foundation_run": 53268560363,
+          "job": 164963584727,
+          "planning_run": 53268560311,
+          "tests": 906,
+          "reports": 141,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6299265,
+          "apk_sha256": "163cfdf0f72e39a62eb0b7d476c991f4b028da223b7e5827b1a086cf34dc4ca3",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures and packaged manifest passed; ProfileRecoveryActivity nonexported. Both ProfileRecoveryWorkspaceTest methods and ProfileScreenOwnerTest passed. No device lifecycle/credential/picker runtime or release qualification."
+        },
+        {
+          "base": "a33014584eb6307370e1eced8d332098244b3cd3",
+          "scope": "Promote independent backup source terminal failure correction after preceding exact CI success and unchanged main. Exact new Foundation (907 expected) and applicable Vault CI pending."
         }
       ],
       "residual_blockers": [
         "DEP-012 production adoption blocked: publisher binary/source trust and exact distribution notices/license clearance unresolved; source-build alternative executable graph/toolchain closure incomplete. No custom crypto fallback.",
-        "Preceding RP-010 CI and new shared backup source regression (907 expected) require exact cumulative verification. Actual Android cipher runtime, physical security and production encrypted object publication not admitted."
+        "New shared backup source regression (907 expected) requires exact cumulative verification. Actual Android cipher runtime, physical security and production encrypted object publication not admitted."
       ],
-      "next_action": "Read preceding RP-010 Foundation 53268560363, correct actual failures if any, promote rp011-backup-source-candidate on unchanged main and verify cumulative Foundation (907 expected), Planning and applicable Vault workflow. Record RP-010 bounded software scope only if verified. Review four RP-011 criteria and document explicit DEP-012 blocker; do not rerun unchanged publisher/provenance probes or use unadmitted crypto. Proceed with independently admitted Vault lifecycle work only under plan dependency rules."
+      "next_action": "Verify exact cumulative Foundation (907 expected), Planning and applicable Vault workflow. Correct actual failures only. Review four criteria with exact prior candidate evidence and document DEP-012 production blocker; no repeated unchanged publisher probes or unadmitted crypto."
     },
     {
       "id": "RP-012",
