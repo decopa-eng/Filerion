@@ -25,14 +25,25 @@ class ProviderCapabilityRegistryTest {
         val unqualified = ProviderCapabilityRegistry.State.UNKNOWN
         assertEquals(conditional,observed.assess(read,listing,true).state)
         assertEquals(unsupported,observed.assess(typed,listing,true).state)
-        assertEquals(unqualified,observed.assess(read,listing,false).state)
-        assertEquals(unqualified,observed.assess(read,listing.copy(),true).state)
         for (operation in ProviderCapabilityRegistry.Operation.entries.filter { it != read && it != typed }) {
             val assessed = observed.assess(operation,listing,true)
             assertEquals(unqualified,assessed.state)
             assertEquals(advertised,assessed.hint)
             assertEquals(ProviderCapabilityRegistry.Evidence.PROVIDER_ADVERTISEMENT,assessed.evidence)
         }
+        // A known loss must not be forgotten when a grant returns.
+        assertEquals(unqualified,observed.assess(read,listing,false).state)
+        assertEquals(unqualified,observed.assess(read,listing,true).state)
+        val revokedWrite = observed.assess(ProviderCapabilityRegistry.Operation.WRITE,listing,true)
+        assertEquals(ProviderCapabilityRegistry.Evidence.NONE,revokedWrite.evidence)
+        assertNull(revokedWrite.hint)
+        // A different snapshot permanently expires this observation too.
+        val stale = requireNotNull(p.observe(raw,listing))
+        assertEquals(unqualified,stale.assess(read,listing.copy(),true).state)
+        assertEquals(unqualified,stale.assess(read,listing,true).state)
+        val newListing = listing.copy()
+        val fresh = requireNotNull(p.observe(raw,newListing))
+        assertEquals(conditional,fresh.assess(read,newListing,true).state)
         val v = requireNotNull(p.observe(virtual,listing))
         assertEquals(unsupported,v.assess(read,listing,true).state)
         assertEquals(conditional,v.assess(typed,listing,true).state)

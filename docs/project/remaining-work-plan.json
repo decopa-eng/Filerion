@@ -681,9 +681,25 @@
         {
           "base": "1f4e385ce15a3870c450604f923a488a0d3415b7",
           "scope": "Versioned scoped operation capability observation (unknown provider version, exact snapshot freshness, policy/advertisement distinction), wired to SAF admission and properties; target grant checks during SafeCore publication with sticky denial and protected unresolved checkpoint. Two focused regressions; cumulative CI pending."
+        },
+        {
+          "source": "80b9b9817993aeee4bea4e4d88d02930ab94c901",
+          "foundation_run": 53233487229,
+          "job": 164854256343,
+          "planning_run": 53233487161,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "scope": "Exact scoped capability registry and target grant access cumulative build/lint/standard and Connect debug signatures passed; standard APK 5847405 bytes, zero permissions; device not_run"
+        },
+        {
+          "base": "80b9b9817993aeee4bea4e4d88d02930ab94c901",
+          "scope": "Correct observed capability expiry: once grant loss or different listing is observed, latch invalidation for the lifetime of that Observation, including provider advertisement evidence; new admission required. Existing focused regression expanded; exact changed-source CI pending."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (875 expected). Resolve failures first. Review and disposition remaining full direct shared-storage, provider conformance/version/alias and device gaps; move independent admitted SafeCore implementation forward without declaring full RP-003 product PASS."
+      "next_action": "Verify exact changed-source Foundation (875 expected) and Planning; then review remaining direct shared-storage, provider conformance/version/alias and device gaps against bounded software acceptance and move independent admitted SafeCore implementation forward without declaring product PASS."
     },
     {
       "id": "RP-004",

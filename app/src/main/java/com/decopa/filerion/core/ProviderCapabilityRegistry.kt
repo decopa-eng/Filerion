@@ -16,9 +16,16 @@ internal object ProviderCapabilityRegistry {
         val objectId: String = entry.documentId
         val contractVersion: Int = CONTRACT_VERSION
         val providerVersion: String? = null
+        private var invalidated = false
+
+        /** Once a scope change or grant loss is observed, this observation
+         * cannot be revived by passing an older snapshot or a restored grant.
+         * A newly admitted observation is required; no atomic grant lease. */
+        @Synchronized
         fun assess(operation: Operation,current: DirectoryResult.Entries,
                    granted: Boolean): Assessment {
-            if (current !== snapshot || !granted) return Assessment(State.UNKNOWN,Evidence.NONE)
+            if (current !== snapshot || !granted) invalidated = true
+            if (invalidated) return Assessment(State.UNKNOWN,Evidence.NONE)
             return when (operation) {
                 Operation.RAW_READ -> Assessment(
                     if (entry.mimeType == null) State.UNKNOWN
