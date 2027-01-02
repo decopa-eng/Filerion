@@ -82,6 +82,34 @@ class DirectoryListingTest {
         assertFalse(expected.copy(sizeBytes=0,modifiedMillis=0).matchesKnownMetadata(unknown))
     }
 
+    @Test fun virtualRepresentationCannotBecomeRawByteAuthorityOrStorageEvidence() {
+        val unknown = DirectoryEntry("id","report.txt","text/plain",12,34)
+        val raw = unknown.copy(virtualDocument=false)
+        val virtual = unknown.copy(virtualDocument=true)
+        val other = raw.copy(documentId="other")
+        val listing = DirectoryResult.Entries(listOf(virtual,other),true)
+        assertTrue(unknown.rawFileCandidate)
+        assertTrue(raw.rawFileCandidate)
+        assertFalse(virtual.rawFileCandidate)
+        assertTrue(unknown.matchesKnownMetadata(raw))
+        assertFalse(raw.matchesKnownMetadata(unknown))
+        assertFalse(raw.matchesKnownMetadata(virtual))
+        assertFalse(virtual.matchesKnownMetadata(raw))
+        assertFalse(virtual.matchesKnownMetadata(unknown))
+        assertFalse(ExportPolicy.eligible(virtual,listing))
+        assertFalse(FileChecksum.eligible(virtual,listing))
+        assertFalse(ExternalViewPolicy.eligible(virtual,listing))
+        assertEquals(null,LocalSharePolicy.mime(listOf(virtual,other),listing))
+        assertTrue(ExportPolicy.eligible(other,listing))
+        val report = requireNotNull(StorageAnalysis.analyze(listing))
+        assertEquals(1,report.unknownKind)
+        assertEquals(1,report.files)
+        assertEquals(java.math.BigInteger.valueOf(12),report.knownBytes)
+        val duplicate = DuplicateScan.scan(listing) { _,_ -> error("Virtual row must not be hashed") }
+        assertEquals(1,duplicate.excluded)
+        assertEquals(0,duplicate.hashed)
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsBlankIdentity() { entry(" ") }
     @Test(expected = IllegalArgumentException::class)

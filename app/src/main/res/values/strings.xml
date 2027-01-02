@@ -789,4 +789,6 @@
     <string name="vault_inspect_member">Object: %1$s\nRevision: %2$d · Original: %3$s · Ciphertext: %4$s</string>
     <string name="vault_inspect_members_previous">Previous inventory page</string>
     <string name="vault_inspect_members_next">Next inventory page</string>
+    <string name="virtual_document_kind">Virtual document</string>
+    <string name="virtual_document_notice">The provider reports a virtual document. Its display MIME and size do not establish an original byte stream. Normal preview, copy, checksum and sharing are unavailable. Explicit typed representation export is not yet supported.</string>
 </resources>

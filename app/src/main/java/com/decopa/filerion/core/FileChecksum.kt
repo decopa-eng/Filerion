@@ -12,7 +12,7 @@ internal object FileChecksum {
 
     /** Shared metadata predicate; callers still need exact unique row admission. */
     internal fun metadataEligible(entry: DirectoryEntry): Boolean =
-        !entry.isDirectory && entry.mimeType?.let(ExportPolicy::validMime) == true &&
+        entry.rawFileCandidate && entry.mimeType?.let(ExportPolicy::validMime) == true &&
             (entry.sizeBytes == null || entry.sizeBytes <= MAX_BYTES)
 
     fun read(entry: DirectoryEntry, listing: DirectoryResult.Entries,

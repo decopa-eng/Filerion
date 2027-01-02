@@ -13,6 +13,7 @@ import com.decopa.filerion.core.DestinationIdentity
 import com.decopa.filerion.core.DestinationObservation
 import com.decopa.filerion.core.DestinationPreflight
 import com.decopa.filerion.core.DirectoryResult
+import com.decopa.filerion.core.TreeReadScope
 import java.io.IOException
 
 /** Read-only SAF destination preflight; generic SAF is not qualified for exclusive creation. */
@@ -29,23 +30,28 @@ internal class SafDestinationInspector(private val context: Context) {
         }
         val authority = tree.authority ?: throw IOException("Missing destination authority")
         val root = DocumentsContract.getTreeDocumentId(tree)
-        val folder = folderId ?: root
-        val identity = DestinationIdentity(authority, root, folder)
-        if (folderId != null && folder == root) throw IOException("Invalid destination identity")
-        if (parentId != null && (parentId.isBlank() || parentId.length > 4096 || parentId == folder)) {
-            throw IOException("Invalid destination parent")
-        }
+        if (tree != DocumentsContract.buildTreeDocumentUri(authority,root))
+            throw IOException("Noncanonical destination tree")
+        val scope = TreeReadScope.resolve(root,folderId,parentId)
+            ?: throw IOException("Invalid destination identity")
+        val folder = scope.target
+        val identity = DestinationIdentity(authority,root,folder)
         val resolver = context.contentResolver
-        val rootUri = DocumentsContract.buildDocumentUriUsingTree(tree, root)
-        val target = DocumentsContract.buildDocumentUriUsingTree(tree, folder)
+        val uris = listOf(scope.root,scope.parent,scope.target).distinct().associateWith {
+            DocumentsContract.buildDocumentUriUsingTree(tree,it)
+        }
+        val target = uris.getValue(folder)
         val read = Intent.FLAG_GRANT_READ_URI_PERMISSION
         val write = Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         fun checkScope() {
             cancellation.throwIfCanceled()
-            if (!granted(tree, read) || !granted(target, read) ||
-                (folder != root && !DocumentsContract.isChildDocument(resolver, rootUri, target)) ||
-                (parentId != null && parentId != root && !DocumentsContract.isChildDocument(resolver,
-                    DocumentsContract.buildDocumentUriUsingTree(tree, parentId), target))) {
+            if (!scope.permits(
+                    treeGranted = { cancellation.throwIfCanceled(); granted(tree,read) },
+                    documentGranted = { id -> cancellation.throwIfCanceled(); granted(uris.getValue(id),read) },
+                    childOf = { parent,child ->
+                        cancellation.throwIfCanceled()
+                        DocumentsContract.isChildDocument(resolver,uris.getValue(parent),uris.getValue(child))
+                    })) {
                 throw SecurityException("Destination outside read scope")
             }
             cancellation.throwIfCanceled()
@@ -70,7 +76,8 @@ internal class SafDestinationInspector(private val context: Context) {
                     throw IOException("Incomplete destination metadata")
                 }
                 when {
-                    flags == null || flags < 0 -> CreationSupport.UNKNOWN
+                    flags == null || flags < 0 ||
+                        (flags and DocumentsContract.Document.FLAG_VIRTUAL_DOCUMENT.toLong()) != 0L -> CreationSupport.UNKNOWN
                     (flags and DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE.toLong()) != 0L -> CreationSupport.YES
                     else -> CreationSupport.NO
                 }
@@ -84,8 +91,9 @@ internal class SafDestinationInspector(private val context: Context) {
         val after = metadata()
         checkScope()
         val support = if (before == after) after else CreationSupport.UNKNOWN
-        val observation = DestinationObservation(identity, granted(tree, read) && granted(target, read),
-            granted(tree, write) && granted(target, write), support, listing)
+        val observation = DestinationObservation(identity,
+            scope.grantsPresent({ granted(tree,read) },{ granted(uris.getValue(it),read) }),
+            granted(tree,write) && granted(target,write),support,listing)
         cancellation.throwIfCanceled()
         // Generic creation support is not a trusted exact-name/no-replace contract.
         return DestinationPreflight.evaluate(identity, requestedName, bytes, observation, contract = null)

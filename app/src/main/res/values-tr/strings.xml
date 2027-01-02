@@ -789,4 +789,6 @@
     <string name="vault_inspect_member">Nesne: %1$s\nRevizyon: %2$d · Özgün: %3$s · Şifreli: %4$s</string>
     <string name="vault_inspect_members_previous">Önceki envanter sayfası</string>
     <string name="vault_inspect_members_next">Sonraki envanter sayfası</string>
+    <string name="virtual_document_kind">Sanal belge</string>
+    <string name="virtual_document_notice">Sağlayıcı bunun sanal belge olduğunu bildiriyor. Görünen MIME türü ve boyut özgün bayt akışını kanıtlamaz. Normal önizleme, kopyalama, checksum ve paylaşım kullanılamaz. Açıkça seçilen dönüştürülmüş belge dışa aktarımı henüz desteklenmiyor.</string>
 </resources>

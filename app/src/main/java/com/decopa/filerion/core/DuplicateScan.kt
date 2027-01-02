@@ -48,7 +48,7 @@ internal object DuplicateScan {
         if (rows.size > DirectoryListing.MAX_ENTRIES ||
             rows.map { it.documentId }.toSet().size != rows.size) throw IOException("Invalid scan snapshot")
         val eligible = rows.filter {
-            !it.isDirectory && it.mimeType?.let(ExportPolicy::validMime) == true &&
+            it.rawFileCandidate && it.mimeType?.let(ExportPolicy::validMime) == true &&
                 it.sizeBytes != null && it.sizeBytes <= MAX_FILE_BYTES
         }
         // Admission depends only on declared lengths and the fixed budget:

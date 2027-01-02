@@ -14,5 +14,5 @@ object ExternalViewPolicy {
     )
 
     fun eligible(entry: DirectoryEntry, listing: DirectoryResult.Entries): Boolean =
-        entry.mimeType in types && DirectoryListing.containsUniqueRow(entry,listing)
+        entry.rawFileCandidate && entry.mimeType in types && DirectoryListing.containsUniqueRow(entry,listing)
 }

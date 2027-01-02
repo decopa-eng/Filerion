@@ -37,7 +37,7 @@ internal object StorageAnalysis {
     /** Shared classification for analysis and presentation filtering.
      * A directory or invalid/unknown provider MIME is not a known file type. */
     internal fun kindOf(entry: DirectoryEntry): StorageKind? {
-        if (entry.isDirectory) return null
+        if (!entry.rawFileCandidate) return null
         val mime = entry.mimeType ?: return null
         if (!ExportPolicy.validMime(mime)) return null
         return classify(mime.lowercase(Locale.ROOT))

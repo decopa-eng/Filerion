@@ -9,7 +9,7 @@ internal object LocalSharePolicy {
         if (chosen.size !in 1..MAX_FILES || chosen.map { it.documentId }.toSet().size != chosen.size) return null
         val types = ArrayList<String>(chosen.size)
         for (entry in chosen) {
-            if (entry.isDirectory || !DirectoryListing.containsUniqueRow(entry,listing)) return null
+            if (!entry.rawFileCandidate || !DirectoryListing.containsUniqueRow(entry,listing)) return null
             val mime = entry.mimeType ?: return null
             if (!ExportPolicy.validMime(mime)) return null
             types.add(mime)

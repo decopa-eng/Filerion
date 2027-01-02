@@ -26,7 +26,8 @@ class SafRootReader(private val context: Context) {
         DocumentsContract.Document.COLUMN_DISPLAY_NAME,
         DocumentsContract.Document.COLUMN_MIME_TYPE,
         DocumentsContract.Document.COLUMN_SIZE,
-        DocumentsContract.Document.COLUMN_LAST_MODIFIED
+        DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+        DocumentsContract.Document.COLUMN_FLAGS
     )
 
     private fun hasRead(uri: Uri): Boolean =
@@ -81,7 +82,8 @@ class SafRootReader(private val context: Context) {
                         yield(DirectoryEntry(itemId, label,
                             if (mime < 0 || c.isNull(mime)) null else c.getString(mime),
                             if (size < 0 || c.isNull(size)) null else c.getLong(size).takeIf { it >= 0 },
-                            if (modified < 0 || c.isNull(modified)) null else c.getLong(modified).takeIf { it >= 0 }))
+                            if (modified < 0 || c.isNull(modified)) null else c.getLong(modified).takeIf { it >= 0 },
+                            c.observedVirtualDocument()))
                     }
                 }
                 val listing = DirectoryListing.collect(rows, cancelled = { cancellation.isCanceled })

@@ -738,6 +738,15 @@ class MainActivity : Activity() {
             getString(R.string.property_snapshot_notice)
         ).joinToString("\n\n")
         propertiesDialog?.dismiss()
+        if (entry.virtualDocument == true) {
+            val virtualDialog = AlertDialog.Builder(this).setTitle(R.string.properties)
+                .setMessage(description+"\n\n"+getString(R.string.virtual_document_notice))
+                .setPositiveButton(android.R.string.ok,null).create()
+            propertiesDialog = virtualDialog
+            virtualDialog.setOnDismissListener { if (propertiesDialog === virtualDialog) propertiesDialog = null }
+            virtualDialog.show()
+            return
+        }
         lateinit var dialog: AlertDialog
         fun runAction(action: () -> Unit) {
             if (propertiesDialog !== dialog || !dialog.isShowing ||
@@ -7360,6 +7369,7 @@ class MainActivity : Activity() {
                 getString(if (selected) R.string.selection_row_checked else R.string.selection_row_unchecked, label)
             else label
             (row.getChildAt(1) as TextView).text = when {
+                entry.virtualDocument == true -> getString(R.string.virtual_document_kind)
                 entry.isDirectory -> getString(R.string.folder)
                 StorageAnalysis.kindOf(entry) == null -> getString(R.string.metadata_unknown)
                 entry.sizeBytes != null -> getString(R.string.file_size,

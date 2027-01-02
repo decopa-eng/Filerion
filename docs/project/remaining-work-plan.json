@@ -2,7 +2,7 @@
   "schema": 1,
   "revision": "4.0",
   "date": "2027-01-02",
-  "status": "active_pending_exact_checkout_validation",
+  "status": "active",
   "baseline": {
     "commit": "9f26fd672343b4d849b8cfd37333c6b1be60c016",
     "foundation_run": 53220200563,
@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-001",
+  "next_task": "RP-003",
   "next_implementation": "RP-003",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -103,7 +103,7 @@
       "priority": "P0",
       "title": "Baseline and evidence inventory",
       "depends_on": [],
-      "status": "pending",
+      "status": "accepted",
       "requirement_ids": [
         "REQ-111",
         "REQ-118",
@@ -230,7 +230,16 @@
         "Pinned source/register/decision records",
         "Actual receipt or explicit blocker"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "source": "4747678bb40568142e2a83a4629e9d2fe6532217",
+          "planning_run": 53222875294,
+          "job": 164817508230,
+          "result": "passed",
+          "scope": "exact plan validation; 50 tasks, 455 original criteria, 143 findings; baseline 9f26fd67 exact 859 host tests; no product verdict promotion"
+        }
+      ]
     },
     {
       "id": "RP-002",
@@ -240,7 +249,7 @@
       "depends_on": [
         "RP-001"
       ],
-      "status": "pending",
+      "status": "blocked",
       "requirement_ids": [
         "REQ-119",
         "REQ-241",
@@ -267,7 +276,8 @@
         "Pinned source/register/decision records",
         "Actual receipt or explicit blocker"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "blocker": "Owner must choose profile semantics A/B/C, original project license and production distribution/signing authority. No assumptions; unrelated implementation proceeds."
     },
     {
       "id": "RP-003",
@@ -277,7 +287,7 @@
       "depends_on": [
         "RP-001"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-003",
         "REQ-004",
@@ -363,7 +373,14 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "4747678bb40568142e2a83a4629e9d2fe6532217",
+          "scope": "SAF virtual flag observation, raw path exclusion, shared destination containment/grants, targeted host regression; changed-source Android CI pending"
+        }
+      ],
+      "next_action": "Check exact changed-source CI; implement explicit typed virtual representation enumeration/export only with bounded verified stream and clear representation label; continue provider capability/volume/grant residuals."
     },
     {
       "id": "RP-004",

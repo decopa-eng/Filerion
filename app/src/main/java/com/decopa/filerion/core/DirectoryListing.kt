@@ -6,7 +6,11 @@ data class DirectoryEntry(
     val displayName: String,
     val mimeType: String?,
     val sizeBytes: Long?,
-    val modifiedMillis: Long?
+    val modifiedMillis: Long?,
+    /** Provider observation: true = virtual representation only, false =
+     * virtual flag absent in an observed nonnegative flags value, null =
+     * capability unknown. Neither false nor null proves readable bytes. */
+    val virtualDocument: Boolean? = null
 ) {
     init {
         require(documentId.isNotBlank() && documentId.length <= 4096)
@@ -16,6 +20,7 @@ data class DirectoryEntry(
         require(modifiedMillis == null || modifiedMillis >= 0)
     }
     val isDirectory: Boolean get() = mimeType == "vnd.android.document/directory"
+    val rawFileCandidate: Boolean get() = !isDirectory && virtualDocument != true
 
     /** Metadata agreement only; neither a stable content version nor read authority.
      * Previously unknown optional fields may become known during revalidation. */
@@ -23,7 +28,8 @@ data class DirectoryEntry(
         documentId == actual.documentId && displayName == actual.displayName &&
             mimeType == actual.mimeType &&
             (sizeBytes == null || sizeBytes == actual.sizeBytes) &&
-            (modifiedMillis == null || modifiedMillis == actual.modifiedMillis)
+            (modifiedMillis == null || modifiedMillis == actual.modifiedMillis) &&
+            (virtualDocument == null || virtualDocument == actual.virtualDocument)
 }
 
 enum class ListingFailure { DENIED, CANCELLED, UNAVAILABLE, INVALID_PROVIDER_DATA }
