@@ -62,7 +62,7 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-007",
+  "next_task": "RP-008",
   "next_implementation": "RP-008",
   "parallel_decision": "RP-002",
   "task_count": 50,
@@ -1913,7 +1913,7 @@
         "RP-005",
         "RP-006"
       ],
-      "status": "in_progress",
+      "status": "software_verified",
       "requirement_ids": [
         "REQ-006",
         "REQ-015",
@@ -2313,14 +2313,31 @@
         {
           "base": "670006771f085cfcddd4631fa1dc1ad591462f56",
           "scope": "Historical publication recovery candidate promoted after exact passing preceding CI and unchanged main. Shared bounded decoder, separate recovery categories and read-only display; no effect or writer enabled."
+        },
+        {
+          "source": "3203f5f07ce18f3df6646d043af6d1e0976e0f33",
+          "foundation_run": 53256239775,
+          "job": 164924681960,
+          "planning_run": 53256239787,
+          "tests": 888,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6080413,
+          "apk_sha256": "eb382d27401ad255779764cc977b8acac5c2b5f174fa535d5e4603ee7bd24fa2",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; seven ConditionalMoveTest and six ConditionalPublicationTest methods passed including historical inventory. Synthetic adapters and host filesystem; actual Android runtime and release not_run."
+        },
+        {
+          "date": "2027-01-02",
+          "scope": "Bounded candidate software verification only: conditional move/rename/replacement contracts, read-only preview and historical recovery, append-only host journal and synthetic effect fixtures. Twelve-criterion disposition retains five unproven format-specific rows and actual production effects/writer, provider atomicity and physical durability/alias as explicit original-scope residuals. No full task acceptance, canonical PASS or approval to remove original-scope functionality."
         }
       ],
       "residual_blockers": [
-        "Promoted historical publication recovery integration requires exact changed-source build/lint/regression (888 expected).",
         "Qualified production provider effects and production journal workspace writer remain open. Actual provider identity, atomicity, durability, aliases and device behavior unqualified; no destructive path enabled.",
         "Dependent version-checked text/binary save and format-specific scrub remain open under RP-032/RP-033/RP-035; no silent scope exclusion."
       ],
-      "next_action": "Verify exact cumulative Foundation (888 expected) and Planning. If successful, record bounded candidate software verification with explicit unresolved production and format-specific scope; proceed with independent RP-008 admitted work without enabling unqualified destructive effects. Do not repeat verified candidate work without concrete defect."
+      "next_action": "Bounded candidate software verified; do not repeat without concrete defect. Production provider effects and writer require actual qualified contracts; dependent format-specific acceptance and physical gates remain open. No generic destructive action admitted."
     },
     {
       "id": "RP-008",
@@ -2394,14 +2411,31 @@
             "conclusion": null
           },
           "prior_planning": 53256239787
+        },
+        {
+          "source": "3203f5f07ce18f3df6646d043af6d1e0976e0f33",
+          "foundation_run": 53256239775,
+          "job": 164924681960,
+          "planning_run": 53256239787,
+          "tests": 888,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6080413,
+          "apk_sha256": "eb382d27401ad255779764cc977b8acac5c2b5f174fa535d5e4603ee7bd24fa2",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; seven ConditionalMoveTest and six ConditionalPublicationTest methods passed including historical inventory. Synthetic adapters and host filesystem; actual Android runtime and release not_run."
+        },
+        {
+          "base": "9ae2dfb9764f753f928a6c6c98917ab76e799410",
+          "scope": "Independent private cleanup candidate promoted after preceding exact Foundation passed and unchanged main; new source requires verification."
         }
       ],
       "residual_blockers": [
-        "RP-007 exact cumulative software verification outstanding; independent existing private disposal boundary only, no dependent provider mutation.",
         "New explicit private cleanup flow requires exact build/lint/regression; device UI and physical storage behavior unqualified.",
         "Provider trash/undo, reversible quarantine and provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
       ],
-      "next_action": "After prior Foundation concludes, correct actual failures if any, promote rp008-private-cleanup-candidate on unchanged main and verify exact cumulative Foundation (888 expected). Develop genuinely reversible, retained-copy restoration where supported, never infer provider trash or deletion authority from private-copy history."
+      "next_action": "Verify exact cumulative Foundation (888 expected) and Planning. Correct actual failures only. Extend genuinely reversible retained-copy restoration in existing admitted scope, preserving source/target and protected records. No generic provider trash or deletion authority."
     },
     {
       "id": "RP-009",
