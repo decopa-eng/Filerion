@@ -477,32 +477,47 @@ class PrivateCopyStager(private val directory: Path,
             }
             if (sources?.excludes(fingerprint) == true) throw IOException("Target aliases a merge source")
             quota.admitExternalPublication(directory, directory.resolve("$id.checkpoint"))
+            val stage = stagePath(id)
+            val sourceObservation = observePrivateRegularFile(stage,receipt.evidence.bytes)
+            fun checkSource() {
+                requireSamePrivateObservation(sourceObservation,
+                    observePrivateRegularFile(stage,receipt.evidence.bytes))
+            }
+            fun checkTarget() {
+                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+            }
             verifyRetained(id, receipt.evidence, cancelled)
             target.checkEmpty()
-            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
+            checkTarget()
+            checkSource()
             if (checkpoints.beginExternalPublication(id, current.revision, fingerprint, sources?.commitment) == null) {
                 throw IOException("Export checkpoint rejected")
             }
             try {
-                if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
-                fun checkTarget() {
-                    if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-                    if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
-                }
+                checkTarget()
                 val actual = StagedCopy.verifyObserved({
-                    Files.newInputStream(stagePath(id), LinkOption.NOFOLLOW_LINKS)
+                    checkSource()
+                    Files.newInputStream(stage, LinkOption.NOFOLLOW_LINKS)
                 }, {
                     checkTarget()
+                    checkSource()
                     target.openOutput()
                 }, {
                     checkTarget()
+                    checkSource()
                     target.openRead()
-                }, receipt.evidence.bytes, receipt.evidence.bytes, progress, cancelled)
+                }, receipt.evidence.bytes, receipt.evidence.bytes, progress) {
+                    // Reuse the existing bounded copy/readback checkpoints.
+                    // An observed identity change fails immediately even if
+                    // a later cleanup would restore the previous fingerprint.
+                    checkTarget()
+                    false
+                }
                 if (actual != receipt.evidence) throw IOException("Export content differs from receipt")
                 target.checkAfter(actual.bytes)
-                if (target.fingerprint != fingerprint) throw IOException("Target identity changed")
-                if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                checkTarget()
+                checkSource()
                 if (checkpoints.advance(id, 3, CopyEvent.CONFIRM) == null) {
                     throw IOException("Export confirmation rejected")
                 }

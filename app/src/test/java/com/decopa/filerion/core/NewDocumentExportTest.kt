@@ -310,6 +310,35 @@ class NewDocumentExportTest {
         assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(second.operationId)?.progress?.phase)
         assertEquals(identity,stager.checkpoint(second.operationId)?.externalTargetSha256)
         assertArrayEquals(byteArrayOf(),changed.bytes)
+
+        // An identity change while the stream is open must be noticed before
+        // close can restore it and before readback can confirm the wrong object.
+        val third = stager.stage(UUID.randomUUID(),::source,3)
+        var liveFingerprint = identity
+        var closed = false
+        var readback = false
+        val transient = object : NewDocumentTarget {
+            override val fingerprint: String get() = liveFingerprint
+            override fun checkEmpty() {}
+            override fun openOutput(): OutputStream = object : ByteArrayOutputStream() {
+                override fun write(b: ByteArray,off: Int,len: Int) {
+                    super.write(b,off,len)
+                    liveFingerprint = "c".repeat(64)
+                }
+                override fun close() { closed = true; liveFingerprint = identity }
+            }
+            override fun openRead(): ByteArrayInputStream {
+                readback = true
+                return source()
+            }
+            override fun checkAfter(expectedBytes: Long) = error("Changed target confirmed")
+        }
+        expectIo { stager.exportNewDocument(third,transient) }
+        assertTrue(closed)
+        assertFalse(readback)
+        assertEquals(identity,liveFingerprint)
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(third.operationId)?.progress?.phase)
+        assertEquals(identity,stager.checkpoint(third.operationId)?.externalTargetSha256)
     }
 
     @Test fun observedTargetRevocationStopsPublicationAndPreservesProtectedStage() {
@@ -407,6 +436,26 @@ class NewDocumentExportTest {
         val root = temporary.newFolder().toPath()
         val stager = PrivateCopyStager(root)
         val receipt = stager.stage(id, ::source, 3)
+        // Same-byte source replacement during target preflight must not
+        // become a new authorized stage, even if the digest would match.
+        val second = stager.stage(UUID.randomUUID(),::source,3)
+        val path = root.resolve("${second.operationId}.stage")
+        val moved = root.resolve("original-stage")
+        val replacement = Files.write(root.resolve("replacement-stage"),"abc".toByteArray())
+        val replacedSourceTarget = object : NewDocumentTarget {
+            override val fingerprint = identity
+            override fun checkEmpty() {
+                Files.move(path,moved)
+                Files.move(replacement,path)
+            }
+            override fun openOutput(): OutputStream = error("Changed source published")
+            override fun openRead(): ByteArrayInputStream = error("Changed source readback")
+            override fun checkAfter(expectedBytes: Long) = error("Changed source confirmed")
+        }
+        expectIo { stager.exportNewDocument(second,replacedSourceTarget) }
+        assertEquals(CopyPhase.VERIFIED,stager.checkpoint(second.operationId)?.progress?.phase)
+        assertFalse(Files.isSameFile(moved,path))
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(moved))
         val target = Target(identity).apply { beforeOpen = { throw IOException("Connection lost") } }
         expectIo { stager.exportNewDocument(receipt, target) }
         assertEquals(CopyPhase.UNRESOLVED, stager.checkpoint(id)?.progress?.phase)

@@ -1133,13 +1133,31 @@
         {
           "base": "e41cbcd674d08e19bc470e3f1f1031848ad67695",
           "scope": "Existing one-shot new-document target: recheck bound target fingerprint after preflight before journal, and immediately before opening output/readback with cancellation. Expand existing changedFingerprintAfterWriteNeverConfirms test to change target during PUBLISHING before output and assert zero output opens/bytes, original journal target and UNRESOLVED. No new provider capability or atomic alias proof; exact cumulative CI pending."
+        },
+        {
+          "source": "90c7558063688ed27364649f8e2b8c44ab7e4838",
+          "foundation_run": 53244151513,
+          "job": 164886084173,
+          "planning_run": 53244151471,
+          "vault_run": 53244151525,
+          "tests": 875,
+          "reports": 132,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 5854149,
+          "scope": "Exact cumulative Foundation and Connect build/lint/signatures, Planning and Vault passed; device not_run."
+        },
+        {
+          "base": "90c7558063688ed27364649f8e2b8c44ab7e4838",
+          "scope": "Existing bounded external publication now binds local NOFOLLOW regular-file observation across preflight, output opening, readback opening and confirmation, and rechecks target fingerprint at existing stream checkpoints. Observed target drift aborts before cleanup restoration; same-byte stage replacement during target preflight rejects before intent/output. Existing two negative fixture methods expanded; no additional payload pass, provider capability, permission or dependency. Exact CI pending; not atomic identity or stable version proof."
         }
       ],
       "residual_blockers": [
         "Only already admitted scoped adapters and dedicated private workspace may progress; RP-003 unresolved broad direct and provider/physical gates remain closed.",
         "Cooperative cancellation and observed identity checks are not atomic provider leases."
       ],
-      "next_action": "Verify exact changed-source Foundation (875 expected); continue existing SafeCore mutation boundary audit without opening unqualified operations."
+      "next_action": "Verify exact cumulative Foundation (875 expected); assess remaining 19 RP-004 criteria against existing mutation wiring and only implement material independent gaps; provider-specific operations stay gated."
     },
     {
       "id": "RP-005",
