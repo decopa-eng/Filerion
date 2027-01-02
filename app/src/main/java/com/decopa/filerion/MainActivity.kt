@@ -3351,7 +3351,7 @@ class MainActivity : Activity() {
         val session = storageSession.capture()
         try {
             task = worker.submit {
-                val completed = try {
+                val outcome = try {
                     val exporter = SafNewDocumentExporter(applicationContext, AppCopyWorkspace.get(applicationContext))
                     val scope = pending.sourceScope
                     val sourceGuard = scope?.let {
@@ -3373,9 +3373,17 @@ class MainActivity : Activity() {
                             cancellation,{ !sourceGranted() },observer)
                     else exporter.exportCreated(pending.receipt,target,requireNotNull(pending.authority),
                         requireNotNull(pending.sourceId),pending.mime,cancellation,::sourceGranted,observer)
-                    true
+                    R.string.export_completed
                 } catch (_: Exception) {
-                    false
+                    // Only report confirmed success from the actual receipt.
+                    // A publication intent or unreadable journal requires
+                    // explicit recovery review, never a blind retry.
+                    val phase = try {
+                        AppCopyWorkspace.get(applicationContext).checkpoint(pending.receipt.operationId)
+                            ?.takeIf { it.evidence == pending.receipt.evidence }?.progress?.phase
+                    } catch (_: Exception) { null }
+                    if (phase == CopyPhase.VERIFIED) R.string.export_failed
+                    else R.string.export_uncertain
                 }
                 runOnUiThread {
                     if (!active || !epoch.isCurrent(token)) return@runOnUiThread
@@ -3383,7 +3391,7 @@ class MainActivity : Activity() {
                     task = null
                     loading = false
                     exportLoading = false
-                    exportNotice = if (completed) R.string.export_completed else R.string.export_failed
+                    exportNotice = outcome
                     if (tree != null && result == null) load() else render()
                 }
             }

@@ -122,6 +122,7 @@
     <string name="export_loading">Kopya hazırlanıyor veya doğrulanıyor…</string>
     <string name="export_completed">Kopya doğrulandı. Kaynağa yazma isteği gönderilmedi; özel kurtarma kopyası saklandı.</string>
     <string name="export_failed">Kopya doğrulanamadı. Özel kopya veya eksik hedef kalmış olabilir; tekrar denemeden hedefi kontrol et.</string>
+    <string name="export_uncertain">Kopyalama sonucu belirsiz. Bu işlemi tekrarlama. Hedefi ve korunan kurtarma kayıtlarını incele; otomatik silme yok.</string>
     <string name="export_interrupted">Kopyalama kesildi. Hedefi kontrol et; özel kurtarma verisi kalmış olabilir. Otomatik tekrar yok.</string>
     <string name="export_picker_cancelled">Hedef seçimi iptal edildi. Özel kurtarma kopyası saklandı.</string>
     <string name="recovery_title">Özel kurtarma kopyaları</string>

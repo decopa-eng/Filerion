@@ -122,6 +122,7 @@
     <string name="export_loading">Preparing or verifying copy…</string>
     <string name="export_completed">Copy verified. No source write requested; private recovery copy retained.</string>
     <string name="export_failed">Copy not confirmed. A private copy or incomplete target may remain; check the destination before retrying.</string>
+    <string name="export_uncertain">Copy outcome uncertain. Do not retry this operation. Inspect the destination and protected recovery records; no automatic removal.</string>
     <string name="export_interrupted">Copy interrupted. Check the destination; private recovery data may remain. No automatic retry.</string>
     <string name="export_picker_cancelled">Target selection cancelled. Private recovery copy retained.</string>
     <string name="recovery_title">Private recovery copies</string>

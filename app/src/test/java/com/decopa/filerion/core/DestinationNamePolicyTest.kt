@@ -1,5 +1,6 @@
 package com.decopa.filerion.core
 
+import java.io.IOException
 import java.util.Locale
 import org.junit.Assert.*
 import org.junit.Test
@@ -13,6 +14,23 @@ class DestinationNamePolicyTest {
     @Test fun validUnicodeAndHiddenNamesPreservedExactly() {
         for (name in listOf("İstanbul.pdf", "日本語.txt", "😀.png", ".gitignore", "a b.txt")) {
             assertEquals(DestinationNamePlan.AvailableInSnapshot(name), DestinationNamePolicy.plan(name, listing()))
+            CreatedDocumentName().apply { requireCurrent(name); requireCurrent(name) }
+        }
+
+        fun denied(action: () -> Unit) {
+            try { action(); fail("Invalid target name accepted") }
+            catch (_: IOException) {}
+        }
+        // A valid picker-selected name need not equal the suggested title.
+        val renamedByPicker = CreatedDocumentName()
+        renamedByPicker.requireCurrent("user-selected (1).txt")
+        renamedByPicker.requireCurrent("user-selected (1).txt")
+        denied { renamedByPicker.requireCurrent("USER-SELECTED (1).txt") }
+        denied { renamedByPicker.requireCurrent("user-selected (1).txt") }
+        for (invalid in listOf(null,"","../file","CON","a.","x".repeat(256))) {
+            val observed = CreatedDocumentName()
+            denied { observed.requireCurrent(invalid) }
+            denied { observed.requireCurrent("safe.txt") }
         }
     }
 

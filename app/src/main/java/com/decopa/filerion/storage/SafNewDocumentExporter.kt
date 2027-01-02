@@ -8,6 +8,7 @@ import android.os.CancellationSignal
 import android.os.ParcelFileDescriptor
 import android.os.Process
 import android.provider.DocumentsContract
+import com.decopa.filerion.core.CreatedDocumentName
 import com.decopa.filerion.core.DestinationNamePolicy
 import com.decopa.filerion.core.ExportPolicy
 import com.decopa.filerion.core.NewDocumentTarget
@@ -142,11 +143,12 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
             access.requireCurrent()
             return stopped()
         }
+        val targetName = CreatedDocumentName()
         fun metadata(expectedSize: Long) {
             checkGrants()
             val columns = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID,
                 DocumentsContract.Document.COLUMN_MIME_TYPE, DocumentsContract.Document.COLUMN_SIZE,
-                DocumentsContract.Document.COLUMN_FLAGS)
+                DocumentsContract.Document.COLUMN_FLAGS, DocumentsContract.Document.COLUMN_DISPLAY_NAME)
             val cursor = resolver.query(uri, columns, null, null, null, cancellation)
                 ?: throw IOException("Missing created document metadata")
             cursor.use {
@@ -155,6 +157,7 @@ internal class SafNewDocumentExporter(private val context: Context, private val 
                     it.strictProviderText(it.getColumnIndexOrThrow(columns[1])) != mime) {
                     throw IOException("Created document identity or type changed")
                 }
+                targetName.requireCurrent(it.strictProviderText(it.getColumnIndex(columns[4])))
                 val observedSize = it.strictProviderInteger(it.getColumnIndex(columns[2]))
                 if (observedSize != null && observedSize != expectedSize) {
                     throw IOException("Created document size mismatch")

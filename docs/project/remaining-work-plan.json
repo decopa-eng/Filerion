@@ -1162,13 +1162,24 @@
         {
           "base": "b9d2d1a6071295e03abe5d450ede6cd8693cee0a",
           "scope": "Existing private publication and explicit disposal paths now retain observed local regular-file metadata through intent persistence and actual effect, with shared final unlink guard and unexpected private publication exclusion. Private discard honors cancellation after tombstone; verification final metadata check follows last cancellation callback; no caller callback after final unlink guard. Three existing negative tests extended for post-intent same-byte source substitution, post-tombstone cancellation, unexpected publication and replacement during recovery disposal. No new product feature, permission, dependency, content pass or atomic identity guarantee. Expected 875 methods, exact CI pending."
+        },
+        {
+          "source": "6d719bb17161acca7bb91c8b5e9f9902aa682c6d",
+          "foundation_run": 53245500427,
+          "planning_run": 53245500472,
+          "vault_run": 53245500488,
+          "scope": "Planning and Vault passed; Foundation 53245500427 in_progress/none; earlier b9d2d1a6 Foundation 53245211715 completed/success at observation."
+        },
+        {
+          "base": "6d719bb17161acca7bb91c8b5e9f9902aa682c6d",
+          "scope": "Existing one-shot SAF new-document export now binds first valid provider-observed actual selected display name (not initial suggested title), rejects missing/invalid/changed name at existing metadata checks with sticky invalidation; no extra query or payload pass. MainActivity distinguishes protected/unknown publication outcomes from pre-publication failure based on exact receipt checkpoint, with EN/TR explicit recovery/no retry notice; never claims success based on checkpoint alone. Existing DestinationNamePolicyTest.validUnicodeAndHiddenNamesPreservedExactly expanded; 875 methods expected. UI/provider device behavior unqualified; exact cumulative CI pending."
         }
       ],
       "residual_blockers": [
         "Only already admitted scoped adapters and dedicated private workspace may progress; RP-003 unresolved broad direct and provider/physical gates remain closed.",
         "Cooperative cancellation and observed identity checks are not atomic provider leases."
       ],
-      "next_action": "Read exact cumulative Foundation (875 expected); disposition remaining 19 RP-004 criteria against existing admitted mutation paths; proceed to RP-005 independent journal work when bounded software evidence is sufficient; keep general provider mutations gated."
+      "next_action": "Read exact cumulative Foundation (875 expected), assess remaining 19 criteria against existing admitted paths and proceed with bounded software acceptance if evidence sufficient. Preserve deferred generic provider mutation and device gates. No speculative micro-revisions."
     },
     {
       "id": "RP-005",
