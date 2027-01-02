@@ -707,9 +707,19 @@
         {
           "base": "2d9f7804649fa41d49c5cbc3735c11633c08f7da",
           "scope": "Android 10 minSdk 29 storage lifecycle notification coverage: dynamic receiver for documented media lifecycle events, existing generation/session invalidation, no path authority, no permissions, existing API30+ callback unchanged; exact build/lint pending, physical device not_run."
+        },
+        {
+          "source": "f0a654ef8a4866d0d7049cdb3133bf17a696aa55",
+          "planning_run": 53239581602,
+          "foundation_run": 53239581483,
+          "scope": "Android 10 lifecycle source Planning passed; Foundation 53239581483 in_progress/none at observation"
+        },
+        {
+          "base": "f0a654ef8a4866d0d7049cdb3133bf17a696aa55",
+          "scope": "Existing uncertain-publication recovery review now checks target access at bounded hash read boundaries; denial aborts even if grant returns at close. Existing regression expanded, protected checkpoint/stage unchanged. No new permission or mutation; exact CI pending."
         }
       ],
-      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning; disposition remaining direct shared-storage authorization, provider conformance/version/alias and device gaps against bounded software acceptance before dependent work; advance only independent admitted SafeCore work, no product PASS."
+      "next_action": "Verify exact cumulative Foundation (875 expected) and Planning. Resolve actual failures; disposition remaining direct shared-storage authorization and provider conformance/version/alias/device gaps. Move admitted independent SafeCore implementation forward without claiming product PASS."
     },
     {
       "id": "RP-004",

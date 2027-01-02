@@ -644,7 +644,13 @@ class PrivateCopyStager(private val directory: Path,
             check()
             verifyRetained(current.id,evidence,cancelled)
             check()
-            val actual = StagedCopy.hashBounded(open,ExportPolicy.MAX_BYTES,buffer,cancelled)
+            // Check actual external reads, not just descriptor admission and
+            // final comparison. A detected grant loss aborts this observation
+            // even when access returns during stream cleanup.
+            val actual = StagedCopy.hashBounded(open,ExportPolicy.MAX_BYTES,buffer) {
+                check()
+                false
+            }
             check()
             if (checkpoints.read(current.id) != current) throw IOException("Recovery checkpoint changed")
             check()

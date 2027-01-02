@@ -142,12 +142,38 @@ class RecoveryInventoryTest {
             { error("Wrong target opened") },{ false }) {} }
         expectIo { stager.reviewExternalRecovery(candidate,fingerprint,
             { error("Cancelled target opened") },{ true }) {} }
-        var checks = 0
+        var granted = true
+        var closed = false
+        var reads = 0
         try {
-            stager.reviewExternalRecovery(candidate,fingerprint,::source,{ false }) {
-                if (++checks == 3) throw SecurityException("Synthetic final denial")
+            stager.reviewExternalRecovery(candidate,fingerprint,{
+                object : ByteArrayInputStream("abc".toByteArray()) {
+                    override fun read(b: ByteArray,off: Int,len: Int): Int {
+                        reads++
+                        val n = super.read(b,off,len)
+                        if (n > 0) granted = false
+                        return n
+                    }
+                    override fun close() { closed = true; granted = true; super.close() }
+                }
+            },{ false }) {
+                if (!granted) throw SecurityException("Synthetic denial during read")
             }
-            fail("Denied result")
+            fail("Denied result despite restored grant")
+        } catch (_: SecurityException) { }
+        assertTrue(closed)
+        assertTrue(granted)
+        assertEquals(1,reads)
+        var finished = false
+        try {
+            stager.reviewExternalRecovery(candidate,fingerprint,{
+                object : ByteArrayInputStream("abc".toByteArray()) {
+                    override fun close() { finished = true; super.close() }
+                }
+            },{ false }) {
+                if (finished) throw SecurityException("Synthetic final denial")
+            }
+            fail("Denied result after close")
         } catch (_: SecurityException) { }
         expectIo {
             stager.reviewExternalRecovery(candidate,fingerprint,{
