@@ -62,8 +62,8 @@
       "planning_evidence_review": 27
     }
   },
-  "next_task": "RP-019",
-  "next_implementation": "RP-019",
+  "next_task": "RP-021",
+  "next_implementation": "RP-021",
   "parallel_decision": "RP-002",
   "task_count": 50,
   "stages": {
@@ -4490,7 +4490,7 @@
       "depends_on": [
         "RP-016"
       ],
-      "status": "in_progress",
+      "status": "blocked",
       "requirement_ids": [],
       "steps": [
         "Reuse pinned SMBJ/BC receipts",
@@ -4542,13 +4542,24 @@
           "run": 53300789939,
           "job": 165065971568,
           "scope": "Exact changed SMB candidate Kotlin/Java compile passed with server GUID continuity API; Planning passed. Full package and Foundation verdicts separately required."
+        },
+        {
+          "source": "641ee53d1886950bff791fabcdab6b583fbdbf5d",
+          "run": 53300789672,
+          "job": 165065970469,
+          "scope": "Exact 931/931 Foundation, 146 reports, zero failures/errors/skips; signed 6373469-byte zero-permission standard and signed lint-passing 6373581-byte Connect APK. GUID continuity regression verified."
+        },
+        {
+          "source": "641ee53d1886950bff791fabcdab6b583fbdbf5d",
+          "run": 53300789791,
+          "job": 165065971071,
+          "scope": "Exact signed lint-passing 13442578-byte SMB LAN candidate with five pinned artifacts, eight notices, three permissions, required DEX definitions; no real LAN runtime, distribution or dependency adoption."
         }
       ],
       "residual_blockers": [
-        "Exact SMB compile and Planning passed; 931-test Foundation 53300789672 and isolated package 53300789791 not yet accepted. Retain separate exact receipts when complete.",
-        "DEP-009 and exact graph publisher/distribution admission open. NTLMv2 plus observed GUID continuity is not independently pinned peer identity; actual Android LAN/provider, route and handle lifecycle final."
+        "DEP-009 exact graph publisher/source and distribution admission remains unresolved. NTLMv2 and server-reported GUID continuity do not establish independently authenticated server identity. Actual Android LAN/provider, route and handle lifecycle final."
       ],
-      "next_action": "Verify exact changed package and 931 Foundation; inspect remaining material source/publisher gaps, then record explicit dependency disposition and continue independent ready tasks."
+      "next_action": "Reuse exact 931 Foundation, SMB compile/package and prior negotiated loopback fixture. Resume on material independent peer identity or dependency/source/distribution evidence; no unchanged rerun."
     },
     {
       "id": "RP-020",
@@ -4591,10 +4602,15 @@
         {
           "base": "641ee53d1886950bff791fabcdab6b583fbdbf5d",
           "scope": "FTPS candidate had no global Explorer lock or live BrowserSession authority. Bind exact process epoch, retire on lock/foreground loss except permission-only pause, reject stale dialog/credential/worker delivery, preserve one-shot password wipe and explicit AUTH TLS/peer/data checks. Update obsolete manifest inventory with current shared strict checker plus one nonexported FTPS activity. No new dependency or permission. Existing host sticky revocation regression reused; targeted isolated APK and Planning only."
+        },
+        {
+          "source": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
+          "run": 53301390819,
+          "scope": "Planning passed; isolated FTPS package 53301390821 remains pending at review."
         }
       ],
       "residual_blockers": [
-        "Changed isolated FTPS APK and Planning pending. Exact Commons Net/IO graph, publisher/source/distribution admission and actual Android TLS/remote provider/device remain open. No production admission."
+        "Exact FTPS Planning passed; package 53301390821 not yet accepted. Commons Net/IO graph, publisher/source/distribution admission and actual TLS/provider/device remain open."
       ],
       "next_action": "Review exact changed package; resolve remaining material admission or transport gaps; do not rerun unchanged localhost fixtures."
     },
@@ -4608,7 +4624,7 @@
         "RP-004",
         "RP-005"
       ],
-      "status": "pending",
+      "status": "in_progress",
       "requirement_ids": [
         "REQ-023",
         "REQ-024",
@@ -4672,7 +4688,17 @@
         "Exact changed-source build/lint when applicable",
         "Remaining physical/owner/admission gaps"
       ],
-      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS."
+      "completion_rule": "Task acceptance plus negative acceptance and actual evidence, or explicit blocked/deferred disposition; neither blocked nor host-only success equals product PASS.",
+      "evidence": [
+        {
+          "base": "692dfbd719f6e5144c6bbc4c961b9e2c2b555905",
+          "scope": "Concrete RP-021 defect: pairing and transfer screens were omitted from application-wide sensitive lock. Register both with exact process epoch; gate creation/resume, stale pairing confirmation, workers, picker results, discovery/transfer and local export. Revocation clears visible in-memory pairing/offer/receipt state and cancels owned transfer/listener/export job; private verified recovery retained. Idle public-card app switch and explicit local save without network permission preserved. Cooperative revocation does not retract completed trust write or external publication. Existing shared epoch/transfer tests reused; changed app Foundation/Planning required, no new permissions or dependency."
+        }
+      ],
+      "residual_blockers": [
+        "Changed Foundation/Planning pending. Actual network identity beyond existing interface sampling, discovery/listener scope, trust mutation race boundaries and full 19-criterion coverage remain open; actual LAN/device final."
+      ],
+      "next_action": "Verify exact changed Foundation and inspect remaining network identity and listener/offer revocation gaps. Reuse existing peer transport and recovery fixtures."
     },
     {
       "id": "RP-022",
@@ -14649,8 +14675,8 @@
       "RP-010"
     ],
     "foundation_rule": "Reuse accepted/bounded software evidence. Resolve applicable residuals at their dependent task or final physical gate; reopen early only for a concrete defect or newly admitted scope.",
-    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-019 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
+    "dispatch_rule": "Priority order is not a new hard dependency. Continue ready independent work (RP-021 now) when Vault is blocked. Respect existing hard/disposition dependencies, P0/P1 before P2/P3 within ready work, no silent scope exclusions, no repeated unchanged probes, final device work RP-046–049.",
     "current_priority": "RP-011",
-    "current_ready_implementation": "RP-019"
+    "current_ready_implementation": "RP-021"
   }
 }

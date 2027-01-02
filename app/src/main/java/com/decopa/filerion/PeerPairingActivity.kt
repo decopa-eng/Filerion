@@ -17,6 +17,8 @@ import com.decopa.filerion.core.AndroidPeerIdentity
 import com.decopa.filerion.core.PeerCertificateEnrollment
 import com.decopa.filerion.core.PeerPairingCard
 import com.decopa.filerion.storage.AppPeerTrust
+import com.decopa.filerion.storage.AppSensitiveSessions
+import com.decopa.filerion.core.SensitiveSessionEpoch
 import java.io.IOException
 import java.security.MessageDigest
 import java.util.concurrent.SynchronousQueue
@@ -32,6 +34,24 @@ internal class PeerPairingActivity : Activity() {
     private data class Snapshot(val card: String?, val localFingerprint: String?,
                                 val peerFingerprint: String?, val peerPin: ByteArray?)
     private val active = AtomicBoolean(false)
+    @Volatile private var grant: SensitiveSessionEpoch.Token? = null
+    private var screen = Any()
+    private val globalRevoke: () -> Unit = { retire(); finish() }
+
+    private fun admitted() = active.get() &&
+        grant?.let { AppSensitiveSessions.epoch.current(it) } == true
+
+    private fun retire() {
+        active.set(false)
+        grant = null
+        screen = Any()
+        snapshot?.peerPin?.fill(0)
+        snapshot = null
+        busy = false
+        val old = dialog
+        dialog = null
+        old?.dismiss()
+    }
     private var busy = false
     private var snapshot: Snapshot? = null
     private var notice: Int? = null
@@ -40,6 +60,10 @@ internal class PeerPairingActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!AppSensitiveSessions.canEnter(applicationContext)) { finish(); return }
+        grant = AppSensitiveSessions.epoch.capture()
+        if (grant == null) { finish(); return }
+        AppSensitiveSessions.add(globalRevoke)
         active.set(true)
         runAction { }
     }
@@ -55,20 +79,25 @@ internal class PeerPairingActivity : Activity() {
     }
 
     private fun runAction(action: () -> Unit) {
-        if (!active.get() || busy) return
+        if (!admitted() || busy) return
         busy = true
         snapshot = null
         notice = null
+        val owner = grant ?: return
         render()
         try {
             worker.execute {
                 val result = try {
-                    if (!active.get()) throw IOException("Pairing screen closed")
+                    if (!admitted() || grant !== owner) throw IOException("Pairing screen closed")
                     action()
+                    if (!admitted() || grant !== owner) throw IOException("Pairing screen closed")
                     readSnapshot()
                 } catch (_: Exception) { null }
                 runOnUiThread {
-                    if (!active.get()) return@runOnUiThread
+                    if (!admitted() || grant !== owner) {
+                        result?.peerPin?.fill(0)
+                        return@runOnUiThread
+                    }
                     busy = false
                     snapshot = result
                     notice = if (result == null) R.string.peer_pairing_failed else null
@@ -83,16 +112,28 @@ internal class PeerPairingActivity : Activity() {
     }
 
     private fun confirm(message: String, action: () -> Unit) {
-        if (!active.get() || busy) return
-        dialog = AlertDialog.Builder(this).setTitle(R.string.peer_pairing_title)
+        if (!admitted() || busy) return
+        val owner = screen
+        dialog?.dismiss()
+        val d = AlertDialog.Builder(this).setTitle(R.string.peer_pairing_title)
             .setMessage(message).setNegativeButton(android.R.string.cancel,null)
-            .setPositiveButton(R.string.connect_continue) { _,_ ->
-                if (active.get() && !busy) action()
-            }.create().also { it.show() }
+            .setPositiveButton(R.string.connect_continue,null).create()
+        dialog = d
+        d.setOnDismissListener { if (dialog === d) dialog = null }
+        d.show()
+        d.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            if (admitted() && !busy && screen === owner && dialog === d) {
+                d.dismiss()
+                action()
+            }
+        }
     }
 
     private fun render() {
-        if (!active.get()) return
+        if (!admitted()) return
+        screen = Any()
+        val owner = screen
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             isSaveEnabled = false
@@ -120,7 +161,7 @@ internal class PeerPairingActivity : Activity() {
         fun button(label: Int, action: () -> Unit) {
             root.addView(Button(this).apply {
                 text = getString(label)
-                setOnClickListener { if (active.get() && !busy) action() }
+                setOnClickListener { if (admitted() && !busy && screen === owner) action() }
             })
         }
         fun input(hintId: Int, max: Int) = EditText(this).apply {
@@ -158,6 +199,7 @@ internal class PeerPairingActivity : Activity() {
                 button(R.string.peer_pairing_forget) {
                     confirm(getString(R.string.peer_pairing_forget_confirm,current.peerFingerprint)) {
                         runAction {
+                            if (!admitted()) throw IOException("Pairing screen closed")
                             if (!AppPeerTrust.get(applicationContext).forget(current.peerPin))
                                 throw IOException("Peer record changed")
                         }
@@ -183,7 +225,7 @@ internal class PeerPairingActivity : Activity() {
                                 if (PeerCertificateEnrollment.candidateFingerprint(local.certificate.encoded) != current.localFingerprint ||
                                     MessageDigest.isEqual(local.certificate.publicKey.encoded,peer.publicKey.encoded))
                                     throw IOException("Local identity conflict")
-                                if (!active.get()) throw IOException("Pairing screen closed")
+                                if (!admitted()) throw IOException("Pairing screen closed")
                                 AppPeerTrust.get(applicationContext).enroll(der,expected)
                             }
                         }
@@ -200,6 +242,10 @@ internal class PeerPairingActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !AppSensitiveSessions.canEnter(applicationContext) ||
+            grant?.let { AppSensitiveSessions.epoch.current(it) } != true) {
+            retire(); finish(); return
+        }
         active.set(true)
     }
 
@@ -210,9 +256,15 @@ internal class PeerPairingActivity : Activity() {
         // Idle pairing inputs and the public card remain available when the
         // owner switches apps to copy text. Never resume a pending mutation.
         if (busy) {
-            snapshot = null
+            retire()
             finish()
         }
         super.onPause()
+    }
+
+    override fun onDestroy() {
+        AppSensitiveSessions.remove(globalRevoke)
+        retire()
+        super.onDestroy()
     }
 }
