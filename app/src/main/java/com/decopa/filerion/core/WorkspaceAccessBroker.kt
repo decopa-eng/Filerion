@@ -90,6 +90,9 @@ internal class WorkspaceAccessBroker(profileIds: Set<UUID>,private val clock: ()
         return Decision.ALLOWED
     }
 
+    /** For app-owned records, not a provider read grant. */
+    @Synchronized fun checkSession(expected: Session): Decision = sessionDecision(expected)
+
     /** Explicit profile-to-exact-scope association by a trusted caller.
      * An OS grant alone does not create this association. No cached permission
      * result is returned as future authority. Callback may revoke/reenter. */

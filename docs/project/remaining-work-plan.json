@@ -3207,13 +3207,31 @@
         {
           "base": "25390b9f4fb7eecbfa4853422bd966f39b8dba47",
           "scope": "Candidate app-local persistent profile catalog: explicit initial creation and append-only immutable random UUID identity, duplicate display labels allowed, 32 profile limit and canonical bounded checksummed catalog. Exact expected snapshot, forced file writes and atomic catalog replacement; invalid or interrupted catalog refuses reset, orphan directories are never automatically adopted or removed. Each newly provisioned UUID owns separate fixed derivatives/vault/recovery/grants directories and exact owner marker; resolve only a current catalog member with matching marker and observed non-symlink directories. No legacy storage migration, automatic active profile, profile deletion, persisted grants or production consumer; returned storage paths are not authority, actual session/grant/version and data ownership at use remain mandatory. Three host tests cover reopen and label collision, separate storage, stale/unknown IDs, corrupt/interrupted catalog preservation, symlink and owner marker substitution. Single process trusted private workspace assumption; not device power-loss, malicious same-process tampering, physical alias or OS user isolation proof. Correct actual duplicate import and include new profile catalog in one cumulative build (903 expected)."
+        },
+        {
+          "source": "57baa033d49961a07e66abf4aeeacacaca1cf920",
+          "foundation_run": 53265493763,
+          "job": 164953878258,
+          "planning_run": 53265493721,
+          "tests": 903,
+          "reports": 139,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6226841,
+          "apk_sha256": "5b1b92172743496f299313e05d57c5fe0deaa52523f2fa94c484724e17936cb9",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; two ExplorerCredentialGateTest and three ProfileCatalogTest methods passed. Duplicate import compile defect resolved. Host filesystem and synthetic authentication only; device runtime and release not_run."
+        },
+        {
+          "base": "57baa033d49961a07e66abf4aeeacacaca1cf920",
+          "scope": "Candidate process-owned profile recovery adapter connects persistent catalog ownership to actual PrivateCopyStager producer and inventory consumer. Separate new no-backup profiles-v1 namespace with no automatic initialization/migration; distinct active binding and exact authenticated session, explicit scoped READ grant plus live permission checks around actual stream operations, catalog ownership and current session rechecked before/after staging and inventory. Lock/switch severs old binding without waiting for provider callbacks; no raw path/stager/stream returned, no external publication/delete or cross-profile fallback. Retired or revoked session suppresses delivery, retains any already created private bytes in original partition. Single process owner caches one stager per UUID; no automatic session restoration after reopen. Two new filesystem-backed tests create actual separate profile copies with identical operation ID, reject stale grants/metadata access and old delivery, verify reopen and legacy bytes untouched, and revoke access or lock during actual read. Trusted synthetic authentication/live provider callbacks only; Android AppProfileWorkspace owner is added but no existing Explorer/Vault callsite switched, no actual platform auth integration, profile selection, persistent grant associations or derivative/vault partition proof. Expected 905 tests; exact cumulative CI pending."
         }
       ],
       "residual_blockers": [
-        "Corrected Explorer lock and new profile catalog candidate require exact changed-source Foundation (903 expected) and Planning; preceding 900-test CI failed at compile before running tests.",
-        "Actual Android credential/lifecycle/persistence, multi-instance and app-wide automatic lock, profile catalog production owner, per-profile grant/storage/derivative integration and profile switching remain open. No migration or deletion of legacy data; no encryption or physical isolation claim."
+        "Profile recovery adapter and process-owned Android entry point require exact changed-source Foundation (905 expected) and Planning.",
+        "Production Explorer/Vault profile switching, actual platform authentication and grant association, per-profile derivative/vault ownership and migration policy remain open. Existing common recovery workspace unchanged; no app-wide lock, physical isolation, OS user boundary or cryptographic protection claim. Actual Android credential and device lifecycle unqualified."
       ],
-      "next_action": "Verify exact cumulative Foundation (903 expected) and Planning; correct actual failures only. Integrate catalog with a process-owned no-backup store and bind real data producers/consumers and grants to current profile/session before exposing switching. Preserve legacy data and do not claim actual cross-profile isolation from paths alone."
+      "next_action": "Verify exact cumulative Foundation (905 expected) and Planning; correct actual failures only. Bind remaining real consumers to verified profile/session and source ownership, including derivative and vault admission; qualify trusted Android credential result and explicit profile grant association before exposing profile switching. Preserve legacy storage and protected records."
     },
     {
       "id": "RP-011",
