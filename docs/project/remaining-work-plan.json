@@ -2439,13 +2439,133 @@
             "conclusion": null
           },
           "prior_planning": 53256951665
+        },
+        {
+          "source": "d2d327696203de8d3b5163a5abea1be9f80ef83e",
+          "foundation_run": 53256950348,
+          "job": 164926926927,
+          "planning_run": 53256951665,
+          "tests": 888,
+          "reports": 134,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6103789,
+          "apk_sha256": "7bbbfd1a1067ad371d54f3a6119c73214eefde52d58df90ad6da40a4fd2233bf",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed; all 14 RecoveryInventoryTest methods passed, including expanded committedExternalCanExplicitlyDiscardWithoutTouchingTarget. Host filesystem and synthetic target only; device runtime and release not_run."
+        },
+        {
+          "source": "d2d327696203de8d3b5163a5abea1be9f80ef83e",
+          "review": "RP-008 preliminary 13-criterion gap disposition; not acceptance",
+          "criteria": [
+            {
+              "test": "TST-009",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Provider trash/undo unavailable; retained-copy save is not undo or forensic recovery."
+            },
+            {
+              "test": "TST-010",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion"
+              ],
+              "bounded_scope_and_residual": "Prior interrupted-export independent copy verified; promoted terminal-copy restore requires new CI; no original-location restore or overwrite."
+            },
+            {
+              "test": "TST-048",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.changedBytesAndSymlinkCannotBeDiscarded",
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Exact private selection, identity/content and explicit disposal boundary; UI consent and physical identity not device-qualified."
+            },
+            {
+              "test": "TST-052",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.verifiedDiscardLeavesCancellationTombstone",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Explicit private payload disposal only; no automatic or other-app cleaning, provider trash or quarantine effect."
+            },
+            {
+              "test": "TST-126",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Provider-specific trash not admitted; no secure erase or forensic recovery."
+            },
+            {
+              "test": "TST-280",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "No supported provider trash effect or exact recoverable provider identity established."
+            },
+            {
+              "test": "TST-281",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport"
+              ],
+              "bounded_scope_and_residual": "Fresh independent copy and stale selection refusal; terminal restore change needs new CI; original-target restore remains unqualified."
+            },
+            {
+              "test": "TST-282",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.malformedCheckpointAndUnownedStageProtected",
+                "RecoveryInventoryTest.uncertainAndPrivatePublicationProtected",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Protected/unknown and unpublished items excluded from bulk disposal; no reclaimed capacity claim. Actual provider cleanup unqualified."
+            },
+            {
+              "test": "TST-283",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.interruptedDiscardCanBeReselectedFromCancellationRecord"
+              ],
+              "bounded_scope_and_residual": "Retained bytes after interrupted disposal only; irreversible removal is not undo. Reversible provider trash/quarantine unimplemented."
+            },
+            {
+              "test": "TST-358",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "RecoveryInventoryTest.candidateWithUnexpectedPrivatePublicationIsProtected"
+              ],
+              "bounded_scope_and_residual": "Exact retained bytes and protected state; no auto deletion. Terminal-copy clone requires new CI."
+            },
+            {
+              "test": "TST-365",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.staleCandidateCannotDiscardAfterExport",
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget"
+              ],
+              "bounded_scope_and_residual": "Stale/excluded candidates refused; explicit irreversible private removal. Actual UI consent not runtime verified."
+            },
+            {
+              "test": "TST-366",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.committedExternalCanExplicitlyDiscardWithoutTouchingTarget",
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion"
+              ],
+              "bounded_scope_and_residual": "Per-item actual outcomes, absence not counted as removal, retained target exclusion; new terminal restore requires exact CI."
+            },
+            {
+              "test": "TST-367",
+              "prior_passed_methods": [
+                "RecoveryInventoryTest.inventoryDoesNotModifyAndCountsUnknownEntries",
+                "RecoveryInventoryTest.canRecoverQuotaAfterLoweringLimit"
+              ],
+              "bounded_scope_and_residual": "Private inventory observations and quota, not physical reclaimed capacity or provider-wide accounting."
+            }
+          ],
+          "qualification": "Named methods observed passed at exact prior source; provider trash rows intentionally have no direct test proof. Terminal-copy candidate requires exact changed-source evidence."
+        },
+        {
+          "base": "cad451d8cee0c8c0cea6fc672d02168c4ee9f9c1",
+          "scope": "Promote retained terminal private restoration candidate after preceding exact Foundation success and unchanged main. New source has not been built or tested."
         }
       ],
       "residual_blockers": [
-        "Private cleanup and retained-copy restoration require exact changed-source build/lint/regression; actual device UI and provider behavior unqualified.",
+        "Retained-copy restoration candidate requires exact changed-source build/lint/regression (889 expected); actual device UI and provider behavior unqualified.",
         "Provider trash/undo, reversible quarantine and original-location provider-qualified restore remain open; no original-scope exclusion or forensic recovery claim."
       ],
-      "next_action": "Read preceding Foundation 53256950348 result, correct actual failures if any, then promote rp008-retained-restore-candidate on unchanged main and verify exact cumulative Foundation (889 expected). Preserve previous source-set commitments and protected records. Continue actual qualified trash/undo admission and assess thirteen criteria; no generic provider deletion or overwrite."
+      "next_action": "Verify exact cumulative Foundation (889 expected) and Planning; correct only actual failures. Assess 13-criterion gap disposition using new restoration evidence. Proceed with provider-qualified trash/undo only if an actual supported reversible contract exists; otherwise retain explicit residuals and advance independent admitted work."
     },
     {
       "id": "RP-009",
