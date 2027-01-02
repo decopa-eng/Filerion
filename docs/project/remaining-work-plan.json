@@ -1151,13 +1151,24 @@
         {
           "base": "90c7558063688ed27364649f8e2b8c44ab7e4838",
           "scope": "Existing bounded external publication now binds local NOFOLLOW regular-file observation across preflight, output opening, readback opening and confirmation, and rechecks target fingerprint at existing stream checkpoints. Observed target drift aborts before cleanup restoration; same-byte stage replacement during target preflight rejects before intent/output. Existing two negative fixture methods expanded; no additional payload pass, provider capability, permission or dependency. Exact CI pending; not atomic identity or stable version proof."
+        },
+        {
+          "source": "b9d2d1a6071295e03abe5d450ede6cd8693cee0a",
+          "foundation_run": 53245211715,
+          "planning_run": 53245211778,
+          "vault_run": 53245211700,
+          "scope": "Planning passed; Foundation 53245211715 in_progress/none and Vault 53245211700 completed/success at observation."
+        },
+        {
+          "base": "b9d2d1a6071295e03abe5d450ede6cd8693cee0a",
+          "scope": "Existing private publication and explicit disposal paths now retain observed local regular-file metadata through intent persistence and actual effect, with shared final unlink guard and unexpected private publication exclusion. Private discard honors cancellation after tombstone; verification final metadata check follows last cancellation callback; no caller callback after final unlink guard. Three existing negative tests extended for post-intent same-byte source substitution, post-tombstone cancellation, unexpected publication and replacement during recovery disposal. No new product feature, permission, dependency, content pass or atomic identity guarantee. Expected 875 methods, exact CI pending."
         }
       ],
       "residual_blockers": [
         "Only already admitted scoped adapters and dedicated private workspace may progress; RP-003 unresolved broad direct and provider/physical gates remain closed.",
         "Cooperative cancellation and observed identity checks are not atomic provider leases."
       ],
-      "next_action": "Verify exact cumulative Foundation (875 expected); assess remaining 19 RP-004 criteria against existing mutation wiring and only implement material independent gaps; provider-specific operations stay gated."
+      "next_action": "Read exact cumulative Foundation (875 expected); disposition remaining 19 RP-004 criteria against existing admitted mutation paths; proceed to RP-005 independent journal work when bounded software evidence is sufficient; keep general provider mutations gated."
     },
     {
       "id": "RP-005",

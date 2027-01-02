@@ -326,5 +326,27 @@ class RecoveryInventoryTest {
         assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
         assertEquals(StageDiscardResult.REMOVED,stager.discardRecovery(retained))
         assertTrue(stager.recoveryInventory().candidates.isEmpty())
+
+        val second = stager.stage(UUID.randomUUID(),::source,3)
+        val selected = stager.recoveryInventory().candidates.single()
+        val path = root.resolve("${second.operationId}.stage")
+        val original = root.resolve("original-recovery")
+        val replacement = Files.write(root.resolve("replacement-recovery"),"abc".toByteArray())
+        var swapped = false
+        expectIo {
+            stager.discardRecovery(selected) {
+                if (!swapped && stager.checkpoint(second.operationId)?.progress?.phase == CopyPhase.CANCELLED) {
+                    swapped = true
+                    Files.move(path,original)
+                    Files.move(replacement,path)
+                }
+                false
+            }
+        }
+        assertTrue(swapped)
+        assertTrue(Files.exists(path))
+        assertTrue(Files.exists(original))
+        assertFalse(Files.isSameFile(path,original))
+        assertEquals(CopyPhase.CANCELLED,stager.checkpoint(second.operationId)?.progress?.phase)
     }
 }

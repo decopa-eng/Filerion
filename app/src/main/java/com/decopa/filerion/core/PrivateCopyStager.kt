@@ -352,18 +352,19 @@ class PrivateCopyStager(private val directory: Path,
             if (!verified && !previouslyCancelled) throw IOException("Stage not eligible for discard")
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             val path = stagePath(id)
+            requireNoPrivatePublication(id)
             if (Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) {
                 if (previouslyCancelled) return StageDiscardResult.ALREADY_ABSENT
                 throw IOException("Verified stage is missing")
             }
+            val observed = observePrivateRegularFile(path,receipt.evidence.bytes)
             verifyRetained(id, receipt.evidence, cancelled)
+            requireSamePrivateObservation(observed,observePrivateRegularFile(path,receipt.evidence.bytes))
             if (verified && checkpoints.advance(id, current.revision, CopyEvent.CANCEL) == null) {
                 throw IOException("Discard checkpoint rejected")
             }
-            // No caller callbacks after the verified read and cancellation checkpoint.
-            // The dedicated workspace must remain single-owner for this path to be safe.
-            if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            Files.delete(path)
+            if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            unlinkObservedStage(id,receipt.evidence,observed)
             return StageDiscardResult.REMOVED
         } finally {
             staging = false
@@ -396,7 +397,10 @@ class PrivateCopyStager(private val directory: Path,
             }
             // Conservative additional logical payload/entry and journal headroom.
             quota.admit(directory, receipt.evidence.bytes)
+            val stage = stagePath(id)
+            val observed = observePrivateRegularFile(stage,receipt.evidence.bytes)
             verifyRetained(id, receipt.evidence, cancelled)
+            requireSamePrivateObservation(observed,observePrivateRegularFile(stage,receipt.evidence.bytes))
             if (checkpoints.advance(id, current.revision, CopyEvent.BEGIN_PUBLISH) == null) {
                 throw IOException("Publication checkpoint rejected")
             }
@@ -406,11 +410,14 @@ class PrivateCopyStager(private val directory: Path,
                 // Journal persistence may take time. Recheck cancellation at
                 // the actual effect boundary, not just before BEGIN_PUBLISH.
                 if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-                val stage = stagePath(id)
+                requireSamePrivateObservation(observed,observePrivateRegularFile(stage,receipt.evidence.bytes))
                 Files.createLink(target, stage)
+                val linked = observePrivateRegularFile(target,receipt.evidence.bytes)
                 verifyPath(target, receipt.evidence, cancelled)
-                if (!Files.isSameFile(stage, target)) throw IOException("Publication identity mismatch")
                 if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+                requireSamePrivateObservation(linked,observePrivateRegularFile(target,receipt.evidence.bytes))
+                observePrivateRegularFile(stage,receipt.evidence.bytes)
+                if (!Files.isSameFile(stage, target)) throw IOException("Publication identity mismatch")
                 if (checkpoints.advance(id, 3, CopyEvent.CONFIRM) == null) {
                     throw IOException("Publication confirmation rejected")
                 }
@@ -750,17 +757,17 @@ class PrivateCopyStager(private val directory: Path,
             if (current != expected || !eligibleRecovery(current)) throw IOException("Recovery selection changed")
             val id = current.id
             val evidence = requireNotNull(current.evidence)
-            if (!Files.notExists(publishedPath(id), LinkOption.NOFOLLOW_LINKS)) {
-                throw IOException("Private publication may exist")
-            }
+            requireNoPrivatePublication(id)
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
             val path = stagePath(id)
             if (Files.notExists(path, LinkOption.NOFOLLOW_LINKS)) {
                 if (current.progress.phase != CopyPhase.VERIFIED) return StageDiscardResult.ALREADY_ABSENT
                 throw IOException("Verified recovery copy missing")
             }
+            val observed = observePrivateRegularFile(path,evidence.bytes)
             verifyRetained(id, evidence, cancelled)
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+            requireSamePrivateObservation(observed,observePrivateRegularFile(path,evidence.bytes))
             if (current.progress.phase == CopyPhase.VERIFIED &&
                 checkpoints.advance(id, current.revision, CopyEvent.CANCEL) == null) {
                 throw IOException("Recovery cancellation checkpoint rejected")
@@ -768,7 +775,7 @@ class PrivateCopyStager(private val directory: Path,
             // Cancellation after the durable tombstone must retain the payload
             // for explicit reselection. It is not a successful removal.
             if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
-            Files.delete(path)
+            unlinkObservedStage(id,evidence,observed)
             return StageDiscardResult.REMOVED
         } finally {
             staging = false
@@ -868,8 +875,8 @@ class PrivateCopyStager(private val directory: Path,
             before = observePrivateRegularFile(path,evidence.bytes)
             Files.newInputStream(path, LinkOption.NOFOLLOW_LINKS)
         }, evidence, cancelled, progress)
-        requireSamePrivateObservation(requireNotNull(before),observePrivateRegularFile(path,evidence.bytes))
         if (cancelled() || Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        requireSamePrivateObservation(requireNotNull(before),observePrivateRegularFile(path,evidence.bytes))
         return verified
     }
 
@@ -888,6 +895,23 @@ class PrivateCopyStager(private val directory: Path,
             before.creationTime() != after.creationTime() ||
             before.lastModifiedTime() != after.lastModifiedTime())
             throw IOException("Private file changed during observation")
+    }
+
+    private fun requireNoPrivatePublication(id: UUID) {
+        if (!Files.notExists(publishedPath(id),LinkOption.NOFOLLOW_LINKS))
+            throw IOException("Private publication may exist")
+    }
+
+    /** Shared final unlink guard for both explicitly authorized private
+     * disposal routes. No caller callback after this final observation.
+     * Still requires the dedicated single-owner workspace. */
+    private fun unlinkObservedStage(id: UUID,evidence: StagedCopyEvidence,
+                                    observed: BasicFileAttributes) {
+        requireNoPrivatePublication(id)
+        val path = stagePath(id)
+        requireSamePrivateObservation(observed,observePrivateRegularFile(path,evidence.bytes))
+        if (Thread.currentThread().isInterrupted) throw StagedCopy.Cancelled()
+        Files.delete(path)
     }
 
     private fun createStage(path: Path): OutputStream {

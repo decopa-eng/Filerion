@@ -94,6 +94,17 @@ class StageDiscardTest {
         expectIo { stager.discardVerified(receipt, cancelled = { true }) }
         assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
         assertTrue(Files.exists(root.resolve("$id.stage")))
+        expectIo {
+            stager.discardVerified(receipt) {
+                stager.checkpoint(id)?.progress?.phase == CopyPhase.CANCELLED
+            }
+        }
+        assertEquals(CopyPhase.CANCELLED,stager.checkpoint(id)?.progress?.phase)
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(root.resolve("$id.stage")))
+        val unexpected = Files.write(root.resolve("$id.published"),"abc".toByteArray())
+        expectIo { stager.discardVerified(receipt) }
+        assertTrue(Files.exists(root.resolve("$id.stage")))
+        assertArrayEquals("abc".toByteArray(),Files.readAllBytes(unexpected))
     }
 
     @Test fun restartAfterCancellationBeforeUnlinkRechecksAndRemoves() {

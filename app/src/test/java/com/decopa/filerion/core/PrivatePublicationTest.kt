@@ -64,6 +64,23 @@ class PrivatePublicationTest {
         expectIo { stager.publishPrivate(receipt) }
         assertFalse(Files.exists(root.resolve("$id.published")))
         assertEquals(CopyPhase.VERIFIED, stager.checkpoint(id)?.progress?.phase)
+        val second = stager.stage(UUID.randomUUID(),::source,3)
+        val stage = root.resolve("${second.operationId}.stage")
+        val original = root.resolve("original-stage")
+        val replacement = Files.write(root.resolve("replacement-stage"),"abc".toByteArray())
+        var swapped = false
+        expectIo { stager.publishPrivate(second) {
+            if (!swapped && stager.checkpoint(second.operationId)?.progress?.phase == CopyPhase.PUBLISHING) {
+                swapped = true
+                Files.move(stage,original)
+                Files.move(replacement,stage)
+            }
+            false
+        } }
+        assertTrue(swapped)
+        assertFalse(Files.exists(root.resolve("${second.operationId}.published")))
+        assertEquals(CopyPhase.UNRESOLVED,stager.checkpoint(second.operationId)?.progress?.phase)
+        assertFalse(Files.isSameFile(original,stage))
     }
 
     @Test fun cancellationBeforeEffectKeepsVerifiedState() {
