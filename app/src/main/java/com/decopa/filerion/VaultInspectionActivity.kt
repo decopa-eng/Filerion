@@ -116,6 +116,10 @@ internal class VaultInspectionActivity : Activity() {
         pickerCodes = ExportRequestCodes(savedInstanceState?.getInt(
             NEXT_PICKER_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!com.decopa.filerion.storage.AppSensitiveSessions.canEnter(applicationContext)) {
+            finish()
+            return
+        }
         com.decopa.filerion.storage.AppSensitiveSessions.add(globalRevoke)
         render()
     }
@@ -127,6 +131,10 @@ internal class VaultInspectionActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (isFinishing || !com.decopa.filerion.storage.AppSensitiveSessions.canEnter(applicationContext)) {
+            finish()
+            return
+        }
         active = true
         val uri = returned
         returned = null

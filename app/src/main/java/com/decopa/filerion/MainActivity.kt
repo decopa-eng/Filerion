@@ -375,6 +375,7 @@ class MainActivity : Activity() {
             getSharedPreferences("explorer_lock_v1",MODE_PRIVATE).getBoolean("locked",false)
         } catch (_: RuntimeException) { true }
         explorerGate = ExplorerCredentialGate(locked,SystemClock::elapsedRealtime)
+        if (locked) com.decopa.filerion.storage.AppSensitiveSessions.revoke()
         pickerRequestCodes = ExportRequestCodes(savedInstanceState?.getInt(
             PICKER_NEXT_CODE,ExportRequestCodes.LAST+1) ?: ExportRequestCodes.FIRST)
         render()
@@ -940,6 +941,7 @@ class MainActivity : Activity() {
             val exact = pickerRequestCodes.consume(requestCode)
             val success = explorerGate.complete(requestCode,
                 exact && resultCode == RESULT_OK && secureDevice(),::persistExplorerLock)
+            if (success) com.decopa.filerion.storage.AppSensitiveSessions.unlockAfterCredential()
             lockNotice = if (success) null else R.string.explorer_unlock_failed
             // The credential result can be delivered before or after
             // onResume. Resume normal observation only when foreground.

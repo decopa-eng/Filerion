@@ -95,6 +95,10 @@ internal class ProfileRecoveryActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (!com.decopa.filerion.storage.AppSensitiveSessions.canEnter(applicationContext)) {
+            finish()
+            return
+        }
         lease = screens.acquire()
         if (lease == null) {
             finish()
@@ -112,7 +116,11 @@ internal class ProfileRecoveryActivity : Activity() {
     }
     override fun onResume() {
         super.onResume()
-        if (!screens.owns(lease)) return
+        if (!screens.owns(lease) || isFinishing ||
+            !com.decopa.filerion.storage.AppSensitiveSessions.canEnter(applicationContext)) {
+            finish()
+            return
+        }
         active = true
         render()
         drainReady()

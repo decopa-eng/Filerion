@@ -28,21 +28,26 @@ internal class ProfileRecoveryWorkspace(private val catalog: ProfileCatalog,
     private fun current(owner: Binding) = binding === owner && epoch.current(owner.epoch)
 
     private fun reject(): Nothing = throw IOException("Profile recovery scope unavailable")
-    fun readCatalog(): ProfileCatalog.Snapshot? = catalog.read()
+    fun readCatalog(): ProfileCatalog.Snapshot? {
+        val token = epoch.capture() ?: reject()
+        return catalog.read().also { if (!epoch.current(token)) reject() }
+    }
 
     @Synchronized fun initialize(label: String): ProfileCatalog.Snapshot {
+        val token = epoch.capture() ?: reject()
         lock()
-        return catalog.initialize(label)
+        return catalog.initialize(label).also { if (!epoch.current(token)) reject() }
     }
 
     @Synchronized fun add(expected: ProfileCatalog.Snapshot,label: String): ProfileCatalog.Snapshot {
+        val token = epoch.capture() ?: reject()
         lock()
-        return catalog.add(expected,label)
+        return catalog.add(expected,label).also { if (!epoch.current(token)) reject() }
     }
 
     @Synchronized fun activate(expected: ProfileCatalog.Snapshot,id: UUID): Boolean {
         lock()
-        val token = epoch.capture()
+        val token = epoch.capture() ?: return false
         if (catalog.read() != expected || expected.profiles.none { it.id == id }) return false
         val next = Binding(expected,WorkspaceAccessBroker(expected.profiles.map { it.id }.toSet(),clock),token)
         if (!next.broker.activate(id) || !epoch.current(token)) return false

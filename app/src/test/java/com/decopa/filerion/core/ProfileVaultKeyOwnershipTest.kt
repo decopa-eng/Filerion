@@ -85,6 +85,13 @@ class ProfileVaultKeyOwnershipTest {
         } catch (_: StagedCopy.Cancelled) {}
         assertTrue(leaked!!.all { it == 0.toByte() })
         denied { workspace.withVaultKey(sa,slot) { _,_ -> fail("stale") } }
+        epoch.block()
+        assertFalse(workspace.activate(both,b))
+        denied { workspace.readCatalog() }
+        assertNull(workspace.beginAuthentication())
+        epoch.revoke() // cannot reopen a blocked epoch
+        assertFalse(workspace.activate(both,a))
+        epoch.unblock()
         val sb = login(b)
         denied { workspace.withVaultKey(sb,slot) { _,_ -> fail("wrong profile") } }
         val fresh = login(a)
