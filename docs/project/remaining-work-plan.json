@@ -744,9 +744,242 @@
         {
           "date": "2027-01-02",
           "scope": "RP-003 bounded storage disposition: direct app-owned local access is limited to existing dedicated private workspace; explicit SAF tree and new-document grants and OS-visible MediaStore are separate authorities. Broad direct shared-path and raw USB not admitted; standard manifest stays permissionless. No bypass of other apps' private areas or inferred grant. This is a gate, not an owner-approved exclusion of original requirements. SAF identity is authority/root/folder/opaque ID; metadata is observation, not stable content version; provider alias/atomicity unknown, generic mutation stays closed. Local fileKey if available and metadata agreement across observed read plus byte digest; no inference from paths or null fileKey. Final provider/USB/device validation RP-046, release scope/authorization unresolved as applicable."
+        },
+        {
+          "source": "0a91509d27a812e0900f1030283d6743bd050006",
+          "review": "RP-003 criterion-by-criterion bounded closure review; 26/26 mapped, no canonical verdict changed",
+          "prior_method_receipt": {
+            "source": "f0a654ef8a4866d0d7049cdb3133bf17a696aa55",
+            "foundation_run": 53239581483,
+            "job": 164873102959,
+            "tests": 875,
+            "reports": 132,
+            "failures": 0,
+            "errors": 0,
+            "skips": 0
+          },
+          "latest_foundation": {
+            "run": 53241018617,
+            "status": "pending",
+            "conclusion": null
+          },
+          "latest_planning": 53241018621,
+          "latest_vault": 53241018595,
+          "qualification": "Method names observed passed on prior exact candidate; current source changes and strengthened assertions require exact cumulative Foundation. All rows are partial source/host evidence with explicit residuals, not product PASS or owner-approved scope exclusion.",
+          "criteria": [
+            {
+              "test": "TST-003",
+              "prior_passed_methods": [
+                "DirectoryListingTest.limitUsesOneExtraRowAndReportsPartial",
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation",
+                "VisibleMediaCollectionTest.boundedPagesRejectStaleOrUnorderedIdentityAndNeverInferGlobalAbsence"
+              ],
+              "bounded_scope_and_residual": "SAF bounded listing, OS-visible media pages; app-private workspace only; broad direct enumeration not admitted"
+            },
+            {
+              "test": "TST-004",
+              "prior_passed_methods": [
+                "VolumeCatalogTest.observedStorageChangeInvalidatesPendingAndRunningSourceAdmission",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape"
+              ],
+              "bounded_scope_and_residual": "Observed loss invalidates; API29/30+ event delivery and actual revoke timing require device"
+            },
+            {
+              "test": "TST-085",
+              "prior_passed_methods": [
+                "DirectoryListingTest.revalidationRequiresExactIdentityNameTypeAndPreviouslyKnownMetadata",
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation"
+              ],
+              "bounded_scope_and_residual": "Scoped ID/metadata and typed outcomes, not stable version"
+            },
+            {
+              "test": "TST-086",
+              "prior_passed_methods": [
+                "DirectoryListingTest.identicalRowsCannotSubstituteAnotherProviderRootOrFolderObservation",
+                "DestinationPreflightTest.changedIdentityRejectsEvenQualifiedContract"
+              ],
+              "bounded_scope_and_residual": "Reject cross-namespace substitution; latest strengthened target check pending CI"
+            },
+            {
+              "test": "TST-107",
+              "prior_passed_methods": [
+                "ProviderCapabilityRegistryTest.exactFreshObservationSeparatesConditionalReadFromUnqualifiedMutation"
+              ],
+              "bounded_scope_and_residual": "Scoped advisory/conditional capability and sticky expiry; provider version unknown"
+            },
+            {
+              "test": "TST-108",
+              "prior_passed_methods": [
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence",
+                "NewDocumentExportTest.observedTargetRevocationStopsPublicationAndPreservesProtectedStage"
+              ],
+              "bounded_scope_and_residual": "Actual fresh-target admission and grant checks; generic mutation and durability unqualified"
+            },
+            {
+              "test": "TST-114",
+              "prior_passed_methods": [
+                "PersistedTreeGrantsTest.explicitReadConsentAndFreshExactGrantObservationRequired",
+                "DestinationPreflightTest.independentReadAndWriteGrantsRequired"
+              ],
+              "bounded_scope_and_residual": "Separate scopes; standard manifest zero permissions; broad direct access gated"
+            },
+            {
+              "test": "TST-145",
+              "prior_passed_methods": [
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation",
+                "DestinationNamePolicyTest.partialOrOversizedListingCannotProveAvailability"
+              ],
+              "bounded_scope_and_residual": "Ambiguous listing never proves name availability; duplicate-ID extension pending CI; global absence not inferred"
+            },
+            {
+              "test": "TST-148",
+              "prior_passed_methods": [
+                "DirectoryListingTest.limitUsesOneExtraRowAndReportsPartial",
+                "DirectoryListingTest.cancellationDuringEmptyLookaheadDoesNotReportComplete",
+                "VisibleMediaCollectionTest.boundedPagesRejectStaleOrUnorderedIdentityAndNeverInferGlobalAbsence"
+              ],
+              "bounded_scope_and_residual": "Bounded SAF and primary-media pages; actual provider limits and resume behavior unqualified"
+            },
+            {
+              "test": "TST-154",
+              "prior_passed_methods": [
+                "ExportSourceScopeTest.publicationRetainsListingNamespaceAndAllOriginalSourceScopes",
+                "NewDocumentExportTest.exportRequestCodesRejectOldResultsAcrossCancellationLaunchFailureAndRecreation"
+              ],
+              "bounded_scope_and_residual": "Stale scope rejected; rename/new-URI mutation remains gated for RP-007"
+            },
+            {
+              "test": "TST-181",
+              "prior_passed_methods": [
+                "NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding",
+                "PrivateCopyStagerTest.sameLengthCorruptionOnReadbackIsRejected"
+              ],
+              "bounded_scope_and_residual": "Exact canonical source exclusion; local fileKey change check pending CI; physical alias/reclaim and immutable version unqualified"
+            },
+            {
+              "test": "TST-194",
+              "prior_passed_methods": [
+                "ProviderCapabilityRegistryTest.exactFreshObservationSeparatesConditionalReadFromUnqualifiedMutation",
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation"
+              ],
+              "bounded_scope_and_residual": "Advisory flags not authority; typed read outcomes; actual provider support unqualified"
+            },
+            {
+              "test": "TST-201",
+              "prior_passed_methods": [
+                "VolumeCatalogTest.observedStorageChangeInvalidatesPendingAndRunningSourceAdmission",
+                "VolumeCatalogTest.currentMountedRowsOnlyAndNoLabelOrGenerationReuse"
+              ],
+              "bounded_scope_and_residual": "Observed storage session invalidation; actual detach/reconnect and raw USB not qualified"
+            },
+            {
+              "test": "TST-202",
+              "prior_passed_methods": [
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation",
+                "DestinationPreflightTest.unknownOrUnsupportedCreationFailsClosed"
+              ],
+              "bounded_scope_and_residual": "Unavailable/invalid/partial not absence; exclusive create unqualified"
+            },
+            {
+              "test": "TST-205",
+              "prior_passed_methods": [
+                "ProviderCapabilityRegistryTest.exactFreshObservationSeparatesConditionalReadFromUnqualifiedMutation",
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation"
+              ],
+              "bounded_scope_and_residual": "No completeness or authority from flags"
+            },
+            {
+              "test": "TST-269",
+              "prior_passed_methods": [
+                "PersistedTreeGrantsTest.explicitReadConsentAndFreshExactGrantObservationRequired",
+                "DestinationPreflightTest.independentReadAndWriteGrantsRequired"
+              ],
+              "bounded_scope_and_residual": "Read persistence only with explicit consent and actual grant; device persistence and stale rename remain unqualified"
+            },
+            {
+              "test": "TST-270",
+              "prior_passed_methods": [
+                "DirectoryListingTest.virtualRepresentationCannotBecomeRawByteAuthorityOrStorageEvidence",
+                "RecoveryInventoryTest.explicitVirtualRepresentationIsBoundToSourceAndNeverUsesOriginalLength"
+              ],
+              "bounded_scope_and_residual": "Virtual raw exclusion and representation-specific staged export; actual formats/provider not_run"
+            },
+            {
+              "test": "TST-271",
+              "prior_passed_methods": [
+                "ExportSourceScopeTest.rechecksEveryOriginalSourceAfterPickerAndRejectsUnobservedRows",
+                "PrivateCopyStagerTest.existingSymlinkIsNeverFollowed"
+              ],
+              "bounded_scope_and_residual": "System-mediated scope and private workspace nofollow; platform restrictions require device evidence"
+            },
+            {
+              "test": "TST-272",
+              "prior_passed_methods": [
+                "VisibleMediaCollectionTest.boundedPagesRejectStaleOrUnorderedIdentityAndNeverInferGlobalAbsence"
+              ],
+              "bounded_scope_and_residual": "OS-visible partial metadata separate from picker; no collection mutation or global absence"
+            },
+            {
+              "test": "TST-273",
+              "prior_passed_methods": [
+                "ProviderCapabilityRegistryTest.exactFreshObservationSeparatesConditionalReadFromUnqualifiedMutation",
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence"
+              ],
+              "bounded_scope_and_residual": "Unqualified mutation remains blocked, conditional reads retained"
+            },
+            {
+              "test": "TST-274",
+              "prior_passed_methods": [
+                "VolumeCatalogTest.currentMountedRowsOnlyAndNoLabelOrGenerationReuse"
+              ],
+              "bounded_scope_and_residual": "OS-mounted advisory hints, no raw filesystem driver or grant; actual USB device deferred"
+            },
+            {
+              "test": "TST-275",
+              "prior_passed_methods": [
+                "VolumeCatalogTest.observedStorageChangeInvalidatesPendingAndRunningSourceAdmission",
+                "VolumeCatalogTest.currentMountedRowsOnlyAndNoLabelOrGenerationReuse"
+              ],
+              "bounded_scope_and_residual": "Old generation rejected; duplicate label/path not authority; actual replacement volume scenario deferred"
+            },
+            {
+              "test": "TST-428",
+              "prior_passed_methods": [
+                "DirectoryListingTest.providerQueryContractPreservesIncompleteAndFailureAcrossObservation",
+                "ScopedInputObservationTest.observedRevocationIsStickyAndOwnedStreamsCannotEscape",
+                "VisibleMediaCollectionTest.boundedPagesRejectStaleOrUnorderedIdentityAndNeverInferGlobalAbsence"
+              ],
+              "bounded_scope_and_residual": "Shared query contract and bounded reads; remote provider conformance deferred to RP-016–024, broad direct not admitted"
+            },
+            {
+              "test": "TST-429",
+              "prior_passed_methods": [
+                "DirectoryListingTest.identicalRowsCannotSubstituteAnotherProviderRootOrFolderObservation",
+                "ScopedCopyIntentTest.bindsExactRowAndObservedBytesAcrossTabChanges",
+                "RecoveryInventoryTest.explicitVirtualRepresentationIsBoundToSourceAndNeverUsesOriginalLength"
+              ],
+              "bounded_scope_and_residual": "Opaque ID, scope, display label and representation separate; physical alias/version unknown"
+            },
+            {
+              "test": "TST-450",
+              "prior_passed_methods": [
+                "ProviderCapabilityRegistryTest.exactFreshObservationSeparatesConditionalReadFromUnqualifiedMutation"
+              ],
+              "bounded_scope_and_residual": "Observed grant/snapshot loss permanently expires capability record; no provider update guarantee"
+            },
+            {
+              "test": "TST-451",
+              "prior_passed_methods": [
+                "DestinationPreflightTest.advertisedCreationIsNotExclusiveEvidence",
+                "RecoveryInventoryTest.independentRecoveryCopyNeverReplaysOrChangesOldExportAndBindsExclusion",
+                "NewDocumentExportTest.mergedSourceCommitmentSurvivesRestartAndRejectsEveryAliasOrMissingBinding"
+              ],
+              "bounded_scope_and_residual": "No implicit downgrade, rearm or source-set loss; remote protocol fallbacks need independent admission"
+            }
+          ]
         }
       ],
-      "next_action": "Read exact cumulative CI, correct actual failures, review 25 original criteria against scoped source and focused evidence; separate bounded software acceptance from gated full scope. Do not repeatedly extend RP-003 without material remaining defects; move independent admitted RP-004 work forward.",
+      "next_action": "Verify exact 0a91509d cumulative Foundation (875 expected); if successful, decide bounded software acceptance using 26-criterion review, preserve full-scope admission blockers and physical qualifications; proceed with independently admitted RP-004 work. Do not rebuild for this evidence-only record.",
       "residual_blockers": [
         "Exact cumulative Foundation for changed source (875 expected) and Planning required before software closure.",
         "Broad direct shared-path access remains authorization/admission-gated; no approved original-scope exclusion. Raw USB not admitted.",
