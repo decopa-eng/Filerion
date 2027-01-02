@@ -2063,13 +2063,116 @@
             "conclusion": null
           },
           "prior_planning": 53253437760
+        },
+        {
+          "source": "c4a703a94132a9f6655364a4c7417fea448461ef",
+          "foundation_run": 53253437720,
+          "job": 164915765358,
+          "planning_run": 53253437760,
+          "tests": 882,
+          "reports": 133,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "apk_bytes": 6012429,
+          "apk_sha256": "40ad3ebd79bb8fd2bfb75943e997797fc863cba053fad6eca4ae933aa471773a",
+          "scope": "Exact standard and Connect Android build/lint/debug signatures passed. All seven ConditionalMoveTest methods passed including persistentMoveJournalReopensAndNeverReplaysConfirmedOrPendingEffect and persistentMoveJournalRejectsDifferentIntentCorruptionAndMissingPriorRecord. Host filesystem only; device runtime and release not_run."
+        },
+        {
+          "source": "c4a703a94132a9f6655364a4c7417fea448461ef",
+          "review": "RP-007 12-criterion gap disposition; not acceptance",
+          "criteria": [
+            {
+              "test": "TST-006",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.conditionalRemovalRequiresPendingJournalAndExactRetainedTarget",
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Synthetic conditional removal with exact version/retained target. Production adapter unavailable."
+            },
+            {
+              "test": "TST-015",
+              "prior_passed_methods": [
+                "BatchRenamePolicyTest.collisionsWithExistingNamesAndOtherProposalsNeverAdmit"
+              ],
+              "bounded_scope_and_residual": "Read-only bound preview and revalidation, passed on prior 0f0ac6d5. No rename effect or device UI proof."
+            },
+            {
+              "test": "TST-062",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Version-checked staged text save remains RP-032 dependent scope; not established by move tests."
+            },
+            {
+              "test": "TST-064",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Transactional binary save remains RP-033 dependent scope; no in-place effect admitted by this candidate."
+            },
+            {
+              "test": "TST-068",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Format-aware scrub and decode verification remain RP-035; no metadata mutation established here."
+            },
+            {
+              "test": "TST-176",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.unknownContractAliasVersionOrRetentionNeverRemovesSource",
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Candidate fail-closed contract only; actual version and retained target guarantees unqualified."
+            },
+            {
+              "test": "TST-180",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.replacementAtEffectBoundaryOrCancellationPreservesSource"
+              ],
+              "bounded_scope_and_residual": "Synthetic adapter enforces exact versions at effect; no unconditioned path-delete fallback. Actual provider not qualified."
+            },
+            {
+              "test": "TST-192",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Metadata read/write/remove matrix and unsupported-field preservation remain RP-035; no format-specific acceptance."
+            },
+            {
+              "test": "TST-293",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.ambiguousAcknowledgementOrConfirmationFailureNeverReplays",
+                "ConditionalMoveTest.persistentMoveJournalRejectsDifferentIntentCorruptionAndMissingPriorRecord"
+              ],
+              "bounded_scope_and_residual": "Move candidate uncertainty and protected journal; replacement of existing target still lacks contract and execution."
+            },
+            {
+              "test": "TST-295",
+              "prior_passed_methods": [],
+              "bounded_scope_and_residual": "Actual metadata changes and resolution/unchanged content require format-specific qualification; not implemented."
+            },
+            {
+              "test": "TST-387",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.persistentMoveJournalReopensAndNeverReplaysConfirmedOrPendingEffect"
+              ],
+              "bounded_scope_and_residual": "Journal replay protection only; no transactional replacement or original preservation proof for editing."
+            },
+            {
+              "test": "TST-399",
+              "prior_passed_methods": [
+                "ConditionalMoveTest.ambiguousAcknowledgementOrConfirmationFailureNeverReplays"
+              ],
+              "bounded_scope_and_residual": "Uncertain move acknowledgement is explicit; verified replacement publishing not implemented."
+            }
+          ],
+          "qualification": "Only named host tests have exact receipts; empty method lists are intentionally unproven. Rename method also verified on 0f0ac6d5; no canonical verdict changed."
+        },
+        {
+          "base": "f0298a7ebf3642e4e063a0457360010671d3cad8",
+          "scope": "Read-only historical move recovery candidate promoted after exact preceding Foundation passed and unchanged main; changed-source CI pending."
         }
       ],
       "residual_blockers": [
-        "Exact preceding persistent journal and new read-only move inventory build/lint/regression require CI receipts.",
-        "Production mutation workspace writer and qualified provider conditional effects, actual device directory force/power-loss and alias qualification remain open; native rename/replace execution not admitted. Historical phase inspection does not establish current file availability or recover approval."
+        "Read-only historical move inventory requires exact changed-source build/lint/regression (882 expected).",
+        "Production workspace writer and qualified conditional provider effects remain open; native rename/replace and transactional edit publication not admitted. Physical directory force, power loss, alias qualification and actual UI remain unverified.",
+        "Dependent format-specific save/scrub acceptance remains open under RP-032/RP-033/RP-035; no silent scope exclusion."
       ],
-      "next_action": "Read preceding Foundation 53253437720 result, inspect concrete failures, then promote rp007-move-recovery-review-candidate on unchanged main and verify exact cumulative Foundation (882 expected). Continue qualified rename/replace contracts; no production effects until provider and persistence admission."
+      "next_action": "Verify exact cumulative Foundation (882 expected) and Planning; inspect actual failures only. Define candidate conditional rename and verified replacement semantics preserving original and old target until commit, using existing qualification and protected journal boundaries. Avoid reworking verified move and journal unless a real defect arises."
     },
     {
       "id": "RP-008",
