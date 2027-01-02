@@ -12,7 +12,7 @@ class SelectedMediaTest {
         assertEquals(listOf("a"),p.resolve("a",1,{ "a" }) { true })
         assertNull(p.resolve("a",2,{ listOf("a","b")[it] }) { true })
         assertNull(p.resolve(null,2,{ "a" }) { true })
-        assertNull(p.resolve(null,9,{ error("Oversize inspected") }) { true })
+        assertNull(p.resolve<String>(null,9,{ error("Oversize inspected") }) { true })
         assertNull(p.resolve("a",null,{ error("No clip") }) { false })
         val rows = listOf("a","b")
         val opened = ArrayList<String>()

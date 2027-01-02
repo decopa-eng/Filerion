@@ -823,7 +823,7 @@
     <string name="volume_other">Diğer paylaşılan depolama</string>
     <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
     <string name="persisted_tree_title">Kayıtlı klasör erişimleri</string>
-    <string name="persisted_tree_notice">Yalnızca Android'in kalıcı klasör izinleri gösterilir; kalıcı dosya kimliği değildir. Normal klasör seçimi geçici kalır. Yeni klasör kaydetme yalnızca okuma izni ister. Açarken izin yeniden kontrol edilir ve yeni liste yüklenir. Otomatik geri yükleme yapılmaz.</string>
+    <string name="persisted_tree_notice">Yalnızca Android tarafından bildirilen kalıcı klasör izinleri gösterilir; kalıcı dosya kimliği değildir. Normal klasör seçimi geçici kalır. Yeni klasör kaydetme yalnızca okuma izni ister. Açarken izin yeniden kontrol edilir ve yeni liste yüklenir. Otomatik geri yükleme yapılmaz.</string>
     <string name="persisted_tree_partial">Kısmi liste: en fazla 32 kayıtlı izin gösterilir.</string>
     <string name="persisted_tree_empty">Kayıtlı klasör izni gözlemlenmedi.</string>
     <string name="persisted_tree_choose">Klasör seç ve okuma erişimini kaydet</string>

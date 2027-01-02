@@ -823,7 +823,7 @@
     <string name="volume_other">Other shared storage</string>
     <string name="volume_row">%1$d. %2$s\n%3$s — %4$s</string>
     <string name="persisted_tree_title">Saved folder access</string>
-    <string name="persisted_tree_notice">Only Android's persisted tree permissions are shown, not a permanent file identity. Normal folder selection remains transient. Saving a new folder requests read access only. Opening rechecks the permission and loads a fresh listing. No automatic restoration.</string>
+    <string name="persisted_tree_notice">Only persisted tree permissions reported by Android are shown, not a permanent file identity. Normal folder selection remains transient. Saving a new folder requests read access only. Opening rechecks the permission and loads a fresh listing. No automatic restoration.</string>
     <string name="persisted_tree_partial">Partial list: at most 32 saved permissions shown.</string>
     <string name="persisted_tree_empty">No saved tree permissions observed.</string>
     <string name="persisted_tree_choose">Choose and save folder read access</string>

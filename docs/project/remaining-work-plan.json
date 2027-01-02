@@ -463,6 +463,19 @@
         {
           "base": "89e443f2dbd5d2a6af6fd70810a360867acc2f8a",
           "scope": "Android 33+ explicit selected-media picker, bounded exact selection/read-only digest, no collection access/permission or mutations; exact CI pending"
+        },
+        {
+          "source": "a73644cff800865922954f6e108a1d27dff585c1",
+          "foundation_run": 53226403713,
+          "tests": 863,
+          "failures": 0,
+          "scope": "Exact volume catalog build/test/lint/Connect passed; device not_run"
+        },
+        {
+          "source": "89e443f2dbd5d2a6af6fd70810a360867acc2f8a",
+          "foundation_run": 53226921131,
+          "result": "failed",
+          "scope": "Android mergeDebugResources: unescaped apostrophes in EN/TR persisted_tree_notice; unit tests not reached. Both wording errors corrected in current candidate."
         }
       ],
       "next_action": "Verify exact cumulative CI (865 expected); review residual collection access, direct local provider and detached/reconnected SAF session admission; actual device/provider evidence stays final and broad collection/mutation remains unqualified."
